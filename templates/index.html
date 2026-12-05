@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinSight - Verification Layer POC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<section id="landing" class="landing">
+  <header class="hero">
+    <div class="hero__top">
+      <div>
+        <p class="hero__eyebrow">Evidence-grounded | Temporally consistent</p>
+        <h1 class="hero__mark">FinSight</h1>
+      </div>
+      <nav class="site-nav" aria-label="Project workspaces">
+        <a class="nav-link nav-link--on-dark nav-link--active" href="/">POC</a>
+        <a class="nav-link nav-link--on-dark" href="/mid1">FYP-1 Mid Evaluation</a>
+        <a class="nav-link nav-link--on-dark" href="/mid2">Final Iteration</a>
+      </nav>
+    </div>
+    <p class="hero__pitch">
+      AI reports can look right and still be wrong. FinSight checks every number
+      against source data and the correct time period - then scores what you can trust.
+    </p>
+    <ol class="pipeline" aria-label="Verification pipeline">
+      <li><span>01</span>Collect</li>
+      <li><span>02</span>Reconcile</li>
+      <li><span>03</span>Calculate</li>
+      <li><span>04</span>AI writes</li>
+      <li><span>05</span>Verify</li>
+      <li><span>06</span>Trust</li>
+    </ol>
+  </header>
+
+  <div class="workspace-shell">
+    <section class="workspace-card" aria-label="Company selection">
+      <div class="workspace-card__head">
+        <div>
+          <p class="workspace-card__kicker">Get started</p>
+          <h2 class="workspace-card__title">Select a company</h2>
+        </div>
+        <input id="company-search" class="search-input" type="search" placeholder="Search name, ticker, sector..." autocomplete="off">
+      </div>
+
+      <div id="company-grid" class="company-grid" role="listbox" aria-label="Companies"></div>
+      <p id="landing-error" class="message message--error" role="alert" hidden></p>
+
+      <div class="workspace-card__foot">
+        <button id="generate-btn" class="btn btn--primary" disabled>Generate &amp; verify report</button>
+        <span id="ready-line" class="ready-line">Loading companies...</span>
+      </div>
+    </section>
+  </div>
+</section>
+
+<section id="results" class="results" hidden>
+  <header class="results__top">
+    <div class="results__brand">
+      <button id="back-btn" class="btn btn--ghost" type="button"><- Back</button>
+      <div>
+        <h1>FinSight</h1>
+        <p>Verification layer for AI equity research</p>
+      </div>
+    </div>
+    <div class="results__top-right">
+      <nav class="site-nav" aria-label="Project workspaces">
+        <a class="nav-link nav-link--active" href="/">POC</a>
+        <a class="nav-link" href="/mid1">FYP-1 Mid Evaluation</a>
+      </nav>
+      <span class="pill-badge">FYP Proposal POC</span>
+    </div>
+  </header>
+
+  <ol class="pipeline pipeline--light pipeline--done results__pipeline" aria-label="Completed pipeline">
+    <li><span>01</span>Collect</li>
+    <li><span>02</span>Reconcile</li>
+    <li><span>03</span>Calculate</li>
+    <li><span>04</span>AI writes</li>
+    <li><span>05</span>Verify</li>
+    <li><span>06</span>Trust</li>
+  </ol>
+
+  <div class="results__meta">
+    <div>
+      <h2 id="result-company">-</h2>
+      <p id="result-meta">-</p>
+    </div>
+    <div class="results__meta-actions">
+      <span id="mode-badge" class="mode-badge"></span>
+      <button id="rerun-btn" class="btn" type="button">Re-run</button>
+    </div>
+  </div>
+
+  <section class="kpi-grid" aria-label="Trust summary">
+    <article class="kpi-card">
+      <span class="kpi-card__label">Trust score</span>
+      <strong id="kpi-trust" class="kpi-card__value">-</strong>
+    </article>
+    <article class="kpi-card">
+      <span class="kpi-card__label">Verified claims</span>
+      <strong id="kpi-verified" class="kpi-card__value">-</strong>
+    </article>
+    <article class="kpi-card">
+      <span class="kpi-card__label">Errors &amp; conflicts</span>
+      <strong id="kpi-errors" class="kpi-card__value kpi-card__value--bad">-</strong>
+    </article>
+    <article class="kpi-card">
+      <span class="kpi-card__label">Temporal flags</span>
+      <strong id="kpi-temporal" class="kpi-card__value kpi-card__value--warn">-</strong>
+    </article>
+  </section>
+
+  <div class="results__grid">
+    <article class="panel">
+      <h2 class="panel__title">AI report</h2>
+      <p class="panel__note">Click a highlighted claim to jump to its evidence.</p>
+      <div id="report-article" class="report"></div>
+    </article>
+
+    <aside class="rail">
+      <div class="panel panel--score">
+        <h2 class="panel__title">Reliability</h2>
+        <div class="score-dial">
+          <svg viewBox="0 0 120 120" class="score-dial__ring" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" class="score-dial__track"/>
+            <circle id="score-arc" cx="60" cy="60" r="52" class="score-dial__arc"/>
+          </svg>
+          <div class="score-dial__value"><span id="score-number">0</span></div>
+        </div>
+        <p id="score-caption" class="score-caption">-</p>
+        <ul id="score-breakdown" class="score-breakdown"></ul>
+      </div>
+
+      <div class="panel panel--temporal">
+        <h2 class="panel__title">Errors &amp; conflicts</h2>
+        <div id="issue-filters" class="filter-row"></div>
+        <div id="temporal-list" class="flag-list"></div>
+      </div>
+
+      <div class="panel panel--audit">
+        <h2 class="panel__title">Demo audit</h2>
+        <p class="panel__note">
+          Injected errors kept hidden from the verification engine - shown here so
+          detection can be checked against ground truth.
+        </p>
+        <div id="audit-list" class="audit-list"></div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="panel">
+    <h2 class="panel__title">Claim ledger</h2>
+    <div id="claim-ledger" class="ledger"></div>
+  </section>
+</section>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

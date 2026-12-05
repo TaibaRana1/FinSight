@@ -1,0 +1,67 @@
+{
+  "generated_at": "2026-11-16T19:03:27.331906+00:00",
+  "iteration": "iteration2_initial_verification",
+  "live_verification_summary": {
+    "total_claims": 13,
+    "supported": 13,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0
+  },
+  "live_verification_path": "C:\\Users\\hp\\Music\\finscribe_poc\\FinSight Final iteration\\data\\verification\\SYS_FY2025_verification.json",
+  "controlled_tests": [
+    {
+      "test": "incorrect_numerical_revenue",
+      "expected_status": "Contradicted",
+      "got_status": "Contradicted",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "wrong_evidence_period",
+      "expected_status": "Unverifiable",
+      "got_status": "Unverifiable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "missing_evidence_id",
+      "expected_status": "Unverifiable",
+      "got_status": "Unverifiable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "unit_mismatch_revenue",
+      "expected_status": "Unverifiable",
+      "got_status": "Unverifiable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "incorrect_numerical_growth",
+      "expected_status": "Contradicted",
+      "got_status": "Contradicted",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "wrong_period_growth",
+      "expected_status": "Unverifiable",
+      "got_status": "Unverifiable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "original_claims_unchanged",
+      "expected_status": "unchanged",
+      "got_status": "unchanged",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "controlled_tests_passed": 7,
+  "controlled_tests_total": 7,
+  "all_passed": true,
+  "note": "Controlled tests used temporary in-memory claim copies only. Original datasets were not modified."
+}

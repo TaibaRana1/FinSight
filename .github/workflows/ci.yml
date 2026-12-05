@@ -15,6 +15,9 @@ jobs:
     name: Test and build
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: enterprise
 
     env:
       # Prisma path is relative to prisma/schema.prisma
@@ -33,6 +36,7 @@ jobs:
         with:
           node-version: "20"
           cache: npm
+          cache-dependency-path: enterprise/package-lock.json
 
       - name: Install dependencies
         run: |
@@ -55,3 +59,29 @@ jobs:
         run: npm run build
         env:
           NODE_ENV: production
+
+  mid2-pytest:
+    name: Mid-2 pytest
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: "FinSight Final iteration"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Mid-2 dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          pip install pytest
+
+      - name: Run Mid-2 tests
+        run: python -m pytest tests/ -q

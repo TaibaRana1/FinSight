@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinSight - FYP-1 Mid Evaluation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='mid1.css') }}">
+</head>
+<body>
+
+<section id="mid1-landing" class="landing">
+  <header class="hero">
+    <div class="hero__top">
+      <div>
+        <p class="hero__eyebrow">Evidence, numbers, time</p>
+        <h1 class="hero__mark">FinSight</h1>
+      </div>
+      <nav class="site-nav" aria-label="Project workspaces">
+        <a class="nav-link nav-link--on-dark" href="/">POC</a>
+        <a class="nav-link nav-link--on-dark nav-link--active" href="/mid1">FYP-1 Mid Evaluation</a>
+        <a class="nav-link nav-link--on-dark" href="/mid2">Final Iteration</a>
+      </nav>
+    </div>
+    <p class="hero__pitch">
+      Generate an evidence-linked report, edit claims, and verify every number against
+      SEC sample, FinQA, or live EDGAR data - with deliberate error demos for defense.
+    </p>
+    <ol class="pipeline mid1-pipeline" aria-label="Mid1 verification pipeline">
+      <li><span>01</span>Data source</li>
+      <li><span>02</span>Clean &amp; align</li>
+      <li><span>03</span>Python metrics</li>
+      <li><span>04</span>Report writer</li>
+      <li><span>05</span>Claim verification</li>
+    </ol>
+  </header>
+
+  <div class="workspace-shell">
+    <section class="workspace-card" aria-label="Mid1 report settings">
+      <div class="workspace-card__head">
+        <div>
+          <p class="workspace-card__kicker">FYP-1 mid evaluation</p>
+          <h2 class="workspace-card__title">Configure &amp; generate</h2>
+        </div>
+        <input id="mid1-search" class="search-input" type="search" placeholder="Search company..." autocomplete="off">
+      </div>
+
+      <div id="mid1-company-grid" class="company-grid" role="listbox" aria-label="Companies"></div>
+
+      <div class="mid1-controls">
+        <div class="mid1__field">
+          <label class="field-label" for="mid1-source">Data source</label>
+          <select id="mid1-source" class="select">
+            <option value="sample">Apple SEC dataset (offline)</option>
+            <option value="finqa">FinQA tables (partial metrics)</option>
+            <option value="sec">SEC EDGAR (live/cached)</option>
+          </select>
+        </div>
+        <div class="mid1__field">
+          <label class="field-label" for="mid1-period">Reporting period</label>
+          <select id="mid1-period" class="select" disabled></select>
+        </div>
+        <label class="mid1__llm">
+          <input id="mid1-use-llm" type="checkbox" disabled>
+          Use LLM writer
+        </label>
+        <span id="mid1-llm-status" class="mid1__hint"></span>
+      </div>
+
+      <p id="mid1-error" class="message message--error" role="alert" hidden></p>
+      <p id="mid1-status" class="message">Loading Mid1 data sources...</p>
+
+      <details class="mid1-pipeline-report panel">
+        <summary class="mid1-pipeline-report__summary">Pipeline report — what happens at each stage</summary>
+        <ol class="mid1-pipeline-report__list">
+          <li>
+            <strong>1. Data collection</strong>
+            <ul>
+              <li>Load company-facts JSON (sample / FinQA / SEC EDGAR)</li>
+              <li>Cache raw file untouched under <code>data/raw/</code></li>
+            </ul>
+          </li>
+          <li>
+            <strong>2. Data cleaning</strong>
+            <ul>
+              <li>Map US-GAAP tags → Revenue, NetIncome, EPS, balance-sheet lines, …</li>
+              <li>Keep USD / USD-per-share only; drop incompatible units</li>
+              <li>Classify 10-K annual vs 10-Q quarterly windows</li>
+              <li>Attach periods: <code>FY2024</code>, <code>Q3-2024</code>, …</li>
+              <li>Convert money to USD millions; keep EPS in USD</li>
+              <li>Deduplicate: best tag + latest filing per metric/period</li>
+              <li>Assign evidence IDs (e.g. <code>AAPL-FY2024-Revenue</code>)</li>
+            </ul>
+          </li>
+          <li>
+            <strong>3. Alignment &amp; validation</strong>
+            <ul>
+              <li>Dedupe by ID; sort deterministically</li>
+              <li>Hard-fail on missing period/unit, non-positive revenue, mixed units</li>
+              <li>Warn on balance-sheet imbalance or FY gaps</li>
+            </ul>
+          </li>
+          <li>
+            <strong>4. Python metrics</strong>
+            <ul>
+              <li>Revenue growth, gross margin, net margin, debt-to-equity, current ratio</li>
+              <li>Zero denominators rejected; EPS taken from filings</li>
+            </ul>
+          </li>
+          <li>
+            <strong>5. Report writing</strong>
+            <ul>
+              <li>LLM or template uses only cleaned facts/metrics as JSON</li>
+              <li>Every number cited with an evidence ID — no invented calculations</li>
+            </ul>
+          </li>
+          <li>
+            <strong>6. Claim extraction</strong>
+            <ul>
+              <li>Pull numeric claims: entity, metric, period, value, citations</li>
+            </ul>
+          </li>
+          <li>
+            <strong>7. Verification</strong>
+            <ul>
+              <li>Numerical, evidence, temporal, calculation, unit checks</li>
+              <li>Claim status: Supported / Contradicted / Unverifiable (+ temporal flags)</li>
+            </ul>
+          </li>
+          <li>
+            <strong>8. Overall verdict</strong>
+            <ul>
+              <li>Claim Support Rate = Supported ÷ all claims × 100</li>
+              <li>Report verdict: Verified / Verified with warnings / Not reliable / Insufficient evidence</li>
+            </ul>
+          </li>
+        </ol>
+        <p class="mid1-pipeline-report__note">Full write-up: <code>finsight_mid1part/PIPELINE_STAGES.md</code></p>
+      </details>
+
+      <section id="mid1-metrics-landing" class="mid1-metrics" aria-label="Python financial metrics" hidden>
+        <div class="mid1-metrics__head">
+          <h3 class="mid1-metrics__title">Python metrics</h3>
+          <p class="mid1-metrics__note">Computed in Python from cleaned facts for the selected period (LLM does not calculate these).</p>
+        </div>
+        <div id="mid1-metrics-landing-grid" class="mid1-metrics__grid"></div>
+      </section>
+
+      <div class="workspace-card__foot">
+        <button id="mid1-generate" class="btn btn--primary" disabled>Generate report</button>
+        <span id="mid1-mode" class="mode-badge" hidden></span>
+        <span id="mid1-ready" class="ready-line"></span>
+      </div>
+    </section>
+  </div>
+</section>
+
+<section id="mid1-results" class="results" hidden>
+  <header class="results__top">
+    <div class="results__brand">
+      <button id="mid1-back" class="btn btn--ghost" type="button"><- Back</button>
+      <div>
+        <h1>FinSight</h1>
+        <p>FYP-1 Mid Evaluation | evidence-linked verification</p>
+      </div>
+    </div>
+    <div class="results__top-right">
+      <nav class="site-nav" aria-label="Project workspaces">
+        <a class="nav-link" href="/">POC</a>
+        <a class="nav-link nav-link--active" href="/mid1">FYP-1 Mid Evaluation</a>
+        <a class="nav-link" href="/mid2">Final Iteration</a>
+      </nav>
+      <span class="pill-badge">FYP-1 Mid Eval</span>
+    </div>
+  </header>
+
+  <ol class="pipeline pipeline--light pipeline--done mid1-pipeline results__pipeline" aria-label="Completed Mid1 pipeline">
+    <li><span>01</span>Data source</li>
+    <li><span>02</span>Clean &amp; align</li>
+    <li><span>03</span>Python metrics</li>
+    <li><span>04</span>Report writer</li>
+    <li><span>05</span>Claim verification</li>
+  </ol>
+
+  <div class="results__meta">
+    <div>
+      <h2 id="mid1-result-company">-</h2>
+      <p id="mid1-result-meta">-</p>
+    </div>
+    <div class="results__meta-actions">
+      <span id="mid1-result-mode" class="mode-badge"></span>
+      <button id="mid1-rerun" class="btn" type="button">Re-run</button>
+    </div>
+  </div>
+
+  <div id="mid1-warnings" class="mid1__warnings" hidden></div>
+
+  <section id="mid1-decision" class="mid1-decision" aria-live="polite" hidden>
+    <span id="mid1-decision-action" class="mid1-decision__action"></span>
+    <div>
+      <h2 id="mid1-decision-headline" class="mid1-decision__headline"></h2>
+      <p id="mid1-decision-detail" class="mid1-decision__detail"></p>
+      <p class="mid1-decision__disclaimer">
+        Decision reflects report verification quality only — not a buy/sell recommendation or financial advice.
+      </p>
+    </div>
+  </section>
+
+  <section id="mid1-metrics-results" class="mid1-metrics mid1-metrics--results panel" aria-label="Python financial metrics">
+    <div class="mid1-metrics__head">
+      <h3 class="mid1-metrics__title">Python metrics</h3>
+      <p class="mid1-metrics__note">Python engine values for the reporting period — used as ground truth for verification.</p>
+    </div>
+    <div id="mid1-metrics-results-grid" class="mid1-metrics__grid"></div>
+  </section>
+
+  <section class="kpi-grid mid1-kpi" aria-label="Trust summary">
+    <article class="kpi-card">
+      <span class="kpi-card__label">Claim support rate</span>
+      <strong id="mid1-trust" class="kpi-card__value">-</strong>
+    </article>
+    <article class="kpi-card">
+      <span class="kpi-card__label">Clean / all supported</span>
+      <strong id="mid1-supported" class="kpi-card__value">0</strong>
+    </article>
+    <article class="kpi-card">
+      <span class="kpi-card__label">Contradicted</span>
+      <strong id="mid1-contradicted" class="kpi-card__value kpi-card__value--bad">0</strong>
+    </article>
+    <article class="kpi-card">
+      <span class="kpi-card__label">Coverage</span>
+      <strong id="mid1-coverage" class="kpi-card__value">0%</strong>
+    </article>
+    <article class="kpi-card">
+      <span class="kpi-card__label">Temporal flags</span>
+      <strong id="mid1-temporal" class="kpi-card__value kpi-card__value--warn">0</strong>
+    </article>
+    <article class="kpi-card">
+      <span class="kpi-card__label">Evidence flags</span>
+      <strong id="mid1-evidence-flags" class="kpi-card__value">0</strong>
+    </article>
+  </section>
+
+  <p class="mid1__score-note">
+    Claim support rate = Supported / all claims checked × 100 (transparent Mid-Eval heuristic, not a
+    validated trust score). Contradicted and Unverifiable claims stay visible in the counts.
+    Temporal / unit / calculation issues are listed per claim. Overall verdict is rule-based in Python.
+  </p>
+
+  <div class="mid1__actions">
+    <button id="mid1-verify" class="btn" disabled>Verify edited report</button>
+    <button id="mid1-inject-number" class="btn" disabled>Inject wrong number</button>
+    <button id="mid1-inject-period" class="btn" disabled>Swap Q3 for annual</button>
+    <span class="mid1__hint">Edit the report text and re-run verification to test claims.</span>
+  </div>
+
+  <section class="mid1__report-grid">
+    <article class="panel">
+      <h2 class="panel__title">Editable report</h2>
+      <textarea id="mid1-report" class="mid1__textarea" rows="13" placeholder="Generate a report to begin."></textarea>
+    </article>
+    <article class="panel">
+      <h2 class="panel__title">Verified report</h2>
+      <div id="mid1-highlighted" class="mid1__highlighted">Generated claims will be highlighted here.</div>
+      <p class="mid1__legend">
+        <span class="legend--supported">Green: supported</span>
+        <span class="legend--contradicted">Red: contradicted / temporal / evidence issue</span>
+        <span class="legend--unknown">Grey: unverifiable</span>
+      </p>
+    </article>
+  </section>
+
+  <section class="panel mid1__claims">
+    <h2 class="panel__title">Claim verification ledger</h2>
+    <div class="mid1__table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Claim</th><th>Metric</th><th>Period</th><th>Verdict</th>
+            <th>Evidence value</th><th>Evidence ID</th><th>Issues</th>
+          </tr>
+        </thead>
+        <tbody id="mid1-claims"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="panel mid1__evidence">
+    <summary class="panel__title">Evidence store (traceable facts)</summary>
+    <div class="mid1__table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Evidence ID</th><th>Metric</th><th>Value</th><th>Unit</th><th>Period</th><th>Source</th>
+          </tr>
+        </thead>
+        <tbody id="mid1-evidence"></tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<div id="mid1-toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="{{ url_for('static', filename='mid1.js') }}"></script>
+</body>
+</html>

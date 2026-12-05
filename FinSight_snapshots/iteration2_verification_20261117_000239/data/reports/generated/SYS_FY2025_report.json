@@ -1,0 +1,246 @@
+{
+  "label": "GENERATED TEST REPORT \u2014 FinSight auditing pipeline",
+  "disclaimer": "This is a generated test report for FinSight's claim-extraction and verification workflow. It is not an official company filing and is not investment advice.",
+  "generation_mode": "template",
+  "generated_at": "2026-11-16T18:15:01.016069+00:00",
+  "company": {
+    "entity": "SYS",
+    "name": "Systems Limited",
+    "exchange": "PSX",
+    "basis": "consolidated"
+  },
+  "periods": [
+    "FY2024",
+    "FY2025"
+  ],
+  "comparison": "FY2025 vs FY2024",
+  "currency": "PKR",
+  "period_kind": "annual",
+  "inputs": {
+    "cleaned": "C:\\Users\\hp\\Music\\finscribe_poc\\FinSight Final iteration\\data\\clean\\SYS_cleaned.json",
+    "metrics": "C:\\Users\\hp\\Music\\finscribe_poc\\FinSight Final iteration\\data\\metrics\\SYS_metrics.json"
+  },
+  "report_text": "GENERATED TEST REPORT \u2014 FinSight auditing pipeline\nThis document is a generated test report for FinSight's claim-extraction and verification workflow. It is not an official company filing and must not be treated as investment advice.\nCompany: Systems Limited (SYS)\nBasis: consolidated\nCurrency: PKR\nPeriods covered: FY2025 compared with FY2024\nGeneration mode: template\n\n\nIn FY2025, Systems Limited (SYS) reported consolidated revenue of PKR 80.4 billion [SYS-FY2025-Revenue], compared with PKR 67.5 billion in FY2024 [SYS-FY2024-Revenue]. Revenue growth in FY2025 versus FY2024 was 19.15% [SYS-FY2025-RevenueGrowth].\n\nProfitability improved on a margin basis in FY2025. Gross profit margin was 27.88% in FY2025 [SYS-FY2025-GrossProfitMargin], compared with 23.95% in FY2024 [SYS-FY2024-GrossProfitMargin]. Net profit margin was 13.73% in FY2025 [SYS-FY2025-NetProfitMargin], compared with 11.06% in FY2024 [SYS-FY2024-NetProfitMargin]. Profit for the year was PKR 11.0 billion in FY2025 [SYS-FY2025-NetIncome], compared with PKR 7.5 billion in FY2024 [SYS-FY2024-NetIncome].\n\nBalance-sheet ratios for FY2025 show a debt-to-equity ratio (total liabilities / total equity) of 0.55x [SYS-FY2025-DebtToEquity], compared with 0.49x in FY2024 [SYS-FY2024-DebtToEquity]. The current ratio was 2.68x in FY2025 [SYS-FY2025-CurrentRatio], compared with 2.51x in FY2024 [SYS-FY2024-CurrentRatio]. All figures above are stated in PKR on a consolidated annual basis; no quarterly figures are mixed into this comparison.\n\nThis report uses only values present in FinSight's cleaned financial dataset and pre-computed metrics files. No additional metrics were calculated here, and no investment recommendation or forward-looking prediction is made.\n",
+  "claims": [
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2025",
+      "value": 80391884594.0,
+      "display": "PKR 80.4 billion",
+      "unit": "PKR",
+      "evidence_id": "SYS-FY2025-Revenue",
+      "source": "AR2025",
+      "pdf_page": 199
+    },
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2024",
+      "value": 67473021160.0,
+      "display": "PKR 67.5 billion",
+      "unit": "PKR",
+      "evidence_id": "SYS-FY2024-Revenue",
+      "source": "AR2025",
+      "pdf_page": 199
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2025",
+      "value": 11040583934.0,
+      "display": "PKR 11.0 billion",
+      "unit": "PKR",
+      "evidence_id": "SYS-FY2025-NetIncome",
+      "source": "AR2025",
+      "pdf_page": 199
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2024",
+      "value": 7460012773.0,
+      "display": "PKR 7.5 billion",
+      "unit": "PKR",
+      "evidence_id": "SYS-FY2024-NetIncome",
+      "source": "AR2025",
+      "pdf_page": 199
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "RevenueGrowth",
+      "period": "FY2025",
+      "value": 19.15,
+      "raw_value": 19.14670962096875,
+      "display": "19.15%",
+      "unit": "percent",
+      "evidence_id": "SYS-FY2025-RevenueGrowth",
+      "input_evidence_ids": [
+        "SYS-FY2025-Revenue",
+        "SYS-FY2024-Revenue"
+      ],
+      "formula": "(FY2025 Revenue - FY2024 Revenue) / FY2024 Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2025",
+      "value": 27.88,
+      "raw_value": 27.875033658151736,
+      "display": "27.88%",
+      "unit": "percent",
+      "evidence_id": "SYS-FY2025-GrossProfitMargin",
+      "input_evidence_ids": [
+        "SYS-FY2025-GrossProfit",
+        "SYS-FY2025-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2024",
+      "value": 23.95,
+      "raw_value": 23.94690652236388,
+      "display": "23.95%",
+      "unit": "percent",
+      "evidence_id": "SYS-FY2024-GrossProfitMargin",
+      "input_evidence_ids": [
+        "SYS-FY2024-GrossProfit",
+        "SYS-FY2024-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2025",
+      "value": 13.73,
+      "raw_value": 13.733455795641353,
+      "display": "13.73%",
+      "unit": "percent",
+      "evidence_id": "SYS-FY2025-NetProfitMargin",
+      "input_evidence_ids": [
+        "SYS-FY2025-NetIncome",
+        "SYS-FY2025-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2024",
+      "value": 11.06,
+      "raw_value": 11.056289824802622,
+      "display": "11.06%",
+      "unit": "percent",
+      "evidence_id": "SYS-FY2024-NetProfitMargin",
+      "input_evidence_ids": [
+        "SYS-FY2024-NetIncome",
+        "SYS-FY2024-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "DebtToEquity",
+      "period": "FY2025",
+      "value": 0.55,
+      "raw_value": 0.5539399342498065,
+      "display": "0.55x",
+      "unit": "ratio",
+      "evidence_id": "SYS-FY2025-DebtToEquity",
+      "input_evidence_ids": [
+        "SYS-FY2025-TotalLiabilities",
+        "SYS-FY2025-TotalEquity"
+      ],
+      "formula": "TotalLiabilities / TotalEquity",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "DebtToEquity",
+      "period": "FY2024",
+      "value": 0.49,
+      "raw_value": 0.48583411664356446,
+      "display": "0.49x",
+      "unit": "ratio",
+      "evidence_id": "SYS-FY2024-DebtToEquity",
+      "input_evidence_ids": [
+        "SYS-FY2024-TotalLiabilities",
+        "SYS-FY2024-TotalEquity"
+      ],
+      "formula": "TotalLiabilities / TotalEquity",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2025",
+      "value": 2.68,
+      "raw_value": 2.679790308000369,
+      "display": "2.68x",
+      "unit": "ratio",
+      "evidence_id": "SYS-FY2025-CurrentRatio",
+      "input_evidence_ids": [
+        "SYS-FY2025-CurrentAssets",
+        "SYS-FY2025-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2024",
+      "value": 2.51,
+      "raw_value": 2.5104525321067945,
+      "display": "2.51x",
+      "unit": "ratio",
+      "evidence_id": "SYS-FY2024-CurrentRatio",
+      "input_evidence_ids": [
+        "SYS-FY2024-CurrentAssets",
+        "SYS-FY2024-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    }
+  ],
+  "evidence_ids": [
+    "SYS-FY2025-Revenue",
+    "SYS-FY2024-Revenue",
+    "SYS-FY2025-NetIncome",
+    "SYS-FY2024-NetIncome",
+    "SYS-FY2025-RevenueGrowth",
+    "SYS-FY2025-GrossProfitMargin",
+    "SYS-FY2025-GrossProfit",
+    "SYS-FY2024-GrossProfitMargin",
+    "SYS-FY2024-GrossProfit",
+    "SYS-FY2025-NetProfitMargin",
+    "SYS-FY2024-NetProfitMargin",
+    "SYS-FY2025-DebtToEquity",
+    "SYS-FY2025-TotalLiabilities",
+    "SYS-FY2025-TotalEquity",
+    "SYS-FY2024-DebtToEquity",
+    "SYS-FY2024-TotalLiabilities",
+    "SYS-FY2024-TotalEquity",
+    "SYS-FY2025-CurrentRatio",
+    "SYS-FY2025-CurrentAssets",
+    "SYS-FY2025-CurrentLiabilities",
+    "SYS-FY2024-CurrentRatio",
+    "SYS-FY2024-CurrentAssets",
+    "SYS-FY2024-CurrentLiabilities"
+  ],
+  "headline_metrics_fy2025": {
+    "RevenueGrowth": 19.15,
+    "GrossProfitMargin": 27.88,
+    "NetProfitMargin": 13.73,
+    "DebtToEquity": 0.55,
+    "CurrentRatio": 2.68
+  }
+}

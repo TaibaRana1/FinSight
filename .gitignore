@@ -1,62 +1,120 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# === Python / Mid-2 / Flask ===
+venv/
+.venv/
+env/
+ENV/
+venv.bak/
+env.bak/
+*.venv/
 
-# dependencies
-node_modules
-/.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
 
-# testing
-/coverage
+# Packaging (root-only — do NOT ignore enterprise/src/lib)
+/build/
+develop-eggs/
+/dist/
+downloads/
+eggs/
+.eggs/
+/lib/
+/lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
 
-# next.js
-/.next/
-/out/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+.ruff_cache/
+.cache/
 
-# production
-/build
-
-# misc
-.DS_Store
-*.pem
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-
-# env files (can opt-in for committing if needed)
-.env*
+.env
+.env.*
 !.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*secret*
+!*secret*.py
+*credentials*.json
+.streamlit/secrets.toml
 
-# Private ledger / DB data (never under public/)
-.data/
-
-# vercel
-.vercel
-
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
-local-*
-.claude
-.z-ai-config
 *.log
-dev.log
-dev.out.log
-test
-prompt
+*.tmp
+*.temp
+*.bak
+*.orig
+*.swp
+*.swo
+*~
 
-server.log
-# Skills directory
-/skills/
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
 
-# Local editor / agent scaffolding (do not publish)
-AGENTS.md
-.claude/
+# === Enterprise (Next.js under enterprise/) ===
+node_modules/
+enterprise/node_modules/
+enterprise/.next/
+enterprise/out/
+enterprise/.pnp
+enterprise/.pnp.*
+enterprise/.yarn/*
+!enterprise/.yarn/patches
+!enterprise/.yarn/plugins
+!enterprise/.yarn/releases
+!enterprise/.yarn/versions
+enterprise/coverage/
+enterprise/.vercel/
+enterprise/.data/
+enterprise/*.tsbuildinfo
+enterprise/next-env.d.ts
+enterprise/local-*
+enterprise/.claude
+enterprise/.z-ai-config
+enterprise/dev.log
+enterprise/dev.out.log
+enterprise/server.log
+enterprise/AGENTS.md
+
+# Keep enterprise/src/lib tracked (negate any accidental lib ignores)
+!enterprise/
+!enterprise/src/
+!enterprise/src/lib/
+!enterprise/src/lib/**
+
+# Private ledger data (root or enterprise)
+.data/

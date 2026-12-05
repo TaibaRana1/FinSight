@@ -1,0 +1,169 @@
+{
+  "ok": true,
+  "generated_at": "2026-11-16T19:47:53.891127+00:00",
+  "source_name": "Systems Limited-Annual Report 2025.pdf",
+  "page_count": 276,
+  "detection": {
+    "company": {
+      "entity": "SYS",
+      "name": "Systems Limited",
+      "exchange": "PSX",
+      "currency": "PKR",
+      "basis": "consolidated",
+      "confidence": "high",
+      "score": 13,
+      "matched_aliases": [
+        "systems\\s+limited"
+      ],
+      "candidates": [
+        {
+          "entity": "SYS",
+          "name": "Systems Limited",
+          "score": 13
+        }
+      ],
+      "reason": "Matched aliases for Systems Limited"
+    },
+    "periods": {
+      "primary_period": "FY2025",
+      "period_kind": "annual",
+      "annual_periods": [
+        "FY2025"
+      ],
+      "quarter_periods": [],
+      "half_year_periods": [],
+      "comparison_candidates": [
+        "FY2025"
+      ],
+      "note": "Annual periods are preferred for verification against FinSight's current official filing evidence store."
+    }
+  },
+  "entity": "SYS",
+  "primary_period": "FY2025",
+  "evidence_store": {
+    "paths": {
+      "cleaned": "C:\\Users\\hp\\Music\\finscribe_poc\\FinSight Final iteration\\data\\clean\\SYS_cleaned.json",
+      "metrics": "C:\\Users\\hp\\Music\\finscribe_poc\\FinSight Final iteration\\data\\metrics\\SYS_metrics.json",
+      "raw": "C:\\Users\\hp\\Music\\finscribe_poc\\FinSight Final iteration\\data\\raw\\SYS\\SYS_annual.json"
+    },
+    "available_periods": [
+      "FY2024",
+      "FY2025"
+    ],
+    "currency": "PKR",
+    "basis": "consolidated"
+  },
+  "claims": [
+    {
+      "metric": "Revenue growth",
+      "metric_key": "RevenueGrowth",
+      "claimed_value": 19.0,
+      "unit": "%",
+      "period": "FY2025",
+      "comparison_period": "FY2024",
+      "evidence_id": null,
+      "entity": "SYS",
+      "sentence": "achieving a revenue growth of 19% and an impressive net profit growth of 48% over",
+      "sentence_index": 551,
+      "span_in_sentence": {
+        "start": 30,
+        "end": 33,
+        "text": "19%"
+      },
+      "extraction_method": "external_regex",
+      "claim_id": "E001"
+    },
+    {
+      "metric": "Revenue growth",
+      "metric_key": "RevenueGrowth",
+      "claimed_value": 48.0,
+      "unit": "%",
+      "period": "FY2025",
+      "comparison_period": "FY2024",
+      "evidence_id": null,
+      "entity": "SYS",
+      "sentence": "achieving a revenue growth of 19% and an impressive net profit growth of 48% over",
+      "sentence_index": 551,
+      "span_in_sentence": {
+        "start": 73,
+        "end": 76,
+        "text": "48%"
+      },
+      "extraction_method": "external_regex",
+      "claim_id": "E002"
+    }
+  ],
+  "verification": {
+    "entity": "SYS",
+    "results": [
+      {
+        "claim_id": "E001",
+        "metric": "Revenue growth",
+        "metric_key": "RevenueGrowth",
+        "claimed_value": 19.0,
+        "verified_value": 19.14670962096875,
+        "unit": "%",
+        "period": "FY2025",
+        "comparison_period": "FY2024",
+        "status": "Supported",
+        "reason": "Claimed 19.0 % agrees with official computed RevenueGrowth 19.14670962 within tolerance 0.5",
+        "evidence_ids": [
+          "SYS-FY2025-RevenueGrowth",
+          "SYS-FY2025-Revenue",
+          "SYS-FY2024-Revenue"
+        ],
+        "source": "computed:AR2025",
+        "pdf_page": 199,
+        "temporal_check": {
+          "passed": true,
+          "claim_period": "FY2025",
+          "evidence_period": "FY2025",
+          "comparison_period": "FY2024",
+          "issues": []
+        },
+        "sentence": "achieving a revenue growth of 19% and an impressive net profit growth of 48% over"
+      },
+      {
+        "claim_id": "E002",
+        "metric": "Revenue growth",
+        "metric_key": "RevenueGrowth",
+        "claimed_value": 48.0,
+        "verified_value": 19.14670962096875,
+        "unit": "%",
+        "period": "FY2025",
+        "comparison_period": "FY2024",
+        "status": "Contradicted",
+        "reason": "Claimed 48.0 % conflicts with official computed RevenueGrowth 19.14670962",
+        "evidence_ids": [
+          "SYS-FY2025-RevenueGrowth",
+          "SYS-FY2025-Revenue",
+          "SYS-FY2024-Revenue"
+        ],
+        "source": "computed:AR2025",
+        "pdf_page": 199,
+        "temporal_check": {
+          "passed": true,
+          "claim_period": "FY2025",
+          "evidence_period": "FY2025",
+          "comparison_period": "FY2024",
+          "issues": []
+        },
+        "sentence": "achieving a revenue growth of 19% and an impressive net profit growth of 48% over"
+      }
+    ],
+    "summary": {
+      "total_claims": 2,
+      "supported": 1,
+      "contradicted": 1,
+      "unverifiable": 0
+    }
+  },
+  "trust_score": 50.0,
+  "text_preview": "1\nANNUAL REPORT 2025\n\n2\nANNUAL REPORT 2025\nThe Content\nCompany Profile\nCompany Information\nBoard Of Directors\nOur Leadership\nChairman\u2019s Message\nCEO\u2019s Message\nDirectors\u2019 Report\nDirectors\u2019 Report Urdu\n04\n06\n09\n13\n14\n15\n38\n04-38\nHuman Capital Division\nHuman Capital Strategic Pillars\nTalent Acquisition & Development\nEmployee Engagement & Branding\nIndustrial & Academia Linkages\nCorporate Social Responsibility\n60\n61\n63\n65\n68\n60-68\nKey Financials & Business Highlights \nGroup Financials at a Glance\nKey Financial Highlights\nKey Ratios\nFinancial Analysis\n69\n71\n72\n73\n69-74\nAbout Systems\nVision Mission\nAbout Us\nTransforming Industries With Ai-Driven Innovation\nOur Success Stories \nOur Partner Ecosystem \nGlobal Recognition And Awards Secured\nOur Offerings\nA Tale of Courage & Success\nOur Global Industires\nCase Studies\nGlobal Footprint\n39\n40\n41\n42\n43\n44\n45\n46\n48\n50\n52\n39-59\n2ANNUAL REPORT 2025\n\n3\nANNUAL REPORT 2025\nSustainability at a Glance \nOverview\nGovernance\nStakeholder Engagement & Materiality\nRisk & Strategic Landscape\nPeople At The Core Of Innovation\nCommitment To Planet\n76\n79\n83\n87\n92\n97\n75-101\nUnconsolidated Financial Statements \nIndependent Auditor\u2019s Report\nStatement of Financial Position\nStatement of Profit or Loss\nStatement of Comprehensive Income\nStatement of Changes in Equity\nStatement of Cash Flows\nNotes to Financial Statements\n133\n136\n137\n138\n139\n140\n142\n132-192\nConsolidated Financial Statements \nIndependent Auditor\u2019s Report\nConsolidated Statement of Financial Position\nConso",
+  "note": "External report claims were extracted without relying on FinSight-generated evidence citations. Verification uses official filing evidence already stored in FinSight (cleaned facts + computed metrics).",
+  "ingest": {
+    "pages_read": 21,
+    "char_count": 49930,
+    "source_path": "..\\data\\reports\\Systems Limited-Annual Report 2025.pdf"
+  }
+}

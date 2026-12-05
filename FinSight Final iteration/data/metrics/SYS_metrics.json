@@ -1,0 +1,518 @@
+{
+  "entity": "SYS",
+  "name": "Systems Limited",
+  "currency": "PKR",
+  "basis": "consolidated",
+  "period_kind": "annual",
+  "comparison": "FY2025 vs FY2024",
+  "metrics_by_period": {
+    "FY2024": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2024",
+        "value": 23.94690652236388,
+        "rounded": 23.95,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "SYS-FY2024-GrossProfit",
+          "SYS-FY2024-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "GrossProfit": 16157701305.0,
+          "Revenue": 67473021160.0
+        },
+        "source_document": "AR2025",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "GrossProfitMargin",
+            "period": "FY2024",
+            "value": 23.766064304389598,
+            "rounded": 23.77,
+            "unit": "percent",
+            "formula": "GrossProfit / Revenue * 100",
+            "inputs": [
+              "SYS-FY2024-GrossProfit",
+              "SYS-FY2024-Revenue"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "input_values": {
+              "GrossProfit": 16035681597.0,
+              "Revenue": 67473021160.0
+            },
+            "source_document": "AR2024",
+            "available": true
+          },
+          "restated": {
+            "metric": "GrossProfitMargin",
+            "period": "FY2024",
+            "value": 23.94690652236388,
+            "rounded": 23.95,
+            "unit": "percent",
+            "formula": "GrossProfit / Revenue * 100",
+            "inputs": [
+              "SYS-FY2024-GrossProfit",
+              "SYS-FY2024-Revenue"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "GrossProfit": 16157701305.0,
+              "Revenue": 67473021160.0
+            },
+            "source_document": "AR2025",
+            "available": true
+          }
+        }
+      },
+      "NetProfitMargin": {
+        "metric": "NetProfitMargin",
+        "period": "FY2024",
+        "value": 11.056289824802622,
+        "rounded": 11.06,
+        "unit": "percent",
+        "formula": "NetIncome / Revenue * 100",
+        "inputs": [
+          "SYS-FY2024-NetIncome",
+          "SYS-FY2024-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2024",
+        "value": 0.48583411664356446,
+        "rounded": 0.49,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "SYS-FY2024-TotalLiabilities",
+          "SYS-FY2024-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "TotalLiabilities": 18816678736.0,
+          "TotalEquity": 38730665656.0
+        },
+        "source_document": "AR2025",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "DebtToEquity",
+            "period": "FY2024",
+            "value": 0.4833406926508622,
+            "rounded": 0.48,
+            "unit": "ratio",
+            "formula": "TotalLiabilities / TotalEquity",
+            "inputs": [
+              "SYS-FY2024-TotalLiabilities",
+              "SYS-FY2024-TotalEquity"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "input_values": {
+              "TotalLiabilities": 18720106765.0,
+              "TotalEquity": 38730665656.0
+            },
+            "source_document": "AR2024",
+            "available": true
+          },
+          "restated": {
+            "metric": "DebtToEquity",
+            "period": "FY2024",
+            "value": 0.48583411664356446,
+            "rounded": 0.49,
+            "unit": "ratio",
+            "formula": "TotalLiabilities / TotalEquity",
+            "inputs": [
+              "SYS-FY2024-TotalLiabilities",
+              "SYS-FY2024-TotalEquity"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "TotalLiabilities": 18816678736.0,
+              "TotalEquity": 38730665656.0
+            },
+            "source_document": "AR2025",
+            "available": true
+          }
+        }
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2024",
+        "value": 2.5104525321067945,
+        "rounded": 2.51,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "SYS-FY2024-CurrentAssets",
+          "SYS-FY2024-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "CurrentAssets": 41456141503.0,
+          "CurrentLiabilities": 16513413806.0
+        },
+        "source_document": "AR2025",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "CurrentRatio",
+            "period": "FY2024",
+            "value": 2.519337759825594,
+            "rounded": 2.52,
+            "unit": "ratio",
+            "formula": "CurrentAssets / CurrentLiabilities",
+            "inputs": [
+              "SYS-FY2024-CurrentAssets",
+              "SYS-FY2024-CurrentLiabilities"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "input_values": {
+              "CurrentAssets": 41359569532.0,
+              "CurrentLiabilities": 16416841835.0
+            },
+            "source_document": "AR2024",
+            "available": true
+          },
+          "restated": {
+            "metric": "CurrentRatio",
+            "period": "FY2024",
+            "value": 2.5104525321067945,
+            "rounded": 2.51,
+            "unit": "ratio",
+            "formula": "CurrentAssets / CurrentLiabilities",
+            "inputs": [
+              "SYS-FY2024-CurrentAssets",
+              "SYS-FY2024-CurrentLiabilities"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "CurrentAssets": 41456141503.0,
+              "CurrentLiabilities": 16513413806.0
+            },
+            "source_document": "AR2025",
+            "available": true
+          }
+        }
+      }
+    },
+    "FY2025": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2025",
+        "value": 27.875033658151736,
+        "rounded": 27.88,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "SYS-FY2025-GrossProfit",
+          "SYS-FY2025-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2025",
+        "available": true
+      },
+      "NetProfitMargin": {
+        "metric": "NetProfitMargin",
+        "period": "FY2025",
+        "value": 13.733455795641353,
+        "rounded": 13.73,
+        "unit": "percent",
+        "formula": "NetIncome / Revenue * 100",
+        "inputs": [
+          "SYS-FY2025-NetIncome",
+          "SYS-FY2025-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2025",
+        "value": 0.5539399342498065,
+        "rounded": 0.55,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "SYS-FY2025-TotalLiabilities",
+          "SYS-FY2025-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2025",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2025",
+        "value": 2.679790308000369,
+        "rounded": 2.68,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "SYS-FY2025-CurrentAssets",
+          "SYS-FY2025-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2025",
+        "available": true
+      },
+      "RevenueGrowth": {
+        "metric": "RevenueGrowth",
+        "period": "FY2025",
+        "value": 19.14670962096875,
+        "rounded": 19.15,
+        "unit": "percent",
+        "formula": "(FY2025 Revenue - FY2024 Revenue) / FY2024 Revenue * 100",
+        "inputs": [
+          "SYS-FY2025-Revenue",
+          "SYS-FY2024-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      }
+    }
+  },
+  "dual_basis_fy2024_ratios": {
+    "original": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2024",
+        "value": 23.766064304389598,
+        "rounded": 23.77,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "SYS-FY2024-GrossProfit",
+          "SYS-FY2024-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "input_values": {
+          "GrossProfit": 16035681597.0,
+          "Revenue": 67473021160.0
+        },
+        "source_document": "AR2024",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2024",
+        "value": 0.4833406926508622,
+        "rounded": 0.48,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "SYS-FY2024-TotalLiabilities",
+          "SYS-FY2024-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "input_values": {
+          "TotalLiabilities": 18720106765.0,
+          "TotalEquity": 38730665656.0
+        },
+        "source_document": "AR2024",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2024",
+        "value": 2.519337759825594,
+        "rounded": 2.52,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "SYS-FY2024-CurrentAssets",
+          "SYS-FY2024-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "input_values": {
+          "CurrentAssets": 41359569532.0,
+          "CurrentLiabilities": 16416841835.0
+        },
+        "source_document": "AR2024",
+        "available": true
+      }
+    },
+    "restated": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2024",
+        "value": 23.94690652236388,
+        "rounded": 23.95,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "SYS-FY2024-GrossProfit",
+          "SYS-FY2024-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "GrossProfit": 16157701305.0,
+          "Revenue": 67473021160.0
+        },
+        "source_document": "AR2025",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2024",
+        "value": 0.48583411664356446,
+        "rounded": 0.49,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "SYS-FY2024-TotalLiabilities",
+          "SYS-FY2024-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "TotalLiabilities": 18816678736.0,
+          "TotalEquity": 38730665656.0
+        },
+        "source_document": "AR2025",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2024",
+        "value": 2.5104525321067945,
+        "rounded": 2.51,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "SYS-FY2024-CurrentAssets",
+          "SYS-FY2024-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "CurrentAssets": 41456141503.0,
+          "CurrentLiabilities": 16513413806.0
+        },
+        "source_document": "AR2025",
+        "available": true
+      }
+    }
+  },
+  "headline_fy2025": {
+    "RevenueGrowth": 19.15,
+    "GrossProfitMargin": 27.88,
+    "NetProfitMargin": 13.73,
+    "DebtToEquity": 0.55,
+    "CurrentRatio": 2.68
+  },
+  "benchmarks": {
+    "all_match": true,
+    "results": [
+      {
+        "period": "FY2025",
+        "metric": "RevenueGrowth",
+        "expected": 19.15,
+        "got": 19.15,
+        "match": true,
+        "tolerance": 0.01
+      },
+      {
+        "period": "FY2025",
+        "metric": "GrossProfitMargin",
+        "expected": 27.88,
+        "got": 27.88,
+        "match": true,
+        "tolerance": 0.01
+      },
+      {
+        "period": "FY2025",
+        "metric": "NetProfitMargin",
+        "expected": 13.73,
+        "got": 13.73,
+        "match": true,
+        "tolerance": 0.01
+      },
+      {
+        "period": "FY2025",
+        "metric": "DebtToEquity",
+        "expected": 0.55,
+        "got": 0.55,
+        "match": true,
+        "tolerance": 0.01
+      },
+      {
+        "period": "FY2025",
+        "metric": "CurrentRatio",
+        "expected": 2.68,
+        "got": 2.68,
+        "match": true,
+        "tolerance": 0.01
+      },
+      {
+        "period": "FY2024",
+        "metric": "GrossProfitMargin",
+        "expected": 23.95,
+        "got": 23.95,
+        "match": true,
+        "tolerance": 0.01
+      },
+      {
+        "period": "FY2024",
+        "metric": "NetProfitMargin",
+        "expected": 11.06,
+        "got": 11.06,
+        "match": true,
+        "tolerance": 0.01
+      },
+      {
+        "period": "FY2024",
+        "metric": "DebtToEquity",
+        "expected": 0.49,
+        "got": 0.49,
+        "match": true,
+        "tolerance": 0.01
+      },
+      {
+        "period": "FY2024",
+        "metric": "CurrentRatio",
+        "expected": 2.51,
+        "got": 2.51,
+        "match": true,
+        "tolerance": 0.01
+      }
+    ]
+  }
+}

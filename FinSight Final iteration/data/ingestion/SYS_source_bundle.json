@@ -1,0 +1,54 @@
+{
+  "entity": "SYS",
+  "generated_at": "2026-12-05T13:57:51.421453+00:00",
+  "statements": [],
+  "quarterly": [],
+  "news": [
+    {
+      "entity": "SYS",
+      "source_type": "news_announcements",
+      "note": "Placeholder registry for company announcements. Replace with real scraped/filing-derived items. Not used as statement evidence.",
+      "items": [
+        {
+          "date": "2026-02-15",
+          "headline": "Systems Limited publishes Annual Report 2025",
+          "period_refs": [
+            "FY2025"
+          ],
+          "url_or_file": "data/reports/Systems Limited-Annual Report 2025.pdf",
+          "summary": "Official annual report release for year ended 31 December 2025.",
+          "needs_review": false
+        }
+      ],
+      "source_file": "SYS_announcements.json"
+    }
+  ],
+  "market": [
+    {
+      "entity": "SYS",
+      "source_type": "market_data",
+      "exchange": "PSX",
+      "currency": "PKR",
+      "note": "Illustrative market metadata container. Populate with real closes from a market feed. Not a substitute for audited statements.",
+      "observations": [],
+      "source_file": "SYS_market.json"
+    }
+  ],
+  "industry": [
+    {
+      "entity": "SYS",
+      "source_type": "industry_reports",
+      "note": "Container for industry/peer context. Empty until curated sources are added.",
+      "items": [],
+      "source_file": "SYS_industry.json"
+    }
+  ],
+  "draft_raw": null,
+  "counts": {
+    "statements": 0,
+    "quarterly": 0,
+    "news": 1,
+    "market": 1,
+    "industry": 1
+  }
+}

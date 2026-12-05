@@ -1,0 +1,698 @@
+[
+ {
+  "id": "AAPL-FY2000-CostOfRevenue",
+  "entity": "AAPL",
+  "metric": "CostOfRevenue",
+  "value": 5817.0,
+  "unit": "USD_millions",
+  "period": "FY2000",
+  "period_end": "2000-09-28",
+  "source": "FinQA dataset:us-gaap/CostOfGoodsAndServicesSold",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": []
+ },
+ {
+  "id": "AAPL-FY2000-GrossMargin",
+  "entity": "AAPL",
+  "metric": "GrossMargin",
+  "value": 27.132656895903796,
+  "unit": "percent",
+  "period": "FY2000",
+  "period_end": "2000-09-28",
+  "source": "computed",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": [
+   "AAPL-FY2000-GrossProfit",
+   "AAPL-FY2000-Revenue"
+  ]
+ },
+ {
+  "id": "AAPL-FY2000-GrossProfit",
+  "entity": "AAPL",
+  "metric": "GrossProfit",
+  "value": 2166.0,
+  "unit": "USD_millions",
+  "period": "FY2000",
+  "period_end": "2000-09-28",
+  "source": "FinQA dataset:us-gaap/GrossProfit",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": []
+ },
+ {
+  "id": "AAPL-FY2000-Revenue",
+  "entity": "AAPL",
+  "metric": "Revenue",
+  "value": 7983.0,
+  "unit": "USD_millions",
+  "period": "FY2000",
+  "period_end": "2000-09-28",
+  "source": "FinQA dataset:us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": []
+ },
+ {
+  "id": "AAPL-FY2001-CostOfRevenue",
+  "entity": "AAPL",
+  "metric": "CostOfRevenue",
+  "value": 4128.0,
+  "unit": "USD_millions",
+  "period": "FY2001",
+  "period_end": "2001-09-28",
+  "source": "FinQA dataset:us-gaap/CostOfGoodsAndServicesSold",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": []
+ },
+ {
+  "id": "AAPL-FY2001-GrossMargin",
+  "entity": "AAPL",
+  "metric": "GrossMargin",
+  "value": 23.02815588290136,
+  "unit": "percent",
+  "period": "FY2001",
+  "period_end": "2001-09-28",
+  "source": "computed",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": [
+   "AAPL-FY2001-GrossProfit",
+   "AAPL-FY2001-Revenue"
+  ]
+ },
+ {
+  "id": "AAPL-FY2001-GrossProfit",
+  "entity": "AAPL",
+  "metric": "GrossProfit",
+  "value": 1235.0,
+  "unit": "USD_millions",
+  "period": "FY2001",
+  "period_end": "2001-09-28",
+  "source": "FinQA dataset:us-gaap/GrossProfit",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": []
+ },
+ {
+  "id": "AAPL-FY2001-Revenue",
+  "entity": "AAPL",
+  "metric": "Revenue",
+  "value": 5363.0,
+  "unit": "USD_millions",
+  "period": "FY2001",
+  "period_end": "2001-09-28",
+  "source": "FinQA dataset:us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": []
+ },
+ {
+  "id": "AAPL-FY2001-RevenueGrowth",
+  "entity": "AAPL",
+  "metric": "RevenueGrowth",
+  "value": -32.81974195164725,
+  "unit": "percent",
+  "period": "FY2001",
+  "period_end": "2001-09-28",
+  "source": "computed",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": [
+   "AAPL-FY2001-Revenue",
+   "AAPL-FY2000-Revenue"
+  ]
+ },
+ {
+  "id": "AAPL-FY2002-CostOfRevenue",
+  "entity": "AAPL",
+  "metric": "CostOfRevenue",
+  "value": 4139.0,
+  "unit": "USD_millions",
+  "period": "FY2002",
+  "period_end": "2002-09-28",
+  "source": "FinQA dataset:us-gaap/CostOfGoodsAndServicesSold",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": []
+ },
+ {
+  "id": "AAPL-FY2002-GrossMargin",
+  "entity": "AAPL",
+  "metric": "GrossMargin",
+  "value": 27.917102055033087,
+  "unit": "percent",
+  "period": "FY2002",
+  "period_end": "2002-09-28",
+  "source": "computed",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": [
+   "AAPL-FY2002-GrossProfit",
+   "AAPL-FY2002-Revenue"
+  ]
+ },
+ {
+  "id": "AAPL-FY2002-GrossProfit",
+  "entity": "AAPL",
+  "metric": "GrossProfit",
+  "value": 1603.0,
+  "unit": "USD_millions",
+  "period": "FY2002",
+  "period_end": "2002-09-28",
+  "source": "FinQA dataset:us-gaap/GrossProfit",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": []
+ },
+ {
+  "id": "AAPL-FY2002-Revenue",
+  "entity": "AAPL",
+  "metric": "Revenue",
+  "value": 5742.0,
+  "unit": "USD_millions",
+  "period": "FY2002",
+  "period_end": "2002-09-28",
+  "source": "FinQA dataset:us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": []
+ },
+ {
+  "id": "AAPL-FY2002-RevenueGrowth",
+  "entity": "AAPL",
+  "metric": "RevenueGrowth",
+  "value": 7.066940145440985,
+  "unit": "percent",
+  "period": "FY2002",
+  "period_end": "2002-09-28",
+  "source": "computed",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": [
+   "AAPL-FY2002-Revenue",
+   "AAPL-FY2001-Revenue"
+  ]
+ },
+ {
+  "id": "AAPL-FY2003-CostOfRevenue",
+  "entity": "AAPL",
+  "metric": "CostOfRevenue",
+  "value": 4499.0,
+  "unit": "USD_millions",
+  "period": "FY2003",
+  "period_end": "2003-09-28",
+  "source": "FinQA dataset:us-gaap/CostOfGoodsAndServicesSold",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": []
+ },
+ {
+  "id": "AAPL-FY2003-GrossMargin",
+  "entity": "AAPL",
+  "metric": "GrossMargin",
+  "value": 27.517319155791846,
+  "unit": "percent",
+  "period": "FY2003",
+  "period_end": "2003-09-28",
+  "source": "computed",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": [
+   "AAPL-FY2003-GrossProfit",
+   "AAPL-FY2003-Revenue"
+  ]
+ },
+ {
+  "id": "AAPL-FY2003-GrossProfit",
+  "entity": "AAPL",
+  "metric": "GrossProfit",
+  "value": 1708.0,
+  "unit": "USD_millions",
+  "period": "FY2003",
+  "period_end": "2003-09-28",
+  "source": "FinQA dataset:us-gaap/GrossProfit",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": []
+ },
+ {
+  "id": "AAPL-FY2003-Revenue",
+  "entity": "AAPL",
+  "metric": "Revenue",
+  "value": 6207.0,
+  "unit": "USD_millions",
+  "period": "FY2003",
+  "period_end": "2003-09-28",
+  "source": "FinQA dataset:us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": []
+ },
+ {
+  "id": "AAPL-FY2003-RevenueGrowth",
+  "entity": "AAPL",
+  "metric": "RevenueGrowth",
+  "value": 8.098223615464995,
+  "unit": "percent",
+  "period": "FY2003",
+  "period_end": "2003-09-28",
+  "source": "computed",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": [
+   "AAPL-FY2003-Revenue",
+   "AAPL-FY2002-Revenue"
+  ]
+ },
+ {
+  "id": "AAPL-FY2004-CostOfRevenue",
+  "entity": "AAPL",
+  "metric": "CostOfRevenue",
+  "value": 6020.0,
+  "unit": "USD_millions",
+  "period": "FY2004",
+  "period_end": "2004-09-28",
+  "source": "FinQA dataset:us-gaap/CostOfGoodsAndServicesSold",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": []
+ },
+ {
+  "id": "AAPL-FY2004-GrossMargin",
+  "entity": "AAPL",
+  "metric": "GrossMargin",
+  "value": 27.28590409469743,
+  "unit": "percent",
+  "period": "FY2004",
+  "period_end": "2004-09-28",
+  "source": "computed",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": [
+   "AAPL-FY2004-GrossProfit",
+   "AAPL-FY2004-Revenue"
+  ]
+ },
+ {
+  "id": "AAPL-FY2004-GrossProfit",
+  "entity": "AAPL",
+  "metric": "GrossProfit",
+  "value": 2259.0,
+  "unit": "USD_millions",
+  "period": "FY2004",
+  "period_end": "2004-09-28",
+  "source": "FinQA dataset:us-gaap/GrossProfit",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": []
+ },
+ {
+  "id": "AAPL-FY2004-Revenue",
+  "entity": "AAPL",
+  "metric": "Revenue",
+  "value": 8279.0,
+  "unit": "USD_millions",
+  "period": "FY2004",
+  "period_end": "2004-09-28",
+  "source": "FinQA dataset:us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": []
+ },
+ {
+  "id": "AAPL-FY2004-RevenueGrowth",
+  "entity": "AAPL",
+  "metric": "RevenueGrowth",
+  "value": 33.38166586112454,
+  "unit": "percent",
+  "period": "FY2004",
+  "period_end": "2004-09-28",
+  "source": "computed",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": [
+   "AAPL-FY2004-Revenue",
+   "AAPL-FY2003-Revenue"
+  ]
+ },
+ {
+  "id": "AAPL-FY2005-CostOfRevenue",
+  "entity": "AAPL",
+  "metric": "CostOfRevenue",
+  "value": 9888.0,
+  "unit": "USD_millions",
+  "period": "FY2005",
+  "period_end": "2005-09-28",
+  "source": "FinQA dataset:us-gaap/CostOfGoodsAndServicesSold",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": []
+ },
+ {
+  "id": "AAPL-FY2005-GrossMargin",
+  "entity": "AAPL",
+  "metric": "GrossMargin",
+  "value": 29.021606489124974,
+  "unit": "percent",
+  "period": "FY2005",
+  "period_end": "2005-09-28",
+  "source": "computed",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": [
+   "AAPL-FY2005-GrossProfit",
+   "AAPL-FY2005-Revenue"
+  ]
+ },
+ {
+  "id": "AAPL-FY2005-GrossProfit",
+  "entity": "AAPL",
+  "metric": "GrossProfit",
+  "value": 4043.0,
+  "unit": "USD_millions",
+  "period": "FY2005",
+  "period_end": "2005-09-28",
+  "source": "FinQA dataset:us-gaap/GrossProfit",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": []
+ },
+ {
+  "id": "AAPL-FY2005-Revenue",
+  "entity": "AAPL",
+  "metric": "Revenue",
+  "value": 13931.0,
+  "unit": "USD_millions",
+  "period": "FY2005",
+  "period_end": "2005-09-28",
+  "source": "FinQA dataset:us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": []
+ },
+ {
+  "id": "AAPL-FY2005-RevenueGrowth",
+  "entity": "AAPL",
+  "metric": "RevenueGrowth",
+  "value": 68.26911462737046,
+  "unit": "percent",
+  "period": "FY2005",
+  "period_end": "2005-09-28",
+  "source": "computed",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": [
+   "AAPL-FY2005-Revenue",
+   "AAPL-FY2004-Revenue"
+  ]
+ },
+ {
+  "id": "AAPL-FY2006-CostOfRevenue",
+  "entity": "AAPL",
+  "metric": "CostOfRevenue",
+  "value": 13717.0,
+  "unit": "USD_millions",
+  "period": "FY2006",
+  "period_end": "2006-09-28",
+  "source": "FinQA dataset:us-gaap/CostOfGoodsAndServicesSold",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": []
+ },
+ {
+  "id": "AAPL-FY2006-GrossMargin",
+  "entity": "AAPL",
+  "metric": "GrossMargin",
+  "value": 28.982655966865128,
+  "unit": "percent",
+  "period": "FY2006",
+  "period_end": "2006-09-28",
+  "source": "computed",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": [
+   "AAPL-FY2006-GrossProfit",
+   "AAPL-FY2006-Revenue"
+  ]
+ },
+ {
+  "id": "AAPL-FY2006-GrossProfit",
+  "entity": "AAPL",
+  "metric": "GrossProfit",
+  "value": 5598.0,
+  "unit": "USD_millions",
+  "period": "FY2006",
+  "period_end": "2006-09-28",
+  "source": "FinQA dataset:us-gaap/GrossProfit",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": []
+ },
+ {
+  "id": "AAPL-FY2006-Revenue",
+  "entity": "AAPL",
+  "metric": "Revenue",
+  "value": 19315.0,
+  "unit": "USD_millions",
+  "period": "FY2006",
+  "period_end": "2006-09-28",
+  "source": "FinQA dataset:us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": []
+ },
+ {
+  "id": "AAPL-FY2006-RevenueGrowth",
+  "entity": "AAPL",
+  "metric": "RevenueGrowth",
+  "value": 38.647620414902015,
+  "unit": "percent",
+  "period": "FY2006",
+  "period_end": "2006-09-28",
+  "source": "computed",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": [
+   "AAPL-FY2006-Revenue",
+   "AAPL-FY2005-Revenue"
+  ]
+ },
+ {
+  "id": "AAPL-FY2007-CostOfRevenue",
+  "entity": "AAPL",
+  "metric": "CostOfRevenue",
+  "value": 15852.0,
+  "unit": "USD_millions",
+  "period": "FY2007",
+  "period_end": "2007-09-28",
+  "source": "FinQA dataset:us-gaap/CostOfGoodsAndServicesSold",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": []
+ },
+ {
+  "id": "AAPL-FY2007-GrossMargin",
+  "entity": "AAPL",
+  "metric": "GrossMargin",
+  "value": 33.96650837290677,
+  "unit": "percent",
+  "period": "FY2007",
+  "period_end": "2007-09-28",
+  "source": "computed",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": [
+   "AAPL-FY2007-GrossProfit",
+   "AAPL-FY2007-Revenue"
+  ]
+ },
+ {
+  "id": "AAPL-FY2007-GrossProfit",
+  "entity": "AAPL",
+  "metric": "GrossProfit",
+  "value": 8154.0,
+  "unit": "USD_millions",
+  "period": "FY2007",
+  "period_end": "2007-09-28",
+  "source": "FinQA dataset:us-gaap/GrossProfit",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": []
+ },
+ {
+  "id": "AAPL-FY2007-Revenue",
+  "entity": "AAPL",
+  "metric": "Revenue",
+  "value": 24006.0,
+  "unit": "USD_millions",
+  "period": "FY2007",
+  "period_end": "2007-09-28",
+  "source": "FinQA dataset:us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": []
+ },
+ {
+  "id": "AAPL-FY2007-RevenueGrowth",
+  "entity": "AAPL",
+  "metric": "RevenueGrowth",
+  "value": 24.286823712140823,
+  "unit": "percent",
+  "period": "FY2007",
+  "period_end": "2007-09-28",
+  "source": "computed",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": [
+   "AAPL-FY2007-Revenue",
+   "AAPL-FY2006-Revenue"
+  ]
+ },
+ {
+  "id": "AAPL-FY2010-CostOfRevenue",
+  "entity": "AAPL",
+  "metric": "CostOfRevenue",
+  "value": 39541.0,
+  "unit": "USD_millions",
+  "period": "FY2010",
+  "period_end": "2010-09-28",
+  "source": "FinQA dataset:us-gaap/CostOfGoodsAndServicesSold",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": []
+ },
+ {
+  "id": "AAPL-FY2010-GrossMargin",
+  "entity": "AAPL",
+  "metric": "GrossMargin",
+  "value": 39.377539287083174,
+  "unit": "percent",
+  "period": "FY2010",
+  "period_end": "2010-09-28",
+  "source": "computed",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": [
+   "AAPL-FY2010-GrossProfit",
+   "AAPL-FY2010-Revenue"
+  ]
+ },
+ {
+  "id": "AAPL-FY2010-GrossProfit",
+  "entity": "AAPL",
+  "metric": "GrossProfit",
+  "value": 25684.0,
+  "unit": "USD_millions",
+  "period": "FY2010",
+  "period_end": "2010-09-28",
+  "source": "FinQA dataset:us-gaap/GrossProfit",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": []
+ },
+ {
+  "id": "AAPL-FY2010-Revenue",
+  "entity": "AAPL",
+  "metric": "Revenue",
+  "value": 65225.0,
+  "unit": "USD_millions",
+  "period": "FY2010",
+  "period_end": "2010-09-28",
+  "source": "FinQA dataset:us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": []
+ },
+ {
+  "id": "AAPL-FY2011-CostOfRevenue",
+  "entity": "AAPL",
+  "metric": "CostOfRevenue",
+  "value": 64431.0,
+  "unit": "USD_millions",
+  "period": "FY2011",
+  "period_end": "2011-09-28",
+  "source": "FinQA dataset:us-gaap/CostOfGoodsAndServicesSold",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": []
+ },
+ {
+  "id": "AAPL-FY2011-GrossMargin",
+  "entity": "AAPL",
+  "metric": "GrossMargin",
+  "value": 40.478895878945764,
+  "unit": "percent",
+  "period": "FY2011",
+  "period_end": "2011-09-28",
+  "source": "computed",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": [
+   "AAPL-FY2011-GrossProfit",
+   "AAPL-FY2011-Revenue"
+  ]
+ },
+ {
+  "id": "AAPL-FY2011-GrossProfit",
+  "entity": "AAPL",
+  "metric": "GrossProfit",
+  "value": 43818.0,
+  "unit": "USD_millions",
+  "period": "FY2011",
+  "period_end": "2011-09-28",
+  "source": "FinQA dataset:us-gaap/GrossProfit",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": []
+ },
+ {
+  "id": "AAPL-FY2011-Revenue",
+  "entity": "AAPL",
+  "metric": "Revenue",
+  "value": 108249.0,
+  "unit": "USD_millions",
+  "period": "FY2011",
+  "period_end": "2011-09-28",
+  "source": "FinQA dataset:us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": []
+ },
+ {
+  "id": "AAPL-FY2011-RevenueGrowth",
+  "entity": "AAPL",
+  "metric": "RevenueGrowth",
+  "value": 65.96243771559985,
+  "unit": "percent",
+  "period": "FY2011",
+  "period_end": "2011-09-28",
+  "source": "computed",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": [
+   "AAPL-FY2011-Revenue",
+   "AAPL-FY2010-Revenue"
+  ]
+ },
+ {
+  "id": "AAPL-FY2012-CostOfRevenue",
+  "entity": "AAPL",
+  "metric": "CostOfRevenue",
+  "value": 87846.0,
+  "unit": "USD_millions",
+  "period": "FY2012",
+  "period_end": "2012-09-28",
+  "source": "FinQA dataset:us-gaap/CostOfGoodsAndServicesSold",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": []
+ },
+ {
+  "id": "AAPL-FY2012-GrossMargin",
+  "entity": "AAPL",
+  "metric": "GrossMargin",
+  "value": 43.87123980882766,
+  "unit": "percent",
+  "period": "FY2012",
+  "period_end": "2012-09-28",
+  "source": "computed",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": [
+   "AAPL-FY2012-GrossProfit",
+   "AAPL-FY2012-Revenue"
+  ]
+ },
+ {
+  "id": "AAPL-FY2012-GrossProfit",
+  "entity": "AAPL",
+  "metric": "GrossProfit",
+  "value": 68662.0,
+  "unit": "USD_millions",
+  "period": "FY2012",
+  "period_end": "2012-09-28",
+  "source": "FinQA dataset:us-gaap/GrossProfit",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": []
+ },
+ {
+  "id": "AAPL-FY2012-Revenue",
+  "entity": "AAPL",
+  "metric": "Revenue",
+  "value": 156508.0,
+  "unit": "USD_millions",
+  "period": "FY2012",
+  "period_end": "2012-09-28",
+  "source": "FinQA dataset:us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": []
+ },
+ {
+  "id": "AAPL-FY2012-RevenueGrowth",
+  "entity": "AAPL",
+  "metric": "RevenueGrowth",
+  "value": 44.58147419375699,
+  "unit": "percent",
+  "period": "FY2012",
+  "period_end": "2012-09-28",
+  "source": "computed",
+  "retrieved_at": "2026-11-16T20:14:15.564288Z",
+  "inputs": [
+   "AAPL-FY2012-Revenue",
+   "AAPL-FY2011-Revenue"
+  ]
+ }
+]
