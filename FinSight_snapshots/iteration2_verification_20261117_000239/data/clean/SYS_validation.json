@@ -1,0 +1,116 @@
+{
+  "entity": "SYS",
+  "passed": true,
+  "error_count": 0,
+  "warning_count": 0,
+  "info_count": 3,
+  "errors": [],
+  "warnings": [],
+  "infos": [
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2025: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2025"
+    },
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2024: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2024"
+    },
+    {
+      "level": "info",
+      "code": "restatement_note_preserved",
+      "message": "FY2024 restatement cross-check metadata preserved from source dataset",
+      "decision": "Use AR2025 restated FY2024 figures as the working dataset for Data Processing.",
+      "differences": [
+        "CostOfRevenue",
+        "GrossProfit",
+        "CurrentAssets",
+        "CurrentLiabilities",
+        "TotalLiabilities"
+      ]
+    }
+  ],
+  "restatement_metadata": {
+    "source": "AR2024",
+    "sofp_pdf_page": 180,
+    "sofp_printed_page": 179,
+    "pl_pdf_page": 181,
+    "pl_printed_page": 180,
+    "matches": {
+      "Revenue": {
+        "ar2024_original": 67473021160,
+        "ar2025_restated": 67473021160,
+        "status": "match"
+      },
+      "NetIncome": {
+        "ar2024_original": 7460012773,
+        "ar2025_restated": 7460012773,
+        "status": "match"
+      },
+      "TotalEquity": {
+        "ar2024_original": 38730665656,
+        "ar2025_restated": 38730665656,
+        "status": "match"
+      },
+      "NonCurrentLiabilities": {
+        "ar2024_original": 2303264930,
+        "ar2025_restated": 2303264930,
+        "status": "match"
+      }
+    },
+    "differences": {
+      "CostOfRevenue": {
+        "ar2024_original": 51437339563,
+        "ar2025_restated": 51315319855,
+        "delta": -122019708,
+        "status": "restated_in_AR2025"
+      },
+      "GrossProfit": {
+        "ar2024_original": 16035681597,
+        "ar2025_restated": 16157701305,
+        "delta": 122019708,
+        "status": "restated_in_AR2025"
+      },
+      "CurrentAssets": {
+        "ar2024_original": 41359569532,
+        "ar2025_restated": 41456141503,
+        "delta": 96571971,
+        "status": "restated_in_AR2025"
+      },
+      "CurrentLiabilities": {
+        "ar2024_original": 16416841835,
+        "ar2025_restated": 16513413806,
+        "delta": 96571971,
+        "status": "restated_in_AR2025"
+      },
+      "TotalLiabilities": {
+        "ar2024_original": 18720106765,
+        "ar2025_restated": 18816678736,
+        "delta": 96571971,
+        "status": "restated_in_AR2025"
+      }
+    },
+    "decision": "Use AR2025 restated FY2024 figures as the working dataset for Data Processing."
+  },
+  "summary": {
+    "periods_checked": [
+      "FY2024",
+      "FY2025"
+    ],
+    "fields_checked": [
+      "Revenue",
+      "CostOfRevenue",
+      "GrossProfit",
+      "NetIncome",
+      "CurrentAssets",
+      "CurrentLiabilities",
+      "TotalLiabilities",
+      "TotalEquity"
+    ],
+    "currency": "PKR",
+    "basis": "consolidated"
+  }
+}

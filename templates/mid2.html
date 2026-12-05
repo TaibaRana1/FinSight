@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinSight - Final Iteration (Systems Limited)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='mid1.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='mid2.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='mid2_report.css') }}">
+</head>
+<body>
+
+<section id="mid2-landing" class="landing mid2-landing">
+  <header class="hero mid2-hero">
+    <div class="hero__top">
+      <div>
+        <p class="hero__eyebrow">Systems Limited · PKR · annual</p>
+        <h1 class="hero__mark">FinSight</h1>
+      </div>
+      <nav class="site-nav" aria-label="Project workspaces">
+        <a class="nav-link nav-link--on-dark" href="/">POC</a>
+        <a class="nav-link nav-link--on-dark" href="/mid1">FYP-1 Mid Evaluation</a>
+        <a class="nav-link nav-link--on-dark nav-link--active" href="/mid2">Final Iteration</a>
+      </nav>
+    </div>
+    <p class="hero__pitch">
+      Audit the completed Mid-2 pipeline for Systems Limited: cleaned annual facts,
+      Python metrics, generated report, extracted claims, live error demos, and
+      external PDF verification against official evidence.
+    </p>
+    <ol class="pipeline mid2-pipeline" aria-label="Mid2 auditing pipeline">
+      <li><span>01</span>Cleaned data</li>
+      <li><span>02</span>Python metrics</li>
+      <li><span>03</span>Generated report</li>
+      <li><span>04</span>Claim extraction</li>
+      <li><span>05</span>Verification</li>
+    </ol>
+  </header>
+
+  <div class="workspace-shell">
+    <section class="workspace-card" aria-label="Mid2 Systems Limited audit">
+      <div class="workspace-card__head">
+        <div>
+          <p class="workspace-card__kicker">FinSight Final iteration</p>
+          <h2 class="workspace-card__title">Systems Limited audit</h2>
+        </div>
+        <span id="mid2-ready" class="ready-line">Loading Mid-2 outputs…</span>
+      </div>
+
+      <div class="company-grid mid2-company-grid" role="listbox" aria-label="Companies">
+        <button type="button" class="company-card company-card--selected" role="option" aria-selected="true" disabled>
+          <span class="company-card__ticker">SYS</span>
+          <span>
+            <span class="company-card__name">Systems Limited</span>
+            <span class="company-card__meta">PKR · consolidated · FY2025 vs FY2024</span>
+          </span>
+        </button>
+      </div>
+
+      <p id="mid2-error" class="message message--error" role="alert" hidden></p>
+
+      <nav class="mid2-tabs" aria-label="Mid-2 sections">
+        <button type="button" class="mid2-tabs__btn" data-mid2-tab="dashboard">Dashboard</button>
+        <button type="button" class="mid2-tabs__btn mid2-tabs__btn--active" data-mid2-tab="report">Visual Report</button>
+        <button type="button" class="mid2-tabs__btn" data-mid2-tab="claims">Claim Extraction</button>
+        <button type="button" class="mid2-tabs__btn" data-mid2-tab="evidence">Evidence Lookup</button>
+        <button type="button" class="mid2-tabs__btn" data-mid2-tab="verification">Verification Results</button>
+        <button type="button" class="mid2-tabs__btn" data-mid2-tab="audit">External Report Audit</button>
+      </nav>
+
+      <div id="mid2-tab-dashboard" class="mid2-panel" hidden>
+        <section class="kpi-grid mid1-kpi" aria-label="Mid-2 trust summary">
+          <article class="kpi-card">
+            <span class="kpi-card__label">Trust score</span>
+            <strong id="mid2-trust" class="kpi-card__value">—</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-card__label">Supported</span>
+            <strong id="mid2-supported" class="kpi-card__value">0</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-card__label">Contradicted</span>
+            <strong id="mid2-contradicted" class="kpi-card__value kpi-card__value--bad">0</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-card__label">Unverifiable</span>
+            <strong id="mid2-unverifiable" class="kpi-card__value kpi-card__value--warn">0</strong>
+          </article>
+        </section>
+
+        <section class="mid1-metrics" aria-label="FY2025 headline metrics">
+          <div class="mid1-metrics__head">
+            <h3 class="mid1-metrics__title">FY2025 headline metrics</h3>
+            <p class="mid1-metrics__note">Computed in Python from Systems Limited annual statements (read-only Mid-2 outputs).</p>
+          </div>
+          <div id="mid2-headline-grid" class="mid1-metrics__grid"></div>
+        </section>
+
+        <details class="panel mid2-paths">
+          <summary class="panel__title">Mid-2 output paths</summary>
+          <pre id="mid2-paths" class="mid2-paths__pre"></pre>
+        </details>
+      </div>
+
+      <div id="mid2-tab-report" class="mid2-panel">
+        <div id="visual-report"></div>
+        <p id="mid2-report-meta" class="message">—</p>
+        <details class="panel">
+          <summary class="panel__title">Original text report (evidence IDs highlighted)</summary>
+          <div id="mid2-report-html" class="mid2-report"></div>
+          <p class="mid1__legend">
+            <span class="legend--supported">Green: supported</span>
+            <span class="legend--contradicted">Red: contradicted</span>
+            <span class="legend--unknown">Amber/grey: unverifiable</span>
+          </p>
+        </details>
+        <details class="panel">
+          <summary class="panel__title">Raw report text</summary>
+          <pre id="mid2-report-raw" class="mid2-paths__pre"></pre>
+        </details>
+      </div>
+
+      <div id="mid2-tab-claims" class="mid2-panel" hidden>
+        <section class="panel">
+          <h2 class="panel__title">Extracted claims</h2>
+          <div class="mid1__table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Claim ID</th><th>Metric</th><th>Claimed</th><th>Period</th>
+                  <th>Compare</th><th>Evidence ID</th><th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="mid2-claims"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <div id="mid2-tab-evidence" class="mid2-panel" hidden>
+        <section class="panel">
+          <h2 class="panel__title">Evidence store</h2>
+          <div class="mid1__table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kind</th><th>Evidence ID</th><th>Metric</th><th>Period</th>
+                  <th>Value</th><th>Source</th><th>PDF page</th><th>Formula / inputs</th>
+                </tr>
+              </thead>
+              <tbody id="mid2-evidence"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <div id="mid2-tab-verification" class="mid2-panel" hidden>
+        <section class="panel mid2-demo">
+          <div class="mid2-demo__head">
+            <div>
+              <h2 class="panel__title">Interactive error demo</h2>
+              <p class="mid2-demo__note">
+                Inject a wrong calculation or a period mismatch, then watch the verifier
+                flag it live. Gold Mid-2 files on disk are not overwritten — use Reset to restore.
+              </p>
+            </div>
+            <div class="mid2-demo__actions">
+              <button type="button" id="mid2-inject-numeric" class="btn">Inject wrong number</button>
+              <button type="button" id="mid2-inject-temporal" class="btn">Inject temporal error</button>
+              <button type="button" id="mid2-demo-reset" class="btn btn--ghost">Reset</button>
+            </div>
+          </div>
+          <p id="mid2-demo-note" class="message" hidden></p>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel__title">Verification results</h2>
+          <div class="mid1__table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Claim ID</th><th>Metric</th><th>Period</th><th>Claimed</th>
+                  <th>Verified</th><th>Status</th><th>Temporal</th>
+                  <th>Source</th><th>Evidence IDs</th><th>Reason</th>
+                </tr>
+              </thead>
+              <tbody id="mid2-verification"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <div id="mid2-tab-audit" class="mid2-panel" hidden>
+        <section class="panel mid2-audit">
+          <h2 class="panel__title">External Report Audit</h2>
+          <p class="mid2-demo__note">
+            Upload an external financial PDF. FinSight extracts numeric claims and verifies
+            them against official SYS cleaned facts and Python metrics (no LLM for numbers).
+          </p>
+
+          <div class="mid2-audit__controls">
+            <label class="mid2-field">
+              <span>Entity hint</span>
+              <select id="mid2-audit-entity">
+                <option value="">Auto-detect</option>
+                <option value="SYS">SYS</option>
+              </select>
+            </label>
+            <label class="mid2-field">
+              <span>Period hint</span>
+              <input id="mid2-audit-period" type="text" placeholder="FY2025" autocomplete="off">
+            </label>
+            <label class="mid2-field mid2-field--grow">
+              <span>Sample filing</span>
+              <select id="mid2-audit-sample">
+                <option value="">— optional local sample —</option>
+              </select>
+            </label>
+          </div>
+
+          <div
+            id="mid2-dropzone"
+            class="mid2-dropzone"
+            tabindex="0"
+            role="button"
+            aria-label="Upload PDF dropzone"
+          >
+            <input id="mid2-audit-file" type="file" accept="application/pdf,.pdf" hidden>
+            <p class="mid2-dropzone__title">Drop a PDF here, or click to browse</p>
+            <p id="mid2-dropzone-file" class="mid2-dropzone__file">No file selected</p>
+          </div>
+
+          <div class="mid2-demo__actions">
+            <button type="button" id="mid2-audit-run" class="btn">Audit uploaded PDF</button>
+            <button type="button" id="mid2-audit-sample-run" class="btn btn--ghost">Audit sample</button>
+            <button type="button" id="mid2-audit-demo" class="btn btn--ghost">Audit demo narrative</button>
+          </div>
+          <p id="mid2-audit-status" class="message">Choose a PDF, sample filing, or demo narrative.</p>
+        </section>
+
+        <section class="kpi-grid mid1-kpi" aria-label="External audit summary" id="mid2-audit-kpis" hidden>
+          <article class="kpi-card">
+            <span class="kpi-card__label">Company</span>
+            <strong id="mid2-audit-company" class="kpi-card__value">—</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-card__label">Period</span>
+            <strong id="mid2-audit-period-out" class="kpi-card__value">—</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-card__label">Trust score</span>
+            <strong id="mid2-audit-trust" class="kpi-card__value">—</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-card__label">Supported</span>
+            <strong id="mid2-audit-supported" class="kpi-card__value">0</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-card__label">Contradicted</span>
+            <strong id="mid2-audit-contradicted" class="kpi-card__value kpi-card__value--bad">0</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-card__label">Unverifiable</span>
+            <strong id="mid2-audit-unverifiable" class="kpi-card__value kpi-card__value--warn">0</strong>
+          </article>
+        </section>
+
+        <section class="panel" id="mid2-audit-results-panel" hidden>
+          <h2 class="panel__title">Audit verdict table</h2>
+          <div class="mid1__table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Claim ID</th><th>Metric</th><th>Period</th><th>Claimed</th>
+                  <th>Verified</th><th>Status</th><th>Temporal</th>
+                  <th>Evidence IDs</th><th>Reason</th>
+                </tr>
+              </thead>
+              <tbody id="mid2-audit-results"></tbody>
+            </table>
+          </div>
+          <p id="mid2-audit-saved" class="message" hidden></p>
+        </section>
+      </div>
+    </section>
+  </div>
+</section>
+<div id="mid2-toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="{{ url_for('static', filename='mid2_report.js') }}"></script>
+<script src="{{ url_for('static', filename='mid2.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+{
+  "entity": "SYS",
+  "source_report": "C:\\Users\\hp\\Music\\finscribe_poc\\FinSight Final iteration\\data\\reports\\generated\\SYS_FY2025_report.txt",
+  "extraction_method": "regex",
+  "claim_count": 13,
+  "claims": [
+    {
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 80.4,
+      "unit": "PKR_billion",
+      "display_unit": "PKR billion",
+      "period": "FY2025",
+      "comparison_period": "FY2024",
+      "evidence_id": "SYS-FY2025-Revenue",
+      "sentence": "In FY2025, Systems Limited (SYS) reported consolidated revenue of PKR 80.4 billion [SYS-FY2025-Revenue], compared with PKR 67.5 billion in FY2024 [SYS-FY2024-Revenue].",
+      "sentence_index": 8,
+      "span_in_sentence": {
+        "start": 66,
+        "end": 103,
+        "text": "PKR 80.4 billion [SYS-FY2025-Revenue]"
+      },
+      "claim_id": "C001"
+    },
+    {
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 67.5,
+      "unit": "PKR_billion",
+      "display_unit": "PKR billion",
+      "period": "FY2024",
+      "comparison_period": null,
+      "evidence_id": "SYS-FY2024-Revenue",
+      "sentence": "In FY2025, Systems Limited (SYS) reported consolidated revenue of PKR 80.4 billion [SYS-FY2025-Revenue], compared with PKR 67.5 billion in FY2024 [SYS-FY2024-Revenue].",
+      "sentence_index": 8,
+      "span_in_sentence": {
+        "start": 119,
+        "end": 166,
+        "text": "PKR 67.5 billion in FY2024 [SYS-FY2024-Revenue]"
+      },
+      "claim_id": "C002"
+    },
+    {
+      "metric": "Revenue growth",
+      "metric_key": "RevenueGrowth",
+      "claimed_value": 19.15,
+      "unit": "%",
+      "display_unit": "%",
+      "period": "FY2025",
+      "comparison_period": "FY2024",
+      "evidence_id": "SYS-FY2025-RevenueGrowth",
+      "sentence": "Revenue growth in FY2025 versus FY2024 was 19.15% [SYS-FY2025-RevenueGrowth].",
+      "sentence_index": 9,
+      "span_in_sentence": {
+        "start": 43,
+        "end": 76,
+        "text": "19.15% [SYS-FY2025-RevenueGrowth]"
+      },
+      "claim_id": "C003"
+    },
+    {
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 27.88,
+      "unit": "%",
+      "display_unit": "%",
+      "period": "FY2025",
+      "comparison_period": "FY2024",
+      "evidence_id": "SYS-FY2025-GrossProfitMargin",
+      "sentence": "Gross profit margin was 27.88% in FY2025 [SYS-FY2025-GrossProfitMargin], compared with 23.95% in FY2024 [SYS-FY2024-GrossProfitMargin].",
+      "sentence_index": 11,
+      "span_in_sentence": {
+        "start": 24,
+        "end": 71,
+        "text": "27.88% in FY2025 [SYS-FY2025-GrossProfitMargin]"
+      },
+      "claim_id": "C004"
+    },
+    {
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 23.95,
+      "unit": "%",
+      "display_unit": "%",
+      "period": "FY2024",
+      "comparison_period": null,
+      "evidence_id": "SYS-FY2024-GrossProfitMargin",
+      "sentence": "Gross profit margin was 27.88% in FY2025 [SYS-FY2025-GrossProfitMargin], compared with 23.95% in FY2024 [SYS-FY2024-GrossProfitMargin].",
+      "sentence_index": 11,
+      "span_in_sentence": {
+        "start": 87,
+        "end": 134,
+        "text": "23.95% in FY2024 [SYS-FY2024-GrossProfitMargin]"
+      },
+      "claim_id": "C005"
+    },
+    {
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 13.73,
+      "unit": "%",
+      "display_unit": "%",
+      "period": "FY2025",
+      "comparison_period": "FY2024",
+      "evidence_id": "SYS-FY2025-NetProfitMargin",
+      "sentence": "Net profit margin was 13.73% in FY2025 [SYS-FY2025-NetProfitMargin], compared with 11.06% in FY2024 [SYS-FY2024-NetProfitMargin].",
+      "sentence_index": 12,
+      "span_in_sentence": {
+        "start": 22,
+        "end": 67,
+        "text": "13.73% in FY2025 [SYS-FY2025-NetProfitMargin]"
+      },
+      "claim_id": "C006"
+    },
+    {
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 11.06,
+      "unit": "%",
+      "display_unit": "%",
+      "period": "FY2024",
+      "comparison_period": null,
+      "evidence_id": "SYS-FY2024-NetProfitMargin",
+      "sentence": "Net profit margin was 13.73% in FY2025 [SYS-FY2025-NetProfitMargin], compared with 11.06% in FY2024 [SYS-FY2024-NetProfitMargin].",
+      "sentence_index": 12,
+      "span_in_sentence": {
+        "start": 83,
+        "end": 128,
+        "text": "11.06% in FY2024 [SYS-FY2024-NetProfitMargin]"
+      },
+      "claim_id": "C007"
+    },
+    {
+      "metric": "Net income",
+      "metric_key": "NetIncome",
+      "claimed_value": 11.0,
+      "unit": "PKR_billion",
+      "display_unit": "PKR billion",
+      "period": "FY2025",
+      "comparison_period": "FY2024",
+      "evidence_id": "SYS-FY2025-NetIncome",
+      "sentence": "Profit for the year was PKR 11.0 billion in FY2025 [SYS-FY2025-NetIncome], compared with PKR 7.5 billion in FY2024 [SYS-FY2024-NetIncome].",
+      "sentence_index": 13,
+      "span_in_sentence": {
+        "start": 24,
+        "end": 73,
+        "text": "PKR 11.0 billion in FY2025 [SYS-FY2025-NetIncome]"
+      },
+      "claim_id": "C008"
+    },
+    {
+      "metric": "Net income",
+      "metric_key": "NetIncome",
+      "claimed_value": 7.5,
+      "unit": "PKR_billion",
+      "display_unit": "PKR billion",
+      "period": "FY2024",
+      "comparison_period": null,
+      "evidence_id": "SYS-FY2024-NetIncome",
+      "sentence": "Profit for the year was PKR 11.0 billion in FY2025 [SYS-FY2025-NetIncome], compared with PKR 7.5 billion in FY2024 [SYS-FY2024-NetIncome].",
+      "sentence_index": 13,
+      "span_in_sentence": {
+        "start": 89,
+        "end": 137,
+        "text": "PKR 7.5 billion in FY2024 [SYS-FY2024-NetIncome]"
+      },
+      "claim_id": "C009"
+    },
+    {
+      "metric": "Debt-to-equity",
+      "metric_key": "DebtToEquity",
+      "claimed_value": 0.55,
+      "unit": "x",
+      "display_unit": "x",
+      "period": "FY2025",
+      "comparison_period": "FY2024",
+      "evidence_id": "SYS-FY2025-DebtToEquity",
+      "sentence": "Balance-sheet ratios for FY2025 show a debt-to-equity ratio (total liabilities / total equity) of 0.55x [SYS-FY2025-DebtToEquity], compared with 0.49x in FY2024 [SYS-FY2024-DebtToEquity].",
+      "sentence_index": 14,
+      "span_in_sentence": {
+        "start": 98,
+        "end": 129,
+        "text": "0.55x [SYS-FY2025-DebtToEquity]"
+      },
+      "claim_id": "C010"
+    },
+    {
+      "metric": "Debt-to-equity",
+      "metric_key": "DebtToEquity",
+      "claimed_value": 0.49,
+      "unit": "x",
+      "display_unit": "x",
+      "period": "FY2024",
+      "comparison_period": null,
+      "evidence_id": "SYS-FY2024-DebtToEquity",
+      "sentence": "Balance-sheet ratios for FY2025 show a debt-to-equity ratio (total liabilities / total equity) of 0.55x [SYS-FY2025-DebtToEquity], compared with 0.49x in FY2024 [SYS-FY2024-DebtToEquity].",
+      "sentence_index": 14,
+      "span_in_sentence": {
+        "start": 145,
+        "end": 186,
+        "text": "0.49x in FY2024 [SYS-FY2024-DebtToEquity]"
+      },
+      "claim_id": "C011"
+    },
+    {
+      "metric": "Current ratio",
+      "metric_key": "CurrentRatio",
+      "claimed_value": 2.68,
+      "unit": "x",
+      "display_unit": "x",
+      "period": "FY2025",
+      "comparison_period": "FY2024",
+      "evidence_id": "SYS-FY2025-CurrentRatio",
+      "sentence": "The current ratio was 2.68x in FY2025 [SYS-FY2025-CurrentRatio], compared with 2.51x in FY2024 [SYS-FY2024-CurrentRatio].",
+      "sentence_index": 15,
+      "span_in_sentence": {
+        "start": 22,
+        "end": 63,
+        "text": "2.68x in FY2025 [SYS-FY2025-CurrentRatio]"
+      },
+      "claim_id": "C012"
+    },
+    {
+      "metric": "Current ratio",
+      "metric_key": "CurrentRatio",
+      "claimed_value": 2.51,
+      "unit": "x",
+      "display_unit": "x",
+      "period": "FY2024",
+      "comparison_period": null,
+      "evidence_id": "SYS-FY2024-CurrentRatio",
+      "sentence": "The current ratio was 2.68x in FY2025 [SYS-FY2025-CurrentRatio], compared with 2.51x in FY2024 [SYS-FY2024-CurrentRatio].",
+      "sentence_index": 15,
+      "span_in_sentence": {
+        "start": 79,
+        "end": 120,
+        "text": "2.51x in FY2024 [SYS-FY2024-CurrentRatio]"
+      },
+      "claim_id": "C013"
+    }
+  ],
+  "note": "Claims are extracted from the generated report only. No calculation or verification is performed in this module."
+}

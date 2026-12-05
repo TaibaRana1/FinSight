@@ -1,0 +1,49 @@
+{
+  "iteration": "iteration2_data_processing_to_verification",
+  "preserved_at_local_label": "2026-11-17",
+  "working_project": "FinSight Final iteration",
+  "snapshot_root": "FinSight_snapshots",
+  "latest_pointer": "FinSight_snapshots/ITERATION2_LATEST.txt",
+  "preserved_datasets": [
+    "data/raw/SYS/SYS_annual.json",
+    "data/reports/*.pdf",
+    "data/clean/SYS_cleaned.json",
+    "data/clean/SYS_validation.json",
+    "data/metrics/SYS_metrics.json",
+    "data/metrics/SYS_pipeline_summary.json",
+    "data/reports/generated/SYS_FY2025_report.txt",
+    "data/reports/generated/SYS_FY2025_report.json",
+    "data/claims/SYS_FY2025_claims.json"
+  ],
+  "verification_outputs": [
+    "data/verification/SYS_FY2025_verification.json",
+    "data/verification/SYS_FY2025_controlled_tests.json"
+  ],
+  "documentation": [
+    "ITERATION2_ARCHITECTURE.md",
+    "PRESERVATION_MANIFEST.json"
+  ],
+  "completed_modules": [
+    "data_processing",
+    "report_generation",
+    "claim_extraction",
+    "initial_verification"
+  ],
+  "live_verification_summary": {
+    "total_claims": 13,
+    "supported": 13,
+    "contradicted": 0,
+    "unverifiable": 0
+  },
+  "controlled_tests_summary": {
+    "total": 7,
+    "passed": 7,
+    "all_passed": true
+  },
+  "notes": [
+    "Original company PDF filings are preserved under data/reports/.",
+    "Generated AI/template report artifacts are under data/reports/generated/.",
+    "Controlled tests use temporary claim copies and do not modify original datasets.",
+    "No Streamlit UI was included in this iteration."
+  ]
+}

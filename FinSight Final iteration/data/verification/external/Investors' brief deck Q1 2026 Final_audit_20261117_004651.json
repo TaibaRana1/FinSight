@@ -1,0 +1,79 @@
+{
+  "ok": true,
+  "generated_at": "2026-11-16T19:46:51.162377+00:00",
+  "source_name": "Investors' brief deck Q1 2026 Final.pdf",
+  "page_count": 31,
+  "detection": {
+    "company": {
+      "entity": "SYS",
+      "name": "Systems Limited",
+      "exchange": "PSX",
+      "currency": "PKR",
+      "basis": "consolidated",
+      "confidence": "high",
+      "score": 4,
+      "matched_aliases": [
+        "systems\\s+limited"
+      ],
+      "candidates": [
+        {
+          "entity": "SYS",
+          "name": "Systems Limited",
+          "score": 4
+        }
+      ],
+      "reason": "Matched aliases for Systems Limited"
+    },
+    "periods": {
+      "primary_period": "FY2025",
+      "period_kind": "annual",
+      "annual_periods": [
+        "FY2023",
+        "FY2025"
+      ],
+      "quarter_periods": [
+        "Q1-2026"
+      ],
+      "half_year_periods": [],
+      "comparison_candidates": [
+        "FY2023",
+        "FY2025"
+      ],
+      "note": "Annual periods are preferred for verification against FinSight's current official filing evidence store."
+    }
+  },
+  "entity": "SYS",
+  "primary_period": "FY2025",
+  "evidence_store": {
+    "paths": {
+      "cleaned": "C:\\Users\\hp\\Music\\finscribe_poc\\FinSight Final iteration\\data\\clean\\SYS_cleaned.json",
+      "metrics": "C:\\Users\\hp\\Music\\finscribe_poc\\FinSight Final iteration\\data\\metrics\\SYS_metrics.json",
+      "raw": "C:\\Users\\hp\\Music\\finscribe_poc\\FinSight Final iteration\\data\\raw\\SYS\\SYS_annual.json"
+    },
+    "available_periods": [
+      "FY2024",
+      "FY2025"
+    ],
+    "currency": "PKR",
+    "basis": "consolidated"
+  },
+  "claims": [],
+  "verification": {
+    "entity": "SYS",
+    "results": [],
+    "summary": {
+      "total_claims": 0,
+      "supported": 0,
+      "contradicted": 0,
+      "unverifiable": 0
+    }
+  },
+  "trust_score": null,
+  "text_preview": "1\nINVESTOR\u2019S\nBRIEFING\nQ1\u2019 2026\nwww.systemsltd.com \nDated: 3rd June 2026\n\n2\n01\nSystems Limited -\nAt a glance\nOpportunities & \nDelivery Model\nKey Stats &\nMarket Overview Financial \nPerformance\nESG\n04 05\n02 03\n06\nQ&A\n\n3\nIntroducing Systems Limited\nSystems Limited is a leading global digital transformation IT \nconsulting and services provider. We pioneer the creation of \ncutting-edge enterprise solutions, shaping our clients' digital \nfootprint for enduring growth and profitability. Our ardor lies in \ntailoring scalable, efficient products and services to surmount \ncustomer challenges. \nCanada\nUSA\nUK\nGermany\nEgypt\nSouth Africa\nKenya\nOman\nPakistan\nMalaysia\nSingapore\nAustralia\nSaudi \nArabia\nUAE\nQatarBahrain\n~$733M\nMarket Capitalization **\n49+\nYears in Business\n~9000\nEmployees Globally\n250+\nGlobal Active Clients\nOur Forte \nPublic Sector\nIndustry Focus \nOur Delivery Hubs\n\u2022 Pakistan \u2022 Egypt\nAI Digital\n Cloud\nOur Major Markets\n\u2022 UAE \u2022 KSA\n\u2022 USA \u2022 Europe\nGlobal Accolades\nOnly Pakistan's IT \ncompany to win five \ntimes in a row And the \nFastest Growing \nCompany in Asia\nMost Outstanding \nCompany\nthree times in a row\nAmong top global \ntechnology partners four \ntimes in a row\nBanking, \nFinancial \nServices\nRetail\n Industrial\nCommunications\n Health\nData\n** As of 31 Mar 2026\n\n4\n4\nKey Stats & \nMarket \nOverview\nQ1\u2019 2026\n\n5\n5\n30.19 \n35.13 36.38 \n49.11 \n13.80 \n2022 2023 2024 2025 Q1 2026\nEBITDA\nUSD \u2018M\n140.25 \n190.79 \n242.35 \n286.04 \n85.78 \n2022 2023 2024 2025 Q1 2026\nRevenue\nUSD \u2018M\n~9000\nEmployees ",
+  "note": "External report claims were extracted without relying on FinSight-generated evidence citations. Verification uses official filing evidence already stored in FinSight (cleaned facts + computed metrics).",
+  "ingest": {
+    "pages_read": 10,
+    "char_count": 5030,
+    "source_path": "..\\data\\reports\\Investors' brief deck Q1 2026 Final.pdf"
+  }
+}

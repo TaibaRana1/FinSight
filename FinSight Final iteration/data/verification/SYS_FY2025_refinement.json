@@ -1,0 +1,118 @@
+{
+  "generated_at": "2026-12-05T13:57:51.509274+00:00",
+  "max_retries": 1,
+  "attempts": [
+    {
+      "attempt": 0,
+      "txt_path": "C:\\Users\\Primero\\Desktop\\dec5letstartfromhere\\FinSight Final iteration\\data\\reports\\generated\\refined\\SYS_FY2025_report_attempt0_20261205T135751Z.txt",
+      "json_path": "C:\\Users\\Primero\\Desktop\\dec5letstartfromhere\\FinSight Final iteration\\data\\reports\\generated\\refined\\SYS_FY2025_report_attempt0_20261205T135751Z.json",
+      "generation_mode": "multi_agent_deterministic",
+      "summary": {
+        "total_claims": 17,
+        "supported": 17,
+        "contradicted": 0,
+        "unverifiable": 0,
+        "temporal_flags": 0,
+        "logical_issues": 0
+      },
+      "feedback_in": null,
+      "logical_issues": [],
+      "qualitative_unverifiable": 2,
+      "generation_summary": {
+        "total_claims": 17,
+        "supported": 17,
+        "contradicted": 0,
+        "unverifiable": 0,
+        "temporal_flags": 0,
+        "logical_issues": 0
+      },
+      "independent_summary": {
+        "total_claims": 17,
+        "supported": 17,
+        "contradicted": 0,
+        "unverifiable": 0,
+        "temporal_flags": 0,
+        "logical_issues": 0
+      }
+    },
+    {
+      "attempt": 1,
+      "txt_path": "C:\\Users\\Primero\\Desktop\\dec5letstartfromhere\\FinSight Final iteration\\data\\reports\\generated\\refined\\SYS_FY2025_report_attempt1_20261205T135751Z.txt",
+      "json_path": "C:\\Users\\Primero\\Desktop\\dec5letstartfromhere\\FinSight Final iteration\\data\\reports\\generated\\refined\\SYS_FY2025_report_attempt1_20261205T135751Z.json",
+      "generation_mode": "multi_agent_deterministic",
+      "summary": {
+        "total_claims": 17,
+        "supported": 17,
+        "contradicted": 0,
+        "unverifiable": 0,
+        "temporal_flags": 0,
+        "logical_issues": 0
+      },
+      "feedback_in": [
+        {
+          "claim_id": null,
+          "metric": "CostOfRevenue",
+          "metric_key": "CostOfRevenue",
+          "status": "Unverifiable",
+          "reason": "Cross-source restatement difference for FY2024 CostOfRevenue: generation=51315319855.0 reference=51437339563.0.",
+          "evidence_ids": [],
+          "period": "FY2024"
+        },
+        {
+          "claim_id": null,
+          "metric": "GrossProfit",
+          "metric_key": "GrossProfit",
+          "status": "Unverifiable",
+          "reason": "Cross-source restatement difference for FY2024 GrossProfit: generation=16157701305.0 reference=16035681597.0.",
+          "evidence_ids": [],
+          "period": "FY2024"
+        },
+        {
+          "claim_id": null,
+          "metric": "CurrentAssets",
+          "metric_key": "CurrentAssets",
+          "status": "Unverifiable",
+          "reason": "Cross-source restatement difference for FY2024 CurrentAssets: generation=41456141503.0 reference=41359569532.0.",
+          "evidence_ids": [],
+          "period": "FY2024"
+        },
+        {
+          "claim_id": null,
+          "metric": "CurrentLiabilities",
+          "metric_key": "CurrentLiabilities",
+          "status": "Unverifiable",
+          "reason": "Cross-source restatement difference for FY2024 CurrentLiabilities: generation=16513413806.0 reference=16416841835.0.",
+          "evidence_ids": [],
+          "period": "FY2024"
+        },
+        {
+          "claim_id": null,
+          "metric": "TotalLiabilities",
+          "metric_key": "TotalLiabilities",
+          "status": "Unverifiable",
+          "reason": "Cross-source restatement difference for FY2024 TotalLiabilities: generation=18816678736.0 reference=18720106765.0.",
+          "evidence_ids": [],
+          "period": "FY2024"
+        }
+      ],
+      "logical_issues": [],
+      "qualitative_unverifiable": 2
+    }
+  ],
+  "final_summary": {
+    "total_claims": 17,
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0
+  },
+  "final_feedback_remaining": [],
+  "paths": {
+    "report_txt": "C:\\Users\\Primero\\Desktop\\dec5letstartfromhere\\FinSight Final iteration\\data\\reports\\generated\\SYS_FY2025_report.txt",
+    "report_json": "C:\\Users\\Primero\\Desktop\\dec5letstartfromhere\\FinSight Final iteration\\data\\reports\\generated\\SYS_FY2025_report.json",
+    "claims": "C:\\Users\\Primero\\Desktop\\dec5letstartfromhere\\FinSight Final iteration\\data\\claims\\SYS_FY2025_claims.json",
+    "verification": "C:\\Users\\Primero\\Desktop\\dec5letstartfromhere\\FinSight Final iteration\\data\\verification\\SYS_FY2025_verification.json"
+  },
+  "note": "Refinement sends verification feedback into report generation limitations/risk sections. It does not rewrite contradicted source numbers."
+}
