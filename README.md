@@ -1,7 +1,5 @@
 # FinSight
 
-Integrated repository for the FinSight FYP: **Python Mid-2** claim verification, **Flask / Mid-1** UI, and **Enterprise** Next.js fraud-detection console.
-
 ## Layout
 
 | Path | Role |
@@ -40,7 +38,7 @@ python app.py
 # open /mid2 — independent verification is primary; generation is separate
 ```
 
-## Data honesty
+
 
 - Working FY2024 statement figures follow **AR2025 restated** comparatives.
 - **Original vs restated** FY2024 ratios are exposed (Flask dashboard + Enterprise `SYS_DUAL_BASIS_FY2024`).
