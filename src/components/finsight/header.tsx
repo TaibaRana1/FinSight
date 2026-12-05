@@ -12,7 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { StatusChip } from "./shared";
-import type { AnalysisResult, ReportType, Role } from "@/lib/finsight/types";
+import type { AnalysisResult, GraphSourceMode, ReportType, Role } from "@/lib/finsight/types";
 
 const STAGES = [
   { id: "ingest", label: "Ingest evidence" },
@@ -35,26 +35,39 @@ const ROLES: { value: Role; label: string; hint: string }[] = [
   { value: "auditor", label: "Auditor (read-only)", hint: "Read-only; no raw ledger, no runs" },
 ];
 
+const GRAPH_SOURCES: { value: GraphSourceMode; label: string }[] = [
+  { value: "planted", label: "Demo / Planted Graph" },
+  { value: "ledger", label: "Ledger-Generated Graph" },
+];
+
 export function FinSightHeader({
   reportType,
   role,
+  graphSource,
   plainMode,
   running,
   stage,
   analysis,
+  ledgerFileName,
+  ledgerValidCount,
   onReportChange,
   onRoleChange,
+  onGraphSourceChange,
   onPlainChange,
   onRun,
 }: {
   reportType: ReportType;
   role: Role;
+  graphSource: GraphSourceMode;
   plainMode: boolean;
   running: boolean;
   stage: number;
   analysis: AnalysisResult | null;
+  ledgerFileName?: string;
+  ledgerValidCount?: number;
   onReportChange: (r: ReportType) => void;
   onRoleChange: (r: Role) => void;
+  onGraphSourceChange: (s: GraphSourceMode) => void;
   onPlainChange: (v: boolean) => void;
   onRun: () => void;
 }) {
@@ -115,6 +128,21 @@ export function FinSightHeader({
             </Select>
           </div>
 
+          <div className="flex items-center gap-1.5">
+            <Select value={graphSource} onValueChange={(v) => onGraphSourceChange(v as GraphSourceMode)}>
+              <SelectTrigger size="sm" className="w-[200px]" aria-label="Graph data source">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {GRAPH_SOURCES.map((g) => (
+                  <SelectItem key={g.value} value={g.value}>
+                    <span className="font-medium">{g.label}</span>
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
           <div className="flex items-center gap-2 rounded-lg border bg-card/60 px-2.5 py-1.5">
             <Brain className="h-3.5 w-3.5 text-primary" />
             <Label htmlFor="plain-mode" className="text-xs font-medium text-muted-foreground">Plain-language mode</Label>
@@ -124,12 +152,29 @@ export function FinSightHeader({
 
         {/* risk chip + run */}
         <div className="flex items-center gap-3">
-          {analysis && (
-            <StatusChip tone={bandTone as "alert" | "warn" | "info" | "ok"}>
-              <span className="font-mono font-bold">{analysis.risk.total.toFixed(1)}</span> · {analysis.risk.band} risk
+          {graphSource === "ledger" && (
+            <StatusChip tone={ledgerValidCount ? "info" : "warn"}>
+              {ledgerFileName
+                ? `${ledgerFileName} · ${ledgerValidCount ?? 0} valid`
+                : "Ledger · no CSV uploaded"}
             </StatusChip>
           )}
-          <Button onClick={onRun} disabled={running} className="gap-2 font-semibold" aria-label="Run analysis">
+          {analysis && (
+            <>
+              <StatusChip tone={analysis.graphSource === "ledger" ? "info" : "muted"}>
+                {analysis.graphSourceLabel}
+              </StatusChip>
+              <StatusChip tone={bandTone as "alert" | "warn" | "info" | "ok"}>
+                <span className="font-mono font-bold">{analysis.risk.total.toFixed(1)}</span> · {analysis.risk.band} risk
+              </StatusChip>
+            </>
+          )}
+          <Button
+            onClick={onRun}
+            disabled={running || (graphSource === "ledger" && !(ledgerValidCount && ledgerValidCount > 0))}
+            className="gap-2 font-semibold"
+            aria-label="Run analysis"
+          >
             {running ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
             {running ? "Analyzing…" : "Run Analysis"}
           </Button>

@@ -46,6 +46,10 @@ export interface ClusterPoint {
   y: number; // feature-2 (timing risk 0-1)
   amount: number;
   vendorName: string;
+  vendorId?: string;
+  date?: string;
+  hourOfDay?: number;
+  isWeekend?: boolean;
   clusterId: number; // -1 = noise / anomaly
   isNoise: boolean;
   plantedTag?: string;
@@ -353,6 +357,20 @@ export interface PipelineStageResult {
   itemCount: number;
 }
 
+/** Which relationship graph fed analyzeGraph / graph agents for this run. */
+export type GraphSourceMode = "planted" | "ledger";
+
+export interface LedgerGraphMeta {
+  transactionCount: number;
+  usedCount: number;
+  skippedCount: number;
+  vendorCount: number;
+  paymentEdgeCount: number;
+  approvalEdgeCount: number;
+  /** Transaction ids aggregated into each company→vendor payment edge. */
+  paymentEvidence: Record<string, string[]>;
+}
+
 export interface AnalysisResult {
   runId: string;
   generatedAt: string;
@@ -360,6 +378,22 @@ export interface AnalysisResult {
   entity: string;
   entityName: string;
   currency: string;
+  /** planted = demo enrichment graph; ledger = buildGraphFromLedger only */
+  graphSource: GraphSourceMode;
+  graphSourceLabel: string;
+  /**
+   * Transaction corpus for this run (same mode as graphSource).
+   * planted → demo TRANSACTIONS; ledger → explicitly supplied ledger rows only.
+   */
+  transactionSource: GraphSourceMode;
+  /** Sanitized transactions actually fed to DBSCAN / ledger agents / ratios. */
+  transactions: Transaction[];
+  /** Present when graphSource === "ledger" */
+  ledgerGraphMeta?: LedgerGraphMeta;
+  /** Persisted upload id when ledger analysis used a stored upload (tenant-scoped). */
+  ledgerUploadId?: string;
+  /** Company/tenant id that owned ledgerUploadId (never a demo corpus id). */
+  ledgerCompanyId?: string;
   pipelines: PipelineStageResult[];
   structured: DbscanResult;
   graph: GraphResult;

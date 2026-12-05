@@ -21,7 +21,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PERMISSIONS, can } from "@/lib/finsight/engine/security";
-import type { AnalysisResult, LlmAnalysis, ReportType, Role } from "@/lib/finsight/types";
+import type { AnalysisResult, GraphSourceMode, LlmAnalysis, ReportType, Role, Transaction } from "@/lib/finsight/types";
 
 import { FinSightHeader } from "@/components/finsight/header";
 import { OverviewTab } from "@/components/finsight/overview";
@@ -33,6 +33,8 @@ import { ComplianceTab } from "@/components/finsight/compliance";
 import { RatiosTab } from "@/components/finsight/ratios";
 import { SmartAuditTab } from "@/components/finsight/smartaudit";
 import { SecurityTab } from "@/components/finsight/security";
+import { LedgerUploadPanel, type LedgerUploadState } from "@/components/finsight/ledgerUpload";
+import { LEDGER_UPLOAD_REQUIRED_MESSAGE } from "@/lib/finsight/ledger/csvImport";
 
 const TABS = [
   { id: "overview", label: "Overview", icon: <ShieldCheck className="h-3.5 w-3.5" /> },
@@ -50,6 +52,8 @@ export default function Page() {
   const [analysis, setAnalysis] = useState<AnalysisResult | null>(null);
   const [reportType, setReportType] = useState<ReportType>("10-K");
   const [role, setRole] = useState<Role>("admin");
+  const [graphSource, setGraphSource] = useState<GraphSourceMode>("planted");
+  const [ledgerUpload, setLedgerUpload] = useState<LedgerUploadState | null>(null);
   const [plainMode, setPlainMode] = useState(true);
   const [running, setRunning] = useState(false);
   const [stage, setStage] = useState(-1);
@@ -57,15 +61,29 @@ export default function Page() {
   const [llmLoading, setLlmLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const stageTimer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const ledgerTxsRef = useRef<Transaction[]>([]);
 
   /* ------------------------------ run analysis ------------------------------ */
 
   const runAnalysis = useCallback(
-    async (rt: ReportType, rl: Role, announce: boolean) => {
+    async (rt: ReportType, rl: Role, gs: GraphSourceMode, announce: boolean, ledgerTxs?: Transaction[]) => {
       if (!can(rl, "run_analysis")) {
         toast.error("Read-only role", { description: `The ${rl} role cannot trigger analyses. Switch to Admin or Analyst.` });
         return;
       }
+
+      const txsForLedger = ledgerTxs ?? ledgerTxsRef.current;
+      if (gs === "ledger" && txsForLedger.length === 0) {
+        // Idle: no fetch, no demo txs, clear any prior Demo/Ledger findings.
+        setAnalysis(null);
+        setLlm(null);
+        setError(null);
+        setRunning(false);
+        setStage(-1);
+        toast.info("Ledger mode idle", { description: LEDGER_UPLOAD_REQUIRED_MESSAGE });
+        return;
+      }
+
       setRunning(true);
       setError(null);
       setStage(0);
@@ -76,7 +94,13 @@ export default function Page() {
         const res = await fetch("/api/analyze", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ reportType: rt, role: rl }),
+          // Ledger: only validated uploaded rows. Never POST planted TRANSACTIONS as a fallback.
+          body: JSON.stringify({
+            reportType: rt,
+            role: rl,
+            graphSource: gs,
+            ...(gs === "ledger" ? { transactions: txsForLedger } : {}),
+          }),
         });
         const json = await res.json();
         // let the stage animation reach the final step for at least ~1.6s
@@ -84,14 +108,27 @@ export default function Page() {
         if (elapsed < 2600) await new Promise((r) => setTimeout(r, 2600 - elapsed));
 
         if (!json.ok) {
+          if (json.idle) {
+            setAnalysis(null);
+            setLlm(null);
+            setError(null);
+            toast.info("Ledger mode idle", {
+              description: json.error ?? LEDGER_UPLOAD_REQUIRED_MESSAGE,
+            });
+            return;
+          }
           setError(json.error ?? "Analysis failed");
           toast.error("Analysis failed", { description: json.error });
           return;
         }
         setAnalysis(json.result as AnalysisResult);
         if (announce) {
+          const ledgerNote =
+            gs === "ledger"
+              ? ` · ${json.result.transactions?.length ?? 0} uploaded txs`
+              : "";
           toast.success("Analysis complete", {
-            description: `Risk ${json.result.risk.total.toFixed(1)} (${json.result.risk.band}) · ${json.result.crossValidation.confirmedCount} confirmed alerts · run ${json.result.runId}`,
+            description: `Risk ${json.result.risk.total.toFixed(1)} (${json.result.risk.band}) · ${json.result.graphSourceLabel}${ledgerNote} · ${json.result.crossValidation.confirmedCount} confirmed alerts · run ${json.result.runId}`,
           });
         }
       } catch (e) {
@@ -109,7 +146,7 @@ export default function Page() {
   );
 
   useEffect(() => {
-    runAnalysis("10-K", "admin", false);
+    runAnalysis("10-K", "admin", "planted", false);
     return () => {
       if (stageTimer.current) clearInterval(stageTimer.current);
     };
@@ -161,7 +198,54 @@ export default function Page() {
 
   const onReportChange = (rt: ReportType) => {
     setReportType(rt);
-    void runAnalysis(rt, role, true);
+    if (graphSource === "ledger" && ledgerTxsRef.current.length === 0) {
+      return;
+    }
+    void runAnalysis(rt, role, graphSource, true);
+  };
+
+  const onGraphSourceChange = (gs: GraphSourceMode) => {
+    setGraphSource(gs);
+    if (gs === "planted") {
+      // Leaving ledger mode — clear uploaded corpus so it cannot leak into demo runs.
+      ledgerTxsRef.current = [];
+      setLedgerUpload(null);
+      void runAnalysis(reportType, role, "planted", true);
+      return;
+    }
+    // Ledger mode: clear stale Demo/Ledger findings; do not auto-run without CSV.
+    setAnalysis(null);
+    setLlm(null);
+    setError(null);
+    setRunning(false);
+    setStage(-1);
+    if (ledgerTxsRef.current.length > 0) {
+      void runAnalysis(reportType, role, "ledger", true, ledgerTxsRef.current);
+    } else {
+      toast.info("Ledger mode idle", { description: LEDGER_UPLOAD_REQUIRED_MESSAGE });
+    }
+  };
+
+  const onLedgerUpload = (state: LedgerUploadState) => {
+    setLedgerUpload(state);
+    ledgerTxsRef.current = state.parse.valid;
+    // New file replaces prior run — drop stale findings until Analyze is clicked.
+    if (graphSource === "ledger") {
+      setAnalysis(null);
+      setLlm(null);
+    }
+  };
+
+  const onLedgerClear = () => {
+    setLedgerUpload(null);
+    ledgerTxsRef.current = [];
+    if (graphSource === "ledger") {
+      setAnalysis(null);
+      setLlm(null);
+      setError(null);
+      setRunning(false);
+      setStage(-1);
+    }
   };
 
   const onPackageReady = () => {
@@ -190,17 +274,34 @@ export default function Page() {
       <FinSightHeader
         reportType={reportType}
         role={role}
+        graphSource={graphSource}
         plainMode={plainMode}
         running={running}
         stage={stage}
         analysis={analysis}
+        ledgerFileName={ledgerUpload?.fileName}
+        ledgerValidCount={ledgerUpload?.parse.valid.length}
         onReportChange={onReportChange}
         onRoleChange={onRoleChange}
+        onGraphSourceChange={onGraphSourceChange}
         onPlainChange={setPlainMode}
-        onRun={() => runAnalysis(reportType, role, true)}
+        onRun={() => runAnalysis(reportType, role, graphSource, true)}
       />
 
       <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 lg:px-6">
+        {graphSource === "ledger" && (
+          <div className="mb-5">
+            <LedgerUploadPanel
+              upload={ledgerUpload}
+              onUpload={onLedgerUpload}
+              onClear={onLedgerClear}
+              onAnalyze={() => runAnalysis(reportType, role, "ledger", true, ledgerTxsRef.current)}
+              running={running}
+              canAnalyze={can(role, "run_analysis")}
+            />
+          </div>
+        )}
+
         {!analysis ? (
           error ? (
             <Card className="mx-auto mt-10 max-w-lg border-rose-500/40">
@@ -208,6 +309,22 @@ export default function Page() {
                 <AlertTriangle className="mx-auto mb-3 h-10 w-10 text-rose-400" />
                 <p className="text-lg font-bold">Analysis engine unavailable</p>
                 <p className="mt-1 text-sm text-muted-foreground">{error}</p>
+              </CardContent>
+            </Card>
+          ) : graphSource === "ledger" ? (
+            <Card className="mx-auto mt-4 max-w-xl border-teal-500/25">
+              <CardContent className="py-8 text-center">
+                <p className="text-lg font-bold">Pipeline idle</p>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {ledgerUpload && ledgerUpload.parse.valid.length > 0
+                    ? `Ready: ${ledgerUpload.parse.valid.length} valid / ${ledgerUpload.parse.rejected.length} rejected from ${ledgerUpload.fileName}. Click “Analyze uploaded ledger”.`
+                    : LEDGER_UPLOAD_REQUIRED_MESSAGE}
+                </p>
+                {!(ledgerUpload && ledgerUpload.parse.valid.length > 0) && (
+                  <p className="mt-2 text-xs text-muted-foreground">
+                    Demo transactions are not sent. DBSCAN, graph analysis, agents, and financial analysis will not run until a valid ledger is uploaded.
+                  </p>
+                )}
               </CardContent>
             </Card>
           ) : (
@@ -232,19 +349,37 @@ export default function Page() {
             <AnimatePresence mode="wait">
               <motion.div key={analysis.runId + reportType} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
                 <TabsContent value="overview">
-                  <OverviewTab analysis={analysis} plainMode={plainMode} />
+                  <OverviewTab analysis={analysis} plainMode={plainMode} ledgerUpload={ledgerUpload} />
                 </TabsContent>
                 <TabsContent value="claims">
                   <ClaimsTab analysis={analysis} plainMode={plainMode} />
                 </TabsContent>
                 <TabsContent value="unstructured">
-                  <UnstructuredTab graph={analysis.graph} llm={llm} llmLoading={llmLoading} onRunLlm={runLlm} plainMode={plainMode} />
+                  <UnstructuredTab
+                    graph={analysis.graph}
+                    graphSourceLabel={analysis.graphSourceLabel}
+                    llm={llm}
+                    llmLoading={llmLoading}
+                    onRunLlm={runLlm}
+                    plainMode={plainMode}
+                  />
                 </TabsContent>
                 <TabsContent value="structured">
-                  <StructuredTab dbscan={analysis.structured} plainMode={plainMode} />
+                  <StructuredTab
+                    dbscan={analysis.structured}
+                    transactions={analysis.transactions}
+                    transactionSource={analysis.transactionSource}
+                    ledgerUpload={ledgerUpload}
+                    plainMode={plainMode}
+                  />
                 </TabsContent>
                 <TabsContent value="agents">
-                  <AgentsTab agents={analysis.agents} crossValidation={analysis.crossValidation} plainMode={plainMode} />
+                  <AgentsTab
+                    agents={analysis.agents}
+                    crossValidation={analysis.crossValidation}
+                    transactionSource={analysis.transactionSource}
+                    plainMode={plainMode}
+                  />
                 </TabsContent>
                 <TabsContent value="compliance">
                   <ComplianceTab compliance={analysis.compliance} role={role} plainMode={plainMode} />

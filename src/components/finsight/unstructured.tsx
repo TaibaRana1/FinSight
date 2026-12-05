@@ -37,12 +37,14 @@ const SENTIMENT_META: Record<string, { tone: "alert" | "warn" | "muted" | "info"
 
 export function UnstructuredTab({
   graph,
+  graphSourceLabel,
   llm,
   llmLoading,
   onRunLlm,
   plainMode,
 }: {
   graph: GraphResult;
+  graphSourceLabel?: string;
   llm: LlmAnalysis[] | null;
   llmLoading: boolean;
   onRunLlm: () => void;
@@ -112,7 +114,14 @@ export function UnstructuredTab({
         <SectionTitle
           title="Graph relationship mapping"
           sub="Entities, payment flows and hidden links — the geometry of the money"
-          right={<StatusChip tone={graph.anomalies.length ? "alert" : "ok"}><AlertTriangle className="h-3 w-3" /> {graph.anomalies.length} anomalies</StatusChip>}
+          right={
+            <div className="flex flex-wrap items-center gap-2">
+              {graphSourceLabel && <StatusChip tone="info">{graphSourceLabel}</StatusChip>}
+              <StatusChip tone={graph.anomalies.length ? "alert" : "ok"}>
+                <AlertTriangle className="h-3 w-3" /> {graph.anomalies.length} anomalies
+              </StatusChip>
+            </div>
+          }
         />
         <div className="grid gap-4 xl:grid-cols-[1fr_360px]">
           <Card className="fs-pop overflow-hidden">

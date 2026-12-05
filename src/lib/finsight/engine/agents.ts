@@ -1,8 +1,16 @@
 /**
  * Multi-Agent detection layer.
- * Six specialised agents each examine the signals produced by the dual pipelines,
- * reference U.S. regulations, and emit findings with confidence scores.
+ * Six specialised agents each examine ledger / document / graph signals,
+ * reference U.S. regulations, and emit findings only when supporting evidence exists.
  * Findings are then passed through cross-agent validation (see crossval.ts).
+ *
+ * Confidence is an explicit evidence-strength heuristic (not a statistical model):
+ *   base 0.50
+ *   + 0.08 × min(#distinct evidence refs, 5)
+ *   + 0.10 if both ledger (TX-*) and document (DOC-*) evidence are present
+ *   + 0.08 if patternCount ≥ 3 (e.g. repeated split payments)
+ *   + 0.07 if a graph anomaly id (GA-*) is among the evidence
+ *   clamped to [0.55, 0.95]
  */
 
 import { DOCS } from "../data/docs";
@@ -14,7 +22,15 @@ import type {
   RegulationRef,
   Severity,
   DbscanResult,
+  Transaction,
+  UnstructuredDoc,
 } from "../types";
+
+/** Optional corpus override — used by tests; production path uses shipped demo data. */
+export type AgentCorpus = {
+  transactions?: Transaction[];
+  docs?: UnstructuredDoc[];
+};
 
 /* ------------------------- shared regulation refs -------------------------- */
 
@@ -33,9 +49,30 @@ const R = {
   acfeBilling: { code: "ACFE Fraud Tree — Billing Schemes", body: "Association of Certified Fraud Examiners", description: "Shell-company, invoice-splitting and duplicate-billing patterns used to divert company funds." } as RegulationRef,
 } as const;
 
+/* ------------------------ evidence-strength confidence --------------------- */
+
+export function evidenceConfidence(opts: {
+  evidenceIds: string[];
+  patternCount?: number;
+}): number {
+  const ids = [...new Set(opts.evidenceIds.filter(Boolean))];
+  const hasLedger = ids.some((id) => id.startsWith("TX-"));
+  const hasDoc = ids.some((id) => id.startsWith("DOC-"));
+  const hasGraph = ids.some((id) => id.startsWith("GA-"));
+  const patternCount = opts.patternCount ?? 0;
+
+  let score = 0.5;
+  score += 0.08 * Math.min(ids.length, 5);
+  if (hasLedger && hasDoc) score += 0.1;
+  if (patternCount >= 3) score += 0.08;
+  if (hasGraph) score += 0.07;
+
+  return Math.round(Math.min(0.95, Math.max(0.55, score)) * 100) / 100;
+}
+
 /* ------------------------------ helper probes ------------------------------ */
 
-function duplicates(transactions: ReturnType<typeof TRANSACTIONS.slice>): { a: string; b: string; amount: number; vendor: string; days: number }[] {
+function duplicates(transactions: Transaction[]): { a: string; b: string; amount: number; vendor: string; days: number }[] {
   const pairs: { a: string; b: string; amount: number; vendor: string; days: number }[] = [];
   for (let i = 0; i < transactions.length; i++) {
     for (let j = i + 1; j < transactions.length; j++) {
@@ -52,9 +89,8 @@ function duplicates(transactions: ReturnType<typeof TRANSACTIONS.slice>): { a: s
   return pairs;
 }
 
-function thresholdSplits(transactions: ReturnType<typeof TRANSACTIONS.slice>) {
+function thresholdSplits(transactions: Transaction[]) {
   const inBand = transactions.filter((t) => t.amount >= 9_000 && t.amount < 10_000);
-  // invoice splitting = REPEATED threshold-band payments to the SAME vendor (>=3)
   const byVendor = new Map<string, typeof inBand>();
   for (const t of inBand) {
     const list = byVendor.get(t.vendorId) ?? [];
@@ -68,12 +104,171 @@ function thresholdSplits(transactions: ReturnType<typeof TRANSACTIONS.slice>) {
   return repeated.sort((a, b) => a.date.localeCompare(b.date));
 }
 
-function offHours(transactions: ReturnType<typeof TRANSACTIONS.slice>) {
+function offHours(transactions: Transaction[]) {
   return transactions.filter((t) => t.isWeekend || t.hourOfDay < 7 || t.hourOfDay >= 20);
 }
 
-function doc(id: string) {
-  return DOCS.find((d) => d.id === id)!;
+/** Vendors with ≥2 off-hours payments (any vendor — not hardcoded). */
+function offHoursByVendor(transactions: Transaction[]) {
+  const off = offHours(transactions);
+  const byVendor = new Map<string, Transaction[]>();
+  for (const t of off) {
+    const list = byVendor.get(t.vendorId) ?? [];
+    list.push(t);
+    byVendor.set(t.vendorId, list);
+  }
+  return [...byVendor.entries()]
+    .filter(([, list]) => list.length >= 2)
+    .map(([vendorId, list]) => ({
+      vendorId,
+      vendorName: list[0].vendorName,
+      payments: list.sort((a, b) => a.date.localeCompare(b.date)),
+      total: list.reduce((s, t) => s + t.amount, 0),
+      approvers: [...new Set(list.map((t) => t.approver))],
+    }));
+}
+
+function docsMatching(docs: UnstructuredDoc[], re: RegExp) {
+  return docs.filter((d) => re.test(`${d.title}\n${d.body}\n${d.from}`));
+}
+
+/** BEC-style: urgency + bank redirect + verification bypass in the same document. */
+function findBecDocs(docs: UnstructuredDoc[]) {
+  return docs.filter((d) => {
+    const text = `${d.title}\n${d.body}\n${d.from}`.toLowerCase();
+    const urgent = /urgent|same-day|process today|before \d/.test(text);
+    const redirect = /wire instructions have changed|new account|route .{0,40}payment|bank(?:ing)? (?:details|transition)|acc[- ]?\d+/i.test(text);
+    const bypass = /do not call|don'?t call|number on file|temporarily down|verification bypass/i.test(text);
+    return urgent && redirect && bypass;
+  });
+}
+
+function findPurgeDocs(docs: UnstructuredDoc[]) {
+  return docsMatching(
+    docs,
+    /delete (?:the )?(?:earlier )?email|move .{0,40}personal archive|purge|destroy .{0,30}record|remove .{0,40}(?:trail|folder|chain)/i
+  );
+}
+
+function findBillAndHoldDocs(docs: UnstructuredDoc[]) {
+  return docsMatching(
+    docs,
+    /bill-and-hold|held in (?:our |the )?warehouse|customer sign-off .{0,40}not (?:come )?back|agreed verbally/i
+  );
+}
+
+function findStructuringMemos(docs: UnstructuredDoc[]) {
+  return docsMatching(
+    docs,
+    /under the \$?10,?000|below the procurement committee|five separate|each a bit under|threshold/i
+  );
+}
+
+function findRelatedPartyDocs(docs: UnstructuredDoc[]) {
+  return docsMatching(
+    docs,
+    /related[- ]party|questionnaire is not on file|representation was verbal|no directors or officers/i
+  );
+}
+
+/**
+ * Rapid vendor escalation: first payment within ~8 months of last,
+ * ≥5 payments, ≥$50k total, ≥80% approved by a single person,
+ * and max payment ≥ 5× first payment.
+ */
+function vendorEscalations(transactions: Transaction[]) {
+  const byVendor = new Map<string, Transaction[]>();
+  for (const t of transactions) {
+    const list = byVendor.get(t.vendorId) ?? [];
+    list.push(t);
+    byVendor.set(t.vendorId, list);
+  }
+
+  const out: {
+    vendorId: string;
+    vendorName: string;
+    payments: Transaction[];
+    total: number;
+    first: Transaction;
+    last: Transaction;
+    max: Transaction;
+    dominantApprover: string;
+    approverShare: number;
+    spanDays: number;
+  }[] = [];
+
+  for (const [vendorId, list] of byVendor) {
+    if (list.length < 5) continue;
+    const sorted = [...list].sort((a, b) => a.date.localeCompare(b.date));
+    const first = sorted[0];
+    const last = sorted[sorted.length - 1];
+    const spanDays =
+      (new Date(last.date).getTime() - new Date(first.date).getTime()) / 86_400_000;
+    if (spanDays <= 0 || spanDays > 250) continue;
+
+    const total = sorted.reduce((s, t) => s + t.amount, 0);
+    if (total < 50_000) continue;
+
+    const max = sorted.reduce((m, t) => (t.amount > m.amount ? t : m), sorted[0]);
+    if (max.amount < first.amount * 5) continue;
+
+    const approverCounts = new Map<string, number>();
+    for (const t of sorted) approverCounts.set(t.approver, (approverCounts.get(t.approver) ?? 0) + 1);
+    let dominantApprover = "";
+    let dominantCount = 0;
+    for (const [a, c] of approverCounts) {
+      if (c > dominantCount) {
+        dominantApprover = a;
+        dominantCount = c;
+      }
+    }
+    const approverShare = dominantCount / sorted.length;
+    if (approverShare < 0.8) continue;
+
+    out.push({
+      vendorId,
+      vendorName: first.vendorName,
+      payments: sorted,
+      total,
+      first,
+      last,
+      max,
+      dominantApprover,
+      approverShare,
+      spanDays: Math.round(spanDays),
+    });
+  }
+  return out;
+}
+
+/** Large late-period payment vs that vendor's own median (cut-off acceleration proxy). */
+function latePeriodSpikes(transactions: Transaction[]) {
+  const byVendor = new Map<string, Transaction[]>();
+  for (const t of transactions) {
+    const list = byVendor.get(t.vendorId) ?? [];
+    list.push(t);
+    byVendor.set(t.vendorId, list);
+  }
+  const spikes: { vendorName: string; spike: Transaction; median: number; ratio: number }[] = [];
+  for (const list of byVendor.values()) {
+    if (list.length < 3) continue;
+    const amounts = [...list.map((t) => t.amount)].sort((a, b) => a - b);
+    const median = amounts[Math.floor(amounts.length / 2)];
+    for (const t of list) {
+      const month = Number(t.date.slice(5, 7));
+      if (month !== 11 && month !== 12) continue;
+      // 2.5× that vendor's own median in Nov/Dec flags cut-off acceleration
+      if (median > 0 && t.amount >= median * 2.5 && t.amount >= 20_000) {
+        spikes.push({
+          vendorName: t.vendorName,
+          spike: t,
+          median,
+          ratio: Math.round((t.amount / median) * 10) / 10,
+        });
+      }
+    }
+  }
+  return spikes;
 }
 
 function highest(sev: Severity[]): Severity {
@@ -82,54 +277,86 @@ function highest(sev: Severity[]): Severity {
   return "info";
 }
 
+function extractAccountRefs(text: string): string[] {
+  const refs: string[] = [];
+  const re = /\bACC[- ]?\d+\b/gi;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text))) refs.push(m[0].toUpperCase().replace(" ", "-"));
+  return [...new Set(refs)];
+}
+
 /* ------------------------------- the agents -------------------------------- */
 
-export function runAgents(dbscan: DbscanResult, graph: GraphResult): AgentResult[] {
-  const txs = TRANSACTIONS;
+export function runAgents(
+  dbscan: DbscanResult,
+  graph: GraphResult,
+  corpus?: AgentCorpus
+): AgentResult[] {
+  // dbscan is accepted for orchestrator compatibility; agent rules currently
+  // use ledger/docs/graph evidence. Structured outliers can be wired in later.
+  void dbscan;
+
+  const txs = corpus?.transactions ?? TRANSACTIONS;
+  const docs = corpus?.docs ?? DOCS;
 
   /* ------------------------- Invoice Agent ------------------------- */
   const invoiceFindings: AgentFinding[] = [];
   const splits = thresholdSplits(txs);
   if (splits.length >= 3) {
+    const vendorName = splits[0].vendorName;
+    const evidence = splits.map((t) => t.id);
+    const memos = findStructuringMemos(docs);
+    for (const m of memos) evidence.push(m.id);
     invoiceFindings.push({
       id: "F-INV-001",
       agentId: "invoice_agent",
       title: `Invoice splitting just under the $10,000 approval limit (${splits.length} payments)`,
       severity: "high",
-      confidence: 0.92,
-      evidenceRefs: splits.map((t) => t.id),
-      detail: `Payments TX-1031…TX-1035 to Meridian Office Supply cluster in the $9,900–$9,995 band within 17 days, all approved by the same clerk, hours 16–18. No consolidated purchase order exists. Memo DOC-008 instructs the pattern explicitly.`,
-      plain: `One big purchase was sliced into five invoices, each just under the $10,000 line that triggers extra approval. Small slices slipped through with one approver and no committee review — a textbook "invoice splitting" trick.`,
+      confidence: evidenceConfidence({ evidenceIds: evidence, patternCount: splits.length }),
+      evidenceRefs: evidence,
+      detail: `${splits.length} payments to ${vendorName} fall in the $9,000–$9,999 band (${evidence.filter((e) => e.startsWith("TX-")).join(", ")})${memos.length ? `; structuring language also present in ${memos.map((m) => m.id).join(", ")}` : ""}.`,
+      plain: `One purchase stream was sliced into ${splits.length} invoices just under the $10,000 approval line for ${vendorName}, which can dodge dual-authorization controls.`,
       regulationRefs: [R.sox404, R.acfeBilling],
       fraudType: "Billing scheme — invoice splitting",
     });
   }
+
   const dupPairs = duplicates(txs);
-  if (dupPairs.length >= 2) {
+  if (dupPairs.length >= 1) {
+    const evidence = [...dupPairs.flatMap((p) => [p.a, p.b])];
+    const reissueDocs = docsMatching(docs, /re-issued|process both invoices|original and re-issue/i);
+    for (const d of reissueDocs) evidence.push(d.id);
     invoiceFindings.push({
       id: "F-INV-002",
       agentId: "invoice_agent",
-      title: `Duplicate billing pairs detected (${dupPairs.length}) — incl. a vendor-admitted re-issue`,
+      title: `Duplicate billing pairs detected (${dupPairs.length})`,
       severity: "high",
-      confidence: 0.88,
-      evidenceRefs: [...dupPairs.flatMap((p) => [p.a, p.b]), "DOC-002"],
-      detail: `Pairs: ${dupPairs.map((p) => `${p.a}/${p.b} ($${p.amount.toLocaleString()}, ${p.days}d apart, ${p.vendor})`).join("; ")}. Invoice DOC-002 openly asks AP to process the original AND the re-issue.`,
-      plain: `The same invoice was paid twice — the vendor even sent a "re-issued" copy and asked for both to be settled. Over $21,000 left the company for work that was only done once.`,
+      confidence: evidenceConfidence({ evidenceIds: evidence, patternCount: dupPairs.length }),
+      evidenceRefs: [...new Set(evidence)],
+      detail: `Pairs: ${dupPairs.map((p) => `${p.a}/${p.b} ($${p.amount.toLocaleString()}, ${p.days}d apart, ${p.vendor})`).join("; ")}${reissueDocs.length ? `. Supporting invoice language in ${reissueDocs.map((d) => d.id).join(", ")}` : ""}.`,
+      plain: `The same amount was paid twice to the same vendor within a week (${dupPairs.length} pair${dupPairs.length > 1 ? "s" : ""}). That is a classic duplicate-billing / double-payment risk.`,
       regulationRefs: [R.sox404, R.acfeBilling],
       fraudType: "Billing scheme — duplicate payment",
     });
   }
-  const roundBilling = DOCS.filter((d) => d.kind === "invoice" && d.amount && d.amount % 1000 === 0 && d.amount >= 10_000);
-  if (roundBilling.length) {
+
+  const roundBilling = docs.filter(
+    (d) => d.kind === "invoice" && d.amount != null && d.amount % 1000 === 0 && d.amount >= 10_000
+  );
+  const vagueRound = roundBilling.filter((d) =>
+    /TBD|to be finalized|as discussed|no purchase order|deliverables TBD/i.test(d.body)
+  );
+  for (const d of vagueRound) {
+    const evidence = [d.id];
     invoiceFindings.push({
       id: "F-INV-003",
       agentId: "invoice_agent",
-      title: "Round-amount consulting invoice with no PO and open pricing",
+      title: `Round-amount invoice with vague scope (${d.id})`,
       severity: "medium",
-      confidence: 0.71,
-      evidenceRefs: [roundBilling[0].id],
-      detail: `DOC-001 bills a flat $24,000.00 for "ongoing advisory (deliverables TBD)" with "pricing to be finalized" and no purchase-order reference.`,
-      plain: `A $24,000 invoice charges a perfectly round number for services that are not defined anywhere, with no purchase order behind it. Round numbers with vague deliverables are a common way to dress up a fictitious charge.`,
+      confidence: evidenceConfidence({ evidenceIds: evidence }),
+      evidenceRefs: evidence,
+      detail: `${d.id} bills $${d.amount!.toLocaleString()} (round thousand) with vague/open pricing or missing PO language.`,
+      plain: `A large round-number invoice (${d.id}) lacks clear deliverables or a purchase order — a common pattern for fictitious or inflated charges.`,
       regulationRefs: [R.sox404, R.regsx],
       fraudType: "Billing scheme — fictitious services",
     });
@@ -137,237 +364,301 @@ export function runAgents(dbscan: DbscanResult, graph: GraphResult): AgentResult
 
   /* ------------------------- Payment Agent ------------------------- */
   const paymentFindings: AgentFinding[] = [];
-  const off = offHours(txs.filter((t) => t.vendorId === "V-3112"));
-  if (off.length >= 2) {
+  const offGroups = offHoursByVendor(txs);
+  for (const g of offGroups) {
+    const evidence = g.payments.map((t) => t.id);
     paymentFindings.push({
-      id: "F-PAY-001",
+      id: offGroups.length === 1 ? "F-PAY-001" : `F-PAY-001-${g.vendorId}`,
       agentId: "payment_agent",
-      title: `Weekend / late-night approvals by a single approver (${off.length} payments, $${off.reduce((s, t) => s + t.amount, 0).toLocaleString()})`,
+      title: `Weekend / late-night approvals — ${g.vendorName} (${g.payments.length} payments, $${g.total.toLocaleString()})`,
       severity: "high",
-      confidence: 0.9,
-      evidenceRefs: off.map((t) => t.id),
-      detail: `Every Northgate payment approved by e.klein outside 07:00–20:00 window: ${off.map((t) => `${t.id} (${t.date} ${String(t.hourOfDay).padStart(2, "0")}:00${t.isWeekend ? ", weekend" : ""})`).join(", ")}.`,
-      plain: `$41,700 of consulting payments were waved through on weekends and late at night by one person. Fraudsters avoid normal business hours because that is when colleagues and controls are watching.`,
+      confidence: evidenceConfidence({ evidenceIds: evidence, patternCount: g.payments.length }),
+      evidenceRefs: evidence,
+      detail: `${g.payments.length} off-hours payments to ${g.vendorName} (${g.vendorId}) totaling $${g.total.toLocaleString()}; approver(s): ${g.approvers.join(", ")}. IDs: ${evidence.join(", ")}.`,
+      plain: `$${g.total.toLocaleString()} to ${g.vendorName} was approved outside normal business hours. Fraudsters often avoid times when colleagues are watching.`,
       regulationRefs: [R.sox404, R.acfeBilling],
       fraudType: "Control override — timing",
     });
   }
-  const bec = doc("DOC-003");
-  paymentFindings.push({
-    id: "F-PAY-002",
-    agentId: "payment_agent",
-    title: "Bank-account redirection request with urgency and verification bypass",
-    severity: "critical",
-    confidence: 0.94,
-    evidenceRefs: [bec.id, "ACC-7781"],
-    detail: `DOC-003 arrives from lookalike domain northgate-consulting-llc.com, demands same-day processing, instructs AP not to call the number on file, and redirects funds to ACC-7781.`,
-    plain: `An email pretending to be the vendor asked staff to change where payments go — today — and not to phone the old number to check. This is the classic "business email compromise" scam that empties vendor accounts.`,
-    regulationRefs: [R.sox404, R.fincenSar],
-    fraudType: "Business Email Compromise (BEC)",
-  });
-  const dupFirst = dupPairs[0];
-  if (dupFirst) {
+
+  const becDocs = findBecDocs(docs);
+  for (const bec of becDocs) {
+    const accounts = extractAccountRefs(`${bec.body} ${bec.title}`);
+    const evidence = [bec.id, ...accounts];
+    paymentFindings.push({
+      id: becDocs.length === 1 ? "F-PAY-002" : `F-PAY-002-${bec.id}`,
+      agentId: "payment_agent",
+      title: "Bank-account redirection request with urgency and verification bypass",
+      severity: "critical",
+      confidence: evidenceConfidence({ evidenceIds: evidence }),
+      evidenceRefs: evidence,
+      detail: `${bec.id} from "${bec.from}" combines urgency, payment/bank redirection, and an instruction to skip normal callback verification${accounts.length ? ` (account refs: ${accounts.join(", ")})` : ""}.`,
+      plain: `An urgent message asks staff to change where payments go and not to verify through the normal channel — the classic business-email-compromise pattern.`,
+      regulationRefs: [R.sox404, R.fincenSar],
+      fraudType: "Business Email Compromise (BEC)",
+    });
+  }
+
+  if (dupPairs.length >= 1) {
+    const pair = dupPairs[0];
+    const evidence = [pair.a, pair.b];
     paymentFindings.push({
       id: "F-PAY-003",
       agentId: "payment_agent",
-      title: "Duplicate payment executed — same vendor, same amount, 3 days apart",
+      title: `Duplicate payment executed — ${pair.vendor}, $${pair.amount.toLocaleString()}, ${pair.days}d apart`,
       severity: "high",
-      confidence: 0.86,
-      evidenceRefs: ["TX-1038", "TX-1039"],
-      detail: `TX-1038 and TX-1039 both cleared for $2,875 to Apex Facilities Co. with no recovery entry — the 3-way-match exception was overridden at execution.`,
-      plain: `Two identical payments actually went out the door three days apart and nothing was clawed back — the control failed twice: once at payment and once at reconciliation.`,
+      confidence: evidenceConfidence({ evidenceIds: evidence }),
+      evidenceRefs: evidence,
+      detail: `${pair.a} and ${pair.b} both cleared for $${pair.amount.toLocaleString()} to ${pair.vendor} within ${pair.days} day(s).`,
+      plain: `Two identical payments went out close together for ${pair.vendor}. That is an execution-side duplicate-payment failure.`,
       regulationRefs: [R.sox404],
       fraudType: "Billing scheme — duplicate payment",
     });
   }
-  // execution-side view of the same threshold-split pattern the Invoice Agent detects
-  paymentFindings.push({
-    id: "F-PAY-004",
-    agentId: "payment_agent",
-    title: "Approval-limit structuring executed: five payments in the $9,900–$9,995 band",
-    severity: "high",
-    confidence: 0.9,
-    evidenceRefs: splits.map((t) => t.id).concat("DOC-008"),
-    detail: `Payment rail shows five Meridian disbursements inside the $9,000–$9,999 window between 2025-09-22 and 2025-10-08, all processed by j.manning during hours 16–18 to avoid the >$10,000 dual-authorization queue; internal memo DOC-008 instructs the routing.`,
-    plain: `The payment system itself shows the split buying: five near-$10,000 transfers pushed through in three weeks by the same clerk, timed to dodge the double-approval queue that bigger payments trigger.`,
-    regulationRefs: [R.sox404, R.acfeBilling],
-    fraudType: "Approval-limit structuring",
-  });
-  // corroboration of the graph cycle from the payment rail
-  const cycleAnom = graph.anomalies.find((a) => a.kind === "cycle");
-  if (cycleAnom) {
+
+  if (splits.length >= 3) {
+    const evidence = splits.map((t) => t.id);
+    const memos = findStructuringMemos(docs);
+    for (const m of memos) evidence.push(m.id);
     paymentFindings.push({
-      id: "F-PAY-005",
+      id: "F-PAY-004",
       agentId: "payment_agent",
-      title: "Inter-vendor transfer loop visible on the payment rail",
+      title: `Approval-limit structuring executed (${splits.length} threshold-band payments)`,
       severity: "high",
-      confidence: 0.85,
-      evidenceRefs: [cycleAnom.id],
-      detail: `Vendor-registry transfers match the graph cycle: Meridian → Apex (subcontracted fulfillment), Apex → Northgate (referral services), Northgate → Meridian (supply sourcing) — funds circulating without underlying goods receipts.`,
-      plain: `Follow the money and it loops: Meridian pays Apex, Apex pays Northgate, Northgate pays Meridian back. Money going in circles between companies usually exists to fake business activity.`,
+      confidence: evidenceConfidence({ evidenceIds: evidence, patternCount: splits.length }),
+      evidenceRefs: evidence,
+      detail: `Payment rail shows ${splits.length} disbursements in the $9,000–$9,999 window to ${splits[0].vendorName}: ${splits.map((t) => t.id).join(", ")}${memos.length ? `; memo support: ${memos.map((m) => m.id).join(", ")}` : ""}.`,
+      plain: `The payment system itself shows split buying just under the dual-approval threshold for ${splits[0].vendorName}.`,
+      regulationRefs: [R.sox404, R.acfeBilling],
+      fraudType: "Approval-limit structuring",
+    });
+  }
+
+  const cycleAnoms = [
+    ...new Map(
+      graph.anomalies.filter((a) => a.kind === "cycle").map((a) => [a.id, a])
+    ).values(),
+  ];
+  for (const cycleAnom of cycleAnoms) {
+    const evidence = [cycleAnom.id, ...cycleAnom.nodeIds];
+    paymentFindings.push({
+      id: cycleAnoms.length === 1 ? "F-PAY-005" : `F-PAY-005-${cycleAnom.id}`,
+      agentId: "payment_agent",
+      title: `Inter-vendor transfer loop visible on the payment rail (${cycleAnom.id})`,
+      severity: "high",
+      confidence: evidenceConfidence({ evidenceIds: evidence }),
+      evidenceRefs: evidence,
+      detail: `Graph cycle anomaly ${cycleAnom.id}: ${cycleAnom.title}. Nodes: ${cycleAnom.nodeIds.join(" → ")}.`,
+      plain: `Money appears to loop between vendors (${cycleAnom.title}). Circular payment flows are a common shell-vendor laundering pattern.`,
       regulationRefs: [R.sox404, R.fincenSar],
       fraudType: "Shell-vendor ring",
     });
   }
 
-  /* ------------------------- Revenue Agent ------------------------- */
+  /* -------------------------- Revenue Agent ------------------------- */
   const revenueFindings: AgentFinding[] = [];
-  const cutoff = doc("DOC-005");
-  revenueFindings.push({
-    id: "F-REV-001",
-    agentId: "revenue_agent",
-    title: "Bill-and-hold revenue booked before customer sign-off",
-    severity: "critical",
-    confidence: 0.93,
-    evidenceRefs: [cutoff.id],
-    detail: `Controller email (2025-12-29) states the December enterprise shipment was booked as December revenue while the goods sit in the company's own warehouse; the customer's written approval of the holding arrangement is explicitly "not back yet", and the arrangement was "agreed verbally".`,
-    plain: `The company counted a big December sale before the customer had actually agreed to take the goods — the goods are still in the company's own warehouse and the paperwork is missing. Recognising revenue early flatters this quarter's profit.`,
-    regulationRefs: [R.gaap606, R.sab101, R.sec10b5],
-    fraudType: "Improper revenue recognition — timing",
-  });
-  const divergence = graph.anomalies.find((a) => a.kind === "degree_spike");
-  revenueFindings.push({
-    id: "F-REV-002",
-    agentId: "revenue_agent",
-    title: "Quarter-end revenue acceleration without margin support",
-    severity: "medium",
-    confidence: 0.66,
-    evidenceRefs: ["SYS-FY2025-Revenue", "SYS-FY2025-NetIncome"],
-    detail: `Revenue growth of 19.15% vs net-margin improvement of +2.67pp gives a revenue–margin divergence of 7.2 — above the 4.0 watch line when combined with bill-and-hold evidence.`,
-    plain: `Sales are growing faster than profits, which can be innocent — but combined with the early-recognition email it looks like some "growth" may be borrowed from future quarters.`,
-    regulationRefs: [R.sab101],
-    fraudType: "Revenue quality — divergence",
-  });
+  const billHoldDocs = findBillAndHoldDocs(docs);
+  for (const d of billHoldDocs) {
+    const evidence = [d.id];
+    revenueFindings.push({
+      id: billHoldDocs.length === 1 ? "F-REV-001" : `F-REV-001-${d.id}`,
+      agentId: "revenue_agent",
+      title: "Bill-and-hold / premature revenue language in cut-off correspondence",
+      severity: "critical",
+      confidence: evidenceConfidence({ evidenceIds: evidence }),
+      evidenceRefs: evidence,
+      detail: `${d.id} (${d.date}) contains bill-and-hold / warehouse holding / missing customer sign-off language indicating revenue may have been booked before control transferred.`,
+      plain: `Correspondence shows revenue may have been counted before the customer accepted the goods — a classic premature revenue-recognition risk.`,
+      regulationRefs: [R.gaap606, R.sab101, R.sec10b5],
+      fraudType: "Improper revenue recognition — timing",
+    });
+  }
+
+  // Only when bill-and-hold evidence exists AND ledger shows a late-period spike.
+  const spikes = latePeriodSpikes(txs);
+  if (billHoldDocs.length > 0 && spikes.length > 0) {
+    const evidence = [
+      ...billHoldDocs.map((d) => d.id),
+      ...spikes.map((s) => s.spike.id),
+    ];
+    revenueFindings.push({
+      id: "F-REV-002",
+      agentId: "revenue_agent",
+      title: "Late-period payment spike alongside bill-and-hold cut-off risk",
+      severity: "medium",
+      confidence: evidenceConfidence({ evidenceIds: evidence, patternCount: spikes.length }),
+      evidenceRefs: [...new Set(evidence)],
+      detail: `Bill-and-hold docs (${billHoldDocs.map((d) => d.id).join(", ")}) coincide with late-period spikes: ${spikes
+        .map((s) => `${s.spike.id} ${s.vendorName} $${s.spike.amount.toLocaleString()} (${s.ratio}× vendor median $${s.median.toLocaleString()})`)
+        .join("; ")}.`,
+      plain: `A large late-year payment sits next to bill-and-hold cut-off language — growth may be pulled forward from future periods.`,
+      regulationRefs: [R.sab101],
+      fraudType: "Revenue quality — cut-off acceleration",
+    });
+  }
 
   /* ------------------------ Disclosure Agent ------------------------ */
   const disclosureFindings: AgentFinding[] = [];
-  const rp = graph.anomalies.find((a) => a.kind === "related_party");
-  if (rp) {
+  const relatedPartyAnoms = graph.anomalies.filter((a) => a.kind === "related_party");
+  const rpDocs = findRelatedPartyDocs(docs);
+  for (const rp of relatedPartyAnoms) {
+    const evidence = [rp.id, ...rp.nodeIds];
+    for (const d of rpDocs) evidence.push(d.id);
     disclosureFindings.push({
-      id: "F-DIS-001",
+      id: relatedPartyAnoms.length === 1 ? "F-DIS-001" : `F-DIS-001-${rp.id}`,
       agentId: "disclosure_agent",
-      title: "Related-party relationship undisclosed in the draft 10-K notes",
+      title: `Related-party relationship flagged against disclosure record (${rp.id})`,
       severity: "high",
-      confidence: 0.9,
-      evidenceRefs: [rp.id, "DOC-007"],
-      detail: `Draft Note 11 (DOC-007) flatly asserts no officers hold supplier interests, but the vendor registry shows Northgate's managing member is the AP Director's spouse; the required vendor questionnaire is "not on file" and the representation was verbal.`,
-      plain: `The financial statements say "we have no hidden relationships with suppliers" — but the person who approves this vendor's payments is married to its owner. That contradiction must be disclosed; leaving it out misleads investors.`,
+      confidence: evidenceConfidence({ evidenceIds: evidence }),
+      evidenceRefs: [...new Set(evidence)],
+      detail: `Graph anomaly ${rp.id}: ${rp.title}${rpDocs.length ? `. Disclosure language reviewed in ${rpDocs.map((d) => d.id).join(", ")}` : " (no related-party disclosure document present in corpus)"}.`,
+      plain: `A related-party link appears in the vendor network (${rp.title})${rpDocs.length ? " and conflicts with or weakens the disclosure paperwork" : ""}. Hidden supplier relationships must be disclosed.`,
       regulationRefs: [R.gaap850, R.sox302, R.sec10b5],
       fraudType: "Omitted disclosure — related party",
     });
   }
-  const vague = DOCS.filter((d) => /TBD|to be finalized|as discussed|reasonably requested/i.test(d.body));
+
+  const vague = docs.filter((d) =>
+    /TBD|to be finalized|as discussed|reasonably requested/i.test(d.body)
+  );
   if (vague.length >= 3) {
+    const evidence = vague.map((d) => d.id);
     disclosureFindings.push({
       id: "F-DIS-002",
       agentId: "disclosure_agent",
       title: `Vague contractual terms across ${vague.length} documents`,
       severity: "medium",
-      confidence: 0.74,
-      evidenceRefs: vague.map((d) => d.id),
-      detail: `Recurring language: "deliverables TBD", "pricing to be finalized", "as discussed", "as reasonably requested" (DOC-001, DOC-003, DOC-006). Acceptance clause deems acceptance after 2 business days; no termination clause.`,
-      plain: `Contracts and invoices use fuzzy phrases — "to be decided later", "as we discussed" — with no clear prices, deliverables or exit terms. Vague paper makes inflated or fake charges hard to challenge later.`,
+      confidence: evidenceConfidence({ evidenceIds: evidence, patternCount: vague.length }),
+      evidenceRefs: evidence,
+      detail: `Recurring vague language in ${evidence.join(", ")}.`,
+      plain: `Several contracts/invoices use fuzzy phrases with unclear prices or deliverables, which makes inflated charges harder to challenge.`,
       regulationRefs: [R.gaap450, R.sox404],
       fraudType: "Contract ambiguity",
     });
   }
-  // records-integrity corroboration of the Compliance Agent's purge finding
-  disclosureFindings.push({
-    id: "F-DIS-003",
-    agentId: "disclosure_agent",
-    title: "Audit-relevant correspondence slated for removal from disclosure records",
-    severity: "critical",
-    confidence: 0.88,
-    evidenceRefs: ["DOC-004"],
-    detail: `Disclosure agent review of DOC-004: email chain covering May Northgate duplicate payments is instructed to be deleted and September Meridian requests moved to a personal archive — removing source records needed to substantiate Note disclosures in the 10-K.`,
-    plain: `Documents that explain suspicious payments were told to disappear right before the auditors arrive. The supporting paper behind the numbers must exist and be complete.`,
-    regulationRefs: [R.sox802, R.regsx],
-    fraudType: "Records destruction",
-  });
 
-  /* ------------------------- Vendor Agent ------------------------- */
-  const vendorFindings: AgentFinding[] = [];
-  const cycle = graph.anomalies.find((a) => a.kind === "cycle");
-  if (cycle) {
-    vendorFindings.push({
-      id: "F-VEN-001",
-      agentId: "vendor_agent",
-      title: "Circular payment flow across three vendors (shell-vendor ring)",
+  const purgeDocs = findPurgeDocs(docs);
+  for (const d of purgeDocs) {
+    const evidence = [d.id];
+    disclosureFindings.push({
+      id: purgeDocs.length === 1 ? "F-DIS-003" : `F-DIS-003-${d.id}`,
+      agentId: "disclosure_agent",
+      title: "Audit-relevant correspondence slated for removal from disclosure records",
       severity: "critical",
-      confidence: 0.95,
-      evidenceRefs: [cycle.id, ...cycle.nodeIds],
-      detail: `Graph cycle Meridian → Apex → Northgate → Meridian built from inter-vendor "subcontracting / referral / sourcing" payments. All three deposit into ACC-7781 or transit it.`,
-      plain: `The three vendors pass money to each other in a circle — company cash goes out to Vendor A, hops to B, then C, and can come home. Real businesses rarely pay each other in loops; fabricated vendors do.`,
+      confidence: evidenceConfidence({ evidenceIds: evidence }),
+      evidenceRefs: evidence,
+      detail: `${d.id} instructs deletion/archival of records that would normally support disclosure and audit trails.`,
+      plain: `Documents that explain suspicious activity were told to disappear before auditors arrive.`,
+      regulationRefs: [R.sox802, R.regsx],
+      fraudType: "Records destruction",
+    });
+  }
+
+  /* -------------------------- Vendor Agent ------------------------- */
+  const vendorFindings: AgentFinding[] = [];
+  for (const cycle of cycleAnoms) {
+    const evidence = [cycle.id, ...cycle.nodeIds];
+    vendorFindings.push({
+      id: cycleAnoms.length === 1 ? "F-VEN-001" : `F-VEN-001-${cycle.id}`,
+      agentId: "vendor_agent",
+      title: `Circular payment flow across vendors (${cycle.id})`,
+      severity: "critical",
+      confidence: evidenceConfidence({ evidenceIds: evidence }),
+      evidenceRefs: evidence,
+      detail: `Graph cycle ${cycle.id}: ${cycle.title}. Nodes: ${cycle.nodeIds.join(" → ")}.`,
+      plain: `Vendors pass money in a circle (${cycle.title}). Real businesses rarely pay each other in loops; fabricated vendors often do.`,
       regulationRefs: [R.sox404, R.fincenSar],
       fraudType: "Shell-vendor ring",
     });
   }
-  const shared = graph.anomalies.find((a) => a.kind === "shared_account");
-  if (shared) {
+
+  const sharedAnoms = graph.anomalies.filter((a) => a.kind === "shared_account");
+  for (const shared of sharedAnoms) {
+    const evidence = [shared.id, ...shared.nodeIds];
     vendorFindings.push({
-      id: "F-VEN-002",
+      id: sharedAnoms.length === 1 ? "F-VEN-002" : `F-VEN-002-${shared.id}`,
       agentId: "vendor_agent",
-      title: "Two 'unrelated' vendors share one bank account",
+      title: `Distinct vendors share banking identity (${shared.id})`,
       severity: "high",
-      confidence: 0.91,
-      evidenceRefs: [shared.id, "ACC-7781"],
-      detail: `Meridian Office Supply (V-2078) and Northgate Consulting LLC (V-3112) both record ACC-7781 as their bank account of record; vendor-master dedupe check was never run at onboarding.`,
-      plain: `Two suppliers that supposedly have nothing to do with each other bank at the exact same account. That usually means one person owns both — a setup used to split stolen money between fake companies.`,
+      confidence: evidenceConfidence({ evidenceIds: evidence }),
+      evidenceRefs: [...new Set(evidence)],
+      detail: `Shared-account anomaly ${shared.id}: ${shared.title}. Nodes: ${shared.nodeIds.join(", ")}.`,
+      plain: `Multiple suppliers appear to share the same banking destination (${shared.title}). That is a risk indicator for common control — not proof of fraud by itself.`,
       regulationRefs: [R.sox404, R.gaap850],
       fraudType: "Shell company — common ownership",
     });
   }
-  vendorFindings.push({
-    id: "F-VEN-003",
-    agentId: "vendor_agent",
-    title: "New vendor ramped to $107k within 8 months under a single approver",
-    severity: "high",
-    confidence: 0.87,
-    evidenceRefs: ["V-3112", "GA-DEGREE-001", "TX-1040", "TX-1041", "TX-1042", "TX-1043", "TX-1044"],
-    detail: `Northgate onboarded Apr 2025 (first invoice TX-1043 $2,480) reached TX-1044 $48,750 by Nov; 8 of 8 payments approved by e.klein, incl. weekend/night approvals TX-1040–TX-1042. No committee review was triggered (each payment below $50k line).`,
-    plain: `A supplier that appeared in April grew from a $2,480 invoice to a $48,750 one in eight months, and every payment was approved by the same person. Fast-growing vendors need extra scrutiny, not less.`,
-    regulationRefs: [R.sox404, R.acfeBilling],
-    fraudType: "Vendor escalation",
-  });
+
+  const escalations = vendorEscalations(txs);
+  for (const e of escalations) {
+    const evidence = [e.vendorId, ...e.payments.map((t) => t.id)];
+    const degree = graph.anomalies.find(
+      (a) => a.kind === "degree_spike" && a.nodeIds.includes(e.vendorId)
+    );
+    if (degree) evidence.push(degree.id);
+    vendorFindings.push({
+      id: escalations.length === 1 ? "F-VEN-003" : `F-VEN-003-${e.vendorId}`,
+      agentId: "vendor_agent",
+      title: `Rapid vendor escalation — ${e.vendorName} ($${e.total.toLocaleString()} in ${e.spanDays}d)`,
+      severity: "high",
+      confidence: evidenceConfidence({
+        evidenceIds: evidence,
+        patternCount: e.payments.length,
+      }),
+      evidenceRefs: evidence,
+      detail: `${e.vendorName} (${e.vendorId}) grew from first payment ${e.first.id} $${e.first.amount.toLocaleString()} to max ${e.max.id} $${e.max.amount.toLocaleString()} over ${e.spanDays} days; ${Math.round(e.approverShare * 100)}% of ${e.payments.length} payments approved by ${e.dominantApprover}.`,
+      plain: `A relatively new vendor ramped spend quickly under one approver. Fast-growing single-approver vendors need extra scrutiny.`,
+      regulationRefs: [R.sox404, R.acfeBilling],
+      fraudType: "Vendor escalation",
+    });
+  }
 
   /* ------------------------ Compliance Agent ------------------------ */
   const complianceFindings: AgentFinding[] = [];
-  complianceFindings.push({
-    id: "F-CMP-001",
-    agentId: "compliance_agent",
-    title: "Document-destruction request ahead of audit week",
-    severity: "critical",
-    confidence: 0.96,
-    evidenceRefs: ["DOC-004"],
-    detail: `AP Director email instructs a clerk to "delete the earlier email chain about the May Northgate payments" and move records to a personal archive before the 10-K binder is compiled — squarely within SOX §802(a)(2) document-alteration exposure and §802(a)(1) record-retention rules.`,
-    plain: `A manager told a clerk to delete emails about the suspicious payments before the audit. Destroying records to hide problems from auditors is itself a crime, separate from whatever the payments were.`,
-    regulationRefs: [R.sox802, R.sox906],
-    fraudType: "Records destruction",
-  });
-  complianceFindings.push({
-    id: "F-CMP-002",
-    agentId: "compliance_agent",
-    title: "ICFR deficiency: vendor-master and duplicate-payment controls failed",
-    severity: "high",
-    confidence: 0.84,
-    evidenceRefs: ["TX-1036", "TX-1037", "TX-1039"],
-    detail: `Three-way match and vendor dedupe controls allowed duplicate payments to clear (TX-1036/1037/1039) and deficiencies aggregate to a significant-deficiency-level finding for SOX §404 purposes.`,
-    plain: `The company's own safety checks (catching double payments, checking vendors are who they say) did not work. Auditors will treat this as a broken internal-control system that must be reported.`,
-    regulationRefs: [R.sox404],
-    fraudType: "Internal control deficiency",
-  });
-  // related-party screening failure corroborates the Disclosure Agent's finding
-  const rpAnom = graph.anomalies.find((a) => a.kind === "related_party");
-  if (rpAnom) {
+  for (const d of purgeDocs) {
+    const evidence = [d.id];
     complianceFindings.push({
-      id: "F-CMP-003",
+      id: purgeDocs.length === 1 ? "F-CMP-001" : `F-CMP-001-${d.id}`,
       agentId: "compliance_agent",
-      title: "Related-party screening not performed at vendor onboarding",
+      title: "Document-destruction request ahead of audit",
+      severity: "critical",
+      confidence: evidenceConfidence({ evidenceIds: evidence }),
+      evidenceRefs: evidence,
+      detail: `${d.id} contains instructions to delete or personally archive audit-relevant correspondence — SOX §802 exposure.`,
+      plain: `A message tells staff to delete or hide records before audit. Destroying records to impede auditors is itself a serious violation.`,
+      regulationRefs: [R.sox802, R.sox906],
+      fraudType: "Records destruction",
+    });
+  }
+
+  if (dupPairs.length >= 1) {
+    const evidence = [...new Set(dupPairs.flatMap((p) => [p.a, p.b]))];
+    complianceFindings.push({
+      id: "F-CMP-002",
+      agentId: "compliance_agent",
+      title: "ICFR deficiency: duplicate-payment controls failed",
       severity: "high",
-      confidence: 0.82,
-      evidenceRefs: [rpAnom.id, "DOC-007"],
-      detail: `SOX §404 control CC-7.2 (officer-interest vendor screening) did not operate: Northgate onboarded without a completed questionnaire, and the household link surfaced only via registry cross-match (GA-RP-001).`,
-      plain: `The company skipped the check that asks 'is this vendor connected to our own staff?' before onboarding. That missing check is exactly how hidden relationships slip into the books.`,
+      confidence: evidenceConfidence({ evidenceIds: evidence, patternCount: dupPairs.length }),
+      evidenceRefs: evidence,
+      detail: `${dupPairs.length} duplicate payment pair(s) cleared the ledger (${evidence.join(", ")}), indicating three-way-match / duplicate controls did not operate effectively.`,
+      plain: `The company's duplicate-payment controls did not stop repeated identical payments. That is an internal-control failure.`,
+      regulationRefs: [R.sox404],
+      fraudType: "Internal control deficiency",
+    });
+  }
+
+  for (const rpAnom of relatedPartyAnoms) {
+    const evidence = [rpAnom.id, ...rpAnom.nodeIds];
+    for (const d of rpDocs) evidence.push(d.id);
+    complianceFindings.push({
+      id: relatedPartyAnoms.length === 1 ? "F-CMP-003" : `F-CMP-003-${rpAnom.id}`,
+      agentId: "compliance_agent",
+      title: `Related-party screening control gap (${rpAnom.id})`,
+      severity: "high",
+      confidence: evidenceConfidence({ evidenceIds: evidence }),
+      evidenceRefs: [...new Set(evidence)],
+      detail: `Related-party graph anomaly ${rpAnom.id} (${rpAnom.title}) indicates screening did not prevent the relationship entering the vendor network${rpDocs.length ? `; reviewed ${rpDocs.map((d) => d.id).join(", ")}` : ""}.`,
+      plain: `A related-party link (${rpAnom.title}) exists, which means onboarding screening either failed or was skipped.`,
       regulationRefs: [R.sox404, R.gaap850],
       fraudType: "Internal control deficiency — screening",
     });
@@ -398,7 +689,7 @@ export function runAgents(dbscan: DbscanResult, graph: GraphResult): AgentResult
     highestSeverity: highest(findings.map((f) => f.severity)),
     avgConfidence: findings.length
       ? findings.reduce((s, f) => s + f.confidence, 0) / findings.length
-      : 0.5,
+      : 0,
     findings,
     coverage,
   });

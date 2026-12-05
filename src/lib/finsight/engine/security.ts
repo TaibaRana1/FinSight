@@ -17,6 +17,12 @@ export const PERMISSIONS: Permission[] = [
   { id: "view_alerts", label: "View categorized alerts & evidence", roles: ["admin", "analyst", "auditor"], note: "Evidence is exposed with redaction markers for PII fields." },
   { id: "view_penalties", label: "View regulatory penalty exposure", roles: ["admin", "auditor"], note: "Analysts see pass/fail only — penalty exposure is leadership information." },
   { id: "view_ledger", label: "View raw payment ledger", roles: ["admin", "analyst"], note: "Auditors receive aggregated views only (no raw PII)." },
+  {
+    id: "manage_ledger_uploads",
+    label: "Persist / delete company ledger uploads",
+    roles: ["admin", "analyst"],
+    note: "Data-plane access still requires the company API token — UI role alone cannot cross tenants.",
+  },
   { id: "view_audit_trail", label: "View tamper-evident audit trail", roles: ["admin", "auditor"], note: "Analysts see their own actions only." },
   { id: "manage_roles", label: "Manage roles & encryption keys", roles: ["admin"], note: "Key rotation is admin-only." },
 ];

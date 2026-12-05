@@ -23,7 +23,15 @@ import type { AnalysisResult, ValidatedAlert } from "@/lib/finsight/types";
 
 const SEV_COLORS = { critical: "#f43f5e", high: "#fb923c", medium: "#fbbf24", low: "#2dd4bf", info: "#94a3b8" };
 
-export function OverviewTab({ analysis, plainMode }: { analysis: AnalysisResult; plainMode: boolean }) {
+export function OverviewTab({
+  analysis,
+  plainMode,
+  ledgerUpload,
+}: {
+  analysis: AnalysisResult;
+  plainMode: boolean;
+  ledgerUpload?: { fileName: string; parse: { totalRows: number; valid: unknown[]; rejected: unknown[] } } | null;
+}) {
   const { risk, crossValidation, pipelines, smartAudit } = analysis;
 
   const sevData = Object.entries(smartAudit.signalCounts)
@@ -35,6 +43,29 @@ export function OverviewTab({ analysis, plainMode }: { analysis: AnalysisResult;
 
   return (
     <div className="space-y-6">
+      <div className="flex flex-wrap items-center gap-2">
+        <StatusChip tone={analysis.graphSource === "ledger" ? "info" : "muted"}>
+          {analysis.graphSourceLabel}
+        </StatusChip>
+        <StatusChip tone={analysis.transactionSource === "ledger" ? "info" : "muted"}>
+          {analysis.transactionSource === "ledger" ? "Ledger transactions" : "Demo / planted transactions"}
+        </StatusChip>
+        {analysis.transactionSource === "ledger" && ledgerUpload && (
+          <>
+            <StatusChip tone="info">{ledgerUpload.fileName}</StatusChip>
+            <StatusChip tone="muted">{ledgerUpload.parse.totalRows} rows</StatusChip>
+            <StatusChip tone="ok">{ledgerUpload.parse.valid.length} valid</StatusChip>
+            <StatusChip tone={ledgerUpload.parse.rejected.length ? "warn" : "muted"}>
+              {ledgerUpload.parse.rejected.length} rejected
+            </StatusChip>
+            <StatusChip tone="info">{analysis.transactions.length} analyzed</StatusChip>
+          </>
+        )}
+        {analysis.transactionSource === "ledger" && analysis.transactions.length === 0 && (
+          <StatusChip tone="warn">No ledger rows analyzed — planted data was not substituted</StatusChip>
+        )}
+      </div>
+
       {/* row 1: gauge + breakdown + severity mix */}
       <div className="grid gap-4 lg:grid-cols-[380px_1fr_320px]">
         <Card className="fs-pop relative overflow-hidden">

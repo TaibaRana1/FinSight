@@ -28,9 +28,24 @@ const ICONS: Record<string, React.ReactNode> = {
   ShieldCheck: <ShieldCheck className="h-5 w-5" />,
 };
 
-export function AgentsTab({ agents, crossValidation, plainMode }: { agents: AgentResult[]; crossValidation: CrossValidationResult; plainMode: boolean }) {
+export function AgentsTab({
+  agents,
+  crossValidation,
+  transactionSource,
+  plainMode,
+}: {
+  agents: AgentResult[];
+  crossValidation: CrossValidationResult;
+  transactionSource?: "planted" | "ledger";
+  plainMode: boolean;
+}) {
   return (
     <div className="space-y-8">
+      {transactionSource === "ledger" && (
+        <PlainBox tone="teal">
+          Ledger mode: transaction-linked findings cite uploaded ledger IDs only. Document / SYS findings may still appear from the separate unstructured corpus — they are not evidence that the uploaded ledger contained those patterns.
+        </PlainBox>
+      )}
       {/* agent fleet */}
       <div>
         <SectionTitle

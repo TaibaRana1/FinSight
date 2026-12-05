@@ -13,15 +13,28 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { ScatterChart, Scatter, XAxis, YAxis, ZAxis, CartesianGrid, Tooltip as RTooltip, ResponsiveContainer, ReferenceLine } from "recharts";
-import { DbscanResult, Transaction } from "@/lib/finsight/types";
-import { TRANSACTIONS } from "@/lib/finsight/data/transactions";
+import { ClusterPoint, DbscanResult, GraphSourceMode, Transaction } from "@/lib/finsight/types";
 import { PlainBox, SectionTitle, StatusChip, Term } from "./shared";
 
 const CLUSTER_COLORS = ["#2dd4bf", "#a78bfa", "#f59e0b", "#e879f9", "#34d399"];
 
-export function StructuredTab({ dbscan, plainMode }: { dbscan: DbscanResult; plainMode: boolean }) {
+export function StructuredTab({
+  dbscan,
+  transactions,
+  transactionSource,
+  ledgerUpload,
+  plainMode,
+}: {
+  dbscan: DbscanResult;
+  transactions?: Transaction[];
+  transactionSource?: GraphSourceMode;
+  ledgerUpload?: { fileName: string; parse: { totalRows: number; valid: unknown[]; rejected: unknown[] } } | null;
+  plainMode: boolean;
+}) {
   const noise = dbscan.points.filter((p) => p.isNoise);
-  const txById = new Map(TRANSACTIONS.map((t) => [t.id, t]));
+  const txById = new Map((transactions ?? []).map((t) => [t.id, t]));
+  const sourceLabel =
+    transactionSource === "ledger" ? "Ledger-derived transactions" : transactionSource === "planted" ? "Demo / planted transactions" : null;
 
   return (
     <div className="space-y-6">
@@ -35,6 +48,25 @@ export function StructuredTab({ dbscan, plainMode }: { dbscan: DbscanResult; pla
           tone="alert"
           plain="Payments that fit NO group. Isolated outliers get flagged for review — DBSCAN calls them noise."
         />
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        {sourceLabel && (
+          <StatusChip tone={transactionSource === "ledger" ? "info" : "muted"}>{sourceLabel}</StatusChip>
+        )}
+        {transactionSource === "ledger" && ledgerUpload && (
+          <>
+            <StatusChip tone="info">{ledgerUpload.fileName}</StatusChip>
+            <StatusChip tone="muted">{ledgerUpload.parse.totalRows} uploaded</StatusChip>
+            <StatusChip tone="ok">{ledgerUpload.parse.valid.length} valid</StatusChip>
+            <StatusChip tone={ledgerUpload.parse.rejected.length ? "warn" : "muted"}>
+              {ledgerUpload.parse.rejected.length} rejected
+            </StatusChip>
+            <StatusChip tone="info">{dbscan.points.length} analyzed</StatusChip>
+          </>
+        )}
+        {transactionSource === "ledger" && dbscan.points.length === 0 && (
+          <StatusChip tone="warn">No valid ledger rows — structured pipeline idle (demo data not used)</StatusChip>
+        )}
       </div>
 
       <div className="grid gap-4 xl:grid-cols-[1fr_400px]">
@@ -111,7 +143,7 @@ export function StructuredTab({ dbscan, plainMode }: { dbscan: DbscanResult; pla
               <div className="max-h-[300px] space-y-2 overflow-y-auto fs-scroll pr-1">
                 {noise.map((p) => {
                   const tx = txById.get(p.id);
-                  const reason = explainNoise(tx);
+                  const reason = explainNoise(tx, p);
                   return (
                     <NoiseRow key={p.id} id={p.id} vendor={p.vendorName} amount={p.amount} reason={reason} />
                   );
@@ -185,11 +217,16 @@ function NoiseRow({ id, vendor, amount, reason }: { id: string; vendor: string; 
   );
 }
 
-function explainNoise(tx?: Transaction): string {
-  if (!tx) return "Statistical outlier in the feature space.";
-  if (tx.amount >= 20_000) return "Amount is a severe outlier — far beyond any normal disbursement band for this ledger.";
-  if (tx.isWeekend || tx.hourOfDay >= 20) return "Approved outside business hours (weekend / late night), when oversight is minimal.";
-  if (tx.amount >= 9_000 && tx.amount < 10_000) return "Sits suspiciously just under the $10,000 approval threshold.";
-  if (tx.amount >= 12_000) return "Large-value consulting payment away from the routine band.";
+function explainNoise(tx?: Transaction, point?: ClusterPoint): string {
+  const amount = tx?.amount ?? point?.amount;
+  const isWeekend = tx?.isWeekend ?? point?.isWeekend;
+  const hourOfDay = tx?.hourOfDay ?? point?.hourOfDay;
+  if (amount == null) return "Statistical outlier in the feature space.";
+  if (amount >= 20_000) return "Amount is a severe outlier — far beyond any normal disbursement band for this ledger.";
+  if (isWeekend || (typeof hourOfDay === "number" && hourOfDay >= 20)) {
+    return "Approved outside business hours (weekend / late night), when oversight is minimal.";
+  }
+  if (amount >= 9_000 && amount < 10_000) return "Sits suspiciously just under the $10,000 approval threshold.";
+  if (amount >= 12_000) return "Large-value consulting payment away from the routine band.";
   return "Isolated from all dense payment groups.";
 }
