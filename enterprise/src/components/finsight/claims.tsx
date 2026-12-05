@@ -10,7 +10,14 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { AnalysisResult } from "@/lib/finsight/types";
-import { SYS_FORMULAS, SYS_FACTS, SYS_INTEGRITY } from "@/lib/finsight/data/sys";
+import {
+  SYS_DATA_META,
+  SYS_DUAL_BASIS_FY2024,
+  SYS_FORMULAS,
+  SYS_FACTS,
+  SYS_INTEGRITY,
+  SYS_VERIFICATION_SUMMARIES,
+} from "@/lib/finsight/data/sys";
 import { PlainBox, SectionTitle, StatusChip, Term } from "./shared";
 
 const STATUS_STYLE = {
@@ -63,11 +70,13 @@ export function ClaimsTab({ analysis, plainMode }: { analysis: AnalysisResult; p
         <Card className="fs-pop relative overflow-hidden">
           <CardContent className="pt-6 text-center">
             <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-              Report trust score
+              Independent trust score
             </p>
             <p className="mt-2 font-mono text-6xl font-bold text-emerald-400">{cv.trustScore}%</p>
             <p className="mt-1 text-xs text-muted-foreground">
-              {cv.supported}/{cv.totalClaims} claims verified against primary evidence
+              {cv.supported}/{cv.totalClaims} claims under independent verification (not generation
+              closed-loop alone). Generation: {SYS_VERIFICATION_SUMMARIES.generation.supported}/
+              {SYS_VERIFICATION_SUMMARIES.generation.total_claims} supported.
             </p>
             <div className="mt-4 flex justify-center gap-2">
               <StatusChip tone="ok">
@@ -88,8 +97,9 @@ export function ClaimsTab({ analysis, plainMode }: { analysis: AnalysisResult; p
             title="Demo — Systems Limited FY2025 headline metrics"
             sub={
               <>
-                Pre-verified demo claim register (iteration-3): each claim was matched to a
-                page-referenced evidence record in the Systems Limited corpus. Not live PDF OCR.
+                Static Mid-2 snapshot ({SYS_DATA_META.independentReferenceGeneratedAt}): independent
+                verification is primary. FY2024 ratios distinguish AR2024 original vs AR2025
+                restated. Not live PDF OCR.
               </>
             }
           />
@@ -114,12 +124,14 @@ export function ClaimsTab({ analysis, plainMode }: { analysis: AnalysisResult; p
             <Card className="fs-pop">
               <CardContent className="py-3.5">
                 <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                  <Database className="h-3.5 w-3.5" /> Data lineage (previous iteration)
+                  <Database className="h-3.5 w-3.5" /> Restatement lineage (Mid-2)
                 </p>
                 <p className="mt-2 text-[13px] leading-relaxed text-foreground/85">
-                  {SYS_INTEGRITY.restatement.decision} AR2024 original vs AR2025 restated: delta of{" "}
-                  {SYS_INTEGRITY.restatement.delta.toLocaleString()} PKR on CostOfRevenue/GrossProfit
-                  was accepted as a documented restatement, not a discrepancy.
+                  {SYS_INTEGRITY.restatement.decision} Five FY2024 fields differ between AR2024
+                  original and AR2025 restated (e.g. CostOfRevenue delta{" "}
+                  {SYS_INTEGRITY.restatement.fields[0]?.delta.toLocaleString()} PKR). Dual-basis
+                  GPM: original {SYS_DUAL_BASIS_FY2024.original.GrossProfitMargin}% / restated{" "}
+                  {SYS_DUAL_BASIS_FY2024.restated.GrossProfitMargin}%.
                 </p>
               </CardContent>
             </Card>
@@ -139,13 +151,14 @@ export function ClaimsTab({ analysis, plainMode }: { analysis: AnalysisResult; p
           {plainMode && (
             <PlainBox title="What is this tab?" tone="teal">
               Before hunting fraud, the system checks whether the company&apos;s own report tells the
-              truth. It reads 13 factual claims (revenue, margins, ratios…), finds the exact figure
-              in the audited annual report — including the page number — and compares. A{" "}
+              truth. It reads Mid-2 factual claims (revenue, margins, ratios…), finds the exact
+              figure in the audited annual report — including the page number — and compares under
+              an <strong>independent</strong> regime (separate from generation closed-loop). A{" "}
               <Term
                 label="trust score"
-                plain="The share of report statements that match the audited source documents exactly."
+                plain="The share of report statements that match the independent reference evidence."
               />{" "}
-              of 100% means every claim checked out.
+              reflects independent verification, not merely regeneration agreement.
             </PlainBox>
           )}
         </div>
@@ -154,7 +167,7 @@ export function ClaimsTab({ analysis, plainMode }: { analysis: AnalysisResult; p
       <div>
         <SectionTitle
           title="Claim register"
-          sub="All 13 claims with verified values, evidence IDs and PDF page references"
+          sub={`${cv.totalClaims} claims with independent statuses, evidence IDs, and PDF page references`}
         />
         <Card className="fs-pop overflow-hidden">
           <CardContent className="p-0">

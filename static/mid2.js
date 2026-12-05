@@ -71,11 +71,27 @@
 
   function renderDashboard(data) {
     const summary = data.summary || {};
+    const gen = data.generation_summary || {};
     document.getElementById("mid2-trust").textContent =
       summary.trust_score == null ? "—" : `${summary.trust_score}%`;
     document.getElementById("mid2-supported").textContent = summary.supported ?? 0;
     document.getElementById("mid2-contradicted").textContent = summary.contradicted ?? 0;
     document.getElementById("mid2-unverifiable").textContent = summary.unverifiable ?? 0;
+
+    const genTrust = document.getElementById("mid2-gen-trust");
+    if (genTrust) {
+      genTrust.textContent = gen.trust_score == null ? "—" : `${gen.trust_score}%`;
+      document.getElementById("mid2-gen-supported").textContent = gen.supported ?? 0;
+      document.getElementById("mid2-gen-contradicted").textContent = gen.contradicted ?? 0;
+      document.getElementById("mid2-gen-unverifiable").textContent = gen.unverifiable ?? 0;
+    }
+
+    const regime = document.getElementById("mid2-regime-note");
+    if (regime) {
+      regime.textContent = data.independent_verification_available
+        ? "Dashboard KPIs use independent verification. Generation closed-loop scores are shown separately."
+        : "Independent verification artifact missing — showing generation closed-loop results only.";
+    }
 
     const headline = data.headline || {};
     const specs = [
@@ -97,6 +113,43 @@
       `;
     }).join("");
 
+    const dual = data.dual_basis_fy2024 || {};
+    const dualGrid = document.getElementById("mid2-dual-basis-grid");
+    if (dualGrid) {
+      const ratioSpecs = [
+        { key: "GrossProfitMargin", label: "Gross margin", suffix: "%" },
+        { key: "DebtToEquity", label: "Debt-to-equity", suffix: "x" },
+        { key: "CurrentRatio", label: "Current ratio", suffix: "x" },
+      ];
+      dualGrid.innerHTML = ratioSpecs.flatMap((spec) => {
+        return ["original", "restated"].map((basis) => {
+          const raw = dual[basis]?.[spec.key]?.rounded;
+          const value = raw == null ? "—" : `${raw}${spec.suffix}`;
+          return `
+            <article class="mid1-metric">
+              <span class="mid1-metric__label">${escapeHtml(spec.label)} (${escapeHtml(basis)})</span>
+              <strong class="mid1-metric__value">${escapeHtml(value)}</strong>
+              <span class="mid1-metric__id">FY2024 · ${escapeHtml(basis)}</span>
+            </article>
+          `;
+        });
+      }).join("");
+    }
+
+    const restEl = document.getElementById("mid2-restatement");
+    if (restEl) {
+      restEl.innerHTML = (data.restatement_diffs || []).map((row) => `
+        <tr>
+          <td>${escapeHtml(row.period)}</td>
+          <td>${escapeHtml(row.metric)}</td>
+          <td>${escapeHtml(row.generation_restated)}</td>
+          <td>${escapeHtml(row.reference_original)}</td>
+          <td>${escapeHtml(row.delta)}</td>
+          <td>${escapeHtml(row.status)}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="6">No restatement differences loaded.</td></tr>`;
+    }
+
     document.getElementById("mid2-paths").textContent = JSON.stringify(data.paths || {}, null, 2);
   }
 
@@ -116,9 +169,12 @@
         <td>${escapeHtml(row.metric)}</td>
         <td>${escapeHtml(row.claimed_display)}</td>
         <td>${escapeHtml(row.period)}</td>
+        <td>${escapeHtml(row.value_basis || "—")}</td>
+        <td>${escapeHtml(row.source_filing || "—")}</td>
         <td>${escapeHtml(row.comparison_period)}</td>
         <td>${escapeHtml(row.evidence_id)}</td>
         <td class="verdict--${statusClass(row.status)}">${escapeHtml(row.status)}</td>
+        <td>${escapeHtml(row.verification_mode || "—")}</td>
       </tr>
     `).join("");
   }
@@ -143,21 +199,48 @@
     }).join("");
   }
 
-  function renderVerification(data) {
-    document.getElementById("mid2-verification").innerHTML = (data.verification || []).map((row) => `
+  function verificationRowHtml(row) {
+    return `
       <tr>
         <td>${escapeHtml(row.claim_id)}</td>
         <td>${escapeHtml(row.metric)}</td>
         <td>${escapeHtml(row.period)}</td>
+        <td>${escapeHtml(row.value_basis || "—")}</td>
         <td>${escapeHtml(row.claimed_display)}</td>
         <td>${escapeHtml(row.verified_display)}</td>
         <td class="verdict--${statusClass(row.status)}">${escapeHtml(row.status)}</td>
+        <td>${escapeHtml(row.verification_mode || "—")}</td>
         <td>${row.temporal_ok ? "Yes" : "No"}</td>
         <td>${escapeHtml(row.source)}</td>
         <td>${escapeHtml((row.evidence_ids || []).join(", "))}</td>
         <td>${escapeHtml(row.reason)}</td>
       </tr>
-    `).join("");
+    `;
+  }
+
+  function renderVerification(data) {
+    document.getElementById("mid2-verification").innerHTML =
+      (data.verification || []).map(verificationRowHtml).join("");
+    const genBody = document.getElementById("mid2-generation-verification");
+    if (genBody) {
+      genBody.innerHTML =
+        (data.generation_verification || []).map(verificationRowHtml).join("") ||
+        `<tr><td colspan="12">No generation verification rows.</td></tr>`;
+    }
+    const unresolved = document.getElementById("mid2-unresolved");
+    if (unresolved) {
+      unresolved.innerHTML = (data.unresolved || []).map((row) => `
+        <tr>
+          <td>${escapeHtml(row.claim_id)}</td>
+          <td>${escapeHtml(row.metric)}</td>
+          <td>${escapeHtml(row.period)}</td>
+          <td>${escapeHtml(row.value_basis || "—")}</td>
+          <td class="verdict--${statusClass(row.status)}">${escapeHtml(row.status)}</td>
+          <td>${escapeHtml(row.verification_mode || "—")}</td>
+          <td>${escapeHtml(row.reason)}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="7">None — no contradicted or unverifiable rows.</td></tr>`;
+    }
   }
 
   function renderDemoNote(data) {

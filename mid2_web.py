@@ -1,6 +1,8 @@
 """Read-only Mid-2 (FinSight Final iteration) loaders for the Flask UI.
 
 Serves completed SYS pipeline JSON/TXT. Does not re-run Mid-2 processing.
+Exposes independent verification (primary), generation closed-loop verification,
+value_basis, and restatement differences.
 """
 from __future__ import annotations
 
@@ -20,6 +22,8 @@ CLAIMS_JSON = DATA / "claims" / "SYS_FY2025_claims.json"
 CLEAN_JSON = DATA / "clean" / "SYS_cleaned.json"
 METRICS_JSON = DATA / "metrics" / "SYS_metrics.json"
 VERIFY_JSON = DATA / "verification" / "SYS_FY2025_verification.json"
+INDEPENDENT_VERIFY_JSON = DATA / "verification" / "SYS_FY2025_independent_verification.json"
+REFERENCE_JSON = DATA / "reference" / "SYS_independent_reference.json"
 
 REQUIRED = (REPORT_TXT, CLAIMS_JSON, CLEAN_JSON, METRICS_JSON, VERIFY_JSON)
 
@@ -122,6 +126,7 @@ def build_evidence_rows(cleaned: dict, metrics: dict) -> list[dict]:
                 "unit": record.get("unit"),
                 "source": record.get("source"),
                 "pdf_page": record.get("pdf_page"),
+                "value_basis": record.get("value_basis") or "—",
                 "formula": None,
                 "inputs": [],
             }
@@ -142,11 +147,136 @@ def build_evidence_rows(cleaned: dict, metrics: dict) -> list[dict]:
                     "unit": payload.get("unit"),
                     "source": "computed",
                     "pdf_page": None,
+                    "value_basis": payload.get("value_basis") or "restated_working",
+                    "formula": payload.get("formula"),
+                    "inputs": payload.get("inputs") or [],
+                }
+            )
+    dual = metrics.get("dual_basis_fy2024_ratios") or {}
+    for basis, block in dual.items():
+        for metric_name, payload in (block or {}).items():
+            rows.append(
+                {
+                    "kind": "dual_basis_ratio",
+                    "evidence_id": f"{entity}-FY2024-{metric_name}-{basis}",
+                    "metric": metric_name,
+                    "period": "FY2024",
+                    "value_display": fmt_claim_value(
+                        payload.get("rounded", payload.get("value")),
+                        payload.get("unit") or "",
+                    ),
+                    "unit": payload.get("unit"),
+                    "source": payload.get("source_document") or "computed",
+                    "pdf_page": None,
+                    "value_basis": basis,
                     "formula": payload.get("formula"),
                     "inputs": payload.get("inputs") or [],
                 }
             )
     return rows
+
+
+def _summary_from_verification(verification: dict[str, Any] | None) -> dict[str, Any]:
+    if not verification:
+        return {
+            "total_claims": 0,
+            "supported": 0,
+            "contradicted": 0,
+            "unverifiable": 0,
+            "trust_score": None,
+        }
+    results = verification.get("results") or []
+    summary = verification.get("summary") or {}
+    total = int(summary.get("total_claims") or len(results) or 0) or 1
+    supported = int(summary.get("supported") or 0)
+    trust = round(100.0 * supported / total, 1) if total else None
+    return {
+        "total_claims": summary.get("total_claims", len(results)),
+        "supported": summary.get("supported", 0),
+        "contradicted": summary.get("contradicted", 0),
+        "unverifiable": summary.get("unverifiable", 0),
+        "trust_score": trust,
+    }
+
+
+def _verify_rows(results: list[dict]) -> list[dict]:
+    verify_rows = []
+    for row in results:
+        temporal = row.get("temporal_check") or {}
+        provenance = row.get("provenance_check") or {}
+        verify_rows.append(
+            {
+                "claim_id": row.get("claim_id"),
+                "metric": row.get("metric"),
+                "period": row.get("period"),
+                "value_basis": row.get("value_basis")
+                or provenance.get("claim_value_basis")
+                or "—",
+                "claimed_display": fmt_claim_value(row.get("claimed_value"), row.get("unit") or ""),
+                "verified_display": fmt_claim_value(
+                    row.get("verified_value"), row.get("unit") or ""
+                ),
+                "status": row.get("status"),
+                "verification_mode": row.get("verification_mode") or "generation",
+                "temporal_ok": bool(temporal.get("passed")),
+                "source": row.get("source"),
+                "pdf_page": row.get("pdf_page"),
+                "evidence_ids": row.get("evidence_ids") or [],
+                "reason": row.get("reason"),
+            }
+        )
+    return verify_rows
+
+
+def unresolved_rows(results: list[dict]) -> list[dict]:
+    out = []
+    for row in results or []:
+        if row.get("status") in {"Contradicted", "Unverifiable"}:
+            out.append(
+                {
+                    "claim_id": row.get("claim_id"),
+                    "metric": row.get("metric"),
+                    "period": row.get("period"),
+                    "value_basis": row.get("value_basis") or "—",
+                    "status": row.get("status"),
+                    "verification_mode": row.get("verification_mode") or "—",
+                    "reason": row.get("reason"),
+                }
+            )
+    return out
+
+
+def restatement_diff_rows(reference: dict | None) -> list[dict]:
+    if not reference:
+        return []
+    rows = []
+    for diff in reference.get("cross_source_differences_vs_generation") or []:
+        rows.append(
+            {
+                "period": diff.get("period"),
+                "metric": diff.get("metric"),
+                "generation_restated": diff.get("generation_value"),
+                "reference_original": diff.get("reference_value"),
+                "delta": diff.get("delta"),
+                "status": diff.get("status"),
+                "independence": diff.get("independence"),
+            }
+        )
+    return rows
+
+
+def _dual_basis_summary(metrics: dict) -> dict[str, Any]:
+    dual = metrics.get("dual_basis_fy2024_ratios") or {}
+    out: dict[str, Any] = {"original": {}, "restated": {}}
+    for basis in ("original", "restated"):
+        for name, payload in (dual.get(basis) or {}).items():
+            out[basis][name] = {
+                "rounded": payload.get("rounded"),
+                "unit": payload.get("unit"),
+                "value_basis": payload.get("value_basis") or basis,
+                "source_document": payload.get("source_document"),
+            }
+    return out
 
 
 @lru_cache(maxsize=1)
@@ -157,21 +287,26 @@ def load_bundle() -> dict[str, Any]:
     cleaned = json.loads(CLEAN_JSON.read_text(encoding="utf-8"))
     metrics = json.loads(METRICS_JSON.read_text(encoding="utf-8"))
     claims_doc = json.loads(CLAIMS_JSON.read_text(encoding="utf-8"))
-    verification = json.loads(VERIFY_JSON.read_text(encoding="utf-8"))
+    generation = json.loads(VERIFY_JSON.read_text(encoding="utf-8"))
+    independent = None
+    independent_available = INDEPENDENT_VERIFY_JSON.exists()
+    if independent_available:
+        independent = json.loads(INDEPENDENT_VERIFY_JSON.read_text(encoding="utf-8"))
+    reference = None
+    if REFERENCE_JSON.exists():
+        reference = json.loads(REFERENCE_JSON.read_text(encoding="utf-8"))
+
     report_meta = (
         json.loads(REPORT_JSON.read_text(encoding="utf-8")) if REPORT_JSON.exists() else {}
     )
     report_text = REPORT_TXT.read_text(encoding="utf-8")
-    results = verification.get("results") or []
-    summary = verification.get("summary") or {}
-    total = int(summary.get("total_claims") or len(results) or 1)
-    supported = int(summary.get("supported") or 0)
-    trust = round(100.0 * supported / total, 1) if total else None
-    evidence_status = status_by_evidence(results)
+
+    primary_results = (independent or generation).get("results") or []
+    generation_results = generation.get("results") or []
+    evidence_status = status_by_evidence(primary_results)
+    status_by_claim = {row.get("claim_id"): row for row in primary_results}
 
     claims = claims_doc.get("claims") or []
-    status_by_claim = {row.get("claim_id"): row for row in results}
-
     claim_rows = []
     for claim in claims:
         cid = claim.get("claim_id")
@@ -184,35 +319,17 @@ def load_bundle() -> dict[str, Any]:
                     claim.get("claimed_value"), claim.get("unit") or ""
                 ),
                 "period": claim.get("period"),
+                "value_basis": claim.get("value_basis") or "—",
+                "source_filing": claim.get("source_filing") or "—",
                 "comparison_period": claim.get("comparison_period") or "—",
                 "evidence_id": claim.get("evidence_id"),
                 "status": status_row.get("status", "—"),
-            }
-        )
-
-    verify_rows = []
-    for row in results:
-        temporal = row.get("temporal_check") or {}
-        verify_rows.append(
-            {
-                "claim_id": row.get("claim_id"),
-                "metric": row.get("metric"),
-                "period": row.get("period"),
-                "claimed_display": fmt_claim_value(row.get("claimed_value"), row.get("unit") or ""),
-                "verified_display": fmt_claim_value(
-                    row.get("verified_value"), row.get("unit") or ""
-                ),
-                "status": row.get("status"),
-                "temporal_ok": bool(temporal.get("passed")),
-                "source": row.get("source"),
-                "pdf_page": row.get("pdf_page"),
-                "evidence_ids": row.get("evidence_ids") or [],
-                "reason": row.get("reason"),
+                "verification_mode": status_row.get("verification_mode") or "—",
             }
         )
 
     snapshot: dict[str, dict] = {}
-    for row in results:
+    for row in primary_results:
         key = row.get("metric_key") or row.get("metric")
         snapshot.setdefault(key, {})[row.get("period")] = {
             "v": row.get("verified_value"),
@@ -220,7 +337,13 @@ def load_bundle() -> dict[str, Any]:
             "id": (row.get("evidence_ids") or [None])[0],
             "page": row.get("pdf_page"),
             "src": row.get("source"),
+            "basis": row.get("value_basis"),
         }
+
+    independent_summary = _summary_from_verification(independent)
+    generation_summary = _summary_from_verification(generation)
+    # Dashboard KPIs: independent primary when available
+    summary = independent_summary if independent_available else generation_summary
 
     return {
         "available": True,
@@ -234,13 +357,11 @@ def load_bundle() -> dict[str, Any]:
             "comparison": metrics.get("comparison") or "FY2025 vs FY2024",
         },
         "headline": metrics.get("headline_fy2025") or {},
-        "summary": {
-            "total_claims": summary.get("total_claims", len(results)),
-            "supported": summary.get("supported", 0),
-            "contradicted": summary.get("contradicted", 0),
-            "unverifiable": summary.get("unverifiable", 0),
-            "trust_score": trust,
-        },
+        "dual_basis_fy2024": _dual_basis_summary(metrics),
+        "summary": summary,
+        "independent_summary": independent_summary,
+        "generation_summary": generation_summary,
+        "independent_verification_available": independent_available,
         "report": {
             "text": report_text,
             "html": highlight_report(report_text, evidence_status),
@@ -248,7 +369,18 @@ def load_bundle() -> dict[str, Any]:
             "filename": REPORT_TXT.name,
         },
         "claims": claim_rows,
-        "verification": verify_rows,
+        "verification": _verify_rows(primary_results),
+        "independent_verification": _verify_rows(primary_results)
+        if independent_available
+        else [],
+        "generation_verification": _verify_rows(generation_results),
+        "unresolved": unresolved_rows(primary_results),
+        "restatement_diffs": restatement_diff_rows(reference),
+        "reference_meta": {
+            "generated_at": (reference or {}).get("generated_at"),
+            "role": (reference or {}).get("role"),
+            "independence_summary": (reference or {}).get("independence_summary"),
+        },
         "evidence": build_evidence_rows(cleaned, metrics),
         "paths": {
             "report": str(REPORT_TXT.relative_to(ROOT)),
@@ -256,5 +388,7 @@ def load_bundle() -> dict[str, Any]:
             "cleaned": str(CLEAN_JSON.relative_to(ROOT)),
             "metrics": str(METRICS_JSON.relative_to(ROOT)),
             "verification": str(VERIFY_JSON.relative_to(ROOT)),
+            "independent_verification": str(INDEPENDENT_VERIFY_JSON.relative_to(ROOT)),
+            "reference": str(REFERENCE_JSON.relative_to(ROOT)),
         },
     }

@@ -63,34 +63,16 @@ def _ui_rows_from_verification(
                     claim.get("claimed_value"), claim.get("unit") or ""
                 ),
                 "period": claim.get("period"),
+                "value_basis": claim.get("value_basis") or "—",
+                "source_filing": claim.get("source_filing") or "—",
                 "comparison_period": claim.get("comparison_period") or "—",
                 "evidence_id": claim.get("evidence_id"),
                 "status": status_row.get("status", "—"),
+                "verification_mode": status_row.get("verification_mode") or "generation",
             }
         )
 
-    verify_rows = []
-    for row in results:
-        temporal = row.get("temporal_check") or {}
-        verify_rows.append(
-            {
-                "claim_id": row.get("claim_id"),
-                "metric": row.get("metric"),
-                "period": row.get("period"),
-                "claimed_display": mid2_web.fmt_claim_value(
-                    row.get("claimed_value"), row.get("unit") or ""
-                ),
-                "verified_display": mid2_web.fmt_claim_value(
-                    row.get("verified_value"), row.get("unit") or ""
-                ),
-                "status": row.get("status"),
-                "temporal_ok": bool(temporal.get("passed")),
-                "source": row.get("source"),
-                "pdf_page": row.get("pdf_page"),
-                "evidence_ids": row.get("evidence_ids") or [],
-                "reason": row.get("reason"),
-            }
-        )
+    verify_rows = mid2_web._verify_rows(results)
 
     snapshot: dict[str, dict] = {}
     for row in results:
@@ -119,6 +101,7 @@ def _ui_rows_from_verification(
             "comparison": metrics.get("comparison") or "FY2025 vs FY2024",
         },
         "headline": metrics.get("headline_fy2025") or {},
+        "dual_basis_fy2024": mid2_web._dual_basis_summary(metrics),
         "summary": {
             "total_claims": summary.get("total_claims", len(results)),
             "supported": summary.get("supported", 0),
@@ -127,6 +110,14 @@ def _ui_rows_from_verification(
             "temporal_flags": summary.get("temporal_flags", 0),
             "trust_score": trust,
         },
+        "generation_summary": {
+            "total_claims": summary.get("total_claims", len(results)),
+            "supported": summary.get("supported", 0),
+            "contradicted": summary.get("contradicted", 0),
+            "unverifiable": summary.get("unverifiable", 0),
+            "trust_score": trust,
+        },
+        "independent_verification_available": False,
         "report": {
             "text": report_text,
             "html": mid2_web.highlight_report(report_text, evidence_status),
@@ -135,6 +126,13 @@ def _ui_rows_from_verification(
         },
         "claims": claim_rows,
         "verification": verify_rows,
+        "generation_verification": verify_rows,
+        "unresolved": mid2_web.unresolved_rows(results),
+        "restatement_diffs": mid2_web.restatement_diff_rows(
+            json.loads(mid2_web.REFERENCE_JSON.read_text(encoding="utf-8"))
+            if mid2_web.REFERENCE_JSON.exists()
+            else None
+        ),
         "evidence": mid2_web.build_evidence_rows(cleaned, metrics),
         "paths": {
             "report": str(mid2_web.REPORT_TXT.relative_to(ROOT)),

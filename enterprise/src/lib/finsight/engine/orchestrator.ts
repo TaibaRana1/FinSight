@@ -16,7 +16,16 @@
 import { TRANSACTIONS } from "../data/transactions";
 import { DOCS } from "../data/docs";
 import { GRAPH_EDGES, GRAPH_NODES } from "../data/graph";
-import { SYS_CLAIMS, SYS_COMPUTED, SYS_ENTITY, SYS_FACTS, SYS_INTEGRITY } from "../data/sys";
+import {
+  SYS_CLAIMS,
+  SYS_COMPUTED,
+  SYS_DATA_META,
+  SYS_DUAL_BASIS_FY2024,
+  SYS_ENTITY,
+  SYS_FACTS,
+  SYS_INTEGRITY,
+  SYS_VERIFICATION_SUMMARIES,
+} from "../data/sys";
 import { buildFeatures, dbscan } from "./dbscan";
 import { analyzeGraph } from "./graph";
 import { buildGraphFromLedger } from "./ledgerGraph";
@@ -412,12 +421,16 @@ function claimVerificationUnavailable(): ClaimVerificationResult {
   };
 }
 
-/** Demo / planted only — Systems Limited iteration-3 claim register. */
+/** Demo / planted only — Systems Limited Mid-2 claim register (independent-primary). */
 function claimVerificationDemo(): ClaimVerificationResult {
   const total = SYS_CLAIMS.length;
-  const supported = SYS_CLAIMS.filter((c) => c.status === "Supported").length;
-  const contradicted = SYS_CLAIMS.filter((c) => c.status === "Contradicted").length;
+  const supported = SYS_CLAIMS.filter((c) => c.independentStatus === "Supported").length;
+  const contradicted = SYS_CLAIMS.filter((c) => c.independentStatus === "Contradicted").length;
   const unverifiable = total - supported - contradicted;
+  const indSummary = SYS_VERIFICATION_SUMMARIES.independent;
+  const trustFromIndependent = Math.round(
+    (100 * (indSummary.supported ?? supported)) / Math.max(indSummary.total_claims ?? total, 1),
+  );
 
   const fmt = (value: number, unit: string) => {
     if (unit === "PKR_billion") return `PKR ${value.toFixed(1)}B`;
@@ -432,11 +445,21 @@ function claimVerificationDemo(): ClaimVerificationResult {
     { label: "Net Margin", value: `${SYS_COMPUTED.FY2025.NetProfitMargin.toFixed(2)}%`, plain: "The company keeps ~14 cents of final profit per revenue dollar." },
     { label: "Debt-to-Equity", value: `${SYS_COMPUTED.FY2025.DebtToEquity.toFixed(2)}x`, plain: "Owes about 55 cents of debt per dollar of owner investment — comfortable." },
     { label: "Current Ratio", value: `${SYS_COMPUTED.FY2025.CurrentRatio.toFixed(2)}x`, plain: "Can cover its short-term bills ~2.7 times over — healthy liquidity." },
+    {
+      label: "FY2024 GPM original",
+      value: `${SYS_DUAL_BASIS_FY2024.original.GrossProfitMargin.toFixed(2)}%`,
+      plain: "AR2024 original gross margin — distinct from the restated comparative.",
+    },
+    {
+      label: "FY2024 GPM restated",
+      value: `${SYS_DUAL_BASIS_FY2024.restated.GrossProfitMargin.toFixed(2)}%`,
+      plain: "AR2025 restated FY2024 gross margin used in the working dataset.",
+    },
   ];
 
   return {
     available: true,
-    trustScore: Math.round((100 * supported) / Math.max(total, 1)),
+    trustScore: trustFromIndependent,
     totalClaims: total,
     supported,
     contradicted,
@@ -447,8 +470,8 @@ function claimVerificationDemo(): ClaimVerificationResult {
       claimedValue: fmt(c.claimedValue, c.unit),
       verifiedValue: fmt(c.verifiedValue, c.unit),
       period: c.period,
-      status: c.status,
-      reason: c.reason,
+      status: c.independentStatus as "Supported" | "Contradicted" | "Unverifiable",
+      reason: `${c.reason} [mode=${c.verificationMode}; basis=${c.valueBasis ?? "n/a"}; generation=${c.generationStatus}; source=${SYS_DATA_META.independentVerificationFile}]`,
       evidenceId: c.evidenceId,
       pdfPage: c.pdfPage,
     })),
