@@ -2,7 +2,7 @@
  * Orchestrator — runs the complete dual-pipeline, multi-agent analysis:
  *
  *   structured ledger ──► DBSCAN clustering ──► structured anomalies ─┐
- *   unstructured docs  ──► graph analysis + LLM cues ─────────────────┤
+ *   unstructured docs  ──► graph analysis (optional LLM scan is separate) ┤
  *                                                                     ├──► 6 agents
  *   SYS claim verification (iteration-3 outputs) ─────────────────────┘         │
  *                                                                              ▼
@@ -14,6 +14,7 @@
  */
 
 import { TRANSACTIONS } from "../data/transactions";
+import { DOCS } from "../data/docs";
 import { GRAPH_EDGES, GRAPH_NODES } from "../data/graph";
 import { SYS_CLAIMS, SYS_COMPUTED, SYS_ENTITY, SYS_FACTS, SYS_INTEGRITY } from "../data/sys";
 import { buildFeatures, dbscan } from "./dbscan";
@@ -22,12 +23,14 @@ import { buildGraphFromLedger } from "./ledgerGraph";
 import { runAgents } from "./agents";
 import { runCompliance } from "./compliance";
 import { computeRatios } from "./ratios";
+import { getAnalysisHistoryView, recordAnalysisHistory } from "./analysis-history";
 import { crossValidate } from "./crossval";
 import { computeRisk } from "./risk";
 import { recordEvent } from "./security";
 import { LEDGER_UPLOAD_REQUIRED_MESSAGE } from "../ledger/csvImport";
 import type {
   AnalysisResult,
+  ClaimVerificationResult,
   DbscanResult,
   GraphResult,
   GraphSourceMode,
@@ -35,6 +38,7 @@ import type {
   ReportType,
   Severity,
   Transaction,
+  UnstructuredDoc,
 } from "../types";
 
 export type RunAnalysisOptions = {
@@ -46,6 +50,12 @@ export type RunAnalysisOptions = {
    * Ignored in planted/demo mode (demo always uses TRANSACTIONS).
    */
   transactions?: Transaction[];
+  /**
+   * Unstructured documents for ledger mode only.
+   * Demo/planted always uses planted DOCS. Ledger never falls back to DOCS —
+   * omitted or empty means no document-based findings.
+   */
+  docs?: UnstructuredDoc[];
   /** When analysis used a persisted upload — stored on AnalysisResult for traceability. */
   ledgerUploadId?: string;
   ledgerCompanyId?: string;
@@ -74,6 +84,54 @@ export function resolveTransactionCorpus(
     return { transactionSource: "ledger", transactions: sanitizeLedgerTransactions(raw) };
   }
   return { transactionSource: "planted", transactions: TRANSACTIONS };
+}
+
+/**
+ * Resolve the unstructured document corpus for a run.
+ * Demo/planted → planted DOCS only.
+ * Ledger → explicitly supplied docs only (empty array if omitted; never planted DOCS).
+ */
+export function resolveDocumentCorpus(
+  mode: GraphSourceMode,
+  options: RunAnalysisOptions = {}
+): { documentSource: GraphSourceMode; docs: UnstructuredDoc[] } {
+  if (mode === "ledger") {
+    const raw = Array.isArray(options.docs) ? options.docs : [];
+    return { documentSource: "ledger", docs: sanitizeLedgerDocuments(raw) };
+  }
+  return { documentSource: "planted", docs: DOCS };
+}
+
+/** Keep usable unstructured docs; skip invalid without fabricating or substituting planted DOCS. */
+export function sanitizeLedgerDocuments(rows: UnstructuredDoc[]): UnstructuredDoc[] {
+  const out: UnstructuredDoc[] = [];
+  for (const d of rows) {
+    if (!d || typeof d !== "object") continue;
+    if (typeof d.id !== "string" || !d.id.trim()) continue;
+    if (typeof d.body !== "string") continue;
+    const kind = d.kind;
+    if (
+      kind !== "invoice" &&
+      kind !== "email" &&
+      kind !== "contract" &&
+      kind !== "disclosure" &&
+      kind !== "memo"
+    ) {
+      continue;
+    }
+    out.push({
+      id: d.id.trim(),
+      kind,
+      title: typeof d.title === "string" ? d.title : "",
+      from: typeof d.from === "string" ? d.from : "",
+      to: typeof d.to === "string" ? d.to : "",
+      date: typeof d.date === "string" ? d.date : "",
+      amount: typeof d.amount === "number" && Number.isFinite(d.amount) ? d.amount : undefined,
+      body: d.body,
+      plantedTag: d.plantedTag,
+    });
+  }
+  return out;
 }
 
 /** Keep rows that have the fields DBSCAN + ledger graph need; skip invalid without fabricating. */
@@ -296,22 +354,25 @@ const REPORT_CONFIG: Record<
   },
 };
 
-function smartAudit(reportType: ReportType, findings: { severity: Severity }[], riskTotal: number) {
+async function smartAudit(
+  reportType: ReportType,
+  findings: { severity: Severity }[],
+  mode: GraphSourceMode,
+  historyPersistOk: boolean
+) {
   const cfg = REPORT_CONFIG[reportType];
   const counts: Record<Severity, number> = { critical: 0, high: 0, medium: 0, low: 0, info: 0 };
   for (const f of findings) counts[f.severity] += 1;
 
-  // deterministic pseudo-trend: risk trajectory across the last four review cycles
-  const base = riskTotal;
-  const trend = [
-    { period: "FY2022", score: Math.max(8, Math.round(base * 0.22)) },
-    { period: "FY2023", score: Math.max(10, Math.round(base * 0.38)) },
-    { period: "FY2024", score: Math.max(14, Math.round(base * 0.55)) },
-    { period: "FY2025", score: Math.round(base) },
-  ];
+  // Genuine mode-scoped Prisma history only — never fabricate FY / MoM series from current risk.
+  const history = await getAnalysisHistoryView(mode);
 
   const next = new Date();
   next.setDate(next.getDate() + cfg.nextDays);
+
+  const persistNote = historyPersistOk
+    ? ""
+    : " Current run was not permanently saved to database history.";
 
   return {
     reportType,
@@ -319,7 +380,13 @@ function smartAudit(reportType: ReportType, findings: { severity: Severity }[], 
     activeRuleSets: cfg.active,
     inactiveRuleSets: cfg.inactive,
     signalCounts: counts,
-    riskTrend: trend,
+    riskTrend: history.riskTrend,
+    historyComparison: history.comparison,
+    historySource: "prisma_database" as const,
+    historyMode: history.mode,
+    historyNote: history.note + persistNote,
+    historyPersisted: historyPersistOk,
+    historyDatabaseAvailable: history.databaseAvailable,
     reviewPackage: cfg.package,
     nextReview: next.toISOString().slice(0, 10),
     adaptationNote: cfg.note,
@@ -328,7 +395,25 @@ function smartAudit(reportType: ReportType, findings: { severity: Severity }[], 
 
 /* ---------------------------- claim verification ---------------------------- */
 
-function claimVerificationBlock() {
+const LEDGER_CLAIMS_UNAVAILABLE =
+  "Not available — financial statements / report claims were not provided for this uploaded ledger. Systems Limited demo claims are not applied.";
+
+function claimVerificationUnavailable(): ClaimVerificationResult {
+  return {
+    available: false,
+    unavailableReason: LEDGER_CLAIMS_UNAVAILABLE,
+    trustScore: 0,
+    totalClaims: 0,
+    supported: 0,
+    contradicted: 0,
+    unverifiable: 0,
+    claims: [],
+    headline: [],
+  };
+}
+
+/** Demo / planted only — Systems Limited iteration-3 claim register. */
+function claimVerificationDemo(): ClaimVerificationResult {
   const total = SYS_CLAIMS.length;
   const supported = SYS_CLAIMS.filter((c) => c.status === "Supported").length;
   const contradicted = SYS_CLAIMS.filter((c) => c.status === "Contradicted").length;
@@ -350,6 +435,7 @@ function claimVerificationBlock() {
   ];
 
   return {
+    available: true,
     trustScore: Math.round((100 * supported) / Math.max(total, 1)),
     totalClaims: total,
     supported,
@@ -370,15 +456,35 @@ function claimVerificationBlock() {
   };
 }
 
+function resolveClaimVerification(mode: GraphSourceMode): ClaimVerificationResult {
+  return mode === "ledger" ? claimVerificationUnavailable() : claimVerificationDemo();
+}
+
+function resolveEntity(mode: GraphSourceMode): { entity: string; entityName: string; currency: string } {
+  if (mode === "ledger") {
+    return {
+      entity: "UPLOAD",
+      entityName: "Uploaded ledger (entity not identified from statements)",
+      currency: "USD",
+    };
+  }
+  return {
+    entity: SYS_ENTITY.entity,
+    entityName: SYS_ENTITY.name,
+    currency: SYS_ENTITY.currency,
+  };
+}
+
 /* ------------------------------- main runner -------------------------------- */
 
-export function runAnalysis(
+export async function runAnalysis(
   reportType: ReportType,
   role: string,
   options: RunAnalysisOptions = {}
-): AnalysisResult {
+): Promise<AnalysisResult> {
   const graphSource: GraphSourceMode = options.graphSource === "ledger" ? "ledger" : "planted";
   const { transactionSource, transactions: txs } = resolveTransactionCorpus(graphSource, options);
+  const { documentSource, docs } = resolveDocumentCorpus(graphSource, options);
 
   // Ledger with no valid rows: do not run DBSCAN, graph, agents, ratios, or risk.
   // Demo/planted mode is unaffected (always has TRANSACTIONS).
@@ -390,14 +496,71 @@ export function runAnalysis(
   const resolved = resolveGraph(graphSource, txs);
   const { graph, graphSourceLabel, ledgerGraphMeta } = resolved;
 
-  // Always pass the resolved corpus — agents must never fall back to planted txs in ledger mode.
-  const agents = runAgents(structured, graph, { transactions: txs });
+  // Always pass explicit txs + docs — agents must never fall back to planted corpora in ledger mode.
+  const agents = runAgents(structured, graph, { transactions: txs, docs });
   const allFindings = agents.flatMap((a) => a.findings);
   const compliance = runCompliance(allFindings, reportType);
-  const ratios = computeRatios(txs);
+  const ratios = computeRatios(txs, graphSource);
   const crossValidation = crossValidate(allFindings);
-  const risk = computeRisk(allFindings, compliance, ratios, structured.noiseRatio);
-  const smartAuditResult = smartAudit(reportType, allFindings, risk.total);
+  const claimVerification = resolveClaimVerification(graphSource);
+  const entityMeta = resolveEntity(graphSource);
+  const risk = computeRisk(allFindings, compliance, ratios, {
+    crossValidation,
+    structured: {
+      noiseCount: structured.noiseCount,
+      pointCount: structured.points.length,
+      noiseRatio: structured.noiseRatio,
+    },
+  });
+
+  const runId = `RUN-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
+  const generatedAt = new Date().toISOString();
+
+  const severityCounts: Record<Severity, number> = {
+    critical: 0,
+    high: 0,
+    medium: 0,
+    low: 0,
+    info: 0,
+  };
+  for (const f of allFindings) severityCounts[f.severity] += 1;
+
+  const persist = await recordAnalysisHistory({
+    runId,
+    graphSource,
+    reportType,
+    riskScore: risk.total,
+    riskLevel: risk.band,
+    findingCount: allFindings.length,
+    criticalCount: severityCounts.critical,
+    highCount: severityCounts.high,
+    mediumCount: severityCounts.medium,
+    lowCount: severityCounts.low,
+    infoCount: severityCounts.info,
+    transactionCount: txs.length,
+    createdAt: generatedAt,
+    ledgerUploadId: graphSource === "ledger" ? options.ledgerUploadId : undefined,
+    snapshot: {
+      band: risk.band,
+      confirmedAlerts: crossValidation.confirmedCount,
+      noiseCount: structured.noiseCount,
+      reportType,
+      criticalCount: severityCounts.critical,
+      highCount: severityCounts.high,
+      mediumCount: severityCounts.medium,
+      lowCount: severityCounts.low,
+      infoCount: severityCounts.info,
+    },
+  });
+
+  const historyPersisted = {
+    ok: persist.ok,
+    storage: persist.storage,
+    error: persist.ok ? undefined : persist.error ?? "Failed to persist analysis history",
+    idempotentReuse: persist.idempotentReuse,
+  };
+
+  const smartAuditResult = await smartAudit(reportType, allFindings, graphSource, persist.ok);
 
   const criticalAlerts = allFindings.filter((f) => f.severity === "critical").length;
   const graphStatus =
@@ -427,7 +590,6 @@ export function runAnalysis(
         ? `${txs.length} ledger rows (below minPts=${structured.minPts}) — no density noise flagged`
         : `${structured.noiseCount} anomalous payments isolated from ${structured.points.length} records`;
 
-  const runId = `RUN-${Date.now().toString(36).toUpperCase()}`;
   const ledgerUploadId = graphSource === "ledger" ? options.ledgerUploadId : undefined;
   const ledgerCompanyId = graphSource === "ledger" ? options.ledgerCompanyId : undefined;
 
@@ -437,19 +599,37 @@ export function runAnalysis(
     action: "ANALYSIS_RUN",
     target: `run:${reportType}:${graphSource}`,
     // Never log transaction amounts/ids from the ledger body — counts and upload ref only.
-    meta: `graphSource=${graphSource} transactionSource=${transactionSource} txs=${txs.length} upload=${ledgerUploadId ?? "none"} risk=${risk.total} band=${risk.band} alerts=${crossValidation.alerts.length} confirmed=${crossValidation.confirmedCount}`,
+    meta: `graphSource=${graphSource} transactionSource=${transactionSource} documentSource=${documentSource} txs=${txs.length} docs=${docs.length} upload=${ledgerUploadId ?? "none"} risk=${risk.total} band=${risk.band} alerts=${crossValidation.alerts.length} confirmed=${crossValidation.confirmedCount}`,
   });
+
+  const claimsPipeline = claimVerification.available
+    ? {
+        id: "claims" as const,
+        name: "Claim Verification (iteration-3)",
+        status: "ok" as const,
+        summary: `Trust score ${claimVerification.trustScore}% across ${claimVerification.totalClaims} claims`,
+        itemCount: claimVerification.totalClaims,
+      }
+    : {
+        id: "claims" as const,
+        name: "Claim Verification",
+        status: "ok" as const,
+        summary: "Not available — financial statements / report claims not provided for this ledger",
+        itemCount: 0,
+      };
 
   return {
     runId,
-    generatedAt: new Date().toISOString(),
+    generatedAt,
     reportType,
-    entity: SYS_ENTITY.entity,
-    entityName: SYS_ENTITY.name,
-    currency: SYS_ENTITY.currency,
+    entity: entityMeta.entity,
+    entityName: entityMeta.entityName,
+    currency: entityMeta.currency,
     graphSource,
     graphSourceLabel,
     transactionSource,
+    documentSource,
+    documents: docs,
     transactions: txs,
     ledgerGraphMeta,
     ledgerUploadId,
@@ -457,9 +637,20 @@ export function runAnalysis(
     pipelines: [
       { id: "structured", name: `Structured Pipeline (DBSCAN · ${transactionSource})`, status: structuredStatus, summary: structuredSummary, itemCount: structured.points.length },
       { id: "graph", name: `Graph Analysis (${graphSourceLabel})`, status: graphStatus, summary: graphSummary, itemCount: graph.nodes.length },
-      { id: "llm", name: "LLM Contextual Analysis", status: "warn", summary: "Fraud cues detected in unstructured documents (invoices, emails, contracts)", itemCount: 10 },
+      {
+        id: "llm",
+        name: "Optional document contextual scan",
+        status: "ok",
+        summary:
+          graphSource === "ledger"
+            ? docs.length === 0
+              ? "No uploaded documents — optional LLM/heuristic scan idle; planted demo docs not used; does not affect risk score"
+              : `${docs.length} uploaded document(s) available for optional separate scan (LLM or regex) — results do not feed the risk score`
+            : `${docs.length} demo documents available for optional separate scan (LLM or regex) — results do not feed the risk score`,
+        itemCount: docs.length,
+      },
       { id: "agents", name: "Multi-Agent Layer", status: criticalAlerts ? "alert" : "warn", summary: `${allFindings.length} findings from ${agents.length} specialised agents`, itemCount: agents.length },
-      { id: "claims", name: "Claim Verification (iteration-3)", status: "ok", summary: `Trust score ${claimVerificationBlock().trustScore}% across ${claimVerificationBlock().totalClaims} claims`, itemCount: claimVerificationBlock().totalClaims },
+      claimsPipeline,
     ],
     structured,
     graph,
@@ -469,7 +660,8 @@ export function runAnalysis(
     crossValidation,
     risk,
     smartAudit: smartAuditResult,
-    claimVerification: claimVerificationBlock(),
+    claimVerification,
+    historyPersisted,
   };
 }
 

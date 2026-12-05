@@ -243,7 +243,7 @@ export function WeightBar({ label, weight, rawScore, contribution, detail, color
 
 /* ------------------------------ section title ------------------------------ */
 
-export function SectionTitle({ title, sub, right }: { title: string; sub?: string; right?: React.ReactNode }) {
+export function SectionTitle({ title, sub, right }: { title: string; sub?: React.ReactNode; right?: React.ReactNode }) {
   return (
     <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
       <div>

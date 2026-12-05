@@ -1,27 +1,41 @@
 "use client";
 
 /**
- * Security tab — No-Data-Leakage protocol: AES-256-GCM encryption proof,
- * RBAC permission matrix, and the SHA-256 hash-chained tamper-evident audit trail.
+ * Security tab — honest FYP demonstration of:
+ * - AES-256-GCM demo cipher (env or process-ephemeral key; not persisted docs)
+ * - Simulated RBAC (UI-selected role claims)
+ * - In-memory SHA-256 audit hash chain (process-local)
  */
 
 import { useEffect, useState } from "react";
-import { CheckCircle2, Fingerprint, KeyRound, Link2, Lock, ScrollText, ShieldCheck, UserCheck } from "lucide-react";
+import {
+  CheckCircle2,
+  Fingerprint,
+  KeyRound,
+  Link2,
+  Lock,
+  ShieldCheck,
+  UserCheck,
+  AlertTriangle,
+} from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import type { AuditEvent, EncryptionRecord, Permission, Role } from "@/lib/finsight/types";
+import type { AuditEvent, EncryptionRecord, Permission, Role, SecurityResult } from "@/lib/finsight/types";
 import { PlainBox, SectionTitle, StatusChip, Term } from "./shared";
 
-interface SecurityData {
+interface SecurityData extends SecurityResult {
   encryptionSelfTest: boolean;
-  encryption: EncryptionRecord[];
-  auditChain: { length: number; headHash: string; chainValid: boolean; verifiedAt: string };
   auditTrail: AuditEvent[];
-  controlsNote: string;
-  rbac: { permissions: Permission[]; activeRole: Role };
+  auditTrailDenied?: boolean;
+  roleModel?: string;
+  encryptionStatus?: {
+    mode: string;
+    fingerprint: string | null;
+    message: string;
+  };
 }
 
 const ROLE_ORDER: Role[] = ["admin", "analyst", "auditor"];
@@ -42,30 +56,36 @@ export function SecurityTab({ role, permissions }: { role: Role; permissions: Pe
   };
 
   useEffect(() => {
-    load();
+    void load();
   }, [role]);
+
+  const encMode = data?.encryptionMeta?.mode ?? data?.encryptionStatus?.mode;
+  const chainStorage = data?.auditChain.storage ?? "in_memory_process";
 
   return (
     <div className="space-y-6">
-      {/* protocol banner */}
-      <Card className="fs-pop border-primary/30 bg-primary/[0.04]">
+      <Card className="fs-pop border-amber-500/30 bg-amber-500/[0.04]">
         <CardContent className="flex items-start gap-3 py-4">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/12 text-primary fs-glow-teal">
-            <ShieldCheck className="h-5 w-5" />
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-amber-500/12 text-amber-400">
+            <AlertTriangle className="h-5 w-5" />
           </span>
           <div>
-            <p className="text-sm font-bold">No-Data-Leakage Protocol — live status</p>
-            <p className="mt-1 text-[13px] leading-relaxed text-foreground/85">{data?.controlsNote ?? "Loading…"}</p>
+            <p className="text-sm font-bold">FYP security demonstration — not a production security platform</p>
+            <p className="mt-1 text-[13px] leading-relaxed text-foreground/85">
+              {data?.controlsNote ?? "Loading…"}
+            </p>
             {data && (
               <div className="mt-2 flex flex-wrap gap-2">
                 <StatusChip tone={data.encryptionSelfTest ? "ok" : "alert"}>
-                  <CheckCircle2 className="h-3 w-3" /> AES-256-GCM round-trip self-test {data.encryptionSelfTest ? "passed" : "FAILED"}
+                  <CheckCircle2 className="h-3 w-3" /> Demo AES-256-GCM self-test{" "}
+                  {data.encryptionSelfTest ? "passed" : "FAILED / unavailable"}
                 </StatusChip>
                 <StatusChip tone={data.auditChain.chainValid ? "ok" : "alert"}>
-                  <Link2 className="h-3 w-3" /> Hash chain valid · {data.auditChain.length} events
+                  <Link2 className="h-3 w-3" /> In-memory chain{" "}
+                  {data.auditChain.chainValid ? "valid" : "BROKEN"} · {data.auditChain.length} events
                 </StatusChip>
-                <StatusChip tone="info">
-                  <KeyRound className="h-3 w-3" /> Key fingerprint verified
+                <StatusChip tone="muted">
+                  <KeyRound className="h-3 w-3" /> Role model: simulated (UI-selected)
                 </StatusChip>
               </div>
             )}
@@ -74,9 +94,17 @@ export function SecurityTab({ role, permissions }: { role: Role; permissions: Pe
       </Card>
 
       <div className="grid gap-4 xl:grid-cols-2">
-        {/* encryption */}
         <div>
-          <SectionTitle title="Document encryption at rest" sub="Every unstructured document is sealed with AES-256-GCM before storage" />
+          <SectionTitle
+            title="Demo document encryption"
+            sub="AES-256-GCM sample over planted demo docs — ciphertext is not written to disk from this tab"
+          />
+          <PlainBox tone="amber" className="mb-3">
+            {data?.encryptionMeta?.message ??
+              data?.encryptionStatus?.message ??
+              "Server resolves FINSIGHT_DEMO_ENCRYPTION_KEY or a process-ephemeral key."}{" "}
+            Persisted ledger uploads use a separate <Term label="LEDGER_ENCRYPTION_KEY" plain="Environment secret used by the ledger persistence layer to seal uploaded transaction payloads at rest." />.
+          </PlainBox>
           <Card className="fs-pop overflow-hidden">
             <CardContent className="p-0">
               <ScrollArea className="max-h-[320px]">
@@ -90,14 +118,28 @@ export function SecurityTab({ role, permissions }: { role: Role; permissions: Pe
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {(data?.encryption ?? []).map((e) => (
+                    {(data?.encryption ?? []).map((e: EncryptionRecord) => (
                       <TableRow key={e.docId}>
                         <TableCell className="font-mono text-xs font-semibold">{e.docId}</TableCell>
-                        <TableCell className="font-mono text-[11px] text-teal-300">{e.keyFingerprint}</TableCell>
-                        <TableCell className="font-mono text-[10px] text-muted-foreground">{e.ciphertextPreview}…</TableCell>
-                        <TableCell className="text-right font-mono text-xs">{e.encryptedBytes}</TableCell>
+                        <TableCell className="font-mono text-[11px] text-teal-300">
+                          {e.keyFingerprint}
+                        </TableCell>
+                        <TableCell className="font-mono text-[10px] text-muted-foreground">
+                          {e.ciphertextPreview}…
+                        </TableCell>
+                        <TableCell className="text-right font-mono text-xs">
+                          {e.encryptedBytes}
+                        </TableCell>
                       </TableRow>
                     ))}
+                    {data && data.encryption.length === 0 && (
+                      <TableRow>
+                        <TableCell colSpan={4} className="py-6 text-center text-sm text-muted-foreground">
+                          Encryption unavailable — configure a valid {`FINSIGHT_DEMO_ENCRYPTION_KEY`}{" "}
+                          (min 16 chars) or clear an invalid short key.
+                        </TableCell>
+                      </TableRow>
+                    )}
                   </TableBody>
                 </Table>
               </ScrollArea>
@@ -105,14 +147,24 @@ export function SecurityTab({ role, permissions }: { role: Role; permissions: Pe
           </Card>
           {data && (
             <p className="mt-2 text-[11px] text-muted-foreground">
-              Algorithm {data.encryption[0]?.algorithm} · IV space 96-bit · keys rotated {new Date(data.encryption[0]?.rotatedAt ?? Date.now()).toLocaleDateString()} · decryption self-test runs per request.
+              Mode: <span className="font-mono">{encMode ?? "—"}</span>
+              {data.encryption[0]
+                ? ` · ${data.encryption[0].algorithm} · IV 96-bit · persistsDocuments=${String(data.encryptionMeta?.persistsDocuments ?? false)}`
+                : null}
             </p>
           )}
         </div>
 
-        {/* RBAC */}
         <div>
-          <SectionTitle title="Role-based access control" sub={`Active role: ${role.toUpperCase()} — switch roles in the header to see access change live`} />
+          <SectionTitle
+            title="Simulated role-based access"
+            sub={`Active simulated role: ${role.toUpperCase()} — not authenticated identity`}
+          />
+          <PlainBox tone="amber" className="mb-3">
+            Anyone using the UI can pick a role. APIs enforce permissions against the{" "}
+            <b>claimed</b> role string in the request (for example auditor cannot call analyze). This
+            demonstrates an access matrix — it is not login or SSO.
+          </PlainBox>
           <Card className="fs-pop overflow-hidden">
             <CardContent className="p-0">
               <Table>
@@ -122,13 +174,20 @@ export function SecurityTab({ role, permissions }: { role: Role; permissions: Pe
                     {ROLE_ORDER.map((r) => (
                       <TableHead key={r} className="text-center capitalize">
                         {r}
-                        {r === role && <span className="ml-1 rounded bg-primary/15 px-1 text-[9px] font-bold text-primary">YOU</span>}
+                        {r === role && (
+                          <span className="ml-1 rounded bg-primary/15 px-1 text-[9px] font-bold text-primary">
+                            YOU
+                          </span>
+                        )}
                       </TableHead>
                     ))}
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {(data?.rbac.permissions ?? permissions).map((p) => (
+                  {(data?.rbac.permissions?.length
+                    ? data.rbac.permissions
+                    : permissions
+                  ).map((p) => (
                     <TableRow key={p.id}>
                       <TableCell>
                         <p className="text-[13px] font-medium">{p.label}</p>
@@ -152,17 +211,28 @@ export function SecurityTab({ role, permissions }: { role: Role; permissions: Pe
         </div>
       </div>
 
-      {/* audit trail */}
       <div>
         <SectionTitle
-          title="Tamper-evident audit trail"
-          sub="Each event is sealed with the SHA-256 of the previous one — alter any row and the chain breaks"
+          title="In-memory audit hash chain"
+          sub="SHA-256 linked events in this Node process — resets on server restart"
           right={
-            <Button size="sm" variant="outline" onClick={load} disabled={verifying} className="gap-1.5">
+            <Button size="sm" variant="outline" onClick={() => void load()} disabled={verifying} className="gap-1.5">
               <Fingerprint className="h-3.5 w-3.5" /> {verifying ? "Verifying…" : "Re-verify chain"}
             </Button>
           }
         />
+        <PlainBox tone="amber" className="mb-3">
+          Storage: <span className="font-mono">{chainStorage}</span>.{" "}
+          {data?.auditChain.note ??
+            "Altering an in-memory entry without fixing hashes breaks verification. This does not stop an attacker who can rewrite process memory or both records and hashes."}
+        </PlainBox>
+        {data?.auditTrailDenied && (
+          <PlainBox tone="amber" className="mb-3">
+            Simulated role <b>{role}</b> cannot view the audit trail (permission{" "}
+            <span className="font-mono">view_audit_trail</span>). Switch to admin or auditor to inspect
+            events.
+          </PlainBox>
+        )}
         <Card className="fs-pop overflow-hidden">
           <CardContent className="p-0">
             <ScrollArea className="max-h-[340px]">
@@ -181,15 +251,32 @@ export function SecurityTab({ role, permissions }: { role: Role; permissions: Pe
                   {(data?.auditTrail ?? []).map((e) => (
                     <TableRow key={e.id}>
                       <TableCell className="font-mono text-xs text-muted-foreground">{e.id}</TableCell>
-                      <TableCell className="font-mono text-[11px]">{new Date(e.ts).toLocaleTimeString()}</TableCell>
-                      <TableCell className="text-[12px]">{e.actor} <Badge variant="outline" className="ml-1 text-[9px] uppercase">{e.role}</Badge></TableCell>
-                      <TableCell className="font-mono text-[11px] font-semibold text-primary">{e.action}</TableCell>
-                      <TableCell className="font-mono text-[11px] text-muted-foreground">{e.target}</TableCell>
-                      <TableCell className="font-mono text-[10px] text-teal-300">{e.hash.slice(0, 18)}…</TableCell>
+                      <TableCell className="font-mono text-[11px]">
+                        {new Date(e.ts).toLocaleTimeString()}
+                      </TableCell>
+                      <TableCell className="text-[12px]">
+                        {e.actor}{" "}
+                        <Badge variant="outline" className="ml-1 text-[9px] uppercase">
+                          {e.role}
+                        </Badge>
+                      </TableCell>
+                      <TableCell className="font-mono text-[11px] font-semibold text-primary">
+                        {e.action}
+                      </TableCell>
+                      <TableCell className="font-mono text-[11px] text-muted-foreground">
+                        {e.target}
+                      </TableCell>
+                      <TableCell className="font-mono text-[10px] text-teal-300">
+                        {e.hash.slice(0, 18)}…
+                      </TableCell>
                     </TableRow>
                   ))}
-                  {!data?.auditTrail.length && (
-                    <TableRow><TableCell colSpan={6} className="py-6 text-center text-sm text-muted-foreground">No events yet — run an analysis to populate the trail.</TableCell></TableRow>
+                  {!data?.auditTrailDenied && !data?.auditTrail.length && (
+                    <TableRow>
+                      <TableCell colSpan={6} className="py-6 text-center text-sm text-muted-foreground">
+                        No events yet — run an analysis to populate the in-memory trail.
+                      </TableCell>
+                    </TableRow>
                   )}
                 </TableBody>
               </Table>
@@ -197,11 +284,19 @@ export function SecurityTab({ role, permissions }: { role: Role; permissions: Pe
           </CardContent>
         </Card>
         {data && (
-          <p className="mt-2 font-mono text-[11px] text-muted-foreground">chain head: {data.auditChain.headHash.slice(0, 34)}… · verified at {new Date(data.auditChain.verifiedAt).toLocaleTimeString()} · {data.auditChain.chainValid ? "INTEGRITY OK" : "TAMPER DETECTED"}</p>
+          <p className="mt-2 font-mono text-[11px] text-muted-foreground">
+            chain head: {data.auditChain.headHash.slice(0, 34)}… · verified at{" "}
+            {new Date(data.auditChain.verifiedAt).toLocaleTimeString()} ·{" "}
+            {data.auditChain.chainValid ? "INTEGRITY OK (in-memory)" : "TAMPER / BREAK DETECTED"}
+          </p>
         )}
         {data && (
           <PlainBox tone="teal" className="mt-3">
-            <Term label="Hash chain" plain="Each audit record includes the fingerprint of the previous record. Change one row even slightly and every fingerprint after it stops matching — like tamper-seal tape for data." /> The badge above proves the whole history is intact.
+            <Term
+              label="Hash chain"
+              plain="Each audit record includes the fingerprint of the previous record. Change one in-memory row without updating seals and verification fails."
+            />{" "}
+            Useful for a viva demo of integrity checking — not a claim of durable, attacker-resistant logging.
           </PlainBox>
         )}
       </div>

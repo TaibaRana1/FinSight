@@ -67,7 +67,7 @@ const results = {};
 
 /* ======================== Demo / planted mode ======================== */
 {
-  const demo = runAnalysis("10-K", "admin");
+  const demo = await runAnalysis("10-K", "admin");
   assert(demo.transactionSource === "planted");
   assert(demo.transactions === TRANSACTIONS || demo.transactions.length === TRANSACTIONS.length);
   assert(demo.structured.points.length === TRANSACTIONS.length);
@@ -101,7 +101,7 @@ const results = {};
     tx({ id: "TX-L-5", vendorId: "V-C", vendorName: "Gamma", amount: 490, hourOfDay: 14 }),
     tx({ id: "TX-L-OUT", vendorId: "V-C", vendorName: "Gamma", amount: 48_000, hourOfDay: 23, isWeekend: true }),
   ];
-  const r = runAnalysis("10-K", "admin", { graphSource: "ledger", transactions: custom });
+  const r = await runAnalysis("10-K", "admin", { graphSource: "ledger", transactions: custom });
   assert(r.transactionSource === "ledger");
   assert(r.transactions.length === 6);
   assert(r.structured.points.length === 6, "DBSCAN sees supplied ledger rows only");
@@ -131,7 +131,7 @@ const results = {};
   );
   let err = null;
   try {
-    runAnalysis("10-K", "admin", { graphSource: "ledger", transactions: [] });
+    await runAnalysis("10-K", "admin", { graphSource: "ledger", transactions: [] });
   } catch (e) {
     err = e;
   }
@@ -146,7 +146,7 @@ const results = {};
     tx({ id: "TX-T-1", amount: 100 }),
     tx({ id: "TX-T-2", amount: 50_000, hourOfDay: 23, isWeekend: true }),
   ];
-  const r = runAnalysis("INVOICE_BATCH", "admin", { graphSource: "ledger", transactions: tiny });
+  const r = await runAnalysis("INVOICE_BATCH", "admin", { graphSource: "ledger", transactions: tiny });
   assert(r.structured.points.length === 2);
   assert(r.structured.noiseCount === 0, "below minPts must not flag noise anomalies");
   assert(r.structured.clusters.length === 0);
@@ -163,7 +163,7 @@ const results = {};
     { id: "TX-BAD", vendorId: "V-1", amount: "nope" },
     tx({ id: "TX-GOOD-5", amount: 40_000, hourOfDay: 22 }),
   ];
-  const r = runAnalysis("10-K", "admin", { graphSource: "ledger", transactions: mixed });
+  const r = await runAnalysis("10-K", "admin", { graphSource: "ledger", transactions: mixed });
   assert(r.transactions.length === 5, "invalid amount skipped");
   assert(!r.structured.points.some((p) => p.id === "TX-BAD"));
   assert(r.structured.points.length === 5);
@@ -180,7 +180,7 @@ const results = {};
     tx({ id: "TX-M-5", amount: 1020 }),
   ];
   // Pass raw-ish objects through sanitize via runAnalysis
-  const r = runAnalysis("10-K", "admin", {
+  const r = await runAnalysis("10-K", "admin", {
     graphSource: "ledger",
     transactions: rows.map(({ hourOfDay, isWeekend, ...rest }) => rest),
   });
@@ -192,12 +192,12 @@ const results = {};
 
 /* ======================== Mode isolation ======================== */
 {
-  const planted = runAnalysis("10-K", "admin", { graphSource: "planted" });
-  const ledger = runAnalysis("10-K", "admin", {
+  const planted = await runAnalysis("10-K", "admin", { graphSource: "planted" });
+  const ledger = await runAnalysis("10-K", "admin", {
     graphSource: "ledger",
     transactions: [tx({ id: "TX-ISO-A", vendorId: "V-ISO", amount: 333 }), tx({ id: "TX-ISO-B", amount: 334 }), tx({ id: "TX-ISO-C", amount: 335 }), tx({ id: "TX-ISO-D", amount: 336 })],
   });
-  const ledger2 = runAnalysis("10-K", "admin", {
+  const ledger2 = await runAnalysis("10-K", "admin", {
     graphSource: "ledger",
     transactions: [tx({ id: "TX-ISO-Z", amount: 999 }), tx({ id: "TX-ISO-Y", amount: 998 }), tx({ id: "TX-ISO-X", amount: 997 }), tx({ id: "TX-ISO-W", amount: 996 })],
   });
@@ -224,7 +224,7 @@ const results = {};
 
 /* Explicit ledger using demo file still keeps graph+structured aligned */
 {
-  const r = runAnalysis("10-K", "admin", { graphSource: "ledger", transactions: TRANSACTIONS });
+  const r = await runAnalysis("10-K", "admin", { graphSource: "ledger", transactions: TRANSACTIONS });
   assert(r.structured.points.length === TRANSACTIONS.length);
   assert(r.ledgerGraphMeta.usedCount === TRANSACTIONS.length || r.ledgerGraphMeta.usedCount > 0);
   assert(r.structured.points.map((p) => p.id).sort().join() === r.transactions.map((t) => t.id).sort().join());

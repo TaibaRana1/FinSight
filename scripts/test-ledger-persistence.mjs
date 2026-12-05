@@ -154,7 +154,7 @@ assert(!fullA.transactions.some((t) => t.id.startsWith("TX-B")));
 assert(!fullA.transactions.some((t) => /^TX-10\d\d$/.test(t.id)), "no planted demo txs in store");
 
 /* Analysis from stored upload + link */
-const analysis = runAnalysis("10-K", "admin", {
+const analysis = await runAnalysis("10-K", "admin", {
   graphSource: "ledger",
   transactions: fullA.transactions,
   ledgerUploadId: uploadA.id,
@@ -169,7 +169,7 @@ const linked = await getUploadIdsForRun(analysis.runId);
 assert(linked.includes(uploadA.id));
 
 /* Demo mode untouched */
-const demo = runAnalysis("10-K", "admin", { graphSource: "planted" });
+const demo = await runAnalysis("10-K", "admin", { graphSource: "planted" });
 assert(demo.ledgerUploadId === undefined);
 assert(demo.transactions.length === TRANSACTIONS.length);
 

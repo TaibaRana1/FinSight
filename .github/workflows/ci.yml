@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-build:
+    name: Test and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    env:
+      # Prisma path is relative to prisma/schema.prisma
+      DATABASE_URL: file:../.data/ci.db
+      LEDGER_ENCRYPTION_KEY: ci-ledger-encryption-key-32chars!!
+      LEDGER_BOOTSTRAP_SECRET: ci-bootstrap-secret-16chars
+      FINSIGHT_DEMO_ENCRYPTION_KEY: ci-demo-encryption-key
+      CI: "true"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate Prisma client
+        run: npx prisma generate
+
+      - name: Prepare CI database
+        run: |
+          mkdir -p .data
+          npx prisma db push --accept-data-loss --skip-generate
+
+      - name: Run regression tests
+        run: npm run test:ci
+
+      - name: Production build
+        run: npm run build
+        env:
+          NODE_ENV: production

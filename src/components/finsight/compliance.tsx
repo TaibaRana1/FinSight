@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Compliance tab — real-time SOX / SEC / GAAP / FinCEN checks with penalties.
+ * Compliance tab — rule checks (SOX / SEC / GAAP / FinCEN) derived from this run's findings.
  * Penalty exposure is gated by RBAC (hidden from the analyst role).
  */
 

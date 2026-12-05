@@ -16,8 +16,14 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { GraphResult, LlmAnalysis, UnstructuredDoc, ContextualCue } from "@/lib/finsight/types";
-import { DOCS } from "@/lib/finsight/data/docs";
+import type {
+  ContextualCue,
+  GraphResult,
+  GraphSourceMode,
+  LlmAnalysis,
+  LlmScanResult,
+  UnstructuredDoc,
+} from "@/lib/finsight/types";
 import { PlainBox, SectionTitle, SeverityBadge, StatusChip, Term, SEV_STYLE } from "./shared";
 
 const KIND_META: Record<string, { icon: React.ReactNode; label: string }> = {
@@ -35,55 +41,124 @@ const SENTIMENT_META: Record<string, { tone: "alert" | "warn" | "muted" | "info"
   normal: { tone: "muted", label: "normal" },
 };
 
+function sourceChip(scan: LlmScanResult): { tone: "ok" | "warn" | "alert" | "muted" | "info"; label: string } {
+  switch (scan.source) {
+    case "llm":
+      return { tone: "info", label: "Model scan (LLM)" };
+    case "heuristic":
+      return { tone: "muted", label: "Rule-based only (not AI)" };
+    case "unavailable":
+      return { tone: "warn", label: "LLM unavailable · rule-based shown" };
+    case "no_documents":
+      return { tone: "muted", label: "No documents" };
+    case "failed":
+      return { tone: "alert", label: "Scan failed" };
+    default:
+      return { tone: "muted", label: String(scan.source) };
+  }
+}
+
 export function UnstructuredTab({
   graph,
   graphSourceLabel,
-  llm,
+  documentSource,
+  documents,
+  llmScan,
   llmLoading,
   onRunLlm,
   plainMode,
 }: {
   graph: GraphResult;
   graphSourceLabel?: string;
-  llm: LlmAnalysis[] | null;
+  documentSource: GraphSourceMode;
+  documents: UnstructuredDoc[];
+  llmScan: LlmScanResult | null;
   llmLoading: boolean;
   onRunLlm: () => void;
   plainMode: boolean;
 }) {
-  const cueCount = llm?.reduce((s, a) => s + a.cues.length, 0) ?? 0;
-  const llmLive = llm?.some((a) => a.source === "llm") ?? false;
+  const docs = Array.isArray(documents) ? documents : [];
+  const docById = useMemo(() => new Map(docs.map((d) => [d.id, d])), [docs]);
+  const cueCount = llmScan?.analyses.reduce((s, a) => s + a.cues.length, 0) ?? 0;
+  const chip = llmScan ? sourceChip(llmScan) : null;
+  const isLedger = documentSource === "ledger";
+  const canScan = docs.length > 0;
 
   return (
     <div className="space-y-8">
-      {/* ------------------------- LLM contextual analysis ------------------------ */}
+      {/* ------------------- optional document contextual scan ------------------- */}
       <div>
         <SectionTitle
-          title="LLM contextual analysis"
-          sub={<>A language model reads every invoice, email, contract and disclosure like a forensic reviewer, hunting for <Term label="subtle fraud cues" plain="Phrases that hint at wrongdoing without saying it outright — vague wording, urgency tricks, missing paperwork." />.</>}
+          title="Optional document contextual scan"
+          sub={
+            <>
+              Separate from the main fraud-risk score. Tries a language model when configured; otherwise a{" "}
+              <Term
+                label="rule-based regex detector"
+                plain="Pattern matching on known fraud phrases — not an AI model."
+              />
+              . Results are never merged into the 70/20/10 risk blend.
+            </>
+          }
           right={
-            <div className="flex items-center gap-2">
-              {llm && (
-                <StatusChip tone={llmLive ? "info" : "muted"}>
-                  <Sparkles className="h-3 w-3" /> {llmLive ? "LLM live" : "Heuristic fallback"} · {cueCount} cues
+            <div className="flex flex-wrap items-center gap-2">
+              <StatusChip tone={isLedger ? "info" : "muted"}>
+                {isLedger ? "Ledger documents" : "Demo documents"} · {docs.length}
+              </StatusChip>
+              {llmScan && chip && (
+                <StatusChip tone={chip.tone}>
+                  <Sparkles className="h-3 w-3" /> {chip.label}
+                  {llmScan.source !== "no_documents" ? ` · ${cueCount} cues` : ""}
                 </StatusChip>
               )}
-              <Button size="sm" onClick={onRunLlm} disabled={llmLoading} className="gap-1.5">
-                {llmLoading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Brain className="h-3.5 w-3.5" />}
-                {llm ? "Re-run deep scan" : "Run LLM deep scan"}
+              <Button
+                size="sm"
+                onClick={onRunLlm}
+                disabled={llmLoading || !canScan}
+                className="gap-1.5"
+                title={!canScan ? "No documents available to scan" : undefined}
+              >
+                {llmLoading ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <Brain className="h-3.5 w-3.5" />
+                )}
+                {llmScan ? "Re-run document scan" : "Run document scan"}
               </Button>
             </div>
           }
         />
 
-        {!llm && !llmLoading && (
+        <PlainBox tone="amber" className="mb-3">
+          This optional scan does <b>not</b> affect the main risk score. Agent findings from the analysis
+          run already cover document-linked fraud signals when documents are in the corpus.
+        </PlainBox>
+
+        {isLedger && docs.length === 0 && (
+          <Card className="mb-3 border-dashed">
+            <CardContent className="flex flex-col items-center gap-2 py-8 text-center">
+              <Inbox className="h-8 w-8 text-muted-foreground" />
+              <p className="text-sm font-semibold">No uploaded documents</p>
+              <p className="max-w-md text-xs text-muted-foreground">
+                Ledger mode does not use planted Systems Limited demo documents. Upload or supply
+                unstructured documents with the ledger analysis to enable this scan. Transaction-only
+                uploads leave this panel empty.
+              </p>
+            </CardContent>
+          </Card>
+        )}
+
+        {!isLedger && !llmScan && !llmLoading && (
           <PlainBox tone="teal" className="mb-3">
-            The deterministic pipeline already scanned all 10 documents. Press <b>Run LLM deep scan</b> to add a second, model-based read (GLM via the z-ai SDK). If the model is unreachable, the deterministic detector result stays — the pipeline never breaks.
+            Demo mode can scan {docs.length} planted demo documents. Press <b>Run document scan</b> for
+            an optional model read (GLM via z-ai SDK when configured). If the model is unreachable, a
+            rule-based detector runs instead — labeled as not AI-generated.
           </PlainBox>
         )}
 
         {llmLoading && (
           <div className="mb-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-            {Array.from({ length: 6 }).map((_, i) => (
+            {Array.from({ length: Math.min(Math.max(docs.length, 3), 6) }).map((_, i) => (
               <Card key={i} className="animate-pulse">
                 <CardContent className="py-4">
                   <div className="mb-2 h-3 w-1/3 rounded bg-muted" />
@@ -96,14 +171,21 @@ export function UnstructuredTab({
         )}
 
         <AnimatePresence>
-          {llm && !llmLoading && (
+          {llmScan && !llmLoading && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-3">
-              <p className="text-xs text-muted-foreground">Analysis engine: <span className="font-semibold text-foreground">{llm[0]?.modelLabel ?? "—"}</span></p>
-              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-                {llm.map((a) => (
-                  <DocCueCard key={a.docId} analysis={a} />
-                ))}
-              </div>
+              <p className="text-xs text-muted-foreground">
+                Engine:{" "}
+                <span className="font-semibold text-foreground">{llmScan.modelLabel}</span>
+                {" · "}
+                <span className="text-muted-foreground">{llmScan.message}</span>
+              </p>
+              {llmScan.source === "no_documents" ? null : (
+                <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                  {llmScan.analyses.map((a) => (
+                    <DocCueCard key={a.docId} analysis={a} doc={docById.get(a.docId)} />
+                  ))}
+                </div>
+              )}
             </motion.div>
           )}
         </AnimatePresence>
@@ -162,9 +244,19 @@ export function UnstructuredTab({
 
 /* ------------------------------ doc cue card ------------------------------- */
 
-function DocCueCard({ analysis }: { analysis: LlmAnalysis }) {
-  const doc = DOCS.find((d) => d.id === analysis.docId);
-  if (!doc) return null;
+function DocCueCard({ analysis, doc }: { analysis: LlmAnalysis; doc?: UnstructuredDoc }) {
+  if (!doc) {
+    return (
+      <Card className="fs-pop border-dashed">
+        <CardContent className="py-4">
+          <p className="font-mono text-xs text-muted-foreground">{analysis.docId}</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Document text not in the active corpus (scan result ignored for display).
+          </p>
+        </CardContent>
+      </Card>
+    );
+  }
   const worst = analysis.cues.reduce<ContextualCue | null>(
     (worst, c) => (!worst || sevRank(c.severity) < sevRank(worst.severity) ? c : worst),
     null
@@ -301,7 +393,10 @@ function GraphViz({ graph }: { graph: GraphResult }) {
   );
 }
 
-function isCycleEdgeFn(e: { source: string; target: string }, graph: GraphResult): boolean {
+function isCycleEdgeFn(
+  e: { source: string; target: string; kind?: string },
+  graph: GraphResult
+): boolean {
   const cyc = graph.anomalies.find((a) => a.kind === "cycle");
   if (!cyc) return false;
   const set = cyc.nodeIds;

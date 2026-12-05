@@ -1,8 +1,15 @@
+import path from "path";
 import type { NextConfig } from "next";
+
+/** Pin the app root so a parent C:\Users\hp\package-lock.json cannot steal module resolution. */
+const projectRoot = path.resolve(__dirname);
 
 const nextConfig: NextConfig = {
   output: "standalone",
-  /* config options here */
+  outputFileTracingRoot: projectRoot,
+  turbopack: {
+    root: projectRoot,
+  },
   typescript: {
     ignoreBuildErrors: true,
   },
@@ -16,6 +23,10 @@ const nextConfig: NextConfig = {
         ...(config.resolve.fallback ?? {}),
         worker_threads: false,
       };
+      config.resolve.modules = [
+        path.join(projectRoot, "node_modules"),
+        ...(Array.isArray(config.resolve.modules) ? config.resolve.modules : ["node_modules"]),
+      ];
     }
     return config;
   },

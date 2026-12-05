@@ -43,9 +43,13 @@ export function AgentsTab({
     <div className="space-y-8">
       {transactionSource === "ledger" && (
         <PlainBox tone="teal">
-          Ledger mode: transaction-linked findings cite uploaded ledger IDs only. Document / SYS findings may still appear from the separate unstructured corpus — they are not evidence that the uploaded ledger contained those patterns.
+          Ledger mode: transaction-linked findings cite uploaded ledger IDs only. Document findings appear only when documents were supplied with this ledger run — planted Systems Limited docs are never substituted. The optional Unstructured tab scan does not feed the risk score.
         </PlainBox>
       )}
+      <PlainBox tone="amber">
+        Confidence values are evidence-strength heuristics (rule weights), not calibrated
+        statistical probabilities. Treat them as relative support within this demo, not fraud certainty.
+      </PlainBox>
       {/* agent fleet */}
       <div>
         <SectionTitle

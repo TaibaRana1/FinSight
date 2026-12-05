@@ -26,10 +26,18 @@ import type {
   UnstructuredDoc,
 } from "../types";
 
-/** Optional corpus override — used by tests; production path uses shipped demo data. */
+/** Fraud-type label for DBSCAN density-noise findings (statistical outlier, not confirmed fraud). */
+export const DBSCAN_OUTLIER_FRAUD_TYPE = "Structured anomaly — density outlier";
+
+/**
+ * Explicit corpus for a run.
+ * When this object is supplied, `docs` MUST be an array — use `[]` when there are
+ * no documents. Silent fallback to planted DOCS is forbidden (ledger data-integrity).
+ * Omitting the entire corpus argument keeps the demo convenience path (planted txs+docs).
+ */
 export type AgentCorpus = {
   transactions?: Transaction[];
-  docs?: UnstructuredDoc[];
+  docs: UnstructuredDoc[];
 };
 
 /* ------------------------- shared regulation refs -------------------------- */
@@ -277,6 +285,70 @@ function highest(sev: Severity[]): Severity {
   return "info";
 }
 
+/**
+ * Build payment-agent findings from DBSCAN noise points.
+ * - Only `isNoise === true` points become findings (cluster members do not).
+ * - Only points whose id exists in the active transaction corpus (ledger isolation).
+ * - Wording treats noise as statistically unusual, not confirmed fraud.
+ * - Dedupes against existing findings that already flag the same TX for this fraud type.
+ * - Does not suppress other legitimate findings that share the same TX evidence.
+ */
+export function buildDbscanNoiseFindings(
+  dbscan: DbscanResult,
+  transactions: Transaction[],
+  existingFindings: AgentFinding[] = []
+): AgentFinding[] {
+  const txById = new Map(transactions.map((t) => [t.id, t]));
+  const alreadyCovered = new Set<string>();
+  for (const f of existingFindings) {
+    if (f.fraudType !== DBSCAN_OUTLIER_FRAUD_TYPE) continue;
+    for (const ref of f.evidenceRefs) {
+      if (txById.has(ref)) alreadyCovered.add(ref);
+    }
+  }
+
+  const points = Array.isArray(dbscan?.points) ? dbscan.points : [];
+  const out: AgentFinding[] = [];
+
+  for (const point of points) {
+    if (!point || !point.isNoise) continue;
+    if (typeof point.id !== "string" || !point.id.trim()) continue;
+    const txId = point.id.trim();
+    if (!txById.has(txId)) continue; // never invent findings for txs outside the active corpus
+    if (alreadyCovered.has(txId)) continue; // same TX + same density-outlier issue already filed
+
+    const tx = txById.get(txId)!;
+    const amount = Number.isFinite(point.amount) ? point.amount : tx.amount;
+    const vendorName = point.vendorName || tx.vendorName || tx.vendorId;
+    const date = point.date || tx.date || "unknown date";
+    const hourOfDay =
+      typeof point.hourOfDay === "number" && Number.isFinite(point.hourOfDay)
+        ? point.hourOfDay
+        : tx.hourOfDay;
+    const isWeekend = typeof point.isWeekend === "boolean" ? point.isWeekend : tx.isWeekend;
+    const evidence = [txId];
+    const timingNote = isWeekend
+      ? `weekend @ hour ${hourOfDay}`
+      : `weekday @ hour ${hourOfDay}`;
+
+    out.push({
+      id: `F-PAY-006-${txId}`,
+      agentId: "payment_agent",
+      title: `Unusual transaction pattern detected — ${vendorName} ($${amount.toLocaleString()})`,
+      severity: "medium",
+      confidence: evidenceConfidence({ evidenceIds: evidence }),
+      evidenceRefs: evidence,
+      detail: `DBSCAN marked ${txId} as density noise (eps=${dbscan.eps}, minPts=${dbscan.minPts}) in log-amount × timing-risk feature space. Amount $${amount.toLocaleString()}, date ${date}, ${timingNote}, vendor ${vendorName} (${tx.vendorId}). Cluster id=${point.clusterId}. Statistical outlier relative to peer disbursements — not proof of fraud by itself.`,
+      plain: `A payment to ${vendorName} for $${amount.toLocaleString()} (${txId}) sits outside the normal clusters for this ledger. Unusual does not mean fraudulent — it means the amount/timing pattern deserves a closer look.`,
+      regulationRefs: [R.sox404],
+      fraudType: DBSCAN_OUTLIER_FRAUD_TYPE,
+    });
+    alreadyCovered.add(txId);
+  }
+
+  return out;
+}
+
 function extractAccountRefs(text: string): string[] {
   const refs: string[] = [];
   const re = /\bACC[- ]?\d+\b/gi;
@@ -292,12 +364,23 @@ export function runAgents(
   graph: GraphResult,
   corpus?: AgentCorpus
 ): AgentResult[] {
-  // dbscan is accepted for orchestrator compatibility; agent rules currently
-  // use ledger/docs/graph evidence. Structured outliers can be wired in later.
-  void dbscan;
-
-  const txs = corpus?.transactions ?? TRANSACTIONS;
-  const docs = corpus?.docs ?? DOCS;
+  // Explicit document source:
+  // - No corpus arg → demo unit-test convenience (planted TRANSACTIONS + DOCS).
+  // - Corpus provided → docs must be an explicit array; never `?? DOCS`.
+  let txs: Transaction[];
+  let docs: UnstructuredDoc[];
+  if (corpus === undefined) {
+    txs = TRANSACTIONS;
+    docs = DOCS;
+  } else {
+    if (!Array.isArray(corpus.docs)) {
+      throw new Error(
+        "runAgents: corpus.docs must be an explicit UnstructuredDoc[] (pass [] when no documents)."
+      );
+    }
+    txs = corpus.transactions ?? TRANSACTIONS;
+    docs = corpus.docs;
+  }
 
   /* ------------------------- Invoice Agent ------------------------- */
   const invoiceFindings: AgentFinding[] = [];
@@ -664,6 +747,19 @@ export function runAgents(
     });
   }
 
+  /* ---- DBSCAN structured outliers → payment agent (after rule findings) ---- */
+  // Dedup only against the same fraud type for the same TX. Other agents' findings
+  // that cite the same TX remain (separate legitimate signals for cross-validation).
+  const priorForDedupe = [
+    ...invoiceFindings,
+    ...paymentFindings,
+    ...revenueFindings,
+    ...disclosureFindings,
+    ...vendorFindings,
+    ...complianceFindings,
+  ];
+  paymentFindings.push(...buildDbscanNoiseFindings(dbscan, txs, priorForDedupe));
+
   /* ------------------------------ assemble ------------------------------ */
 
   const mk = (
@@ -696,7 +792,7 @@ export function runAgents(
 
   return [
     mk("invoice_agent", "Invoice Agent", "ReceiptText", "Accounts Payable documents", "emerald", "Invoice-level patterns: duplicates, splitting, round amounts, missing POs, fictitious vendors", invoiceFindings),
-    mk("payment_agent", "Payment Agent", "Landmark", "Disbursements & banking", "amber", "Payment execution: duplicates, timing anomalies, BEC redirection, bank-account changes", paymentFindings),
+    mk("payment_agent", "Payment Agent", "Landmark", "Disbursements & banking", "amber", "Payment execution: duplicates, timing anomalies, BEC redirection, bank-account changes, DBSCAN density outliers", paymentFindings),
     mk("revenue_agent", "Revenue Agent", "TrendingUp", "Revenue & cut-off", "rose", "Revenue recognition: cut-off, bill-and-hold, divergence from margin support", revenueFindings),
     mk("disclosure_agent", "Disclosure Agent", "FileSearch", "Reporting & contracts", "teal", "Disclosure completeness: related parties, vague terms, missing notes", disclosureFindings),
     mk("vendor_agent", "Vendor Agent", "Network", "Vendor master & network", "violet", "Vendor network: shell rings, shared accounts, related parties, escalation", vendorFindings),

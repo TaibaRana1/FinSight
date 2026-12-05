@@ -200,7 +200,7 @@ TX-UP-4,V-UP-B,Upload Beta,510,a.smith,14,false
 TX-UP-5,V-UP-C,Upload Gamma,49000,a.smith,22,true
 `);
   assert(parsed.valid.length === 5);
-  const analysis = runAnalysis("10-K", "admin", {
+  const analysis = await runAnalysis("10-K", "admin", {
     graphSource: "ledger",
     transactions: parsed.valid,
   });
@@ -225,7 +225,7 @@ TX-UP-5,V-UP-C,Upload Gamma,49000,a.smith,22,true
   );
   let emptyErr = null;
   try {
-    runAnalysis("10-K", "admin", { graphSource: "ledger", transactions: [] });
+    await runAnalysis("10-K", "admin", { graphSource: "ledger", transactions: [] });
   } catch (e) {
     emptyErr = e;
   }
@@ -233,7 +233,7 @@ TX-UP-5,V-UP-C,Upload Gamma,49000,a.smith,22,true
   assert(emptyErr.message === LEDGER_UPLOAD_REQUIRED_MESSAGE);
 
   // Demo isolation
-  const demo = runAnalysis("10-K", "admin", { graphSource: "planted" });
+  const demo = await runAnalysis("10-K", "admin", { graphSource: "planted" });
   assert(demo.transactions.length === TRANSACTIONS.length);
   assert(!demo.structured.points.some((p) => p.id.startsWith("TX-UP-")));
 
@@ -250,7 +250,7 @@ TX-UP-5,V-UP-C,Upload Gamma,49000,a.smith,22,true
   const { LedgerUploadRequiredError } = await import("../src/lib/finsight/engine/orchestrator.ts");
   let bareErr = null;
   try {
-    runAnalysis("10-K", "admin", { graphSource: "ledger" });
+    await runAnalysis("10-K", "admin", { graphSource: "ledger" });
   } catch (e) {
     bareErr = e;
   }

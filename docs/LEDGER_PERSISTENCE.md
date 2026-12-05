@@ -76,6 +76,7 @@ Demo mode (`graphSource: "planted"`) never loads uploads.
 - `LedgerAnalysisLink` maps `runId` ↔ `uploadId` (company-scoped create via owned upload check).
 - Analysis results include `ledgerUploadId` / `ledgerCompanyId` when analysis used a stored upload.
 - Findings / structured points reference transaction ids from the upload corpus only (ledger mode).
+- Smart Audit historical scores persist in `AnalysisRun` (same `DATABASE_URL`) — see [ANALYSIS_HISTORY.md](./ANALYSIS_HISTORY.md).
 
 ## Deletion & retention
 

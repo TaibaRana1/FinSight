@@ -5,7 +5,7 @@ import {
   sanitizeLedgerTransactions,
 } from "@/lib/finsight/engine/orchestrator";
 import { LEDGER_UPLOAD_REQUIRED_MESSAGE } from "@/lib/finsight/ledger/csvImport";
-import { can } from "@/lib/finsight/engine/security";
+import { requirePermission } from "@/lib/finsight/engine/security";
 import { extractCompanyToken } from "@/lib/finsight/ledger/persistence/httpAuth";
 import {
   authenticateCompany,
@@ -13,7 +13,12 @@ import {
   linkAnalysisToUpload,
   LedgerAccessError,
 } from "@/lib/finsight/ledger/persistence/store";
-import type { GraphSourceMode, ReportType, Role, Transaction } from "@/lib/finsight/types";
+import type {
+  GraphSourceMode,
+  ReportType,
+  Transaction,
+  UnstructuredDoc,
+} from "@/lib/finsight/types";
 
 const VALID_REPORTS: ReportType[] = ["10-K", "10-Q", "INVOICE_BATCH"];
 const VALID_GRAPH_SOURCES: GraphSourceMode[] = ["planted", "ledger"];
@@ -22,27 +27,37 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json().catch(() => ({}));
     const reportType: ReportType = VALID_REPORTS.includes(body.reportType) ? body.reportType : "10-K";
-    const role: Role = ["admin", "analyst", "auditor"].includes(body.role) ? body.role : "admin";
-    const graphSource: GraphSourceMode = VALID_GRAPH_SOURCES.includes(body.graphSource)
-      ? body.graphSource
-      : "planted";
-    const uploadId = typeof body.uploadId === "string" ? body.uploadId.trim() : "";
-
-    if (!can(role, "run_analysis")) {
+    // Claimed role is required; missing/invalid → 400. Unauthorized claim → 403.
+    // This is simulated RBAC (not authentication) — the client still chooses the string.
+    const gate = requirePermission(body.role, "run_analysis");
+    if (!gate.ok) {
+      return NextResponse.json({ ok: false, error: gate.error }, { status: gate.status });
+    }
+    const role = gate.role;
+    // Omitted graphSource → demo/planted. Explicit invalid values are rejected (no silent Demo run).
+    if (body.graphSource != null && body.graphSource !== "" && !VALID_GRAPH_SOURCES.includes(body.graphSource)) {
       return NextResponse.json(
-        { ok: false, error: `Role '${role}' is not permitted to run analyses (read-only auditor).` },
-        { status: 403 }
+        { ok: false, error: "Invalid graphSource. Expected planted or ledger." },
+        { status: 400 }
       );
     }
+    const graphSource: GraphSourceMode = body.graphSource === "ledger" ? "ledger" : "planted";
+    const uploadId = typeof body.uploadId === "string" ? body.uploadId.trim() : "";
 
     // Demo / planted — never loads persisted ledger uploads.
     if (graphSource !== "ledger") {
-      const result = runAnalysis(reportType, role, { graphSource: "planted" });
-      return NextResponse.json({ ok: true, result });
+      const result = await runAnalysis(reportType, role, { graphSource: "planted" });
+      return NextResponse.json({
+        ok: true,
+        result,
+        historyPersisted: result.historyPersisted ?? { ok: false, storage: "prisma_database" },
+      });
     }
 
     // Ledger mode: either inline validated txs (ephemeral) OR persisted uploadId + company token.
+    // Documents are optional and never default to planted DOCS.
     let transactions: Transaction[] = [];
+    let docs: UnstructuredDoc[] | undefined;
     let ledgerUploadId: string | undefined;
     let ledgerCompanyId: string | undefined;
 
@@ -58,10 +73,13 @@ export async function POST(req: NextRequest) {
       transactions = upload.transactions;
       ledgerUploadId = upload.id;
       ledgerCompanyId = company.id;
+      // Optional inline docs alongside a stored ledger upload (no planted fallback).
+      if (Array.isArray(body.docs)) docs = body.docs as UnstructuredDoc[];
     } else {
       transactions = sanitizeLedgerTransactions(
         Array.isArray(body.transactions) ? body.transactions : []
       );
+      if (Array.isArray(body.docs)) docs = body.docs as UnstructuredDoc[];
     }
 
     if (transactions.length === 0) {
@@ -75,9 +93,10 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const result = runAnalysis(reportType, role, {
+    const result = await runAnalysis(reportType, role, {
       graphSource: "ledger",
       transactions,
+      docs,
       ledgerUploadId,
       ledgerCompanyId,
     });
@@ -86,7 +105,11 @@ export async function POST(req: NextRequest) {
       await linkAnalysisToUpload(ledgerCompanyId, ledgerUploadId, result.runId);
     }
 
-    return NextResponse.json({ ok: true, result });
+    return NextResponse.json({
+      ok: true,
+      result,
+      historyPersisted: result.historyPersisted ?? { ok: false, storage: "prisma_database" },
+    });
   } catch (err) {
     if (err instanceof LedgerUploadRequiredError) {
       return NextResponse.json({ ok: false, idle: true, error: err.message }, { status: 400 });

@@ -158,7 +158,7 @@ TX-X3,V-B,Beta,480,a.smith,9,true
   const parsed = await parseLedgerFile(file);
   assert(parsed.ok && parsed.valid.length === 4);
 
-  const analysis = runAnalysis("10-K", "admin", {
+  const analysis = await runAnalysis("10-K", "admin", {
     graphSource: "ledger",
     transactions: parsed.valid,
   });
@@ -166,7 +166,7 @@ TX-X3,V-B,Beta,480,a.smith,9,true
   assert(analysis.structured.points.every((p) => p.id.startsWith("TX-XL-")));
   assert(!analysis.structured.points.some((p) => /^TX-10\d\d$/.test(p.id)));
 
-  const demo = runAnalysis("10-K", "admin", { graphSource: "planted" });
+  const demo = await runAnalysis("10-K", "admin", { graphSource: "planted" });
   assert(demo.transactions.length === TRANSACTIONS.length);
   assert(!demo.structured.points.some((p) => p.id.startsWith("TX-XL-")));
 

@@ -20,8 +20,15 @@ import { AlertTriangle, FileSearch, Landmark, Layers, MessageSquareWarning, Netw
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { PERMISSIONS, can } from "@/lib/finsight/engine/security";
-import type { AnalysisResult, GraphSourceMode, LlmAnalysis, ReportType, Role, Transaction } from "@/lib/finsight/types";
+import { PERMISSIONS, can } from "@/lib/finsight/engine/rbac";
+import type {
+  AnalysisResult,
+  GraphSourceMode,
+  LlmScanResult,
+  ReportType,
+  Role,
+  Transaction,
+} from "@/lib/finsight/types";
 
 import { FinSightHeader } from "@/components/finsight/header";
 import { OverviewTab } from "@/components/finsight/overview";
@@ -57,7 +64,7 @@ export default function Page() {
   const [plainMode, setPlainMode] = useState(true);
   const [running, setRunning] = useState(false);
   const [stage, setStage] = useState(-1);
-  const [llm, setLlm] = useState<LlmAnalysis[] | null>(null);
+  const [llmScan, setLlmScan] = useState<LlmScanResult | null>(null);
   const [llmLoading, setLlmLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const stageTimer = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -76,7 +83,7 @@ export default function Page() {
       if (gs === "ledger" && txsForLedger.length === 0) {
         // Idle: no fetch, no demo txs, clear any prior Demo/Ledger findings.
         setAnalysis(null);
-        setLlm(null);
+        setLlmScan(null);
         setError(null);
         setRunning(false);
         setStage(-1);
@@ -86,6 +93,7 @@ export default function Page() {
 
       setRunning(true);
       setError(null);
+      setLlmScan(null); // drop stale optional scan when starting a new analysis
       setStage(0);
       stageTimer.current = setInterval(() => setStage((s) => Math.min(s + 1, 6)), 420);
 
@@ -110,7 +118,7 @@ export default function Page() {
         if (!json.ok) {
           if (json.idle) {
             setAnalysis(null);
-            setLlm(null);
+            setLlmScan(null);
             setError(null);
             toast.info("Ledger mode idle", {
               description: json.error ?? LEDGER_UPLOAD_REQUIRED_MESSAGE,
@@ -127,9 +135,21 @@ export default function Page() {
             gs === "ledger"
               ? ` · ${json.result.transactions?.length ?? 0} uploaded txs`
               : "";
+          const hist = json.historyPersisted ?? json.result.historyPersisted;
+          const historyNote =
+            hist?.ok === true
+              ? " · history saved"
+              : hist?.ok === false
+                ? " · history not saved"
+                : "";
           toast.success("Analysis complete", {
-            description: `Risk ${json.result.risk.total.toFixed(1)} (${json.result.risk.band}) · ${json.result.graphSourceLabel}${ledgerNote} · ${json.result.crossValidation.confirmedCount} confirmed alerts · run ${json.result.runId}`,
+            description: `Risk ${json.result.risk.total.toFixed(1)} (${json.result.risk.band}) · ${json.result.graphSourceLabel}${ledgerNote} · ${json.result.crossValidation.confirmedCount} confirmed alerts · run ${json.result.runId}${historyNote}`,
           });
+          if (hist && hist.ok === false) {
+            toast.warning("History not persisted", {
+              description: hist.error ?? "Database write failed — analysis result is still shown.",
+            });
+          }
         }
       } catch (e) {
         const msg = e instanceof Error ? e.message : "Network error";
@@ -152,33 +172,63 @@ export default function Page() {
     };
   }, [runAnalysis]);
 
-  /* ------------------------------ llm deep scan ----------------------------- */
+  /* -------------------- optional document contextual scan -------------------- */
 
   const runLlm = useCallback(async () => {
     setLlmLoading(true);
     try {
-      const res = await fetch("/api/llm-context", { method: "POST" });
+      const mode: GraphSourceMode = graphSource;
+      const docs =
+        mode === "ledger" ? (analysis?.documentSource === "ledger" ? analysis.documents : []) : undefined;
+      const res = await fetch("/api/llm-context", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          graphSource: mode,
+          ...(mode === "ledger" ? { docs: docs ?? [] } : {}),
+        }),
+      });
       const json = await res.json();
-      if (!json.ok) {
-        toast.error("LLM scan failed", { description: json.error });
+      if (!json.ok && json.source === "failed") {
+        toast.error("Document scan failed", { description: json.error ?? json.message });
         return;
       }
-      setLlm(json.analyses as LlmAnalysis[]);
-      toast.success(
-        json.source === "llm" ? "LLM deep scan complete" : "Heuristic fallback used",
-        {
-          description:
-            json.source === "llm"
-              ? `Model analysed 10 documents · ${json.analyses.reduce((s: number, a: LlmAnalysis) => s + a.cues.length, 0)} contextual cues`
-              : "Model unreachable — deterministic detector results retained (pipeline never breaks).",
-        }
-      );
+      const scan: LlmScanResult = {
+        ok: json.ok !== false,
+        analyses: Array.isArray(json.analyses) ? json.analyses : [],
+        modelLabel: String(json.modelLabel ?? "—"),
+        source: json.source ?? "failed",
+        affectsRiskScore: false,
+        documentSource: json.documentSource === "ledger" ? "ledger" : "planted",
+        documentCount: Number(json.documentCount ?? 0),
+        message: String(json.message ?? ""),
+      };
+      setLlmScan(scan);
+
+      const cueCount = scan.analyses.reduce((s, a) => s + a.cues.length, 0);
+      if (scan.source === "no_documents") {
+        toast.info("No documents to scan", { description: scan.message });
+      } else if (scan.source === "llm") {
+        toast.success("Model document scan complete", {
+          description: `${scan.documentCount} doc(s) · ${cueCount} cues · does not affect risk score`,
+        });
+      } else if (scan.source === "heuristic") {
+        toast.message("Rule-based document scan (not AI)", {
+          description: `${scan.documentCount} doc(s) · ${cueCount} cues · ${scan.message}`,
+        });
+      } else {
+        toast.message("Document scan unavailable", {
+          description: scan.message || "LLM unavailable — rule-based results shown when documents exist.",
+        });
+      }
     } catch (e) {
-      toast.error("LLM scan failed", { description: e instanceof Error ? e.message : "network error" });
+      toast.error("Document scan failed", {
+        description: e instanceof Error ? e.message : "network error",
+      });
     } finally {
       setLlmLoading(false);
     }
-  }, []);
+  }, [graphSource, analysis]);
 
   /* ------------------------------ interactions ------------------------------ */
 
@@ -215,7 +265,7 @@ export default function Page() {
     }
     // Ledger mode: clear stale Demo/Ledger findings; do not auto-run without CSV.
     setAnalysis(null);
-    setLlm(null);
+    setLlmScan(null);
     setError(null);
     setRunning(false);
     setStage(-1);
@@ -232,7 +282,7 @@ export default function Page() {
     // New file replaces prior run — drop stale findings until Analyze is clicked.
     if (graphSource === "ledger") {
       setAnalysis(null);
-      setLlm(null);
+      setLlmScan(null);
     }
   };
 
@@ -241,7 +291,7 @@ export default function Page() {
     ledgerTxsRef.current = [];
     if (graphSource === "ledger") {
       setAnalysis(null);
-      setLlm(null);
+      setLlmScan(null);
       setError(null);
       setRunning(false);
       setStage(-1);
@@ -358,7 +408,9 @@ export default function Page() {
                   <UnstructuredTab
                     graph={analysis.graph}
                     graphSourceLabel={analysis.graphSourceLabel}
-                    llm={llm}
+                    documentSource={analysis.documentSource}
+                    documents={analysis.documents}
+                    llmScan={llmScan}
                     llmLoading={llmLoading}
                     onRunLlm={runLlm}
                     plainMode={plainMode}
@@ -391,7 +443,7 @@ export default function Page() {
                   <SmartAuditTab analysis={analysis} role={role} onPackageReady={onPackageReady} plainMode={plainMode} />
                 </TabsContent>
                 <TabsContent value="security">
-                  <SecurityTab role={role} permissions={PERMISSIONS.filter((p) => p.roles.includes(role))} />
+                  <SecurityTab role={role} permissions={PERMISSIONS} />
                 </TabsContent>
               </motion.div>
             </AnimatePresence>

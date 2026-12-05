@@ -45,10 +45,11 @@ const results = {};
 
 /* ======================== Demo / planted mode (default) ======================== */
 {
-  const demo = runAnalysis("10-K", "admin");
+  const demo = await runAnalysis("10-K", "admin");
   assert(demo.graphSource === "planted", "default graphSource must be planted");
   assert(demo.graphSourceLabel === "Demo / Planted Graph", "default label");
   assert(demo.transactionSource === "planted", "demo uses planted transactions");
+  assert(demo.documentSource === "planted", "demo uses planted documents");
   assert(demo.transactions.length === TRANSACTIONS.length, "demo structured corpus is planted TRANSACTIONS");
   assert(demo.structured.points.length === TRANSACTIONS.length, "DBSCAN sees planted txs");
   assert(demo.ledgerGraphMeta === undefined, "planted mode has no ledgerGraphMeta");
@@ -81,8 +82,8 @@ const results = {};
 
 /* Explicit planted option equals default */
 {
-  const a = runAnalysis("10-K", "admin", { graphSource: "planted" });
-  const b = runAnalysis("10-K", "admin");
+  const a = await runAnalysis("10-K", "admin", { graphSource: "planted" });
+  const b = await runAnalysis("10-K", "admin");
   assert(a.graphSource === "planted" && b.graphSource === "planted");
   assert(a.graph.anomalies.length === b.graph.anomalies.length);
   assert(
@@ -98,7 +99,7 @@ const results = {};
   );
   let threw = false;
   try {
-    runAnalysis("10-K", "admin", { graphSource: "ledger" });
+    await runAnalysis("10-K", "admin", { graphSource: "ledger" });
   } catch (e) {
     threw = true;
     assert(e instanceof LedgerUploadRequiredError, "must throw LedgerUploadRequiredError");
@@ -109,10 +110,19 @@ const results = {};
 
 /* ======================== Ledger mode (explicit corpus) ======================== */
 {
-  const ledger = runAnalysis("10-K", "admin", { graphSource: "ledger", transactions: TRANSACTIONS });
+  const ledger = await runAnalysis("10-K", "admin", { graphSource: "ledger", transactions: TRANSACTIONS });
   assert(ledger.graphSource === "ledger", "ledger mode selected");
   assert(ledger.graphSourceLabel === "Ledger-Generated Graph");
   assert(ledger.transactionSource === "ledger");
+  assert(ledger.documentSource === "ledger", "ledger documentSource");
+  assert(
+    !findingIds(ledger).some((id) => id === "F-PAY-002" || id.startsWith("F-PAY-002-")),
+    "ledger without docs must not emit planted BEC findings"
+  );
+  assert(
+    !findingIds(ledger).some((id) => id === "F-REV-001" || id.startsWith("F-REV-001-")),
+    "ledger without docs must not emit planted bill-and-hold findings"
+  );
   assert(ledger.transactions.length === TRANSACTIONS.length, "explicit ledger corpus reaches pipeline");
   assert(ledger.structured.points.length === TRANSACTIONS.length, "DBSCAN uses supplied ledger rows");
   assert(ledger.ledgerGraphMeta, "ledgerGraphMeta required");
@@ -176,7 +186,7 @@ const results = {};
     tx({ id: "TX-LG-2", vendorId: "V-AAA", vendorName: "Alpha Co", amount: 60, approver: "j.doe" }),
     tx({ id: "TX-LG-3", vendorId: "V-BBB", vendorName: "Beta LLC", amount: 25, approver: "a.smith" }),
   ];
-  const r = runAnalysis("INVOICE_BATCH", "analyst", { graphSource: "ledger", transactions: custom });
+  const r = await runAnalysis("INVOICE_BATCH", "analyst", { graphSource: "ledger", transactions: custom });
   assert(r.graphSource === "ledger");
   assert(r.ledgerGraphMeta.usedCount === 3);
   assert(r.ledgerGraphMeta.vendorCount === 2);
@@ -199,7 +209,7 @@ const results = {};
   const { LedgerUploadRequiredError } = await import("../src/lib/finsight/engine/orchestrator.ts");
   let threw = false;
   try {
-    runAnalysis("10-K", "admin", { graphSource: "ledger", transactions: [] });
+    await runAnalysis("10-K", "admin", { graphSource: "ledger", transactions: [] });
   } catch (e) {
     threw = e instanceof LedgerUploadRequiredError;
   }
@@ -209,8 +219,8 @@ const results = {};
 
 /* ======================== Mode isolation ======================== */
 {
-  const planted = runAnalysis("10-K", "admin", { graphSource: "planted" });
-  const ledger = runAnalysis("10-K", "admin", {
+  const planted = await runAnalysis("10-K", "admin", { graphSource: "planted" });
+  const ledger = await runAnalysis("10-K", "admin", {
     graphSource: "ledger",
     transactions: [tx({ id: "TX-ISO-1", vendorId: "V-ISO", vendorName: "Isolation Vendor", amount: 10 })],
   });
@@ -260,7 +270,7 @@ const results = {};
       })
     );
   }
-  const r = runAnalysis("10-K", "admin", { graphSource: "ledger", transactions: txs });
+  const r = await runAnalysis("10-K", "admin", { graphSource: "ledger", transactions: txs });
   const approvalEdges = r.graph.edges.filter((e) => e.kind === "approval");
   assert(approvalEdges.length >= 15, "many approval edges present for UI");
   // Payment topology is a star SYS→V-HOT only — no concentration among vendors from approvals.

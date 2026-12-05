@@ -1,152 +1,185 @@
-# FinSight Enterprise — Dual-Pipeline Multi-Agent Financial Fraud Detection
+# FinSight — Dual-Pipeline Multi-Agent Financial Anomaly Detection (FYP)
 
-Final Year Project (FYP) · FinSight Enterprise
+**Final Year Project demonstration** — not a production banking platform.
 
-FinSight Enterprise is a web-based AI fraud-detection system for finance teams and auditors.
-It reads **both kinds of evidence** — structured records (payment ledgers, spreadsheets) and
-unstructured documents (invoices, emails, contracts) — and turns them into a single
-**0–100 weighted fraud-risk score** backed by evidence, U.S. regulation citations (SOX / SEC /
-GAAP / FinCEN), and plain-English explanations that non-finance people can understand.
+FinSight is a local web app that runs a **rule-based dual pipeline** over structured ledgers and (optionally) unstructured documents, then produces a **0–100 weighted risk score** (70% pipeline / 20% compliance / 10% ratios), agent findings with evidence refs, U.S. regulation citations (SOX / SEC / GAAP / FinCEN), and plain-English explanations.
 
-Everything runs locally. No database server is required; the demo corpus ships with the code.
+It supports two **strictly isolated** modes:
+
+| Mode | Data |
+| --- | --- |
+| **Demo / planted** | Systems Limited (SYS) FY2025 claim register + synthetic disbursement ledger + planted graph enrichment + demo documents |
+| **Ledger** | User-uploaded CSV/XLSX transactions only — **never** falls back to planted SYS txs, docs, ratios, claims, graph enrichment, or Demo history |
 
 ---
 
-## 1. Quick start (2 steps)
+## 1. Quick start
 
 ### Requirements
-- **Node.js 20+** (download: https://nodejs.org) — *or* **Bun 1.1+** (either works)
-- Internet connection **only for the first install** (the app itself runs offline;
-  the optional LLM deep-scan degrades gracefully to a built-in detector if unreachable)
+- **Node.js 20+** (or Bun 1.1+)
+- Optional internet only for `npm install` and for the **optional** LLM document scan
 
-### Option A — with npm (most common)
+### Setup
 
 ```bash
-# 1. unzip the folder, then inside it:
-npm install        # first time only (~2-4 min)
+cd FinSight
+npm install
+copy .env.example .env   # Windows; or: cp .env.example .env
+```
 
-# 2. start the app
+Edit `.env` at minimum:
+
+| Variable | Purpose |
+| --- | --- |
+| `DATABASE_URL` | SQLite file (default `file:../.data/finsight.db`) or Postgres URL |
+| `LEDGER_ENCRYPTION_KEY` | ≥32 chars — AES-256-GCM for persisted ledger uploads |
+| `LEDGER_BOOTSTRAP_SECRET` | Required in production to create companies |
+| `FINSIGHT_DEMO_ENCRYPTION_KEY` | Optional — Security-tab demo cipher only |
+
+Then apply the Prisma schema (Company, LedgerUpload, AnalysisRun, …):
+
+```bash
+npx prisma generate
+npx prisma db push
 npm run dev
 ```
 
-### Option B — with Bun (faster)
+Open **http://localhost:3000**. The dashboard auto-runs a **Demo** analysis on first load.
+
+> Port busy? `npx next dev -p 3001`
+
+### Production build
 
 ```bash
-bun install        # first time only
-bun run dev
-```
-
-Then open **http://localhost:3000** in your browser.
-
-The dashboard loads and **automatically runs the first full analysis** (risk score, alerts,
-graph anomalies, DBSCAN clusters, compliance checks, ratio monitor, audit plan) — you do not
-need to configure anything.
-
-> First-run tip: the dev server prints `Ready in ~10s`. If port 3000 is busy, run
-> `npx next dev -p 3001` and open http://localhost:3001 instead.
-
-### Production build (optional, for demos)
-
-```bash
-npm run build
-npm run start      # serves the optimized build
+npm run build          # uses next build --webpack
+npm run start
 ```
 
 ---
 
-## 2. What you will see (guided 3-minute tour)
+## 2. What is implemented (honest)
 
-The header holds three controls — **report type** (10-K annual review / 10-Q quarterly),
-**role** (Admin / Analyst / Auditor), and the **Run Analysis** button. The main screen has 9 tabs:
+| Feature | Status | Notes |
+| --- | --- | --- |
+| Dual pipeline (DBSCAN + graph + agents) | **Implemented** | Rule-based agents, not autonomous LLM agents |
+| Risk score 70/20/10 | **Implemented** | Unavailable ratio leg is redistributed (not treated as zero risk) |
+| Cross-agent validation (≥2 agents) | **Implemented** | Heuristic corroboration |
+| Compliance rule checks | **Implemented** | Driven by findings this run |
+| Mode-aware ratios / claims | **Implemented** | Ledger never uses SYS statement figures or claims |
+| Optional document scan | **Implemented** | LLM if configured, else regex heuristic; **does not affect risk** |
+| Smart Audit history | **Implemented** | Prisma `AnalysisRun` — genuine saved runs only |
+| Ledger upload + encryption | **Implemented** | Company token + AES-256-GCM at rest |
+| RBAC | **Simulated** | UI-selected role string; APIs check the claim, not login |
+| Audit hash chain (Security tab) | **In-memory** | Resets on process restart |
+| AnalysisRun hash chain | **Database** | Detects casual tampering; not immutable vs DB admin |
+| Authentication / NextAuth | **Not configured** | Dependency present; no login flow |
+| Downloadable audit “package” | **Demo only** | Checklist + audit event; no archive file |
 
-| Tab | What it shows |
+Demo corpus: **Systems Limited (SYS) FY2025** claims + synthetic ledger + 10 planted forensic documents. Always labelled as Demo when that mode is active.
+
+---
+
+## 3. Guided tour (tabs)
+
+Header: **report type**, **simulated role**, **Demo vs Ledger**, **Run Analysis**.
+
+| Tab | Data source |
 | --- | --- |
-| **Overview** | The 0–100 weighted risk gauge, the 70/20/10 score breakdown, severity donut, and the dual-pipeline execution summary |
-| **Claim Verification** | Iteration-3 pipeline: 13 financial claims from the FY2025 report cross-checked against source documents (trust score) |
-| **Unstructured Pipeline** | Relationship graph of vendors/employees/accounts (cycles, shared accounts, related parties) + the **LLM contextual scan** button for fraud cues in documents |
-| **Structured Pipeline** | DBSCAN clustering of 44 payment records — outlier payments isolated from normal behaviour clusters |
-| **Agents & Validation** | The 6 specialised agents with their findings/confidence, plus the **cross-agent validation board** (how many agents must agree before an alarm is confirmed) |
-| **Compliance** | Live SEC / GAAP / SOX / FinCEN rule checks with pass, warning, and violation verdicts |
-| **Ratio Monitor** | 9 financial ratios (liquidity, turnover, revenue-quality) compared against industry benchmarks |
-| **Smart Audit** | The generated audit plan: priorities, focus areas adapted to the report type, review packages |
-| **Security & Trail** | The No-Data-Leakage protocol: AES-256-GCM encryption at rest, role-based access control matrix, tamper-evident SHA-256 audit trail |
-
-Things to try:
-1. **Switch role to Auditor** — the penalty-exposure panel and raw ledger lock (RBAC in action).
-2. Click **Run Analysis** with report type **10-Q** — compliance scope and audit focus adapt.
-3. In *Unstructured Pipeline*, press **Run LLM Deep Scan** — with API credentials it uses the
-   LLM; without them it automatically falls back to the deterministic cue detector.
-4. Click any alert row anywhere — an **evidence popup** opens with excerpts, graph anomalies,
-   ratio deviations, and agent votes.
-5. In *Security & Trail*, press **Re-verify chain** — the tamper check re-hashes the audit log.
+| Overview | Latest `/api/analyze` result (risk, pipelines, alerts) |
+| Claim Verification | Demo: SYS claim register. Ledger: unavailable (no SYS borrow) |
+| Unstructured | Graph from this run + optional `/api/llm-context` scan |
+| Structured | DBSCAN on this run’s transactions |
+| Agents & Validation | Agent findings + cross-validation from this run |
+| Compliance | Compliance engine output for this run |
+| Ratio Monitor | Demo: SYS + hygiene. Ledger: hygiene only |
+| Smart Audit | Report-type plan + Prisma history for **this mode only** |
+| Security & Trail | `/api/audit` — demo cipher, simulated RBAC, in-memory chain |
 
 ---
 
-## 3. The 10 implemented features (where the code lives)
-
-| # | Feature | Engine module | Dashboard tab |
-| --- | --- | --- | --- |
-| 1 | Dual-Pipeline Architecture (unstructured → LLM + graph; structured → DBSCAN) | `src/lib/finsight/engine/graph.ts`, `dbscan.ts`, `llm-context.ts` | Unstructured / Structured Pipeline |
-| 2 | Risk Scoring Framework — `Risk = 0.70×pipeline + 0.20×compliance + 0.10×ratios`, banded 0–100 | `engine/risk.ts` | Overview |
-| 3 | Multi-Agent System — 6 specialised agents (Invoice, Payment, Revenue, Disclosure, Vendor, Compliance), each citing U.S. regulations | `engine/agents.ts` | Agents & Validation |
-| 4 | Regulatory Compliance Integration — live SOX/SEC/GAAP/FinCEN checks with severity penalties | `engine/compliance.ts` | Compliance |
-| 5 | Financial Ratio Monitoring — liquidity, turnover, revenue-quality vs. industry benchmarks | `engine/ratios.ts`, `data/benchmarks.ts` | Ratio Monitor |
-| 6 | Cross-Agent Validation — ≥2 independent agents must corroborate a high-risk signal before it escalates (cuts false positives) | `engine/crossval.ts` | Agents & Validation |
-| 7 | Smart Audit Mode — aggregates risk signals into a prioritised audit plan adapted to report type (10-K vs 10-Q) | `engine/orchestrator.ts` | Smart Audit |
-| 8 | No Data Leakage Protocol — AES-256-GCM encryption at rest, SHA-256 hash-chained audit trail, RBAC (Admin/Analyst/Auditor) | `engine/security.ts` | Security & Trail |
-| 9 | LLM-Powered Contextual Analysis — detects vague terms, missing disclosures, BEC redirection, record-purge requests; deterministic fallback guarantees uptime | `engine/llm-context.ts` | Unstructured Pipeline |
-| 10 | Interactive Dashboard — risk gauge, charts, evidence popups, plain-language mode for non-finance readers | `src/components/finsight/*`, `src/app/page.tsx` | all tabs |
-
-Demo corpus: **Systems Limited (SYS) FY2025** annual-report claims + a synthetic disbursement
-ledger and 10 forensic documents (invoices, emails, contracts) with planted fraud patterns.
-
----
-
-## 4. API endpoints (for the report / viva demo)
+## 4. API endpoints
 
 | Endpoint | Method | Purpose |
 | --- | --- | --- |
-| `/api/analyze` | POST | Runs the full dual-pipeline analysis. Body: `{"reportType":"10-K","role":"admin"}` |
-| `/api/llm-context` | POST | LLM deep scan of the 10 unstructured documents (heuristic fallback included) |
-| `/api/audit` | POST | Appends a tamper-evident event to the audit trail. Body: `{"action":"...","actor":"...","role":"..."}` |
+| `/api/analyze` | POST | Full analysis. Body: `reportType`, `role`, `graphSource` (`planted`\|`ledger`), optional `transactions` / `uploadId` / `docs` |
+| `/api/analysis-history` | GET | Prisma history for one mode. Query: `graphSource`, `role` |
+| `/api/llm-context` | POST | Optional document scan (mode-isolated; not in risk score) |
+| `/api/audit` | GET/POST | Security snapshot + in-memory audit chain |
+| `/api/ledger/companies` | POST | Create company (bootstrap secret in prod) |
+| `/api/ledger/uploads` | GET/POST | List / persist encrypted ledger |
+| `/api/ledger/uploads/:id` | GET/DELETE | Fetch / soft-or-hard delete |
+
+Invalid `graphSource` values are **rejected** (400), not silently remapped to Demo.
 
 ---
 
 ## 5. Project structure
 
 ```
-src/
-├── app/
-│   ├── page.tsx                  # forensic console (9 tabs)
-│   └── api/
-│       ├── analyze/route.ts      # full analysis endpoint
-│       ├── llm-context/route.ts  # LLM contextual scan endpoint
-│       └── audit/route.ts        # audit-trail endpoint
-├── components/finsight/          # dashboard UI (overview, agents, compliance, ratios, …)
-└── lib/finsight/
-    ├── engine/                   # the 10 feature modules (risk, agents, dbscan, graph,
-    │                             #   compliance, ratios, crossval, security, llm-context,
-    │                             #   orchestrator)
-    ├── data/                     # demo corpus (transactions, documents, graph, benchmarks,
-    │                             #   SYS FY2025 claims)
-    └── types.ts                  # shared domain types
+FinSight/
+├── prisma/schema.prisma          # SQLite/Postgres: Company, LedgerUpload, AnalysisRun, …
+├── docs/                         # LEDGER_PERSISTENCE.md, ANALYSIS_HISTORY.md
+├── scripts/                      # regression tests (npm run test:*)
+├── src/app/page.tsx              # console UI
+├── src/app/api/                  # analyze, analysis-history, llm-context, audit, ledger/*
+├── src/components/finsight/      # dashboard tabs
+└── src/lib/finsight/
+    ├── engine/                   # orchestrator, risk, agents, dbscan, graph, …
+    ├── data/                     # planted demo corpus
+    ├── ledger/                   # CSV/XLSX parse + persistence
+    └── types.ts
 ```
 
 ---
 
-## 6. Troubleshooting
+## 6. Practical limits
 
-| Problem | Fix |
-| --- | --- |
-| `Port 3000 is in use` | `npx next dev -p 3001` then open http://localhost:3001 |
-| `npm install` fails on peer deps | run `npm install --legacy-peer-deps` |
-| LLM deep scan says "heuristic fallback used" | expected without API credentials — the deterministic detector results are used and the pipeline keeps working |
-| Charts look empty on first load | the first analysis runs automatically ~2 s after load; press **Run Analysis** |
-| Node version error | use Node.js 20 or newer (`node -v` to check) |
+- Upload size: **8 MiB**; rows: **25,000** (refuse entirely — no silent truncate).
+- Duplicate-pair hygiene uses pairwise comparison — fine for demo sizes; very large ledgers will slow.
+- Analysis runs **synchronously** in the request — not a background job queue.
+- Smart Audit history: Prisma DB (survives restart); soft cap ~40 runs per mode.
+- Optional LLM needs network + SDK credentials; otherwise heuristic fallback is labelled.
+
+Backup/restore for SQLite history: see `docs/ANALYSIS_HISTORY.md`.
 
 ---
 
-## 7. Tech stack
+## 7. Tests and CI
+
+GitHub Actions (`.github/workflows/ci.yml`) runs on every push and pull request to `main`:
+
+1. `npm ci`
+2. Prisma generate + `db push` (ephemeral CI SQLite)
+3. `npm run test:ci` (security, history, isolation, risk, agents, ledger, e2e, …)
+4. `npm run build` (`next build --webpack`)
+
+Locally:
+
+```bash
+npm run test:ci
+```
+
+Or run suites individually (`test:security`, `test:smart-audit-history`, `test:database-history`, `test:llm-context`, `test:document-isolation`, `test:risk`, `test:dbscan-agents`, `test:agents`, `test:e2e-demo-ledger`, `test:ratios-mode`, …).
+
+History/persistence tests use **isolated** SQLite files under `.data/` — not your production `finsight.db`.
+
+---
+
+## 8. Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| Port 3000 in use | `npx next dev -p 3001` |
+| Prisma / AnalysisRun errors | `npx prisma generate` then `npx prisma db push` (stop `next dev` on Windows if DLL is locked) |
+| Ledger encrypt errors | Set `LEDGER_ENCRYPTION_KEY` ≥ 32 characters in `.env` |
+| LLM says heuristic / unavailable | Expected without credentials — risk score unchanged |
+| Charts empty | Wait for auto Demo run, or press **Run Analysis** |
+
+---
+
+## 9. Tech stack
 
 Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · shadcn/ui · Recharts ·
-Framer Motion · z-ai-web-dev-sdk (optional LLM layer) — no external database required.
+Framer Motion · Prisma (SQLite by default) · optional `z-ai-web-dev-sdk` for document scan.
+
+**Do not claim** production-grade authentication, immutable audit storage, calibrated probability fraud scores, or autonomous multi-agent AI unless those capabilities are added and verified separately.

@@ -392,10 +392,10 @@ const results = {};
 
 console.log(JSON.stringify({
   ok: true,
-  beforePlantedCount: 19,
   after: {
     plantedCount: results.planted.count,
     plantedIds: results.planted.ids,
+    dbscanFindingCount: results.planted.ids.filter((id) => id.startsWith("F-PAY-006-")).length,
     cleanCount: results.clean.count,
     splitsOnlyIds: results.splitsOnly.ids,
     incompleteDocsIds: results.incompleteDocs.ids,

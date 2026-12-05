@@ -111,6 +111,29 @@ export interface LlmAnalysis {
   modelLabel: string;
 }
 
+/**
+ * How a document contextual scan was produced.
+ * - llm: model returned usable JSON for at least one document
+ * - heuristic: regex/rule detector only (not AI-generated)
+ * - unavailable: SDK/config missing or model call failed before usable output
+ * - no_documents: nothing to scan (typical ledger idle)
+ * - failed: hard failure after validation (rare; prefer heuristic when docs exist)
+ */
+export type LlmScanSource = "llm" | "heuristic" | "unavailable" | "no_documents" | "failed";
+
+/** Optional separate document scan — does NOT feed the main risk score. */
+export interface LlmScanResult {
+  ok: boolean;
+  analyses: LlmAnalysis[];
+  modelLabel: string;
+  source: LlmScanSource;
+  /** Always false — scan is intentionally outside the 70/20/10 risk blend. */
+  affectsRiskScore: false;
+  documentSource: GraphSourceMode;
+  documentCount: number;
+  message: string;
+}
+
 /* ------------------------------ Graph pipeline ---------------------------- */
 
 export type GraphNodeType = "company" | "vendor" | "employee" | "account";
@@ -239,10 +262,69 @@ export interface RatioMetric {
   plain: string; // plain-language explanation
 }
 
+/** What financial inputs fed the ratio module for this run. */
+export type RatioScope = "statement_and_ledger" | "ledger_hygiene" | "unavailable";
+
+export interface UnavailableStatementRatio {
+  key: string;
+  name: string;
+  reason: string;
+}
+
+/** Descriptive stats derived only from disbursement-ledger rows. */
+export interface LedgerMetricSummary {
+  transactionCount: number;
+  /** Sum of payment amounts (outbound disbursement ledger). */
+  totalOutgoingAmount: number;
+  /**
+   * Inbound receipts are not present on the Transaction schema — always 0 with
+   * incomingAvailable === false.
+   */
+  totalIncomingAmount: number;
+  incomingAvailable: boolean;
+  averageTransactionValue: number;
+  duplicatePairCount: number;
+  /** Share of transactions involved in a same-vendor/same-amount pair within 7 days. */
+  duplicateRate: number;
+  offHoursCount: number;
+  offHoursShare: number;
+  thresholdBandCount: number;
+  thresholdShare: number;
+}
+
 export interface RatioResult {
   metrics: RatioMetric[];
   avgDeviation: number; // 0-1
   narrative: string;
+  /** statement_and_ledger = demo SYS + hygiene; ledger_hygiene = upload only; unavailable = none */
+  scope: RatioScope;
+  /** Balance-sheet / income-statement ratios that cannot be derived from a payment ledger. */
+  unavailableStatementRatios: UnavailableStatementRatio[];
+  /** Ledger-derived descriptive summary (demo and ledger modes). */
+  ledgerSummary?: LedgerMetricSummary;
+}
+
+export interface ClaimVerificationResult {
+  /** false in ledger mode when no statement claims were supplied for the upload. */
+  available: boolean;
+  unavailableReason?: string;
+  trustScore: number;
+  totalClaims: number;
+  supported: number;
+  contradicted: number;
+  unverifiable: number;
+  claims: {
+    claimId: string;
+    metric: string;
+    claimedValue: string;
+    verifiedValue: string;
+    period: string;
+    status: "Supported" | "Contradicted" | "Unverifiable";
+    reason: string;
+    evidenceId: string;
+    pdfPage: number;
+  }[];
+  headline: { label: string; value: string; plain: string }[];
 }
 
 /* --------------------------- Cross-agent validation ------------------------ */
@@ -283,6 +365,20 @@ export interface RiskComponent {
   detail: string;
 }
 
+/**
+ * Explainable contributions to the final 0–100 total (weights already applied).
+ * Parts are constructed to sum to `RiskScore.total` within one-decimal rounding.
+ */
+export interface RiskBreakdown {
+  findingVolume: number;
+  severity: number;
+  confidence: number;
+  corroboration: number;
+  structuredAnomaly: number;
+  compliance: number;
+  ratios: number;
+}
+
 export interface RiskScore {
   total: number; // 0-100, higher = riskier
   band: "Low" | "Moderate" | "High" | "Critical";
@@ -290,9 +386,30 @@ export interface RiskScore {
   components: RiskComponent[];
   formula: string;
   plain: string;
+  /** Factor-level contribution to the final total (optional for older snapshots). */
+  breakdown?: RiskBreakdown;
 }
 
 /* -------------------------------- Smart audit ------------------------------ */
+
+export interface SmartAuditTrendPoint {
+  period: string;
+  score: number;
+  runId: string;
+  createdAt: string;
+}
+
+export interface SmartAuditHistoryComparison {
+  available: boolean;
+  message: string;
+  previousRunId?: string;
+  previousScore?: number;
+  latestRunId?: string;
+  latestScore?: number;
+  absoluteChange?: number;
+  /** null when percent change is undefined (e.g. previous score was 0 and latest ≠ 0) */
+  percentChange?: number | null;
+}
 
 export interface SmartAuditResult {
   reportType: ReportType;
@@ -300,10 +417,28 @@ export interface SmartAuditResult {
   activeRuleSets: string[];
   inactiveRuleSets: string[];
   signalCounts: Record<Severity, number>;
-  riskTrend: { period: string; score: number }[];
+  /**
+   * Genuine analysis history for this mode only (Demo or Ledger).
+   * Empty when no prior/current records exist — never fabricated FY series.
+   */
+  riskTrend: SmartAuditTrendPoint[];
+  historyComparison: SmartAuditHistoryComparison;
+  historySource: "prisma_database" | "recorded_analyses";
+  historyMode: GraphSourceMode;
+  historyNote: string;
+  /** Whether this run's history row was written to the database. */
+  historyPersisted?: boolean;
+  historyDatabaseAvailable?: boolean;
   reviewPackage: string[];
   nextReview: string;
   adaptationNote: string;
+}
+
+export interface HistoryPersistedStatus {
+  ok: boolean;
+  storage: "prisma_database";
+  error?: string;
+  idempotentReuse?: boolean;
 }
 
 /* --------------------------------- Security -------------------------------- */
@@ -311,6 +446,9 @@ export interface SmartAuditResult {
 export interface RbacMatrix {
   permissions: Permission[];
   activeRole: Role;
+  /** true — roles are UI-selected claims, not authenticated identity */
+  simulated?: boolean;
+  note?: string;
 }
 
 export interface AuditEvent {
@@ -335,14 +473,26 @@ export interface EncryptionRecord {
   rotatedAt: string;
 }
 
+export type DemoEncryptionMode = "env_configured" | "ephemeral_process" | "unavailable";
+
 export interface SecurityResult {
   rbac: RbacMatrix;
   encryption: EncryptionRecord[];
+  encryptionMeta?: {
+    mode: DemoEncryptionMode;
+    fingerprint: string | null;
+    selfTestPassed: boolean;
+    message: string;
+    /** Always false for Security-tab demo ciphertext */
+    persistsDocuments: boolean;
+  };
   auditChain: {
     length: number;
     headHash: string;
     chainValid: boolean;
     verifiedAt: string;
+    storage?: "in_memory_process";
+    note?: string;
   };
   controlsNote: string;
 }
@@ -386,6 +536,17 @@ export interface AnalysisResult {
    * planted → demo TRANSACTIONS; ledger → explicitly supplied ledger rows only.
    */
   transactionSource: GraphSourceMode;
+  /**
+   * Document corpus for this run (same mode as graphSource).
+   * planted → demo DOCS; ledger → explicitly supplied docs only (often empty).
+   */
+  documentSource: GraphSourceMode;
+  /**
+   * Unstructured documents for this run.
+   * planted → demo DOCS; ledger → user-supplied only (often empty).
+   * Never silently substitutes planted docs in ledger mode.
+   */
+  documents: UnstructuredDoc[];
   /** Sanitized transactions actually fed to DBSCAN / ledger agents / ratios. */
   transactions: Transaction[];
   /** Present when graphSource === "ledger" */
@@ -403,26 +564,10 @@ export interface AnalysisResult {
   crossValidation: CrossValidationResult;
   risk: RiskScore;
   smartAudit: SmartAuditResult;
-  /* previous-iteration outputs (SYS claim verification) */
-  claimVerification: {
-    trustScore: number;
-    totalClaims: number;
-    supported: number;
-    contradicted: number;
-    unverifiable: number;
-    claims: {
-      claimId: string;
-      metric: string;
-      claimedValue: string;
-      verifiedValue: string;
-      period: string;
-      status: "Supported" | "Contradicted" | "Unverifiable";
-      reason: string;
-      evidenceId: string;
-      pdfPage: number;
-    }[];
-    headline: { label: string; value: string; plain: string }[];
-  };
+  /** Demo: SYS claim verification. Ledger: available=false unless statement claims are supplied. */
+  claimVerification: ClaimVerificationResult;
+  /** Separates analysis success from history persistence success. */
+  historyPersisted?: HistoryPersistedStatus;
 }
 
 /* ------------------------------ Claim evidence ----------------------------- */

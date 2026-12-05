@@ -30,9 +30,9 @@ const REPORTS: { value: ReportType; label: string; hint: string }[] = [
 ];
 
 const ROLES: { value: Role; label: string; hint: string }[] = [
-  { value: "admin", label: "Admin", hint: "Full access incl. penalties & keys" },
-  { value: "analyst", label: "Analyst", hint: "Can run analyses; penalty exposure hidden" },
-  { value: "auditor", label: "Auditor (read-only)", hint: "Read-only; no raw ledger, no runs" },
+  { value: "admin", label: "Admin (simulated)", hint: "Demo claim — full UI + analyze API" },
+  { value: "analyst", label: "Analyst (simulated)", hint: "Demo claim — can analyze; penalties hidden in UI" },
+  { value: "auditor", label: "Auditor (simulated)", hint: "Demo claim — analyze API returns 403" },
 ];
 
 const GRAPH_SOURCES: { value: GraphSourceMode; label: string }[] = [
@@ -115,7 +115,7 @@ export function FinSightHeader({
           <div className="flex items-center gap-1.5">
             <UserCog className="h-3.5 w-3.5 text-muted-foreground" />
             <Select value={role} onValueChange={(v) => onRoleChange(v as Role)}>
-              <SelectTrigger size="sm" className="w-[160px]" aria-label="Active role (RBAC)">
+              <SelectTrigger size="sm" className="w-[190px]" aria-label="Simulated role (demo RBAC)">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

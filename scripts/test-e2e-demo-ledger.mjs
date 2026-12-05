@@ -17,6 +17,7 @@ const {
   LedgerUploadRequiredError,
 } = await import("../src/lib/finsight/engine/orchestrator.ts");
 const { TRANSACTIONS } = await import("../src/lib/finsight/data/transactions.ts");
+const { DOCS } = await import("../src/lib/finsight/data/docs.ts");
 const { GRAPH_EDGES } = await import("../src/lib/finsight/data/graph.ts");
 
 function assert(cond, msg) {
@@ -31,6 +32,27 @@ function agentTxIds(result) {
   return result.agents
     .flatMap((a) => a.findings.flatMap((f) => f.evidenceRefs))
     .filter((id) => typeof id === "string" && id.startsWith("TX-"));
+}
+
+function agentDocIds(result) {
+  return result.agents
+    .flatMap((a) => a.findings.flatMap((f) => f.evidenceRefs))
+    .filter((id) => typeof id === "string" && id.startsWith("DOC-"));
+}
+
+function assertNoPlantedDocLeak(result, label) {
+  assert(result.documentSource === "ledger", `${label}: documentSource must be ledger`);
+  const plantedDocIds = new Set(DOCS.map((d) => d.id));
+  for (const id of agentDocIds(result)) {
+    assert(!plantedDocIds.has(id), `${label}: agent evidence ${id} is planted DOCS`);
+  }
+  const findingIds = result.agents.flatMap((a) => a.findings.map((f) => f.id));
+  for (const prefix of ["F-PAY-002", "F-REV-001", "F-DIS-003", "F-CMP-001"]) {
+    assert(
+      !findingIds.some((id) => id === prefix || id.startsWith(`${prefix}-`)),
+      `${label}: planted-doc finding ${prefix} must not appear without uploaded docs`
+    );
+  }
 }
 
 function assertNoPlantedTxLeak(result, label) {
@@ -50,11 +72,13 @@ function assertNoPlantedTxLeak(result, label) {
     !result.graph.edges.some((e) => e.kind === "payment" && e.source.startsWith("V-") && e.target.startsWith("V-")),
     `${label}: vendor→vendor planted edges must not leak into ledger graph`
   );
+  assertNoPlantedDocLeak(result, label);
 }
 
 function assertDemoPlanted(result, label) {
   assert(result.graphSource === "planted", `${label}: graphSource planted`);
   assert(result.transactionSource === "planted", `${label}: transactionSource planted`);
+  assert(result.documentSource === "planted", `${label}: documentSource planted`);
   assert(result.transactions.length === TRANSACTIONS.length, `${label}: demo uses full planted TRANSACTIONS`);
   assert(
     result.structured.points.some((p) => p.id === "TX-1001"),
@@ -64,6 +88,9 @@ function assertDemoPlanted(result, label) {
     result.graph.edges.some((e) => e.kind === "shared_account" || e.kind === "related_party" || (e.kind === "payment" && e.source.startsWith("V-"))),
     `${label}: demo graph keeps planted enrichment relationships`
   );
+  const demoIds = result.agents.flatMap((a) => a.findings.map((f) => f.id));
+  assert(demoIds.includes("F-PAY-002"), `${label}: demo retains BEC document finding`);
+  assert(agentDocIds(result).some((id) => id.startsWith("DOC-")), `${label}: demo cites planted docs`);
 }
 
 /** Simulate UI session state for mode switches */
@@ -86,18 +113,18 @@ function sessionUpload(session, csvText, fileName = "ledger.csv") {
   return parse;
 }
 
-function sessionSwitch(session, gs) {
+async function sessionSwitch(session, gs) {
   session.graphSource = gs;
   if (gs === "planted") {
     session.ledgerTxs = [];
     session.ledgerUpload = null;
-    session.analysis = runAnalysis("10-K", "admin", { graphSource: "planted" });
+    session.analysis = await runAnalysis("10-K", "admin", { graphSource: "planted" });
     return { ran: true, idle: false };
   }
   // ledger
   session.analysis = null;
   if (session.ledgerTxs.length > 0) {
-    session.analysis = runAnalysis("10-K", "admin", {
+    session.analysis = await runAnalysis("10-K", "admin", {
       graphSource: "ledger",
       transactions: session.ledgerTxs,
     });
@@ -106,12 +133,12 @@ function sessionSwitch(session, gs) {
   return { ran: false, idle: true, message: LEDGER_UPLOAD_REQUIRED_MESSAGE };
 }
 
-function sessionAnalyzeLedger(session) {
+async function sessionAnalyzeLedger(session) {
   if (session.ledgerTxs.length === 0) {
     session.analysis = null;
     return { ok: false, idle: true, error: LEDGER_UPLOAD_REQUIRED_MESSAGE };
   }
-  session.analysis = runAnalysis("10-K", "admin", {
+  session.analysis = await runAnalysis("10-K", "admin", {
     graphSource: "ledger",
     transactions: session.ledgerTxs,
   });
@@ -120,9 +147,9 @@ function sessionAnalyzeLedger(session) {
 
 const report = { passed: [], failed: [] };
 
-function scenario(name, fn) {
+async function scenario(name, fn) {
   try {
-    fn();
+    await fn();
     report.passed.push(name);
     console.log(`PASS  ${name}`);
   } catch (e) {
@@ -140,11 +167,11 @@ TX-E2E-5,V-300,Gamma,220.00,2025-01-18,a.smith,9,false
 `;
 
 /* ---------- 1. Valid CSV ---------- */
-scenario("1. Upload valid CSV → ledger analysis uses only those txs", () => {
+await scenario("1. Upload valid CSV → ledger analysis uses only those txs", async () => {
   const parse = parseLedgerCsv(VALID_CSV);
   assert(parse.ok && parse.valid.length === 5, `valid count 5 got ${parse.valid.length}`);
   assert(parse.rejected.length === 0, "no rejects");
-  const result = runAnalysis("10-K", "admin", { graphSource: "ledger", transactions: parse.valid });
+  const result = await runAnalysis("10-K", "admin", { graphSource: "ledger", transactions: parse.valid });
   assert(result.transactionSource === "ledger");
   assert(result.transactions.length === 5);
   assert(result.structured.points.length === 5);
@@ -156,7 +183,7 @@ scenario("1. Upload valid CSV → ledger analysis uses only those txs", () => {
 });
 
 /* ---------- 2. Missing transaction IDs ---------- */
-scenario("2. CSV with missing transaction IDs", () => {
+await scenario("2. CSV with missing transaction IDs", async () => {
   const csv = `id,vendorId,amount
 ,V-1,100
 TX-OK,V-1,200
@@ -166,7 +193,7 @@ TX-OK,V-1,200
   assert(parse.valid.length === 1 && parse.valid[0].id === "TX-OK");
   assert(parse.rejected.filter((r) => r.reason === "missing_id").length === 2);
   assert(reasonsOf(parse).includes("missing_id"));
-  const result = runAnalysis("INVOICE_BATCH", "admin", {
+  const result = await runAnalysis("INVOICE_BATCH", "admin", {
     graphSource: "ledger",
     transactions: parse.valid,
   });
@@ -176,7 +203,7 @@ TX-OK,V-1,200
 });
 
 /* ---------- 3. Missing vendor IDs ---------- */
-scenario("3. CSV with missing vendor IDs", () => {
+await scenario("3. CSV with missing vendor IDs", async () => {
   const csv = `id,vendorId,amount
 TX-1,,100
 TX-2,V-2,200
@@ -185,13 +212,13 @@ TX-3,,50
   const parse = parseLedgerCsv(csv);
   assert(parse.valid.length === 1 && parse.valid[0].id === "TX-2");
   assert(parse.rejected.filter((r) => r.reason === "missing_vendor_id").length === 2);
-  const result = runAnalysis("10-K", "admin", { graphSource: "ledger", transactions: parse.valid });
+  const result = await runAnalysis("10-K", "admin", { graphSource: "ledger", transactions: parse.valid });
   assert(result.transactions.every((t) => t.vendorId === "V-2"));
   assertNoPlantedTxLeak(result, "s3");
 });
 
 /* ---------- 4. Invalid amounts ---------- */
-scenario("4. CSV with invalid amounts", () => {
+await scenario("4. CSV with invalid amounts", async () => {
   const csv = `id,vendorId,amount
 TX-1,V-1,abc
 TX-2,V-1,"$1,200.50"
@@ -206,13 +233,13 @@ TX-5,V-1,42.5
   assert(parse.rejected.some((r) => r.reason === "invalid_amount"));
   assert(parse.rejected.some((r) => r.reason === "missing_amount"));
   assert(parse.valid.every((t) => Number.isFinite(t.amount)));
-  const result = runAnalysis("10-K", "admin", { graphSource: "ledger", transactions: parse.valid });
+  const result = await runAnalysis("10-K", "admin", { graphSource: "ledger", transactions: parse.valid });
   assert(result.structured.points.every((p) => Number.isFinite(p.amount)));
   assertNoPlantedTxLeak(result, "s4");
 });
 
 /* ---------- 5. Duplicate IDs ---------- */
-scenario("5. CSV with duplicate transaction IDs (first wins)", () => {
+await scenario("5. CSV with duplicate transaction IDs (first wins)", async () => {
   const csv = `id,vendorId,amount
 TX-DUP,V-1,10
 TX-DUP,V-2,99
@@ -224,13 +251,13 @@ TX-DUP,V-9,1
   assert(parse.valid.find((t) => t.id === "TX-DUP")?.amount === 10, "first occurrence kept");
   assert(parse.rejected.filter((r) => r.reason === "duplicate_id").length === 2);
   assert(parse.duplicateIds.includes("TX-DUP"));
-  const result = runAnalysis("10-K", "admin", { graphSource: "ledger", transactions: parse.valid });
+  const result = await runAnalysis("10-K", "admin", { graphSource: "ledger", transactions: parse.valid });
   assert(result.transactions.find((t) => t.id === "TX-DUP")?.amount === 10);
   assertNoPlantedTxLeak(result, "s5");
 });
 
 /* ---------- 6. Empty CSV ---------- */
-scenario("6. Empty CSV cannot trigger analysis", () => {
+await scenario("6. Empty CSV cannot trigger analysis", async () => {
   const empty = parseLedgerCsv("   ");
   assert(empty.malformed || !empty.ok);
   assert(empty.valid.length === 0);
@@ -240,7 +267,7 @@ scenario("6. Empty CSV cannot trigger analysis", () => {
 
   let threw = false;
   try {
-    runAnalysis("10-K", "admin", { graphSource: "ledger", transactions: [] });
+    await runAnalysis("10-K", "admin", { graphSource: "ledger", transactions: [] });
   } catch (e) {
     threw = e instanceof LedgerUploadRequiredError;
   }
@@ -248,45 +275,45 @@ scenario("6. Empty CSV cannot trigger analysis", () => {
 });
 
 /* ---------- 7. Ledger mode without upload ---------- */
-scenario("7. Ledger mode without upload stays idle", () => {
+await scenario("7. Ledger mode without upload stays idle", async () => {
   const session = createSession();
-  const sw = sessionSwitch(session, "ledger");
+  const sw = await sessionSwitch(session, "ledger");
   assert(sw.idle === true);
   assert(sw.message === LEDGER_UPLOAD_REQUIRED_MESSAGE);
   assert(session.analysis === null, "no stale analysis");
-  const attempt = sessionAnalyzeLedger(session);
+  const attempt = await sessionAnalyzeLedger(session);
   assert(attempt.idle === true && attempt.ok === false);
 });
 
 /* ---------- 8. Demo → Ledger ---------- */
-scenario("8. Switch Demo → Ledger clears demo findings; no planted leak", () => {
+await scenario("8. Switch Demo → Ledger clears demo findings; no planted leak", async () => {
   const session = createSession();
-  session.analysis = runAnalysis("10-K", "admin", { graphSource: "planted" });
+  session.analysis = await runAnalysis("10-K", "admin", { graphSource: "planted" });
   assertDemoPlanted(session.analysis, "s8-before");
   const plantedRunId = session.analysis.runId;
 
-  const sw = sessionSwitch(session, "ledger");
+  const sw = await sessionSwitch(session, "ledger");
   assert(sw.idle === true);
   assert(session.analysis === null, "demo findings cleared");
   assert(session.analysis?.runId !== plantedRunId);
 
   // With upload after switch
   sessionUpload(session, VALID_CSV);
-  const { ok, result } = sessionAnalyzeLedger(session);
+  const { ok, result } = await sessionAnalyzeLedger(session);
   assert(ok);
   assertNoPlantedTxLeak(result, "s8-after");
   assert(result.graphSource === "ledger");
 });
 
 /* ---------- 9. Ledger → Demo ---------- */
-scenario("9. Switch Ledger → Demo restores planted dataset; clears ledger txs", () => {
+await scenario("9. Switch Ledger → Demo restores planted dataset; clears ledger txs", async () => {
   const session = createSession();
-  sessionSwitch(session, "ledger");
+  await sessionSwitch(session, "ledger");
   sessionUpload(session, VALID_CSV);
-  const { result: ledgerResult } = sessionAnalyzeLedger(session);
+  const { result: ledgerResult } = await sessionAnalyzeLedger(session);
   assert(ledgerResult.transactions.some((t) => t.id === "TX-E2E-1"));
 
-  const sw = sessionSwitch(session, "planted");
+  const sw = await sessionSwitch(session, "planted");
   assert(sw.ran);
   assert(session.ledgerTxs.length === 0, "ledger txs cleared");
   assert(session.ledgerUpload === null);
@@ -298,11 +325,11 @@ scenario("9. Switch Ledger → Demo restores planted dataset; clears ledger txs"
 });
 
 /* ---------- 10. New ledger after previous analysis ---------- */
-scenario("10. Upload new ledger after analyzing previous — no stale txs/findings", () => {
+await scenario("10. Upload new ledger after analyzing previous — no stale txs/findings", async () => {
   const session = createSession();
-  sessionSwitch(session, "ledger");
+  await sessionSwitch(session, "ledger");
   sessionUpload(session, VALID_CSV, "first.csv");
-  const first = sessionAnalyzeLedger(session);
+  const first = await sessionAnalyzeLedger(session);
   assert(first.ok);
   const firstIds = first.result.transactions.map((t) => t.id).sort().join(",");
   assert(firstIds.includes("TX-E2E-1"));
@@ -320,7 +347,7 @@ TX-NEW-4,V-8,Other,444
   assert(session.ledgerTxs.every((t) => t.id.startsWith("TX-NEW-")));
   assert(!session.ledgerTxs.some((t) => t.id.startsWith("TX-E2E")));
 
-  const second = sessionAnalyzeLedger(session);
+  const second = await sessionAnalyzeLedger(session);
   assert(second.ok);
   assert(second.result.runId !== firstRunId);
   assert(second.result.transactions.length === 4);
@@ -333,7 +360,7 @@ TX-NEW-4,V-8,Other,444
 });
 
 /* ---------- Extra: invalid-only upload cannot analyze ---------- */
-scenario("Extra. All-invalid CSV cannot analyze", () => {
+await scenario("Extra. All-invalid CSV cannot analyze", async () => {
   const csv = `id,vendorId,amount
 ,V-1,x
 TX-bad!,V-1,10
@@ -342,7 +369,7 @@ TX-bad!,V-1,10
   assert(parse.valid.length === 0);
   let threw = false;
   try {
-    runAnalysis("10-K", "admin", { graphSource: "ledger", transactions: parse.valid });
+    await runAnalysis("10-K", "admin", { graphSource: "ledger", transactions: parse.valid });
   } catch (e) {
     threw = e instanceof LedgerUploadRequiredError;
   }

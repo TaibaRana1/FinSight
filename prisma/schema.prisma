@@ -57,3 +57,35 @@ model LedgerAnalysisLink {
   @@index([uploadId])
   @@index([runId])
 }
+
+/// Persisted Smart Audit analysis history (genuine runs only — never fabricated trends).
+/// mode: DEMO | LEDGER; graphSource: planted | ledger (must stay consistent with mode).
+model AnalysisRun {
+  id               String   @id @default(cuid())
+  runId            String   @unique
+  mode             String
+  graphSource      String
+  reportType       String
+  riskScore        Float
+  riskLevel        String
+  findingCount     Int
+  criticalCount    Int
+  highCount        Int
+  mediumCount      Int
+  lowCount         Int
+  infoCount        Int      @default(0)
+  transactionCount Int      @default(0)
+  /// Optional link to a persisted ledger upload (ledger mode only).
+  ledgerUploadId   String?
+  /// Compact JSON evidence summary — no raw transaction amounts or document bodies.
+  snapshotJson     String
+  /// SHA-256 over canonical fields for this row.
+  recordHash       String
+  /// Previous row's recordHash within the same mode (GENESIS for first).
+  prevHash         String
+  createdAt        DateTime @default(now())
+
+  @@index([mode, createdAt])
+  @@index([graphSource, createdAt])
+  @@index([createdAt])
+}

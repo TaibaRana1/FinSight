@@ -50,6 +50,9 @@ export function OverviewTab({
         <StatusChip tone={analysis.transactionSource === "ledger" ? "info" : "muted"}>
           {analysis.transactionSource === "ledger" ? "Ledger transactions" : "Demo / planted transactions"}
         </StatusChip>
+        <StatusChip tone={analysis.entity === "UPLOAD" ? "warn" : "muted"}>
+          {analysis.entityName}
+        </StatusChip>
         {analysis.transactionSource === "ledger" && ledgerUpload && (
           <>
             <StatusChip tone="info">{ledgerUpload.fileName}</StatusChip>
@@ -89,14 +92,35 @@ export function OverviewTab({
         <div className="space-y-3">
           <SectionTitle
             title="How the score is built"
-            sub={<>Every finding feeds one of three weighted buckets — <Term label="pipeline confidence" plain="How confident the AI detection agents are, weighted by how serious each finding is." />, <Term label="regulatory compliance" plain="How many SOX/SEC/GAAP checks the evidence fails, weighted by how heavy each violation is." /> and <Term label="ratio deviations" plain="How far the company's financial ratios sit outside normal industry ranges." />.</>}
-            right={<Badge variant="outline" className="font-mono">0.70 / 0.20 / 0.10</Badge>}
+            sub={<>Every finding feeds weighted buckets — <Term label="pipeline intensity" plain="Independent detection signals after evidence dedupe: volume, severity, confidence, cross-agent corroboration, plus uncovered DBSCAN residual." />, <Term label="regulatory compliance" plain="How many SOX/SEC/GAAP checks the evidence fails, weighted by how heavy each violation is." /> and <Term label="ratio deviations" plain="Statement or ledger-hygiene metric distance from reference bands. When statement ratios are unavailable, the 10% leg is redistributed so missing data is not treated as zero risk." />.</>}
+            right={
+              <Badge variant="outline" className="font-mono">
+                {risk.components[0].weight.toFixed(2)} / {risk.components[1].weight.toFixed(2)} /{" "}
+                {risk.components[2].weight.toFixed(2)}
+              </Badge>
+            }
           />
           <div className="grid gap-3 md:grid-cols-3">
-            <WeightBar label="Pipeline Confidence" weight={0.7} rawScore={risk.components[0].rawScore} contribution={risk.components[0].contribution} detail={risk.components[0].detail} color="#2dd4bf" />
-            <WeightBar label="Regulatory Compliance" weight={0.2} rawScore={risk.components[1].rawScore} contribution={risk.components[1].contribution} detail={risk.components[1].detail} color="#8b5cf6" />
-            <WeightBar label="Ratio Deviations" weight={0.1} rawScore={risk.components[2].rawScore} contribution={risk.components[2].contribution} detail={risk.components[2].detail} color="#f59e0b" />
+            <WeightBar label="Pipeline Intensity" weight={risk.components[0].weight} rawScore={risk.components[0].rawScore} contribution={risk.components[0].contribution} detail={risk.components[0].detail} color="#2dd4bf" />
+            <WeightBar label="Regulatory Compliance" weight={risk.components[1].weight} rawScore={risk.components[1].rawScore} contribution={risk.components[1].contribution} detail={risk.components[1].detail} color="#8b5cf6" />
+            <WeightBar label={risk.components[2].label} weight={risk.components[2].weight} rawScore={risk.components[2].rawScore} contribution={risk.components[2].contribution} detail={risk.components[2].detail} color="#f59e0b" />
           </div>
+          {risk.breakdown && (
+            <Card className="fs-pop">
+              <CardContent className="space-y-2 py-4">
+                <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Score breakdown (points toward the 0–100 total)</p>
+                <div className="grid gap-1.5 sm:grid-cols-2 text-[12px]">
+                  <p>Finding volume <span className="float-right font-mono">{risk.breakdown.findingVolume.toFixed(1)}</span></p>
+                  <p>Severity <span className="float-right font-mono">{risk.breakdown.severity.toFixed(1)}</span></p>
+                  <p>Confidence <span className="float-right font-mono">{risk.breakdown.confidence.toFixed(1)}</span></p>
+                  <p>Corroboration <span className="float-right font-mono">{risk.breakdown.corroboration.toFixed(1)}</span></p>
+                  <p>Structured anomaly <span className="float-right font-mono">{risk.breakdown.structuredAnomaly.toFixed(1)}</span></p>
+                  <p>Compliance <span className="float-right font-mono">{risk.breakdown.compliance.toFixed(1)}</span></p>
+                  <p>Ratios <span className="float-right font-mono">{risk.breakdown.ratios.toFixed(1)}</span></p>
+                </div>
+              </CardContent>
+            </Card>
+          )}
           <div className="grid gap-3 sm:grid-cols-2">
             <Card className="fs-pop fs-pop-rose border-rose-500/30">
               <CardContent className="flex items-center gap-3 py-4">
@@ -162,7 +186,10 @@ export function OverviewTab({
 
       {/* row 2: pipeline stage strip */}
       <div>
-        <SectionTitle title="Dual-pipeline execution" sub="Both pipelines ran against the live evidence corpus" />
+        <SectionTitle
+          title="Dual-pipeline execution"
+          sub="Stages for this analysis run. The optional document scan is separate and does not change the risk score."
+        />
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
           {pipelines.map((p, i) => (
             <motion.div key={p.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.07 }}>
@@ -170,7 +197,25 @@ export function OverviewTab({
                 <CardContent className="py-4">
                   <div className="mb-2 flex items-center justify-between">
                     <PipelineIcon id={p.id} />
-                    <StatusChip tone={p.status === "alert" ? "alert" : p.status === "warn" ? "warn" : "ok"}>{p.status === "alert" ? "alerts" : p.status === "warn" ? "findings" : "clean"}</StatusChip>
+                    <StatusChip
+                      tone={
+                        p.id === "llm"
+                          ? "muted"
+                          : p.status === "alert"
+                            ? "alert"
+                            : p.status === "warn"
+                              ? "warn"
+                              : "ok"
+                      }
+                    >
+                      {p.id === "llm"
+                        ? "optional"
+                        : p.status === "alert"
+                          ? "alerts"
+                          : p.status === "warn"
+                            ? "findings"
+                            : "clean"}
+                    </StatusChip>
                   </div>
                   <p className="text-sm font-semibold leading-tight">{p.name}</p>
                   <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{p.summary}</p>
