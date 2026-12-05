@@ -1,4 +1,4 @@
-# Virtual environments
+# === Python / Mid-2 / Flask ===
 venv/
 .venv/
 env/
@@ -7,22 +7,21 @@ venv.bak/
 env.bak/
 *.venv/
 
-# Python bytecode and caches
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
 .Python
 
-# Packaging / build artifacts
-build/
+# Packaging (root-only — do NOT ignore enterprise/src/lib)
+/build/
 develop-eggs/
-dist/
+/dist/
 downloads/
 eggs/
 .eggs/
-lib/
-lib64/
+/lib/
+/lib64/
 parts/
 sdist/
 var/
@@ -33,7 +32,6 @@ share/python-wheels/
 *.egg
 MANIFEST
 
-# Test, lint, and type-check caches
 .pytest_cache/
 .coverage
 .coverage.*
@@ -53,7 +51,6 @@ dmypy.json
 .ruff_cache/
 .cache/
 
-# Secrets, environment variables, and API keys
 .env
 .env.*
 !.env.example
@@ -66,7 +63,6 @@ dmypy.json
 *credentials*.json
 .streamlit/secrets.toml
 
-# Logs and temporary / backup files
 *.log
 *.tmp
 *.temp
@@ -76,7 +72,6 @@ dmypy.json
 *.swo
 *~
 
-# IDE and OS generated files
 .vscode/
 .idea/
 *.sublime-project
@@ -89,3 +84,37 @@ dmypy.json
 ehthumbs.db
 Thumbs.db
 desktop.ini
+
+# === Enterprise (Next.js under enterprise/) ===
+node_modules/
+enterprise/node_modules/
+enterprise/.next/
+enterprise/out/
+enterprise/.pnp
+enterprise/.pnp.*
+enterprise/.yarn/*
+!enterprise/.yarn/patches
+!enterprise/.yarn/plugins
+!enterprise/.yarn/releases
+!enterprise/.yarn/versions
+enterprise/coverage/
+enterprise/.vercel/
+enterprise/.data/
+enterprise/*.tsbuildinfo
+enterprise/next-env.d.ts
+enterprise/local-*
+enterprise/.claude
+enterprise/.z-ai-config
+enterprise/dev.log
+enterprise/dev.out.log
+enterprise/server.log
+enterprise/AGENTS.md
+
+# Keep enterprise/src/lib tracked (negate any accidental lib ignores)
+!enterprise/
+!enterprise/src/
+!enterprise/src/lib/
+!enterprise/src/lib/**
+
+# Private ledger data (root or enterprise)
+.data/

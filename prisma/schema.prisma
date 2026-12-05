@@ -1,0 +1,91 @@
+// FinSight Prisma schema — SQLite by default for local/dev.
+// Production: point DATABASE_URL at Postgres and set LEDGER_ENCRYPTION_KEY.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// Tenant (company). Access to ledger uploads requires the company API token
+/// (plaintext shown once at creation; only tokenHash is stored).
+model Company {
+  id        String   @id @default(cuid())
+  name      String
+  /// SHA-256 hex of the opaque API token (never store plaintext tokens).
+  tokenHash String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  uploads   LedgerUpload[]
+}
+
+/// Persisted ledger upload — financial payload stored encrypted (AES-256-GCM).
+model LedgerUpload {
+  id             String    @id @default(cuid())
+  companyId      String
+  company        Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  fileName       String
+  /// "csv" | "xlsx" | "json"
+  contentType    String
+  byteSize       Int
+  rowCount       Int
+  validCount     Int
+  rejectedCount  Int
+  /// AES-256-GCM ciphertext of JSON { transactions: Transaction[] }
+  ciphertext     Bytes
+  iv             Bytes
+  authTag        Bytes
+  createdAt      DateTime  @default(now())
+  /// Soft-delete timestamp; hard delete removes the row.
+  deletedAt      DateTime?
+  analysisLinks  LedgerAnalysisLink[]
+
+  @@index([companyId, createdAt])
+}
+
+/// Links an analysis runId to the upload that supplied its ledger transactions.
+model LedgerAnalysisLink {
+  id        String   @id @default(cuid())
+  uploadId  String
+  upload    LedgerUpload @relation(fields: [uploadId], references: [id], onDelete: Cascade)
+  runId     String
+  createdAt DateTime @default(now())
+
+  @@index([uploadId])
+  @@index([runId])
+}
+
+/// Persisted Smart Audit analysis history (genuine runs only — never fabricated trends).
+/// mode: DEMO | LEDGER; graphSource: planted | ledger (must stay consistent with mode).
+model AnalysisRun {
+  id               String   @id @default(cuid())
+  runId            String   @unique
+  mode             String
+  graphSource      String
+  reportType       String
+  riskScore        Float
+  riskLevel        String
+  findingCount     Int
+  criticalCount    Int
+  highCount        Int
+  mediumCount      Int
+  lowCount         Int
+  infoCount        Int      @default(0)
+  transactionCount Int      @default(0)
+  /// Optional link to a persisted ledger upload (ledger mode only).
+  ledgerUploadId   String?
+  /// Compact JSON evidence summary — no raw transaction amounts or document bodies.
+  snapshotJson     String
+  /// SHA-256 over canonical fields for this row.
+  recordHash       String
+  /// Previous row's recordHash within the same mode (GENESIS for first).
+  prevHash         String
+  createdAt        DateTime @default(now())
+
+  @@index([mode, createdAt])
+  @@index([graphSource, createdAt])
+  @@index([createdAt])
+}
