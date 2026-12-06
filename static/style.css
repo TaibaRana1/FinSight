@@ -134,6 +134,38 @@ button, input, select, textarea {
   border-color: #2A4D66;
 }
 
+/* Jump to Next.js Enterprise fraud UI (localhost:3000). */
+.btn--enterprise {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  background: #E8F1F5;
+  border-color: #E8F1F5;
+  color: #123040;
+  font-weight: 600;
+  padding: 8px 14px;
+  font-size: 0.86rem;
+  white-space: nowrap;
+}
+
+.btn--enterprise:hover {
+  background: #fff;
+  border-color: #fff;
+  color: #0b1f2a;
+}
+
+.btn--enterprise-light {
+  background: #1F3A4D;
+  border-color: #1F3A4D;
+  color: #fff;
+}
+
+.btn--enterprise-light:hover {
+  background: #2A4D66;
+  border-color: #2A4D66;
+  color: #fff;
+}
+
 .btn--ghost {
   background: transparent;
 }

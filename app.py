@@ -1,26 +1,15 @@
 """
-FinScribe POC — backend.
+FinSight Flask bridge — Mid-1 and Mid-2 UIs.
 
 Run with:  python app.py
-Then open: http://127.0.0.1:5000
+Then open: http://127.0.0.1:5000/  (redirects to /mid2)
 
-This process wires the pipeline end to end:
+  /        → redirects to /mid2 (Final Iteration landing)
+  /mid1    → FYP-1 Mid Evaluation UI
+  /mid2    → Final Iteration (Systems Limited) UI
 
-  company data --> finance_engine (ground truth)
-                --> report_generator (report text)
-                --> claim_extractor (structured claims from that text)
-                --> verification_engine (claims checked vs ground truth)
-                --> temporal_checker (period/news consistency)
-                --> trust_score (single reliability number + breakdown)
-
-Nothing here is a mockup of the pipeline — every step actually runs.
-The one deliberately simulated piece (documented in report_generator.py)
-is controlled ~8% revenue inflation in template report mode,
-so the verification step has something concrete to catch on every run.
-
-POC report generation is template-based (not a live LLM writer).
-Optional Mid-1 LLM / SEC ingest use process env vars (see README);
-those keys are never required for the POC path.
+Optional Mid-1 LLM / SEC ingest use process env vars (see DEPLOYMENT.md / README);
+those keys are never required for template Mid-1 or Mid-2 bundle viewing.
 """
 
 import json
@@ -36,15 +25,8 @@ except ImportError:
     pass
 
 import requests
-from flask import Flask, jsonify, request, render_template
+from flask import Flask, jsonify, request, render_template, redirect
 
-from data.sample_data import list_companies, get_company
-from finance_engine import compute_all_metrics
-from report_generator import generate_report
-from claim_extractor import extract_claims
-from verification_engine import verify_all
-from temporal_checker import check_temporal_consistency
-from trust_score import compute_trust_score
 from finsight_mid1part.src import demo_tools, finqa, ingest, llm
 from finsight_mid1part.src.pipeline import build_store
 from finsight_mid1part.src.verify import decision_verdict, verify_report
@@ -55,7 +37,6 @@ import mid2_web
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 32 * 1024 * 1024  # 32 MB PDF uploads
 
-_CACHE = {}  # company_id -> last generated result, for GET /api/report/<id>
 _MID1_STORES = {}
 _MID1_COMPANIES = {
     "AAPL": "Apple Inc.",
@@ -66,7 +47,8 @@ _MID1_COMPANIES = {
 
 @app.route("/")
 def index():
-    return render_template("index.html")
+    """Default landing: Final Iteration (Mid-2)."""
+    return redirect("/mid2", code=302)
 
 
 @app.route("/mid1")
@@ -78,61 +60,6 @@ def mid1():
 def mid2():
     """FinSight Final iteration (Systems Limited) — separate page from Mid-1."""
     return render_template("mid2.html")
-
-
-@app.route("/api/companies")
-def api_companies():
-    return jsonify(list_companies())
-
-
-@app.route("/api/companies/<company_id>/data")
-def api_company_data(company_id):
-    company = get_company(company_id)
-    if not company:
-        return jsonify({"error": "unknown company"}), 404
-    metrics = compute_all_metrics(company)
-    return jsonify({
-        "company": {k: v for k, v in company.items() if k != "statements"},
-        "metrics": metrics,
-    })
-
-
-@app.route("/api/companies/<company_id>/generate", methods=["POST"])
-def api_generate(company_id):
-    company = get_company(company_id)
-    if not company:
-        return jsonify({"error": "unknown company"}), 404
-
-    latest_period = company["latest_period"]
-    metrics = compute_all_metrics(company)
-
-    report_text, mode, injected_errors = generate_report(company, metrics, latest_period)
-
-    extracted = extract_claims(report_text)
-    numeric_results, evaluative_results = verify_all(extracted, company, metrics, latest_period)
-    temporal_flags = check_temporal_consistency(extracted["numeric_claims"], company, latest_period)
-    score = compute_trust_score(numeric_results, evaluative_results, temporal_flags)
-
-    result = {
-        "company": {k: v for k, v in company.items() if k not in ("statements",)},
-        "report_text": report_text,
-        "generation_mode": mode,
-        "latest_period": latest_period,
-        "numeric_claims": numeric_results,
-        "evaluative_claims": evaluative_results,
-        "temporal_flags": temporal_flags,
-        "trust_score": score,
-        "_debug_injected_errors": injected_errors,  # shown separately in UI, for the demo/audit trail only
-    }
-    _CACHE[company_id] = result
-    return jsonify(result)
-
-
-@app.route("/api/companies/<company_id>/report", methods=["GET"])
-def api_last_report(company_id):
-    if company_id not in _CACHE:
-        return jsonify({"error": "no report generated yet"}), 404
-    return jsonify(_CACHE[company_id])
 
 
 def _mid1_store(ticker, source):

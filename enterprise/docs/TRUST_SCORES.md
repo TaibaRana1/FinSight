@@ -2,8 +2,9 @@
 
 These scores are **not interchangeable**. UIs should name the regime, not present them as one global “trust”.
 
-## 1. POC Flask (`/` · `trust_score.py`)
+## 1. Legacy root Trust pipeline (`trust_score.py` · offline / `test_pipeline.py`)
 
+- **Status:** No longer served as a Flask page (`/` redirects to `/mid2`). Modules remain for CI/offline tests.
 - **Name:** Report reliability (weighted deduction)
 - **Formula:** start at 100; deduct for MISMATCH (12), unverifiable numeric (4), evaluative (3), temporal high (10), temporal medium (5); clamp 0–100
 - **Inputs:** claim verification statuses + temporal flags on a **template** report that includes deliberate ~8% revenue inflation
