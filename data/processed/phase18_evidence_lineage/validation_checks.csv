@@ -1,0 +1,13 @@
+check_id,check_name,status,detail
+P18_01,affected_count_is_15,pass,affected=15
+P18_02,all_affected_are_standalone_peer,pass,all empty-OID peer findings use harmonized standalone basis
+P18_03,root_cause_basis_mismatch,pass,recoverable findings have original basis separate|unconsolidated
+P18_04,all_15_recoverable_with_oids,pass,recoverable=15 partial=0 unavailable=0
+P18_05,no_invented_observation_ids,pass,every subject OID exists in experimental_observations
+P18_06,unaffected_37_unchanged,pass,complete_after=52; non-remediated findings retain prior OIDs
+P18_07,prior_37_oids_byte_identical,pass,prev_complete=37 unchanged=True
+P18_08,complete_evidence_count_52,pass,complete=52 partial=0 missing=0
+P18_09,subject_pages_match_observation_records,pass,verified=36/36
+P18_10,subject_pdf_files_exist,pass,pdf_present=36/36
+P18_11,statistical_fields_not_altered,pass,remediation touches evidence fields only
+P18_12,phases_13_17_artefacts_unchanged,pass,sha256 snapshots identical before/after Phase 18 write

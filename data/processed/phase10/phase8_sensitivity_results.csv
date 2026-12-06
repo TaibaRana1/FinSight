@@ -1,0 +1,35 @@
+config_id,rationale,rule_id,rule_name,attempted_cases,with_prior_year,without_prior_year,missing_required_input_cases,insufficient_or_not_evaluated,not_flagged,potential_inconsistency,detected_inconsistency,flagged_total,required_metrics
+baseline_primary,Phase 8 published thresholds,R1,net_profit_vs_operating_cash_flow,100,73,27,21,46,42,12,0,12,profit_after_tax;operating_cash_flow
+baseline_primary,Phase 8 published thresholds,R2,revenue_vs_trade_receivables,100,73,27,17,43,43,8,6,14,revenue;trade_receivables
+baseline_primary,Phase 8 published thresholds,R3,inventory_vs_cost_of_sales,100,73,27,13,41,39,3,17,20,inventory;cost_of_sales
+baseline_primary,Phase 8 published thresholds,R4,borrowings_vs_finance_costs,100,73,27,2,33,54,13,0,13,finance_cost
+baseline_primary,Phase 8 published thresholds,R5,capital_expenditure_vs_ppe_movements,100,73,27,38,100,0,0,0,0,capital_expenditure
+baseline_primary,Phase 8 published thresholds,R6,balance_sheet_accounting_identity,100,73,27,54,54,46,0,0,0,total_assets;total_liabilities;equity
+permissive,Lower growth/gap barriers (~25% softer),R1,net_profit_vs_operating_cash_flow,100,73,27,21,46,38,16,0,16,profit_after_tax;operating_cash_flow
+permissive,Lower growth/gap barriers (~25% softer),R2,revenue_vs_trade_receivables,100,73,27,17,43,42,5,10,15,revenue;trade_receivables
+permissive,Lower growth/gap barriers (~25% softer),R3,inventory_vs_cost_of_sales,100,73,27,13,41,26,9,24,33,inventory;cost_of_sales
+permissive,Lower growth/gap barriers (~25% softer),R4,borrowings_vs_finance_costs,100,73,27,2,33,52,15,0,15,finance_cost
+permissive,Lower growth/gap barriers (~25% softer),R5,capital_expenditure_vs_ppe_movements,100,73,27,38,100,0,0,0,0,capital_expenditure
+permissive,Lower growth/gap barriers (~25% softer),R6,balance_sheet_accounting_identity,100,73,27,54,54,46,0,0,0,total_assets;total_liabilities;equity
+strict,Higher growth/gap barriers (~50% stricter),R1,net_profit_vs_operating_cash_flow,100,73,27,21,46,46,8,0,8,profit_after_tax;operating_cash_flow
+strict,Higher growth/gap barriers (~50% stricter),R2,revenue_vs_trade_receivables,100,73,27,17,43,49,5,3,8,revenue;trade_receivables
+strict,Higher growth/gap barriers (~50% stricter),R3,inventory_vs_cost_of_sales,100,73,27,13,41,43,0,16,16,inventory;cost_of_sales
+strict,Higher growth/gap barriers (~50% stricter),R4,borrowings_vs_finance_costs,100,73,27,2,33,56,11,0,11,finance_cost
+strict,Higher growth/gap barriers (~50% stricter),R5,capital_expenditure_vs_ppe_movements,100,73,27,38,100,0,0,0,0,capital_expenditure
+strict,Higher growth/gap barriers (~50% stricter),R6,balance_sheet_accounting_identity,100,73,27,54,54,46,0,0,0,total_assets;total_liabilities;equity
+baseline_primary,historical_coverage_slice,R1,HIST::prior_available,73,,,,,,,,12,
+baseline_primary,historical_coverage_slice,R1,HIST::prior_missing,27,,,,,,,,0,
+baseline_primary,historical_coverage_slice,R2,HIST::prior_available,73,,,,,,,,14,
+baseline_primary,historical_coverage_slice,R2,HIST::prior_missing,27,,,,,,,,0,
+baseline_primary,historical_coverage_slice,R3,HIST::prior_available,73,,,,,,,,20,
+baseline_primary,historical_coverage_slice,R3,HIST::prior_missing,27,,,,,,,,0,
+baseline_primary,historical_coverage_slice,R4,HIST::prior_available,73,,,,,,,,13,
+baseline_primary,historical_coverage_slice,R4,HIST::prior_missing,27,,,,,,,,0,
+baseline_primary,historical_coverage_slice,R5,HIST::prior_available,73,,,,,,,,0,
+baseline_primary,historical_coverage_slice,R5,HIST::prior_missing,27,,,,,,,,0,
+baseline_primary,historical_coverage_slice,R6,HIST::prior_available,73,,,,,,,,0,
+baseline_primary,historical_coverage_slice,R6,HIST::prior_missing,27,,,,,,,,0,
+basis_integrity_check,Indexed current PKR buckets never mix reporting bases,ALL,reporting_basis_integrity,100,,,,,pass,,,0,
+jaccard_baseline_vs_permissive,Flag-set Jaccard (company|year|basis|rule); missing inputs excluded,ALL,stability,79,,,,,base=59;other=79;inter=59,,,0.746835,
+jaccard_baseline_vs_strict,Flag-set Jaccard (company|year|basis|rule); missing inputs excluded,ALL,stability,59,,,,,base=59;other=43;inter=43,,,0.728814,
+r5_data_limitation,"PPE gross/net, depreciation/amortisation, disposals, and acquisitions are required; absent from Phase 6 metric vocabulary",R5,capital_expenditure_vs_ppe_movements,100,,,,,blocked_missing_ppe_fields,,,0,capital_expenditure;ppe_carrying_amount;depreciation;disposals;acquisitions;accumulated_depreciation

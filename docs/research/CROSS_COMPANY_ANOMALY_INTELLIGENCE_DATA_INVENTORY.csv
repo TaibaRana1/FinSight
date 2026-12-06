@@ -1,0 +1,65 @@
+file_path,phase,description,n_rows,n_columns,company_coverage,financial_year_coverage,consumed_by_later_stages,data_status
+data/processed/phase4/financial_observations_all.csv,phase4_archive,Archived Phase4 extraction observations,2459,32,9,2021-2025,no_not_consumed_by_phase7_plus,historical_archive_stale_vs_live
+data/processed/financial_observations_all.csv,phase5_live,Live Phase5 extraction observations,6209,32,19,2021-2025,yes_phase6_input,current_extraction_live
+data/processed/extraction_log_all.csv,phase5_live,Extraction run log,unknown_not_recounted_here,varies,19,2021-2025,audit_only,supporting
+data/processed/validation_report_all.csv,phase5_live,Validation warnings/errors,unknown_not_recounted_here,varies,varies,varies,audit_only,supporting
+data/processed/statement_page_index_all.csv,phase5_live,Detected statement page index,unknown_not_recounted_here,varies,varies,varies,audit_only,supporting
+data/metadata/phase5_dataset_quality_summary.md,phase5_docs,Collection/extraction/spot-check summary,n/a,n/a,20_catalog,2021-2025,cited_by_phase10,documentation
+data/processed/phase6/companies.csv,phase6,Company catalog + coverage metadata,20,14,20,metadata_years,yes_reference,current_canonical
+data/processed/phase6/financial_observations.csv,phase6,Canonical observations with analysis_value_pkr,6209,40,19,2021-2025,yes_phase7_8_9,current_canonical
+data/processed/phase6/financial_ratios.csv,phase6,Derived ratios,1064,21,19,2021-2025,yes_phase7,current_canonical_702_available
+data/processed/phase6/temporal_metrics.csv,phase6,YoY temporal metrics,2381,19,17,2021-2025,yes_phase7_context_only,current_canonical
+data/processed/phase6/peer_groups.csv,phase6,Static peer membership metadata,20,9,20,n/a,limited_phase7_uses_dynamic_groups,current_canonical
+data/processed/phase6/data_quality.csv,phase6,Quality summary metrics,27,6,0,n/a,audit_only,current_canonical
+data/processed/phase6/ratio_formulas.md,phase6,Ratio formula documentation,n/a,n/a,n/a,n/a,reference,documentation
+data/processed/phase6/phase6_quality_report.md,phase6,Phase6 quality narrative,n/a,n/a,n/a,n/a,reference,documentation
+data/processed/phase7/peer_anomaly_results.csv,phase7,Peer-relative scored cells + flags,472,50,14,2021-2025,yes_phase9_phase10,primary_experiment_n4
+data/processed/phase7/peer_comparison_dataset.csv,phase7,Eligible peer comparison rows,472,16,14,2021-2025,yes_audit,primary_experiment_n4
+data/processed/phase7/peer_exclusions.csv,phase7,Excluded ratio rows / small groups,592,10,16,2021-2025,audit_only,primary_experiment_n4
+data/processed/phase7/peer_anomaly_summary.csv,phase7,Summary metrics,varies,varies,n/a,n/a,audit_only,primary_experiment_n4
+data/processed/phase7/peer_size_sensitivity.csv,phase7,Original n=3/4/5 sensitivity,3,5,n/a,n/a,superseded_by_phase10_for_n6,partial_vs_phase10
+data/processed/phase7/synthetic_test_results.csv,phase7,Synthetic detector tests,8_expected,varies,n/a,n/a,software_validation_only,synthetic
+data/processed/phase7/phase7_methodology.md,phase7,Methodology,n/a,n/a,n/a,n/a,reference,documentation
+data/processed/phase7/phase7_evaluation_report.md,phase7,Evaluation narrative,n/a,n/a,n/a,n/a,reference,documentation
+data/processed/phase8/cross_statement_results.csv,phase8,R1-R6 rule results,600,30,17,2021-2025,yes_phase9_phase10,primary_experiment
+data/processed/phase8/cross_statement_comparison_dataset.csv,phase8,Per-rule attempted comparisons,varies,varies,17,2021-2025,audit_only,primary_experiment
+data/processed/phase8/cross_statement_exclusions.csv,phase8,Missing-input exclusions,107,7,14,2021-2025,audit_only,primary_experiment
+data/processed/phase8/cross_statement_summary.csv,phase8,Summary metrics,varies,varies,n/a,n/a,audit_only,primary_experiment
+data/processed/phase8/synthetic_test_results.csv,phase8,Synthetic rule tests,18,varies,n/a,n/a,software_validation_only,synthetic
+data/processed/phase8/phase8_methodology.md,phase8,Methodology,n/a,n/a,n/a,n/a,reference,documentation
+data/processed/phase8/phase8_evaluation_report.md,phase8,Evaluation narrative,n/a,n/a,n/a,n/a,reference,documentation
+data/processed/phase9/unified_findings.csv,phase9,Unified P7+P8 findings,203,20,16,2021-2025,yes_phase10_audit,primary_experiment
+data/processed/phase9/finding_evidence.csv,phase9,Evidence rows linked to findings,471,20,via_obs_ids,2021-2025,yes_phase10_audit,primary_experiment
+data/processed/phase9/finding_relationships.csv,phase9,P7-P8 concept relationships,135,15,10,2022-2025,yes_phase10_audit,primary_experiment
+data/processed/phase9/explanations.csv,phase9,Deterministic explanations + combined,209,16,16,2021-2025,yes_phase10_audit,primary_experiment
+data/processed/phase9/company_year_explanation_summary.csv,phase9,Company-year-basis summaries,79_approx,varies,varies,2021-2025,audit_only,primary_experiment
+data/processed/phase9/explanation_exclusions.csv,phase9,Incomplete evidence exclusions,41,varies,varies,varies,audit_only,primary_experiment
+data/processed/phase9/synthetic_test_results.csv,phase9,Synthetic explanation tests,13,varies,n/a,n/a,software_validation_only,synthetic
+data/processed/phase9/validation_checks.csv,phase9,Structural validation,9,varies,n/a,n/a,audit_only,primary_experiment
+data/processed/phase9/phase9_methodology.md,phase9,Methodology,n/a,n/a,n/a,n/a,reference,documentation
+data/processed/phase9/phase9_evaluation_report.md,phase9,Evaluation narrative,n/a,n/a,n/a,n/a,reference,documentation
+data/processed/phase10/phase10_scope_and_schema_report.md,phase10,Pre-experiment scope,n/a,n/a,n/a,n/a,reference,documentation
+data/processed/phase10/phase7_robustness_results.csv,phase10,Peer size/threshold robustness,9,varies,n/a,n/a,evaluation_only,evaluation_outputs
+data/processed/phase10/phase7_method_agreement.csv,phase10,Method agreement counts,varies,varies,n/a,n/a,evaluation_only,evaluation_outputs
+data/processed/phase10/phase7_stability_results.csv,phase10,Jaccard stability,6,13,n/a,n/a,evaluation_only,evaluation_outputs
+data/processed/phase10/phase8_sensitivity_results.csv,phase10,Cross-statement sensitivity,varies,varies,n/a,n/a,evaluation_only,evaluation_outputs
+data/processed/phase10/phase8_exclusion_analysis.csv,phase10,Exclusion tallies,varies,varies,n/a,n/a,evaluation_only,evaluation_outputs
+data/processed/phase10/phase9_numerical_accuracy_audit.csv,phase10,Explanation number audit,2722_plus_summary,varies,n/a,n/a,evaluation_only,evaluation_outputs
+data/processed/phase10/phase9_evidence_traceability_audit.csv,phase10,Evidence traceability,203_individual,varies,n/a,n/a,evaluation_only,evaluation_outputs
+data/processed/phase10/phase9_relationship_review.csv,phase10,Relationship programmatic review,24,varies,n/a,n/a,evaluation_only,evaluation_outputs
+data/processed/phase10/phase9_unsupported_claim_audit.csv,phase10,Unsupported claim patterns,varies,varies,n/a,n/a,evaluation_only,evaluation_outputs
+data/processed/phase10/data_quality_evaluation.csv,phase10,Data quality metrics,varies,varies,n/a,n/a,evaluation_only,evaluation_outputs
+data/processed/phase10/reproducibility_results.csv,phase10,Repro checks,varies,varies,n/a,n/a,evaluation_only,evaluation_outputs
+data/processed/phase10/source_integrity_results.csv,phase10,Source hashes,varies,varies,n/a,n/a,evaluation_only,evaluation_outputs
+data/processed/phase10/phase10_summary_metrics.csv,phase10,Headline metrics,varies,3,n/a,n/a,evaluation_only,evaluation_outputs
+data/processed/phase10/phase10_methodology.md,phase10,Methodology,n/a,n/a,n/a,n/a,reference,documentation
+data/processed/phase10/phase10_evaluation_report.md,phase10,Evaluation narrative,n/a,n/a,n/a,n/a,reference,documentation
+scripts/run_phase7_peer_anomaly.py,code,Phase7 runner,n/a,n/a,n/a,n/a,produces_phase7,implemented
+scripts/run_phase8_cross_statement.py,code,Phase8 runner,n/a,n/a,n/a,n/a,produces_phase8,implemented
+scripts/run_phase9_explanations.py,code,Phase9 runner,n/a,n/a,n/a,n/a,produces_phase9,implemented
+scripts/run_phase10_evaluation.py,code,Phase10 evaluation runner,n/a,n/a,n/a,n/a,produces_phase10,implemented
+scripts/peer_anomaly/,code,Peer detection package,n/a,n/a,n/a,n/a,phase7,implemented
+scripts/cross_statement/,code,Cross-statement package,n/a,n/a,n/a,n/a,phase8,implemented
+scripts/evidence_explanations/,code,Explanation package,n/a,n/a,n/a,n/a,phase9,implemented
+scripts/phase10_eval/,code,Evaluation package,n/a,n/a,n/a,n/a,phase10,implemented
+enterprise/,fraud_ui_separate,Next.js FinSight fraud/ledger UI,n/a,n/a,n/a,n/a,does_not_consume_phase6_10,separate_product_not_integrated

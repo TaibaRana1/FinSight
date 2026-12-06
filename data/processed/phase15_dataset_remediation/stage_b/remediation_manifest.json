@@ -1,0 +1,50 @@
+{
+  "version": "phase15_remediation_v1",
+  "generated_at_utc": "2026-12-06T15:39:41.204919+00:00",
+  "inputs": {
+    "expanded_observations": {
+      "path": "data/processed/expanded/financial_observations.csv",
+      "sha256": "949211ef8bde7efe884191e217c10950b11e500f59d4c79501484b1c4251286a",
+      "rows": 8136
+    },
+    "expanded_companies": {
+      "path": "data/processed/expanded/companies.csv",
+      "sha256": "65cfad9d122e2d88a9a22c4bd42908da04bedffafaea3b8bf57ceace7e5b7e0e",
+      "rows": 34
+    },
+    "canonical_readiness": {
+      "path": "data/processed/phase12b_reconciliation/canonical_capability_readiness.csv",
+      "sha256": "a9f27ddd8cb5b3e899c8cd939437d4fc684865a750cd1b99b5bb9ac625d6edd5"
+    }
+  },
+  "outputs_dir": "data/processed/phase15_dataset_remediation/stage_b",
+  "counts": {
+    "ilp_unit_corrected": 310,
+    "luck_unit_corrected": 449,
+    "luck_revenue_note_quarantined": 4,
+    "luck_note_reference_quarantined_all_metrics": 9,
+    "luck_quarantine_all": 18,
+    "luck_rebind_rows": 18,
+    "source_verified_corrections": 777,
+    "unresolved_unit_observations": 0,
+    "usable_companies_before": 31,
+    "usable_companies_after": 33,
+    "usable_observations_before": 3305,
+    "usable_observations_after": 3694,
+    "validation_pass": 17,
+    "validation_fail": 0
+  },
+  "frozen_eligibility_unchanged": {
+    "peer": 23,
+    "cross": 31,
+    "historical": 25,
+    "evidence": 33
+  },
+  "safety": {
+    "phase4_14_modified": false,
+    "raw_pdfs_modified": false,
+    "original_observation_csvs_modified": false,
+    "pso_added_to_universe": false,
+    "admm_fabricated": false
+  }
+}

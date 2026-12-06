@@ -1,0 +1,14 @@
+metric,expected,actual,status,notes
+total_companies,34,34,match,
+cement_companies,10,10,match,
+textile_companies,10,10,match,
+new_companies_successfully_added,14,14,match,"catalog_successfully_added=14; expanded_new=['ATRL', 'EFERT', 'FATIMA', 'FFC', 'HCAR', 'HUBC', 'INDU', 'KAPCO', 'NATF', 'NRL', 'PRL', 'SEARL', 'SNGP', 'SYS']; PSO_in_catalog_not_added=True"
+original_20_preserved,20,20,match,missing=[]
+financial_observations,8136,8136,match,
+annual_pdfs_catalog_sum_local_pdf_count,127,125,explain,baseline_sum=93; expansion_raw_pdfs=34; inventory_openable=34
+companies_with_3plus_consecutive_usable_years,17,17,match,
+duplicate_company_ids,0,0,match,[]
+duplicate_observation_ids,0,0,match,count=0 examples=[]
+pso_status,collected_incomplete,collected_incomplete,match,PSO in expansion inventory/catalog but successfully_added=no (missing recoverable P&L/revenue).
+peer_eligible_companies,23,23,match,"symbols=['ACPL', 'ANL', 'ATRL', 'BWCL', 'CHCC', 'DGKC', 'EFERT', 'FATIMA', 'FCCL', 'FFC', 'FML', 'GATM', 'KML', 'KOHC', 'KTML', 'MLCF', 'NCL', 'NML', 'NRL', 'PIOC', 'POWER', 'PRL', 'SFL']"
+eligible_peer_cells,20,20,match,

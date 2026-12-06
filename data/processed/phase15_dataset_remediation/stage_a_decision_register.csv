@@ -1,0 +1,11 @@
+decision_id,subject,category,recommendation,rationale,stage_b_action,affects_phase13_14_freeze
+D_ADMM_01,ADMM,universe_membership,retain_in_34_as_research_shell,Phase5 catalog member with null download URLs; empty raw annual folder; no alias PDFs in repo,record_exclusion_all_detectors_blocked; do_not_fabricate_pdfs,no_overwrite
+D_ADMM_02,ADMM,detector_eligibility,keep_fully_excluded,canonical readiness Not Ready all capabilities; Phase13 validation expects exclusion,no_participation_flags_change_without_new_pdfs,no_overwrite
+D_ILP_01,ILP,unit_normalization,normalize_verified_rows_to_thousand_pkr,PDF headers (Rupees ‘000) with U+2018; detect_unit fails; values match statement pages,build_corrected_observations_with_evidence; preserve originals,no_overwrite
+D_ILP_02,ILP,detector_eligibility,recompute_on_phase15_view_after_unit_fix,Currently Not Ready analytic / evidence-only; may become usable if absolute-PKR years unlock,eligibility_recompute_phase15_only,no_overwrite
+D_LUCK_01,LUCK,unit_normalization,normalize_verified_non_suspect_rows_to_thousand_pkr,Headers (PKR in ‘000’) verified; unconsolidated values match,same_as_ILP_for_verified_rows,no_overwrite
+D_LUCK_02,LUCK,misextract_hold,do_not_scale_consolidated_revenue_31_1,Page context shows 31.1 is note id beside true turnover,needs_review_or_optional_rebind_with_separate_evidence,no_overwrite
+D_PSO_01,PSO,universe_membership,outcome_B_catalogue_only,PDFs+98 BS/CF obs exist but expansion gate requires revenue; not in expanded 34,keep_out_until_PnL_recovered,no_overwrite
+D_PSO_02,PSO,future_work,pnl_recovery_prerequisite,Candidate P&L-ish pages exist in PDF text but not bound in observations,optional_future_extraction_not_required_for_stage_a,no_overwrite
+D_RESIDUAL_01,"ACPL;CHCC;FML;GATM",unit_normalization,secondary_pass_after_ILP_LUCK,Non-zero unit_unknown alongside some usable rows,evidence_based_partial_corrections_only,no_overwrite
+D_SAFETY_01,phase13_phase14,freeze,do_not_modify_frozen_outputs,User mandatory safety rules,compare_only_in_remediation_report,no_overwrite

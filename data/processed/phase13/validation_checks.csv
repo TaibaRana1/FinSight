@@ -1,0 +1,22 @@
+check_name,status,detail
+canonical_companies_34,pass,34
+peer_gate_no_blocked_evaluated,pass,blocked_in_eval=[]
+peer_gate_no_blocked_anomalies,pass,blocked_anom=[]
+kapco_searl_not_in_peer_eval,pass,peer_eval_has=[]
+cross_gate_no_blocked_evaluated,pass,blocked_in_eval=[]
+cross_gate_no_blocked_flags,pass,blocked_flags=[]
+hist_gate_no_blocked_evaluated,pass,blocked_in_eval=[]
+hist_gate_no_blocked_anomalies,pass,blocked_anom=[]
+peer_group_min_size_on_anomalies,pass,bad=[]
+cross_rules_r1_r6_present,pass,"{'R1': 149, 'R2': 149, 'R3': 149, 'R4': 149, 'R5': 149, 'R6': 149}"
+cross_r5_not_always_placeholder,pass,"{'insufficient_evidence': 88, 'detected_inconsistency': 14, 'not_flagged': 38, 'potential_inconsistency': 9}"
+historical_detector_produced_rows,pass,n=883
+historical_nonconsecutive_handled,pass,rejected_count=0
+evidence_rows_exist,pass,717
+evidence_pdf_page_coverage,pass,blank_page=0/n=717
+evidence_financial_value_present,pass,blank_value=0
+evidence_gate_no_blocked_companies,pass,blocked=[]
+no_duplicate_finding_keys,pass,dups=[]
+attribution_covers_all_findings,pass,missing=[]
+admm_excluded_all_detectors,pass,ADMM presence check
+missing_values_not_imputed_peer_exclusions_recorded,pass,peer_excl=648

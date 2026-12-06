@@ -1,0 +1,97 @@
+{
+  "phase": "phase16_readiness_reassessment",
+  "generated_at_utc": "2026-12-06T15:47:56.543905+00:00",
+  "authoritative_input": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "verification_status": "SAFE_FOR_SUBSEQUENT_EXPERIMENTS",
+  "safety": {
+    "phase4_15_modified": false,
+    "findings_regenerated": false,
+    "algorithms_changed": false,
+    "ilp_luck_auto_promoted": false,
+    "quarantines_excluded": true,
+    "frozen_gates_preserved": true
+  },
+  "counts": {
+    "usable_companies": 33,
+    "usable_observations": 3694,
+    "companies_gained_usable_data": [
+      "ILP",
+      "LUCK"
+    ],
+    "frozen_peer": 23,
+    "frozen_cross": 31,
+    "frozen_hist": 25,
+    "frozen_evidence": 33,
+    "phase16_data_supports_peer": 25,
+    "phase16_data_supports_cross": 33,
+    "phase16_data_supports_hist": 27,
+    "phase16_data_supports_evidence": 33,
+    "newly_data_supports_peer": [
+      "ILP",
+      "LUCK"
+    ],
+    "newly_data_supports_cross": [
+      "ILP",
+      "LUCK"
+    ],
+    "newly_data_supports_hist": [
+      "ILP",
+      "LUCK"
+    ],
+    "newly_data_supports_evidence": [],
+    "primary_n4_industries": [
+      "cement",
+      "textile"
+    ],
+    "extended_n3_industries": [
+      "cement",
+      "fertilizer",
+      "refinery"
+    ],
+    "validation_pass": 21,
+    "validation_fail": 0
+  },
+  "answers": {
+    "dataset_ready_for_new_experiments": true,
+    "companies_gained_usable_data": [
+      "ILP",
+      "LUCK"
+    ],
+    "newly_eligible_auto": [],
+    "newly_data_supported_pending_manual_gate_review": {
+      "peer": [
+        "ILP",
+        "LUCK"
+      ],
+      "cross": [
+        "ILP",
+        "LUCK"
+      ],
+      "historical": [
+        "ILP",
+        "LUCK"
+      ],
+      "evidence": []
+    },
+    "detectors_with_sufficient_frozen_coverage": {
+      "peer_relative": true,
+      "cross_statement": true,
+      "historical": true,
+      "evidence": true
+    },
+    "industries_statistically_meaningful_primary_n4": [
+      "cement",
+      "textile"
+    ],
+    "experiments_to_rerun": [
+      "optional_peer_reassessment_after_manual_ILP_LUCK_gate_review",
+      "optional_cross_statement_on_ILP_LUCK_if_gates_promoted",
+      "optional_historical_on_ILP_LUCK_if_gates_promoted"
+    ],
+    "findings_remain_frozen": [
+      "phase13_all_313_findings",
+      "phase13_717_evidence_rows",
+      "phase14_177_peer_findings"
+    ]
+  }
+}

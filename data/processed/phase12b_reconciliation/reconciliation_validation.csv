@@ -1,0 +1,16 @@
+check_name,status,detail
+n_companies_34,pass,34
+peer_participate_both_23,pass,a=23;b=23;c=23
+cross_participate_both_31,pass,a=31;b=31;c=31
+hist_participate_both_25,pass,a=25;b=25;c=25
+evid_participate_both_33,pass,a=33;b=33;c=33
+evid_only_admm_blocked,pass,a=['ADMM'];b=['ADMM']
+overall_diff_exactly_three,pass,"diff_companies=['KAPCO', 'NRL', 'SEARL']"
+overall_rule_order_exactly_kapco_searl,pass,"rule_order_cos=['KAPCO', 'SEARL']"
+cross_catalog_diff_exactly_nrl,pass,cross_diff_cos=['NRL']
+no_other_capability_class_diffs,pass,other=[]
+historical_years_match,pass,consecutive year counts compared
+canonical_overall_hybrid_counts_18_13_3,pass,"canonical={'Partially Ready': 13, 'Not Ready': 3, 'Ready': 18};expected=Ready18/Partial13/NotReady3"
+canonical_demotes_only_peer_excluded_promotions,pass,KAPCO/SEARL=>Partial; NRL=>Ready under canonical CROSS_PAIRS
+canonical_participation_matches_both_audits,pass,mismatches=[]
+source_audits_preserved,pass,original phase12b/ and expanded_readiness/ not overwritten

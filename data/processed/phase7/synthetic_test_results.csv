@@ -1,0 +1,9 @@
+test_id,description,peer_values,observed_value,peer_n,peer_median,peer_mean,peer_mad,mad_zero,z_score,modified_z_score,iqr_flag,methods_flagged,detection_status,anomaly_direction,expect_anomaly,expect_direction,test_result,dataset_partition
+SYN_001_clear_high_outlier,Five typical peers near 0.20; one firm at 0.80,0.18;0.19;0.2;0.21;0.22,0.8,5,0.2,0.2,0.01,no,37.94733192,40.47,yes,z_score;modified_z_score;iqr,anomaly,higher,yes,higher,pass,synthetic_only
+SYN_002_clear_low_outlier,Five typical peers near 0.20; one firm at 0.01,0.18;0.19;0.2;0.21;0.22,0.01,5,0.2,0.2,0.01,no,-12.01665511,-12.8155,yes,z_score;modified_z_score;iqr,anomaly,lower,yes,lower,pass,synthetic_only
+SYN_003_typical_member,Observed value equals peer median; should not flag,0.18;0.19;0.21;0.22,0.2,4,0.2,0.2,0.015,no,0,0,no,none,typical,none,no,none,pass,synthetic_only
+SYN_004_mild_deviation,Mild deviation within common fences,0.18;0.19;0.2;0.21;0.22,0.23,5,0.2,0.2,0.01,no,1.8973666,2.0235,no,none,typical,none,no,none,pass,synthetic_only
+SYN_005_zero_mad_identical_peers,All peers identical; MAD=0 — modified z unavailable,0.25;0.25;0.25;0.25,0.4,4,0.25,0.25,0,yes,,,yes,iqr,unreliable_peer_dispersion,higher,yes,higher,pass,synthetic_only
+SYN_006_negative_margin_outlier,Negative profitability vs profitable peers,0.1;0.12;0.11;0.13;0.09,-0.35,5,0.11,0.11,0.01,no,-29.09295447,-31.027,yes,z_score;modified_z_score;iqr,anomaly,lower,yes,lower,pass,synthetic_only
+SYN_007_leverage_spike,Debt-to-equity spike versus peers,0.4;0.5;0.45;0.55;0.48,3.5,5,0.48,0.476,0.03,no,54.05173241,67.89966667,yes,z_score;modified_z_score;iqr,anomaly,higher,yes,higher,pass,synthetic_only
+SYN_008_liquidity_collapse,Current-ratio collapse,1.2;1.3;1.1;1.25;1.15,0.2,5,1.2,1.2,0.05,no,-12.64911064,-13.49,yes,z_score;modified_z_score;iqr,anomaly,lower,yes,lower,pass,synthetic_only

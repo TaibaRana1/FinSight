@@ -1,0 +1,30 @@
+metric,value,evidence_category,detail
+total_observations,6209,automated_consistency,
+current_period_observations,3109,automated_consistency,
+available_absolute_pkr_current,2381,automated_consistency,
+unit_unknown_current,715,automated_consistency,
+available_with_pdf_page,2381,automated_consistency,rate=1.0000
+available_with_report_filename,2381,automated_consistency,rate=1.0000
+current_basis_consolidated,1047,automated_consistency,
+current_basis_separate,1440,automated_consistency,
+current_basis_unconsolidated,622,automated_consistency,
+companies_in_catalog,20,automated_consistency,
+companies_with_fy2021_2025_obs_years,16,automated_consistency,
+validation_status_unvalidated,5468,automated_consistency,
+validation_status_passed_crosscheck,733,automated_consistency,
+validation_status_needs_review,8,automated_consistency,
+phase5_spotcheck_targeted_lookups,15/16,verified_accuracy,"From phase5_dataset_quality_summary.md: 15/16 targeted item lookups found; GATM required unconsolidated (not separate) basis filter — remaining unresolved mismatch/context is basis-label sensitivity for GATM, not a silent rewrite of the historical 15/16 result."
+phase5_validation_errors,0,automated_consistency,phase5_dataset_quality_summary.md
+phase5_validation_warnings,400,automated_consistency,includes 391 missing_priority_item warnings
+phase5_annual_pdfs,93,automated_consistency,19/20 companies represented; 17 complete FY2021–2025 local PDFs
+phase11a_coverage_clarification,see_phase11_metadata,documentation,Phase11A: catalog=20; Phase7 participants=14; complete FY2021-2025 available-PKR years=11; ANL not complete. PDF completeness is not research-usable observation completeness. Phase10 experimental detection scores unchanged.
+metric_coverage_total_liabilities,54/58,missing_evidence,current-period rows
+metric_coverage_trade_receivables,83/110,missing_evidence,current-period rows
+metric_coverage_operating_cash_flow,87/118,missing_evidence,current-period rows
+metric_coverage_profit_after_tax,91/118,missing_evidence,current-period rows
+metric_coverage_equity,83/106,missing_evidence,current-period rows
+metric_coverage_capital_expenditure,62/78,missing_evidence,current-period rows
+metric_coverage_long_term_borrowings,69/84,missing_evidence,current-period rows
+ppe_or_depreciation_metric_rows,0,missing_evidence,R5 blocked until these fields are extracted
+phase6_data_quality_rows,27,automated_consistency,
+unverified_extraction_note,majority_of_6209_obs,unverified_extraction,Automated consistency and 15/16 spot-checks do not equal full manual verification of every observation against PDF face pages.

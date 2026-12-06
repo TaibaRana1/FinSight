@@ -1,0 +1,14 @@
+test_id,description,test_result,detail,dataset_partition
+SYN_P9_01_peer_complete,Peer-relative finding with complete evidence produces explanation,pass,Synthetic Co (SYNCO) reported net_profit_margin of 0.25 in FY2024 on a separate reporting basis. Among 4 leave-one-out p,synthetic_only
+SYN_P9_02_cross_complete,Cross-statement finding with complete evidence,pass,cross_statement,synthetic_only
+SYN_P9_03_related_ocf_r1,OCF/PAT peer metric related to R1,pass,related|earnings_cash_conversion|shared_strong_concept:earnings_cash_conversion; findings a and b,synthetic_only
+SYN_P9_04_unrelated_same_cy,Current ratio not related to inventory vs COS,pass,same_company_year_basis_but_no_shared_financial_concept,synthetic_only
+SYN_P9_05_basis_mismatch,Different reporting bases never mixed,pass,reporting_basis_mismatch_never_mixed,synthetic_only
+SYN_P9_06_missing_value_not_invented,Missing observation value is left blank (not invented),pass,'',synthetic_only
+SYN_P9_07_missing_pdf_page,Missing PDF page remains empty (not fabricated),pass,'',synthetic_only
+SYN_P9_08_missing_peer_stats,Missing peer stats reflected in limitations/partial path,pass,Peer unusualness is statistical only; peer groups are leave-one-out and reporting-basis matched. No ,synthetic_only
+SYN_P9_09_duplicate_ids_parse,Observation ID parser returns all tokens (caller may dedupe),pass,"['A', 'B', 'A', 'C']",synthetic_only
+SYN_P9_10_negative_value_preserved,Negative financial values preserved exactly,pass,-5000.0,synthetic_only
+SYN_P9_11_multi_method_in_text,Multi-method agreement appears in peer explanation,pass,z_score;modified_z_score;iqr,synthetic_only
+SYN_P9_12_insufficient_evidence,Insufficient evidence explanation does not invent pages/values,pass,"Synthetic Co (SYNCO) FY2024 (separate) has a Phase 7 peer-relative flag on net_profit_margin, but supporting financial-statement observation",synthetic_only
+SYN_P9_13_debt_r4_related,Debt-to-equity related to borrowings vs finance costs,pass,related|leverage,synthetic_only

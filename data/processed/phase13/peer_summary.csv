@@ -1,0 +1,30 @@
+summary_id,metric,value,detail
+SUM_0001,companies_evaluated,14,ANL;BWCL;CHCC;FCCL;FML;GATM;KML;KOHC;KTML;NCL;NML;PIOC;POWER;SFL
+SUM_0002,comparable_peer_groups,104,
+SUM_0003,observations_scored,472,
+SUM_0004,anomalies_total,144,
+SUM_0005,min_peer_group_size,4,
+SUM_0006,anomalies_by_sector,42,cement
+SUM_0007,anomalies_by_sector,102,textile_composite
+SUM_0008,anomalies_by_metric,21,asset_turnover
+SUM_0009,anomalies_by_metric,13,current_ratio
+SUM_0010,anomalies_by_metric,20,debt_to_equity
+SUM_0011,anomalies_by_metric,20,gross_profit_margin
+SUM_0012,anomalies_by_metric,20,net_profit_margin
+SUM_0013,anomalies_by_metric,15,operating_cash_flow_to_net_profit
+SUM_0014,anomalies_by_metric,17,operating_profit_margin
+SUM_0015,anomalies_by_metric,18,quick_ratio
+SUM_0016,anomaly_flags_by_method,99,iqr
+SUM_0017,anomaly_flags_by_method,114,modified_z_score
+SUM_0018,anomaly_flags_by_method,93,z_score
+SUM_0019,companies_with_most_anomalies,10,NCL:32;KTML:25;NML:16;KOHC:14;POWER:13;KML:13;BWCL:7;ANL:6;SFL:5;PIOC:4
+SUM_0020,anomaly_method_agreement_count,51,methods_agreeing=1
+SUM_0021,anomaly_method_agreement_count,24,methods_agreeing=2
+SUM_0022,anomaly_method_agreement_count,69,methods_agreeing=3
+SUM_0023,exclusions_total,648,
+SUM_0024,exclusion_reason,297,ratio_calculation_status=unavailable
+SUM_0025,exclusion_reason,196,peer_group_size_2_below_minimum_4
+SUM_0026,exclusion_reason,95,peer_group_size_1_below_minimum_4
+SUM_0027,exclusion_reason,60,peer_group_size_3_below_minimum_4
+SUM_0028,false_positive_risk_note,qualitative,Small peer panels (n=4) inflate outlier rates; MAD=0 groups suppress modified-z; no ground-truth fraud labels — anomalies are statistical only.
+SUM_0029,missing_observation_impact_note,qualitative,"Companies/years missing ratios are absent from peer panels, shrinking groups and excluding those firm-years from evaluation rather than imputing values."

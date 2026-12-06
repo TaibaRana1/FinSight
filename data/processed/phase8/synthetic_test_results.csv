@@ -1,0 +1,19 @@
+test_id,rule_id,description,observed_status,observed_condition,observed_direction,observed_severity,expected_status_options,test_result,dataset_partition
+SYN_R1_clear_divergence,R1,"PAT up 50%, OCF down 40%",potential_inconsistency,pat_growth>=0.20_and_ocf_growth<=-0.20,profit_up_cash_down,medium,detected_inconsistency|potential_inconsistency,pass,synthetic_only
+SYN_R1_normal_alignment,R1,Both PAT and OCF rise mildly,not_flagged,no_rule_threshold_met,aligned_or_mild,none,not_flagged,pass,synthetic_only
+SYN_R1_missing_prior,R1,Missing prior year,insufficient_evidence,missing_or_invalid_yoy_growth,none,none,insufficient_evidence,pass,synthetic_only
+SYN_R1_zero_prior_pat,R1,Zero prior PAT denominator,insufficient_evidence,missing_or_invalid_yoy_growth,none,none,insufficient_evidence,pass,synthetic_only
+SYN_R1_negative_denominator_ratio,R1,Negative PAT; growth still computable; conversion noted separately,potential_inconsistency,pat_growth<=-0.20_and_ocf_growth>=0.20,profit_down_cash_up,medium,detected_inconsistency|insufficient_evidence|not_flagged|potential_inconsistency,pass,synthetic_only
+SYN_R2_clear_receivables_spike,R2,"Receivables +60%, revenue +5%",detected_inconsistency,recv_growth>=0.30_and_gap_vs_revenue_growth>=0.25,receivables_outpace_revenue,high,detected_inconsistency|potential_inconsistency,pass,synthetic_only
+SYN_R2_normal,R2,Receivables track revenue,not_flagged,no_rule_threshold_met,aligned_or_mild,none,not_flagged,pass,synthetic_only
+SYN_R3_inventory_spike,R3,"Inventory +55%, COS +5%",detected_inconsistency,inv_growth>=0.30_and_gap_vs_cos_growth>=0.25,inventory_outpace_cost_of_sales,high,detected_inconsistency|potential_inconsistency,pass,synthetic_only
+SYN_R3_normal,R3,Inventory and COS move together,not_flagged,no_rule_threshold_met,aligned_or_mild,none,not_flagged,pass,synthetic_only
+SYN_R4_borrowings_down_fc_up,R4,"Borrowings -25%, finance cost +30%",potential_inconsistency,borrowings_growth<=-0.20_and_finance_cost_growth>=0.20,borrowings_down_finance_cost_up,medium,detected_inconsistency|potential_inconsistency,pass,synthetic_only
+SYN_R4_missing_borrowings,R4,Finance cost only,insufficient_evidence,missing_borrowings,none,none,insufficient_evidence,pass,synthetic_only
+SYN_R5_ppe_absent,R5,Capex present but PPE metrics absent,insufficient_evidence,ppe_depreciation_disposal_metrics_absent_in_phase6,none,none,insufficient_evidence,pass,synthetic_only
+SYN_R5_missing_capex,R5,No capex,not_evaluated,capital_expenditure_unavailable,none,none,not_evaluated,pass,synthetic_only
+SYN_R6_identity_holds,R6,Assets = liabilities + equity (PKR-scale),not_flagged,abs_diff<=1000_or_rel_diff<=0.005,identity_holds_within_tolerance,none,not_flagged,pass,synthetic_only
+SYN_R6_rounding_ok,R6,Small rounding difference within absolute PKR 1000 tolerance,not_flagged,abs_diff<=1000_or_rel_diff<=0.005,identity_holds_within_tolerance,none,not_flagged,pass,synthetic_only
+SYN_R6_clear_breach,R6,Material identity breach (~10% gap at PKR-scale),detected_inconsistency,balance_sheet_identity_breach_beyond_tolerance,assets_gt_liabilities_plus_equity,high,detected_inconsistency|potential_inconsistency,pass,synthetic_only
+SYN_R6_missing_liabilities,R6,Missing total liabilities,insufficient_evidence,missing_identity_inputs,none,none,insufficient_evidence,pass,synthetic_only
+SYN_unit_basis_note,R1,Engine-level unit/basis mismatches are excluded upstream; this case confirms missing current input yields incomplete evaluation path,insufficient_evidence,missing_or_invalid_yoy_growth,none,none,insufficient_evidence,pass,synthetic_only

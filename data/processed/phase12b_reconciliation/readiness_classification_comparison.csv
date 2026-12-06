@@ -1,0 +1,35 @@
+company_id,industry,expanded_readiness_overall,expanded_summary_overall,phase12b_overall,canonical_overall,expanded_peer,phase12b_peer,expanded_cross,phase12b_cross,expanded_cross_testable_pairs,phase12b_cross_testable_pairs,expanded_historical,phase12b_historical,expanded_historical_consecutive_years,phase12b_longest_consecutive_usable_years,expanded_evidence,phase12b_evidence,classification_match_expanded_vs_phase12b,difference_reason
+ACPL,cement,Partially Ready,Partially Ready,Partially Ready,Partially Ready,Partially Ready,Partially Ready,Partially Ready,Partially Ready,5,4,Not Ready,Not Ready,1,1,Ready,Ready,yes,none
+ADMM,textile,Not Ready,Not Ready,Not Ready,Not Ready,Not Ready,Not Ready,Not Ready,Not Ready,0,0,Not Ready,Not Ready,0,0,Not Ready,Not Ready,yes,none
+ANL,textile,Ready,Ready,Ready,Ready,Ready,Ready,Ready,Ready,11,8,Partially Ready,Partially Ready,2,2,Ready,Ready,yes,none
+ATRL,refinery,Ready,Ready,Ready,Ready,Partially Ready,Partially Ready,Ready,Ready,23,29,Ready,Ready,3,3,Ready,Ready,yes,none
+BWCL,cement,Ready,Ready,Ready,Ready,Ready,Ready,Ready,Ready,29,14,Ready,Ready,5,5,Ready,Ready,yes,none
+CHCC,cement,Partially Ready,Partially Ready,Partially Ready,Partially Ready,Partially Ready,Partially Ready,Partially Ready,Partially Ready,4,4,Not Ready,Not Ready,1,1,Ready,Ready,yes,none
+DGKC,cement,Ready,Ready,Ready,Ready,Partially Ready,Partially Ready,Ready,Ready,44,42,Ready,Ready,5,5,Ready,Ready,yes,none
+EFERT,fertilizer,Partially Ready,Partially Ready,Partially Ready,Partially Ready,Partially Ready,Partially Ready,Ready,Ready,10,7,Not Ready,Not Ready,1,1,Ready,Ready,yes,none
+FATIMA,fertilizer,Ready,Ready,Ready,Ready,Partially Ready,Partially Ready,Ready,Ready,18,30,Ready,Ready,3,3,Ready,Ready,yes,none
+FCCL,cement,Ready,Ready,Ready,Ready,Ready,Ready,Ready,Ready,24,23,Ready,Ready,5,5,Ready,Ready,yes,none
+FFC,fertilizer,Partially Ready,Partially Ready,Partially Ready,Partially Ready,Partially Ready,Partially Ready,Ready,Ready,20,20,Partially Ready,Partially Ready,2,2,Ready,Ready,yes,none
+FML,textile,Ready,Ready,Ready,Ready,Ready,Ready,Ready,Ready,11,9,Partially Ready,Partially Ready,2,2,Ready,Ready,yes,none
+GATM,textile,Ready,Ready,Ready,Ready,Ready,Ready,Ready,Ready,22,16,Not Ready,Not Ready,1,1,Ready,Ready,yes,none
+HCAR,automobile,Partially Ready,Partially Ready,Partially Ready,Partially Ready,Excluded,Excluded,Ready,Ready,8,8,Partially Ready,Partially Ready,2,2,Ready,Ready,yes,none
+HUBC,power_generation,Partially Ready,Partially Ready,Partially Ready,Partially Ready,Excluded,Excluded,Ready,Ready,9,6,Not Ready,Not Ready,1,1,Ready,Ready,yes,none
+ILP,textile,Not Ready,Not Ready,Not Ready,Not Ready,Not Ready,Not Ready,Not Ready,Not Ready,0,0,Not Ready,Not Ready,0,0,Ready,Ready,yes,none
+INDU,automobile,Partially Ready,Partially Ready,Partially Ready,Partially Ready,Excluded,Excluded,Partially Ready,Partially Ready,3,4,Not Ready,Not Ready,1,1,Ready,Ready,yes,none
+KAPCO,power_generation,Ready,Ready,Partially Ready,Partially Ready,Excluded,Excluded,Ready,Ready,11,11,Ready,Ready,4,4,Ready,Ready,no,overall_rule_order:expanded_counts_Ready>=3_before_peer_Excluded_gate;phase12b_applies_peer_Excluded=>Partial_first
+KML,textile,Ready,Ready,Ready,Ready,Ready,Ready,Ready,Ready,32,19,Ready,Ready,5,5,Ready,Ready,yes,none
+KOHC,cement,Ready,Ready,Ready,Ready,Ready,Ready,Ready,Ready,26,20,Ready,Ready,5,5,Ready,Ready,yes,none
+KTML,textile,Ready,Ready,Ready,Ready,Ready,Ready,Ready,Ready,78,59,Ready,Ready,5,5,Ready,Ready,yes,none
+LUCK,cement,Not Ready,Not Ready,Not Ready,Not Ready,Not Ready,Not Ready,Not Ready,Not Ready,0,0,Not Ready,Not Ready,0,0,Ready,Ready,yes,none
+MLCF,cement,Ready,Ready,Ready,Ready,Partially Ready,Partially Ready,Ready,Ready,46,50,Ready,Ready,5,5,Ready,Ready,yes,none
+NATF,food_consumer,Partially Ready,Partially Ready,Partially Ready,Partially Ready,Excluded,Excluded,Ready,Ready,7,6,Partially Ready,Partially Ready,2,2,Ready,Ready,yes,none
+NCL,textile,Ready,Ready,Ready,Ready,Ready,Ready,Ready,Ready,80,60,Ready,Ready,5,5,Ready,Ready,yes,none
+NML,textile,Ready,Ready,Ready,Ready,Ready,Ready,Ready,Ready,80,60,Ready,Ready,5,5,Ready,Ready,yes,none
+NRL,refinery,Ready,Ready,Partially Ready,Ready,Partially Ready,Partially Ready,Ready,Partially Ready,6,5,Ready,Ready,4,4,Ready,Ready,no,cross_pair_catalog_diff:expanded_pairs=6 (Ready);phase12b_pairs=5 (Partially Ready);same_threshold_pairs>=6_Ready_but_different_CROSS_PAIRS_definitions;overall_cascades_from_cross_class:expanded=Ready;phase12b=Partially Ready
+PIOC,cement,Ready,Ready,Ready,Ready,Ready,Ready,Ready,Ready,23,16,Ready,Ready,5,5,Ready,Ready,yes,none
+POWER,cement,Ready,Ready,Ready,Ready,Ready,Ready,Ready,Ready,18,10,Ready,Ready,4,4,Ready,Ready,yes,none
+PRL,refinery,Partially Ready,Partially Ready,Partially Ready,Partially Ready,Partially Ready,Partially Ready,Ready,Ready,8,8,Partially Ready,Partially Ready,2,2,Ready,Ready,yes,none
+SEARL,pharmaceuticals,Ready,Ready,Partially Ready,Partially Ready,Excluded,Excluded,Ready,Ready,39,32,Ready,Ready,3,3,Ready,Ready,no,overall_rule_order:expanded_counts_Ready>=3_before_peer_Excluded_gate;phase12b_applies_peer_Excluded=>Partial_first
+SFL,textile,Ready,Ready,Ready,Ready,Ready,Ready,Ready,Ready,70,60,Ready,Ready,5,5,Ready,Ready,yes,none
+SNGP,oil_gas_marketing,Partially Ready,Partially Ready,Partially Ready,Partially Ready,Excluded,Excluded,Partially Ready,Partially Ready,5,4,Partially Ready,Partially Ready,2,2,Ready,Ready,yes,none
+SYS,technology,Partially Ready,Partially Ready,Partially Ready,Partially Ready,Excluded,Excluded,Ready,Ready,14,6,Partially Ready,Partially Ready,2,2,Ready,Ready,yes,none

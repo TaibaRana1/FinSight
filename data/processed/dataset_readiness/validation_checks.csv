@@ -1,0 +1,17 @@
+check,result,detail
+all_20_companies_in_coverage,pass,20
+company_year_rows_100,pass,100
+observation_count_reconcile,pass,sum=6209 vs 6209
+current_comparative_split,pass,cur=3109 comp=3100
+missing_plus_unusable_plus_available_eq_expected,pass,per-indicator identity
+peer_groups_never_mix_bases_in_key,pass,sector|year|basis keys
+phase6_sources_unchanged,pass,sha256
+csv_opens_company_coverage_matrix.csv,pass,rows=20
+csv_opens_company_year_statement_matrix.csv,pass,rows=100
+csv_opens_missing_indicator_analysis.csv,pass,rows=18
+csv_opens_accounting_basis_compatibility.csv,pass,rows=20
+csv_opens_peer_group_eligibility.csv,pass,rows=30
+csv_opens_peer_company_year_eligibility.csv,pass,rows=300
+csv_opens_anomaly_detection_readiness.csv,pass,rows=20
+csv_opens_evidence_traceability_audit.csv,pass,rows=1
+csv_opens_company_readiness_summary.csv,pass,rows=20

@@ -1,0 +1,22 @@
+check_id,status,detail
+input_exists_stage_b_observations,pass,C:\Users\hp\Music\FinSight-Fraud-Detection-System\FinSight\data\processed\phase15_dataset_remediation\stage_b\corrected_observations.csv
+input_exists_stage_b_inventory,pass,C:\Users\hp\Music\FinSight-Fraud-Detection-System\FinSight\data\processed\phase15_dataset_remediation\stage_b\corrected_company_inventory.csv
+input_exists_stage_b_quarantine,pass,C:\Users\hp\Music\FinSight-Fraud-Detection-System\FinSight\data\processed\phase15_dataset_remediation\stage_b\luck_misextraction_quarantine.csv
+input_exists_stage_b_manifest,pass,C:\Users\hp\Music\FinSight-Fraud-Detection-System\FinSight\data\processed\phase15_dataset_remediation\stage_b\remediation_manifest.json
+input_exists_stage_b_verification_summary,pass,C:\Users\hp\Music\FinSight-Fraud-Detection-System\FinSight\data\processed\phase15_dataset_remediation\stage_b_verification\validation_summary.json
+companies_34,pass,34
+verification_safe,pass,SAFE_FOR_SUBSEQUENT_EXPERIMENTS
+expanded_obs_sha_matches_manifest,pass,sha256
+quarantine_excluded_from_usable,pass,leaks=0
+observation_ids_unique,pass,dups=0
+usable_analytic_keys_unique,pass,dups=0
+corrections_have_evidence_ref,pass,n=0
+source_verified_corrections_777,pass,777
+frozen_peer_23,pass,23
+frozen_cross_31,pass,31
+frozen_hist_25,pass,25
+frozen_evid_33,pass,33
+no_auto_promotion,pass,all auto_promoted=no
+ilp_luck_not_auto_promoted,pass,ILP/LUCK
+consol_standalone_not_mixed,pass,peer cells keyed by basis/harmonized-standalone only
+usable_companies_33,pass,33

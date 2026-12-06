@@ -1,0 +1,57 @@
+{
+  "audit_generated_at_utc": "2026-12-06T15:45:19.172835+00:00",
+  "audit_type": "independent_read_only_stage_b_verification",
+  "stage_b_version": "phase15_remediation_v1",
+  "claimed_counts": {
+    "ilp_unit_corrected": 310,
+    "luck_unit_corrected": 449,
+    "luck_revenue_note_quarantined": 4,
+    "luck_note_reference_quarantined_all_metrics": 9,
+    "luck_quarantine_all": 18,
+    "luck_rebind_rows": 18,
+    "source_verified_corrections": 777,
+    "unresolved_unit_observations": 0,
+    "usable_companies_before": 31,
+    "usable_companies_after": 33,
+    "usable_observations_before": 3305,
+    "usable_observations_after": 3694,
+    "validation_pass": 17,
+    "validation_fail": 0
+  },
+  "independent_counts": {
+    "unit_corrections": 759,
+    "ilp_unit_corrections": 310,
+    "luck_unit_corrections": 449,
+    "rebind_rows": 18,
+    "quarantine_rows": 18,
+    "revenue_note_quarantines": 4,
+    "source_verified_corrections_claimed_scope": 777,
+    "usable_companies_before": 31,
+    "usable_companies_after": 33,
+    "usable_obs_before": 3305,
+    "usable_obs_after": 3694
+  },
+  "correction_verdicts": {
+    "VERIFIED": 777
+  },
+  "quarantine_verdicts": {
+    "VERIFIED": 18
+  },
+  "insufficient_source_evidence_count": 0,
+  "baseline_integrity_fails": 0,
+  "frozen_eligibility": {
+    "peer": 23,
+    "cross": 31,
+    "historical": 25,
+    "evidence": 33
+  },
+  "recommendation": "SAFE_FOR_SUBSEQUENT_EXPERIMENTS",
+  "phase13_14_pytest": {
+    "returncode": 0,
+    "summary_line": "14 passed in 0.80s",
+    "passed": true
+  },
+  "non_verified_correction_ids_sample": [],
+  "incorrect_correction_ids": [],
+  "incorrect_quarantine_ids": []
+}

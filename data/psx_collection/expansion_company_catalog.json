@@ -1,0 +1,513 @@
+{
+  "dataset_version": "12A.1.0",
+  "phase": "12A_multi_industry_expansion",
+  "created_for": "FinSight horizontal expansion beyond locked cement/textile baseline",
+  "baseline_lock": {
+    "cement_companies": 10,
+    "textile_companies": 10,
+    "rule": "Do not add cement or textile companies; do not modify Phase 4-6 canonical files"
+  },
+  "target_years": [2021, 2022, 2023, 2024, 2025],
+  "companies": [
+    {
+      "ticker": "PSO",
+      "company_name": "Pakistan State Oil Company Limited",
+      "industry": "oil_gas_marketing",
+      "psx_listed": true,
+      "official_website": "https://psopk.com/",
+      "investor_relations_url": "https://psopk.com/en/investors/financial",
+      "psx_company_url": "https://dps.psx.com.pk/company/PSO",
+      "selection_status": "selected",
+      "notes": "Official IR annual reports; FY2023-FY2024 downloadable.",
+      "reports": [
+        {
+          "reporting_year": 2023,
+          "reporting_period": "FY2023",
+          "report_type": "annual",
+          "source_page_url": "https://psopk.com/en/investors/financial",
+          "download_url": "https://psopk.com/files/financial-reports/annual/2023/PSO-Annual-Report-2023.pdf"
+        },
+        {
+          "reporting_year": 2024,
+          "reporting_period": "FY2024",
+          "report_type": "annual",
+          "source_page_url": "https://psopk.com/en/investors/financial",
+          "download_url": "https://psopk.com/files/financial-reports/annual/2024/PSO-Annual-Report-2024.pdf"
+        }
+      ]
+    },
+    {
+      "ticker": "SNGP",
+      "company_name": "Sui Northern Gas Pipelines Limited",
+      "industry": "oil_gas_marketing",
+      "psx_listed": true,
+      "official_website": "https://www.sngpl.com.pk/",
+      "investor_relations_url": "https://www.sngpl.com.pk/",
+      "psx_company_url": "https://dps.psx.com.pk/company/SNGP",
+      "selection_status": "selected",
+      "notes": "Official annual reports FY2023-FY2024.",
+      "reports": [
+        {
+          "reporting_year": 2023,
+          "reporting_period": "FY2023",
+          "report_type": "annual",
+          "source_page_url": "https://www.sngpl.com.pk/",
+          "download_url": "https://www.sngpl.com.pk/download/AnnualReport-2023/SNGPLAR2023.pdf"
+        },
+        {
+          "reporting_year": 2024,
+          "reporting_period": "FY2024",
+          "report_type": "annual",
+          "source_page_url": "https://www.sngpl.com.pk/",
+          "download_url": "https://www.sngpl.com.pk/download/AnnualReport-2024/SNGPLAR2024UPD080525.pdf"
+        }
+      ]
+    },
+    {
+      "ticker": "FFC",
+      "company_name": "Fauji Fertilizer Company Limited",
+      "industry": "fertilizer",
+      "psx_listed": true,
+      "official_website": "https://ffc.com.pk/",
+      "investor_relations_url": "https://ffc.com.pk/investors-relations/annual-reports/",
+      "psx_company_url": "https://dps.psx.com.pk/company/FFC",
+      "selection_status": "selected",
+      "notes": "FY2023 from FFC site; FY2024 from PSX DPS filing mirror of official report.",
+      "reports": [
+        {
+          "reporting_year": 2023,
+          "reporting_period": "FY2023",
+          "report_type": "annual",
+          "source_page_url": "https://ffc.com.pk/investors-relations/annual-reports/",
+          "download_url": "https://ffc.com.pk/wp-content/uploads/FFC-Annual-Integrated-Report-2023_a.pdf"
+        },
+        {
+          "reporting_year": 2024,
+          "reporting_period": "FY2024",
+          "report_type": "annual",
+          "source_page_url": "https://ffc.com.pk/ffc-annual-report-2024/",
+          "download_url": "https://dps.psx.com.pk/download/document/249090.pdf"
+        }
+      ]
+    },
+    {
+      "ticker": "EFERT",
+      "company_name": "Engro Fertilizers Limited",
+      "industry": "fertilizer",
+      "psx_listed": true,
+      "official_website": "https://www.engrofertilizers.com/",
+      "investor_relations_url": "https://www.engrofertilizers.com/investments",
+      "psx_company_url": "https://dps.psx.com.pk/company/EFERT",
+      "selection_status": "selected",
+      "notes": "Calendar-year reporter; FY2024 annual report verified. Older years not located as direct PDFs during collection.",
+      "reports": [
+        {
+          "reporting_year": 2024,
+          "reporting_period": "FY2024",
+          "report_type": "annual",
+          "source_page_url": "https://www.engrofertilizers.com/investments",
+          "download_url": "https://www.engrofertilizers.com/themes/engro/documents/efert-annual-report-2024.pdf"
+        }
+      ]
+    },
+    {
+      "ticker": "FATIMA",
+      "company_name": "Fatima Fertilizer Company Limited",
+      "industry": "fertilizer",
+      "psx_listed": true,
+      "official_website": "https://fatimafertilizer.com/",
+      "investor_relations_url": "https://fatimafertilizer.com/investor-relations/",
+      "psx_company_url": "https://dps.psx.com.pk/company/FATIMA",
+      "selection_status": "selected",
+      "notes": "Calendar-year reporter; official AR 2023-2025 PDFs.",
+      "reports": [
+        {
+          "reporting_year": 2023,
+          "reporting_period": "FY2023",
+          "report_type": "annual",
+          "source_page_url": "https://fatimafertilizer.com/investor-relations/",
+          "download_url": "https://fatimafertilizer.com/wp-content/uploads/2026/01/Fatima-Fertilizer-AR-2023-Final.pdf"
+        },
+        {
+          "reporting_year": 2024,
+          "reporting_period": "FY2024",
+          "report_type": "annual",
+          "source_page_url": "https://fatimafertilizer.com/investor-relations/",
+          "download_url": "https://fatimafertilizer.com/wp-content/uploads/2026/01/Fatima-Fertilizer-AR-2024.pdf"
+        },
+        {
+          "reporting_year": 2025,
+          "reporting_period": "FY2025",
+          "report_type": "annual",
+          "source_page_url": "https://fatimafertilizer.com/investor-relations/",
+          "download_url": "https://fatimafertilizer.com/wp-content/uploads/2026/03/Fatima-Fertilizer-Company-Ltd-Annual-Report-2025.pdf"
+        }
+      ]
+    },
+    {
+      "ticker": "HUBC",
+      "company_name": "The Hub Power Company Limited",
+      "industry": "power_generation",
+      "psx_listed": true,
+      "official_website": "https://hubpower.com/",
+      "investor_relations_url": "https://hubpower.com/investors/",
+      "psx_company_url": "https://dps.psx.com.pk/company/HUBC",
+      "selection_status": "selected",
+      "notes": "FY2024 official AR verified; prior-year direct PDF paths not confirmed during probe.",
+      "reports": [
+        {
+          "reporting_year": 2024,
+          "reporting_period": "FY2024",
+          "report_type": "annual",
+          "source_page_url": "https://hubpower.com/investors/",
+          "download_url": "https://hubpower.com/wp-content/uploads/2024/09/HUBCO-AR-Final-Low-Res.pdf"
+        }
+      ]
+    },
+    {
+      "ticker": "KAPCO",
+      "company_name": "Kot Addu Power Company Limited",
+      "industry": "power_generation",
+      "psx_listed": true,
+      "official_website": "https://www.kapco.com.pk/",
+      "investor_relations_url": "https://www.kapco.com.pk/?page_id=54",
+      "psx_company_url": "https://dps.psx.com.pk/company/KAPCO",
+      "selection_status": "selected",
+      "notes": "Official financial-reports page; FY2021-FY2024 PDFs linked.",
+      "reports": [
+        {
+          "reporting_year": 2021,
+          "reporting_period": "FY2021",
+          "report_type": "annual",
+          "source_page_url": "https://www.kapco.com.pk/?page_id=54",
+          "download_url": "https://www.kapco.com.pk/entry/wp-content/uploads/2021/09/KAPCO-AR-2021.pdf"
+        },
+        {
+          "reporting_year": 2022,
+          "reporting_period": "FY2022",
+          "report_type": "annual",
+          "source_page_url": "https://www.kapco.com.pk/?page_id=54",
+          "download_url": "https://www.kapco.com.pk/entry/wp-content/uploads/2022/10/KAPCO-AR-2022.pdf"
+        },
+        {
+          "reporting_year": 2023,
+          "reporting_period": "FY2023",
+          "report_type": "annual",
+          "source_page_url": "https://www.kapco.com.pk/?page_id=54",
+          "download_url": "https://www.kapco.com.pk/entry/wp-content/uploads/2023/09/AR-2023.pdf"
+        },
+        {
+          "reporting_year": 2024,
+          "reporting_period": "FY2024",
+          "report_type": "annual",
+          "source_page_url": "https://www.kapco.com.pk/?page_id=54",
+          "download_url": "https://www.kapco.com.pk/entry/wp-content/uploads/2025/06/KAPCO-AR-2024-compressed.pdf"
+        }
+      ]
+    },
+    {
+      "ticker": "ATRL",
+      "company_name": "Attock Refinery Limited",
+      "industry": "refinery",
+      "psx_listed": true,
+      "official_website": "https://www.arl.com.pk/",
+      "investor_relations_url": "https://www.arl.com.pk/financial-annual/",
+      "psx_company_url": "https://dps.psx.com.pk/company/ATRL",
+      "selection_status": "selected",
+      "notes": "Official ARL annual reports FY2022-FY2024.",
+      "reports": [
+        {
+          "reporting_year": 2022,
+          "reporting_period": "FY2022",
+          "report_type": "annual",
+          "source_page_url": "https://www.arl.com.pk/financial-annual/",
+          "download_url": "https://www.arl.com.pk/wp-content/uploads/ARL_Annual_2022.pdf"
+        },
+        {
+          "reporting_year": 2023,
+          "reporting_period": "FY2023",
+          "report_type": "annual",
+          "source_page_url": "https://www.arl.com.pk/financial-annual/",
+          "download_url": "https://www.arl.com.pk/wp-content/uploads/ARL_Annual_2023.pdf"
+        },
+        {
+          "reporting_year": 2024,
+          "reporting_period": "FY2024",
+          "report_type": "annual",
+          "source_page_url": "https://www.arl.com.pk/financial-annual/",
+          "download_url": "https://www.arl.com.pk/wp-content/uploads/ARL_Annual_2024.pdf"
+        }
+      ]
+    },
+    {
+      "ticker": "NRL",
+      "company_name": "National Refinery Limited",
+      "industry": "refinery",
+      "psx_listed": true,
+      "official_website": "https://nrlpak.com/",
+      "investor_relations_url": "https://nrlpak.com/investors/financial-report",
+      "psx_company_url": "https://dps.psx.com.pk/company/NRL",
+      "selection_status": "selected",
+      "notes": "Official NRL financial-report archive FY2021-FY2024.",
+      "reports": [
+        {
+          "reporting_year": 2021,
+          "reporting_period": "FY2021",
+          "report_type": "annual",
+          "source_page_url": "https://nrlpak.com/investors/financial-report",
+          "download_url": "https://www.nrlpak.com/assets/pdf/FinancialReport/2020-21/Annual%20Report%202021.pdf"
+        },
+        {
+          "reporting_year": 2022,
+          "reporting_period": "FY2022",
+          "report_type": "annual",
+          "source_page_url": "https://nrlpak.com/investors/financial-report",
+          "download_url": "https://www.nrlpak.com/assets/pdf/FinancialReport/2021-22/Annual%20Report%202022.pdf"
+        },
+        {
+          "reporting_year": 2023,
+          "reporting_period": "FY2023",
+          "report_type": "annual",
+          "source_page_url": "https://nrlpak.com/investors/financial-report",
+          "download_url": "https://www.nrlpak.com/assets/pdf/FinancialReport/2022-23/Annual%20Report%202023.pdf"
+        },
+        {
+          "reporting_year": 2024,
+          "reporting_period": "FY2024",
+          "report_type": "annual",
+          "source_page_url": "https://nrlpak.com/investors/financial-report",
+          "download_url": "https://www.nrlpak.com/assets/pdf/FinancialReport/2023-24/Annual%20Report%202024.pdf"
+        }
+      ]
+    },
+    {
+      "ticker": "PRL",
+      "company_name": "Pakistan Refinery Limited",
+      "industry": "refinery",
+      "psx_listed": true,
+      "official_website": "https://www.prl.com.pk/",
+      "investor_relations_url": "https://www.prl.com.pk/financial-reports/",
+      "psx_company_url": "https://dps.psx.com.pk/company/PRL",
+      "selection_status": "selected",
+      "notes": "Official PRL downloads for FY2023-FY2024.",
+      "reports": [
+        {
+          "reporting_year": 2023,
+          "reporting_period": "FY2023",
+          "report_type": "annual",
+          "source_page_url": "https://www.prl.com.pk/financial-reports/",
+          "download_url": "https://www.prl.com.pk/downloads/PRL_annual_report_2023.pdf"
+        },
+        {
+          "reporting_year": 2024,
+          "reporting_period": "FY2024",
+          "report_type": "annual",
+          "source_page_url": "https://www.prl.com.pk/financial-reports/",
+          "download_url": "https://www.prl.com.pk/downloads/PRLannualreport2024.pdf"
+        }
+      ]
+    },
+    {
+      "ticker": "SEARL",
+      "company_name": "The Searle Company Limited",
+      "industry": "pharmaceuticals",
+      "psx_listed": true,
+      "official_website": "https://searlecompany.com/",
+      "investor_relations_url": "https://searlecompany.com/investor-information/",
+      "psx_company_url": "https://dps.psx.com.pk/company/SEARL",
+      "selection_status": "selected",
+      "notes": "Official Searle annual reports FY2023-FY2025.",
+      "reports": [
+        {
+          "reporting_year": 2023,
+          "reporting_period": "FY2023",
+          "report_type": "annual",
+          "source_page_url": "https://searlecompany.com/investor-information/",
+          "download_url": "https://searlecompany.com/wp-content/uploads/2023/10/Annual-Report-2023-30-06-2023.pdf"
+        },
+        {
+          "reporting_year": 2024,
+          "reporting_period": "FY2024",
+          "report_type": "annual",
+          "source_page_url": "https://searlecompany.com/investor-information/",
+          "download_url": "https://searlecompany.com/wp-content/uploads/2024/10/Annual-Report-2024-30-06-2024-1.pdf"
+        },
+        {
+          "reporting_year": 2025,
+          "reporting_period": "FY2025",
+          "report_type": "annual",
+          "source_page_url": "https://searlecompany.com/investor-information/",
+          "download_url": "https://searlecompany.com/wp-content/uploads/2025/10/TSCL-Annual-Report-2025.pdf"
+        }
+      ]
+    },
+    {
+      "ticker": "INDU",
+      "company_name": "Indus Motor Company Limited",
+      "industry": "automobile",
+      "psx_listed": true,
+      "official_website": "https://toyota-indus.com/",
+      "investor_relations_url": "https://toyota-indus.com/",
+      "psx_company_url": "https://dps.psx.com.pk/company/INDU",
+      "selection_status": "selected",
+      "notes": "FY2024 official IMC annual report verified; prior-year PDF path not confirmed.",
+      "reports": [
+        {
+          "reporting_year": 2024,
+          "reporting_period": "FY2024",
+          "report_type": "annual",
+          "source_page_url": "https://toyota-indus.com/",
+          "download_url": "https://toyota-indus.com/wp-content/uploads/2024/09/IMC-AR-2024-new.pdf"
+        }
+      ]
+    },
+    {
+      "ticker": "HCAR",
+      "company_name": "Honda Atlas Cars (Pakistan) Limited",
+      "industry": "automobile",
+      "psx_listed": true,
+      "official_website": "https://honda.com.pk/",
+      "investor_relations_url": "https://honda.com.pk/investorRelationUrdu.php",
+      "psx_company_url": "https://dps.psx.com.pk/company/HCAR",
+      "selection_status": "selected",
+      "notes": "March year-end reporter; FY labels use year-ended March of reporting_year.",
+      "reports": [
+        {
+          "reporting_year": 2023,
+          "reporting_period": "FY2023",
+          "report_type": "annual",
+          "source_page_url": "https://honda.com.pk/investorRelationUrdu.php",
+          "download_url": "https://honda.com.pk/images/2023/06/Honda-AR2023-Final.pdf"
+        },
+        {
+          "reporting_year": 2024,
+          "reporting_period": "FY2024",
+          "report_type": "annual",
+          "source_page_url": "https://honda.com.pk/investorRelationUrdu.php",
+          "download_url": "https://honda.com.pk/images/2024/06/Honda-AR2024-Final.pdf"
+        }
+      ]
+    },
+    {
+      "ticker": "SYS",
+      "company_name": "Systems Limited",
+      "industry": "technology",
+      "psx_listed": true,
+      "official_website": "https://www.systemsltd.com/",
+      "investor_relations_url": "https://www.systemsltd.com/financial-reports",
+      "psx_company_url": "https://dps.psx.com.pk/company/SYS",
+      "selection_status": "selected",
+      "notes": "Calendar-year reporter; official AR 2023-2024.",
+      "reports": [
+        {
+          "reporting_year": 2023,
+          "reporting_period": "FY2023",
+          "report_type": "annual",
+          "source_page_url": "https://www.systemsltd.com/financial-reports",
+          "download_url": "https://www.systemsltd.com/sites/default/files/2024-08/Annual%20Report_2023%20-%20Systems%20Limited.pdf"
+        },
+        {
+          "reporting_year": 2024,
+          "reporting_period": "FY2024",
+          "report_type": "annual",
+          "source_page_url": "https://www.systemsltd.com/financial-reports",
+          "download_url": "https://www.systemsltd.com/sites/default/files/2025-04/Annual%20Report-%202024%20-%20Systems%20Limited..pdf"
+        }
+      ]
+    },
+    {
+      "ticker": "NATF",
+      "company_name": "National Foods Limited",
+      "industry": "food_consumer",
+      "psx_listed": true,
+      "official_website": "https://www.nfoods.com/",
+      "investor_relations_url": "https://www.nfoods.com/investor-relations/",
+      "psx_company_url": "https://dps.psx.com.pk/company/NATF",
+      "selection_status": "selected",
+      "notes": "Official National Foods annual reports FY2024-FY2025.",
+      "reports": [
+        {
+          "reporting_year": 2024,
+          "reporting_period": "FY2024",
+          "report_type": "annual",
+          "source_page_url": "https://www.nfoods.com/investor-relations/",
+          "download_url": "https://www.nfoods.com/app/uploads/2024/08/annual-report-2024.pdf"
+        },
+        {
+          "reporting_year": 2025,
+          "reporting_period": "FY2025",
+          "report_type": "annual",
+          "source_page_url": "https://www.nfoods.com/investor-relations/",
+          "download_url": "https://www.nfoods.com/app/uploads/2025/09/National-Foods-Annual-Report-2025.pdf"
+        }
+      ]
+    }
+  ],
+  "researched_not_selected_or_blocked": [
+    {
+      "ticker": "OGDC",
+      "industry": "oil_gas_exploration",
+      "reason": "Official PDFs behind Cloudflare bot protection; URL known but not reliably downloadable in automated collection."
+    },
+    {
+      "ticker": "PPL",
+      "industry": "oil_gas_exploration",
+      "reason": "Official PDFs return HTTP 403 to research bot; collection deferred."
+    },
+    {
+      "ticker": "MCB",
+      "industry": "banking",
+      "reason": "Banking statements require specialized indicators (NIM, CAR, NPL); manufacturing extractor not applied indiscriminately."
+    },
+    {
+      "ticker": "HBL",
+      "industry": "banking",
+      "reason": "Same banking-statement limitation as MCB."
+    },
+    {
+      "ticker": "UBL",
+      "industry": "banking",
+      "reason": "Same banking-statement limitation as MCB."
+    },
+    {
+      "ticker": "SSGC",
+      "industry": "oil_gas_marketing",
+      "reason": "Direct annual-report PDF URL not verified during probe."
+    },
+    {
+      "ticker": "GLAXO",
+      "industry": "pharmaceuticals",
+      "reason": "Candidate PDF paths returned HTML rather than PDF."
+    },
+    {
+      "ticker": "AGP",
+      "industry": "pharmaceuticals",
+      "reason": "Candidate PDF paths not found (404)."
+    },
+    {
+      "ticker": "TRG",
+      "industry": "technology",
+      "reason": "Connection failures to candidate PDF hosts."
+    },
+    {
+      "ticker": "AVN",
+      "industry": "technology",
+      "reason": "Candidate PDF paths not found (404)."
+    },
+    {
+      "ticker": "COLG",
+      "industry": "food_consumer",
+      "reason": "Connection failures to candidate PDF hosts."
+    },
+    {
+      "ticker": "PSMC",
+      "industry": "automobile",
+      "reason": "Not collected in this pass; peer eligibility for automobiles remains limited."
+    },
+    {
+      "ticker": "NPL",
+      "industry": "power_generation",
+      "reason": "SSL/path failures during probe; peer eligibility for power limited to HUBC+KAPCO until third issuer added."
+    }
+  ]
+}

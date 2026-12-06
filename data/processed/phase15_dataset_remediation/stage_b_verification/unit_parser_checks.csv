@@ -1,0 +1,12 @@
+check,input,expected_unit,got_unit,got_scale,pass,notes
+detect_unit,(Rupees '000),thousand,thousand,1000,yes,regression
+detect_unit,(Rupees ’000),thousand,thousand,1000,yes,regression
+detect_unit,(Rupees ‘000),thousand,thousand,1000,yes,regression
+detect_unit,(PKR in ‘000’),thousand,thousand,1000,yes,regression
+detect_unit,(PKR in '000'),thousand,thousand,1000,yes,regression
+detect_unit,Rupees in thousand,thousand,thousand,1000,yes,regression
+detect_unit,Rupees in million,million,million,1000000,yes,regression
+detect_unit,Rupees,absolute,absolute,1,yes,regression
+detect_unit,"Share capital 500,000 authorized",unknown,unknown,,yes,regression
+detect_unit,Amounts in Rupees,unknown,unknown,,yes,regression
+detect_unit,(Amounts in Rs. '000),thousand,thousand,1000,yes,regression
