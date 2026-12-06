@@ -14,6 +14,7 @@ those keys are never required for template Mid-1 or Mid-2 bundle viewing.
 
 import json
 import os
+import sys
 
 try:
     from dotenv import load_dotenv
@@ -34,8 +35,15 @@ from finsight_mid1part.src.writer import generate_report as generate_mid1_report
 import mid2_actions
 import mid2_web
 
+# CCAI Phase 3 read-only APIs (scripts/ccai) — separate intelligence lane.
+_SCRIPTS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripts")
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+from ccai.api import create_ccai_blueprint  # noqa: E402
+
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 32 * 1024 * 1024  # 32 MB PDF uploads
+app.register_blueprint(create_ccai_blueprint())
 
 _MID1_STORES = {}
 _MID1_COMPANIES = {
