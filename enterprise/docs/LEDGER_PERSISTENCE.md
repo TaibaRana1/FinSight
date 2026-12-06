@@ -61,6 +61,17 @@ Header only: `X-Company-Token: fs_...` or `Authorization: Bearer fs_...`
 
 Demo mode (`graphSource: "planted"`) never loads uploads.
 
+### Console UI (optional persistence)
+
+The main forensic console analyzes ledgers **ephemerally by default** (inline `transactions`).
+
+If `sessionStorage.setItem("finsight.ledger.apiToken", "<fs_…>")` is set after `POST /api/ledger/companies`, Analyze will:
+
+1. `POST /api/ledger/uploads` (encrypted), then
+2. `POST /api/analyze` with `uploadId` + `Authorization` header.
+
+Persist failures **fall back to ephemeral analysis** and toast a warning — they never claim a successful encrypted save. Demo/planted mode is unchanged.
+
 ## Security properties (implemented)
 
 - Payloads encrypted at rest with **AES-256-GCM**; key material from `LEDGER_ENCRYPTION_KEY` (≥32) with per-`companyId` derivation.

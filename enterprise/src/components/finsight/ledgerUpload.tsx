@@ -133,7 +133,10 @@ export function LedgerUploadPanel({
               ledger. Required columns: <span className="font-mono">id</span>,{" "}
               <span className="font-mono">vendorId</span>, <span className="font-mono">amount</span>. Limits:{" "}
               {formatByteSize(LEDGER_MAX_FILE_BYTES)} / {LEDGER_MAX_DATA_ROWS.toLocaleString()} rows (oversize files are
-              refused entirely — never truncated). Demo transactions are never substituted.
+              refused entirely — never truncated). Demo transactions are never substituted. Analysis is{" "}
+              <strong>ephemeral (in-session)</strong> by default; encrypted DB persistence runs only when{" "}
+              <span className="font-mono">sessionStorage finsight.ledger.apiToken</span> is set after company
+              provisioning — failures never claim a successful save.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">

@@ -1,9 +1,10 @@
 """
 Main FinScribe report generator.
 
-Generates a report from deterministic financial metrics.
-In offline/template mode, one revenue figure is deliberately
-altered so the verification pipeline can demonstrate detection.
+Generates a report from deterministic financial metrics using a
+fixed prose template (not a live LLM). One revenue figure is
+deliberately inflated (~8%) so the verification pipeline can
+demonstrate mismatch detection on every POC run.
 """
 
 

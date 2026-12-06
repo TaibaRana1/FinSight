@@ -88,9 +88,15 @@
 
     const regime = document.getElementById("mid2-regime-note");
     if (regime) {
-      regime.textContent = data.independent_verification_available
+      const generatedAt = data.reference_meta?.generated_at;
+      const formula =
+        "Trust = supported ÷ total × 100 (claim support rate — not the POC weighted-deduction score).";
+      const base = data.independent_verification_available
         ? "Dashboard KPIs use independent verification. Generation closed-loop scores are shown separately."
         : "Independent verification artifact missing — showing generation closed-loop results only.";
+      regime.textContent = generatedAt
+        ? `${base} ${formula} Independent reference generated_at: ${generatedAt}.`
+        : `${base} ${formula}`;
     }
 
     const headline = data.headline || {};

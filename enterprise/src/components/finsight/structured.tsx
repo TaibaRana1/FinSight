@@ -18,6 +18,30 @@ import { PlainBox, SectionTitle, StatusChip, Term } from "./shared";
 
 const CLUSTER_COLORS = ["#2dd4bf", "#a78bfa", "#f59e0b", "#e879f9", "#34d399"];
 
+/** Custom scatter tooltip — separate component avoids Recharts NameType generic clash. */
+function ClusterScatterTooltip({
+  payload,
+}: {
+  payload?: ReadonlyArray<{ payload?: unknown }>;
+}) {
+  if (!payload?.length) return null;
+  const p = payload[0]?.payload as {
+    vendorName: string;
+    amount: number;
+    id: string;
+    isNoise: boolean;
+    y: number;
+  };
+  return (
+    <div className="rounded-lg border bg-popover px-3 py-2 text-xs shadow-xl">
+      <p className="font-mono font-semibold text-primary">{p.id}</p>
+      <p>{p.vendorName}</p>
+      <p>${p.amount.toLocaleString()} · timing risk {p.y.toFixed(2)}</p>
+      {p.isNoise && <p className="mt-1 font-semibold text-rose-400">NOISE — fits no cluster</p>}
+    </div>
+  );
+}
+
 export function StructuredTab({
   dbscan,
   transactions,
@@ -96,18 +120,7 @@ export function StructuredTab({
                     contentStyle={{ background: "hsl(var(--popover))", border: "1px solid hsl(var(--border))", borderRadius: 10, fontSize: 12 }}
                     formatter={(v, n) => (n === "amount" ? [`$${Number(v).toLocaleString()}`, "amount"] : [String(v), String(n)])}
                     labelFormatter={() => ""}
-                    content={({ payload }) => {
-                      if (!payload?.length) return null;
-                      const p = payload[0]?.payload as { vendorName: string; amount: number; id: string; isNoise: boolean; y: number };
-                      return (
-                        <div className="rounded-lg border bg-popover px-3 py-2 text-xs shadow-xl">
-                          <p className="font-mono font-semibold text-primary">{p.id}</p>
-                          <p>{p.vendorName}</p>
-                          <p>${p.amount.toLocaleString()} · timing risk {p.y.toFixed(2)}</p>
-                          {p.isNoise && <p className="mt-1 font-semibold text-rose-400">NOISE — fits no cluster</p>}
-                        </div>
-                      );
-                    }}
+                    content={ClusterScatterTooltip}
                   />
                   {dbscan.clusters.map((c, i) => (
                     <Scatter key={c.clusterId} name={c.label} data={dbscan.points.filter((p) => p.clusterId === c.clusterId)} fill={CLUSTER_COLORS[i % CLUSTER_COLORS.length]} fillOpacity={0.85} />

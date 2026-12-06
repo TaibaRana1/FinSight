@@ -60,6 +60,8 @@ export async function POST(req: NextRequest) {
     let docs: UnstructuredDoc[] | undefined;
     let ledgerUploadId: string | undefined;
     let ledgerCompanyId: string | undefined;
+    let ledgerFileName: string | undefined =
+      typeof body.fileName === "string" ? body.fileName.trim().slice(0, 180) : undefined;
 
     if (uploadId) {
       // Company tokens must arrive via Authorization / X-Company-Token only —
@@ -73,6 +75,7 @@ export async function POST(req: NextRequest) {
       transactions = upload.transactions;
       ledgerUploadId = upload.id;
       ledgerCompanyId = company.id;
+      ledgerFileName = upload.fileName || ledgerFileName;
       // Optional inline docs alongside a stored ledger upload (no planted fallback).
       if (Array.isArray(body.docs)) docs = body.docs as UnstructuredDoc[];
     } else {
@@ -99,6 +102,7 @@ export async function POST(req: NextRequest) {
       docs,
       ledgerUploadId,
       ledgerCompanyId,
+      ledgerFileName,
     });
 
     if (ledgerUploadId && ledgerCompanyId) {

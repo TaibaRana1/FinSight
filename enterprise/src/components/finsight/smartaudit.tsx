@@ -45,7 +45,7 @@ export function SmartAuditTab({
           <CardContent className="pt-5">
             <SectionTitle
               title="Report-type adaptation"
-              sub="Smart Audit Mode reconfigures which rule sets engage for each filing context"
+              sub="Smart Audit Mode sets the review emphasis for each filing context (detection still runs on available evidence)"
             />
             <div className="mb-3 flex flex-wrap items-center gap-2">
               <StatusChip tone="info">
@@ -60,7 +60,7 @@ export function SmartAuditTab({
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/[0.06] p-3">
                 <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-emerald-400">
-                  Active rule sets
+                  Review emphasis
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {sa.activeRuleSets.map((r) => (
@@ -76,7 +76,7 @@ export function SmartAuditTab({
               </div>
               <div className="rounded-lg border border-slate-500/30 bg-slate-500/[0.05] p-3">
                 <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                  Deactivated for this mode
+                  Deferred emphasis for this mode
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {sa.inactiveRuleSets.map((r) => (

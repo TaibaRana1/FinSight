@@ -2,6 +2,9 @@
  * Regulatory Compliance Integration — real-time checks against SOX, SEC and GAAP
  * rule sets with violation penalties. Checks are driven by the evidence surfaced
  * by the dual pipelines (structured anomalies, graph anomalies, LLM cues, ratios).
+ *
+ * evidenceRefs are taken only from matching agent findings — never planted DOC-*
+ * literals — so ledger runs without documents cannot cite demo document IDs.
  */
 
 import type {
@@ -10,6 +13,15 @@ import type {
   ComplianceResult,
   ReportType,
 } from "../types";
+
+/** Unique evidence refs from findings that match `test` (empty when none). */
+function evidenceFromFindings(
+  findings: AgentFinding[],
+  test: (f: AgentFinding) => boolean
+): string[] {
+  const refs = findings.filter(test).flatMap((f) => f.evidenceRefs ?? []);
+  return [...new Set(refs)];
+}
 
 export function runCompliance(
   findings: AgentFinding[],
@@ -20,7 +32,9 @@ export function runCompliance(
 
   /* ----------------------------- SOX ----------------------------- */
 
-  const purge = has((f) => f.fraudType === "Records destruction");
+  const purgePred = (f: AgentFinding) => f.fraudType === "Records destruction";
+  const purge = has(purgePred);
+  const purgeRefs = evidenceFromFindings(findings, purgePred);
   checks.push({
     id: "CMP-SOX-802",
     body: "SOX",
@@ -28,7 +42,7 @@ export function runCompliance(
     title: "Records retention & destruction",
     status: purge ? "violation" : "pass",
     detail: purge
-      ? "Internal request to delete payment-related email chains ahead of audit week (DOC-004) implicates §802(a)(1) retention rules and §802(a)(2) alteration/destruction exposure."
+      ? `Internal request to delete payment-related email chains ahead of audit week${purgeRefs.length ? ` (${purgeRefs.join(", ")})` : ""} implicates §802(a)(1) retention rules and §802(a)(2) alteration/destruction exposure.`
       : "No records-destruction indicators detected in monitored communications.",
     plain: purge
       ? "Someone asked staff to delete audit-relevant emails. Keeping honest records during an audit is a legal duty — deleting them is a federal crime."
@@ -37,10 +51,9 @@ export function runCompliance(
       ? "Criminal: up to 20 years imprisonment (18 U.S.C. §1519 as amended by SOX §802)."
       : "—",
     weight: purge ? 1.0 : 0,
-    evidenceRefs: ["DOC-004"],
+    evidenceRefs: purge ? purgeRefs : [],
   });
 
-  const icfr = has((f) => f.fraudType === "Internal control deficiency" || f.title.includes("ICFR"));
   const controlFailures = findings.filter((f) =>
     ["Billing scheme — duplicate payment", "Shell company — common ownership", "Control override — timing", "Vendor escalation"].includes(f.fraudType)
   );
@@ -61,10 +74,18 @@ export function runCompliance(
           ? "Significant deficiency — remediation plan required before next 10-Q/10-K."
           : "—",
     weight: controlFailures.length >= 3 ? 0.85 : controlFailures.length ? 0.45 : 0,
-    evidenceRefs: controlFailures.flatMap((f) => f.evidenceRefs),
+    evidenceRefs: controlFailures.length
+      ? [...new Set(controlFailures.flatMap((f) => f.evidenceRefs ?? []))]
+      : [],
   });
 
-  const certifications = !has((f) => f.fraudType === "Omitted disclosure — related party") && !has((f) => f.fraudType === "Improper revenue recognition — timing");
+  const rpPred = (f: AgentFinding) => f.fraudType === "Omitted disclosure — related party";
+  const billHoldPred = (f: AgentFinding) => f.fraudType === "Improper revenue recognition — timing";
+  const certifications = !has(rpPred) && !has(billHoldPred);
+  const sox302Refs = evidenceFromFindings(
+    findings,
+    (f) => rpPred(f) || billHoldPred(f)
+  );
   checks.push({
     id: "CMP-SOX-302",
     body: "SOX",
@@ -81,12 +102,13 @@ export function runCompliance(
       ? "—"
       : "§906: knowing violation — up to $1,000,000 fine / 10 years; willful — up to $5,000,000 / 20 years.",
     weight: certifications ? 0 : 0.95,
-    evidenceRefs: ["DOC-005", "DOC-007"],
+    evidenceRefs: certifications ? [] : sox302Refs,
   });
 
   /* ----------------------------- SEC ----------------------------- */
 
-  const billHold = has((f) => f.fraudType === "Improper revenue recognition — timing");
+  const billHold = has(billHoldPred);
+  const billHoldRefs = evidenceFromFindings(findings, billHoldPred);
   checks.push({
     id: "CMP-SEC-SAB101",
     body: "SEC",
@@ -103,10 +125,11 @@ export function runCompliance(
       ? "SEC enforcement (Rule 10b-5 / §13(a)); Form 10-K/A restatement risk; Section 13(b)(2)(A) cease-and-desist exposure."
       : "—",
     weight: billHold ? 0.9 : 0,
-    evidenceRefs: ["DOC-005"],
+    evidenceRefs: billHold ? billHoldRefs : [],
   });
 
-  const rp = has((f) => f.fraudType === "Omitted disclosure — related party");
+  const rp = has(rpPred);
+  const rpRefs = evidenceFromFindings(findings, rpPred);
   checks.push({
     id: "CMP-SEC-SK403",
     body: "SEC",
@@ -123,10 +146,12 @@ export function runCompliance(
       ? "Deficient disclosure in Form 10-K; SEC comment-letter and enforcement exposure under Exchange Act §13(a)(2)."
       : "—",
     weight: rp ? 0.7 : 0,
-    evidenceRefs: ["DOC-007"],
+    evidenceRefs: rp ? rpRefs : [],
   });
 
-  const bec = has((f) => f.fraudType === "Business Email Compromise (BEC)");
+  const becPred = (f: AgentFinding) => f.fraudType === "Business Email Compromise (BEC)";
+  const bec = has(becPred);
+  const becRefs = evidenceFromFindings(findings, becPred);
   checks.push({
     id: "CMP-FINCEN-SAR",
     body: "FINCEN",
@@ -141,7 +166,7 @@ export function runCompliance(
       : "Nothing suspicious for anti-money-laundering reporting.",
     penaltyNote: bec ? "SAR filing obligation if executed; failure to file — civil money penalties up to 2× the transaction value." : "—",
     weight: bec ? 0.4 : 0,
-    evidenceRefs: ["DOC-003"],
+    evidenceRefs: bec ? becRefs : [],
   });
 
   /* ----------------------------- GAAP ----------------------------- */
@@ -160,7 +185,7 @@ export function runCompliance(
       : "Revenue accounting follows the ASC 606 rulebook.",
     penaltyNote: billHold ? "Restatement of affected period; Reg S-X compliance review; auditor 10-K opinion re-issuance." : "—",
     weight: billHold ? 0.85 : 0,
-    evidenceRefs: ["DOC-005"],
+    evidenceRefs: billHold ? billHoldRefs : [],
   });
 
   checks.push({
@@ -177,7 +202,7 @@ export function runCompliance(
       : "Insider links to suppliers are disclosed as ASC 850 requires.",
     penaltyNote: rp ? "Financial-statement deficiency; potential non-reliance (Item 4.02 8-K) determination." : "—",
     weight: rp ? 0.6 : 0,
-    evidenceRefs: ["DOC-007"],
+    evidenceRefs: rp ? rpRefs : [],
   });
 
   /* -------- report-type adaptivity (Smart Audit Mode input) -------- */
@@ -189,6 +214,7 @@ export function runCompliance(
         c.plain = "This check belongs to company filings, so it is switched off for batch mode.";
         c.weight = 0;
         c.penaltyNote = "—";
+        c.evidenceRefs = [];
       }
     }
   }

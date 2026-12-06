@@ -70,12 +70,13 @@ export function ClaimsTab({ analysis, plainMode }: { analysis: AnalysisResult; p
         <Card className="fs-pop relative overflow-hidden">
           <CardContent className="pt-6 text-center">
             <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-              Independent trust score
+              Independent claim support rate
             </p>
             <p className="mt-2 font-mono text-6xl font-bold text-emerald-400">{cv.trustScore}%</p>
             <p className="mt-1 text-xs text-muted-foreground">
-              {cv.supported}/{cv.totalClaims} claims under independent verification (not generation
-              closed-loop alone). Generation: {SYS_VERIFICATION_SUMMARIES.generation.supported}/
+              Formula: supported ÷ total × 100 ({cv.supported}/{cv.totalClaims}). Mid-2 independent
+              verification — not the POC weighted-deduction score and not fraud risk. Generation
+              closed-loop: {SYS_VERIFICATION_SUMMARIES.generation.supported}/
               {SYS_VERIFICATION_SUMMARIES.generation.total_claims} supported.
             </p>
             <div className="mt-4 flex justify-center gap-2">
@@ -97,9 +98,11 @@ export function ClaimsTab({ analysis, plainMode }: { analysis: AnalysisResult; p
             title="Demo — Systems Limited FY2025 headline metrics"
             sub={
               <>
-                Static Mid-2 snapshot ({SYS_DATA_META.independentReferenceGeneratedAt}): independent
-                verification is primary. FY2024 ratios distinguish AR2024 original vs AR2025
-                restated. Not live PDF OCR.
+                Static Mid-2 snapshot from {SYS_DATA_META.sourceTree} (
+                {SYS_DATA_META.independentReferenceGeneratedAt}). File:{" "}
+                {SYS_DATA_META.independentVerificationFile}. Independent verification is primary.
+                FY2024 ratios distinguish AR2024 original vs AR2025 restated. Not live PDF OCR —
+                regenerate/sync if Mid-2 JSON is newer.
               </>
             }
           />

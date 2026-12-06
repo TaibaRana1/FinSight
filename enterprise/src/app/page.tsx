@@ -43,6 +43,61 @@ import { SecurityTab } from "@/components/finsight/security";
 import { LedgerUploadPanel, type LedgerUploadState } from "@/components/finsight/ledgerUpload";
 import { LEDGER_UPLOAD_REQUIRED_MESSAGE } from "@/lib/finsight/ledger/csvImport";
 
+/** Optional encrypted persist — set via sessionStorage after POST /api/ledger/companies. */
+const LEDGER_TOKEN_KEY = "finsight.ledger.apiToken";
+const LEDGER_COMPANY_KEY = "finsight.ledger.companyId";
+
+async function tryPersistLedgerUpload(opts: {
+  fileName: string;
+  transactions: Transaction[];
+  rejectedCount: number;
+  byteSize?: number;
+}): Promise<{ uploadId?: string; persisted: boolean; error?: string }> {
+  if (typeof window === "undefined") return { persisted: false };
+  const token = sessionStorage.getItem(LEDGER_TOKEN_KEY)?.trim();
+  if (!token) return { persisted: false };
+
+  const contentType = opts.fileName.toLowerCase().endsWith(".xlsx")
+    ? "xlsx"
+    : opts.fileName.toLowerCase().endsWith(".json")
+      ? "json"
+      : "csv";
+
+  try {
+    const res = await fetch("/api/ledger/uploads", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        fileName: opts.fileName,
+        contentType,
+        transactions: opts.transactions,
+        rejectedCount: opts.rejectedCount,
+        byteSize: opts.byteSize,
+      }),
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || !json.ok || !json.upload?.id) {
+      return {
+        persisted: false,
+        error: json.error ?? `Persist failed (${res.status})`,
+      };
+    }
+    // Keep company id if API returns it; otherwise leave any previously stored value.
+    if (typeof json.upload.companyId === "string" && json.upload.companyId) {
+      sessionStorage.setItem(LEDGER_COMPANY_KEY, json.upload.companyId);
+    }
+    return { uploadId: json.upload.id as string, persisted: true };
+  } catch (e) {
+    return {
+      persisted: false,
+      error: e instanceof Error ? e.message : "Persist network error",
+    };
+  }
+}
+
 const TABS = [
   { id: "overview", label: "Overview", icon: <ShieldCheck className="h-3.5 w-3.5" /> },
   { id: "claims", label: "Claim Verification", icon: <FileSearch className="h-3.5 w-3.5" /> },
@@ -99,16 +154,60 @@ export default function Page() {
 
       try {
         const t0 = Date.now();
+        let ledgerPersistNote = "";
+        let analyzeHeaders: Record<string, string> = { "Content-Type": "application/json" };
+        let analyzeBody: Record<string, unknown> = {
+          reportType: rt,
+          role: rl,
+          graphSource: gs,
+        };
+
+        if (gs === "ledger") {
+          // Prefer encrypted DB upload when a company token is present; otherwise ephemeral inline txs.
+          const persist = await tryPersistLedgerUpload({
+            fileName: ledgerUpload?.fileName ?? "ledger-upload.csv",
+            transactions: txsForLedger,
+            rejectedCount: ledgerUpload?.parse.rejected.length ?? 0,
+            byteSize: ledgerUpload?.fileBytes,
+          });
+          if (persist.persisted && persist.uploadId) {
+            const token = sessionStorage.getItem(LEDGER_TOKEN_KEY)?.trim() ?? "";
+            analyzeHeaders = {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${token}`,
+            };
+            analyzeBody = {
+              reportType: rt,
+              role: rl,
+              graphSource: "ledger",
+              uploadId: persist.uploadId,
+              fileName: ledgerUpload?.fileName,
+            };
+            ledgerPersistNote = " · ledger encrypted & linked";
+          } else {
+            analyzeBody = {
+              reportType: rt,
+              role: rl,
+              graphSource: "ledger",
+              transactions: txsForLedger,
+              fileName: ledgerUpload?.fileName,
+            };
+            ledgerPersistNote = persist.error
+              ? " · ephemeral (persist failed)"
+              : " · ephemeral (in-session only)";
+            if (persist.error && announce) {
+              toast.warning("Ledger not saved to database", {
+                description: `${persist.error} — continuing with in-session analysis (not claiming encrypted persistence).`,
+              });
+            }
+          }
+        }
+
         const res = await fetch("/api/analyze", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
-          // Ledger: only validated uploaded rows. Never POST planted TRANSACTIONS as a fallback.
-          body: JSON.stringify({
-            reportType: rt,
-            role: rl,
-            graphSource: gs,
-            ...(gs === "ledger" ? { transactions: txsForLedger } : {}),
-          }),
+          headers: analyzeHeaders,
+          // Ledger: validated uploaded rows or persisted uploadId. Never planted TRANSACTIONS.
+          body: JSON.stringify(analyzeBody),
         });
         const json = await res.json();
         // let the stage animation reach the final step for at least ~1.6s
@@ -133,7 +232,7 @@ export default function Page() {
         if (announce) {
           const ledgerNote =
             gs === "ledger"
-              ? ` · ${json.result.transactions?.length ?? 0} uploaded txs`
+              ? ` · ${json.result.transactions?.length ?? 0} uploaded txs${ledgerPersistNote}`
               : "";
           const hist = json.historyPersisted ?? json.result.historyPersisted;
           const historyNote =
@@ -162,7 +261,7 @@ export default function Page() {
         setRunning(false);
       }
     },
-    []
+    [ledgerUpload]
   );
 
   useEffect(() => {

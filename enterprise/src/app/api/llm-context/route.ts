@@ -23,18 +23,20 @@ export async function POST(req: NextRequest) {
       body = {};
     }
 
+    // Validate raw JSON before narrowing — GraphSourceMode cannot express "".
+    const rawGraphSource = body.graphSource as string | undefined;
     if (
-      body.graphSource != null &&
-      body.graphSource !== "" &&
-      body.graphSource !== "planted" &&
-      body.graphSource !== "ledger"
+      rawGraphSource != null &&
+      rawGraphSource !== "" &&
+      rawGraphSource !== "planted" &&
+      rawGraphSource !== "ledger"
     ) {
       return NextResponse.json(
         { ok: false, error: "Invalid graphSource. Expected planted or ledger.", analyses: [], affectsRiskScore: false },
         { status: 400 }
       );
     }
-    const mode: GraphSourceMode = body.graphSource === "ledger" ? "ledger" : "planted";
+    const mode: GraphSourceMode = rawGraphSource === "ledger" ? "ledger" : "planted";
     const result = await runLlmAnalysis({
       mode,
       docs: mode === "ledger" ? (Array.isArray(body.docs) ? body.docs : []) : undefined,

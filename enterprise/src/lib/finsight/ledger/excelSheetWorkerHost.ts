@@ -148,7 +148,8 @@ function listen(
     };
   }
   const msgFn = (data: unknown) => onMessage(data);
-  const errFn = (err: Error) => onError(err);
+  const errFn = (err: unknown) =>
+    onError(err instanceof Error ? err : new Error(String(err)));
   worker.on?.("message", msgFn);
   worker.on?.("error", errFn);
   return () => {

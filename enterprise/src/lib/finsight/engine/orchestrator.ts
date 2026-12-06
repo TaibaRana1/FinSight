@@ -36,10 +36,12 @@ import { getAnalysisHistoryView, recordAnalysisHistory } from "./analysis-histor
 import { crossValidate } from "./crossval";
 import { computeRisk } from "./risk";
 import { recordEvent } from "./security";
+import { createHash } from "node:crypto";
 import { LEDGER_UPLOAD_REQUIRED_MESSAGE } from "../ledger/csvImport";
 import type {
   AnalysisResult,
   ClaimVerificationResult,
+  DbscanCluster,
   DbscanResult,
   GraphResult,
   GraphSourceMode,
@@ -68,7 +70,17 @@ export type RunAnalysisOptions = {
   /** When analysis used a persisted upload — stored on AnalysisResult for traceability. */
   ledgerUploadId?: string;
   ledgerCompanyId?: string;
+  /** Original upload file name (metadata only — never stored as raw ledger contents). */
+  ledgerFileName?: string;
 };
+
+/** Privacy-safe fingerprint of sanitized txs (ids/amounts/dates only, sorted). */
+export function fingerprintTransactions(txs: Transaction[]): string {
+  const lines = txs
+    .map((t) => `${t.id}|${t.vendorId ?? ""}|${t.amount}|${t.date ?? ""}`)
+    .sort();
+  return createHash("sha256").update(lines.join("\n"), "utf8").digest("hex").slice(0, 24);
+}
 
 export { LEDGER_UPLOAD_REQUIRED_MESSAGE };
 
@@ -250,7 +262,7 @@ export function runStructuredPipeline(transactions: Transaction[] = TRANSACTIONS
     clusterPointFromTx(t, features[i], labels[i], labels[i] === -1)
   );
 
-  const clusters = [];
+  const clusters: DbscanCluster[] = [];
   for (let c = 0; c < clusterCount; c++) {
     const members = points.filter((p) => p.clusterId === c);
     if (!members.length) continue;
@@ -325,10 +337,10 @@ const REPORT_CONFIG: Record<
     active: ["Full disclosure checks", "Officer certification checks", "Revenue cut-off deep scan", "Vendor network mapping", "ICFR assessment", "Related-party screening"],
     inactive: ["Quarterly flash-review rules"],
     nextDays: 30,
-    note: "10-K mode engages the deepest rule set: every disclosure, certification and cut-off check is active, and the agent network runs at full strength.",
+    note: "10-K mode sets the deepest review emphasis (disclosure, certification, cut-off). Detection still runs on available evidence; this list is the review plan for the filing type, not a separate disabled engine.",
     package: [
       "Risk score + component breakdown (this run)",
-      "Cross-agent validated alert register (8 alerts)",
+      "Cross-agent validated alert register",
       "SOX 302/404/802/906 check evidence bundle",
       "Financial ratio vs benchmark deviation table",
       "Graph anomaly dossier (cycle, shared account, related party)",
@@ -341,7 +353,7 @@ const REPORT_CONFIG: Record<
     active: ["Revenue cut-off scan", "Vendor network mapping", "Duplicate-payment detection", "Threshold-structuring detection"],
     inactive: ["Full disclosure checks", "Officer certification deep checks", "Annual ICFR attestation scope"],
     nextDays: 14,
-    note: "10-Q mode focuses on period-over-period movement signals — revenue cut-off and disbursement hygiene — while full disclosure checks stay reserved for the annual cycle.",
+    note: "10-Q mode emphasizes period movement and disbursement hygiene in the review package. Filing-level disclosure deep-dives stay lower priority versus the annual cycle.",
     package: [
       "Risk score snapshot",
       "Confirmed alerts summary",
@@ -353,7 +365,7 @@ const REPORT_CONFIG: Record<
     cadence: "Real-time / per-batch",
     active: ["Duplicate-payment detection", "Threshold-structuring detection", "BEC redirection screening", "Vendor dedupe"],
     inactive: ["Disclosure checks", "Certification checks", "Ratio benchmarking (no statements in batch)"],
-    note: "Invoice-batch mode drops filing-level checks (no certifications or disclosures exist in a payment batch) and concentrates on transactional fraud patterns in real time.",
+    note: "Invoice-batch mode marks selected filing-level compliance checks not applicable and concentrates the review package on transactional fraud patterns.",
     package: [
       "Batch risk score",
       "Structured-pipeline outliers",
@@ -367,7 +379,8 @@ async function smartAudit(
   reportType: ReportType,
   findings: { severity: Severity }[],
   mode: GraphSourceMode,
-  historyPersistOk: boolean
+  historyPersistOk: boolean,
+  confirmedAlertCount: number
 ) {
   const cfg = REPORT_CONFIG[reportType];
   const counts: Record<Severity, number> = { critical: 0, high: 0, medium: 0, low: 0, info: 0 };
@@ -383,6 +396,12 @@ async function smartAudit(
     ? ""
     : " Current run was not permanently saved to database history.";
 
+  const reviewPackage = cfg.package.map((line) =>
+    line === "Cross-agent validated alert register" || line === "Confirmed alerts summary"
+      ? `${line} (${confirmedAlertCount} confirmed)`
+      : line
+  );
+
   return {
     reportType,
     cadenceLabel: cfg.cadence,
@@ -396,7 +415,7 @@ async function smartAudit(
     historyNote: history.note + persistNote,
     historyPersisted: historyPersistOk,
     historyDatabaseAvailable: history.databaseAvailable,
-    reviewPackage: cfg.package,
+    reviewPackage,
     nextReview: next.toISOString().slice(0, 10),
     adaptationNote: cfg.note,
   };
@@ -424,8 +443,12 @@ function claimVerificationUnavailable(): ClaimVerificationResult {
 /** Demo / planted only — Systems Limited Mid-2 claim register (independent-primary). */
 function claimVerificationDemo(): ClaimVerificationResult {
   const total = SYS_CLAIMS.length;
-  const supported = SYS_CLAIMS.filter((c) => c.independentStatus === "Supported").length;
-  const contradicted = SYS_CLAIMS.filter((c) => c.independentStatus === "Contradicted").length;
+  // Current SYS snapshot is all-Supported; widen for Mid-2 statuses the verifier still models.
+  type IndependentClaimStatus = "Supported" | "Contradicted" | "Unverifiable";
+  const independentStatus = (c: (typeof SYS_CLAIMS)[number]): IndependentClaimStatus =>
+    c.independentStatus as IndependentClaimStatus;
+  const supported = SYS_CLAIMS.filter((c) => independentStatus(c) === "Supported").length;
+  const contradicted = SYS_CLAIMS.filter((c) => independentStatus(c) === "Contradicted").length;
   const unverifiable = total - supported - contradicted;
   const indSummary = SYS_VERIFICATION_SUMMARIES.independent;
   const trustFromIndependent = Math.round(
@@ -573,6 +596,18 @@ export async function runAnalysis(
       mediumCount: severityCounts.medium,
       lowCount: severityCounts.low,
       infoCount: severityCounts.info,
+      inputFingerprint: fingerprintTransactions(txs),
+      inputSource:
+        graphSource === "ledger"
+          ? options.ledgerUploadId
+            ? "ledger_upload"
+            : "ledger_ephemeral"
+          : "planted",
+      documentCount: docs.length,
+      fileName:
+        graphSource === "ledger"
+          ? options.ledgerFileName?.slice(0, 180) || undefined
+          : "demo-planted-corpus",
     },
   });
 
@@ -583,7 +618,13 @@ export async function runAnalysis(
     idempotentReuse: persist.idempotentReuse,
   };
 
-  const smartAuditResult = await smartAudit(reportType, allFindings, graphSource, persist.ok);
+  const smartAuditResult = await smartAudit(
+    reportType,
+    allFindings,
+    graphSource,
+    persist.ok,
+    crossValidation.confirmedCount
+  );
 
   const criticalAlerts = allFindings.filter((f) => f.severity === "critical").length;
   const graphStatus =

@@ -10,9 +10,6 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: projectRoot,
   },
-  typescript: {
-    ignoreBuildErrors: true,
-  },
   reactStrictMode: false,
   webpack: (config, { isServer }) => {
     // Ledger Excel host optionally imports worker_threads (Node tests only).

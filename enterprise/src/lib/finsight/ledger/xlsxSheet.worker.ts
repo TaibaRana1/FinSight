@@ -41,7 +41,13 @@ export type XlsxWorkerFailure = {
 
 export type XlsxWorkerResponse = XlsxWorkerProgress | XlsxWorkerResult | XlsxWorkerFailure;
 
-const ctx: DedicatedWorkerGlobalScope = self as unknown as DedicatedWorkerGlobalScope;
+/** Local worker scope typing — avoids DedicatedWorkerGlobalScope (not in default DOM libs). */
+type ExcelWorkerScope = {
+  onmessage: ((ev: MessageEvent<XlsxWorkerRequest>) => void) | null;
+  postMessage: (message: unknown) => void;
+};
+
+const ctx = self as unknown as ExcelWorkerScope;
 
 ctx.onmessage = (ev: MessageEvent<XlsxWorkerRequest>) => {
   const msg = ev.data;

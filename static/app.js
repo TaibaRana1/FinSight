@@ -266,18 +266,19 @@ function renderIssues(data) {
 
 function renderAudit(injectedErrors) {
   if (!injectedErrors || injectedErrors.length === 0) {
-    auditList.innerHTML = `<p class="no-flags">No controlled errors were injected this run (live LLM mode).</p>`;
+    auditList.innerHTML = `<p class="no-flags">No demo injection metadata was returned for this run.</p>`;
     return;
   }
   auditList.innerHTML = injectedErrors.map((e) => `
-    <div class="audit-item"><b>${escapeHtml(e.type)}</b><br>${escapeHtml(JSON.stringify(e))}</div>
+    <div class="audit-item"><b>${escapeHtml(e.error_type || e.type || "injection")}</b><br>${escapeHtml(e.description || JSON.stringify(e))}</div>
   `).join("");
 }
 
 function reliabilityLabel(score) {
-  if (score < 50) return "Low reliability — multiple material issues";
-  if (score < 80) return "Moderate reliability — review flagged claims";
-  return "High reliability — few material issues";
+  const formula = "POC weighted deduction (not Mid-2 claim support %)";
+  if (score < 50) return `Low reliability — multiple material issues · ${formula}`;
+  if (score < 80) return `Moderate reliability — review flagged claims · ${formula}`;
+  return `High reliability — few material issues · ${formula}`;
 }
 
 function renderScore(score) {
@@ -329,8 +330,11 @@ function renderResult(data) {
 
   document.getElementById("result-company").textContent = `${company.name} (${company.ticker})`;
   document.getElementById("result-meta").textContent =
-    `${company.sector || "Sample"} · Latest filing ${data.latest_period} · hardcoded sample data`;
-  modeBadge.textContent = data.generation_mode === "llm" ? "Live LLM report" : "Template report · demo mode";
+    `${company.sector || "Sample"} · Latest filing ${data.latest_period} · fictional sample data · deliberate ~8% revenue inflation in template report`;
+  modeBadge.textContent =
+    data.generation_mode === "llm"
+      ? "LLM report"
+      : "Template report · controlled revenue demo";
 
   document.getElementById("kpi-trust").textContent = Math.round(score.score);
   document.getElementById("kpi-verified").textContent =

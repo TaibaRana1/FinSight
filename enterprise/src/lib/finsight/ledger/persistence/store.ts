@@ -157,9 +157,10 @@ export async function persistLedgerUpload(
       rowCount: transactions.length + (input.rejectedCount ?? 0),
       validCount: transactions.length,
       rejectedCount: input.rejectedCount ?? 0,
-      ciphertext: blob.ciphertext,
-      iv: blob.iv,
-      authTag: blob.authTag,
+      // Prisma Bytes expects Uint8Array; Buffer is runtime-compatible but TS-narrowed separately.
+      ciphertext: new Uint8Array(blob.ciphertext),
+      iv: new Uint8Array(blob.iv),
+      authTag: new Uint8Array(blob.authTag),
     },
   });
 
@@ -240,9 +241,9 @@ export async function deleteLedgerUpload(
       where: { id: row.id },
       data: {
         deletedAt: new Date(),
-        ciphertext: empty.ciphertext,
-        iv: empty.iv,
-        authTag: empty.authTag,
+        ciphertext: new Uint8Array(empty.ciphertext),
+        iv: new Uint8Array(empty.iv),
+        authTag: new Uint8Array(empty.authTag),
         validCount: 0,
       },
     });
@@ -253,9 +254,9 @@ export async function deleteLedgerUpload(
   await db.ledgerUpload.update({
     where: { id: row.id },
     data: {
-      ciphertext: empty.ciphertext,
-      iv: empty.iv,
-      authTag: empty.authTag,
+      ciphertext: new Uint8Array(empty.ciphertext),
+      iv: new Uint8Array(empty.iv),
+      authTag: new Uint8Array(empty.authTag),
       validCount: 0,
     },
   });

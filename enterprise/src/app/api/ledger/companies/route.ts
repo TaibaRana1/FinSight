@@ -1,8 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import {
-  assertLedgerBootstrapAuthorized,
-  LEDGER_BOOTSTRAP_HEADER,
-} from "@/lib/finsight/ledger/persistence/bootstrapAuth";
+import { assertLedgerBootstrapAuthorized } from "@/lib/finsight/ledger/persistence/bootstrapAuth";
 import {
   createCompany,
   LedgerAccessError,
@@ -50,6 +47,3 @@ export async function POST(req: NextRequest) {
     );
   }
 }
-
-/** Document expected header for operators (no secret values). */
-export const LEDGER_COMPANY_BOOTSTRAP_HEADER = LEDGER_BOOTSTRAP_HEADER;

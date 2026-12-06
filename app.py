@@ -15,11 +15,25 @@ This process wires the pipeline end to end:
 
 Nothing here is a mockup of the pipeline — every step actually runs.
 The one deliberately simulated piece (documented in report_generator.py)
-is the controlled error injection used when no ANTHROPIC_API_KEY is set,
+is controlled ~8% revenue inflation in template report mode,
 so the verification step has something concrete to catch on every run.
+
+POC report generation is template-based (not a live LLM writer).
+Optional Mid-1 LLM / SEC ingest use process env vars (see README);
+those keys are never required for the POC path.
 """
 
 import json
+import os
+
+try:
+    from dotenv import load_dotenv
+
+    # Load root .env if present — does not override already-exported vars.
+    load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"))
+except ImportError:
+    # python-dotenv is optional; shell-exported env vars still work.
+    pass
 
 import requests
 from flask import Flask, jsonify, request, render_template

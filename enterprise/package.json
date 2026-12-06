@@ -5,9 +5,11 @@
   "scripts": {
     "dev": "next dev -p 3000 2>&1 | tee dev.log",
     "build": "next build --webpack && node scripts/copy-standalone-assets.mjs",
-    "start": "NODE_ENV=production bun .next/standalone/server.js 2>&1 | tee server.log",
+    "start": "node .next/standalone/server.js",
     "lint": "eslint .",
-    "test:ci": "npm run test:security && npm run test:smart-audit-history && npm run test:database-history && npm run test:api-mode-validation && npm run test:llm-context && npm run test:document-isolation && npm run test:risk && npm run test:dbscan-agents && npm run test:agents && npm run test:ratios-mode && npm run test:e2e-demo-ledger && npm run test:orchestrator-graph && npm run test:structured && npm run test:ledger-csv && npm run test:ledger-persistence",
+    "test:ci": "npm run test:security && npm run test:smart-audit-history && npm run test:database-history && npm run test:api-mode-validation && npm run test:llm-context && npm run test:document-isolation && npm run test:risk && npm run test:dbscan-agents && npm run test:agents && npm run test:ratios-mode && npm run test:e2e-demo-ledger && npm run test:orchestrator-graph && npm run test:structured && npm run test:ledger-csv && npm run test:ledger-xlsx && npm run test:ledger-persistence && npm run test:sys-snapshot && npm run test:history-fingerprint",
+    "test:sys-snapshot": "node scripts/check-sys-snapshot.mjs",
+    "test:history-fingerprint": "npx --yes tsx scripts/test-history-fingerprint.mjs",
     "test:agents": "npx --yes tsx scripts/test-agents.mjs",
     "test:graph": "npx --yes tsx scripts/test-graph.mjs",
     "test:ledger-graph": "npx --yes tsx scripts/test-ledger-graph.mjs",

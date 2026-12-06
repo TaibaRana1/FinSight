@@ -31,6 +31,14 @@ export interface AnalysisHistorySnapshot {
   mediumCount: number;
   lowCount: number;
   infoCount: number;
+  /**
+   * Privacy-safe reproducibility metadata (no raw amounts/docs).
+   * Optional so older history rows remain readable.
+   */
+  inputFingerprint?: string;
+  inputSource?: "planted" | "ledger_ephemeral" | "ledger_upload";
+  documentCount?: number;
+  fileName?: string;
 }
 
 export interface AnalysisHistoryRecord {
@@ -259,6 +267,10 @@ function stableSnapshotJson(snapshot: AnalysisHistorySnapshot): string {
     mediumCount: snapshot.mediumCount,
     lowCount: snapshot.lowCount,
     infoCount: snapshot.infoCount,
+    inputFingerprint: snapshot.inputFingerprint ?? "",
+    inputSource: snapshot.inputSource ?? "",
+    documentCount: snapshot.documentCount ?? 0,
+    fileName: snapshot.fileName ?? "",
   });
 }
 

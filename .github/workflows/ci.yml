@@ -85,3 +85,35 @@ jobs:
 
       - name: Run Mid-2 tests
         run: python -m pytest tests/ -q
+
+  flask-mid1-pytest:
+    name: Flask POC + Mid-1 pytest
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Flask / POC dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Install Mid-1 test dependencies
+        run: |
+          # Separate Mid-1 extras (pandas/streamlit/anthropic optional for LLM).
+          # CI does not set ANTHROPIC_API_KEY or SEC_USER_AGENT.
+          pip install -r finsight_mid1part/requirements.txt
+
+      - name: Run POC pipeline tests
+        run: python -m pytest test_pipeline.py -q
+
+      - name: Run Mid-1 tests
+        # Separate invocation avoids basename clash with root test_pipeline.py
+        run: python -m pytest finsight_mid1part/tests/ -q

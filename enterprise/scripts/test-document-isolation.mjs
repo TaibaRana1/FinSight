@@ -250,5 +250,34 @@ const results = {};
   results.agentsDemoDefault = { ok: true };
 }
 
+/* ---- Compliance evidence isolation (ledger must not cite planted DOC-*) ---- */
+{
+  const plantedDocIds = new Set(DOCS.map((d) => d.id));
+  const parse = parseLedgerCsv(CLEAN_CSV);
+  const ledger = await runAnalysis("10-K", "admin", {
+    graphSource: "ledger",
+    transactions: parse.valid,
+    docs: [],
+  });
+  const ledgerComplianceRefs = ledger.compliance.checks.flatMap((c) => c.evidenceRefs ?? []);
+  for (const ref of ledgerComplianceRefs) {
+    assert(
+      !plantedDocIds.has(ref),
+      `ledger compliance cited planted ${ref}`
+    );
+  }
+
+  const demo = await runAnalysis("10-K", "admin", { graphSource: "planted" });
+  const demoDocRefs = demo.compliance.checks
+    .flatMap((c) => c.evidenceRefs ?? [])
+    .filter((r) => plantedDocIds.has(r));
+  // Demo may cite planted DOCs only when findings carry those refs (not hardcoded).
+  assert(demoDocRefs.length >= 1, "demo compliance should surface at least one planted DOC ref from findings");
+  results.complianceEvidence = {
+    ledgerComplianceRefs,
+    demoDocRefs,
+  };
+}
+
 console.log(JSON.stringify({ ok: true, results }, null, 2));
 console.log("PASS document isolation");
