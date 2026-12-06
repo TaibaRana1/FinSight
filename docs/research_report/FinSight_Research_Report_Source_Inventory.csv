@@ -1,0 +1,38 @@
+source_type,path,role_in_report,implementation_status_note
+code,scripts/peer_anomaly/detect.py,Peer detection + Phase18 provenance fix,Fully implemented
+code,scripts/peer_anomaly/statistics.py,Z / modified-Z / IQR,Fully implemented
+code,scripts/peer_anomaly/comparability.py,Peer grouping rules,Fully implemented
+code,scripts/cross_statement/rules.py,R1-R6 cross-statement rules,Fully implemented
+code,scripts/cross_statement/engine.py,Cross-statement engine,Fully implemented
+code,scripts/phase13/historical.py,Historical YoY detector,Fully implemented
+code,scripts/phase14/basis.py,Standalone basis harmonization,Fully implemented
+code,scripts/prepare_phase6_canonical_datasets.py,Ratio derivation,Fully implemented
+code,scripts/psx_extraction/statement_extractor.py,PDF statement extraction,Fully implemented
+code,scripts/psx_extraction/value_parsing.py,Unit/value parsing incl. Unicode fix,Fully implemented
+code,scripts/run_phase13_anomaly_detection.py,Phase13 runner,Fully implemented
+code,scripts/run_phase14_peer_expansion.py,Phase14 runner,Fully implemented
+code,scripts/run_phase15_stage_b_remediation.py,Phase15 Stage B remediation,Fully implemented
+code,scripts/run_phase16_readiness_reassessment.py,Phase16 readiness,Fully implemented
+code,scripts/run_phase17_experimental_evaluation.py,Phase17 experimental overlay,Experimental
+code,scripts/run_phase17_gate_review.py,Phase17 gate review,Experimental
+code,scripts/run_phase18_evidence_lineage.py,Phase18 evidence lineage,Fully implemented
+code,scripts/run_phase19_research_evaluation.py,Phase19 research evaluation,Fully implemented
+code,enterprise/src/app/page.tsx,Enterprise Next.js forensic console,Fully implemented (separate product track)
+code,app.py,Flask Mid-1/Mid-2 bridge UI,Partially implemented / optional demo
+code,FinSight Final iteration/,Mid-2 SYS claim verification pipeline,Fully implemented (SYS demo track)
+data,data/raw/,Annual report PDFs (gitignored large binaries),Collected locally; 127 PDFs counted
+data,data/metadata/companies.csv,Collection metadata companies,Partial vs research universe
+data,data/metadata/reports.csv,Report download metadata,103 report rows
+data,data/processed/expanded/financial_observations.csv,Pre-Stage-B expanded observations,Frozen input (8136 rows per manifest)
+data,data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv,Authoritative Stage B observations,8154 rows
+data,data/processed/phase12b_reconciliation/canonical_capability_readiness.csv,Canonical detector eligibility,34 companies
+data,data/processed/phase13/unified_findings.csv,Phase13 unified findings,313 findings
+data,data/processed/phase13/finding_evidence.csv,Phase13 evidence rows,717 rows
+data,data/processed/phase14/peer_anomaly_results.csv,Phase14 peer results,177 anomalies of 659 scored
+data,data/processed/phase17_experimental_evaluation/new_findings.csv,Phase17 experimental findings,52 findings
+data,data/processed/phase18_evidence_lineage/,Phase18 lineage remediation,15 recovered; 52/52 overlay
+data,data/processed/phase19_research_evaluation/,Phase19 evaluation artefacts,Quality audits + experiments
+doc,README.md,Repository layout and demo ports,Supporting
+doc,DEPLOYMENT.md,Deployment notes,Supporting
+doc,PSX_DATA_COLLECTION.md,Collection notes,Supporting
+doc,DATASET_AUDIT.md,Dataset audit notes,Supporting

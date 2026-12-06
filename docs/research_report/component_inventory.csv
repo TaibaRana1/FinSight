@@ -1,0 +1,19 @@
+Component,File_path,Implementation_details,Status,Evidence
+Peer anomaly detection,scripts/peer_anomaly/,Z/mod-Z/IQR LOO peer scoring,Fully implemented,phase13/14/17 results + tests
+Cross-statement rules R1-R6,scripts/cross_statement/,Growth/identity/proxy rules,Fully implemented,phase13/17 results
+Historical YoY detection,scripts/phase13/historical.py,Pooled YoY robust stats,Fully implemented,phase13/17 results
+Basis harmonization,scripts/phase14/basis.py,separate|unconsol→standalone,Fully implemented,phase14/18
+Evidence lineage remediation,scripts/phase18/,reporting_basis_original lookup,Fully implemented,phase18 artefacts
+Research evaluation,scripts/phase19/,Independent quality audit,Fully implemented,phase19 artefacts
+PSX PDF extraction,scripts/psx_extraction/,Statement page find + extract,Fully implemented,observations CSVs
+Ratio derivation,scripts/prepare_phase6_canonical_datasets.py,8 primary ratios,Fully implemented,financial_ratios.csv
+Stage B remediation,scripts/run_phase15_stage_b_remediation.py,Unit fix + LUCK quarantine,Fully implemented,777 corrections
+Enterprise UI,enterprise/,Next.js forensic/ledger console,Fully implemented,Separate from PSX research detectors
+Enterprise analyze API,enterprise/src/app/api/analyze/route.ts,Transaction/ledger analysis,Fully implemented,Not wired to Phase13-19 CSVs
+Flask Mid UI,"app.py, templates/",Mid-1/Mid-2 bridge,Partially implemented,Optional localhost demo
+Mid-2 SYS pipeline,FinSight Final iteration/,Claim verification for SYS,Fully implemented,Demo track; not PSX multi-company CCAI
+LLM Mid-1 writer,finsight_mid1part/,Optional Anthropic,Partially implemented,Requires API key; optional
+PSX research UI for findings,(none found),Browse Phase13-19 findings,Planned/not implemented,No dedicated UI over research CSVs
+Fraud ground-truth labels,(none),Labeled fraud cases,Planned/not implemented,Phase19 explicitly forbids inventing
+PPE roll-forward R5,scripts/cross_statement/rules.py evaluate_r5,Full PPE reconciliation,Partially implemented,Proxy only
+Visual PDF page verification,phases 18-19,Human OCR visual check,Planned/not implemented,Observation-record match only

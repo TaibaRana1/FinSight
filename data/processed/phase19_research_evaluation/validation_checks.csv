@@ -1,0 +1,13 @@
+check_id,check_name,status,detail
+P19_01,artefact_peer_quality_nonempty,pass,n=347
+P19_02,artefact_cross_quality_nonempty,pass,n=109
+P19_03,artefact_hist_quality_nonempty,pass,n=86
+P19_04,peer_quality_covers_p13_p14_p17,pass,rows=347 expected=347
+P19_05,relationships_preserve_findings,pass,pairs=897
+P19_06,experiments_recorded,pass,n=15
+P19_07,phase17_evidence_complete_after_overlay,pass,complete=52/52
+P19_08,no_fabricated_precision_recall_in_experiments,pass,no fabricated precision/recall/F1 claims in experiment interpretations
+P19_09,frozen_phases_unchanged,pass,sha256 identical for Phase 13–18 watched paths
+P19_10,sys_reference_untouched_by_phase19,pass,Phase 19 does not read/write FinSight Final iteration/data/reference/SYS_independent_reference.json
+P19_11,architecture_audit_written,pass,architecture audit present
+P19_12,all_required_artefacts_present,pass,missing=[]
