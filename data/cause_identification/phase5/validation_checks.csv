@@ -1,0 +1,14 @@
+check_id,check_name,status,detail
+V01,priority_count_72,PASS,priority anomalies assembled from=72 expected=72
+V02,one_explanation_per_priority,PASS,explanations=72 priority=72
+V03,stable_unique_explanation_ids,PASS,unique=72 total=72
+V04,phase2_classifications_unchanged,PASS,mismatches=0
+V05,claims_have_evidence_refs,PASS,missing_or_invalid_ref_claims=0
+V06,partial_not_promoted_to_math,PASS,bad=0
+V07,math_requires_direct_phase3,PASS,bad=0
+V08,no_confidence_percentages,PASS,scanned explanation fields
+V09,no_forbidden_causal_language,PASS,hits=0
+V10,no_cross_company_contamination,PASS,contam=0
+V11,reporting_basis_matches_approved_track,PASS,bad=0
+V12,partial_contributions_flagged,PASS,unflagged_partial=0
+V13,no_duplicate_evidence_rows,PASS,rows=457 unique=457

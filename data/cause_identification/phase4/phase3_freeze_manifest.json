@@ -1,0 +1,38 @@
+{
+  "phase": "cause_identification_phase3_freeze",
+  "note": "Immutable Phase 3 baseline. Cause Identification Phase 4 must only READ these artifacts. Distinct from CCAI Phase 4.",
+  "phase3_dir": "C:\\Users\\hp\\Music\\FinSight-Fraud-Detection-System\\FinSight\\data\\cause_identification\\phase3",
+  "summary_expected": {
+    "generated_at_utc": "2026-12-06T18:10:49.996012+00:00",
+    "companies_processed": 8,
+    "phase2_priority_considered": 72,
+    "identities_registered": 5,
+    "contribution_classification_counts": {
+      "ASSOCIATIVE_ONLY": 52,
+      "PARTIAL_MATHEMATICAL": 8,
+      "NOT_SUPPORTED": 9,
+      "INSUFFICIENT_DATA": 1,
+      "DIRECT_MATHEMATICAL": 2
+    },
+    "component_rows": 20,
+    "reconciliation_counts": {
+      "RECONCILED": 2,
+      "NOT_RECONCILED": 8,
+      "OTHER": 10
+    },
+    "direct_mathematical_analyses": 2,
+    "partial_mathematical_analyses": 8,
+    "associative_only_analyses": 52,
+    "unsupported_analyses": 9,
+    "insufficient_data_analyses": 1
+  },
+  "sha256": {
+    "summary.json": "9767788734be9381e4caf2c7027bb8655f9be08193ee1cc800353b89a395bf76",
+    "contribution_analyses.json": "8e570f5defcd27db652a6da2cd7948673b04017c2562f3fdbfa39bb35c87650c",
+    "component_contributions.json": "aea1ee1867afc0fe6c0b17ba97858eeff160055c29e28fef720d86d6d4d72385",
+    "component_contributions.csv": "f817b02bb25be1d68dc7ac4fb2cf2e17fc105f8e6c9d2fb13de7f9a7ed9e7f82",
+    "accounting_identity_registry.json": "26e2fcb7e29cd8fcf6750870012cd8f371b6bc6a778a9712f046591ece135374",
+    "phase3_full_results.json": "0c0631a2182e90ba88fcfc03b8027f348dd628cd004173d4d9160e9c0b65b1fb",
+    "phase2_freeze_manifest.json": "985393c647411ad56fbb8fea16139c1d6ad0ffba858c15c5acfe540cae715e43"
+  }
+}

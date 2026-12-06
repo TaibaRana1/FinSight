@@ -1,0 +1,102 @@
+{
+  "registry_version": "phase4_relationship_registry_v1",
+  "note": "Cross-statement relationships are not complete cash-flow reconciliations. Correlation/co-movement is never presented as proven causation.",
+  "relationships": [
+    {
+      "relationship_id": "REL_AR_OCF_V1",
+      "name": "Trade receivables and operating cash flow",
+      "metric_a": "trade_receivables",
+      "metric_b": "operating_cash_flow",
+      "family": "wc_cash",
+      "expected_pattern": "Receivables increase with OCF decrease (or reverse)",
+      "support_mode": "inverse_wc",
+      "acceptable_interpretation": "Trade receivables increased while operating cash flow declined. This pattern is consistent with possible collection pressure.",
+      "forbidden_interpretation": "Customers failed to pay their bills, causing the cash-flow decline.",
+      "notes": "Not a complete cash-flow reconciliation; no DIRECT_MATHEMATICAL claim."
+    },
+    {
+      "relationship_id": "REL_INV_OCF_V1",
+      "name": "Inventory and operating cash flow",
+      "metric_a": "inventory",
+      "metric_b": "operating_cash_flow",
+      "family": "wc_cash",
+      "expected_pattern": "Inventory increase with OCF decrease (or reverse)",
+      "support_mode": "inverse_wc",
+      "acceptable_interpretation": "Inventory increased while operating cash flow declined. This pattern is consistent with possible working-capital pressure.",
+      "forbidden_interpretation": "Inventory accumulation proves unsold stock caused the OCF decline.",
+      "notes": ""
+    },
+    {
+      "relationship_id": "REL_REV_AR_V1",
+      "name": "Revenue and trade receivables",
+      "metric_a": "revenue",
+      "metric_b": "trade_receivables",
+      "family": "revenue_ar",
+      "expected_pattern": "Receivables growth exceeds revenue growth when both increase",
+      "support_mode": "relative_growth",
+      "acceptable_interpretation": "Receivables grew faster than revenue. This may indicate collection lag relative to sales, but does not prove delayed customer payments.",
+      "forbidden_interpretation": "Customers delayed payments.",
+      "notes": ""
+    },
+    {
+      "relationship_id": "REL_STB_FINANCE_V1",
+      "name": "Short-term borrowings and finance costs",
+      "metric_a": "short_term_borrowings",
+      "metric_b": "finance_cost",
+      "family": "debt_finance",
+      "expected_pattern": "Borrowings and finance-cost burden move together",
+      "support_mode": "debt_finance",
+      "acceptable_interpretation": "Finance costs increased alongside short-term borrowings. The movements are directionally consistent with increased financing pressure.",
+      "forbidden_interpretation": "Short-term borrowing definitively caused higher finance costs.",
+      "notes": "No effective interest rate without average debt balances."
+    },
+    {
+      "relationship_id": "REL_LTB_FINANCE_V1",
+      "name": "Long-term borrowings and finance costs",
+      "metric_a": "long_term_borrowings",
+      "metric_b": "finance_cost",
+      "family": "debt_finance",
+      "expected_pattern": "Borrowings and finance-cost burden move together",
+      "support_mode": "debt_finance",
+      "acceptable_interpretation": "Finance costs moved alongside long-term borrowings in a directionally consistent way.",
+      "forbidden_interpretation": "Long-term debt definitively caused the finance-cost change.",
+      "notes": ""
+    },
+    {
+      "relationship_id": "REL_CA_CL_V1",
+      "name": "Current assets and current liabilities",
+      "metric_a": "current_assets",
+      "metric_b": "current_liabilities",
+      "family": "liquidity",
+      "expected_pattern": "Joint short-term position movement",
+      "support_mode": "joint_liquidity",
+      "acceptable_interpretation": "Current assets and current liabilities moved in a way that may affect short-term financial position; available totals alone do not establish liquidity problems.",
+      "forbidden_interpretation": "The company has a liquidity crisis.",
+      "notes": ""
+    },
+    {
+      "relationship_id": "REL_OP_OCF_V1",
+      "name": "Operating profit and operating cash flow",
+      "metric_a": "operating_profit",
+      "metric_b": "operating_cash_flow",
+      "family": "profit_cash",
+      "expected_pattern": "Directional divergence between profit and OCF",
+      "support_mode": "divergence",
+      "acceptable_interpretation": "Operating profit and operating cash flow moved in opposite directions. Divergence alone does not establish earnings manipulation.",
+      "forbidden_interpretation": "The company manipulated earnings.",
+      "notes": ""
+    },
+    {
+      "relationship_id": "REL_PAT_OCF_V1",
+      "name": "Profit after tax and operating cash flow",
+      "metric_a": "profit_after_tax",
+      "metric_b": "operating_cash_flow",
+      "family": "profit_cash",
+      "expected_pattern": "Directional divergence between PAT and OCF",
+      "support_mode": "divergence",
+      "acceptable_interpretation": "Profit after tax and operating cash flow diverged directionally. This is a relationship signal, not proof of fraud.",
+      "forbidden_interpretation": "Accounting fraud is proven by profit–cash divergence.",
+      "notes": ""
+    }
+  ]
+}
