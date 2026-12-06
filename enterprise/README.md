@@ -57,7 +57,7 @@ npm run start
 
 ---
 
-## 2. What is implemented (honest)
+## 2. What is implemented 
 
 | Feature | Status | Notes |
 | --- | --- | --- |
