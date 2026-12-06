@@ -1,0 +1,838 @@
+{
+  "schema": "phase14_observation_linkage_v1",
+  "source_file": "data/processed/phase14/peer_anomaly_results.csv",
+  "generator": "scripts/ccai/phase14_evidence_report.py",
+  "immutable_note": "Frozen Phase 14 CSV was not modified. CCAI evidence_available for Phase 14 equals non-empty source_observation_ids.",
+  "conclusion": "EXPECTED historical limitation \u2014 not a Phase 4 pipeline defect. All standalone anomaly rows lack source_observation_ids and PDF path fields; consolidated anomaly rows include them. Phase 18 remediated Phase 17 lineage and did not rewrite Phase 14 CSVs.",
+  "totals": {
+    "phase14_anomaly_findings": 177,
+    "observation_ids_linked": 56,
+    "observation_ids_absent": 121,
+    "service_evidence_available_true": 56
+  },
+  "by_reporting_basis": {
+    "consolidated|linked": 56,
+    "standalone|absent": 121
+  },
+  "by_peer_track": {
+    "extended_n3_strict|absent": 7,
+    "extended_n3_strict|linked": 3,
+    "primary_n4|absent": 114,
+    "primary_n4|linked": 53
+  },
+  "findings_with_observation_ids": [
+    {
+      "finding_id": "ANOM_00224_EFERT_2024_consolidated_asset_turnover",
+      "company_id": "EFERT",
+      "reporting_basis": "consolidated",
+      "peer_track": "extended_n3_strict",
+      "financial_year": "2024",
+      "financial_metric": "asset_turnover",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00227_EFERT_2024_consolidated_gross_profit_margin",
+      "company_id": "EFERT",
+      "reporting_basis": "consolidated",
+      "peer_track": "extended_n3_strict",
+      "financial_year": "2024",
+      "financial_metric": "gross_profit_margin",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00232_FFC_2024_consolidated_net_profit_margin",
+      "company_id": "FFC",
+      "reporting_basis": "consolidated",
+      "peer_track": "extended_n3_strict",
+      "financial_year": "2024",
+      "financial_metric": "net_profit_margin",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00249_NCL_2021_consolidated_asset_turnover",
+      "company_id": "NCL",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2021",
+      "financial_metric": "asset_turnover",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00254_NML_2021_consolidated_current_ratio",
+      "company_id": "NML",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2021",
+      "financial_metric": "current_ratio",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00257_NCL_2021_consolidated_debt_to_equity",
+      "company_id": "NCL",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2021",
+      "financial_metric": "debt_to_equity",
+      "observation_id_count": 4,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00258_NML_2021_consolidated_debt_to_equity",
+      "company_id": "NML",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2021",
+      "financial_metric": "debt_to_equity",
+      "observation_id_count": 4,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00260_KTML_2021_consolidated_gross_profit_margin",
+      "company_id": "KTML",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2021",
+      "financial_metric": "gross_profit_margin",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00261_NCL_2021_consolidated_gross_profit_margin",
+      "company_id": "NCL",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2021",
+      "financial_metric": "gross_profit_margin",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00264_KTML_2021_consolidated_net_profit_margin",
+      "company_id": "KTML",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2021",
+      "financial_metric": "net_profit_margin",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00271_SFL_2021_consolidated_operating_cash_flow_to_net_profit",
+      "company_id": "SFL",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2021",
+      "financial_metric": "operating_cash_flow_to_net_profit",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00272_KTML_2021_consolidated_operating_profit_margin",
+      "company_id": "KTML",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2021",
+      "financial_metric": "operating_profit_margin",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00276_KTML_2021_consolidated_quick_ratio",
+      "company_id": "KTML",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2021",
+      "financial_metric": "quick_ratio",
+      "observation_id_count": 3,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00278_NML_2021_consolidated_quick_ratio",
+      "company_id": "NML",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2021",
+      "financial_metric": "quick_ratio",
+      "observation_id_count": 3,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00326_KTML_2022_consolidated_asset_turnover",
+      "company_id": "KTML",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2022",
+      "financial_metric": "asset_turnover",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00330_KTML_2022_consolidated_current_ratio",
+      "company_id": "KTML",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2022",
+      "financial_metric": "current_ratio",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00334_KTML_2022_consolidated_debt_to_equity",
+      "company_id": "KTML",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2022",
+      "financial_metric": "debt_to_equity",
+      "observation_id_count": 4,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00335_NCL_2022_consolidated_debt_to_equity",
+      "company_id": "NCL",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2022",
+      "financial_metric": "debt_to_equity",
+      "observation_id_count": 4,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00338_KTML_2022_consolidated_gross_profit_margin",
+      "company_id": "KTML",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2022",
+      "financial_metric": "gross_profit_margin",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00342_KTML_2022_consolidated_net_profit_margin",
+      "company_id": "KTML",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2022",
+      "financial_metric": "net_profit_margin",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00348_NML_2022_consolidated_operating_cash_flow_to_net_profit",
+      "company_id": "NML",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2022",
+      "financial_metric": "operating_cash_flow_to_net_profit",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00350_KTML_2022_consolidated_operating_profit_margin",
+      "company_id": "KTML",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2022",
+      "financial_metric": "operating_profit_margin",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00352_NML_2022_consolidated_operating_profit_margin",
+      "company_id": "NML",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2022",
+      "financial_metric": "operating_profit_margin",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00355_NCL_2022_consolidated_quick_ratio",
+      "company_id": "NCL",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2022",
+      "financial_metric": "quick_ratio",
+      "observation_id_count": 3,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00356_NML_2022_consolidated_quick_ratio",
+      "company_id": "NML",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2022",
+      "financial_metric": "quick_ratio",
+      "observation_id_count": 3,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00405_GATM_2023_consolidated_asset_turnover",
+      "company_id": "GATM",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2023",
+      "financial_metric": "asset_turnover",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00407_NCL_2023_consolidated_asset_turnover",
+      "company_id": "NCL",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2023",
+      "financial_metric": "asset_turnover",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00414_SFL_2023_consolidated_current_ratio",
+      "company_id": "SFL",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2023",
+      "financial_metric": "current_ratio",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00415_GATM_2023_consolidated_debt_to_equity",
+      "company_id": "GATM",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2023",
+      "financial_metric": "debt_to_equity",
+      "observation_id_count": 3,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00417_NCL_2023_consolidated_debt_to_equity",
+      "company_id": "NCL",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2023",
+      "financial_metric": "debt_to_equity",
+      "observation_id_count": 4,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00422_NCL_2023_consolidated_gross_profit_margin",
+      "company_id": "NCL",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2023",
+      "financial_metric": "gross_profit_margin",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00427_NCL_2023_consolidated_net_profit_margin",
+      "company_id": "NCL",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2023",
+      "financial_metric": "net_profit_margin",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00430_KTML_2023_consolidated_operating_cash_flow_to_net_profit",
+      "company_id": "KTML",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2023",
+      "financial_metric": "operating_cash_flow_to_net_profit",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00431_NCL_2023_consolidated_operating_cash_flow_to_net_profit",
+      "company_id": "NCL",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2023",
+      "financial_metric": "operating_cash_flow_to_net_profit",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00435_KTML_2023_consolidated_operating_profit_margin",
+      "company_id": "KTML",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2023",
+      "financial_metric": "operating_profit_margin",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00492_NCL_2024_consolidated_asset_turnover",
+      "company_id": "NCL",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2024",
+      "financial_metric": "asset_turnover",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00493_NML_2024_consolidated_asset_turnover",
+      "company_id": "NML",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2024",
+      "financial_metric": "asset_turnover",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00496_NCL_2024_consolidated_current_ratio",
+      "company_id": "NCL",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2024",
+      "financial_metric": "current_ratio",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00498_SFL_2024_consolidated_current_ratio",
+      "company_id": "SFL",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2024",
+      "financial_metric": "current_ratio",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00500_NCL_2024_consolidated_debt_to_equity",
+      "company_id": "NCL",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2024",
+      "financial_metric": "debt_to_equity",
+      "observation_id_count": 4,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00503_KTML_2024_consolidated_gross_profit_margin",
+      "company_id": "KTML",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2024",
+      "financial_metric": "gross_profit_margin",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00505_NML_2024_consolidated_gross_profit_margin",
+      "company_id": "NML",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2024",
+      "financial_metric": "gross_profit_margin",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00507_KTML_2024_consolidated_net_profit_margin",
+      "company_id": "KTML",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2024",
+      "financial_metric": "net_profit_margin",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00512_NCL_2024_consolidated_operating_cash_flow_to_net_profit",
+      "company_id": "NCL",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2024",
+      "financial_metric": "operating_cash_flow_to_net_profit",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00515_KTML_2024_consolidated_operating_profit_margin",
+      "company_id": "KTML",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2024",
+      "financial_metric": "operating_profit_margin",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00520_NCL_2024_consolidated_quick_ratio",
+      "company_id": "NCL",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2024",
+      "financial_metric": "quick_ratio",
+      "observation_id_count": 3,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00570_NCL_2025_consolidated_asset_turnover",
+      "company_id": "NCL",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2025",
+      "financial_metric": "asset_turnover",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00572_SFL_2025_consolidated_asset_turnover",
+      "company_id": "SFL",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2025",
+      "financial_metric": "asset_turnover",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00573_GATM_2025_consolidated_current_ratio",
+      "company_id": "GATM",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2025",
+      "financial_metric": "current_ratio",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00579_NCL_2025_consolidated_debt_to_equity",
+      "company_id": "NCL",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2025",
+      "financial_metric": "debt_to_equity",
+      "observation_id_count": 4,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00583_KTML_2025_consolidated_gross_profit_margin",
+      "company_id": "KTML",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2025",
+      "financial_metric": "gross_profit_margin",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00588_KTML_2025_consolidated_net_profit_margin",
+      "company_id": "KTML",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2025",
+      "financial_metric": "net_profit_margin",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00591_SFL_2025_consolidated_net_profit_margin",
+      "company_id": "SFL",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2025",
+      "financial_metric": "net_profit_margin",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00593_NCL_2025_consolidated_operating_cash_flow_to_net_profit",
+      "company_id": "NCL",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2025",
+      "financial_metric": "operating_cash_flow_to_net_profit",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00597_KTML_2025_consolidated_operating_profit_margin",
+      "company_id": "KTML",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2025",
+      "financial_metric": "operating_profit_margin",
+      "observation_id_count": 2,
+      "has_pdf_path_field": true
+    },
+    {
+      "finding_id": "ANOM_00602_KTML_2025_consolidated_quick_ratio",
+      "company_id": "KTML",
+      "reporting_basis": "consolidated",
+      "peer_track": "primary_n4",
+      "financial_year": "2025",
+      "financial_metric": "quick_ratio",
+      "observation_id_count": 3,
+      "has_pdf_path_field": true
+    }
+  ],
+  "findings_without_observation_ids_sample": [
+    {
+      "finding_id": "ANOM_00001_DGKC_2021_standalone_asset_turnover",
+      "company_id": "DGKC",
+      "reporting_basis": "standalone",
+      "peer_track": "primary_n4",
+      "financial_year": "2021",
+      "financial_metric": "asset_turnover",
+      "observation_id_count": 0,
+      "has_pdf_path_field": false
+    },
+    {
+      "finding_id": "ANOM_00006_FCCL_2021_standalone_current_ratio",
+      "company_id": "FCCL",
+      "reporting_basis": "standalone",
+      "peer_track": "primary_n4",
+      "financial_year": "2021",
+      "financial_metric": "current_ratio",
+      "observation_id_count": 0,
+      "has_pdf_path_field": false
+    },
+    {
+      "finding_id": "ANOM_00009_BWCL_2021_standalone_debt_to_equity",
+      "company_id": "BWCL",
+      "reporting_basis": "standalone",
+      "peer_track": "primary_n4",
+      "financial_year": "2021",
+      "financial_metric": "debt_to_equity",
+      "observation_id_count": 0,
+      "has_pdf_path_field": false
+    },
+    {
+      "finding_id": "ANOM_00013_DGKC_2021_standalone_gross_profit_margin",
+      "company_id": "DGKC",
+      "reporting_basis": "standalone",
+      "peer_track": "primary_n4",
+      "financial_year": "2021",
+      "financial_metric": "gross_profit_margin",
+      "observation_id_count": 0,
+      "has_pdf_path_field": false
+    },
+    {
+      "finding_id": "ANOM_00016_MLCF_2021_standalone_gross_profit_margin",
+      "company_id": "MLCF",
+      "reporting_basis": "standalone",
+      "peer_track": "primary_n4",
+      "financial_year": "2021",
+      "financial_metric": "gross_profit_margin",
+      "observation_id_count": 0,
+      "has_pdf_path_field": false
+    },
+    {
+      "finding_id": "ANOM_00017_BWCL_2021_standalone_net_profit_margin",
+      "company_id": "BWCL",
+      "reporting_basis": "standalone",
+      "peer_track": "extended_n3_strict",
+      "financial_year": "2021",
+      "financial_metric": "net_profit_margin",
+      "observation_id_count": 0,
+      "has_pdf_path_field": false
+    },
+    {
+      "finding_id": "ANOM_00022_MLCF_2021_standalone_operating_cash_flow_to_net_profit",
+      "company_id": "MLCF",
+      "reporting_basis": "standalone",
+      "peer_track": "extended_n3_strict",
+      "financial_year": "2021",
+      "financial_metric": "operating_cash_flow_to_net_profit",
+      "observation_id_count": 0,
+      "has_pdf_path_field": false
+    },
+    {
+      "finding_id": "ANOM_00024_FCCL_2021_standalone_quick_ratio",
+      "company_id": "FCCL",
+      "reporting_basis": "standalone",
+      "peer_track": "primary_n4",
+      "financial_year": "2021",
+      "financial_metric": "quick_ratio",
+      "observation_id_count": 0,
+      "has_pdf_path_field": false
+    },
+    {
+      "finding_id": "ANOM_00030_KOHC_2022_standalone_asset_turnover",
+      "company_id": "KOHC",
+      "reporting_basis": "standalone",
+      "peer_track": "primary_n4",
+      "financial_year": "2022",
+      "financial_metric": "asset_turnover",
+      "observation_id_count": 0,
+      "has_pdf_path_field": false
+    },
+    {
+      "finding_id": "ANOM_00037_KOHC_2022_standalone_current_ratio",
+      "company_id": "KOHC",
+      "reporting_basis": "standalone",
+      "peer_track": "primary_n4",
+      "financial_year": "2022",
+      "financial_metric": "current_ratio",
+      "observation_id_count": 0,
+      "has_pdf_path_field": false
+    },
+    {
+      "finding_id": "ANOM_00043_KOHC_2022_standalone_debt_to_equity",
+      "company_id": "KOHC",
+      "reporting_basis": "standalone",
+      "peer_track": "primary_n4",
+      "financial_year": "2022",
+      "financial_metric": "debt_to_equity",
+      "observation_id_count": 0,
+      "has_pdf_path_field": false
+    },
+    {
+      "finding_id": "ANOM_00044_PIOC_2022_standalone_debt_to_equity",
+      "company_id": "PIOC",
+      "reporting_basis": "standalone",
+      "peer_track": "primary_n4",
+      "financial_year": "2022",
+      "financial_metric": "debt_to_equity",
+      "observation_id_count": 0,
+      "has_pdf_path_field": false
+    },
+    {
+      "finding_id": "ANOM_00051_POWER_2022_standalone_gross_profit_margin",
+      "company_id": "POWER",
+      "reporting_basis": "standalone",
+      "peer_track": "primary_n4",
+      "financial_year": "2022",
+      "financial_metric": "gross_profit_margin",
+      "observation_id_count": 0,
+      "has_pdf_path_field": false
+    },
+    {
+      "finding_id": "ANOM_00058_POWER_2022_standalone_net_profit_margin",
+      "company_id": "POWER",
+      "reporting_basis": "standalone",
+      "peer_track": "primary_n4",
+      "financial_year": "2022",
+      "financial_metric": "net_profit_margin",
+      "observation_id_count": 0,
+      "has_pdf_path_field": false
+    },
+    {
+      "finding_id": "ANOM_00060_KOHC_2022_standalone_operating_cash_flow_to_net_profit",
+      "company_id": "KOHC",
+      "reporting_basis": "standalone",
+      "peer_track": "primary_n4",
+      "financial_year": "2022",
+      "financial_metric": "operating_cash_flow_to_net_profit",
+      "observation_id_count": 0,
+      "has_pdf_path_field": false
+    },
+    {
+      "finding_id": "ANOM_00061_MLCF_2022_standalone_operating_cash_flow_to_net_profit",
+      "company_id": "MLCF",
+      "reporting_basis": "standalone",
+      "peer_track": "primary_n4",
+      "financial_year": "2022",
+      "financial_metric": "operating_cash_flow_to_net_profit",
+      "observation_id_count": 0,
+      "has_pdf_path_field": false
+    },
+    {
+      "finding_id": "ANOM_00065_KOHC_2022_standalone_operating_profit_margin",
+      "company_id": "KOHC",
+      "reporting_basis": "standalone",
+      "peer_track": "primary_n4",
+      "financial_year": "2022",
+      "financial_metric": "operating_profit_margin",
+      "observation_id_count": 0,
+      "has_pdf_path_field": false
+    },
+    {
+      "finding_id": "ANOM_00068_POWER_2022_standalone_operating_profit_margin",
+      "company_id": "POWER",
+      "reporting_basis": "standalone",
+      "peer_track": "primary_n4",
+      "financial_year": "2022",
+      "financial_metric": "operating_profit_margin",
+      "observation_id_count": 0,
+      "has_pdf_path_field": false
+    },
+    {
+      "finding_id": "ANOM_00072_KOHC_2022_standalone_quick_ratio",
+      "company_id": "KOHC",
+      "reporting_basis": "standalone",
+      "peer_track": "primary_n4",
+      "financial_year": "2022",
+      "financial_metric": "quick_ratio",
+      "observation_id_count": 0,
+      "has_pdf_path_field": false
+    },
+    {
+      "finding_id": "ANOM_00078_CHCC_2023_standalone_asset_turnover",
+      "company_id": "CHCC",
+      "reporting_basis": "standalone",
+      "peer_track": "primary_n4",
+      "financial_year": "2023",
+      "financial_metric": "asset_turnover",
+      "observation_id_count": 0,
+      "has_pdf_path_field": false
+    },
+    {
+      "finding_id": "ANOM_00087_KOHC_2023_standalone_current_ratio",
+      "company_id": "KOHC",
+      "reporting_basis": "standalone",
+      "peer_track": "primary_n4",
+      "financial_year": "2023",
+      "financial_metric": "current_ratio",
+      "observation_id_count": 0,
+      "has_pdf_path_field": false
+    },
+    {
+      "finding_id": "ANOM_00089_PIOC_2023_standalone_current_ratio",
+      "company_id": "PIOC",
+      "reporting_basis": "standalone",
+      "peer_track": "primary_n4",
+      "financial_year": "2023",
+      "financial_metric": "current_ratio",
+      "observation_id_count": 0,
+      "has_pdf_path_field": false
+    },
+    {
+      "finding_id": "ANOM_00090_BWCL_2023_standalone_debt_to_equity",
+      "company_id": "BWCL",
+      "reporting_basis": "standalone",
+      "peer_track": "primary_n4",
+      "financial_year": "2023",
+      "financial_metric": "debt_to_equity",
+      "observation_id_count": 0,
+      "has_pdf_path_field": false
+    },
+    {
+      "finding_id": "ANOM_00092_DGKC_2023_standalone_debt_to_equity",
+      "company_id": "DGKC",
+      "reporting_basis": "standalone",
+      "peer_track": "primary_n4",
+      "financial_year": "2023",
+      "financial_metric": "debt_to_equity",
+      "observation_id_count": 0,
+      "has_pdf_path_field": false
+    },
+    {
+      "finding_id": "ANOM_00095_PIOC_2023_standalone_debt_to_equity",
+      "company_id": "PIOC",
+      "reporting_basis": "standalone",
+      "peer_track": "primary_n4",
+      "financial_year": "2023",
+      "financial_metric": "debt_to_equity",
+      "observation_id_count": 0,
+      "has_pdf_path_field": false
+    }
+  ],
+  "findings_without_observation_ids_count": 121
+}

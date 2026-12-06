@@ -1,0 +1,43 @@
+{
+  "companies_evaluated": 8,
+  "companies_with_any_eligible_metric": 8,
+  "companies_fully_eligible_status": [
+    "FCCL",
+    "KML",
+    "KOHC",
+    "KTML",
+    "MLCF",
+    "NCL",
+    "NML",
+    "SFL"
+  ],
+  "companies_partially_eligible_status": [],
+  "supported_metrics": [
+    "revenue",
+    "cost_of_sales",
+    "gross_profit",
+    "administrative_expenses",
+    "finance_cost",
+    "operating_profit",
+    "profit_after_tax",
+    "trade_receivables",
+    "inventory",
+    "cash_and_cash_equivalents",
+    "current_assets",
+    "current_liabilities",
+    "short_term_borrowings",
+    "long_term_borrowings",
+    "operating_cash_flow"
+  ],
+  "comparable_change_records": 442,
+  "change_records_by_calculation_status": {
+    "OK": 348,
+    "OK_NEGATIVE_PRIOR": 94
+  },
+  "exclusion_reason_counts": {
+    "INCOMPATIBLE_BASIS": 364,
+    "is_missing": 2,
+    "non_current_period": 563
+  },
+  "tier_a_phase1_metric_non_current_rows_seen": 563
+}

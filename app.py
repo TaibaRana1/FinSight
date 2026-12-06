@@ -1,5 +1,5 @@
 """
-FinSight Flask bridge — Mid-1 and Mid-2 UIs.
+FinSight Flask bridge — Mid-1, Mid-2, and CCAI UIs.
 
 Run with:  python app.py
 Then open: http://127.0.0.1:5000/  (redirects to /mid2)
@@ -7,9 +7,12 @@ Then open: http://127.0.0.1:5000/  (redirects to /mid2)
   /        → redirects to /mid2 (Final Iteration landing)
   /mid1    → FYP-1 Mid Evaluation UI
   /mid2    → Final Iteration (Systems Limited) UI
+  /ccai    → Cross-Company Anomaly Intelligence research SPA
+  /api/ccai/* → CCAI read-only APIs (Phase 3)
 
 Optional Mid-1 LLM / SEC ingest use process env vars (see DEPLOYMENT.md / README);
 those keys are never required for template Mid-1 or Mid-2 bundle viewing.
+Optional FINSIGHT_ENTERPRISE_ORIGIN enables the Enterprise link on the CCAI shell.
 """
 
 import json
@@ -59,15 +62,41 @@ def index():
     return redirect("/mid2", code=302)
 
 
+def _enterprise_origin() -> str:
+    """Optional Enterprise UI origin — never hardcode localhost into templates."""
+    return os.environ.get("FINSIGHT_ENTERPRISE_ORIGIN", "").strip()
+
+
 @app.route("/mid1")
 def mid1():
-    return render_template("mid1.html")
+    return render_template("mid1.html", enterprise_origin=_enterprise_origin())
 
 
 @app.route("/mid2")
 def mid2():
     """FinSight Final iteration (Systems Limited) — separate page from Mid-1."""
-    return render_template("mid2.html")
+    return render_template("mid2.html", enterprise_origin=_enterprise_origin())
+
+
+def _ccai_page():
+    """CCAI Phase 4 SPA shell — same origin as /api/ccai (no hardcoded API host)."""
+    return render_template(
+        "ccai/app.html",
+        enterprise_origin=_enterprise_origin(),
+        api_base="",  # same-origin relative /api/ccai
+    )
+
+
+@app.route("/ccai")
+@app.route("/ccai/")
+def ccai_index():
+    return _ccai_page()
+
+
+@app.route("/ccai/<path:subpath>")
+def ccai_spa(subpath):
+    """Client-side routes under /ccai/* (companies, findings, coverage, …)."""
+    return _ccai_page()
 
 
 def _mid1_store(ticker, source):
@@ -305,4 +334,16 @@ def api_mid2_demo_error():
 
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", debug=False, use_reloader=False, port=5000)
+    # Phase 4.1 M5 — refuse silent bind over a stale listener when possible.
+    from ccai.flask_port import can_bind, port_holder_hint  # noqa: E402
+
+    _host = os.environ.get("FINSIGHT_FLASK_HOST", "127.0.0.1").strip() or "127.0.0.1"
+    _port = int(os.environ.get("FINSIGHT_FLASK_PORT", "5000"))
+    _hint = port_holder_hint(_host, _port)
+    if _hint and not can_bind(_host, _port):
+        raise SystemExit(
+            _hint
+            + f"\nExample: set FINSIGHT_FLASK_PORT=5001 then open http://{_host}:5001/ccai"
+        )
+    print(f"FinSight Flask listening on http://{_host}:{_port}/  (CCAI at /ccai)")
+    app.run(host=_host, debug=False, use_reloader=False, port=_port)

@@ -23,7 +23,10 @@
       <nav class="site-nav" aria-label="Project workspaces">
         <a class="nav-link nav-link--on-dark" href="/mid1">FYP-1 Mid Evaluation</a>
         <a class="nav-link nav-link--on-dark nav-link--active" href="/mid2">Final Iteration</a>
-        <a class="btn btn--enterprise" href="http://localhost:3000/" target="_blank" rel="noopener noreferrer">Open Enterprise</a>
+        <a class="nav-link nav-link--on-dark" href="/ccai">Cross-Company Intelligence</a>
+        {% if enterprise_origin %}
+        <a class="btn btn--enterprise" href="{{ enterprise_origin.rstrip('/') }}/" target="_blank" rel="noopener noreferrer">Open Enterprise</a>
+        {% endif %}
       </nav>
     </div>
     <p class="hero__pitch">

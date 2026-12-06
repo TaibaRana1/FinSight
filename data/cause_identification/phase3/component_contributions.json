@@ -1,0 +1,1206 @@
+{
+  "generated_at_utc": "2026-12-06T18:10:49.996012+00:00",
+  "count": 20,
+  "rows": [
+    {
+      "company_id": "FCCL",
+      "ticker": "FCCL",
+      "financial_year": 2025,
+      "previous_financial_year": 2024,
+      "reporting_basis": "separate",
+      "target_metric": "profit_after_tax",
+      "component_metric": "operating_profit",
+      "previous_component_value": 20591934000.0,
+      "current_component_value": 26228821000.0,
+      "component_absolute_change": 5636887000.0,
+      "signed_contribution": 5636887000.0,
+      "contribution_percentage": null,
+      "contribution_direction": "INCREASES_TARGET",
+      "contribution_classification": "PARTIAL_MATHEMATICAL",
+      "accounting_identity_id": "PAT_OP_FINANCE_PARTIAL_V1",
+      "reconciliation_residual": -297967000.0,
+      "reconciliation_status": "NOT_RECONCILED",
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "phase2_classification": "WATCH",
+      "phase2_anomaly": {
+        "company_id": "FCCL",
+        "financial_year": 2025,
+        "previous_financial_year": 2024,
+        "canonical_metric": "profit_after_tax",
+        "classification": "WATCH",
+        "anomaly_score": 12.394346082546619,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "FCCL_FY2024_SEPARATE_PL_profit_after_tax_CUR_2024",
+          "current_observation_id": "FCCL_FY2025_SEPARATE_PL_profit_after_tax_CUR_2025",
+          "calculation_status": "OK",
+          "eligibility_status": "PARTIALLY_ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "FCCL_FY2024_SEPARATE_PL_profit_after_tax_CUR_2024",
+            "current_observation_id": "FCCL_FY2025_SEPARATE_PL_profit_after_tax_CUR_2025",
+            "previous_source_pdf": "data/raw/psx/cement/FCCL/annual/FY2024.pdf",
+            "previous_source_page": 192,
+            "current_source_pdf": "data/raw/psx/cement/FCCL/annual/FY2025.pdf",
+            "current_source_page": 246,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "phase1_target_refs": {
+        "previous": "FCCL_FY2024_SEPARATE_PL_profit_after_tax_CUR_2024",
+        "current": "FCCL_FY2025_SEPARATE_PL_profit_after_tax_CUR_2025"
+      },
+      "phase1_component_refs": {
+        "previous": "FCCL_FY2024_SEPARATE_PL_operating_profit_CUR_2024",
+        "current": "FCCL_FY2025_SEPARATE_PL_operating_profit_CUR_2025"
+      }
+    },
+    {
+      "company_id": "FCCL",
+      "ticker": "FCCL",
+      "financial_year": 2025,
+      "previous_financial_year": 2024,
+      "reporting_basis": "separate",
+      "target_metric": "profit_after_tax",
+      "component_metric": "finance_cost",
+      "previous_component_value": -5536298000.0,
+      "current_component_value": -5772132000.0,
+      "component_absolute_change": -235834000.0,
+      "signed_contribution": -235834000.0,
+      "contribution_percentage": null,
+      "contribution_direction": "DECREASES_TARGET",
+      "contribution_classification": "PARTIAL_MATHEMATICAL",
+      "accounting_identity_id": "PAT_OP_FINANCE_PARTIAL_V1",
+      "reconciliation_residual": -297967000.0,
+      "reconciliation_status": "NOT_RECONCILED",
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "phase2_classification": "WATCH",
+      "phase2_anomaly": {
+        "company_id": "FCCL",
+        "financial_year": 2025,
+        "previous_financial_year": 2024,
+        "canonical_metric": "profit_after_tax",
+        "classification": "WATCH",
+        "anomaly_score": 12.394346082546619,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "FCCL_FY2024_SEPARATE_PL_profit_after_tax_CUR_2024",
+          "current_observation_id": "FCCL_FY2025_SEPARATE_PL_profit_after_tax_CUR_2025",
+          "calculation_status": "OK",
+          "eligibility_status": "PARTIALLY_ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "FCCL_FY2024_SEPARATE_PL_profit_after_tax_CUR_2024",
+            "current_observation_id": "FCCL_FY2025_SEPARATE_PL_profit_after_tax_CUR_2025",
+            "previous_source_pdf": "data/raw/psx/cement/FCCL/annual/FY2024.pdf",
+            "previous_source_page": 192,
+            "current_source_pdf": "data/raw/psx/cement/FCCL/annual/FY2025.pdf",
+            "current_source_page": 246,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "phase1_target_refs": {
+        "previous": "FCCL_FY2024_SEPARATE_PL_profit_after_tax_CUR_2024",
+        "current": "FCCL_FY2025_SEPARATE_PL_profit_after_tax_CUR_2025"
+      },
+      "phase1_component_refs": {
+        "previous": "FCCL_FY2024_SEPARATE_PL_finance_cost_CUR_2024",
+        "current": "FCCL_FY2025_SEPARATE_PL_finance_cost_CUR_2025"
+      }
+    },
+    {
+      "company_id": "KML",
+      "ticker": "KML",
+      "financial_year": 2024,
+      "previous_financial_year": 2023,
+      "reporting_basis": "separate",
+      "target_metric": "operating_profit",
+      "component_metric": "gross_profit",
+      "previous_component_value": 5867163690.0,
+      "current_component_value": 4245934862.0,
+      "component_absolute_change": -1621228828.0,
+      "signed_contribution": -1621228828.0,
+      "contribution_percentage": null,
+      "contribution_direction": "DECREASES_TARGET",
+      "contribution_classification": "PARTIAL_MATHEMATICAL",
+      "accounting_identity_id": "OP_GP_ADMIN_PARTIAL_V1",
+      "reconciliation_residual": 105971343.0,
+      "reconciliation_status": "NOT_RECONCILED",
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "phase2_classification": "WATCH",
+      "phase2_anomaly": {
+        "company_id": "KML",
+        "financial_year": 2024,
+        "previous_financial_year": 2023,
+        "canonical_metric": "operating_profit",
+        "classification": "WATCH",
+        "anomaly_score": 34.0578017825407,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "KML_FY2023_SEPARATE_PL_operating_profit_CUR_2023",
+          "current_observation_id": "KML_FY2024_SEPARATE_PL_operating_profit_CUR_2024",
+          "calculation_status": "OK",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "KML_FY2023_SEPARATE_PL_operating_profit_CUR_2023",
+            "current_observation_id": "KML_FY2024_SEPARATE_PL_operating_profit_CUR_2024",
+            "previous_source_pdf": "data/raw/psx/textile/KML/annual/FY2023.pdf",
+            "previous_source_page": 70,
+            "current_source_pdf": "data/raw/psx/textile/KML/annual/FY2024.pdf",
+            "current_source_page": 41,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "absolute",
+            "current_original_unit": "absolute",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "phase1_target_refs": {
+        "previous": "KML_FY2023_SEPARATE_PL_operating_profit_CUR_2023",
+        "current": "KML_FY2024_SEPARATE_PL_operating_profit_CUR_2024"
+      },
+      "phase1_component_refs": {
+        "previous": "KML_FY2023_SEPARATE_PL_gross_profit_CUR_2023",
+        "current": "KML_FY2024_SEPARATE_PL_gross_profit_CUR_2024"
+      }
+    },
+    {
+      "company_id": "KML",
+      "ticker": "KML",
+      "financial_year": 2024,
+      "previous_financial_year": 2023,
+      "reporting_basis": "separate",
+      "target_metric": "operating_profit",
+      "component_metric": "administrative_expenses",
+      "previous_component_value": -702705347.0,
+      "current_component_value": -739680550.0,
+      "component_absolute_change": -36975203.0,
+      "signed_contribution": -36975203.0,
+      "contribution_percentage": null,
+      "contribution_direction": "DECREASES_TARGET",
+      "contribution_classification": "PARTIAL_MATHEMATICAL",
+      "accounting_identity_id": "OP_GP_ADMIN_PARTIAL_V1",
+      "reconciliation_residual": 105971343.0,
+      "reconciliation_status": "NOT_RECONCILED",
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "phase2_classification": "WATCH",
+      "phase2_anomaly": {
+        "company_id": "KML",
+        "financial_year": 2024,
+        "previous_financial_year": 2023,
+        "canonical_metric": "operating_profit",
+        "classification": "WATCH",
+        "anomaly_score": 34.0578017825407,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "KML_FY2023_SEPARATE_PL_operating_profit_CUR_2023",
+          "current_observation_id": "KML_FY2024_SEPARATE_PL_operating_profit_CUR_2024",
+          "calculation_status": "OK",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "KML_FY2023_SEPARATE_PL_operating_profit_CUR_2023",
+            "current_observation_id": "KML_FY2024_SEPARATE_PL_operating_profit_CUR_2024",
+            "previous_source_pdf": "data/raw/psx/textile/KML/annual/FY2023.pdf",
+            "previous_source_page": 70,
+            "current_source_pdf": "data/raw/psx/textile/KML/annual/FY2024.pdf",
+            "current_source_page": 41,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "absolute",
+            "current_original_unit": "absolute",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "phase1_target_refs": {
+        "previous": "KML_FY2023_SEPARATE_PL_operating_profit_CUR_2023",
+        "current": "KML_FY2024_SEPARATE_PL_operating_profit_CUR_2024"
+      },
+      "phase1_component_refs": {
+        "previous": "KML_FY2023_SEPARATE_PL_administrative_expenses_CUR_2023",
+        "current": "KML_FY2024_SEPARATE_PL_administrative_expenses_CUR_2024"
+      }
+    },
+    {
+      "company_id": "KML",
+      "ticker": "KML",
+      "financial_year": 2025,
+      "previous_financial_year": 2024,
+      "reporting_basis": "separate",
+      "target_metric": "operating_profit",
+      "component_metric": "gross_profit",
+      "previous_component_value": 4245934862.0,
+      "current_component_value": 3614706940.0,
+      "component_absolute_change": -631227922.0,
+      "signed_contribution": -631227922.0,
+      "contribution_percentage": null,
+      "contribution_direction": "DECREASES_TARGET",
+      "contribution_classification": "PARTIAL_MATHEMATICAL",
+      "accounting_identity_id": "OP_GP_ADMIN_PARTIAL_V1",
+      "reconciliation_residual": 103337856.0,
+      "reconciliation_status": "NOT_RECONCILED",
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "phase2_classification": "ANOMALOUS",
+      "phase2_anomaly": {
+        "company_id": "KML",
+        "financial_year": 2025,
+        "previous_financial_year": 2024,
+        "canonical_metric": "operating_profit",
+        "classification": "ANOMALOUS",
+        "anomaly_score": 15.022636763786831,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "KML_FY2024_SEPARATE_PL_operating_profit_CUR_2024",
+          "current_observation_id": "KML_FY2025_SEPARATE_PL_operating_profit_CUR_2025",
+          "calculation_status": "OK",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "KML_FY2024_SEPARATE_PL_operating_profit_CUR_2024",
+            "current_observation_id": "KML_FY2025_SEPARATE_PL_operating_profit_CUR_2025",
+            "previous_source_pdf": "data/raw/psx/textile/KML/annual/FY2024.pdf",
+            "previous_source_page": 41,
+            "current_source_pdf": "data/raw/psx/textile/KML/annual/FY2025.pdf",
+            "current_source_page": 88,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "absolute",
+            "current_original_unit": "absolute",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "phase1_target_refs": {
+        "previous": "KML_FY2024_SEPARATE_PL_operating_profit_CUR_2024",
+        "current": "KML_FY2025_SEPARATE_PL_operating_profit_CUR_2025"
+      },
+      "phase1_component_refs": {
+        "previous": "KML_FY2024_SEPARATE_PL_gross_profit_CUR_2024",
+        "current": "KML_FY2025_SEPARATE_PL_gross_profit_CUR_2025"
+      }
+    },
+    {
+      "company_id": "KML",
+      "ticker": "KML",
+      "financial_year": 2025,
+      "previous_financial_year": 2024,
+      "reporting_basis": "separate",
+      "target_metric": "operating_profit",
+      "component_metric": "administrative_expenses",
+      "previous_component_value": -739680550.0,
+      "current_component_value": -784587025.0,
+      "component_absolute_change": -44906475.0,
+      "signed_contribution": -44906475.0,
+      "contribution_percentage": null,
+      "contribution_direction": "DECREASES_TARGET",
+      "contribution_classification": "PARTIAL_MATHEMATICAL",
+      "accounting_identity_id": "OP_GP_ADMIN_PARTIAL_V1",
+      "reconciliation_residual": 103337856.0,
+      "reconciliation_status": "NOT_RECONCILED",
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "phase2_classification": "ANOMALOUS",
+      "phase2_anomaly": {
+        "company_id": "KML",
+        "financial_year": 2025,
+        "previous_financial_year": 2024,
+        "canonical_metric": "operating_profit",
+        "classification": "ANOMALOUS",
+        "anomaly_score": 15.022636763786831,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "KML_FY2024_SEPARATE_PL_operating_profit_CUR_2024",
+          "current_observation_id": "KML_FY2025_SEPARATE_PL_operating_profit_CUR_2025",
+          "calculation_status": "OK",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "KML_FY2024_SEPARATE_PL_operating_profit_CUR_2024",
+            "current_observation_id": "KML_FY2025_SEPARATE_PL_operating_profit_CUR_2025",
+            "previous_source_pdf": "data/raw/psx/textile/KML/annual/FY2024.pdf",
+            "previous_source_page": 41,
+            "current_source_pdf": "data/raw/psx/textile/KML/annual/FY2025.pdf",
+            "current_source_page": 88,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "absolute",
+            "current_original_unit": "absolute",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "phase1_target_refs": {
+        "previous": "KML_FY2024_SEPARATE_PL_operating_profit_CUR_2024",
+        "current": "KML_FY2025_SEPARATE_PL_operating_profit_CUR_2025"
+      },
+      "phase1_component_refs": {
+        "previous": "KML_FY2024_SEPARATE_PL_administrative_expenses_CUR_2024",
+        "current": "KML_FY2025_SEPARATE_PL_administrative_expenses_CUR_2025"
+      }
+    },
+    {
+      "company_id": "KML",
+      "ticker": "KML",
+      "financial_year": 2024,
+      "previous_financial_year": 2023,
+      "reporting_basis": "separate",
+      "target_metric": "profit_after_tax",
+      "component_metric": "operating_profit",
+      "previous_component_value": 3699406035.0,
+      "current_component_value": 2147173347.0,
+      "component_absolute_change": -1552232688.0,
+      "signed_contribution": -1552232688.0,
+      "contribution_percentage": null,
+      "contribution_direction": "DECREASES_TARGET",
+      "contribution_classification": "PARTIAL_MATHEMATICAL",
+      "accounting_identity_id": "PAT_OP_FINANCE_PARTIAL_V1",
+      "reconciliation_residual": 513395.0,
+      "reconciliation_status": "NOT_RECONCILED",
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "phase2_classification": "WATCH",
+      "phase2_anomaly": {
+        "company_id": "KML",
+        "financial_year": 2024,
+        "previous_financial_year": 2023,
+        "canonical_metric": "profit_after_tax",
+        "classification": "WATCH",
+        "anomaly_score": 2.9030995236230113,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "KML_FY2023_SEPARATE_PL_profit_after_tax_CUR_2023",
+          "current_observation_id": "KML_FY2024_SEPARATE_PL_profit_after_tax_CUR_2024",
+          "calculation_status": "OK",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "KML_FY2023_SEPARATE_PL_profit_after_tax_CUR_2023",
+            "current_observation_id": "KML_FY2024_SEPARATE_PL_profit_after_tax_CUR_2024",
+            "previous_source_pdf": "data/raw/psx/textile/KML/annual/FY2023.pdf",
+            "previous_source_page": 70,
+            "current_source_pdf": "data/raw/psx/textile/KML/annual/FY2024.pdf",
+            "current_source_page": 41,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "absolute",
+            "current_original_unit": "absolute",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "phase1_target_refs": {
+        "previous": "KML_FY2023_SEPARATE_PL_profit_after_tax_CUR_2023",
+        "current": "KML_FY2024_SEPARATE_PL_profit_after_tax_CUR_2024"
+      },
+      "phase1_component_refs": {
+        "previous": "KML_FY2023_SEPARATE_PL_operating_profit_CUR_2023",
+        "current": "KML_FY2024_SEPARATE_PL_operating_profit_CUR_2024"
+      }
+    },
+    {
+      "company_id": "KML",
+      "ticker": "KML",
+      "financial_year": 2024,
+      "previous_financial_year": 2023,
+      "reporting_basis": "separate",
+      "target_metric": "profit_after_tax",
+      "component_metric": "finance_cost",
+      "previous_component_value": -1249472624.0,
+      "current_component_value": -1718887557.0,
+      "component_absolute_change": -469414933.0,
+      "signed_contribution": -469414933.0,
+      "contribution_percentage": null,
+      "contribution_direction": "DECREASES_TARGET",
+      "contribution_classification": "PARTIAL_MATHEMATICAL",
+      "accounting_identity_id": "PAT_OP_FINANCE_PARTIAL_V1",
+      "reconciliation_residual": 513395.0,
+      "reconciliation_status": "NOT_RECONCILED",
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "phase2_classification": "WATCH",
+      "phase2_anomaly": {
+        "company_id": "KML",
+        "financial_year": 2024,
+        "previous_financial_year": 2023,
+        "canonical_metric": "profit_after_tax",
+        "classification": "WATCH",
+        "anomaly_score": 2.9030995236230113,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "KML_FY2023_SEPARATE_PL_profit_after_tax_CUR_2023",
+          "current_observation_id": "KML_FY2024_SEPARATE_PL_profit_after_tax_CUR_2024",
+          "calculation_status": "OK",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "KML_FY2023_SEPARATE_PL_profit_after_tax_CUR_2023",
+            "current_observation_id": "KML_FY2024_SEPARATE_PL_profit_after_tax_CUR_2024",
+            "previous_source_pdf": "data/raw/psx/textile/KML/annual/FY2023.pdf",
+            "previous_source_page": 70,
+            "current_source_pdf": "data/raw/psx/textile/KML/annual/FY2024.pdf",
+            "current_source_page": 41,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "absolute",
+            "current_original_unit": "absolute",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "phase1_target_refs": {
+        "previous": "KML_FY2023_SEPARATE_PL_profit_after_tax_CUR_2023",
+        "current": "KML_FY2024_SEPARATE_PL_profit_after_tax_CUR_2024"
+      },
+      "phase1_component_refs": {
+        "previous": "KML_FY2023_SEPARATE_PL_finance_cost_CUR_2023",
+        "current": "KML_FY2024_SEPARATE_PL_finance_cost_CUR_2024"
+      }
+    },
+    {
+      "company_id": "KOHC",
+      "ticker": "KOHC",
+      "financial_year": 2025,
+      "previous_financial_year": 2024,
+      "reporting_basis": "separate",
+      "target_metric": "gross_profit",
+      "component_metric": "revenue",
+      "previous_component_value": 38647767972.0,
+      "current_component_value": 37535700372.0,
+      "component_absolute_change": -1112067600.0,
+      "signed_contribution": -1112067600.0,
+      "contribution_percentage": -32.09324153591935,
+      "contribution_direction": "DECREASES_TARGET",
+      "contribution_classification": "DIRECT_MATHEMATICAL",
+      "accounting_identity_id": "GP_REV_COS_V1",
+      "reconciliation_residual": 0.0,
+      "reconciliation_status": "RECONCILED",
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "phase2_classification": "ANOMALOUS",
+      "phase2_anomaly": {
+        "company_id": "KOHC",
+        "financial_year": 2025,
+        "previous_financial_year": 2024,
+        "canonical_metric": "gross_profit",
+        "classification": "ANOMALOUS",
+        "anomaly_score": 9.845615058701926,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "KOHC_FY2024_SEPARATE_PL_gross_profit_CUR_2024",
+          "current_observation_id": "KOHC_FY2025_SEPARATE_PL_gross_profit_CUR_2025",
+          "calculation_status": "OK",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "KOHC_FY2024_SEPARATE_PL_gross_profit_CUR_2024",
+            "current_observation_id": "KOHC_FY2025_SEPARATE_PL_gross_profit_CUR_2025",
+            "previous_source_pdf": "data/raw/psx/cement/KOHC/annual/FY2024.pdf",
+            "previous_source_page": 60,
+            "current_source_pdf": "data/raw/psx/cement/KOHC/annual/FY2025.pdf",
+            "current_source_page": 70,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "absolute",
+            "current_original_unit": "absolute",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "phase1_target_refs": {
+        "previous": "KOHC_FY2024_SEPARATE_PL_gross_profit_CUR_2024",
+        "current": "KOHC_FY2025_SEPARATE_PL_gross_profit_CUR_2025"
+      },
+      "phase1_component_refs": {
+        "previous": "KOHC_FY2024_SEPARATE_PL_revenue_CUR_2024",
+        "current": "KOHC_FY2025_SEPARATE_PL_revenue_CUR_2025"
+      }
+    },
+    {
+      "company_id": "KOHC",
+      "ticker": "KOHC",
+      "financial_year": 2025,
+      "previous_financial_year": 2024,
+      "reporting_basis": "separate",
+      "target_metric": "gross_profit",
+      "component_metric": "cost_of_sales",
+      "previous_component_value": -27391276477.0,
+      "current_component_value": -22814094271.0,
+      "component_absolute_change": 4577182206.0,
+      "signed_contribution": 4577182206.0,
+      "contribution_percentage": 132.09324153591936,
+      "contribution_direction": "INCREASES_TARGET",
+      "contribution_classification": "DIRECT_MATHEMATICAL",
+      "accounting_identity_id": "GP_REV_COS_V1",
+      "reconciliation_residual": 0.0,
+      "reconciliation_status": "RECONCILED",
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "phase2_classification": "ANOMALOUS",
+      "phase2_anomaly": {
+        "company_id": "KOHC",
+        "financial_year": 2025,
+        "previous_financial_year": 2024,
+        "canonical_metric": "gross_profit",
+        "classification": "ANOMALOUS",
+        "anomaly_score": 9.845615058701926,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "KOHC_FY2024_SEPARATE_PL_gross_profit_CUR_2024",
+          "current_observation_id": "KOHC_FY2025_SEPARATE_PL_gross_profit_CUR_2025",
+          "calculation_status": "OK",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "KOHC_FY2024_SEPARATE_PL_gross_profit_CUR_2024",
+            "current_observation_id": "KOHC_FY2025_SEPARATE_PL_gross_profit_CUR_2025",
+            "previous_source_pdf": "data/raw/psx/cement/KOHC/annual/FY2024.pdf",
+            "previous_source_page": 60,
+            "current_source_pdf": "data/raw/psx/cement/KOHC/annual/FY2025.pdf",
+            "current_source_page": 70,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "absolute",
+            "current_original_unit": "absolute",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "phase1_target_refs": {
+        "previous": "KOHC_FY2024_SEPARATE_PL_gross_profit_CUR_2024",
+        "current": "KOHC_FY2025_SEPARATE_PL_gross_profit_CUR_2025"
+      },
+      "phase1_component_refs": {
+        "previous": "KOHC_FY2024_SEPARATE_PL_cost_of_sales_CUR_2024",
+        "current": "KOHC_FY2025_SEPARATE_PL_cost_of_sales_CUR_2025"
+      }
+    },
+    {
+      "company_id": "MLCF",
+      "ticker": "MLCF",
+      "financial_year": 2025,
+      "previous_financial_year": 2024,
+      "reporting_basis": "consolidated",
+      "target_metric": "gross_profit",
+      "component_metric": "revenue",
+      "previous_component_value": 66452348000.0,
+      "current_component_value": 68653999000.0,
+      "component_absolute_change": 2201651000.0,
+      "signed_contribution": 2201651000.0,
+      "contribution_percentage": 73.10930843636505,
+      "contribution_direction": "INCREASES_TARGET",
+      "contribution_classification": "DIRECT_MATHEMATICAL",
+      "accounting_identity_id": "GP_REV_COS_V1",
+      "reconciliation_residual": 0.0,
+      "reconciliation_status": "RECONCILED",
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "phase2_classification": "WATCH",
+      "phase2_anomaly": {
+        "company_id": "MLCF",
+        "financial_year": 2025,
+        "previous_financial_year": 2024,
+        "canonical_metric": "gross_profit",
+        "classification": "WATCH",
+        "anomaly_score": 2.324367429574696,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "MLCF_FY2024_CONSOL_PL_gross_profit_CUR_2024",
+          "current_observation_id": "MLCF_FY2025_CONSOL_PL_gross_profit_CUR_2025",
+          "calculation_status": "OK",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "MLCF_FY2024_CONSOL_PL_gross_profit_CUR_2024",
+            "current_observation_id": "MLCF_FY2025_CONSOL_PL_gross_profit_CUR_2025",
+            "previous_source_pdf": "data/raw/psx/cement/MLCF/annual/FY2024.pdf",
+            "previous_source_page": 277,
+            "current_source_pdf": "data/raw/psx/cement/MLCF/annual/FY2025.pdf",
+            "current_source_page": 293,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "phase1_target_refs": {
+        "previous": "MLCF_FY2024_CONSOL_PL_gross_profit_CUR_2024",
+        "current": "MLCF_FY2025_CONSOL_PL_gross_profit_CUR_2025"
+      },
+      "phase1_component_refs": {
+        "previous": "MLCF_FY2024_CONSOL_PL_revenue_CUR_2024",
+        "current": "MLCF_FY2025_CONSOL_PL_revenue_CUR_2025"
+      }
+    },
+    {
+      "company_id": "MLCF",
+      "ticker": "MLCF",
+      "financial_year": 2025,
+      "previous_financial_year": 2024,
+      "reporting_basis": "consolidated",
+      "target_metric": "gross_profit",
+      "component_metric": "cost_of_sales",
+      "previous_component_value": -44021883000.0,
+      "current_component_value": -43212083000.0,
+      "component_absolute_change": 809800000.0,
+      "signed_contribution": 809800000.0,
+      "contribution_percentage": 26.890691563634938,
+      "contribution_direction": "INCREASES_TARGET",
+      "contribution_classification": "DIRECT_MATHEMATICAL",
+      "accounting_identity_id": "GP_REV_COS_V1",
+      "reconciliation_residual": 0.0,
+      "reconciliation_status": "RECONCILED",
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "phase2_classification": "WATCH",
+      "phase2_anomaly": {
+        "company_id": "MLCF",
+        "financial_year": 2025,
+        "previous_financial_year": 2024,
+        "canonical_metric": "gross_profit",
+        "classification": "WATCH",
+        "anomaly_score": 2.324367429574696,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "MLCF_FY2024_CONSOL_PL_gross_profit_CUR_2024",
+          "current_observation_id": "MLCF_FY2025_CONSOL_PL_gross_profit_CUR_2025",
+          "calculation_status": "OK",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "MLCF_FY2024_CONSOL_PL_gross_profit_CUR_2024",
+            "current_observation_id": "MLCF_FY2025_CONSOL_PL_gross_profit_CUR_2025",
+            "previous_source_pdf": "data/raw/psx/cement/MLCF/annual/FY2024.pdf",
+            "previous_source_page": 277,
+            "current_source_pdf": "data/raw/psx/cement/MLCF/annual/FY2025.pdf",
+            "current_source_page": 293,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "phase1_target_refs": {
+        "previous": "MLCF_FY2024_CONSOL_PL_gross_profit_CUR_2024",
+        "current": "MLCF_FY2025_CONSOL_PL_gross_profit_CUR_2025"
+      },
+      "phase1_component_refs": {
+        "previous": "MLCF_FY2024_CONSOL_PL_cost_of_sales_CUR_2024",
+        "current": "MLCF_FY2025_CONSOL_PL_cost_of_sales_CUR_2025"
+      }
+    },
+    {
+      "company_id": "MLCF",
+      "ticker": "MLCF",
+      "financial_year": 2025,
+      "previous_financial_year": 2024,
+      "reporting_basis": "consolidated",
+      "target_metric": "profit_after_tax",
+      "component_metric": "operating_profit",
+      "previous_component_value": 14341191000.0,
+      "current_component_value": 19107711000.0,
+      "component_absolute_change": 4766520000.0,
+      "signed_contribution": 4766520000.0,
+      "contribution_percentage": null,
+      "contribution_direction": "INCREASES_TARGET",
+      "contribution_classification": "PARTIAL_MATHEMATICAL",
+      "accounting_identity_id": "PAT_OP_FINANCE_PARTIAL_V1",
+      "reconciliation_residual": -706557000.0,
+      "reconciliation_status": "NOT_RECONCILED",
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "phase2_classification": "ANOMALOUS",
+      "phase2_anomaly": {
+        "company_id": "MLCF",
+        "financial_year": 2025,
+        "previous_financial_year": 2024,
+        "canonical_metric": "profit_after_tax",
+        "classification": "ANOMALOUS",
+        "anomaly_score": 31.247374502087727,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "MLCF_FY2024_CONSOL_PL_profit_after_tax_CUR_2024",
+          "current_observation_id": "MLCF_FY2025_CONSOL_PL_profit_after_tax_CUR_2025",
+          "calculation_status": "OK",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "MLCF_FY2024_CONSOL_PL_profit_after_tax_CUR_2024",
+            "current_observation_id": "MLCF_FY2025_CONSOL_PL_profit_after_tax_CUR_2025",
+            "previous_source_pdf": "data/raw/psx/cement/MLCF/annual/FY2024.pdf",
+            "previous_source_page": 277,
+            "current_source_pdf": "data/raw/psx/cement/MLCF/annual/FY2025.pdf",
+            "current_source_page": 293,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "phase1_target_refs": {
+        "previous": "MLCF_FY2024_CONSOL_PL_profit_after_tax_CUR_2024",
+        "current": "MLCF_FY2025_CONSOL_PL_profit_after_tax_CUR_2025"
+      },
+      "phase1_component_refs": {
+        "previous": "MLCF_FY2024_CONSOL_PL_operating_profit_CUR_2024",
+        "current": "MLCF_FY2025_CONSOL_PL_operating_profit_CUR_2025"
+      }
+    },
+    {
+      "company_id": "MLCF",
+      "ticker": "MLCF",
+      "financial_year": 2025,
+      "previous_financial_year": 2024,
+      "reporting_basis": "consolidated",
+      "target_metric": "profit_after_tax",
+      "component_metric": "finance_cost",
+      "previous_component_value": -3535084000.0,
+      "current_component_value": -3011546000.0,
+      "component_absolute_change": 523538000.0,
+      "signed_contribution": 523538000.0,
+      "contribution_percentage": null,
+      "contribution_direction": "INCREASES_TARGET",
+      "contribution_classification": "PARTIAL_MATHEMATICAL",
+      "accounting_identity_id": "PAT_OP_FINANCE_PARTIAL_V1",
+      "reconciliation_residual": -706557000.0,
+      "reconciliation_status": "NOT_RECONCILED",
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "phase2_classification": "ANOMALOUS",
+      "phase2_anomaly": {
+        "company_id": "MLCF",
+        "financial_year": 2025,
+        "previous_financial_year": 2024,
+        "canonical_metric": "profit_after_tax",
+        "classification": "ANOMALOUS",
+        "anomaly_score": 31.247374502087727,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "MLCF_FY2024_CONSOL_PL_profit_after_tax_CUR_2024",
+          "current_observation_id": "MLCF_FY2025_CONSOL_PL_profit_after_tax_CUR_2025",
+          "calculation_status": "OK",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "MLCF_FY2024_CONSOL_PL_profit_after_tax_CUR_2024",
+            "current_observation_id": "MLCF_FY2025_CONSOL_PL_profit_after_tax_CUR_2025",
+            "previous_source_pdf": "data/raw/psx/cement/MLCF/annual/FY2024.pdf",
+            "previous_source_page": 277,
+            "current_source_pdf": "data/raw/psx/cement/MLCF/annual/FY2025.pdf",
+            "current_source_page": 293,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "phase1_target_refs": {
+        "previous": "MLCF_FY2024_CONSOL_PL_profit_after_tax_CUR_2024",
+        "current": "MLCF_FY2025_CONSOL_PL_profit_after_tax_CUR_2025"
+      },
+      "phase1_component_refs": {
+        "previous": "MLCF_FY2024_CONSOL_PL_finance_cost_CUR_2024",
+        "current": "MLCF_FY2025_CONSOL_PL_finance_cost_CUR_2025"
+      }
+    },
+    {
+      "company_id": "NML",
+      "ticker": "NML",
+      "financial_year": 2025,
+      "previous_financial_year": 2024,
+      "reporting_basis": "consolidated",
+      "target_metric": "profit_after_tax",
+      "component_metric": "operating_profit",
+      "previous_component_value": 23300874000.0,
+      "current_component_value": 22914220000.0,
+      "component_absolute_change": -386654000.0,
+      "signed_contribution": -386654000.0,
+      "contribution_percentage": null,
+      "contribution_direction": "DECREASES_TARGET",
+      "contribution_classification": "PARTIAL_MATHEMATICAL",
+      "accounting_identity_id": "PAT_OP_FINANCE_PARTIAL_V1",
+      "reconciliation_residual": -7415131000.0,
+      "reconciliation_status": "NOT_RECONCILED",
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "phase2_classification": "WATCH",
+      "phase2_anomaly": {
+        "company_id": "NML",
+        "financial_year": 2025,
+        "previous_financial_year": 2024,
+        "canonical_metric": "profit_after_tax",
+        "classification": "WATCH",
+        "anomaly_score": 2.0664179504076734,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "NML_FY2024_CONSOL_PL_profit_after_tax_CUR_2024",
+          "current_observation_id": "NML_FY2025_CONSOL_PL_profit_after_tax_CUR_2025",
+          "calculation_status": "OK",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "NML_FY2024_CONSOL_PL_profit_after_tax_CUR_2024",
+            "current_observation_id": "NML_FY2025_CONSOL_PL_profit_after_tax_CUR_2025",
+            "previous_source_pdf": "data/raw/psx/textile/NML/annual/FY2024.pdf",
+            "previous_source_page": 139,
+            "current_source_pdf": "data/raw/psx/textile/NML/annual/FY2025.pdf",
+            "current_source_page": 145,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "phase1_target_refs": {
+        "previous": "NML_FY2024_CONSOL_PL_profit_after_tax_CUR_2024",
+        "current": "NML_FY2025_CONSOL_PL_profit_after_tax_CUR_2025"
+      },
+      "phase1_component_refs": {
+        "previous": "NML_FY2024_CONSOL_PL_operating_profit_CUR_2024",
+        "current": "NML_FY2025_CONSOL_PL_operating_profit_CUR_2025"
+      }
+    },
+    {
+      "company_id": "NML",
+      "ticker": "NML",
+      "financial_year": 2025,
+      "previous_financial_year": 2024,
+      "reporting_basis": "consolidated",
+      "target_metric": "profit_after_tax",
+      "component_metric": "finance_cost",
+      "previous_component_value": -11058114000.0,
+      "current_component_value": -9026462000.0,
+      "component_absolute_change": 2031652000.0,
+      "signed_contribution": 2031652000.0,
+      "contribution_percentage": null,
+      "contribution_direction": "INCREASES_TARGET",
+      "contribution_classification": "PARTIAL_MATHEMATICAL",
+      "accounting_identity_id": "PAT_OP_FINANCE_PARTIAL_V1",
+      "reconciliation_residual": -7415131000.0,
+      "reconciliation_status": "NOT_RECONCILED",
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "phase2_classification": "WATCH",
+      "phase2_anomaly": {
+        "company_id": "NML",
+        "financial_year": 2025,
+        "previous_financial_year": 2024,
+        "canonical_metric": "profit_after_tax",
+        "classification": "WATCH",
+        "anomaly_score": 2.0664179504076734,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "NML_FY2024_CONSOL_PL_profit_after_tax_CUR_2024",
+          "current_observation_id": "NML_FY2025_CONSOL_PL_profit_after_tax_CUR_2025",
+          "calculation_status": "OK",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "NML_FY2024_CONSOL_PL_profit_after_tax_CUR_2024",
+            "current_observation_id": "NML_FY2025_CONSOL_PL_profit_after_tax_CUR_2025",
+            "previous_source_pdf": "data/raw/psx/textile/NML/annual/FY2024.pdf",
+            "previous_source_page": 139,
+            "current_source_pdf": "data/raw/psx/textile/NML/annual/FY2025.pdf",
+            "current_source_page": 145,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "phase1_target_refs": {
+        "previous": "NML_FY2024_CONSOL_PL_profit_after_tax_CUR_2024",
+        "current": "NML_FY2025_CONSOL_PL_profit_after_tax_CUR_2025"
+      },
+      "phase1_component_refs": {
+        "previous": "NML_FY2024_CONSOL_PL_finance_cost_CUR_2024",
+        "current": "NML_FY2025_CONSOL_PL_finance_cost_CUR_2025"
+      }
+    },
+    {
+      "company_id": "SFL",
+      "ticker": "SFL",
+      "financial_year": 2025,
+      "previous_financial_year": 2024,
+      "reporting_basis": "unconsolidated",
+      "target_metric": "operating_profit",
+      "component_metric": "gross_profit",
+      "previous_component_value": 5664747152.0,
+      "current_component_value": 4449823685.0,
+      "component_absolute_change": -1214923467.0,
+      "signed_contribution": -1214923467.0,
+      "contribution_percentage": null,
+      "contribution_direction": "DECREASES_TARGET",
+      "contribution_classification": "PARTIAL_MATHEMATICAL",
+      "accounting_identity_id": "OP_GP_ADMIN_PARTIAL_V1",
+      "reconciliation_residual": 14774578586.0,
+      "reconciliation_status": "NOT_RECONCILED",
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "phase2_classification": "ANOMALOUS",
+      "phase2_anomaly": {
+        "company_id": "SFL",
+        "financial_year": 2025,
+        "previous_financial_year": 2024,
+        "canonical_metric": "operating_profit",
+        "classification": "ANOMALOUS",
+        "anomaly_score": 22.36376552639202,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "SFL_FY2024_UNCONSOL_PL_operating_profit_CUR_2024",
+          "current_observation_id": "SFL_FY2025_UNCONSOL_PL_operating_profit_CUR_2025",
+          "calculation_status": "OK",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "SFL_FY2024_UNCONSOL_PL_operating_profit_CUR_2024",
+            "current_observation_id": "SFL_FY2025_UNCONSOL_PL_operating_profit_CUR_2025",
+            "previous_source_pdf": "data/raw/psx/textile/SFL/annual/FY2024.pdf",
+            "previous_source_page": 51,
+            "current_source_pdf": "data/raw/psx/textile/SFL/annual/FY2025.pdf",
+            "current_source_page": 57,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "absolute",
+            "current_original_unit": "absolute",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "phase1_target_refs": {
+        "previous": "SFL_FY2024_UNCONSOL_PL_operating_profit_CUR_2024",
+        "current": "SFL_FY2025_UNCONSOL_PL_operating_profit_CUR_2025"
+      },
+      "phase1_component_refs": {
+        "previous": "SFL_FY2024_UNCONSOL_PL_gross_profit_CUR_2024",
+        "current": "SFL_FY2025_UNCONSOL_PL_gross_profit_CUR_2025"
+      }
+    },
+    {
+      "company_id": "SFL",
+      "ticker": "SFL",
+      "financial_year": 2025,
+      "previous_financial_year": 2024,
+      "reporting_basis": "unconsolidated",
+      "target_metric": "operating_profit",
+      "component_metric": "administrative_expenses",
+      "previous_component_value": -613293924.0,
+      "current_component_value": -841467954.0,
+      "component_absolute_change": -228174030.0,
+      "signed_contribution": -228174030.0,
+      "contribution_percentage": null,
+      "contribution_direction": "DECREASES_TARGET",
+      "contribution_classification": "PARTIAL_MATHEMATICAL",
+      "accounting_identity_id": "OP_GP_ADMIN_PARTIAL_V1",
+      "reconciliation_residual": 14774578586.0,
+      "reconciliation_status": "NOT_RECONCILED",
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "phase2_classification": "ANOMALOUS",
+      "phase2_anomaly": {
+        "company_id": "SFL",
+        "financial_year": 2025,
+        "previous_financial_year": 2024,
+        "canonical_metric": "operating_profit",
+        "classification": "ANOMALOUS",
+        "anomaly_score": 22.36376552639202,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "SFL_FY2024_UNCONSOL_PL_operating_profit_CUR_2024",
+          "current_observation_id": "SFL_FY2025_UNCONSOL_PL_operating_profit_CUR_2025",
+          "calculation_status": "OK",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "SFL_FY2024_UNCONSOL_PL_operating_profit_CUR_2024",
+            "current_observation_id": "SFL_FY2025_UNCONSOL_PL_operating_profit_CUR_2025",
+            "previous_source_pdf": "data/raw/psx/textile/SFL/annual/FY2024.pdf",
+            "previous_source_page": 51,
+            "current_source_pdf": "data/raw/psx/textile/SFL/annual/FY2025.pdf",
+            "current_source_page": 57,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "absolute",
+            "current_original_unit": "absolute",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "phase1_target_refs": {
+        "previous": "SFL_FY2024_UNCONSOL_PL_operating_profit_CUR_2024",
+        "current": "SFL_FY2025_UNCONSOL_PL_operating_profit_CUR_2025"
+      },
+      "phase1_component_refs": {
+        "previous": "SFL_FY2024_UNCONSOL_PL_administrative_expenses_CUR_2024",
+        "current": "SFL_FY2025_UNCONSOL_PL_administrative_expenses_CUR_2025"
+      }
+    },
+    {
+      "company_id": "SFL",
+      "ticker": "SFL",
+      "financial_year": 2025,
+      "previous_financial_year": 2024,
+      "reporting_basis": "unconsolidated",
+      "target_metric": "profit_after_tax",
+      "component_metric": "operating_profit",
+      "previous_component_value": 6997471673.0,
+      "current_component_value": 20328952762.0,
+      "component_absolute_change": 13331481089.0,
+      "signed_contribution": 13331481089.0,
+      "contribution_percentage": null,
+      "contribution_direction": "INCREASES_TARGET",
+      "contribution_classification": "PARTIAL_MATHEMATICAL",
+      "accounting_identity_id": "PAT_OP_FINANCE_PARTIAL_V1",
+      "reconciliation_residual": -3735482159.0,
+      "reconciliation_status": "NOT_RECONCILED",
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "phase2_classification": "ANOMALOUS",
+      "phase2_anomaly": {
+        "company_id": "SFL",
+        "financial_year": 2025,
+        "previous_financial_year": 2024,
+        "canonical_metric": "profit_after_tax",
+        "classification": "ANOMALOUS",
+        "anomaly_score": 13.192580247370461,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "SFL_FY2024_UNCONSOL_PL_profit_after_tax_CUR_2024",
+          "current_observation_id": "SFL_FY2025_UNCONSOL_PL_profit_after_tax_CUR_2025",
+          "calculation_status": "OK",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "SFL_FY2024_UNCONSOL_PL_profit_after_tax_CUR_2024",
+            "current_observation_id": "SFL_FY2025_UNCONSOL_PL_profit_after_tax_CUR_2025",
+            "previous_source_pdf": "data/raw/psx/textile/SFL/annual/FY2024.pdf",
+            "previous_source_page": 51,
+            "current_source_pdf": "data/raw/psx/textile/SFL/annual/FY2025.pdf",
+            "current_source_page": 57,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "absolute",
+            "current_original_unit": "absolute",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "phase1_target_refs": {
+        "previous": "SFL_FY2024_UNCONSOL_PL_profit_after_tax_CUR_2024",
+        "current": "SFL_FY2025_UNCONSOL_PL_profit_after_tax_CUR_2025"
+      },
+      "phase1_component_refs": {
+        "previous": "SFL_FY2024_UNCONSOL_PL_operating_profit_CUR_2024",
+        "current": "SFL_FY2025_UNCONSOL_PL_operating_profit_CUR_2025"
+      }
+    },
+    {
+      "company_id": "SFL",
+      "ticker": "SFL",
+      "financial_year": 2025,
+      "previous_financial_year": 2024,
+      "reporting_basis": "unconsolidated",
+      "target_metric": "profit_after_tax",
+      "component_metric": "finance_cost",
+      "previous_component_value": -2783785104.0,
+      "current_component_value": -2075979203.0,
+      "component_absolute_change": 707805901.0,
+      "signed_contribution": 707805901.0,
+      "contribution_percentage": null,
+      "contribution_direction": "INCREASES_TARGET",
+      "contribution_classification": "PARTIAL_MATHEMATICAL",
+      "accounting_identity_id": "PAT_OP_FINANCE_PARTIAL_V1",
+      "reconciliation_residual": -3735482159.0,
+      "reconciliation_status": "NOT_RECONCILED",
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "phase2_classification": "ANOMALOUS",
+      "phase2_anomaly": {
+        "company_id": "SFL",
+        "financial_year": 2025,
+        "previous_financial_year": 2024,
+        "canonical_metric": "profit_after_tax",
+        "classification": "ANOMALOUS",
+        "anomaly_score": 13.192580247370461,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "SFL_FY2024_UNCONSOL_PL_profit_after_tax_CUR_2024",
+          "current_observation_id": "SFL_FY2025_UNCONSOL_PL_profit_after_tax_CUR_2025",
+          "calculation_status": "OK",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "SFL_FY2024_UNCONSOL_PL_profit_after_tax_CUR_2024",
+            "current_observation_id": "SFL_FY2025_UNCONSOL_PL_profit_after_tax_CUR_2025",
+            "previous_source_pdf": "data/raw/psx/textile/SFL/annual/FY2024.pdf",
+            "previous_source_page": 51,
+            "current_source_pdf": "data/raw/psx/textile/SFL/annual/FY2025.pdf",
+            "current_source_page": 57,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "absolute",
+            "current_original_unit": "absolute",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "phase1_target_refs": {
+        "previous": "SFL_FY2024_UNCONSOL_PL_profit_after_tax_CUR_2024",
+        "current": "SFL_FY2025_UNCONSOL_PL_profit_after_tax_CUR_2025"
+      },
+      "phase1_component_refs": {
+        "previous": "SFL_FY2024_UNCONSOL_PL_finance_cost_CUR_2024",
+        "current": "SFL_FY2025_UNCONSOL_PL_finance_cost_CUR_2025"
+      }
+    }
+  ]
+}

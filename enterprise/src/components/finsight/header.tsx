@@ -6,7 +6,7 @@
  */
 
 import { motion, AnimatePresence } from "framer-motion";
-import { Brain, ChevronDown, Play, RefreshCw, ShieldCheck, Timer, UserCog } from "lucide-react";
+import { Brain, ChevronDown, Network, Play, RefreshCw, ShieldCheck, Timer, UserCog } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
@@ -74,6 +74,9 @@ export function FinSightHeader({
   const bandTone =
     analysis?.risk.band === "Critical" ? "alert" : analysis?.risk.band === "High" ? "warn" : analysis?.risk.band === "Moderate" ? "info" : "ok";
 
+  // Cross-origin CCAI research UI (Flask). Empty = hide link (no hardcoded localhost).
+  const ccaiOrigin = (process.env.NEXT_PUBLIC_CCAI_ORIGIN || "").replace(/\/$/, "");
+
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-[1400px] flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3 lg:px-6">
@@ -91,6 +94,19 @@ export function FinSightHeader({
             </p>
           </div>
         </div>
+
+        {ccaiOrigin ? (
+          <a
+            href={`${ccaiOrigin}/ccai`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-border/80 bg-card/50 px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+            title="Opens CCAI research lane (separate Flask origin)"
+          >
+            <Network className="h-3.5 w-3.5 text-primary" />
+            Cross-Company Intelligence
+          </a>
+        ) : null}
 
         <div className="hidden h-8 w-px bg-border xl:block" />
 

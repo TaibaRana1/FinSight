@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinSight — Cross-Company Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='ccai/ccai.css') }}">
+</head>
+<body class="ccai-body">
+<a class="ccai-skip" href="#ccai-main">Skip to content</a>
+
+<header class="ccai-topbar">
+  <div class="ccai-topbar__inner">
+    <div class="ccai-brand">
+      <span class="ccai-brand__mark" aria-hidden="true">◈</span>
+      <div>
+        <p class="ccai-brand__eyebrow">FinSight research lane</p>
+        <h1 class="ccai-brand__title">Cross-Company Intelligence</h1>
+      </div>
+    </div>
+    <nav class="site-nav ccai-site-nav" aria-label="FinSight workspaces">
+      <a class="nav-link" href="/mid1">Report Trust · Mid-1</a>
+      <a class="nav-link" href="/mid2">Report Trust · Mid-2</a>
+      <a class="nav-link nav-link--active" href="/ccai">Cross-Company Intelligence</a>
+      <a class="btn btn--enterprise hidden" id="ccai-enterprise-link" href="#" hidden target="_blank" rel="noopener noreferrer">Open Enterprise</a>
+    </nav>
+    <div class="ccai-role">
+      <label for="ccai-role-select">Simulated role</label>
+      <select id="ccai-role-select" aria-describedby="ccai-role-hint">
+        <option value="analyst">Analyst</option>
+        <option value="admin">Admin</option>
+        <option value="auditor">Auditor</option>
+      </select>
+      <p id="ccai-role-hint" class="ccai-role__hint">Demo RBAC claim — not a verified login.</p>
+    </div>
+  </div>
+</header>
+
+<div class="ccai-shell">
+  <aside class="ccai-sidebar" aria-label="CCAI sections">
+    <p class="ccai-sidebar__label">Explore</p>
+    <a class="ccai-nav" data-nav="dashboard" href="/ccai">Dashboard</a>
+    <a class="ccai-nav" data-nav="companies" href="/ccai/companies">Companies</a>
+    <a class="ccai-nav" data-nav="findings" href="/ccai/findings">Findings</a>
+    <a class="ccai-nav" data-nav="observations" href="/ccai/observations">Observations</a>
+    <a class="ccai-nav" data-nav="compare" href="/ccai/compare">Compare</a>
+    <a class="ccai-nav" data-nav="coverage" href="/ccai/coverage">Coverage</a>
+    <a class="ccai-nav" data-nav="limitations" href="/ccai/limitations">Limitations</a>
+    <div class="ccai-sidebar__note">
+      <strong>Lane isolation</strong>
+      <p>CCAI reads frozen Phase 13–19 research artefacts. It does not use transaction fraud scores or Report Trust verdicts.</p>
+    </div>
+  </aside>
+
+  <main id="ccai-main" class="ccai-main" tabindex="-1">
+    <div id="ccai-banner" class="ccai-banner" role="note">
+      Financial anomalies are research signals that may require further investigation. They are not proof of fraud or financial misconduct.
+    </div>
+    <div id="ccai-status" class="ccai-status" hidden></div>
+    <div id="ccai-view" class="ccai-view" aria-live="polite">
+      <div class="ccai-loading">Loading CCAI workspace…</div>
+    </div>
+  </main>
+</div>
+
+<script>
+  window.__CCAI__ = {
+    enterpriseOrigin: {{ (enterprise_origin or '')|tojson }},
+    apiBase: {{ (api_base or '')|tojson }}
+  };
+</script>
+<script src="{{ url_for('static', filename='ccai/ccai-api.js') }}"></script>
+<script src="{{ url_for('static', filename='ccai/ccai-app.js') }}"></script>
+</body>
+</html>

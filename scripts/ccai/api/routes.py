@@ -83,7 +83,63 @@ def _company_public(row: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _observation_value_semantics(row: dict[str, Any]) -> dict[str, Any]:
+    """Explain null analysis_value_pkr without coercing to zero (Phase 4.1 M2)."""
+    oid = str(row.get("observation_id") or "")
+    is_missing = bool(row.get("is_missing"))
+    analysis = row.get("analysis_value_pkr")
+    observed = row.get("observed_value_numeric")
+    is_cmp = "_CMP_" in oid.upper()
+    if is_missing:
+        status = "missing"
+        label = "missing"
+        note = "Source marks this observation as missing; not displayed as zero."
+    elif analysis is not None:
+        status = "analysis_value_present"
+        label = "analysis PKR"
+        note = "Authoritative Stage B analysis_value_pkr."
+    elif is_cmp:
+        status = "comparative_no_analysis_pkr"
+        label = "comparative (no analysis PKR)"
+        note = (
+            "Comparative-period row: analysis_value_pkr is absent. "
+            "observed_value_numeric may still be present and is not an invented fill."
+        )
+    elif observed is not None:
+        status = "observed_only_no_analysis_pkr"
+        label = "observed only (no analysis PKR)"
+        note = (
+            "Numeric observed value exists but analysis_value_pkr is null. "
+            "UI must not treat null analysis as zero."
+        )
+    else:
+        status = "no_numeric_value"
+        label = "no numeric value"
+        note = "No analysis_value_pkr or observed_value_numeric."
+    return {
+        "status": status,
+        "label": label,
+        "note": note,
+        "is_comparative_period": is_cmp,
+        "has_analysis_value_pkr": analysis is not None,
+        "has_observed_value_numeric": observed is not None,
+    }
+
+
 def _finding_public(row: dict[str, Any]) -> dict[str, Any]:
+    oids = row.get("observation_ids") or []
+    provenance = row.get("provenance") or {}
+    linked = bool(oids)
+    # Phase 14: evidence_available historically means observation-ID linkage only.
+    linkage_label = (
+        "observation_ids_linked"
+        if linked
+        else (
+            "observation_ids_absent_historical"
+            if row.get("corpus") == "phase14_peer"
+            else "observation_ids_absent"
+        )
+    )
     return {
         "finding_id": row.get("finding_id"),
         "corpus": row.get("corpus"),
@@ -97,10 +153,24 @@ def _finding_public(row: dict[str, Any]) -> dict[str, Any]:
         "severity": row.get("severity"),
         "explanation": row.get("explanation"),
         "evidence_available": row.get("evidence_available"),
-        "observation_available": bool(row.get("observation_ids")),
-        "observation_ids": row.get("observation_ids") or [],
+        "evidence_completeness": row.get("evidence_completeness"),
+        "observation_available": linked,
+        "observation_ids": oids,
+        "observation_linkage": {
+            "status": linkage_label,
+            "linked": linked,
+            "observation_id_count": len(oids),
+            "limitation": provenance.get("oid_limitation"),
+            "note": (
+                "For Phase 14, evidence_available reflects non-empty "
+                "source_observation_ids in the frozen CSV — not fabricated "
+                "evidence rows. Standalone Phase 14 anomalies often lack OIDs."
+                if row.get("corpus") == "phase14_peer"
+                else None
+            ),
+        },
         "experimental": row.get("experimental"),
-        "provenance": row.get("provenance") or {},
+        "provenance": provenance,
         "disclaimer": (
             "Investigative anomaly signal only — not confirmed fraud."
         ),
@@ -237,6 +307,23 @@ def register_routes(bp: Blueprint) -> None:
             "Results may include multiple corpora when corpus is omitted; "
             "counts must not be treated as unique anomalies."
         )
+        # Phase 4.1 — surface Phase 14 observation-linkage coverage (no fabrication).
+        if q["corpus"] == "phase14_peer" or q["corpus"] is None:
+            p14 = [
+                f
+                for f in access.list_findings(corpus="phase14_peer")
+            ]
+            linked_n = sum(1 for f in p14 if f.get("evidence_available"))
+            page_meta["phase14_observation_linkage"] = {
+                "total": len(p14),
+                "observation_ids_linked": linked_n,
+                "observation_ids_absent": len(p14) - linked_n,
+                "conclusion": (
+                    "EXPECTED historical limitation: standalone Phase 14 anomalies "
+                    "lack source_observation_ids in the frozen CSV; consolidated "
+                    "rows include them. Not synthetic evidence."
+                ),
+            }
         return success(
             {
                 "findings": page_items,
@@ -273,6 +360,16 @@ def register_routes(bp: Blueprint) -> None:
             )
         data = result["data"]
         data["finding"] = _finding_public(data["finding"])
+        # Attach value semantics to linked observations (Phase 4.1 M2).
+        enriched_obs = []
+        for obs in data.get("observations") or []:
+            if obs.get("unavailable"):
+                enriched_obs.append(obs)
+                continue
+            row = dict(obs)
+            row["value_semantics"] = _observation_value_semantics(row)
+            enriched_obs.append(row)
+        data["observations"] = enriched_obs
         return success(data, meta={"auth": auth_meta(role)})
 
     @_with_auth
@@ -333,6 +430,7 @@ def register_routes(bp: Blueprint) -> None:
                 "currency": r.get("currency"),
                 "is_missing": r.get("is_missing"),
                 "quarantine_flag": r.get("quarantine_flag"),
+                "value_semantics": _observation_value_semantics(r),
                 "provenance": r.get("provenance") or {},
             }
             for r in rows
@@ -382,11 +480,27 @@ def register_routes(bp: Blueprint) -> None:
             for k in expected
             if live_counts.get(k) != expected[k]
         }
+        p14 = access.list_findings(corpus="phase14_peer")
+        p14_linked = sum(1 for f in p14 if f.get("evidence_available"))
+        phase14_linkage = {
+            "total": len(p14),
+            "observation_ids_linked": p14_linked,
+            "observation_ids_absent": len(p14) - p14_linked,
+            "standalone_absent_pattern": (
+                "All Phase 14 standalone anomalies lack source_observation_ids "
+                "in the frozen CSV; consolidated anomalies include them."
+            ),
+            "conclusion": (
+                "EXPECTED historical limitation — not fabricated evidence. "
+                "See data/ccai/derived/phase14_observation_linkage_v1.json."
+            ),
+        }
         return success(
             {
                 **summary,
                 "reference_expectations": expected,
                 "discrepancies": discrepancies,
+                "phase14_observation_linkage": phase14_linkage,
                 "research_limitations": RESEARCH_LIMITATIONS,
             },
             meta={"auth": auth_meta(role)},

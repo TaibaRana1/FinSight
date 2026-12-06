@@ -1,0 +1,24 @@
+{
+  "phase": "cause_identification_phase1_freeze",
+  "note": "Immutable Phase 1 baseline. Phase 2 must only READ these artifacts. Do not regenerate or overwrite Phase 1 outputs.",
+  "phase1_dir": "C:\\Users\\hp\\Music\\FinSight-Fraud-Detection-System\\FinSight\\data\\cause_identification\\phase1",
+  "approved_tracks": {
+    "FCCL": "separate",
+    "KML": "separate",
+    "KOHC": "separate",
+    "KTML": "separate",
+    "MLCF": "consolidated",
+    "NCL": "consolidated",
+    "NML": "consolidated",
+    "SFL": "unconsolidated"
+  },
+  "supported_metric_count": 15,
+  "comparable_change_records_expected": 442,
+  "sha256": {
+    "summary.json": "80443b3718af686a7cb50550db64e4fed3d7bc91eaba9f817615c662cceb4b20",
+    "financial_change_results.json": "55d447b7863c41c93785da09c038b7bd1f08bfb29bc6b2f5a4831b5a87dca71d",
+    "financial_changes.csv": "6c6168b5e40c5cf62f0e20371ca10ed337a0f8fbb72c6811ea9347c05b407450",
+    "company_eligibility_results.json": "d1f3b36f442b8e79af8a692938ef3d953c0f422d5b0900743a4890efe56b26bd",
+    "phase1_full_results.json": "df65a1ad8677c81b6d17e9d622d90c10723dc4237cd241edcd3a7c69bcd92028"
+  }
+}

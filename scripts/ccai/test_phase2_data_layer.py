@@ -230,8 +230,8 @@ class TestServiceBoundaryAndAppIsolation(unittest.TestCase):
 
         rules = {rule.rule for rule in finsight_app.app.url_map.iter_rules()}
         self.assertIn("/api/mid1/companies", rules)
-        # Phase 3 adds /api/ccai/*; UI route /ccai remains absent.
-        self.assertNotIn("/ccai", rules)
+        # Phase 3+ APIs; Phase 4 hosts the /ccai research SPA on Flask.
+        self.assertIn("/ccai", rules)
         self.assertIn("/api/ccai/companies", rules)
 
     def test_analyze_route_file_present(self) -> None:

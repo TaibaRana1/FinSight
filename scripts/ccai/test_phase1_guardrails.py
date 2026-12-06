@@ -137,8 +137,8 @@ class TestExistingApplicationImports(unittest.TestCase):
         rules = sorted({rule.rule for rule in finsight_app.app.url_map.iter_rules()})
         self.assertIn("/api/mid1/companies", rules)
         self.assertIn("/mid2", rules)
-        # Phase 3 registers read-only /api/ccai/*; frontend /ccai page remains absent.
-        self.assertNotIn("/ccai", rules)
+        # Phase 3+ APIs; Phase 4 adds the /ccai SPA shell (read-only UI).
+        self.assertIn("/ccai", rules)
         self.assertIn("/api/ccai/companies", rules)
         self.assertIn("/api/ccai/health", rules)
 

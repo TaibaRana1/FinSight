@@ -1,0 +1,453 @@
+/* CCAI research workspace — extends FinSight Flask design tokens */
+
+.ccai-body {
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 500px at 10% -10%, #e8eef4 0%, transparent 55%),
+    radial-gradient(900px 420px at 100% 0%, #e6f0ea 0%, transparent 50%),
+    var(--page);
+}
+
+.ccai-skip {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--ink);
+  color: #fff;
+  padding: 8px 12px;
+  z-index: 100;
+}
+.ccai-skip:focus { left: 8px; }
+
+.ccai-topbar {
+  border-bottom: 1px solid var(--hairline);
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+.ccai-topbar__inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ccai-brand { display: flex; gap: 12px; align-items: center; }
+.ccai-brand__mark {
+  width: 42px; height: 42px;
+  display: grid; place-items: center;
+  border-radius: 12px;
+  border: 1px solid #c9d6e2;
+  background: linear-gradient(160deg, #f7fafc, #e8eef4);
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+.ccai-brand__eyebrow {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.ccai-brand__title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.ccai-role {
+  display: grid;
+  gap: 2px;
+  min-width: 140px;
+}
+.ccai-role label {
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.ccai-role select {
+  border: 1px solid var(--hairline-strong);
+  border-radius: 8px;
+  padding: 6px 10px;
+  background: #fff;
+}
+.ccai-role__hint {
+  margin: 0;
+  font-size: 0.68rem;
+  color: var(--muted-2);
+  max-width: 180px;
+}
+
+.ccai-shell {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 18px 20px 48px;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 20px;
+}
+
+.ccai-sidebar {
+  position: sticky;
+  top: 92px;
+  align-self: start;
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  background: rgba(255,255,255,0.8);
+}
+.ccai-sidebar__label {
+  margin: 0 0 6px;
+  padding: 0 8px;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted-2);
+}
+.ccai-nav {
+  display: block;
+  text-decoration: none;
+  color: var(--text);
+  padding: 9px 10px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+.ccai-nav:hover { background: var(--accent-soft); }
+.ccai-nav.is-active {
+  background: var(--accent);
+  color: #fff;
+}
+.ccai-sidebar__note {
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--card-soft);
+  border: 1px solid var(--hairline);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.ccai-sidebar__note strong {
+  display: block;
+  color: var(--text);
+  margin-bottom: 4px;
+  font-size: 0.8rem;
+}
+
+.ccai-main { min-width: 0; }
+.ccai-banner {
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #d8e3d9;
+  background: #f2f7f3;
+  color: #254033;
+  font-size: 0.9rem;
+}
+.ccai-status {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+}
+.ccai-status--error { background: var(--mismatch-bg); color: #7f1d1d; border: 1px solid #f3c1c1; }
+.ccai-status--info { background: var(--accent-soft); color: #243447; border: 1px solid #cdd8e4; }
+
+.ccai-loading, .ccai-empty {
+  padding: 36px 18px;
+  text-align: center;
+  color: var(--muted);
+  border: 1px dashed var(--hairline-strong);
+  border-radius: 16px;
+  background: rgba(255,255,255,0.65);
+}
+
+.ccai-page-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.ccai-page-head h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.55rem;
+  letter-spacing: -0.02em;
+}
+.ccai-page-head p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  max-width: 62ch;
+  font-size: 0.92rem;
+}
+
+.ccai-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.ccai-kpi {
+  background: #fff;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  padding: 12px 14px;
+  box-shadow: 0 8px 24px rgba(15,23,42,0.04);
+}
+.ccai-kpi__label {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.ccai-kpi__value {
+  font-family: var(--mono);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+.ccai-kpi__hint {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: var(--muted-2);
+}
+
+.ccai-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.ccai-card {
+  background: #fff;
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+.ccai-card h3 {
+  margin: 0 0 10px;
+  font-size: 0.98rem;
+  font-family: var(--serif);
+}
+.ccai-card__meta {
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.ccai-bar-list { display: grid; gap: 8px; }
+.ccai-bar-row { display: grid; grid-template-columns: 150px 1fr 48px; gap: 8px; align-items: center; font-size: 0.82rem; }
+.ccai-bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--neutral-bg);
+  overflow: hidden;
+}
+.ccai-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.ccai-bar-fill--exp { background: #8a6d3b; }
+.ccai-bar-fill--peer { background: #3d6b73; }
+.ccai-bar-count { font-family: var(--mono); text-align: right; color: var(--muted); }
+
+.ccai-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 12px;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  background: rgba(255,255,255,0.75);
+}
+.ccai-filters label {
+  display: grid;
+  gap: 3px;
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.ccai-filters input,
+.ccai-filters select {
+  min-width: 120px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 8px;
+  padding: 7px 9px;
+  background: #fff;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.88rem;
+  color: var(--text);
+}
+.ccai-filters .ccai-btn-row { display: flex; gap: 8px; align-items: end; }
+
+.ccai-btn {
+  border: 1px solid var(--hairline-strong);
+  background: #fff;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+.ccai-btn:hover { background: var(--card-soft); }
+.ccai-btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.ccai-btn--primary:hover { filter: brightness(1.05); background: var(--accent); }
+.ccai-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.ccai-table-wrap {
+  overflow: auto;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  background: #fff;
+}
+.ccai-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+.ccai-table th,
+.ccai-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--hairline);
+  text-align: left;
+  vertical-align: top;
+}
+.ccai-table th {
+  position: sticky;
+  top: 0;
+  background: #f8fafc;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  z-index: 1;
+}
+.ccai-table tr:hover td { background: #fafbfc; }
+.ccai-table a {
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: none;
+}
+.ccai-table a:hover { text-decoration: underline; }
+.ccai-mono { font-family: var(--mono); font-size: 0.8rem; }
+.ccai-muted { color: var(--muted); }
+.ccai-null { color: var(--muted-2); font-style: italic; }
+
+.ccai-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  border: 1px solid var(--hairline);
+  background: var(--neutral-bg);
+  color: var(--neutral);
+  white-space: nowrap;
+}
+.ccai-pill--ok { background: var(--verified-bg); color: var(--verified); border-color: #b7e0d5; }
+.ccai-pill--warn { background: var(--temporal-bg); color: var(--temporal); border-color: #efd3a0; }
+.ccai-pill--exp { background: #f7f0e4; color: #7a5a22; border-color: #e4d2ad; }
+.ccai-pill--info { background: var(--accent-soft); color: #31485e; border-color: #c5d3e0; }
+
+.ccai-pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.ccai-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.ccai-dl {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--hairline);
+  background: #fff;
+}
+.ccai-dl dt {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.ccai-dl dd {
+  margin: 4px 0 0;
+  font-size: 0.92rem;
+  word-break: break-word;
+}
+
+.ccai-prose {
+  white-space: pre-wrap;
+  line-height: 1.55;
+  font-size: 0.92rem;
+}
+.ccai-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+.ccai-list li::marker { color: var(--accent); }
+
+.ccai-compare-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.ccai-chip {
+  border: 1px solid var(--hairline-strong);
+  background: #fff;
+  border-radius: 999px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 0.82rem;
+}
+.ccai-chip.is-on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.ccai-limitations .ccai-card + .ccai-card { margin-top: 10px; }
+
+@media (max-width: 960px) {
+  .ccai-shell { grid-template-columns: 1fr; }
+  .ccai-sidebar { position: static; display: flex; flex-wrap: wrap; gap: 6px; }
+  .ccai-sidebar__label, .ccai-sidebar__note { width: 100%; }
+  .ccai-grid-2 { grid-template-columns: 1fr; }
+  .ccai-bar-row { grid-template-columns: 110px 1fr 40px; }
+}
