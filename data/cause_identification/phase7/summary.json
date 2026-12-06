@@ -1,0 +1,30 @@
+{
+  "generated_at_utc": "2026-12-06T18:54:10.285805+00:00",
+  "phase": "cause_identification_phase7",
+  "health": {
+    "ok": true,
+    "phase": "cause_identification_phase7",
+    "feature": "Automatic Identification of Anomaly Causes",
+    "lane": "cause_identification",
+    "distinct_from_ccai": true,
+    "companies": 8,
+    "explanations": 72,
+    "interpretations": 72,
+    "read_only": true
+  },
+  "companies_count": 8,
+  "periods": [
+    2024,
+    2025
+  ],
+  "anomaly_count": 72,
+  "ui_routes": [
+    "/causes",
+    "/causes/explorer",
+    "/causes/coverage",
+    "/causes/limitations"
+  ],
+  "api_prefix": "/api/causes",
+  "freeze_ok": true,
+  "phase6_freeze_created_or_verified": true
+}

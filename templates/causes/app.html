@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinSight — Anomaly Causes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='causes/causes.css') }}">
+</head>
+<body class="causes-body">
+<a class="causes-skip" href="#causes-main">Skip to content</a>
+
+<header class="causes-topbar">
+  <div class="causes-topbar__inner">
+    <div class="causes-brand">
+      <span class="causes-brand__mark" aria-hidden="true">◇</span>
+      <div>
+        <p class="causes-brand__eyebrow">FinSight · Cause Identification</p>
+        <h1 class="causes-brand__title">Anomaly Causes</h1>
+      </div>
+    </div>
+    <nav class="site-nav causes-site-nav" aria-label="FinSight workspaces">
+      <a class="nav-link" href="/mid1">Report Trust · Mid-1</a>
+      <a class="nav-link" href="/mid2">Report Trust · Mid-2</a>
+      <a class="nav-link" href="/ccai">Cross-Company Intelligence</a>
+      <a class="nav-link nav-link--active" href="/causes">Anomaly Causes</a>
+      <a class="btn btn--enterprise hidden" id="causes-enterprise-link" href="#" hidden target="_blank" rel="noopener noreferrer">Open Enterprise</a>
+    </nav>
+    <div class="causes-role">
+      <label for="causes-role-select">Simulated role</label>
+      <select id="causes-role-select" aria-describedby="causes-role-hint">
+        <option value="analyst">Analyst</option>
+        <option value="admin">Admin</option>
+        <option value="auditor">Auditor</option>
+      </select>
+      <p id="causes-role-hint" class="causes-role__hint">Demo RBAC claim — not a verified login.</p>
+    </div>
+  </div>
+</header>
+
+<div class="causes-shell">
+  <aside class="causes-sidebar" aria-label="Cause Identification sections">
+    <p class="causes-sidebar__label">Explore</p>
+    <a class="causes-nav" data-nav="overview" href="/causes">Company overview</a>
+    <a class="causes-nav" data-nav="explorer" href="/causes/explorer">Anomaly explorer</a>
+    <a class="causes-nav" data-nav="coverage" href="/causes/coverage">Coverage</a>
+    <a class="causes-nav" data-nav="limitations" href="/causes/limitations">Limitations</a>
+    <div class="causes-sidebar__note">
+      <strong>Independent lane</strong>
+      <p>Reads frozen Cause Identification Phases 1–6 only. Separate from CCAI. No LLM rewrites. Associations are not causation.</p>
+    </div>
+  </aside>
+
+  <main id="causes-main" class="causes-main" tabindex="-1">
+    <div id="causes-banner" class="causes-banner" role="note">
+      Potential financial implications are research interpretations. They are not proof of fraud, distress, or proven business causes.
+    </div>
+    <div id="causes-status" class="causes-status" hidden></div>
+    <div id="causes-view" class="causes-view" aria-live="polite">
+      <div class="causes-loading">Loading Anomaly Causes workspace…</div>
+    </div>
+  </main>
+</div>
+
+<script>
+  window.__CAUSES__ = {
+    enterpriseOrigin: {{ (enterprise_origin or '')|tojson }},
+    apiBase: {{ (api_base or '')|tojson }}
+  };
+</script>
+<script src="{{ url_for('static', filename='causes/causes-api.js') }}"></script>
+<script src="{{ url_for('static', filename='causes/causes-app.js') }}"></script>
+</body>
+</html>

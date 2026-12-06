@@ -1,5 +1,5 @@
 """
-FinSight Flask bridge — Mid-1, Mid-2, and CCAI UIs.
+FinSight Flask bridge — Mid-1, Mid-2, CCAI, and Cause Identification UIs.
 
 Run with:  python app.py
 Then open: http://127.0.0.1:5000/  (redirects to /mid2)
@@ -9,6 +9,8 @@ Then open: http://127.0.0.1:5000/  (redirects to /mid2)
   /mid2    → Final Iteration (Systems Limited) UI
   /ccai    → Cross-Company Anomaly Intelligence research SPA
   /api/ccai/* → CCAI read-only APIs (Phase 3)
+  /causes  → Automatic Identification of Anomaly Causes (Phase 7)
+  /api/causes/* → Cause Identification read-only APIs (Phase 7)
 
 Optional Mid-1 LLM / SEC ingest use process env vars (see DEPLOYMENT.md / README);
 those keys are never required for template Mid-1 or Mid-2 bundle viewing.
@@ -43,10 +45,12 @@ _SCRIPTS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripts
 if _SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, _SCRIPTS_DIR)
 from ccai.api import create_ccai_blueprint  # noqa: E402
+from cause_identification.api import create_causes_blueprint  # noqa: E402
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 32 * 1024 * 1024  # 32 MB PDF uploads
 app.register_blueprint(create_ccai_blueprint())
+app.register_blueprint(create_causes_blueprint())
 
 _MID1_STORES = {}
 _MID1_COMPANIES = {
@@ -97,6 +101,27 @@ def ccai_index():
 def ccai_spa(subpath):
     """Client-side routes under /ccai/* (companies, findings, coverage, …)."""
     return _ccai_page()
+
+
+def _causes_page():
+    """Cause Identification Phase 7 SPA — independent of CCAI."""
+    return render_template(
+        "causes/app.html",
+        enterprise_origin=_enterprise_origin(),
+        api_base="",  # same-origin relative /api/causes
+    )
+
+
+@app.route("/causes")
+@app.route("/causes/")
+def causes_index():
+    return _causes_page()
+
+
+@app.route("/causes/<path:subpath>")
+def causes_spa(subpath):
+    """Client-side routes under /causes/* (companies, anomalies, detail)."""
+    return _causes_page()
 
 
 def _mid1_store(ticker, source):

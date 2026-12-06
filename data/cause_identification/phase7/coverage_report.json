@@ -1,0 +1,205 @@
+{
+  "generated_at_utc": "2026-12-06T18:54:10.285805+00:00",
+  "companies": [
+    {
+      "ticker": "FCCL",
+      "company_name": "Fauji Cement Company Limited",
+      "reporting_basis": "separate",
+      "periods": [
+        2024,
+        2025
+      ],
+      "anomaly_count": 5,
+      "anomalous_count": 1,
+      "watch_count": 4,
+      "explanation_count": 5,
+      "interpretation_count": 5,
+      "insufficient_impact_count": 0,
+      "evidence_row_count": 34
+    },
+    {
+      "ticker": "KML",
+      "company_name": "KML",
+      "reporting_basis": "separate",
+      "periods": [
+        2024,
+        2025
+      ],
+      "anomaly_count": 13,
+      "anomalous_count": 3,
+      "watch_count": 10,
+      "explanation_count": 13,
+      "interpretation_count": 13,
+      "insufficient_impact_count": 1,
+      "evidence_row_count": 81
+    },
+    {
+      "ticker": "KOHC",
+      "company_name": "Kohat Cement Company Limited",
+      "reporting_basis": "separate",
+      "periods": [
+        2024,
+        2025
+      ],
+      "anomaly_count": 7,
+      "anomalous_count": 3,
+      "watch_count": 4,
+      "explanation_count": 7,
+      "interpretation_count": 7,
+      "insufficient_impact_count": 0,
+      "evidence_row_count": 40
+    },
+    {
+      "ticker": "KTML",
+      "company_name": "Kohinoor Textile Mills Limited",
+      "reporting_basis": "separate",
+      "periods": [
+        2024,
+        2025
+      ],
+      "anomaly_count": 11,
+      "anomalous_count": 2,
+      "watch_count": 9,
+      "explanation_count": 11,
+      "interpretation_count": 11,
+      "insufficient_impact_count": 0,
+      "evidence_row_count": 69
+    },
+    {
+      "ticker": "MLCF",
+      "company_name": "Maple Leaf Cement Factory Limited",
+      "reporting_basis": "consolidated",
+      "periods": [
+        2024,
+        2025
+      ],
+      "anomaly_count": 12,
+      "anomalous_count": 3,
+      "watch_count": 9,
+      "explanation_count": 12,
+      "interpretation_count": 12,
+      "insufficient_impact_count": 0,
+      "evidence_row_count": 73
+    },
+    {
+      "ticker": "NCL",
+      "company_name": "Nishat (Chunian) Limited",
+      "reporting_basis": "consolidated",
+      "periods": [
+        2025
+      ],
+      "anomaly_count": 3,
+      "anomalous_count": 3,
+      "watch_count": 0,
+      "explanation_count": 3,
+      "interpretation_count": 3,
+      "insufficient_impact_count": 0,
+      "evidence_row_count": 18
+    },
+    {
+      "ticker": "NML",
+      "company_name": "Nishat Mills Limited",
+      "reporting_basis": "consolidated",
+      "periods": [
+        2024,
+        2025
+      ],
+      "anomaly_count": 10,
+      "anomalous_count": 3,
+      "watch_count": 7,
+      "explanation_count": 10,
+      "interpretation_count": 10,
+      "insufficient_impact_count": 0,
+      "evidence_row_count": 66
+    },
+    {
+      "ticker": "SFL",
+      "company_name": "Sapphire Fibres Limited",
+      "reporting_basis": "unconsolidated",
+      "periods": [
+        2024,
+        2025
+      ],
+      "anomaly_count": 11,
+      "anomalous_count": 7,
+      "watch_count": 4,
+      "explanation_count": 11,
+      "interpretation_count": 11,
+      "insufficient_impact_count": 0,
+      "evidence_row_count": 76
+    }
+  ],
+  "phase5_summary": {
+    "explanations_assembled": 72,
+    "anomalous_considered": 25,
+    "watch_considered": 47,
+    "classification_counts": {
+      "MATHEMATICALLY_SUPPORTED": 2,
+      "PARTIALLY_SUPPORTED": 13,
+      "ASSOCIATION_SUPPORTED": 19,
+      "POSSIBLE_EXPLANATION": 36,
+      "UNRESOLVED": 1,
+      "INSUFFICIENT_EVIDENCE": 1
+    },
+    "claims_generated": 358
+  },
+  "phase6_summary": {
+    "interpretations_generated": 72,
+    "insufficient_evidence_cases": 1,
+    "impact_category_counts": {
+      "INSUFFICIENT_EVIDENCE": 1,
+      "INVENTORY_ACCUMULATION_TURNOVER": 3,
+      "LEVERAGE_DEBT_EXPOSURE": 11,
+      "LEVERAGE_EXPOSURE_RELIEF": 9,
+      "LIQUIDITY_CASH_FLOW_PRESSURE": 7,
+      "LIQUIDITY_POSITION_RELIEF": 6,
+      "OPERATING_COST_PRESSURE": 5,
+      "PROFITABILITY_MARGIN_PRESSURE": 4,
+      "PROFITABILITY_POSITION_RELIEF": 13,
+      "RECEIVABLES_COLLECTION_RISK": 2,
+      "REVENUE_DETERIORATION": 1,
+      "WORKING_CAPITAL_PRESSURE": 10
+    },
+    "severity_counts": {
+      "ELEVATED": 7,
+      "LIMITED": 41,
+      "MODERATE": 23,
+      "NOT_ASSIGNED": 1
+    }
+  },
+  "metrics": [
+    "administrative_expenses",
+    "cash_and_cash_equivalents",
+    "cost_of_sales",
+    "current_assets",
+    "current_liabilities",
+    "finance_cost",
+    "gross_profit",
+    "inventory",
+    "long_term_borrowings",
+    "operating_cash_flow",
+    "operating_profit",
+    "profit_after_tax",
+    "revenue",
+    "short_term_borrowings",
+    "trade_receivables"
+  ],
+  "impact_categories": [
+    "INSUFFICIENT_EVIDENCE",
+    "INVENTORY_ACCUMULATION_TURNOVER",
+    "LEVERAGE_DEBT_EXPOSURE",
+    "LEVERAGE_EXPOSURE_RELIEF",
+    "LIQUIDITY_CASH_FLOW_PRESSURE",
+    "LIQUIDITY_POSITION_RELIEF",
+    "OPERATING_COST_PRESSURE",
+    "PROFITABILITY_MARGIN_PRESSURE",
+    "PROFITABILITY_POSITION_RELIEF",
+    "RECEIVABLES_COLLECTION_RISK",
+    "REVENUE_DETERIORATION",
+    "WORKING_CAPITAL_PRESSURE"
+  ],
+  "periods": [
+    2024,
+    2025
+  ]
+}
