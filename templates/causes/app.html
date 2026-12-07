@@ -29,11 +29,9 @@
       </p>
     </div>
     <nav class="site-nav causes-site-nav" aria-label="FinSight workspaces">
-      <a class="nav-link" href="/mid1">Report Trust · Mid-1</a>
-      <a class="nav-link" href="/mid2">Report Trust · Mid-2</a>
-      <a class="nav-link" href="/ccai">Cross-Company Intelligence</a>
-      <a class="nav-link nav-link--active" href="/causes">Anomaly Causes</a>
-      <a class="btn btn--enterprise hidden" id="causes-enterprise-link" href="#" hidden target="_blank" rel="noopener noreferrer">Open Enterprise</a>
+      {% if enterprise_origin %}
+      <a class="btn btn--enterprise" href="{{ enterprise_origin.rstrip('/') }}/" target="_blank" rel="noopener noreferrer">Open Enterprise</a>
+      {% endif %}
     </nav>
     <div class="causes-role">
       <label for="causes-role-select">Simulated role</label>
