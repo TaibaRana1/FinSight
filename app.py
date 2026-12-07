@@ -1,22 +1,30 @@
 """
-FinSight Flask bridge — Mid-1, Mid-2, CCAI, and Cause Identification UIs.
+FinSight Flask platform — one app, one design system:
+Report Generation, Report Verification, Fraud Detection, CCAI, and
+Cause Identification UIs.
 
 Run with:  python app.py
-Then open: http://127.0.0.1:5000/  (redirects to /mid2)
+Then open: http://127.0.0.1:5000/  (lands on the FinSight cover page)
 
-  /        → redirects to /mid2 (Final Iteration landing)
-  /mid1    → FYP-1 Mid Evaluation UI
-  /mid2    → Final Iteration (Systems Limited) UI
+  /        → Cover page (FinSight wordmark + project description)
+  /mid1    → Report Generation UI (Phase 1)
+  /mid2    → Report Verification UI (Phase 2)
+  /fraud   → Fraud Detection (Phase 3 — dual-pipeline, multi-agent; same
+             engines as the Enterprise design, ported to Python)
   /ccai    → Cross-Company Anomaly Intelligence research SPA
   /api/ccai/* → CCAI read-only APIs (Phase 3)
   /causes  → Automatic Identification of Anomaly Causes (Phase 7)
   /api/causes/* → Cause Identification read-only APIs (Phase 7)
   /dossier → Unified Financial Intelligence Dossier (Trust / Causes / CCAI when available)
   /api/dossier/* → Intelligence Kernel dossier + report projection APIs
+  /api/ccai/* → CCAI read-only APIs
+  /causes  → Automatic Identification of Anomaly Causes SPA
+  /api/causes/* → Cause Identification read-only APIs
+  /api/fraud/* → Fraud Detection APIs (analyze, scan-docs, audit, history)
 
-Optional Mid-1 LLM / SEC ingest use process env vars (see DEPLOYMENT.md / README);
-those keys are never required for template Mid-1 or Mid-2 bundle viewing.
-Optional FINSIGHT_ENTERPRISE_ORIGIN enables the Enterprise link on the CCAI shell.
+Optional Report Generation LLM / SEC ingest use process env vars (see
+DEPLOYMENT.md / README); those keys are never required for template
+viewing.
 """
 
 import json
@@ -33,7 +41,7 @@ except ImportError:
     pass
 
 import requests
-from flask import Flask, jsonify, request, render_template, redirect
+from flask import Flask, jsonify, request, render_template
 
 from finsight_mid1part.src import demo_tools, finqa, ingest, llm
 from finsight_mid1part.src.pipeline import build_store
@@ -49,12 +57,14 @@ if _SCRIPTS_DIR not in sys.path:
 from ccai.api import create_ccai_blueprint  # noqa: E402
 from cause_identification.api import create_causes_blueprint  # noqa: E402
 from platform_kernel.api import create_dossier_blueprint  # noqa: E402
+from fraud.api import create_fraud_blueprint  # noqa: E402
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 32 * 1024 * 1024  # 32 MB PDF uploads
 app.register_blueprint(create_ccai_blueprint())
 app.register_blueprint(create_causes_blueprint())
 app.register_blueprint(create_dossier_blueprint())
+app.register_blueprint(create_fraud_blueprint())
 
 _MID1_STORES = {}
 _MID1_COMPANIES = {
@@ -66,31 +76,43 @@ _MID1_COMPANIES = {
 
 @app.route("/")
 def index():
-    """Default landing: Final Iteration (Mid-2)."""
-    return redirect("/mid2", code=302)
+    """Default landing: Report Verification (Mid-2), served directly at /.
 
-
-def _enterprise_origin() -> str:
-    """Optional Enterprise UI origin — never hardcode localhost into templates."""
-    return os.environ.get("FINSIGHT_ENTERPRISE_ORIGIN", "").strip()
+    The workspaces live at /mid1, /mid2, /fraud, /ccai and /causes. Rendering
+    Mid-2 directly at / keeps the preview gateway (which requires HTTP 200 at
+    /) happy without a redirect. UI routing only — no backend logic here.
+    """
+    return render_template("mid2.html")
 
 
 @app.route("/mid1")
 def mid1():
-    return render_template("mid1.html", enterprise_origin=_enterprise_origin())
+    return render_template("mid1.html")
 
 
 @app.route("/mid2")
 def mid2():
-    """FinSight Final iteration (Systems Limited) — separate page from Mid-1."""
-    return render_template("mid2.html", enterprise_origin=_enterprise_origin())
+    """Report Verification (Phase 2) — separate page from Report Generation."""
+    return render_template("mid2.html")
+
+
+@app.route("/fraud")
+@app.route("/fraud/")
+def fraud_index():
+    """Fraud Detection console (port of the Enterprise UI, no Node.js)."""
+    return render_template("fraud.html")
+
+
+@app.route("/fraud/<path:subpath>")
+def fraud_spa(subpath):
+    """Client-side sub-tab deep links under /fraud/* (e.g. /fraud/agents)."""
+    return render_template("fraud.html")
 
 
 def _ccai_page():
     """CCAI Phase 4 SPA shell — same origin as /api/ccai (no hardcoded API host)."""
     return render_template(
         "ccai/app.html",
-        enterprise_origin=_enterprise_origin(),
         api_base="",  # same-origin relative /api/ccai
     )
 
@@ -111,7 +133,6 @@ def _causes_page():
     """Cause Identification Phase 7 SPA — independent of CCAI."""
     return render_template(
         "causes/app.html",
-        enterprise_origin=_enterprise_origin(),
         api_base="",  # same-origin relative /api/causes
     )
 
@@ -127,7 +148,9 @@ def causes_spa(subpath):
     """Client-side routes under /causes/* (companies, anomalies, detail)."""
     return _causes_page()
 
-
+def _enterprise_origin() -> str:
+    """Optional Enterprise UI origin — never hardcode localhost into templates."""
+    return os.environ.get("FINSIGHT_ENTERPRISE_ORIGIN", "").strip()
 @app.route("/dossier")
 @app.route("/dossier/")
 def dossier_index():

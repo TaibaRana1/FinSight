@@ -3,43 +3,124 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FinSight — Fraud Investigation</title>
+<title>FinSight — Fraud Detection</title>
+<meta name="theme-color" content="#f4f6fa">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-<link rel="stylesheet" href="{{ url_for('static', filename='reporting.css') }}">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='finsight.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='fraud/fraud.css') }}">
 </head>
-<body class="reporting-body">
-  <header class="reporting-header">
-    <div>
-      <p class="reporting-eyebrow">Separate investigation lane</p>
-      <h1>Fraud Investigation</h1>
-      <p class="reporting-lead">
-        Enterprise Fraud &amp; Transaction Intelligence stays independent from financial-statement
-        dossier synthesis. It is not merged into Trust, Causes, or CCAI.
-      </p>
-    </div>
-    {% set active_nav = 'fraud' %}
-    {% include 'partials/finsight_nav.html' %}
-  </header>
+<body>
 
-  <main class="reporting-main">
-    <section class="reporting-panel">
-      <h2>Enterprise entry</h2>
-      {% if enterprise_origin %}
-      <p>Enterprise UI is configured for this deployment.</p>
-      <a class="btn btn--primary" href="{{ enterprise_origin.rstrip('/') }}/" target="_blank" rel="noopener noreferrer">Open Enterprise Fraud UI</a>
-      {% else %}
-      <p>
-        Set <code>FINSIGHT_ENTERPRISE_ORIGIN</code> to the Enterprise app origin (for example
-        <code>http://127.0.0.1:3000</code>) to enable a direct launch link. Until then, run the
-        independently runnable Enterprise application separately.
-      </p>
-      {% endif %}
-      <p class="reporting-meta">
-        Return to the primary product: <a href="/dossier">Company Intelligence / Dossier</a>.
-      </p>
-    </section>
-  </main>
+{% set nav_active = 'shield' %}
+{% include "_nav.html" %}
+
+<header class="fs-hero fraud-hero">
+  <div class="fs-hero__inner">
+    <div class="fs-hero__row">
+      <div class="fraud-hero__copy">
+        <p class="fs-eyebrow">Phase 3 · dual-pipeline · multi-agent · SOX / SEC / GAAP / FinCEN aware</p>
+        <h1 class="fs-hero__title">Fraud Detection</h1>
+        <p class="fs-hero__pitch">
+          Run a forensic analysis over a payment ledger and its documents: DBSCAN clusters
+          disbursements, the relationship graph maps vendors and accounts, six specialised
+          agents raise evidence-backed findings, and a weighted 0–100 score summarises the risk.
+        </p>
+      </div>
+      <div class="fraud-controls" aria-label="Analysis controls">
+        <label class="fs-field fraud-controls__field">
+          <span class="fs-label">Report type</span>
+          <select id="fraud-report-type" class="fs-select">
+            <option value="10-K">10-K — Annual deep scan</option>
+            <option value="10-Q">10-Q — Quarterly flash</option>
+            <option value="INVOICE_BATCH">Invoice batch — Real-time</option>
+          </select>
+        </label>
+        <label class="fs-field fraud-controls__field">
+          <span class="fs-label">Role (simulated) <i class="fs-info-dot" data-tip="Roles are selected in the UI for demonstration. APIs check permissions against the claimed role — there is no login.">i</i></span>
+          <select id="fraud-role" class="fs-select">
+            <option value="admin">Admin</option>
+            <option value="analyst">Analyst</option>
+            <option value="auditor">Auditor (read-only)</option>
+          </select>
+        </label>
+        <label class="fs-field fraud-controls__field">
+          <span class="fs-label">Data source</span>
+          <select id="fraud-graph-source" class="fs-select">
+            <option value="planted">Demo corpus (planted patterns)</option>
+            <option value="ledger">My ledger (CSV upload)</option>
+          </select>
+        </label>
+        <div class="fraud-controls__actions">
+          <label class="fs-switch" title="Show plain-English explanations">
+            <input type="checkbox" id="fraud-plain-mode" checked>
+            <span class="fs-switch__track" aria-hidden="true"></span>
+            Plain language
+          </label>
+          <button type="button" id="fraud-run" class="fs-btn fs-btn--primary fraud-run">
+            <span id="fraud-run-icon" aria-hidden="true">▶</span>
+            <span id="fraud-run-label">Run analysis</span>
+          </button>
+        </div>
+        <div id="fraud-risk-chip" class="fraud-risk-chip" hidden></div>
+      </div>
+    </div>
+    <div id="fraud-stages" class="fraud-stages" hidden aria-hidden="true"></div>
+  </div>
+</header>
+
+<main class="fraud-main">
+  <!-- ledger upload (visible only in ledger mode) -->
+  <section id="fraud-ledger-panel" class="fs-card fraud-ledger" hidden>
+    <div class="fs-card__head">
+      <div>
+        <h2 class="fs-card__title">Upload a payment ledger</h2>
+        <p class="fs-card__note">
+          CSV with columns <code class="fs-mono">id, vendorId, amount</code> — optional:
+          <span class="fs-mono">vendorName, date, category, department, approver, hourOfDay, isWeekend</span>.
+          Limits: 8 MB / 25,000 rows. Oversize files are refused entirely, never truncated.
+        </p>
+      </div>
+      <div class="fraud-ledger__actions">
+        <button type="button" id="fraud-ledger-template" class="fs-btn fs-btn--sm">Download CSV template</button>
+        <button type="button" id="fraud-ledger-choose" class="fs-btn fs-btn--sm fs-btn--primary">Choose file</button>
+        <input type="file" id="fraud-ledger-file" accept=".csv,text/csv" hidden>
+      </div>
+    </div>
+    <div id="fraud-ledger-progress" class="fraud-ledger__progress" hidden>
+      <p class="fs-message" id="fraud-ledger-phase">Reading file…</p>
+      <div class="fs-progress"><div class="fs-progress__bar" id="fraud-ledger-bar" style="width:0%"></div></div>
+    </div>
+    <div id="fraud-ledger-error" class="fs-message--error" hidden></div>
+    <div id="fraud-ledger-summary" class="fraud-ledger__summary" hidden></div>
+    <div id="fraud-ledger-preview" hidden></div>
+    <div class="fraud-ledger__actions-row">
+      <button type="button" id="fraud-ledger-analyze" class="fs-btn fs-btn--primary" disabled>Analyze uploaded ledger</button>
+      <button type="button" id="fraud-ledger-clear" class="fs-btn fs-btn--ghost">Clear</button>
+    </div>
+  </section>
+
+  <div id="fraud-status" class="fraud-status" hidden></div>
+
+  <nav class="fs-tabs fraud-tabs" id="fraud-tabs" aria-label="Fraud detection sections"></nav>
+
+  <div id="fraud-content" class="fraud-content fs-scroll-x"></div>
+
+  <p class="fraud-meta" id="fraud-meta">No analysis has been run yet.</p>
+</main>
+
+<footer class="fs-footer">
+  <div class="fs-footer__inner">
+    <span>FinSight · Fraud Detection — demonstration on a synthetic corpus with planted fraud patterns; scores summarise evidence intensity, not proof of fraud.</span>
+    <span>Rule-based multi-agent analysis — every finding is tied to its evidence.</span>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='finsight.js') }}"></script>
+<script src="{{ url_for('static', filename='fraud/fraud-api.js') }}"></script>
+<script src="{{ url_for('static', filename='fraud/fraud-app.js') }}"></script>
+<script src="{{ url_for('static', filename='fraud/fraud-tabs.js') }}"></script>
+<script src="{{ url_for('static', filename='fraud/fraud-tabs2.js') }}"></script>
 </body>
 </html>

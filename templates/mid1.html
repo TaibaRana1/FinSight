@@ -3,49 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FinSight - FYP-1 Mid Evaluation</title>
+<title>FinSight — Report Generation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='finsight.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='mid1.css') }}">
 </head>
 <body>
 
+{% set nav_active = 'doc' %}
+{% include "_nav.html" %}
+
 <section id="mid1-landing" class="landing">
   <header class="hero">
     <div class="hero__top">
       <div>
-        <p class="hero__eyebrow">Evidence, numbers, time</p>
-        <h1 class="hero__mark">FinSight</h1>
+        <p class="hero__eyebrow">Phase 1 · evidence, numbers, time</p>
+        <h1 class="hero__mark">Report Generation</h1>
       </div>
-      <nav class="site-nav" aria-label="Project workspaces">
-        <a class="nav-link nav-link--on-dark nav-link--active" href="/mid1">FYP-1 Mid Evaluation</a>
-        <a class="nav-link nav-link--on-dark" href="/mid2">Final Iteration</a>
-        <a class="nav-link nav-link--on-dark" href="/ccai">Cross-Company Intelligence</a>
-        <a class="nav-link nav-link--on-dark" href="/causes">Anomaly Causes</a>
-        {% if enterprise_origin %}
-        <a class="btn btn--enterprise" href="{{ enterprise_origin.rstrip('/') }}/" target="_blank" rel="noopener noreferrer">Open Enterprise</a>
-        {% endif %}
-      </nav>
     </div>
     <p class="hero__pitch">
       Generate an evidence-linked report, edit claims, and verify every number against
-      SEC sample, FinQA, or live EDGAR data - with deliberate error demos for defense.
+      SEC sample, FinQA, or live EDGAR data — with deliberate error demos for defense.
     </p>
-    <ol class="pipeline mid1-pipeline" aria-label="Mid1 verification pipeline">
-      <li><span>01</span>Data source</li>
-      <li><span>02</span>Clean &amp; align</li>
-      <li><span>03</span>Python metrics</li>
-      <li><span>04</span>Report writer</li>
-      <li><span>05</span>Claim verification</li>
+    <ol class="pipeline mid1-pipeline" aria-label="Report generation pipeline">
+      <li>Data source</li>
+      <li>Clean &amp; align</li>
+      <li>Python metrics</li>
+      <li>Report writer</li>
+      <li>Claim verification</li>
     </ol>
   </header>
 
   <div class="workspace-shell">
-    <section class="workspace-card" aria-label="Mid1 report settings">
+    <section class="workspace-card" aria-label="Report generation settings">
       <div class="workspace-card__head">
         <div>
-          <p class="workspace-card__kicker">FYP-1 mid evaluation</p>
+          <p class="workspace-card__kicker">Phase 1 · Report Generation</p>
           <h2 class="workspace-card__title">Configure &amp; generate</h2>
         </div>
         <input id="mid1-search" class="search-input" type="search" placeholder="Search company..." autocomplete="off">
@@ -74,7 +70,7 @@
       </div>
 
       <p id="mid1-error" class="message message--error" role="alert" hidden></p>
-      <p id="mid1-status" class="message">Loading Mid1 data sources...</p>
+      <p id="mid1-status" class="message">Loading data sources…</p>
 
       <details class="mid1-pipeline-report panel">
         <summary class="mid1-pipeline-report__summary">Pipeline report — what happens at each stage</summary>
@@ -164,38 +160,29 @@
 <section id="mid1-results" class="results" hidden>
   <header class="results__top">
     <div class="results__brand">
-      <button id="mid1-back" class="btn btn--ghost" type="button"><- Back</button>
+      <button id="mid1-back" class="btn btn--ghost" type="button">&lt;- Back</button>
       <div>
-        <h1>FinSight</h1>
-        <p>FYP-1 Mid Evaluation | evidence-linked verification</p>
+        <h1>Report Generation</h1>
+        <p>Phase 1 · evidence-linked verification</p>
       </div>
     </div>
     <div class="results__top-right">
-      <nav class="site-nav" aria-label="Project workspaces">
-        <a class="nav-link nav-link--active" href="/mid1">FYP-1 Mid Evaluation</a>
-        <a class="nav-link" href="/mid2">Final Iteration</a>
-        <a class="nav-link" href="/ccai">Cross-Company Intelligence</a>
-        <a class="nav-link" href="/causes">Anomaly Causes</a>
-        {% if enterprise_origin %}
-        <a class="btn btn--enterprise btn--enterprise-light" href="{{ enterprise_origin.rstrip('/') }}/" target="_blank" rel="noopener noreferrer">Open Enterprise</a>
-        {% endif %}
-      </nav>
-      <span class="pill-badge">FYP-1 Mid Eval</span>
+      <span class="pill-badge">Phase 1</span>
     </div>
   </header>
 
-  <ol class="pipeline pipeline--light pipeline--done mid1-pipeline results__pipeline" aria-label="Completed Mid1 pipeline">
-    <li><span>01</span>Data source</li>
-    <li><span>02</span>Clean &amp; align</li>
-    <li><span>03</span>Python metrics</li>
-    <li><span>04</span>Report writer</li>
-    <li><span>05</span>Claim verification</li>
+  <ol class="pipeline pipeline--light pipeline--done mid1-pipeline results__pipeline" aria-label="Completed report generation pipeline">
+    <li>Data source</li>
+    <li>Clean &amp; align</li>
+    <li>Python metrics</li>
+    <li>Report writer</li>
+    <li>Claim verification</li>
   </ol>
 
   <div class="results__meta">
     <div>
       <h2 id="mid1-result-company">-</h2>
-      <p id="mid1-result-meta">-</p>
+      <p id="mid1-result-meta">Phase 1 report generation and verification</p>
     </div>
     <div class="results__meta-actions">
       <span id="mid1-result-mode" class="mode-badge"></span>
@@ -252,7 +239,7 @@
   </section>
 
   <p class="mid1__score-note">
-    Claim support rate = Supported / all claims checked × 100 (transparent Mid-Eval heuristic, not a
+    Claim support rate = Supported / all claims checked × 100 (transparent rule-based heuristic, not a
     validated trust score). Contradicted and Unverifiable claims stay visible in the counts.
     Temporal / unit / calculation issues are listed per claim. Overall verdict is rule-based in Python.
   </p>

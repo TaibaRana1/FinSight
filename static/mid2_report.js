@@ -21,6 +21,7 @@
     const host = document.getElementById("visual-report");
     if (!host || !data.snapshot) return;
     const S = data.snapshot, sum = data.summary || {}, co = data.company || {};
+    const cur = (co.currency || "PKR").trim();
     const v = (m, p) => S[m]?.[p]?.v;
     const [P0, P1] = ["FY2024", "FY2025"];
 
@@ -67,6 +68,8 @@
     const rev0 = v("Revenue", P0), rev1 = v("Revenue", P1), ni0 = v("NetIncome", P0), ni1 = v("NetIncome", P1);
     const gm0 = v("GrossProfitMargin", P0), gm1 = v("GrossProfitMargin", P1), nm1 = v("NetProfitMargin", P1);
     const de0 = v("DebtToEquity", P0), de1 = v("DebtToEquity", P1), cr1 = v("CurrentRatio", P1);
+    // Revenue growth may live in the metrics snapshot or only in the headline block.
+    const revGrowth = v("RevenueGrowth", P1) ?? (data.headline || {}).RevenueGrowth;
     const pct = sum.trust_score ?? 0, bad = sum.contradicted || 0;
     const verdict = bad ? "Some numbers don't match the source" : sum.unverifiable ? "Mostly verified, a few need a look" : "Every number checked out";
 
@@ -74,7 +77,7 @@
     <section class="vr-hero ${bad ? "vr-hero--warn" : ""}">
       <div class="vr-ring" style="--p:${pct}"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="vr-ring__bg"/><circle cx="60" cy="60" r="52" class="vr-ring__fg"/></svg><span><b>${pct}</b>%<small>trust</small></span></div>
       <div class="vr-hero__txt">
-        <h3>${esc(co.name || "Systems Limited")}: ${P1} in one minute</h3>
+        <h3>${esc(co.name || "The company")}: ${P1} in one minute</h3>
         <p class="vr-hero__verdict">${verdict}</p>
         <p>${sum.supported || 0} of ${sum.total_claims || 0} figures in this AI-written report were matched to the company's own annual report.</p>
         <div class="vr-pills"><span class="vr-pill vr-pill--ok">✔ ${sum.supported || 0} verified</span><span class="vr-pill ${bad ? "vr-pill--bad" : ""}">✖ ${bad} wrong</span><span class="vr-pill ${sum.unverifiable ? "vr-pill--warn" : ""}">? ${sum.unverifiable || 0} unclear</span></div>
@@ -84,32 +87,32 @@
     <h3 class="vr-h">How much did the company earn?</h3>
     <div class="vr-grid vr-grid--2">
       <article class="vr-card vr-card--sales"><h4>Sales (revenue)</h4>
-        <div class="vr-big">PKR <span data-count="${rev1}" data-dec="1">${f(rev1)}</span><small> billion</small></div>
+        <div class="vr-big">${cur} <span data-count="${rev1}" data-dec="1">${f(rev1)}</span><small> billion</small></div>
         ${delta(rev0, rev1)} <span class="vr-sub">more than last year · ${chip("Revenue", P1)}</span>
         <div class="vr-bars">${bars("Revenue", "B")}</div></article>
       <article class="vr-card vr-card--profit"><h4>Profit (what's left at the end)</h4>
-        <div class="vr-big">PKR <span data-count="${ni1}" data-dec="1">${f(ni1)}</span><small> billion</small></div>
+        <div class="vr-big">${cur} <span data-count="${ni1}" data-dec="1">${f(ni1)}</span><small> billion</small></div>
         ${delta(ni0, ni1)} <span class="vr-sub">more than last year · ${chip("NetIncome", P1)}</span>
         <div class="vr-bars">${bars("NetIncome", "B")}</div></article>
     </div>
 
-    <h3 class="vr-h">Where does each PKR 100 of sales go?</h3>
+    <h3 class="vr-h">Where does each ${cur} 100 of sales go?</h3>
     <article class="vr-card">
       ${split(P0)}${split(P1)}
       <p class="vr-legend"><span class="vr-dot vr-dot--cost"></span>Cost of doing the work <span class="vr-dot vr-dot--other"></span>Overheads, tax &amp; other <span class="vr-dot vr-dot--keep"></span>Kept as profit</p>
-      <p class="vr-say">Out of every PKR 100 customers paid, the company now keeps <b>PKR ${f(nm1, 2)}</b> as profit (up from PKR ${f(v("NetProfitMargin", P0), 2)}), and <b>PKR ${f(gm1, 2)}</b> is left after the direct cost of delivering the work. ${chip("NetProfitMargin", P1)} ${chip("GrossProfitMargin", P1)}</p>
+      <p class="vr-say">Out of every ${cur} 100 customers paid, the company now keeps <b>${cur} ${f(nm1, 2)}</b> as profit (up from ${cur} ${f(v("NetProfitMargin", P0), 2)}), and <b>${cur} ${f(gm1, 2)}</b> is left after the direct cost of delivering the work. ${chip("NetProfitMargin", P1)} ${chip("GrossProfitMargin", P1)}</p>
     </article>
 
     <h3 class="vr-h">Is the company financially safe?</h3>
     <div class="vr-grid vr-grid--2">
-      ${meter("DebtToEquity", 2, [0, 1], de1 < 1 ? "Low debt" : "", "Debt vs. owners' money", `For every PKR 1 the owners put in, the company owes <b>PKR ${f(de1, 2)}</b>. Under 1 means it relies more on its own money than on borrowing.`)}
-      ${meter("CurrentRatio", 4, [1.5, 4], cr1 >= 1.5 ? "Comfortable" : "", "Cash cushion", `The company holds <b>PKR ${f(cr1, 2)}</b> of quickly usable assets for every PKR 1 of bills due within a year.`)}
+      ${meter("DebtToEquity", 2, [0, 1], de1 < 1 ? "Low debt" : "", "Debt vs. owners' money", `For every ${cur} 1 the owners put in, the company owes <b>${cur} ${f(de1, 2)}</b>. Under 1 means it relies more on its own money than on borrowing.`)}
+      ${meter("CurrentRatio", 4, [1.5, 4], cr1 >= 1.5 ? "Comfortable" : "", "Cash cushion", `The company holds <b>${cur} ${f(cr1, 2)}</b> of quickly usable assets for every ${cur} 1 of bills due within a year.`)}
     </div>
 
     <h3 class="vr-h">What to remember</h3>
     <ul class="vr-take">
-      <li><span>💰</span>Sales grew <b>${f(v("RevenueGrowth", P1), 2)}%</b> to <b>PKR ${f(rev1)}B</b>.</li>
-      <li><span>📈</span>Profit rose from <b>PKR ${f(ni0)}B</b> to <b>PKR ${f(ni1)}B</b>, growing faster than sales.</li>
+      <li><span>💰</span>Sales grew <b>${revGrowth == null ? "—" : `${f(revGrowth, 2)}%`}</b> to <b>${cur} ${f(rev1)}B</b>.</li>
+      <li><span>📈</span>Profit rose from <b>${cur} ${f(ni0)}B</b> to <b>${cur} ${f(ni1)}B</b>, growing faster than sales.</li>
       <li><span>🧮</span>Gross margin improved by <b>${f(gm1 - gm0, 2)} points</b>, so the company is more efficient.</li>
       <li><span>🛡️</span>Debt is still low at <b>${f(de1, 2)}x</b>${de1 > de0 ? ", though slightly higher than " + f(de0, 2) + "x last year" : ""}.</li>
       <li><span>✅</span>Every figure is tagged with the report page it came from. Hover a green tag to see it.</li>

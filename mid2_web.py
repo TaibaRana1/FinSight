@@ -28,14 +28,14 @@ REFERENCE_JSON = DATA / "reference" / "SYS_independent_reference.json"
 REQUIRED = (REPORT_TXT, CLAIMS_JSON, CLEAN_JSON, METRICS_JSON, VERIFY_JSON)
 
 STATUS_COLORS = {
-    "Supported": "#1b7f4a",
-    "Contradicted": "#b42318",
-    "Unverifiable": "#b54708",
+    "Supported": "#34d399",
+    "Contradicted": "#fb7185",
+    "Unverifiable": "#fbbf24",
 }
 STATUS_BG = {
-    "Supported": "#e8f7ef",
-    "Contradicted": "#fdecea",
-    "Unverifiable": "#fff4e5",
+    "Supported": "#123529",
+    "Contradicted": "#3b1a22",
+    "Unverifiable": "#3a3117",
 }
 
 
@@ -349,8 +349,8 @@ def load_bundle() -> dict[str, Any]:
         "available": True,
         "snapshot": snapshot,
         "company": {
-            "ticker": metrics.get("entity") or "SYS",
-            "name": metrics.get("name") or "Systems Limited",
+            "ticker": metrics.get("entity") or "CO",
+            "name": metrics.get("name") or "Company",
             "currency": metrics.get("currency") or cleaned.get("currency") or "PKR",
             "basis": metrics.get("basis") or cleaned.get("basis") or "consolidated",
             "period_kind": metrics.get("period_kind") or "annual",

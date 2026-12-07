@@ -1,19 +1,13 @@
-.mid2-hero {
-  background:
-    linear-gradient(180deg, rgba(4, 18, 22, 0.58) 0%, rgba(6, 22, 28, 0.78) 55%, rgba(8, 20, 26, 0.94) 100%),
-    url("bg7.jpg") center top / cover no-repeat,
-    radial-gradient(circle at 70% 18%, rgba(45, 168, 158, 0.22), transparent 42%),
-    #041418;
-}
+/* hero background is unified platform-wide (style.css) — no photo override */
 
 .mid2-pipeline {
   grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
 .pill-badge--on-dark {
-  background: rgba(255, 255, 255, 0.12);
-  color: #e8f4f2;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(13, 148, 136, 0.09);
+  color: #0f766e;
+  border: 1px solid rgba(13, 148, 136, 0.3);
 }
 
 .mid2-company-grid {
@@ -51,9 +45,10 @@
 }
 
 .mid2-tabs__btn--active {
-  color: var(--text);
+  color: var(--fs-primary);
   background: var(--accent-soft);
-  border-color: #c5d2de;
+  border-color: rgba(13, 148, 136, 0.45);
+  font-weight: 600;
 }
 
 .mid2-panel {
@@ -144,9 +139,8 @@
 }
 
 .mid2-dropzone {
-  border: 1.5px dashed #8aa0a8;
-  background:
-    linear-gradient(180deg, rgba(232, 242, 240, 0.55), rgba(246, 248, 247, 0.9));
+  border: 1.5px dashed rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.02);
   border-radius: 14px;
   padding: 28px 18px;
   text-align: center;
@@ -158,8 +152,8 @@
 .mid2-dropzone:hover,
 .mid2-dropzone:focus-visible,
 .mid2-dropzone--active {
-  border-color: #2d6a63;
-  background: rgba(232, 242, 240, 0.95);
+  border-color: var(--fs-primary);
+  background: var(--fs-primary-soft);
   outline: none;
 }
 
@@ -175,13 +169,7 @@
   font-size: 0.86rem;
 }
 
-.message--warn {
-  color: #8a5a00;
-  background: #fff4e5;
-  border: 1px solid #f0d7a8;
-  border-radius: 10px;
-  padding: 10px 12px;
-}
+/* message--warn now comes from style.css (unified tokens) */
 
 @media (max-width: 720px) {
   .mid2-pipeline {

@@ -3,9 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FinSight - Final Iteration (Systems Limited)</title>
+<title>FinSight — Report Verification</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='finsight.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='mid1.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='mid2.css') }}">
@@ -13,61 +15,77 @@
 </head>
 <body>
 
+{% set nav_active = 'dashboard' %}
+{% include "_nav.html" %}
+
 <section id="mid2-landing" class="landing mid2-landing">
   <header class="hero mid2-hero">
     <div class="hero__top">
       <div>
-        <p class="hero__eyebrow">Systems Limited · PKR · annual</p>
-        <h1 class="hero__mark">FinSight</h1>
+        <p class="hero__eyebrow" id="mid2-hero-eyebrow">Phase 2 · company report verified against official filings</p>
+        <h1 class="hero__mark">Report Verification</h1>
       </div>
       <nav class="site-nav" aria-label="Project workspaces">
         <a class="nav-link nav-link--on-dark" href="/mid1">FYP-1 Mid Evaluation</a>
         <a class="nav-link nav-link--on-dark nav-link--active" href="/mid2">Final Iteration</a>
         <a class="nav-link nav-link--on-dark" href="/ccai">Cross-Company Intelligence</a>
         <a class="nav-link nav-link--on-dark" href="/causes">Anomaly Causes</a>
-        <a class="nav-link nav-link--on-dark" href="/dossier">Dossier</a>
         {% if enterprise_origin %}
         <a class="btn btn--enterprise" href="{{ enterprise_origin.rstrip('/') }}/" target="_blank" rel="noopener noreferrer">Open Enterprise</a>
         {% endif %}
       </nav>
     </div>
     <p class="hero__pitch">
-      Audit the completed Mid-2 pipeline for Systems Limited: cleaned annual facts,
+      Audit the completed verification pipeline: cleaned annual facts,
       Python metrics, generated report, extracted claims, live error demos, and
       external PDF verification against official evidence.
     </p>
-    <ol class="pipeline mid2-pipeline" aria-label="Mid2 auditing pipeline">
-      <li><span>01</span>Cleaned data</li>
-      <li><span>02</span>Python metrics</li>
-      <li><span>03</span>Generated report</li>
-      <li><span>04</span>Claim extraction</li>
-      <li><span>05</span>Verification</li>
+    <ol class="pipeline mid2-pipeline" aria-label="Verification pipeline">
+      <li>Cleaned data</li>
+      <li>Python metrics</li>
+      <li>Generated report</li>
+      <li>Claim extraction</li>
+      <li>Verification</li>
     </ol>
   </header>
 
   <div class="workspace-shell">
-    <section class="workspace-card" aria-label="Mid2 Systems Limited audit">
+    <section class="workspace-card" aria-label="Report verification audit">
       <div class="workspace-card__head">
         <div>
-          <p class="workspace-card__kicker">FinSight Final iteration</p>
-          <h2 class="workspace-card__title">Systems Limited audit</h2>
+          <p class="workspace-card__kicker">Phase 2 · Report Verification</p>
+          <h2 class="workspace-card__title" id="mid2-workspace-title">Company audit</h2>
         </div>
-        <span id="mid2-ready" class="ready-line">Loading Mid-2 outputs…</span>
+        <span id="mid2-ready" class="ready-line">Loading verification outputs…</span>
       </div>
 
+      <div id="mid2-empty" class="mid2-empty" hidden>
+        <div class="mid2-empty__icon" aria-hidden="true">&#9679;</div>
+        <h3 class="mid2-empty__title">Verification outputs not found yet</h3>
+        <p class="mid2-empty__text">
+          This page renders the gold outputs produced by the verification pipeline
+          (cleaned facts, metrics, report, claims and verification files). Once the
+          pipeline outputs are in the project folder, reload this page and every
+          number, claim and chart below is populated automatically.
+        </p>
+        <div id="mid2-empty-files" class="mid2-empty__files"></div>
+        <p class="mid2-empty__hint">Tip: everything on this tab is read-only — pipeline outputs are never modified by the UI.</p>
+      </div>
+
+      <div id="mid2-workspace-body">
       <div class="company-grid mid2-company-grid" role="listbox" aria-label="Companies">
         <button type="button" class="company-card company-card--selected" role="option" aria-selected="true" disabled>
-          <span class="company-card__ticker">SYS</span>
+          <span class="company-card__ticker" id="mid2-company-ticker">—</span>
           <span>
-            <span class="company-card__name">Systems Limited</span>
-            <span class="company-card__meta">PKR · consolidated · FY2025 vs FY2024</span>
+            <span class="company-card__name" id="mid2-company-name">Company</span>
+            <span class="company-card__meta" id="mid2-company-meta">Awaiting verification outputs</span>
           </span>
         </button>
       </div>
 
       <p id="mid2-error" class="message message--error" role="alert" hidden></p>
 
-      <nav class="mid2-tabs" aria-label="Mid-2 sections">
+      <nav class="mid2-tabs" aria-label="Report verification sections">
         <button type="button" class="mid2-tabs__btn" data-mid2-tab="dashboard">Dashboard</button>
         <button type="button" class="mid2-tabs__btn mid2-tabs__btn--active" data-mid2-tab="report">Visual Report</button>
         <button type="button" class="mid2-tabs__btn" data-mid2-tab="claims">Claim Extraction</button>
@@ -115,24 +133,24 @@
           </article>
         </section>
 
-        <section class="mid1-metrics" aria-label="FY2025 headline metrics">
+        <section class="mid1-metrics" aria-label="Headline metrics">
           <div class="mid1-metrics__head">
-            <h3 class="mid1-metrics__title">FY2025 headline metrics</h3>
-            <p class="mid1-metrics__note">Computed in Python from Systems Limited annual statements (read-only Mid-2 outputs).</p>
+            <h3 class="mid1-metrics__title" id="mid2-headline-title">Headline metrics</h3>
+            <p class="mid1-metrics__note" id="mid2-headline-note">Computed in Python from the company's annual statements (read-only verification outputs).</p>
           </div>
           <div id="mid2-headline-grid" class="mid1-metrics__grid"></div>
         </section>
 
-        <section class="mid1-metrics" aria-label="FY2024 dual-basis ratios">
+        <section class="mid1-metrics" aria-label="Dual-basis ratios">
           <div class="mid1-metrics__head">
-            <h3 class="mid1-metrics__title">FY2024 ratios — original vs restated</h3>
-            <p class="mid1-metrics__note">Original from AR2024; restated from AR2025 comparative column.</p>
+            <h3 class="mid1-metrics__title" id="mid2-dual-title">Prior-year ratios — original vs restated</h3>
+            <p class="mid1-metrics__note">Original from the prior annual report; restated from the latest comparative column.</p>
           </div>
           <div id="mid2-dual-basis-grid" class="mid1-metrics__grid"></div>
         </section>
 
         <section class="panel">
-          <h2 class="panel__title">Restatement differences (5)</h2>
+          <h2 class="panel__title" id="mid2-restatement-title">Restatement differences</h2>
           <div class="mid1__table-wrap">
             <table>
               <thead>
@@ -146,8 +164,8 @@
           </div>
         </section>
 
-        <details class="panel mid2-paths">
-          <summary class="panel__title">Mid-2 output paths</summary>
+          <details class="panel mid2-paths">
+          <summary class="panel__title">Pipeline output paths</summary>
           <pre id="mid2-paths" class="mid2-paths__pre"></pre>
         </details>
       </div>
@@ -212,7 +230,7 @@
               <h2 class="panel__title">Interactive error demo</h2>
               <p class="mid2-demo__note">
                 Inject a wrong calculation or a period mismatch, then watch the verifier
-                flag it live. Gold Mid-2 files on disk are not overwritten — use Reset to restore.
+                flag it live. Gold verification files on disk are not overwritten — use Reset to restore.
               </p>
             </div>
             <div class="mid2-demo__actions">
@@ -279,7 +297,8 @@
           <h2 class="panel__title">External Report Audit</h2>
           <p class="mid2-demo__note">
             Upload an external financial PDF. FinSight extracts numeric claims and verifies
-            them against official SYS cleaned facts and Python metrics (no LLM for numbers).
+            them against the official cleaned facts and Python metrics of the loaded evidence
+            store (no LLM is used for numbers).
           </p>
 
           <div class="mid2-audit__controls">
@@ -287,7 +306,6 @@
               <span>Entity hint</span>
               <select id="mid2-audit-entity">
                 <option value="">Auto-detect</option>
-                <option value="SYS">SYS</option>
               </select>
             </label>
             <label class="mid2-field">
@@ -366,6 +384,7 @@
           <p id="mid2-audit-saved" class="message" hidden></p>
         </section>
       </div>
+      </div><!-- /mid2-workspace-body -->
     </section>
   </div>
 </section>

@@ -43,6 +43,81 @@
     toastTimer = setTimeout(() => toastEl.classList.remove("toast--show"), 3200);
   }
 
+  function showEmptyState(message) {
+    // No verification outputs: hide the (meaningless) workspace internals and
+    // show a styled explanation with the exact missing files instead.
+    const empty = document.getElementById("mid2-empty");
+    const filesHost = document.getElementById("mid2-empty-files");
+    const body = document.getElementById("mid2-workspace-body");
+    if (body) body.hidden = true;
+    if (empty) empty.hidden = false;
+    if (filesHost && message) {
+      const names = String(message)
+        .replace(/^Mid-2 outputs missing:\s*/i, "")
+        .split(", ")
+        .map((part) => part.trim())
+        .filter(Boolean);
+      filesHost.innerHTML = names.length
+        ? names.map((name) => `<span class="mid2-empty__file">${escapeHtml(name)}</span>`).join("")
+        : `<span class="mid2-empty__file">${escapeHtml(message)}</span>`;
+    }
+  }
+
+  function hideEmptyState() {
+    const empty = document.getElementById("mid2-empty");
+    const body = document.getElementById("mid2-workspace-body");
+    if (empty) empty.hidden = true;
+    if (body) body.hidden = false;
+  }
+
+  function populateCompany(data) {
+    const co = data.company || {};
+    const name = co.name || "Company";
+    const ticker = co.ticker || "CO";
+    const currency = co.currency || "";
+    const basis = co.basis || "";
+    const periods = String(co.comparison || "").split(" vs ").map((p) => p.trim());
+    const p1 = periods[0] || "";
+    const p0 = periods[1] || "";
+
+    const eyebrow = document.getElementById("mid2-hero-eyebrow");
+    if (eyebrow) {
+      eyebrow.textContent = [name, currency, basis].filter(Boolean).join(" · ") || "Phase 2 · company report";
+    }
+    const title = document.getElementById("mid2-workspace-title");
+    if (title) title.textContent = `${name} — verification audit`;
+    const tickerEl = document.getElementById("mid2-company-ticker");
+    if (tickerEl) tickerEl.textContent = ticker;
+    const nameEl = document.getElementById("mid2-company-name");
+    if (nameEl) nameEl.textContent = name;
+    const metaEl = document.getElementById("mid2-company-meta");
+    if (metaEl) {
+      metaEl.textContent = [currency, basis, co.comparison].filter(Boolean).join(" · ") || "—";
+    }
+    // Entity hint dropdown follows the loaded evidence store — never hardcoded,
+    // so the audit tool adapts to whatever company the pipeline outputs describe.
+    const entitySelect = document.getElementById("mid2-audit-entity");
+    if (entitySelect && ticker && ticker !== "CO") {
+      entitySelect.innerHTML = "";
+      const auto = document.createElement("option");
+      auto.value = "";
+      auto.textContent = "Auto-detect";
+      const loaded = document.createElement("option");
+      loaded.value = ticker;
+      loaded.textContent = `${ticker} — loaded evidence store`;
+      entitySelect.append(auto, loaded);
+    }
+    const headlineTitle = document.getElementById("mid2-headline-title");
+    if (headlineTitle) headlineTitle.textContent = `${p1 || "Current-year"} headline metrics`;
+    const headlineNote = document.getElementById("mid2-headline-note");
+    if (headlineNote) {
+      headlineNote.textContent = `Computed in Python from ${name}'s annual statements (read-only verification outputs).`;
+    }
+    const dualTitle = document.getElementById("mid2-dual-title");
+    if (dualTitle) dualTitle.textContent = `${p0 || "Prior-year"} ratios — original vs restated`;
+    return { name, ticker, p0, p1 };
+  }
+
   function setTab(tab) {
     tabButtons.forEach((btn) => {
       btn.classList.toggle("mid2-tabs__btn--active", btn.dataset.mid2Tab === tab);
@@ -69,7 +144,7 @@
     });
   }
 
-  function renderDashboard(data) {
+  function renderDashboard(data, ids) {
     const summary = data.summary || {};
     const gen = data.generation_summary || {};
     document.getElementById("mid2-trust").textContent =
@@ -114,7 +189,7 @@
         <article class="mid1-metric">
           <span class="mid1-metric__label">${escapeHtml(spec.label)}</span>
           <strong class="mid1-metric__value">${escapeHtml(value)}</strong>
-          <span class="mid1-metric__id">SYS-FY2025-${escapeHtml(spec.key)}</span>
+          <span class="mid1-metric__id">${escapeHtml(ids.ticker)}-${escapeHtml(ids.p1 || "FY")}-${escapeHtml(spec.key)}</span>
         </article>
       `;
     }).join("");
@@ -135,7 +210,7 @@
             <article class="mid1-metric">
               <span class="mid1-metric__label">${escapeHtml(spec.label)} (${escapeHtml(basis)})</span>
               <strong class="mid1-metric__value">${escapeHtml(value)}</strong>
-              <span class="mid1-metric__id">FY2024 · ${escapeHtml(basis)}</span>
+              <span class="mid1-metric__id">${escapeHtml(ids.p0 || "Prior year")} · ${escapeHtml(basis)}</span>
             </article>
           `;
         });
@@ -144,7 +219,8 @@
 
     const restEl = document.getElementById("mid2-restatement");
     if (restEl) {
-      restEl.innerHTML = (data.restatement_diffs || []).map((row) => `
+      const rows = data.restatement_diffs || [];
+      restEl.innerHTML = rows.map((row) => `
         <tr>
           <td>${escapeHtml(row.period)}</td>
           <td>${escapeHtml(row.metric)}</td>
@@ -154,6 +230,8 @@
           <td>${escapeHtml(row.status)}</td>
         </tr>
       `).join("") || `<tr><td colspan="6">No restatement differences loaded.</td></tr>`;
+      const restTitle = document.getElementById("mid2-restatement-title");
+      if (restTitle) restTitle.textContent = `Restatement differences (${rows.length})`;
     }
 
     document.getElementById("mid2-paths").textContent = JSON.stringify(data.paths || {}, null, 2);
@@ -162,7 +240,7 @@
   function renderReport(data) {
     const report = data.report || {};
     document.getElementById("mid2-report-meta").textContent =
-      `Generated report · mode ${report.generation_mode || "template"} · ${report.filename || "SYS_FY2025_report.txt"}`;
+      `Generated report · mode ${report.generation_mode || "template"} · ${report.filename || "report.txt"}`;
     document.getElementById("mid2-report-html").innerHTML =
       report.html || "<p class='message'>No report loaded.</p>";
     document.getElementById("mid2-report-raw").textContent = report.text || "";
@@ -262,7 +340,9 @@
   }
 
   function renderAll(data) {
-    renderDashboard(data);
+    hideEmptyState();
+    const ids = populateCompany(data);
+    renderDashboard(data, ids);
     if (window.renderVisualReport) window.renderVisualReport(data);
     renderReport(data);
     renderClaims(data);
@@ -272,7 +352,7 @@
     const company = data.company || {};
     const demoTag = data.demo_action ? ` · demo:${data.demo_action}` : "";
     readyEl.textContent =
-      `Ready: ${company.name || "Systems Limited"} · ${company.currency || "PKR"} · ${company.comparison || "FY2025"} · trust ${data.summary?.trust_score ?? "—"}%${demoTag}`;
+      `Ready: ${company.name || "Company"} · ${company.currency || ""} · ${company.comparison || ""} · trust ${data.summary?.trust_score ?? "—"}%${demoTag}`.replace(/ · \s*·/g, " ·");
   }
 
   function renderAudit(result) {
@@ -327,7 +407,7 @@
 
   async function loadBundle() {
     setError("");
-    readyEl.textContent = "Loading Mid-2 outputs…";
+    readyEl.textContent = "Loading verification outputs…";
     try {
       const response = await fetch("/api/mid2/bundle");
       const data = await response.json();
@@ -335,7 +415,8 @@
       renderAll(data);
     } catch (error) {
       setError(error.message);
-      readyEl.textContent = "Mid-2 outputs unavailable.";
+      showEmptyState(error.message);
+      readyEl.textContent = "Verification outputs unavailable.";
     }
   }
 
@@ -368,7 +449,7 @@
       if (!response.ok) throw new Error(data.error || `Request failed (${response.status}).`);
       renderAll(data);
       setTab("verification");
-      showToast(action === "numeric" ? "Wrong number injected — check C003." : "Temporal error injected — check C003.");
+      showToast(action === "numeric" ? "Wrong number injected — check the verification table." : "Temporal error injected — check the verification table.");
     } catch (error) {
       setError(error.message);
     } finally {
@@ -454,7 +535,7 @@
   document.getElementById("mid2-demo-reset")?.addEventListener("click", async () => {
     await loadBundle();
     setTab("verification");
-    showToast("Restored original Mid-2 verification.");
+    showToast("Restored original verification results.");
   });
 
   dropzone?.addEventListener("click", () => fileInput.click());

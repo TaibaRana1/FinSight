@@ -214,8 +214,13 @@ function formatMetricValue(fact, kind) {
   if (kind === "ratio") return `${v.toFixed(2)}x`;
   if (kind === "eps") return `$${v.toFixed(2)}`;
   if (kind === "money") {
-    if (Math.abs(v) >= 1000) return `$${(v / 1000).toFixed(2)}B`;
-    return `$${v.toLocaleString(undefined, { maximumFractionDigits: 1 })}M`;
+    // SEC / EDGAR facts arrive in raw USD — scale by magnitude, not a fixed unit.
+    const abs = Math.abs(v);
+    if (abs >= 1e12) return `$${(v / 1e12).toFixed(2)}T`;
+    if (abs >= 1e9) return `$${(v / 1e9).toFixed(2)}B`;
+    if (abs >= 1e6) return `$${(v / 1e6).toFixed(2)}M`;
+    if (abs >= 1e3) return `$${(v / 1e3).toFixed(1)}K`;
+    return `$${v.toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
   }
   return String(v);
 }
@@ -465,7 +470,7 @@ async function initialize() {
     const preferred = companies.find((c) => c.ticker === "AAPL") || companies[0];
     if (preferred) await selectCompany(preferred.ticker);
     else {
-      statusMessage.textContent = "No Mid1 companies available.";
+      statusMessage.textContent = "No companies available.";
       renderCompanies();
     }
   } catch (error) {

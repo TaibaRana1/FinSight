@@ -1,10 +1,4 @@
-#mid1-landing .hero {
-  background:
-    linear-gradient(180deg, rgba(4, 12, 24, 0.55) 0%, rgba(4, 14, 28, 0.72) 50%, rgba(6, 14, 26, 0.94) 100%),
-    url("bg7.jpg") center top / cover no-repeat,
-    radial-gradient(circle at 75% 20%, rgba(56, 189, 210, 0.22), transparent 42%),
-    #041018;
-}
+/* hero background is unified platform-wide (style.css) — no photo override */
 
 .mid1-pipeline {
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -83,18 +77,18 @@
 }
 
 .mid1-decision--good {
-  border-color: #B7E2D1;
-  background: #F2FBF7;
+  border-color: rgba(5, 150, 105, 0.4);
+  background: rgba(5, 150, 105, 0.08);
 }
 
 .mid1-decision--warn {
-  border-color: #F0D7A3;
-  background: #FFF9EF;
+  border-color: rgba(217, 119, 6, 0.4);
+  background: rgba(217, 119, 6, 0.07);
 }
 
 .mid1-decision--bad {
-  border-color: #F0B4B0;
-  background: #FFF5F4;
+  border-color: rgba(225, 29, 72, 0.4);
+  background: rgba(225, 29, 72, 0.07);
 }
 
 .mid1-decision__action {
@@ -295,8 +289,9 @@
 .mid1__textarea:focus,
 .select:focus,
 .search-input:focus {
-  outline: 2px solid rgba(61, 90, 115, 0.35);
-  outline-offset: 1px;
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16);
 }
 
 .mid1__highlighted {
@@ -311,9 +306,9 @@
   border-radius: 3px;
 }
 
-.claim-highlight--supported { background: #CDEADF; color: #0B3B32; }
-.claim-highlight--contradicted { background: #F8D2CE; color: #7A1F1A; }
-.claim-highlight--unverifiable { background: #E5E7EB; color: #374151; }
+.claim-highlight--supported { background: rgba(5, 150, 105, 0.16); color: #6ee7b7; }
+.claim-highlight--contradicted { background: rgba(225, 29, 72, 0.16); color: #be123c; }
+.claim-highlight--unverifiable { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
 
 .mid1__legend {
   display: flex;

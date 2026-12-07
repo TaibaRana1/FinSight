@@ -1,0 +1,27 @@
+
+{% set _nav_pages = [
+  ('/mid1', 'Report Generation', 'doc'),
+  ('/mid2', 'Report Verification', 'dashboard'),
+  ('/fraud', 'Fraud Detection', 'shield'),
+  ('/ccai', 'Cross-Company Intelligence', 'net'),
+  ('/causes', 'Anomaly Causes', 'cause'),
+  ('/dossier', 'Financial Dossier', 'dossier'),
+] %}
+<header class="fs-topbar">
+  <div class="fs-topbar__inner">
+    <a class="fs-brand" href="/" aria-label="FinSight home">
+      <span class="fs-brand__mark" aria-hidden="true">&#9672;</span>
+      <span>
+        <span class="fs-brand__name">FinSight</span>
+        <span class="fs-brand__sub">Financial intelligence platform</span>
+      </span>
+    </a>
+    <nav class="fs-topnav" aria-label="FinSight workspaces">
+      {% for href, label, icon in _nav_pages %}
+      <a class="fs-topnav__link{% if nav_active == icon %} is-active{% endif %}" href="{{ href }}"{% if nav_active == icon %} aria-current="page"{% endif %}>
+        {{ label }}
+      </a>
+      {% endfor %}
+    </nav>
+  </div>
+</header>

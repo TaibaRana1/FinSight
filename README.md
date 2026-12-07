@@ -3,6 +3,11 @@
 **Local FYP demonstration** — not a public multi-user deployment.  
 Full install, ports, env vars, Prisma notes, and security honesty: **[`DEPLOYMENT.md`](DEPLOYMENT.md)**.  
 Evaluator walkthrough: **[`DEMO_GUIDE.md`](DEMO_GUIDE.md)** · M6 validation: [`docs/research_report/FinSight_Milestone6_Validation_Report.md`](docs/research_report/FinSight_Milestone6_Validation_Report.md).
+Install, ports, env vars, and security honesty: **[`DEPLOYMENT.md`](DEPLOYMENT.md)**.
+
+One Flask app, one design system. The separate Next.js Enterprise UI has been
+merged in: the fraud-detection console now runs at `/fraud` with the same
+engines ported to Python — **no Node.js / Next.js required**.
 
 ## Layout
 
@@ -16,27 +21,29 @@ Evaluator walkthrough: **[`DEMO_GUIDE.md`](DEMO_GUIDE.md)** · M6 validation: [`
 | `FinSight Final iteration/` | Mid-2 pipeline (source of truth for SYS financial data & verification) | n/a |
 
 Flask is **optional** and **not** required for Enterprise to run. Keep demos on **localhost**.
+| Path | Role |
+| --- | --- |
+| `app.py`, `fraud/`, `templates/`, `static/`, `mid2_web.py`, `mid2_actions.py` | The whole platform (Flask, port **5000**) |
+| `fraud/` | Fraud Detection engines (Python port of the former Enterprise TypeScript: DBSCAN, graph analysis, 6 agents, compliance, ratios, cross-validation, risk 70/20/10, RBAC, audit chain, heuristic doc scan) |
+| `templates/fraud.html`, `static/fraud/` | Fraud Detection console UI (9 sub-tabs) |
+| `static/finsight.css` | Shared design system — tokens + components used by every tab |
+| `templates/_nav.html` | Shared top navigation on all pages |
+
+## Pages
+
+| Route | Page |
+| --- | --- |
+| `/` | Report Verification (same page as `/mid2`, served directly at the root) |
+| `/mid1` | **Phase 1 — Report Generation** (evidence-linked report writer + claim verification, optional LLM) |
+| `/mid2` | **Phase 2 — Report Verification** (pipeline outputs: visual report, claim extraction, evidence lookup, verification results, external PDF audit — company identity comes from the loaded outputs, never hardcoded) |
+| `/fraud` | **Phase 3 — Fraud Detection** — dual-pipeline forensic console (demo corpus or your own CSV ledger) |
+| `/ccai` | Module — Cross-Company Anomaly Intelligence (research SPA) |
+| `/causes` | Module — Automatic Identification of Anomaly Causes (SPA) |
 
 ## Quick start
 
-### Enterprise (Next.js) — minimum demo
-
 ```bash
-cd enterprise
-npm ci
-copy .env.example .env   # then edit enterprise/.env — never commit secrets
-npm run db:generate
-npx prisma db push
-npm run dev              # or: npx next dev -p 3000
-# → http://localhost:3000
-```
-
-Supported package manager: **npm** + `enterprise/package-lock.json` (Node **20**). Bun is not the documented path.
-
-### Flask Mid-1 / Mid-2 UI (optional)
-
-```bash
-pip install -r requirements.txt
+pip install -r requirements.txt   # Flask, requests, python-dotenv (+ optional: cryptography)
 python app.py
 # open http://127.0.0.1:5000/  — redirects to Final Iteration (/mid2)
 #   /mid1 — FYP-1 Mid Evaluation (optional LLM)
@@ -52,10 +59,35 @@ Kernel: [`FINSIGHT_INTELLIGENCE_KERNEL.md`](FINSIGHT_INTELLIGENCE_KERNEL.md) · 
 No API keys are required for Mid-1 template mode or Mid-2 bundle viewing.
 
 Optional Mid-1 environment variables (root `.env` via `python-dotenv` if installed; already-exported shell vars win):
+# open http://127.0.0.1:5000/
+```
+
+`cryptography` is optional; when installed, the Security & Trail tab runs a real
+AES-256-GCM demo cipher. Without it the tab shows an honest "unavailable" state —
+no fake ciphertext is ever displayed.
+
+### Fraud Detection data modes
+
+- **Demo corpus (planted patterns)** — the FY2025 disbursement ledger, invoice/email
+  corpus and relationship graph with planted fraud scenarios (threshold splits,
+  duplicates, BEC redirect, bill-and-hold, records destruction, shell-vendor ring).
+  Engines never read the planted tags — findings are derived from the evidence only.
+- **My ledger (CSV upload)** — upload your own disbursement CSV (`id, vendorId, amount`
+  plus optional columns). Parsing is client-side (8 MB / 25,000-row limits), analysis is
+  stateless per request, and the demo corpus is **never** silently substituted:
+  statement claims are listed as unavailable for uploaded ledgers.
+
+### Risk score (unchanged methodology)
+
+`Risk = 0.70 × pipeline intensity + 0.20 × regulatory compliance + 0.10 × ratio deviations`
+(bands: ≥80 Critical, ≥55 High, ≥30 Moderate, else Low). A signal becomes a
+**confirmed alert** only when ≥2 independent agents share evidence with it.
+
+## Optional Report Generation environment variables
 
 | Variable | Purpose |
 | --- | --- |
-| `ANTHROPIC_API_KEY` | Optional Mid-1 LLM writer when `use_llm: true` |
+| `ANTHROPIC_API_KEY` | Optional LLM writer for Report Generation when `use_llm: true` |
 | `FINSIGHT_MODEL` | Optional Anthropic model override |
 | `SEC_USER_AGENT` | Required only for live SEC ingest (`source=sec`) |
 
@@ -83,3 +115,17 @@ python pipeline_mid2.py --skip-pdf-ingest --max-retries 1
 - Trust scores are **not interchangeable** — see `enterprise/docs/TRUST_SCORES.md` (legacy root pipeline weighted deduction ≠ Mid-2/Enterprise claim support rate ≠ fraud risk).
 - Enterprise Claims embeds a **static Mid-2 snapshot** (`sys.ts`); `npm run test:sys-snapshot` fails if Mid-2 `generated_at` drifts.
 - Simulated UI roles are **not** real login security — see `DEPLOYMENT.md` §12.
+| `FINSIGHT_DEMO_ENCRYPTION_KEY` | Optional Security-tab demo key (min 16 chars) |
+| `FINSIGHT_FLASK_HOST` / `FINSIGHT_FLASK_PORT` | Bind overrides (default `127.0.0.1:5000`) |
+
+## Honesty notes
+
+- Trust scores are **not interchangeable** — see the former
+  `enterprise/docs/TRUST_SCORES.md` rules: legacy root pipeline weighted deduction
+  ≠ Mid-2/Enterprise claim support rate ≠ fraud risk score.
+- Fraud risk is an evidence-intensity summary, **not proof of fraud**. The demo
+  corpus contains planted patterns so every detector can be shown working.
+- Simulated UI roles are **not** real login security (no authenticated identity).
+- Audit trail is an in-memory SHA-256 hash chain; it resets on server restart.
+- The document scan is a deterministic rule-based detector, clearly labelled —
+  it is not presented as AI output and never affects the risk score.

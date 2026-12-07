@@ -93,8 +93,8 @@ def _ui_rows_from_verification(
         "demo_action": demo_action,
         "snapshot": snapshot,
         "company": {
-            "ticker": metrics.get("entity") or "SYS",
-            "name": metrics.get("name") or "Systems Limited",
+            "ticker": metrics.get("entity") or "CO",
+            "name": metrics.get("name") or "Company",
             "currency": metrics.get("currency") or cleaned.get("currency") or "PKR",
             "basis": metrics.get("basis") or cleaned.get("basis") or "consolidated",
             "period_kind": metrics.get("period_kind") or "annual",
@@ -227,7 +227,7 @@ def run_external_audit(
 
     if demo_narrative:
         demo = (
-            "Systems Limited reported consolidated revenue of PKR 80.4 billion in FY2025, "
+            "The company reported consolidated revenue of PKR 80.4 billion in FY2025, "
             "compared with PKR 67.5 billion in FY2024. "
             "Revenue growth in FY2025 versus FY2024 was 19.15%. "
             "Gross profit margin was 27.88% in FY2025. Net profit margin was 13.73% in FY2025. "

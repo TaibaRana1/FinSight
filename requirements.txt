@@ -1,8 +1,6 @@
-Flask==3.0.3
-pydantic>=2.0
-requests
-pypdf>=4.0
+flask>=3.0
+requests>=2.31
 python-dotenv>=1.0
-pytest>=7.0
-# Optional Mid-1 LLM writer (not used by POC template report_generator):
-# anthropic
+# Optional — enables the real AES-256-GCM demo cipher in the Security & Trail tab.
+# Without it, that tab shows an honest "unavailable" state instead of fake output.
+cryptography>=42.0

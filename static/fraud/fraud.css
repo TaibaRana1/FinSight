@@ -1,0 +1,534 @@
+/* ==========================================================================
+   Fraud Detection console — page layout & visualisations.
+   Shares all tokens/components with the platform design system (finsight.css).
+   ========================================================================== */
+
+.fraud-hero {
+  padding-bottom: 26px;
+  background:
+    radial-gradient(920px 420px at 10% -35%, rgba(225, 29, 72, 0.22), transparent 58%),
+    radial-gradient(1050px 460px at 90% -25%, rgba(245, 158, 11, 0.16), transparent 60%),
+    radial-gradient(760px 340px at 60% 135%, rgba(124, 58, 237, 0.1), transparent 66%),
+    linear-gradient(180deg, #f6e2e6 0%, var(--fs-bg) 100%);
+}
+
+.fraud-hero .fs-eyebrow { color: var(--fs-orange); }
+
+.fraud-hero__copy { max-width: 640px; }
+
+.fraud-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(150px, 200px));
+  gap: 12px;
+  align-items: end;
+  margin-left: auto;
+}
+
+.fraud-controls__field { min-width: 0; }
+
+.fraud-controls__actions {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.fraud-run { min-width: 168px; }
+
+.fraud-risk-chip {
+  grid-column: 1 / -1;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--fs-border-strong);
+  background: var(--fs-card);
+  font-size: 0.85rem;
+  color: var(--fs-muted);
+}
+
+.fraud-risk-chip .fs-mono { font-weight: 600; font-size: 0.95rem; }
+
+/* run-progress stage strip */
+.fraud-stages {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.fraud-stage {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--fs-border);
+  background: rgba(15, 23, 42, 0.03);
+  color: var(--fs-muted-2);
+  font-size: 0.76rem;
+  font-weight: 500;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.fraud-stage__idx {
+  font-family: var(--fs-mono);
+  font-size: 0.66rem;
+  opacity: 0.8;
+}
+
+.fraud-stage--active {
+  color: var(--fs-primary);
+  border-color: var(--fs-primary-border);
+  background: var(--fs-primary-soft);
+}
+
+.fraud-stage--done { color: var(--fs-ok); border-color: var(--fs-ok-border); background: var(--fs-ok-soft); }
+
+.fraud-stage__arrow { color: var(--fs-muted-2); font-size: 0.7rem; }
+
+/* layout */
+.fraud-main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 22px 24px 10px;
+}
+
+/* plain-language mode off → hide explanatory boxes */
+.plain-off .fs-plain,
+.plain-off [data-plain] { display: none !important; }
+
+.fraud-status { margin-bottom: 16px; }
+
+.fraud-tabs { margin-bottom: 20px; }
+
+.fraud-content { min-height: 320px; }
+
+.fraud-meta {
+  margin: 26px 0 16px;
+  color: var(--fs-muted-2);
+  font-size: 0.76rem;
+  font-family: var(--fs-mono);
+  text-align: right;
+}
+
+/* grids */
+.fraud-grid-score {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr) 300px;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.fraud-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.fraud-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.fraud-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.fraud-row-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+/* gauge card */
+.fraud-gauge { text-align: center; }
+
+.fraud-gauge svg { width: 100%; max-width: 280px; }
+
+.fraud-gauge__num {
+  font-family: var(--fs-mono);
+  font-size: 2.6rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.fraud-gauge__caption {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--fs-muted);
+  margin-top: 3px;
+}
+
+.fraud-gauge__scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fs-muted-2);
+  margin-top: 6px;
+}
+
+/* weight bars */
+.fs-weightbar { margin-bottom: 14px; }
+
+.fs-weightbar__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.fs-weightbar__weight { font-family: var(--fs-mono); font-size: 0.72rem; color: var(--fs-muted); }
+
+.fs-weightbar__track {
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.07);
+  overflow: hidden;
+  margin: 7px 0 5px;
+}
+
+.fs-weightbar__fill {
+  height: 100%;
+  border-radius: 999px;
+  width: 0;
+  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fs-weightbar__foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  color: var(--fs-muted);
+}
+
+.fs-weightbar__foot .fs-mono { font-weight: 600; }
+
+/* signal donut legend */
+.fraud-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.fraud-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  color: var(--fs-muted);
+}
+
+.fraud-legend__dot { width: 9px; height: 9px; border-radius: 3px; }
+
+/* alert pop cards */
+.fs-alertcard {
+  text-align: left;
+  width: 100%;
+  background: var(--fs-card);
+  border: 1px solid var(--fs-border);
+  border-left: 4px solid var(--fs-info);
+  border-radius: 11px;
+  padding: 13px 15px;
+  cursor: pointer;
+  color: var(--fs-text);
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fs-alertcard:hover { transform: translateY(-2px); border-color: var(--fs-border-strong); box-shadow: var(--fs-pop-shadow); }
+
+.fs-alertcard__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 7px;
+}
+
+.fs-alertcard__title { font-weight: 600; font-size: 0.9rem; line-height: 1.35; }
+
+.fs-alertcard__plain { margin: 5px 0 0; font-size: 0.82rem; color: var(--fs-muted); }
+
+.fs-alertcard__foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 9px;
+}
+
+/* pipeline mini-cards */
+.fs-pipecard {
+  background: var(--fs-card);
+  border: 1px solid var(--fs-border);
+  border-radius: 11px;
+  padding: 12px 14px;
+}
+
+.fs-pipecard--alert { border-color: rgba(225, 29, 72, 0.35); }
+.fs-pipecard--warn { border-color: rgba(217, 119, 6, 0.3); }
+
+.fs-pipecard__icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: var(--fs-primary-soft);
+  border: 1px solid var(--fs-primary-border);
+  color: var(--fs-primary);
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+}
+
+.fs-pipecard__name { font-weight: 600; font-size: 0.85rem; margin: 5px 0 3px; }
+.fs-pipecard__summary { font-size: 0.76rem; color: var(--fs-muted); line-height: 1.45; }
+
+/* agent cards */
+.fs-agentcard {
+  background: var(--fs-card);
+  border: 1px solid var(--fs-border);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.fs-agentcard--alert { border-color: rgba(225, 29, 72, 0.4); }
+.fs-agentcard--watch { border-color: rgba(217, 119, 6, 0.35); }
+
+.fs-agentcard__head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+
+.fs-agentcard__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+}
+
+.fs-agentcard__icon--rose { color: var(--fs-alert); background: rgba(225, 29, 72, 0.12); border: 1px solid rgba(225, 29, 72, 0.4); }
+.fs-agentcard__icon--amber { color: var(--fs-warn); background: var(--fs-warn-soft); border: 1px solid var(--fs-warn-border); }
+.fs-agentcard__icon--teal { color: var(--fs-primary); background: var(--fs-primary-soft); border: 1px solid var(--fs-primary-border); }
+.fs-agentcard__icon--violet { color: var(--fs-violet); background: var(--fs-violet-soft); border: 1px solid var(--fs-violet-border); }
+.fs-agentcard__icon--orange { color: var(--fs-orange); background: var(--fs-orange-soft); border: 1px solid var(--fs-orange-border); }
+.fs-agentcard__icon--emerald { color: var(--fs-ok); background: var(--fs-ok-soft); border: 1px solid var(--fs-ok-border); }
+
+.fs-agentcard__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.fs-agentcard__stat {
+  background: rgba(15, 23, 42, 0.03);
+  border: 1px solid var(--fs-border);
+  border-radius: 8px;
+  padding: 7px 9px;
+}
+
+.fs-agentcard__stat b { display: block; font-family: var(--fs-mono); font-size: 0.85rem; letter-spacing: -0.02em; white-space: nowrap; }
+.fs-agentcard__stat span { font-size: 0.6rem; color: var(--fs-muted-2); text-transform: uppercase; letter-spacing: 0.05em; }
+
+.fs-agentcard__coverage { font-size: 0.76rem; color: var(--fs-muted); line-height: 1.45; }
+
+/* finding blocks inside dialogs */
+.fs-finding {
+  border: 1px solid var(--fs-border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+
+.fs-finding__head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.fs-finding__title { font-weight: 600; font-size: 0.9rem; }
+.fs-finding__detail { font-size: 0.8rem; color: var(--fs-muted); line-height: 1.5; }
+.fs-finding__chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+/* cross-validation board */
+.fs-cvcard {
+  background: var(--fs-card);
+  border: 1px solid var(--fs-border);
+  border-left: 4px solid rgba(217, 119, 6, 0.45);
+  border-radius: 11px;
+  padding: 13px 15px;
+}
+
+.fs-cvcard--confirmed { border-left-color: rgba(5, 150, 105, 0.45); }
+
+.fs-cvcard__conf { width: 120px; flex: 0 0 auto; text-align: right; }
+
+/* compliance check cards */
+.fs-checkcard {
+  background: var(--fs-card);
+  border: 1px solid var(--fs-border);
+  border-radius: 11px;
+  padding: 13px 15px;
+  margin-bottom: 10px;
+}
+
+.fs-checkcard--pass { opacity: 0.82; }
+.fs-checkcard--violation { border-color: rgba(225, 29, 72, 0.4); }
+.fs-checkcard--warning { border-color: rgba(217, 119, 6, 0.35); }
+.fs-checkcard--not_applicable { opacity: 0.55; }
+
+.fs-checkcard__head { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.fs-checkcard__title { font-weight: 600; font-size: 0.9rem; margin-right: auto; }
+.fs-checkcard__detail { font-size: 0.8rem; color: var(--fs-muted); margin-top: 6px; line-height: 1.5; }
+
+.fs-penalty {
+  border: 1px solid var(--fs-warn-border);
+  background: var(--fs-warn-soft);
+  color: var(--fs-warn);
+  border-radius: 9px;
+  padding: 8px 12px;
+  font-size: 0.78rem;
+  margin-top: 8px;
+}
+
+/* ratio band rows */
+.fs-ratio { border: 1px solid var(--fs-border); border-radius: 11px; background: var(--fs-card); padding: 13px 15px; margin-bottom: 10px; }
+
+.fs-ratio__head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.fs-ratio__name { font-weight: 600; font-size: 0.9rem; margin-right: auto; }
+.fs-ratio__value { font-family: var(--fs-mono); font-size: 1.25rem; font-weight: 600; }
+.fs-ratio__value--ok { color: var(--fs-ok); }
+.fs-ratio__value--watch { color: var(--fs-warn); }
+.fs-ratio__value--bad { color: var(--fs-alert); }
+
+.fs-ratio__track {
+  position: relative;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.06);
+  margin: 12px 0 8px;
+}
+
+.fs-ratio__band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(13, 148, 136, 0.14);
+  border: 1px solid rgba(13, 148, 136, 0.35);
+  border-radius: 999px;
+}
+
+.fs-ratio__tick { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--fs-primary); opacity: 0.75; }
+
+.fs-ratio__marker {
+  position: absolute;
+  top: 50%;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  border: 2.5px solid;
+  background: var(--fs-card);
+  transition: left 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fs-ratio__foot {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--fs-mono);
+  font-size: 0.7rem;
+  color: var(--fs-muted);
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* scatter + graph */
+.fraud-viz-card { background: var(--fs-card); border: 1px solid var(--fs-border); border-radius: 12px; padding: 14px 16px; }
+
+.fraud-viz-card svg { width: 100%; height: auto; display: block; }
+
+.fraud-noise-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+  color: var(--fs-text);
+  padding: 9px 4px;
+  cursor: pointer;
+}
+
+.fraud-noise-row:hover { background: rgba(225, 29, 72, 0.05); }
+.fraud-noise-row:last-child { border-bottom: none; }
+.fraud-noise-row__id { font-family: var(--fs-mono); color: var(--fs-alert); font-size: 0.78rem; flex: 0 0 92px; }
+.fraud-noise-row__meta { font-size: 0.78rem; color: var(--fs-muted); }
+
+/* graph svg */
+.fraud-graph-legend { display: flex; flex-direction: column; gap: 6px; font-size: 0.75rem; color: var(--fs-muted); }
+.fraud-graph-legend .sw { display: inline-block; width: 18px; height: 0; border-top: 3px solid; margin-right: 7px; vertical-align: middle; }
+.fraud-graph-legend .node { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; vertical-align: middle; }
+
+/* doc cue cards */
+.fs-doccard {
+  background: var(--fs-card);
+  border: 1px solid var(--fs-border);
+  border-radius: 11px;
+  padding: 13px 15px;
+}
+
+.fs-doccard__head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.fs-doccard__icon { width: 28px; height: 28px; border-radius: 7px; display: grid; place-items: center; background: var(--fs-card-2); border: 1px solid var(--fs-border-strong); font-size: 0.8rem; }
+.fs-doccard__title { font-weight: 600; font-size: 0.86rem; margin-right: auto; }
+.fs-doccard__route { font-size: 0.72rem; color: var(--fs-muted-2); font-family: var(--fs-mono); margin-bottom: 8px; }
+.fs-doccard__cue { display: flex; align-items: center; gap: 8px; font-size: 0.76rem; color: var(--fs-muted); padding: 4px 0; }
+.fs-doccard__cue .dot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 auto; }
+
+/* smart audit signal bars */
+.fs-signalbar { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; font-size: 0.78rem; }
+.fs-signalbar__dot { width: 9px; height: 9px; border-radius: 3px; flex: 0 0 auto; }
+.fs-signalbar__label { flex: 0 0 76px; color: var(--fs-muted); text-transform: capitalize; }
+.fs-signalbar__track { flex: 1; height: 9px; border-radius: 999px; background: rgba(15, 23, 42, 0.06); overflow: hidden; }
+.fs-signalbar__fill { height: 100%; border-radius: 999px; transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.fs-signalbar__count { font-family: var(--fs-mono); font-weight: 600; flex: 0 0 30px; text-align: right; }
+
+/* security tables + matrix */
+.fs-perm--yes { color: var(--fs-ok); }
+.fs-perm--no { color: var(--fs-muted-2); }
+
+/* ledger upload */
+.fraud-ledger { border-color: rgba(13, 148, 136, 0.3); margin-bottom: 16px; }
+.fraud-ledger__actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.fraud-ledger__progress { margin-top: 10px; }
+.fraud-ledger__summary { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+.fraud-ledger__actions-row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+
+@media (max-width: 1100px) {
+  .fraud-grid-score { grid-template-columns: 1fr 1fr; }
+  .fraud-grid-score > .fraud-card--span { grid-column: 1 / -1; }
+  .fraud-controls { grid-template-columns: 1fr 1fr; margin-left: 0; width: 100%; }
+}
+
+@media (max-width: 760px) {
+  .fraud-grid-score { grid-template-columns: 1fr; }
+  .fraud-main { padding: 18px 14px 8px; }
+  .fraud-controls { grid-template-columns: 1fr; }
+  .fraud-hero__row { flex-direction: column; align-items: stretch; }
+}

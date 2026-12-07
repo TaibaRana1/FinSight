@@ -1,35 +1,34 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FinSight — Financial Intelligence Dossier</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-<link rel="stylesheet" href="{{ url_for('static', filename='dossier/dossier.css') }}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinSight — Financial Intelligence Dossier</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+
+ <link rel="stylesheet" href="{{ url_for('static', filename='finsight.css') }}">
+ <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+ <link rel="stylesheet" href="{{ url_for('static', filename='dossier/dossier.css') }}">
 </head>
+
 <body class="dossier-body">
-  <header class="dossier-header">
-    <div>
-      <p class="dossier-eyebrow">Milestone 6 · End-to-end validated Financial Intelligence Dossier</p>
+
+  {% set nav_active = 'dossier' %}
+  {% include "_nav.html" %}
+
+  <header class="dossier-page-header">
+    <div class="dossier-page-header__inner">
+      <p class="dossier-eyebrow">FinSight Analyst Module · Unified Intelligence</p>
       <h1>Financial Intelligence Dossier</h1>
       <p class="dossier-lead">
-        Synthesises Report Trust, Temporal (Causes), and Cross-Company (CCAI) perspectives
+        Synthesises Report Trust, Temporal and Cross-Company perspectives
         when available — without merging incompatible scores or inventing evidence.
         Statistical anomalies and suggested explanations are investigative signals, not fraud proof.
       </p>
     </div>
-    <nav class="site-nav" aria-label="Project workspaces">
-      <a class="nav-link" href="/mid1">Report Trust · Mid-1</a>
-      <a class="nav-link" href="/mid2">Report Trust · Mid-2</a>
-      <a class="nav-link" href="/ccai">Cross-Company Intelligence</a>
-      <a class="nav-link" href="/causes">Anomaly Causes</a>
-      <a class="nav-link nav-link--active" href="/dossier">Dossier</a>
-      {% if enterprise_origin %}
-      <a class="btn btn--enterprise" href="{{ enterprise_origin.rstrip('/') }}/" target="_blank" rel="noopener noreferrer">Open Enterprise</a>
-      {% endif %}
-    </nav>
   </header>
 
   <main class="dossier-main">
@@ -63,6 +62,7 @@
       </p>
       <p class="dossier-links" id="dossier-report-links"></p>
     </section>
+
     <section class="dossier-panel" id="dossier-status">
       <p>Loading dossier…</p>
     </section>
