@@ -76,15 +76,25 @@
 
   function route() {
     var path = location.pathname.replace(/\/+$/, "") || "/causes";
-    if (path === "/causes") return { name: "overview" };
+    var params = new URLSearchParams(location.search);
+    var periodParam = (params.get("period") || "").trim().toUpperCase();
+    var companyParam = (params.get("company") || params.get("ticker") || "").trim().toUpperCase();
+    if (path === "/causes") {
+      if (companyParam) {
+        return { name: "company", ticker: companyParam, period: periodParam };
+      }
+      return { name: "overview", period: periodParam };
+    }
     if (path === "/causes/explorer") return { name: "explorer" };
     if (path === "/causes/coverage") return { name: "coverage" };
     if (path === "/causes/limitations") return { name: "limitations" };
     var mCompany = path.match(/^\/causes\/company\/([^/]+)$/);
-    if (mCompany) return { name: "company", ticker: decodeURIComponent(mCompany[1]) };
+    if (mCompany) {
+      return { name: "company", ticker: decodeURIComponent(mCompany[1]).toUpperCase(), period: periodParam };
+    }
     var mDetail = path.match(/^\/causes\/anomaly\/(.+)$/);
     if (mDetail) return { name: "detail", id: decodeURIComponent(mDetail[1]) };
-    return { name: "overview" };
+    return { name: "overview", period: periodParam };
   }
 
   function navigate(href) {
@@ -99,7 +109,7 @@
     );
     try {
       if (r.name === "overview") await renderOverview();
-      else if (r.name === "company") await renderCompany(r.ticker);
+      else if (r.name === "company") await renderCompany(r.ticker, r.period);
       else if (r.name === "explorer") await renderExplorer();
       else if (r.name === "detail") await renderDetail(r.id);
       else if (r.name === "coverage") await renderCoverage();
@@ -172,13 +182,86 @@
     });
   }
 
-  async function renderCompany(ticker) {
+  async function renderCompany(ticker, period) {
     setStatus("");
-    var c = await CausesApi.company(ticker);
+    var navCtx = (window.__CAUSES__ || {}).navContext;
+    var c;
+    try {
+      c = await CausesApi.company(ticker);
+    } catch (err) {
+      if (err && err.status === 404) {
+        var msg =
+          (navCtx && navCtx.modules && navCtx.modules.causes && navCtx.modules.causes.message) ||
+          "Cause Identification is not integrated for " + ticker + ". Only Tier A companies are covered.";
+        setStatus(msg, true);
+        viewEl.innerHTML =
+          '<a class="causes-back" href="/causes">← All covered Tier A companies</a>' +
+          '<div class="causes-panel"><h2>Company not covered in Anomaly Causes</h2>' +
+          '<p class="reporting-notice reporting-notice--warn">' +
+          esc(msg) +
+          '</p><p><a href="/dossier?company=' +
+          encodeURIComponent(ticker) +
+          '">Open ' +
+          esc(ticker) +
+          " in Company Intelligence (/dossier)</a></p></div>";
+        bindBack();
+        return;
+      }
+      throw err;
+    }
+
+    var periodUpper = (period || "").trim().toUpperCase();
+    var periodYear = periodUpper.replace(/^FY/, "");
+    var availableLabels = (c.periods || []).map(function (y) { return "FY" + y; });
+    var periodSupported = !periodUpper || periodUpper === "ALL" || availableLabels.indexOf(periodUpper) !== -1;
+    var contextNotice = "";
+    if (periodUpper && periodUpper !== "ALL") {
+      if (periodSupported) {
+        contextNotice =
+          '<div class="reporting-notice reporting-notice--info">Context: <strong>' +
+          esc(c.ticker) +
+          " · " +
+          esc(periodUpper) +
+          '</strong> · <a href="/causes/explorer?ticker=' +
+          encodeURIComponent(c.ticker) +
+          "&year=" +
+          encodeURIComponent(periodYear) +
+          '">Filter Anomaly Explorer to ' +
+          esc(periodUpper) +
+          '</a> · <a href="/dossier?company=' +
+          encodeURIComponent(c.ticker) +
+          "&period=" +
+          encodeURIComponent(periodUpper) +
+          '">Return to Dossier</a></div>';
+      } else {
+        contextNotice =
+          '<div class="reporting-notice reporting-notice--warn">Period <strong>' +
+          esc(periodUpper) +
+          "</strong> is not covered in Cause Identification for " +
+          esc(c.ticker) +
+          ". Available periods: " +
+          esc(availableLabels.join(", ") || "none") +
+          '. <a href="/dossier?company=' +
+          encodeURIComponent(c.ticker) +
+          '">Return to Dossier</a></div>';
+      }
+    } else {
+      contextNotice =
+        '<div class="reporting-notice reporting-notice--info">Viewing individual Cause Identification browser for <strong>' +
+        esc(c.ticker) +
+        '</strong> · <a href="/dossier?company=' +
+        encodeURIComponent(c.ticker) +
+        '">Open consolidated Financial Intelligence Dossier</a></div>';
+    }
+
     var periods = (c.periods_detail || [])
       .map(function (p) {
+        var rowLabel = "FY" + p.financial_year;
+        var activeStyle = periodSupported && periodUpper === rowLabel ? ' style="background:#eef5f9;font-weight:600;"' : "";
         return (
-          "<tr data-href=\"/causes/explorer?ticker=" +
+          "<tr" +
+          activeStyle +
+          " data-href=\"/causes/explorer?ticker=" +
           encodeURIComponent(c.ticker) +
           "&year=" +
           encodeURIComponent(p.financial_year) +
@@ -208,6 +291,7 @@
 
     viewEl.innerHTML =
       '<a class="causes-back" href="/causes">← All companies</a>' +
+      contextNotice +
       '<div class="causes-panel">' +
       "<h2>" +
       esc(c.ticker) +

@@ -2,8 +2,10 @@
   var state = {
     dossier: null,
     reports: [],
+    navigation: window.__DOSSIER_NAV__ || null,
     period: "ALL",
     reportView: "consolidated",
+    navWarning: null,
   };
 
   function esc(value) {
@@ -91,28 +93,39 @@
   }
 
   function renderModules(moduleExecution) {
+    var sourceKind = {
+      mid2_trust: "On-disk Mid-2 gold (adapted)",
+      cause_identification: "Frozen Phases 1–6 (precomputed)",
+      ccai: "Frozen Phase 14 (precomputed)",
+      enterprise_fraud: "Independent Enterprise app",
+    };
     var rows = Object.keys(moduleExecution || {})
       .map(function (key) {
         var m = moduleExecution[key] || {};
         var stateOk =
           m.state === "completed_with_findings" || m.state === "completed_no_findings";
+        var findingsDisplay = stateOk
+          ? esc(m.finding_count != null ? m.finding_count : 0)
+          : "Unavailable (" + esc(m.state || "not_integrated") + ")";
         return (
           "<tr><td>" +
           esc(m.label || key) +
           "</td><td>" +
           pill(m.state || "", stateOk) +
           "</td><td>" +
+          esc(sourceKind[key] || "Kernel adapter") +
+          "</td><td>" +
           esc(m.detail || "") +
           "</td><td>" +
-          esc(m.finding_count != null ? m.finding_count : "—") +
+          findingsDisplay +
           "</td></tr>"
         );
       })
       .join("");
     return (
-      "<h2>Analysis execution status</h2>" +
-      '<p class="dossier-meta">not_integrated / integrated_not_run never appear as successful zero-finding analyses.</p>' +
-      '<table class="dossier-table"><thead><tr><th>Module</th><th>State</th><th>Detail</th><th>Findings</th></tr></thead><tbody>' +
+      "<h2>Module execution &amp; source freshness</h2>" +
+      '<p class="dossier-meta">Unavailable modules (not_integrated / integrated_not_run) are never labelled as zero findings.</p>' +
+      '<table class="dossier-table"><thead><tr><th>Module</th><th>State</th><th>Data mode</th><th>Detail</th><th>Findings</th></tr></thead><tbody>' +
       rows +
       "</tbody></table>"
     );
@@ -162,17 +175,26 @@
     var c = (section && section.content) || {};
     var company = c.company || {};
     var modes = c.analysis_mode || {};
+    var periods = (c.reporting_periods || []).map(function (p) { return p.label || p.period_id; });
+    var coveragePeriods =
+      (state.navigation &&
+        state.navigation.modules &&
+        state.navigation.modules.dossier &&
+        state.navigation.modules.dossier.supported_periods) ||
+      periods;
     return (
       "<h2>Company and Reporting Context</h2>" +
       "<p><strong>" +
       esc(company.display_name || company.company_id) +
       "</strong> (" +
       esc(company.ticker || "") +
-      ")</p>" +
+      ") · <span class=\"reporting-badge reporting-badge--primary\">Financial Intelligence Dossier</span></p>" +
       '<p class="dossier-meta">Currency: ' +
       esc(c.currency || "") +
       " · Basis: " +
       esc(c.basis || "") +
+      " · Covered periods: " +
+      esc((coveragePeriods || []).join(", ") || "—") +
       " · Contributing modules: " +
       esc((c.modules_contributing || []).join(", ") || "none") +
       "</p>" +
@@ -669,26 +691,130 @@
     return "<h2>Limitations and Disclaimer</h2><ul>" + items + "</ul>";
   }
 
-  function renderReportLinks(reports) {
-    var el = document.getElementById("dossier-report-links");
+  function renderNavNotice(message, kind) {
+    var el = document.getElementById("dossier-nav-notice");
     if (!el) return;
-    el.innerHTML = (reports || [])
-      .map(function (r) {
-        var href = r.independent_ui
-          ? '<a href="' + esc(r.independent_ui) + '">' + esc(r.independent_ui) + "</a>"
-          : "—";
-        return (
-          pill(r.title + (r.available ? "" : " · unavailable"), !!r.available) +
-          " " +
-          href
-        );
-      })
-      .join(" ");
+    if (!message) {
+      el.hidden = true;
+      el.innerHTML = "";
+      return;
+    }
+    var cls = kind === "error" ? "reporting-notice--error" : "reporting-notice--warn";
+    el.hidden = false;
+    el.innerHTML =
+      '<div class="reporting-notice ' + cls + '" role="alert">' + esc(message) + "</div>";
   }
 
-  function populatePeriods(dossier) {
+  function renderReportLinks(reports, nav) {
+    var el = document.getElementById("dossier-report-links");
+    if (!el) return;
+    var mods = (nav && nav.modules) || {};
+    var companyId = (state.dossier && state.dossier.company && state.dossier.company.company_id) || "SYS";
+    var periodSuffix = state.period && state.period !== "ALL" ? "&period=" + encodeURIComponent(state.period) : "";
+
+    var linkItems = [];
+    (reports || []).forEach(function (r) {
+      var modKey =
+        r.report_id === "trust"
+          ? "mid2"
+          : r.report_id === "temporal"
+          ? "causes"
+          : r.report_id === "cross_company"
+          ? "ccai"
+          : r.report_id === "consolidated"
+          ? "dossier"
+          : null;
+      var mod = modKey ? mods[modKey] : null;
+      if (r.report_id === "fraud") {
+        linkItems.push(
+          '<span class="reporting-pill-link reporting-pill-link--disabled" title="Separate Enterprise lane">' +
+            esc(r.title) +
+            " · separate Enterprise lane</span>"
+        );
+        return;
+      }
+      if (r.report_id === "consolidated") {
+        var dossierHref =
+          (mod && mod.href) ||
+          "/dossier?company=" + encodeURIComponent(companyId) + periodSuffix;
+        linkItems.push(
+          '<a class="reporting-pill-link" href="' +
+            esc(dossierHref) +
+            '"><strong>Primary Dossier</strong> (' +
+            esc(companyId) +
+            (state.period !== "ALL" ? " · " + esc(state.period) : "") +
+            ")</a>"
+        );
+        return;
+      }
+      var isSupported = mod ? !!mod.supported && !!r.available : !!r.available;
+      if (r.report_id === "trust") {
+        if (r.available && (!mod || mod.supported)) {
+          var trustViewHref =
+            "/dossier?company=" + encodeURIComponent(companyId) + periodSuffix + "&report=trust";
+          var mid2Href = (mod && mod.href) || "/mid2?company=" + encodeURIComponent(companyId) + periodSuffix;
+          linkItems.push(
+            '<a class="reporting-pill-link" href="' +
+              esc(trustViewHref) +
+              '">Trust Report (individual view)</a>'
+          );
+          linkItems.push(
+            '<a class="reporting-pill-link" href="' +
+              esc(mid2Href) +
+              '">Mid-2 Reference Report (pre-generated on disk)</a>'
+          );
+        } else {
+          linkItems.push(
+            '<span class="reporting-pill-link reporting-pill-link--disabled" title="' +
+              esc((mod && mod.message) || "SYS only") +
+              '">Trust / Mid-2 Reference · unavailable (' +
+              esc((mod && mod.message) || "SYS FY2024–FY2025 only") +
+              ")</span>"
+          );
+        }
+        return;
+      }
+      if (isSupported && mod && mod.href) {
+        linkItems.push(
+          '<a class="reporting-pill-link" href="' +
+            esc(mod.href) +
+            '">' +
+            esc(r.title) +
+            " → " +
+            esc(mod.href) +
+            "</a>"
+        );
+      } else {
+        var reason = (mod && mod.message) || "not integrated for " + companyId;
+        linkItems.push(
+          '<span class="reporting-pill-link reporting-pill-link--disabled" title="' +
+            esc(reason) +
+            '">' +
+            esc(r.title) +
+            " · unavailable (" +
+            esc(reason) +
+            ")</span>"
+        );
+      }
+    });
+
+    if (mods.mid1) {
+      linkItems.push(
+        '<span class="reporting-pill-link reporting-pill-link--disabled" title="' +
+          esc(mods.mid1.notes || "") +
+          '">Mid-1 Experimental: AAPL, MSFT, GOOGL only (separate US sample dataset)</span>'
+      );
+    }
+
+    el.innerHTML = linkItems.join(" ");
+  }
+
+  function populatePeriods(dossier, supportedPeriods) {
     var select = document.getElementById("dossier-period");
     var periods = {};
+    (supportedPeriods || []).forEach(function (p) {
+      if (p) periods[String(p).toUpperCase()] = true;
+    });
     (dossier.findings || []).forEach(function (f) {
       if (f.reporting_period) periods[String(f.reporting_period).toUpperCase()] = true;
     });
@@ -834,19 +960,55 @@
     applyViewVisibility();
   }
 
+  function refreshNavigationContext(companyId, period) {
+    var qs = new URLSearchParams();
+    if (companyId) qs.set("company", companyId);
+    if (period && period !== "ALL") qs.set("period", period);
+    fetch("/api/navigation/context?" + qs.toString())
+      .then(function (r) {
+        return r.json();
+      })
+      .then(function (ctx) {
+        if (ctx && ctx.ok) {
+          state.navigation = ctx;
+          renderReportLinks(state.reports, ctx);
+        }
+      })
+      .catch(function () {});
+  }
+
   function loadCompany(companyId) {
     var statusEl = document.getElementById("dossier-status");
     statusEl.innerHTML = "<p>Loading " + esc(companyId) + " dossier…</p>";
     panelIds().forEach(hide);
 
-    fetch("/api/dossier/" + encodeURIComponent(companyId))
+    var reqPeriod = state.period && state.period !== "ALL" ? state.period : "";
+    var url = "/api/dossier/" + encodeURIComponent(companyId) + (reqPeriod ? "?period=" + encodeURIComponent(reqPeriod) : "");
+
+    fetch(url)
       .then(function (r) {
         return r.json().then(function (body) {
           return { ok: r.ok, status: r.status, body: body };
         });
       })
       .then(function (res) {
+        if (res.status === 422 && res.body && res.body.error === "unsupported_period") {
+          renderNavNotice(res.body.message, "warn");
+          state.period = "ALL";
+          return fetch("/api/dossier/" + encodeURIComponent(companyId)).then(function (r2) {
+            return r2.json().then(function (b2) {
+              return { ok: r2.ok, status: r2.status, body: b2, keepNotice: true };
+            });
+          });
+        }
+        return res;
+      })
+      .then(function (res) {
         if (!res.ok || !res.body.ok) {
+          renderNavNotice(
+            (res.body && (res.body.message || res.body.error)) || "Failed to load dossier",
+            "error"
+          );
           statusEl.innerHTML =
             '<p class="dossier-error">Failed to load dossier (' +
             esc(res.status) +
@@ -855,9 +1017,14 @@
             "</p>";
           return;
         }
+        if (!res.keepNotice && !state.navWarning) {
+          renderNavNotice(null);
+        }
+        state.navWarning = null;
         state.reports = res.body.reports || [];
-        renderReportLinks(state.reports);
-        populatePeriods(res.body.dossier);
+        state.navigation = res.body.navigation || state.navigation;
+        populatePeriods(res.body.dossier, res.body.supported_periods);
+        renderReportLinks(state.reports, state.navigation);
         renderDossier(res.body.dossier);
       })
       .catch(function (err) {
@@ -874,6 +1041,13 @@
     state.period = (params.get("period") || "ALL").toUpperCase();
     state.reportView = (params.get("report") || "consolidated").toLowerCase();
     if (reportSelect) reportSelect.value = state.reportView;
+
+    var initialNav = window.__DOSSIER_NAV__ || {};
+    var requestedCompany = (params.get("company") || "").trim().toUpperCase();
+    if (requestedCompany && initialNav.company && initialNav.company.supplied && !initialNav.company.ok) {
+      state.navWarning = initialNav.company.message;
+      renderNavNotice(initialNav.company.message, "error");
+    }
 
     fetch("/api/dossier/companies")
       .then(function (r) {
@@ -907,11 +1081,14 @@
           })
           .join("");
         var initial = (params.get("company") || "SYS").toUpperCase();
-        if ([].some.call(select.options, function (o) { return o.value === initial; })) {
+        var hasMatch = [].some.call(select.options, function (o) { return o.value === initial; });
+        if (hasMatch) {
           select.value = initial;
         }
         select.addEventListener("change", function () {
           var id = select.value;
+          state.navWarning = null;
+          renderNavNotice(null);
           var url = new URL(window.location.href);
           url.searchParams.set("company", id);
           window.history.replaceState({}, "", url);
@@ -919,10 +1096,15 @@
         });
         periodSelect.addEventListener("change", function () {
           state.period = periodSelect.value;
+          state.navWarning = null;
+          renderNavNotice(null);
           var url = new URL(window.location.href);
           url.searchParams.set("period", state.period);
           window.history.replaceState({}, "", url);
-          if (state.dossier) renderDossier(state.dossier);
+          if (state.dossier) {
+            renderDossier(state.dossier);
+            refreshNavigationContext(select.value, state.period);
+          }
         });
         reportSelect.addEventListener("change", function () {
           state.reportView = reportSelect.value;
@@ -931,6 +1113,11 @@
           window.history.replaceState({}, "", url);
           if (state.dossier) renderDossier(state.dossier);
         });
+        if (requestedCompany && !hasMatch && initialNav.company && !initialNav.company.ok) {
+          document.getElementById("dossier-status").innerHTML =
+            '<p class="dossier-error">' + esc(initialNav.company.message) + "</p>";
+          return;
+        }
         loadCompany(select.value);
       })
       .catch(function () {

@@ -24,41 +24,71 @@
   </header>
 
   <main class="reporting-main">
+    {% if nav_context and nav_context.company and nav_context.company.supplied %}
+    <section class="reporting-notice {{ 'reporting-notice--info' if nav_context.company.ok else 'reporting-notice--warn' }}" aria-label="Active company context">
+      {% if nav_context.company.ok %}
+      <strong>Context: {{ nav_context.company.company_id }}</strong>
+      {% if nav_context.period and nav_context.period.period %}· Period: <strong>{{ nav_context.period.period }}</strong>{% endif %}
+      — <a href="{{ nav_context.modules.dossier.href }}">Return to Company Intelligence Dossier</a>
+      {% else %}
+      <strong>Invalid company context:</strong> {{ nav_context.company.message }}
+      {% endif %}
+    </section>
+    {% endif %}
+
     <section class="reporting-panel" aria-labelledby="mid2-heading">
       <p class="reporting-badge reporting-badge--reference">Reference report</p>
       <h2 id="mid2-heading">SYS evidence-grounded reference report (Mid-2)</h2>
       <ul class="reporting-list">
         <li>Coverage: Systems Limited (SYS) only · FY2024–FY2025</li>
         <li>Status: pre-generated gold report retrieved from disk</li>
-        <li>Not a live multi-agent regeneration in this UI</li>
+        <li>Not a live report-generation operation in this UI</li>
       </ul>
-      <a class="btn btn--primary" href="/mid2">Open Mid-2 reference report</a>
+      {% if nav_context and nav_context.company and nav_context.company.supplied and not nav_context.modules.mid2.supported %}
+      <p class="reporting-notice reporting-notice--warn">{{ nav_context.modules.mid2.message }}</p>
+      <a class="btn" href="/mid2">Open SYS reference report (default)</a>
+      {% else %}
+      <a class="btn btn--primary" href="{{ (nav_context.modules.mid2.href if nav_context else '/mid2') }}">Open Mid-2 reference report</a>
+      {% endif %}
     </section>
 
     <section class="reporting-panel" aria-labelledby="mid1-heading">
       <p class="reporting-badge reporting-badge--experimental">Experimental report</p>
       <h2 id="mid1-heading">US sample-data report generator (Mid-1)</h2>
       <ul class="reporting-list">
-        <li>Uses prepared US-company sample / SEC / FinQA datasets</li>
+        <li>Experimental report generator using prepared US-company sample datasets</li>
         <li>Supported companies: AAPL, MSFT, GOOGL only</li>
         <li>Not a general PSX financial report generator</li>
-        <li>Optional LLM narrative over the prepared dataset</li>
+        <li>Results are based on its available prepared dataset (optional LLM narrative)</li>
       </ul>
+      {% if nav_context and nav_context.company and nav_context.company.supplied and not nav_context.modules.mid1.supported %}
+      <p class="reporting-notice reporting-notice--warn">{{ nav_context.modules.mid1.message }}</p>
+      {% endif %}
       <a class="btn btn--primary" href="/mid1">Open Mid-1 experimental generator</a>
     </section>
 
     <section class="reporting-grid" aria-label="Independent research browsers">
       <article class="reporting-card">
-        <p class="reporting-badge">Individual report</p>
+        <p class="reporting-badge reporting-badge--individual">Individual report</p>
         <h3>Anomaly Causes</h3>
-        <p>Frozen Cause Identification research browser for Tier A companies. Associations are not causation.</p>
-        <a href="/causes">Open Causes</a>
+        <p>Frozen Cause Identification research browser for Tier A companies (Phases 1–6). Associations are not causation.</p>
+        {% if nav_context and nav_context.company and nav_context.company.supplied and not nav_context.modules.causes.supported %}
+        <p class="reporting-notice reporting-notice--warn">{{ nav_context.modules.causes.message }}</p>
+        <a href="/causes">Open Causes overview</a>
+        {% else %}
+        <a href="{{ (nav_context.modules.causes.href if nav_context else '/causes') }}">Open Causes</a>
+        {% endif %}
       </article>
       <article class="reporting-card">
-        <p class="reporting-badge">Individual report</p>
+        <p class="reporting-badge reporting-badge--individual">Individual report</p>
         <h3>Cross-Company Intelligence</h3>
-        <p>Frozen CCAI peer-anomaly research browser. Independent of Mid-2 Trust claims.</p>
-        <a href="/ccai">Open CCAI</a>
+        <p>Frozen CCAI peer-anomaly research browser (Phases 13–19). Independent of Mid-2 Trust claims.</p>
+        {% if nav_context and nav_context.company and nav_context.company.supplied and not nav_context.modules.ccai.supported %}
+        <p class="reporting-notice reporting-notice--warn">{{ nav_context.modules.ccai.message }}</p>
+        <a href="/ccai">Open CCAI overview</a>
+        {% else %}
+        <a href="{{ (nav_context.modules.ccai.href if nav_context else '/ccai') }}">Open CCAI</a>
+        {% endif %}
       </article>
     </section>
 

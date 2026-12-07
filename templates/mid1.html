@@ -9,42 +9,69 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ url_for('static', filename='finsight.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='reporting.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='mid1.css') }}">
 </head>
 <body>
-
-{% set nav_active = 'doc' %}
-{% include "_nav.html" %}
 
 <section id="mid1-landing" class="landing">
   <header class="hero">
     <div class="hero__top">
       <div>
-        <p class="hero__eyebrow">Phase 1 · evidence, numbers, time</p>
-        <h1 class="hero__mark">Report Generation</h1>
+        <p class="hero__eyebrow">Experimental report · Prepared US-company datasets</p>
+        <h1 class="hero__mark">FinSight</h1>
       </div>
+      {% set active_nav = 'research' %}
+      {% set nav_on_dark = false %}
+      {% include 'partials/finsight_nav.html' %}
     </div>
     <p class="hero__pitch">
-      Generate an evidence-linked report, edit claims, and verify every number against
-      SEC sample, FinQA, or live EDGAR data — with deliberate error demos for defense.
+      FYP-1 Mid Evaluation experimental report generator: generate an evidence-linked report, edit claims,
+      and verify every number against prepared US-company sample, FinQA, or cached EDGAR data
+      (AAPL, MSFT, GOOGL only — not a general PSX financial report generator).
     </p>
-    <ol class="pipeline mid1-pipeline" aria-label="Report generation pipeline">
-      <li>Data source</li>
-      <li>Clean &amp; align</li>
-      <li>Python metrics</li>
-      <li>Report writer</li>
-      <li>Claim verification</li>
+    <div class="reporting-sublinks" aria-label="Related research surfaces">
+      <span>Research lane:</span>
+      <a href="/dossier">Company Intelligence (Dossier)</a>
+      <a href="/mid2">SYS Reference Report (Mid-2)</a>
+      <a href="/ccai">Cross-Company Intelligence</a>
+      <a href="/causes">Anomaly Causes</a>
+      {% if enterprise_origin %}
+      <a href="{{ enterprise_origin.rstrip('/') }}/" target="_blank" rel="noopener noreferrer">Open Enterprise</a>
+      {% endif %}
+    </div>
+    <ol class="pipeline mid1-pipeline" aria-label="Mid1 verification pipeline">
+      <li><span>01</span>Data source</li>
+      <li><span>02</span>Clean &amp; align</li>
+      <li><span>03</span>Python metrics</li>
+      <li><span>04</span>Report writer</li>
+      <li><span>05</span>Claim verification</li>
     </ol>
   </header>
 
   <div class="workspace-shell">
-    <section class="workspace-card" aria-label="Report generation settings">
+    <section class="workspace-card" aria-label="Mid1 report settings">
+      <div class="reporting-notice reporting-notice--warn" role="note" aria-label="Mid-1 coverage and classification">
+        <span class="reporting-badge reporting-badge--experimental">Experimental report</span>
+        <strong>Prepared US-company sample-data generator (FYP-1 Mid Evaluation).</strong>
+        Supported companies: <strong>AAPL, MSFT, GOOGL</strong> only.
+        <strong>Not a general PSX financial report generator</strong> — results are based on its available prepared dataset.
+        For PSX registry companies (SYS, KOHC, Tier A), open <a href="/dossier">Company Intelligence (/dossier)</a>.
+      </div>
+      {% if mid1_context and not mid1_context.supported %}
+      <div id="mid1-coverage-notice" class="reporting-notice reporting-notice--error" role="alert">
+        <strong>Coverage limitation:</strong> {{ mid1_context.message }}
+        {% if mid1_context.dossier_href %}
+        <a href="{{ mid1_context.dossier_href }}">Open in Company Intelligence</a>
+        {% endif %}
+      </div>
+      {% endif %}
       <div class="workspace-card__head">
         <div>
-          <p class="workspace-card__kicker">Phase 1 · Report Generation</p>
-          <h2 class="workspace-card__title">Configure &amp; generate</h2>
+          <p class="workspace-card__kicker">Experimental report · FYP-1 mid evaluation</p>
+          <h2 class="workspace-card__title">Configure &amp; generate (US sample dataset)</h2>
         </div>
-        <input id="mid1-search" class="search-input" type="search" placeholder="Search company..." autocomplete="off">
+        <input id="mid1-search" class="search-input" type="search" placeholder="Search AAPL, MSFT, GOOGL..." autocomplete="off">
       </div>
 
       <div id="mid1-company-grid" class="company-grid" role="listbox" aria-label="Companies"></div>
@@ -167,7 +194,10 @@
       </div>
     </div>
     <div class="results__top-right">
-      <span class="pill-badge">Phase 1</span>
+      {% set active_nav = 'research' %}
+      {% set nav_on_dark = false %}
+      {% include 'partials/finsight_nav.html' %}
+      <span class="pill-badge">Experimental · US Sample</span>
     </div>
   </header>
 
@@ -299,6 +329,9 @@
 
 <div id="mid1-toast" class="toast" role="status" aria-live="polite"></div>
 
+<script>
+  window.__MID1_CONTEXT__ = {{ (mid1_context or {})|tojson }};
+</script>
 <script src="{{ url_for('static', filename='mid1.js') }}"></script>
 </body>
 </html>

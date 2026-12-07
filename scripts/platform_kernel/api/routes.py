@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from flask import Blueprint, jsonify
+from flask import Blueprint, jsonify, request
 
 from platform_kernel.adapters.cause_identification import (
     causes_artefacts_available,
@@ -21,6 +21,11 @@ from platform_kernel.dossier.service import (
 )
 from platform_kernel.identity import get_company, list_companies
 from platform_kernel.metrics_dictionary import list_metrics
+from platform_kernel.reporting_nav import (
+    actual_dossier_periods,
+    build_context,
+    validate_registry_period,
+)
 from platform_kernel.validation import KernelValidationError
 
 
@@ -180,10 +185,30 @@ def register_routes(bp: Blueprint) -> None:
         payload, err = _load_dossier_or_error(company_id)
         if err is not None:
             return err
+        canonical_id = payload["company"]["company_id"]
+        period_arg = request.args.get("period")
+        period_check = validate_registry_period(canonical_id, period_arg)
+        if period_arg and period_check.get("supplied") and not period_check.get("ok"):
+            return (
+                jsonify(
+                    {
+                        "ok": False,
+                        "error": "unsupported_period",
+                        "message": period_check["message"],
+                        "company_id": canonical_id,
+                        "supported_periods": actual_dossier_periods(canonical_id),
+                    }
+                ),
+                422,
+            )
+        selected_period = period_check.get("period")
         return jsonify(
             {
                 "ok": True,
                 "dossier": payload,
                 "reports": list_available_reports(payload),
+                "selected_period": selected_period or "ALL",
+                "supported_periods": actual_dossier_periods(canonical_id),
+                "navigation": build_context(canonical_id, selected_period),
             }
         )

@@ -123,10 +123,20 @@
 
   function parseRoute() {
     var path = window.location.pathname.replace(/\/+$/, "") || "/";
-    if (path === "/ccai") return { name: "dashboard", params: {} };
+    var qs = new URLSearchParams(window.location.search);
+    var periodParam = (qs.get("period") || "").trim().toUpperCase();
+    var companyParam = (qs.get("company") || qs.get("ticker") || "").trim().toUpperCase();
+    if (path === "/ccai") {
+      if (companyParam) {
+        return { name: "company", params: { ticker: companyParam, period: periodParam } };
+      }
+      return { name: "dashboard", params: {} };
+    }
     var parts = path.split("/").filter(Boolean); // ["ccai", ...]
     if (parts[0] !== "ccai") return { name: "dashboard", params: {} };
-    if (parts[1] === "companies" && parts[2]) return { name: "company", params: { ticker: parts[2] } };
+    if (parts[1] === "companies" && parts[2]) {
+      return { name: "company", params: { ticker: decodeURIComponent(parts[2]).toUpperCase(), period: periodParam } };
+    }
     if (parts[1] === "companies") return { name: "companies", params: {} };
     if (parts[1] === "findings" && parts[2]) {
       return {
@@ -491,18 +501,86 @@
     });
   }
 
-  async function renderCompany(ticker) {
+  async function renderCompany(ticker, period) {
     markNav("companies");
     setLoading("Loading company " + ticker + "…");
-    var res = await CcaiApi.company(ticker);
+    var navCtx = (window.__CCAI__ && window.__CCAI__.navContext) || null;
+    var res;
+    try {
+      res = await CcaiApi.company(ticker);
+    } catch (err) {
+      if (err && (err.status === 404 || err.code === "COMPANY_NOT_FOUND" || err.code === "NOT_FOUND")) {
+        var msg =
+          (navCtx && navCtx.modules && navCtx.modules.ccai && navCtx.modules.ccai.message) ||
+          "CCAI peer analysis is not integrated for " + ticker + ". Use Tier A companies in Company Intelligence.";
+        setStatus("warn", msg);
+        viewEl.innerHTML =
+          '<div class="ccai-card"><h2>Company not covered in CCAI</h2>' +
+          '<p class="reporting-notice reporting-notice--warn">' +
+          esc(msg) +
+          '</p><p><a href="/dossier?company=' +
+          encodeURIComponent(ticker) +
+          '">Open ' +
+          esc(ticker) +
+          ' in Company Intelligence (/dossier)</a> · <a href="/ccai">CCAI overview</a></p></div>';
+        return;
+      }
+      throw err;
+    }
     var c = res.data;
     var counts = c.finding_counts_by_corpus || {};
-    var findings = await CcaiApi.findings({ ticker: ticker, page_size: 20, sort_by: "year", sort_order: "desc" });
+    var periodUpper = (period || "").trim().toUpperCase();
+    var periodYear = /^\d{4}$/.test(periodUpper.replace(/^FY/, "")) ? Number(periodUpper.replace(/^FY/, "")) : null;
+    var availableYears = c.available_years || [];
+    var periodSupported = !periodYear || availableYears.indexOf(periodYear) !== -1;
+    var findings = await CcaiApi.findings({
+      ticker: ticker,
+      year: periodSupported && periodYear ? periodYear : undefined,
+      page_size: 20,
+      sort_by: "year",
+      sort_order: "desc",
+    });
+    var contextNotice = "";
+    if (periodUpper && periodUpper !== "ALL") {
+      if (periodSupported) {
+        contextNotice =
+          '<div class="reporting-notice reporting-notice--info">Context: <strong>' +
+          esc(ticker) +
+          " · " +
+          esc(periodUpper) +
+          '</strong> · <a href="/ccai/companies/' +
+          encodeURIComponent(ticker) +
+          '">Show all years</a> · <a href="/dossier?company=' +
+          encodeURIComponent(ticker) +
+          "&period=" +
+          encodeURIComponent(periodUpper) +
+          '">Return to Dossier</a></div>';
+      } else {
+        contextNotice =
+          '<div class="reporting-notice reporting-notice--warn">Period <strong>' +
+          esc(periodUpper) +
+          "</strong> is outside CCAI coverage for " +
+          esc(ticker) +
+          " (available years: " +
+          esc(availableYears.join(", ") || "none") +
+          '). <a href="/dossier?company=' +
+          encodeURIComponent(ticker) +
+          '">Return to Dossier</a></div>';
+      }
+    } else {
+      contextNotice =
+        '<div class="reporting-notice reporting-notice--info">Viewing individual CCAI research browser for <strong>' +
+        esc(ticker) +
+        '</strong> · <a href="/dossier?company=' +
+        encodeURIComponent(ticker) +
+        '">Open consolidated Financial Intelligence Dossier</a></div>';
+    }
     viewEl.innerHTML =
       pageHead(
         c.display_name || ticker,
         "Research overview for " + ticker + " · industry " + (c.industry || "n/a")
       ) +
+      contextNotice +
       '<div class="ccai-detail-grid">' +
       dl("Ticker", c.ticker) +
       dl("Industry", c.industry) +
@@ -1333,7 +1411,7 @@
     try {
       if (route.name === "dashboard") await renderDashboard();
       else if (route.name === "companies") await renderCompanies();
-      else if (route.name === "company") await renderCompany(route.params.ticker);
+      else if (route.name === "company") await renderCompany(route.params.ticker, route.params.period);
       else if (route.name === "findings") await renderFindings();
       else if (route.name === "finding") await renderFinding(route.params.findingId, route.params.corpus);
       else if (route.name === "evidence") await renderEvidence(route.params.evidenceId);

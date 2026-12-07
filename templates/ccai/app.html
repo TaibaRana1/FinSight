@@ -9,24 +9,24 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ url_for('static', filename='finsight.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='reporting.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='ccai/ccai.css') }}">
 </head>
 <body class="ccai-body">
 <a class="ccai-skip" href="#ccai-main">Skip to content</a>
 
-{% set nav_active = 'net' %}
-{% include "_nav.html" %}
-
-<header class="ccai-subheader">
-  <div class="ccai-subheader__inner">
-    <div>
-      <p class="fs-eyebrow">FinSight analyst module · research lane</p>
-      <h1 class="fs-hero__title" style="font-size:1.45rem">Cross-Company Intelligence</h1>
-      <p class="fs-hero__pitch" style="font-size:0.86rem;max-width:70ch">
-        Frozen research artefacts across companies: anomalies, observations,
-        coverage and limitations. Read-only research views, isolated from fraud scores.
-      </p>
+<header class="ccai-topbar">
+  <div class="ccai-topbar__inner">
+    <div class="ccai-brand">
+      <span class="ccai-brand__mark" aria-hidden="true">◈</span>
+      <div>
+        <p class="ccai-brand__eyebrow">Individual report · CCAI research browser</p>
+        <h1 class="ccai-brand__title">Cross-Company Intelligence</h1>
+      </div>
     </div>
+    {% set active_nav = 'research' %}
+    {% set nav_on_dark = false %}
+    {% include 'partials/finsight_nav.html' %}
     <div class="ccai-role">
       <label for="ccai-role-select">Simulated role</label>
       <select id="ccai-role-select" aria-describedby="ccai-role-hint">
@@ -70,7 +70,8 @@
 <script>
   window.__CCAI__ = {
     enterpriseOrigin: {{ (enterprise_origin or '')|tojson }},
-    apiBase: {{ (api_base or '')|tojson }}
+    apiBase: {{ (api_base or '')|tojson }},
+    navContext: {{ (nav_context or none)|tojson }}
   };
 </script>
 <script src="{{ url_for('static', filename='finsight.js') }}"></script>

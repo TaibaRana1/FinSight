@@ -6,12 +6,23 @@ validated deep-link helpers, and consistent report-type terminology only.
 
 from __future__ import annotations
 
+from functools import lru_cache
 from typing import Any
 
+from platform_kernel.adapters.cause_identification import (
+    adapt_cause_identification,
+    causes_artefacts_available,
+)
+from platform_kernel.adapters.ccai_peer import (
+    adapt_ccai_peer,
+    ccai_artefacts_available,
+)
+from platform_kernel.adapters.mid2_sys_trust import mid2_artefacts_available
 from platform_kernel.identity import get_company, list_companies
 
 # Experimental Mid-1 sample-data coverage (independent of PSX registry).
 MID1_SAMPLE_COMPANIES = ("AAPL", "MSFT", "GOOGL")
+MID2_SUPPORTED_PERIODS = ("FY2024", "FY2025")
 
 REPORT_TYPES = {
     "analytical_finding": "Analytical finding",
@@ -25,6 +36,7 @@ MODULE_LABELS = {
     "dossier": {
         "title": "Financial Intelligence Dossier",
         "report_type": "financial_intelligence_dossier",
+        "report_type_label": REPORT_TYPES["financial_intelligence_dossier"],
         "classification": "Primary FinSight consolidated financial intelligence report",
         "generation": "Synthesised from Trust, Causes, and CCAI adapters when available",
         "live": False,
@@ -36,38 +48,148 @@ MODULE_LABELS = {
     "mid2": {
         "title": "SYS evidence-grounded reference report (Mid-2)",
         "report_type": "reference_report",
+        "report_type_label": REPORT_TYPES["reference_report"],
         "classification": "Research / reference report",
-        "generation": "Pre-generated and retrieved from disk — not a live regeneration",
+        "generation": "Pre-generated and retrieved from disk — not a live report-generation operation",
         "coverage": "SYS only · FY2024–FY2025",
         "live": False,
-        "notes": "Existing gold report is viewed; /mid2 does not regenerate the multi-agent writer live.",
+        "notes": "Existing gold report is retrieved from disk; /mid2 does not regenerate the multi-agent writer live.",
     },
     "mid1": {
         "title": "Experimental US sample-data report generator (Mid-1)",
         "report_type": "experimental_report",
+        "report_type_label": REPORT_TYPES["experimental_report"],
         "classification": "Experimental / sample-data",
-        "generation": "Optional template or LLM narrative over prepared US datasets",
-        "coverage": "AAPL, MSFT, GOOGL only — not PSX Tier A",
+        "generation": "Optional template or LLM narrative over prepared US-company sample datasets",
+        "coverage": "AAPL, MSFT, GOOGL only — not a general PSX financial report generator",
         "live": True,
-        "notes": "Not a general PSX financial report generator.",
+        "notes": "Results are based on its available prepared US-company dataset, not PSX Tier A filings.",
     },
     "causes": {
         "title": "Anomaly Causes research browser",
         "report_type": "individual_report",
+        "report_type_label": REPORT_TYPES["individual_report"],
         "classification": "Independent research browser",
-        "generation": "Reads frozen Cause Identification artefacts",
+        "generation": "Reads frozen Cause Identification Phases 1–6 artefacts",
         "live": False,
         "notes": "Does not invoke frozen research pipelines at request time beyond read-only APIs.",
     },
     "ccai": {
         "title": "Cross-Company Intelligence research browser",
         "report_type": "individual_report",
+        "report_type_label": REPORT_TYPES["individual_report"],
         "classification": "Independent research browser",
-        "generation": "Reads frozen CCAI Phase artefacts",
+        "generation": "Reads frozen CCAI Phase 13–19 artefacts",
         "live": False,
         "notes": "Peer anomalies are not Mid-2 TotalLiabilities/Equity claims.",
     },
 }
+
+
+def _normalize_period(period: str | None) -> str:
+    raw = (period or "").strip().upper()
+    if raw in {"ALL", "*"}:
+        return ""
+    return raw
+
+
+@lru_cache(maxsize=16)
+def _actual_causes_periods(company_id: str) -> tuple[str, ...]:
+    """Read-only lookup of actual Causes periods without running research pipelines."""
+    company = get_company(company_id)
+    if company is None or not company.lanes.get("cause_identification"):
+        return ()
+    if causes_artefacts_available():
+        try:
+            from cause_identification.phase7.presentation_data_service import get_service
+
+            overview = get_service().company_overview(company.company_id)
+            if overview and overview.get("periods"):
+                return tuple(f"FY{int(y)}" for y in sorted(overview["periods"]))
+        except Exception:
+            pass
+        try:
+            adapted = adapt_cause_identification(company_id=company.company_id)
+            found = sorted(
+                {
+                    str(f.get("reporting_period")).upper()
+                    for f in adapted.get("findings") or []
+                    if f.get("reporting_period")
+                }
+            )
+            if found:
+                return tuple(found)
+        except Exception:
+            pass
+    return tuple(p.label for p in company.periods)
+
+
+@lru_cache(maxsize=16)
+def _actual_ccai_periods(company_id: str) -> tuple[str, ...]:
+    """Read-only lookup of actual CCAI browser periods without running research pipelines."""
+    company = get_company(company_id)
+    if company is None or not company.lanes.get("ccai"):
+        return ()
+    try:
+        from ccai.service_boundary import get_data_access
+
+        row = get_data_access().company(company.company_id)
+        years = (row or {}).get("reporting_periods_available") or []
+        if years:
+            return tuple(f"FY{int(y)}" for y in sorted(years))
+    except Exception:
+        pass
+    if ccai_artefacts_available():
+        try:
+            adapted = adapt_ccai_peer(company_id=company.company_id)
+            found = sorted(
+                {
+                    str(f.get("reporting_period")).upper()
+                    for f in adapted.get("findings") or []
+                    if f.get("reporting_period")
+                }
+            )
+            if found:
+                return tuple(found)
+        except Exception:
+            pass
+    return tuple(p.label for p in company.periods)
+
+
+@lru_cache(maxsize=16)
+def _actual_ccai_dossier_periods(company_id: str) -> tuple[str, ...]:
+    """Periods with Phase 14 peer anomalies adapted into the dossier."""
+    company = get_company(company_id)
+    if company is None or not company.lanes.get("ccai") or not ccai_artefacts_available():
+        return ()
+    try:
+        adapted = adapt_ccai_peer(company_id=company.company_id)
+        return tuple(
+            sorted(
+                {
+                    str(f.get("reporting_period")).upper()
+                    for f in adapted.get("findings") or []
+                    if f.get("reporting_period")
+                }
+            )
+        )
+    except Exception:
+        return ()
+
+
+def actual_dossier_periods(company_id: str) -> list[str]:
+    """Union of actual covered periods across integrated dossier modules."""
+    company = get_company(company_id)
+    if company is None:
+        return []
+    periods: set[str] = set()
+    if company.company_id == "SYS" and mid2_artefacts_available():
+        periods.update(MID2_SUPPORTED_PERIODS)
+    periods.update(_actual_causes_periods(company.company_id))
+    periods.update(_actual_ccai_dossier_periods(company.company_id))
+    if not periods:
+        periods.update(p.label for p in company.periods)
+    return sorted(periods)
 
 
 def validate_registry_company(company_id: str | None) -> dict[str, Any]:
@@ -88,7 +210,7 @@ def validate_registry_company(company_id: str | None) -> dict[str, Any]:
             "supplied": True,
             "message": (
                 f"Company '{raw.upper()}' is not in the FinSight platform registry. "
-                "Valid PSX demo companies include SYS and Tier A cement names "
+                "Valid PSX registry companies include SYS and Tier A companies "
                 "(FCCL, KML, KOHC, KTML, MLCF, NCL, NML, SFL)."
             ),
         }
@@ -102,14 +224,15 @@ def validate_registry_company(company_id: str | None) -> dict[str, Any]:
 
 
 def validate_registry_period(company_id: str | None, period: str | None) -> dict[str, Any]:
-    """Validate reporting period against registry coverage for a company."""
+    """Validate reporting period against actual module/registry coverage for a company."""
     period_raw = (period or "").strip()
-    if not period_raw or period_raw.upper() in {"ALL", "*"}:
+    period_norm = _normalize_period(period_raw)
+    if not period_norm:
         return {
             "ok": True,
-            "period": None if not period_raw or period_raw.upper() in {"ALL", "*"} else period_raw.upper(),
+            "period": None,
             "filter": "ALL",
-            "supplied": bool(period_raw) and period_raw.upper() not in {"ALL", "*"},
+            "supplied": False,
             "message": None,
         }
 
@@ -117,41 +240,42 @@ def validate_registry_period(company_id: str | None, period: str | None) -> dict
     if not company_check["ok"]:
         return {
             "ok": False,
-            "period": period_raw.upper(),
+            "period": period_norm,
             "supplied": True,
             "message": company_check["message"],
         }
     if not company_check.get("company_id"):
         return {
             "ok": True,
-            "period": period_raw.upper(),
+            "period": period_norm,
             "supplied": True,
             "message": "Period supplied without company; treated as a UI filter hint only.",
         }
 
     company = get_company(company_check["company_id"])
     assert company is not None
-    matched = company.period(period_raw)
-    if matched is None:
-        labels = [p.label for p in company.periods]
+    supported_labels = actual_dossier_periods(company.company_id)
+    matched = company.period(period_norm)
+    if period_norm not in supported_labels and matched is None:
         return {
             "ok": False,
-            "period": period_raw.upper(),
+            "period": period_norm,
             "supplied": True,
             "message": (
-                f"Period '{period_raw}' is not in registry coverage for "
-                f"{company.company_id}. Supported labels: {', '.join(labels) or '(none)'}."
+                f"Period '{period_raw}' is outside actual module coverage for "
+                f"{company.company_id}. Supported periods: {', '.join(supported_labels) or '(none)'}."
             ),
-            "supported_periods": labels,
+            "supported_periods": supported_labels,
         }
+    resolved_label = matched.label if matched is not None else period_norm
     return {
         "ok": True,
-        "period": matched.label,
-        "period_id": matched.period_id,
+        "period": resolved_label,
+        "period_id": matched.period_id if matched is not None else f"{company.company_id}::{resolved_label}",
         "supplied": True,
-        "filter": matched.label,
+        "filter": resolved_label,
         "message": None,
-        "supported_periods": [p.label for p in company.periods],
+        "supported_periods": supported_labels,
     }
 
 
@@ -179,18 +303,26 @@ def mid1_coverage(company_id: str | None) -> dict[str, Any]:
             "href": f"/mid1?company={ticker}",
             "message": None,
         }
+    in_registry = get_company(ticker) is not None
+    dossier_hint = (
+        f" Open Company Intelligence (/dossier?company={ticker}) for PSX registry analysis."
+        if in_registry
+        else " Open Company Intelligence (/dossier) for PSX registry companies such as SYS or KOHC."
+    )
     return {
         "module": "mid1",
         "supported": False,
         "company_id": ticker,
+        "in_platform_registry": in_registry,
         "supported_companies": list(MID1_SAMPLE_COMPANIES),
         **meta,
         "href": "/mid1",
+        "dossier_href": f"/dossier?company={ticker}" if in_registry else "/dossier",
         "message": (
-            f"{ticker} is not supported by Mid-1. Mid-1 is an experimental US sample-data "
-            f"report generator supporting only {', '.join(MID1_SAMPLE_COMPANIES)}. "
-            "It is not a PSX / Financial Intelligence Dossier generator. "
-            "Open Company Intelligence (/dossier) for registry companies such as KOHC."
+            f"{ticker} is not supported by Mid-1. Mid-1 is an experimental report generator "
+            f"using prepared US-company sample datasets for {', '.join(MID1_SAMPLE_COMPANIES)} only. "
+            "It is not a general PSX financial report generator, and results are based on its "
+            f"available prepared dataset.{dossier_hint}"
         ),
     }
 
@@ -198,32 +330,34 @@ def mid1_coverage(company_id: str | None) -> dict[str, Any]:
 def mid2_coverage(company_id: str | None, period: str | None = None) -> dict[str, Any]:
     meta = MODULE_LABELS["mid2"]
     ticker = (company_id or "").strip().upper()
-    period_u = (period or "").strip().upper()
+    period_u = _normalize_period(period)
     href = "/mid2"
     qs = []
-    if ticker:
-        qs.append(f"company={ticker}")
-    if period_u and period_u not in {"ALL", "*"}:
+    if ticker == "SYS":
+        qs.append("company=SYS")
+    if period_u in MID2_SUPPORTED_PERIODS:
         qs.append(f"period={period_u}")
-    if qs:
+    if qs and ticker in {"", "SYS"}:
         href = "/mid2?" + "&".join(qs)
 
     if not ticker or ticker == "SYS":
         period_ok = True
         period_message = None
-        if period_u and period_u not in {"ALL", "*", "FY2024", "FY2025"}:
+        if period_u and period_u not in MID2_SUPPORTED_PERIODS:
             period_ok = False
             period_message = (
                 f"Mid-2 reference coverage is FY2024–FY2025 only; '{period_u}' is outside that window."
             )
+            href = "/mid2?company=SYS" if ticker == "SYS" else "/mid2"
         return {
             "module": "mid2",
             "supported": period_ok,
             "company_id": "SYS",
+            "period": period_u if (period_u and period_ok) else None,
             "supported_companies": ["SYS"],
-            "supported_periods": ["FY2024", "FY2025"],
+            "supported_periods": list(MID2_SUPPORTED_PERIODS),
             **meta,
-            "href": href if ticker in ("", "SYS") else "/mid2",
+            "href": href,
             "message": period_message,
             "generation_status": "pre_generated_on_disk",
         }
@@ -233,13 +367,13 @@ def mid2_coverage(company_id: str | None, period: str | None = None) -> dict[str
         "supported": False,
         "company_id": ticker,
         "supported_companies": ["SYS"],
-        "supported_periods": ["FY2024", "FY2025"],
+        "supported_periods": list(MID2_SUPPORTED_PERIODS),
         **meta,
         "href": "/mid2",
         "message": (
             f"Mid-2 is a SYS-only evidence-grounded reference report (FY2024–FY2025). "
-            f"{ticker} is not covered. The existing gold report is retrieved from disk; "
-            "it is not generated live for other companies."
+            f"{ticker} is not covered. The existing gold report is pre-generated and retrieved from disk; "
+            "it is not a live report-generation operation for other companies."
         ),
         "generation_status": "pre_generated_on_disk",
     }
@@ -268,34 +402,44 @@ def causes_coverage(company_id: str | None, period: str | None = None) -> dict[s
     company = get_company(check["company_id"])
     assert company is not None
     lane = bool(company.lanes.get("cause_identification"))
-    href = f"/causes/company/{company.company_id}"
-    period_check = validate_registry_period(company.company_id, period)
+    base_href = f"/causes/company/{company.company_id}"
     if not lane:
         return {
             "module": "causes",
             "supported": False,
             "company_id": company.company_id,
+            "supported_periods": [],
             **meta,
             "href": "/causes",
             "message": (
                 f"Cause Identification is not integrated for {company.company_id}. "
-                "Tier A cement companies are covered; SYS is Trust-only in the dossier."
+                "Tier A cement/textile companies are covered; SYS is Trust-only in the dossier."
             ),
         }
-    if period and period_check.get("supplied") and not period_check["ok"]:
+
+    supported_periods = list(_actual_causes_periods(company.company_id))
+    period_u = _normalize_period(period)
+    if period_u and period_u not in supported_periods:
         return {
             "module": "causes",
             "supported": False,
             "company_id": company.company_id,
+            "supported_periods": supported_periods,
             **meta,
-            "href": href,
-            "message": period_check["message"],
+            "href": base_href,
+            "message": (
+                f"Causes analysis for {company.company_id} covers "
+                f"{', '.join(supported_periods) or 'no periods'} only; '{period_u}' is not covered."
+            ),
         }
+
+    href = f"{base_href}?period={period_u}" if period_u else base_href
     return {
         "module": "causes",
         "supported": True,
         "company_id": company.company_id,
-        "period": period_check.get("period"),
+        "period": period_u or None,
+        "supported_periods": supported_periods,
         **meta,
         "href": href,
         "message": None,
@@ -325,13 +469,13 @@ def ccai_coverage(company_id: str | None, period: str | None = None) -> dict[str
     company = get_company(check["company_id"])
     assert company is not None
     lane = bool(company.lanes.get("ccai"))
-    href = f"/ccai/companies/{company.company_id}"
-    period_check = validate_registry_period(company.company_id, period)
+    base_href = f"/ccai/companies/{company.company_id}"
     if not lane:
         return {
             "module": "ccai",
             "supported": False,
             "company_id": company.company_id,
+            "supported_periods": [],
             **meta,
             "href": "/ccai",
             "message": (
@@ -339,23 +483,42 @@ def ccai_coverage(company_id: str | None, period: str | None = None) -> dict[str
                 "Use Tier A companies in the Company Intelligence dossier."
             ),
         }
-    if period and period_check.get("supplied") and not period_check["ok"]:
+
+    supported_periods = list(_actual_ccai_periods(company.company_id))
+    dossier_periods = list(_actual_ccai_dossier_periods(company.company_id))
+    period_u = _normalize_period(period)
+    if period_u and period_u not in supported_periods:
         return {
             "module": "ccai",
             "supported": False,
             "company_id": company.company_id,
+            "supported_periods": supported_periods,
+            "dossier_anomaly_periods": dossier_periods,
             **meta,
-            "href": href,
-            "message": period_check["message"],
+            "href": base_href,
+            "message": (
+                f"CCAI coverage for {company.company_id} spans "
+                f"{', '.join(supported_periods) or 'no periods'}; '{period_u}' is not covered."
+            ),
         }
+
+    href = f"{base_href}?period={period_u}" if period_u else base_href
+    note = None
+    if period_u and dossier_periods and period_u not in dossier_periods:
+        note = (
+            f"CCAI company research covers {period_u}, while Phase 14 peer anomaly findings "
+            f"in the dossier appear in {', '.join(dossier_periods)}."
+        )
     return {
         "module": "ccai",
         "supported": True,
         "company_id": company.company_id,
-        "period": period_check.get("period"),
+        "period": period_u or None,
+        "supported_periods": supported_periods,
+        "dossier_anomaly_periods": dossier_periods,
         **meta,
         "href": href,
-        "message": None,
+        "message": note,
     }
 
 
@@ -363,14 +526,14 @@ def dossier_coverage(company_id: str | None, period: str | None = None) -> dict[
     meta = MODULE_LABELS["dossier"]
     check = validate_registry_company(company_id)
     if not check["supplied"]:
-        href = "/dossier"
         return {
             "module": "dossier",
             "supported": True,
             "default": True,
             "company_id": "SYS",
+            "supported_periods": actual_dossier_periods("SYS"),
             **meta,
-            "href": href,
+            "href": "/dossier",
             "message": None,
         }
     if not check["ok"]:
@@ -384,10 +547,7 @@ def dossier_coverage(company_id: str | None, period: str | None = None) -> dict[
     company = get_company(check["company_id"])
     assert company is not None
     period_check = validate_registry_period(company.company_id, period)
-    qs = [f"company={company.company_id}"]
-    if period_check.get("period"):
-        qs.append(f"period={period_check['period']}")
-    href = "/dossier?" + "&".join(qs)
+    supported_periods = actual_dossier_periods(company.company_id)
     if period and period_check.get("supplied") and not period_check["ok"]:
         return {
             "module": "dossier",
@@ -396,8 +556,12 @@ def dossier_coverage(company_id: str | None, period: str | None = None) -> dict[
             **meta,
             "href": f"/dossier?company={company.company_id}",
             "message": period_check["message"],
-            "supported_periods": period_check.get("supported_periods"),
+            "supported_periods": supported_periods,
         }
+    qs = [f"company={company.company_id}"]
+    if period_check.get("period"):
+        qs.append(f"period={period_check['period']}")
+    href = "/dossier?" + "&".join(qs)
     return {
         "module": "dossier",
         "supported": True,
@@ -406,7 +570,7 @@ def dossier_coverage(company_id: str | None, period: str | None = None) -> dict[
         **meta,
         "href": href,
         "message": None,
-        "supported_periods": [p.label for p in company.periods],
+        "supported_periods": supported_periods,
     }
 
 
@@ -442,7 +606,7 @@ def build_context(company_id: str | None = None, period: str | None = None) -> d
             {
                 "company_id": c.company_id,
                 "display_name": c.display_name,
-                "periods": [p.label for p in c.periods],
+                "periods": actual_dossier_periods(c.company_id),
                 "lanes": c.lanes,
             }
             for c in list_companies()

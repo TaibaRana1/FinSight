@@ -7,31 +7,33 @@
   <title>FinSight — Financial Intelligence Dossier</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
- <link rel="stylesheet" href="{{ url_for('static', filename='finsight.css') }}">
- <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
- <link rel="stylesheet" href="{{ url_for('static', filename='dossier/dossier.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='finsight.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='reporting.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='dossier/dossier.css') }}">
 </head>
 
 <body class="dossier-body">
-
-  {% set nav_active = 'dossier' %}
-  {% include "_nav.html" %}
-
   <header class="dossier-page-header">
     <div class="dossier-page-header__inner">
-      <p class="dossier-eyebrow">FinSight Analyst Module · Unified Intelligence</p>
+      <p class="dossier-eyebrow">Primary product · Financial Intelligence Dossier</p>
       <h1>Financial Intelligence Dossier</h1>
       <p class="dossier-lead">
-        Synthesises Report Trust, Temporal and Cross-Company perspectives
-        when available — without merging incompatible scores or inventing evidence.
-        Statistical anomalies and suggested explanations are investigative signals, not fraud proof.
+        Primary consolidated FinSight output built through the platform kernel.
+        Synthesises Trust, Causes, and CCAI adapters into structured findings, relationships,
+        and an executive summary — without merging incompatible scores or inventing evidence.
+        Individual report views are projections of these findings, not independent report-writing engines.
       </p>
+    {% set active_nav = 'dossier' %}
+    {% set nav_on_dark = false %}
+    {% include 'partials/finsight_nav.html' %}
     </div>
   </header>
 
   <main class="dossier-main">
+    <section class="dossier-panel" id="dossier-nav-notice" hidden></section>
     <section class="dossier-panel" id="dossier-picker">
       <div class="dossier-controls">
         <div>
@@ -58,9 +60,10 @@
         </div>
       </div>
       <p class="dossier-meta" id="dossier-picker-meta">
-        SYS = Trust-only. Tier A = Causes + CCAI. Individual research UIs remain linked below.
+        Primary FinSight product. SYS = Trust-only (adapted from on-disk Mid-2 gold). Tier A = frozen Causes + precomputed CCAI.
+        Mid-1 (AAPL/MSFT/GOOGL) and Enterprise Fraud stay separate.
       </p>
-      <p class="dossier-links" id="dossier-report-links"></p>
+      <div class="dossier-links" id="dossier-report-links"></div>
     </section>
 
     <section class="dossier-panel" id="dossier-status">
@@ -82,6 +85,9 @@
     <section class="dossier-panel" id="dossier-limitations" hidden></section>
   </main>
 
+  <script>
+    window.__DOSSIER_NAV__ = {{ (nav_context or {})|tojson }};
+  </script>
   <script src="{{ url_for('static', filename='dossier/dossier-app.js') }}"></script>
 </body>
 </html>

@@ -130,7 +130,18 @@ function renderCompanies(filter = "") {
   });
 
   if (!filtered.length) {
-    companyGrid.innerHTML = `<p class="message">No companies match that search.</p>`;
+    const rawQuery = filter.trim().toUpperCase();
+    const psxHint = rawQuery
+      ? ` Open <a href="/dossier?company=${encodeURIComponent(rawQuery)}">Company Intelligence (/dossier)</a> to inspect PSX registry coverage.`
+      : ` Open <a href="/dossier">Company Intelligence (/dossier)</a> for PSX registry companies.`;
+    companyGrid.innerHTML = `
+      <div class="reporting-notice reporting-notice--warn" role="status">
+        <strong>${escapeHtml(rawQuery || "Requested company")} is not supported by Mid-1.</strong>
+        Mid-1 is an experimental report generator using prepared US-company sample datasets for
+        <strong>AAPL, MSFT, GOOGL</strong> only. It is not a general PSX financial report generator,
+        and results are based on its available prepared dataset.${psxHint}
+      </div>
+    `;
     return;
   }
 
@@ -467,7 +478,12 @@ async function initialize() {
       temporalButton.disabled = true;
     });
 
-    const preferred = companies.find((c) => c.ticker === "AAPL") || companies[0];
+    const ctx = window.__MID1_CONTEXT__ || {};
+    const requested = (ctx.company_id || "").toUpperCase();
+    const preferred =
+      (ctx.supported && requested && companies.find((c) => c.ticker === requested)) ||
+      companies.find((c) => c.ticker === "AAPL") ||
+      companies[0];
     if (preferred) await selectCompany(preferred.ticker);
     else {
       statusMessage.textContent = "No companies available.";

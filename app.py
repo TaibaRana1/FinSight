@@ -1,30 +1,21 @@
 """
-FinSight Flask platform — one app, one design system:
-Report Generation, Report Verification, Fraud Detection, CCAI, and
-Cause Identification UIs.
+FinSight Flask platform — unified financial intelligence product shell.
+Dashboard, Research Reports, Report Generation, Report Verification,
+Financial Intelligence Dossier, CCAI, Cause Identification and Fraud.
 
-Run with:  python app.py
-Then open: http://127.0.0.1:5000/  (lands on the FinSight cover page)
+Run with: python app.py
+Then open: http://127.0.0.1:5000/
 
-  /        → Cover page (FinSight wordmark + project description)
-  /mid1    → Report Generation UI (Phase 1)
-  /mid2    → Report Verification UI (Phase 2)
-  /fraud   → Fraud Detection (Phase 3 — dual-pipeline, multi-agent; same
-             engines as the Enterprise design, ported to Python)
-  /ccai    → Cross-Company Anomaly Intelligence research SPA
-  /api/ccai/* → CCAI read-only APIs (Phase 3)
-  /causes  → Automatic Identification of Anomaly Causes (Phase 7)
-  /api/causes/* → Cause Identification read-only APIs (Phase 7)
-  /dossier → Unified Financial Intelligence Dossier (Trust / Causes / CCAI when available)
-  /api/dossier/* → Intelligence Kernel dossier + report projection APIs
-  /api/ccai/* → CCAI read-only APIs
-  /causes  → Automatic Identification of Anomaly Causes SPA
-  /api/causes/* → Cause Identification read-only APIs
-  /api/fraud/* → Fraud Detection APIs (analyze, scan-docs, audit, history)
+  /         → Dashboard
+  /research → Research Reports hub
+  /dossier  → Financial Intelligence Dossier
+  /mid1     → Experimental Report Generation
+  /mid2     → SYS Reference Report and Verification
+  /fraud    → Fraud Investigation
+  /ccai     → Cross-Company Anomaly Intelligence
+  /causes   → Anomaly Cause Identification
 
-Optional Report Generation LLM / SEC ingest use process env vars (see
-DEPLOYMENT.md / README); those keys are never required for template
-viewing.
+Optional Report Generation LLM / SEC ingest use environment variables.
 """
 
 import json
@@ -58,6 +49,15 @@ from ccai.api import create_ccai_blueprint  # noqa: E402
 from cause_identification.api import create_causes_blueprint  # noqa: E402
 from platform_kernel.api import create_dossier_blueprint  # noqa: E402
 from fraud.api import create_fraud_blueprint  # noqa: E402
+from platform_kernel.reporting_nav import (  # noqa: E402
+    MID1_SAMPLE_COMPANIES,
+    MODULE_LABELS,
+    REPORT_TYPES,
+    build_context,
+    mid1_coverage,
+    mid1_unsupported_error,
+    mid2_coverage,
+)
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 32 * 1024 * 1024  # 32 MB PDF uploads
@@ -76,44 +76,88 @@ _MID1_COMPANIES = {
 
 @app.route("/")
 def index():
-    """Default landing: Report Verification (Mid-2), served directly at /.
-
-    The workspaces live at /mid1, /mid2, /fraud, /ccai and /causes. Rendering
-    Mid-2 directly at / keeps the preview gateway (which requires HTTP 200 at
-    /) happy without a redirect. UI routing only — no backend logic here.
-    """
-    return render_template("mid2.html")
-
-
-@app.route("/mid1")
-def mid1():
-    return render_template("mid1.html")
+    """FinSight Dashboard."""
+    return render_template(
+        "dashboard.html",
+        enterprise_origin=_enterprise_origin(),
+        report_types=REPORT_TYPES,
+        module_labels=MODULE_LABELS,
+    )
 
 
-@app.route("/mid2")
-def mid2():
-    """Report Verification (Phase 2) — separate page from Report Generation."""
-    return render_template("mid2.html")
+@app.route("/research")
+def research_index():
+    """Research Reports directory."""
+    company = request.args.get("company")
+    period = request.args.get("period")
+    return render_template(
+        "research.html",
+        enterprise_origin=_enterprise_origin(),
+        nav_context=build_context(company, period),
+    )
 
 
 @app.route("/fraud")
 @app.route("/fraud/")
 def fraud_index():
-    """Fraud Detection console (port of the Enterprise UI, no Node.js)."""
-    return render_template("fraud.html")
+    """Fraud Investigation console."""
+    return render_template(
+        "fraud.html",
+        enterprise_origin=_enterprise_origin(),
+    )
 
 
 @app.route("/fraud/<path:subpath>")
 def fraud_spa(subpath):
-    """Client-side sub-tab deep links under /fraud/* (e.g. /fraud/agents)."""
-    return render_template("fraud.html")
+    """Fraud Investigation deep links."""
+    return render_template(
+        "fraud.html",
+        enterprise_origin=_enterprise_origin(),
+    )
+
+
+@app.route("/api/navigation/context")
+def api_navigation_context():
+    """Shared company and reporting-period context."""
+    company = request.args.get("company")
+    period = request.args.get("period")
+    return jsonify({"ok": True, **build_context(company, period)})
+
+
+@app.route("/mid1")
+def mid1():
+    requested_company = request.args.get("company") or request.args.get("ticker")
+    return render_template(
+        "mid1.html",
+        enterprise_origin=_enterprise_origin(),
+        mid1_context=mid1_coverage(requested_company),
+        requested_company=(requested_company or "").strip().upper(),
+    )
+
+
+@app.route("/mid2")
+def mid2():
+    """SYS evidence-grounded reference report."""
+    requested_company = request.args.get("company") or request.args.get("ticker")
+    requested_period = request.args.get("period")
+    return render_template(
+        "mid2.html",
+        enterprise_origin=_enterprise_origin(),
+        mid2_context=mid2_coverage(requested_company, requested_period),
+    )
 
 
 def _ccai_page():
     """CCAI Phase 4 SPA shell — same origin as /api/ccai (no hardcoded API host)."""
+    requested_company = request.args.get("company") or request.args.get("ticker")
+    requested_period = request.args.get("period")
     return render_template(
         "ccai/app.html",
+        enterprise_origin=_enterprise_origin(),
         api_base="",  # same-origin relative /api/ccai
+        nav_context=build_context(requested_company, requested_period)
+        if (requested_company or requested_period)
+        else None,
     )
 
 
@@ -131,9 +175,15 @@ def ccai_spa(subpath):
 
 def _causes_page():
     """Cause Identification Phase 7 SPA — independent of CCAI."""
+    requested_company = request.args.get("company") or request.args.get("ticker")
+    requested_period = request.args.get("period")
     return render_template(
         "causes/app.html",
+        enterprise_origin=_enterprise_origin(),
         api_base="",  # same-origin relative /api/causes
+        nav_context=build_context(requested_company, requested_period)
+        if (requested_company or requested_period)
+        else None,
     )
 
 
@@ -151,14 +201,28 @@ def causes_spa(subpath):
 def _enterprise_origin() -> str:
     """Optional Enterprise UI origin — never hardcode localhost into templates."""
     return os.environ.get("FINSIGHT_ENTERPRISE_ORIGIN", "").strip()
+
+
 @app.route("/dossier")
 @app.route("/dossier/")
 def dossier_index():
-    """Unified Financial Intelligence Dossier (Milestone 4–6)."""
+    """Primary Financial Intelligence Dossier (Milestone 4–7)."""
+    requested_company = request.args.get("company") or request.args.get("ticker")
+    requested_period = request.args.get("period")
     return render_template(
         "dossier/app.html",
         enterprise_origin=_enterprise_origin(),
+        nav_context=build_context(requested_company, requested_period),
     )
+
+
+class _Mid1UnsupportedCompanyError(ValueError):
+    """Raised when a non-Mid-1 ticker (e.g., KOHC) is sent to Mid-1 endpoints."""
+
+    def __init__(self, ticker: str):
+        self.ticker = ticker.upper()
+        self.coverage = mid1_coverage(self.ticker)
+        super().__init__(mid1_unsupported_error(self.ticker))
 
 
 def _mid1_store(ticker, source):
@@ -167,7 +231,7 @@ def _mid1_store(ticker, source):
     ticker = ticker.upper()
     source = source.lower()
     if ticker not in _MID1_COMPANIES:
-        raise ValueError(f"Unsupported company: {ticker}")
+        raise _Mid1UnsupportedCompanyError(ticker)
     if source not in ("sample", "sec", "finqa"):
         raise ValueError(f"Unsupported data source: {source}")
     if source == "finqa" and ticker not in set(finqa.list_finqa_companies()):
@@ -180,6 +244,15 @@ def _mid1_store(ticker, source):
 
 
 def _mid1_store_error(error):
+    if isinstance(error, _Mid1UnsupportedCompanyError):
+        return jsonify({
+            "error": str(error),
+            "code": "unsupported_company",
+            "report_type": "experimental_report",
+            "requested_company": error.ticker,
+            "supported_companies": list(MID1_SAMPLE_COMPANIES),
+            "dossier_href": error.coverage.get("dossier_href"),
+        }), 422
     if isinstance(error, ValueError):
         status = 422
     else:
@@ -202,6 +275,9 @@ def api_mid1_companies():
         ],
         "finqa_companies": sorted(finqa_tickers),
         "llm_available": llm.available(),
+        "report_type": "experimental_report",
+        "supported_companies": list(MID1_SAMPLE_COMPANIES),
+        "coverage_note": MODULE_LABELS["mid1"]["notes"],
     })
 
 
@@ -312,6 +388,11 @@ def api_mid2_status():
     return jsonify({
         "available": mid2_web.available(),
         "missing": mid2_web.missing_files(),
+        "report_type": "reference_report",
+        "company_id": "SYS",
+        "supported_periods": ["FY2024", "FY2025"],
+        "generation_status": "pre_generated_on_disk",
+        "live_generation": False,
     })
 
 
