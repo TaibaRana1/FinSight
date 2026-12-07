@@ -4,7 +4,7 @@ from app import app
 def test_mid1_page_is_served():
     response = app.test_client().get("/mid1")
     assert response.status_code == 200
-    assert b"FYP-1 Mid Evaluation" in response.data
+    assert b"Report Generation" in response.data
 
 
 def test_mid1_data_api_uses_sample_fixture():

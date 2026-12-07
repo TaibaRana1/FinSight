@@ -1,0 +1,26 @@
+FinSight UI source package — combined Flask platform (panel edition)
+
+Contents:
+- app.py, fraud/ (engine + API), mid2_web.py, mid2_actions.py: Flask routes and APIs
+- templates/, static/: one shared design system (static/finsight.css) + all pages
+  - templates/fraud.html + static/fraud/*: Fraud Detection console (9 sub-tabs)
+  - templates/mid1.html, mid2.html, ccai/app.html, causes/app.html: existing FYP screens, restyled
+- static/finsight.css: design tokens + shared components (buttons, chips, tables, modals, toasts)
+
+Navigation order and naming (five equal modules, no numbers on tabs):
+  Report Generation (/mid1) · Report Verification (/mid2) · Fraud Detection (/fraud)
+  Cross-Company Intelligence (/ccai) · Anomaly Causes (/causes)
+
+No company name is hardcoded anywhere in the UI: the Report Verification page reads
+the company identity (name, ticker, currency, basis, comparison periods) from the
+pipeline outputs it loads — including the external-audit entity hint — so it works
+for any company/website you test.
+
+This package intentionally excludes backend datasets, generated reports, tests, and
+Python pipeline source (finsight_mid1part/, scripts/ccai/, scripts/cause_identification/,
+"FinSight Final iteration"/). Restore those from your full project — app.py imports them.
+
+The former enterprise/ Next.js app is retired: its engines were ported to Python
+(fraud/engine.py) and its UI to plain HTML/CSS/JS (/fraud). No Node.js / Next.js needed.
+
+Run:  python app.py   →  http://127.0.0.1:5000/  (lands on Report Verification; all tabs in the top navigation)
