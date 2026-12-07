@@ -27,7 +27,8 @@ These scores are **not interchangeable**. UIs should name the regime, not presen
 
 - **Name:** Risk score (70/20/10)
 - **Formula:** weighted agents / compliance / residual noise — see `engine/risk.ts`
-- **Not a trust score.** High risk ≠ low Mid-2 claim trust.
+- **Unavailable legs:** If compliance has no applicable checks, or ratios are `scope: "unavailable"`, that leg’s weight is **renormalized onto the remaining legs**. Missing checks/statements do **not** count as zero risk.
+- **Not a trust score.** High risk ≠ low Mid-2 claim trust. Not a calibrated fraud probability.
 
 ## Ledger mode
 

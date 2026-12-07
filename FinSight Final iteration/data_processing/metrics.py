@@ -65,23 +65,39 @@ def fy2024_basis_field_values(cleaned: dict[str, Any]) -> dict[str, dict[str, fl
     return {"original": original, "restated": restated}
 
 def revenue_growth(current: float, previous: float) -> float:
-    return ((current - previous) / previous) * 100.0
+    """YoY/period growth in percent. Uses abs(previous) so sign of prior revenue
+    does not invert the growth convention. Zero previous is undefined."""
+    if previous == 0:
+        raise ValueError("revenue growth: division by zero (previous period revenue)")
+    return ((current - previous) / abs(previous)) * 100.0
 
 
 def gross_profit_margin(gross_profit: float, revenue: float) -> float:
+    if revenue == 0:
+        raise ValueError("gross profit margin: division by zero (revenue)")
     return (gross_profit / revenue) * 100.0
 
 
 def net_profit_margin(net_income: float, revenue: float) -> float:
+    if revenue == 0:
+        raise ValueError("net profit margin: division by zero (revenue)")
     return (net_income / revenue) * 100.0
 
 
 def debt_to_equity(total_liabilities: float, total_equity: float) -> float:
-    """Total-liabilities-to-equity ratio (dataset definition)."""
+    """Total-liabilities / shareholders' equity (FinSight Mid-2 definition).
+
+    This is NOT interest-bearing-debt / equity. Callers must label the metric
+    accordingly when comparing to peer panels that may use borrowings-only debt.
+    """
+    if total_equity == 0:
+        raise ValueError("debt-to-equity: division by zero (total equity)")
     return total_liabilities / total_equity
 
 
 def current_ratio(current_assets: float, current_liabilities: float) -> float:
+    if current_liabilities == 0:
+        raise ValueError("current ratio: division by zero (current liabilities)")
     return current_assets / current_liabilities
 
 
@@ -191,6 +207,16 @@ def compute_dual_basis_fy2024_ratios(cleaned: dict[str, Any]) -> dict[str, dict[
                 )
                 continue
             vals = {m: float(fields[m]) for m in spec["needed"]}
+            if metric_name == "GrossProfitMargin" and vals["Revenue"] == 0:
+                out[basis_name][metric_name] = _unavailable_ratio(
+                    name=metric_name,
+                    period="FY2024",
+                    unit=spec["unit"],
+                    formula=spec["formula"],
+                    value_basis=basis_name,
+                    reason="Revenue is zero; GrossProfitMargin undefined",
+                )
+                continue
             if metric_name == "DebtToEquity" and vals["TotalEquity"] == 0:
                 out[basis_name][metric_name] = _unavailable_ratio(
                     name=metric_name,
@@ -245,7 +271,7 @@ def calculate_metrics(cleaned: dict[str, Any]) -> dict[str, Any]:
 
         metrics: dict[str, Any] = {}
 
-        if rev is not None and gp is not None:
+        if rev is not None and gp is not None and rev != 0:
             raw = gross_profit_margin(gp, rev)
             metrics["GrossProfitMargin"] = _metric_record(
                 name="GrossProfitMargin",
@@ -263,7 +289,7 @@ def calculate_metrics(cleaned: dict[str, Any]) -> dict[str, Any]:
                 source_document="AR2025" if period == "FY2024" else "AR2025",
             )
 
-        if rev is not None and ni is not None:
+        if rev is not None and ni is not None and rev != 0:
             raw = net_profit_margin(ni, rev)
             metrics["NetProfitMargin"] = _metric_record(
                 name="NetProfitMargin",
@@ -350,7 +376,7 @@ def calculate_metrics(cleaned: dict[str, Any]) -> dict[str, Any]:
             period="FY2025",
             value=raw,
             unit="percent",
-            formula="(FY2025 Revenue - FY2024 Revenue) / FY2024 Revenue * 100",
+            formula="(FY2025 Revenue - FY2024 Revenue) / abs(FY2024 Revenue) * 100",
             inputs=[
                 _evidence(cleaned, "FY2025", "Revenue"),
                 _evidence(cleaned, "FY2024", "Revenue"),

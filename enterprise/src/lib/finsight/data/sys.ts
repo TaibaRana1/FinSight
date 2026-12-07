@@ -80,12 +80,13 @@ export const SYS_DUAL_BASIS_FY2024 = {
   },
 } as const;
 
+/** Mid-2 formula strings. DebtToEquity = total liabilities / equity (not interest-bearing debt only). */
 export const SYS_FORMULAS: Record<string, string> = {
   GrossProfitMargin: "GrossProfit / Revenue × 100",
   NetProfitMargin: "NetIncome / Revenue × 100",
-  DebtToEquity: "TotalLiabilities / TotalEquity",
+  DebtToEquity: "TotalLiabilities / TotalEquity (not interest-bearing debt / equity)",
   CurrentRatio: "CurrentAssets / CurrentLiabilities",
-  RevenueGrowth: "(FY2025 Revenue − FY2024 Revenue) / FY2024 Revenue × 100",
+  RevenueGrowth: "(FY2025 Revenue − FY2024 Revenue) / abs(FY2024 Revenue) × 100",
   AssetTurnover: "Revenue / TotalAssets",
 };
 

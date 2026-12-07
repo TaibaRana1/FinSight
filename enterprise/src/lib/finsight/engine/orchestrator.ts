@@ -466,7 +466,7 @@ function claimVerificationDemo(): ClaimVerificationResult {
     { label: "Revenue Growth", value: `${SYS_COMPUTED.FY2025.RevenueGrowth.toFixed(2)}%`, plain: "Sales grew about a fifth versus last year — strong top-line momentum." },
     { label: "Gross Margin", value: `${SYS_COMPUTED.FY2025.GrossProfitMargin.toFixed(2)}%`, plain: "Of every revenue dollar, ~28 cents remain after direct delivery costs." },
     { label: "Net Margin", value: `${SYS_COMPUTED.FY2025.NetProfitMargin.toFixed(2)}%`, plain: "The company keeps ~14 cents of final profit per revenue dollar." },
-    { label: "Debt-to-Equity", value: `${SYS_COMPUTED.FY2025.DebtToEquity.toFixed(2)}x`, plain: "Owes about 55 cents of debt per dollar of owner investment — comfortable." },
+    { label: "Debt-to-Equity", value: `${SYS_COMPUTED.FY2025.DebtToEquity.toFixed(2)}x`, plain: "Total liabilities are about 0.55× shareholders' equity (not interest-bearing debt alone) — comfortable leverage under this definition." },
     { label: "Current Ratio", value: `${SYS_COMPUTED.FY2025.CurrentRatio.toFixed(2)}x`, plain: "Can cover its short-term bills ~2.7 times over — healthy liquidity." },
     {
       label: "FY2024 GPM original",
@@ -671,7 +671,7 @@ export async function runAnalysis(
         id: "claims" as const,
         name: "Claim Verification (iteration-3)",
         status: "ok" as const,
-        summary: `Trust score ${claimVerification.trustScore}% across ${claimVerification.totalClaims} claims`,
+        summary: `Independent claim support rate ${claimVerification.trustScore}% across ${claimVerification.totalClaims} claims (not fraud risk)`,
         itemCount: claimVerification.totalClaims,
       }
     : {

@@ -6,13 +6,28 @@ and that verification catches the deliberate revenue mismatch.
 No API keys or network required.
 """
 
+import pytest
+
 from data.sample_data import list_companies, get_company
-from finance_engine import compute_all_metrics
-from report_generator import generate_report
+from finance_engine import compute_all_metrics, LEGACY_POC as FINANCE_LEGACY
+from report_generator import (
+    generate_report,
+    LEGACY_POC,
+    INTENTIONAL_REVENUE_INFLATION,
+    POC_INFLATION_FACTOR,
+)
 from claim_extractor import extract_claims
 from verification_engine import verify_all
 from temporal_checker import check_temporal_consistency
 from trust_score import compute_trust_score
+
+
+def test_legacy_poc_markers_present():
+    """Root Apple POC must stay explicitly marked so it is not confused with Mid-1/2."""
+    assert LEGACY_POC is True
+    assert FINANCE_LEGACY is True
+    assert INTENTIONAL_REVENUE_INFLATION is True
+    assert POC_INFLATION_FACTOR == pytest.approx(1.08)
 
 
 def _run_company(company_id: str):

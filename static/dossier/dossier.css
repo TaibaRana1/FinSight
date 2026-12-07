@@ -1,0 +1,116 @@
+.dossier-body {
+  margin: 0;
+  background: #f3f1ec;
+  color: #1c1b19;
+  font-family: "IBM Plex Sans", sans-serif;
+}
+
+.dossier-header {
+  padding: 1.5rem 2rem 1rem;
+  border-bottom: 1px solid #d8d2c6;
+  background: #1f2a24;
+  color: #f7f4ef;
+}
+
+.dossier-header h1 {
+  font-family: "Source Serif 4", serif;
+  font-weight: 600;
+  margin: 0.2rem 0 0.6rem;
+}
+
+.dossier-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  opacity: 0.8;
+  margin: 0;
+}
+
+.dossier-lead {
+  max-width: 52rem;
+  opacity: 0.92;
+  line-height: 1.45;
+}
+
+.dossier-header .site-nav {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.dossier-header .nav-link {
+  color: #f7f4ef;
+  text-decoration: none;
+  border: 1px solid rgba(247, 244, 239, 0.35);
+  padding: 0.35rem 0.7rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+.dossier-header .nav-link--active {
+  background: rgba(247, 244, 239, 0.12);
+}
+
+.dossier-main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.dossier-panel {
+  background: #fffdf8;
+  border: 1px solid #d8d2c6;
+  border-radius: 6px;
+  padding: 1rem 1.1rem;
+}
+
+.dossier-panel h2 {
+  font-family: "Source Serif 4", serif;
+  font-size: 1.25rem;
+  margin: 0 0 0.6rem;
+}
+
+.dossier-meta {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.8rem;
+  color: #514b43;
+}
+
+.dossier-pill {
+  display: inline-block;
+  border: 1px solid #b9b1a4;
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.75rem;
+  margin: 0.15rem 0.25rem 0.15rem 0;
+}
+
+.dossier-pill--ok {
+  border-color: #2f6b4f;
+  color: #1f4d38;
+}
+
+.dossier-pill--muted {
+  opacity: 0.75;
+}
+
+.dossier-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.dossier-table th,
+.dossier-table td {
+  border-top: 1px solid #e4ddd2;
+  text-align: left;
+  padding: 0.45rem 0.35rem;
+  vertical-align: top;
+}
+
+.dossier-error {
+  color: #8a1f1f;
+}

@@ -23,7 +23,10 @@ def net_margin(net_income: float, revenue: float) -> float:
 
 
 def debt_to_equity(total_liabilities: float, equity: float) -> float:
-    """Definition used: total liabilities / shareholders' equity. State this on a slide."""
+    """Total liabilities / shareholders' equity (Mid-1 definition).
+
+    Not interest-bearing-debt / equity. Zero equity is undefined (raises).
+    """
     return _div(total_liabilities, equity, "debt-to-equity")
 
 
@@ -36,7 +39,11 @@ def current_ratio(current_assets: float, current_liabilities: float) -> float:
 
 
 def compute_all(store: EvidenceStore, entity: str, period: str) -> list[Fact]:
-    """Compute whatever metrics the available facts allow for one period."""
+    """Compute whatever metrics the available facts allow for one period.
+
+    Skips ratios with zero denominators instead of inventing values or crashing
+    the report pipeline mid-run.
+    """
     g = lambda m, p=period: store.get(entity, m, p)
     rev = g("Revenue")
     out: list[Fact] = []
@@ -47,9 +54,9 @@ def compute_all(store: EvidenceStore, entity: str, period: str) -> list[Fact]:
                         source="computed", retrieved_at=inputs[0].retrieved_at,
                         inputs=[i.id for i in inputs]))
 
-    if rev and (prev := g("Revenue", prior_period(period))):
+    if rev and (prev := g("Revenue", prior_period(period))) and prev.value != 0:
         emit("RevenueGrowth", revenue_growth(rev.value, prev.value), "percent", [rev, prev])
-    if rev:
+    if rev and rev.value != 0:
         gp, cost = g("GrossProfit"), g("CostOfRevenue")
         if gp:
             emit("GrossMargin", gross_margin(gp.value, rev.value), "percent", [gp, rev])
@@ -57,9 +64,9 @@ def compute_all(store: EvidenceStore, entity: str, period: str) -> list[Fact]:
             emit("GrossMargin", gross_margin(rev.value - cost.value, rev.value), "percent", [rev, cost])
         if ni := g("NetIncome"):
             emit("NetMargin", net_margin(ni.value, rev.value), "percent", [ni, rev])
-    if (tl := g("TotalLiabilities")) and (eq := g("TotalEquity")):
+    if (tl := g("TotalLiabilities")) and (eq := g("TotalEquity")) and eq.value != 0:
         emit("DebtToEquity", debt_to_equity(tl.value, eq.value), "ratio", [tl, eq])
-    if (ca := g("CurrentAssets")) and (cl := g("CurrentLiabilities")):
+    if (ca := g("CurrentAssets")) and (cl := g("CurrentLiabilities")) and cl.value != 0:
         emit("CurrentRatio", current_ratio(ca.value, cl.value), "ratio", [ca, cl])
     # EPS is loaded from SEC company facts (EarningsPerShareBasic), not invented here.
     return out

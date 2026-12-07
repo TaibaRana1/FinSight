@@ -10,7 +10,9 @@ METRIC_LABELS = {
     "net_profit_margin": "net profit margin",
     "current_ratio": "current ratio",
     "quick_ratio": "quick ratio",
-    "debt_to_equity": "debt-to-equity ratio",
+    # Peer panel value — definition comes from Phase 6 ratio panels (may differ from
+    # Mid-1/Mid-2 TotalLiabilities/Equity). Do not equate panel D/E with Mid-2 D/E.
+    "debt_to_equity": "debt-to-equity ratio (peer panel definition)",
     "asset_turnover": "asset turnover",
     "operating_cash_flow_to_net_profit": "operating cash flow to net profit",
 }

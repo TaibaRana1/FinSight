@@ -1,11 +1,21 @@
 """
-Main FinScribe report generator.
+LEGACY POC report generator — NOT FinSight Mid-1/Mid-2 production reporting.
 
-Generates a report from deterministic financial metrics using a
-fixed prose template (not a live LLM). One revenue figure is
-deliberately inflated (~8%) so the verification pipeline can
-demonstrate mismatch detection on every POC run.
+Status: offline / test-only (`test_pipeline.py`). Not imported by `app.py`,
+`/mid1`, or `/mid2`. Do not present this module's output as a real financial
+intelligence report.
+
+Intentional test behaviour: one revenue figure is deliberately inflated (~8%)
+so the verification pipeline can demonstrate mismatch detection on every POC
+run. That inflation is a fixture, not a bug and not a real company figure.
+
+See also: `enterprise/docs/TRUST_SCORES.md` (legacy weighted trust ≠ Mid-2).
 """
+
+# Explicit markers so importers / greps can detect the legacy POC surface.
+LEGACY_POC = True
+INTENTIONAL_REVENUE_INFLATION = True
+POC_INFLATION_FACTOR = 1.08
 
 
 def _money_millions(value):
@@ -54,10 +64,10 @@ def generate_report(company, metrics, latest_period):
     # Get the actual revenue from the deterministic finance engine.
     actual_revenue = current["revenue"]
 
-    # Controlled error injection:
-    # Deliberately report revenue 8% higher than the actual value.
+    # Controlled error injection (LEGACY POC ONLY):
+    # Deliberately report revenue ~8% higher than the actual value.
     # This allows the verification engine to detect a mismatch.
-    reported_revenue = round(actual_revenue * 1.08, -3)
+    reported_revenue = round(actual_revenue * POC_INFLATION_FACTOR, -3)
 
     injected_errors = [{
         "metric": "revenue",

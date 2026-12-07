@@ -35,7 +35,7 @@ export function ClaimsTab({ analysis, plainMode }: { analysis: AnalysisResult; p
         <Card className="fs-pop">
           <CardContent className="space-y-3 py-8 text-center">
             <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-              Report trust score
+              Independent claim support rate
             </p>
             <p className="font-mono text-5xl font-bold text-muted-foreground">—</p>
             <p className="mx-auto max-w-xl text-sm text-muted-foreground">

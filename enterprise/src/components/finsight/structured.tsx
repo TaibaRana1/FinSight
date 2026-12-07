@@ -151,7 +151,7 @@ export function StructuredTab({
                 <p className="text-sm font-semibold">Noise register — flagged payments</p>
               </div>
               <PlainBox tone="rose" className="mb-3">
-                These {noise.length} payments were too far from every behaviour group to belong anywhere. That is how the structured pipeline catches fraud without being told what to look for.
+                These {noise.length} payments were too far from every behaviour group to belong anywhere. Density outliers are statistical investigation leads — not confirmed fraud by themselves.
               </PlainBox>
               <div className="max-h-[300px] space-y-2 overflow-y-auto fs-scroll pr-1">
                 {noise.map((p) => {

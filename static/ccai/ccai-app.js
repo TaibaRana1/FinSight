@@ -232,7 +232,7 @@
     viewEl.innerHTML =
       pageHead(
         "Research dashboard",
-        "Live overview of frozen Phase 13–19 cross-company anomaly research. Corpora are listed separately and must not be summed as unique anomalies."
+        "Read-only overview of frozen Phase 13–19 cross-company anomaly research (not a live re-computation). Corpora are listed separately and must not be summed as unique anomalies."
       ) +
       '<div class="ccai-kpis">' +
       kpi("CCAI-selectable companies", d.ccai_selectable_count, "of " + d.research_universe_count + " research universe") +
@@ -1219,7 +1219,7 @@
     var d = res.data;
     var counts = d.finding_counts_by_corpus || {};
     viewEl.innerHTML =
-      pageHead("Research coverage", "Live coverage from Stage B observations, frozen findings, exclusions and quarantines.") +
+      pageHead("Research coverage", "Coverage from Stage B observations and frozen findings, exclusions, and quarantines (read-only research corpus).") +
       '<div class="ccai-kpis">' +
       kpi("Research universe", d.research_universe_count) +
       kpi("CCAI-selectable", d.ccai_selectable_count) +

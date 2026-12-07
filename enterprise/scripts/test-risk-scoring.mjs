@@ -65,7 +65,9 @@ const mildCompliance = {
 };
 
 function score(findings, opts = {}) {
-  return computeRisk(findings, opts.compliance ?? emptyCompliance, opts.ratios ?? emptyRatios, {
+  // Default to mildCompliance so classic 70/20/10 stays active; empty check lists
+  // are treated as an unavailable compliance leg (see dedicated test below).
+  return computeRisk(findings, opts.compliance ?? mildCompliance, opts.ratios ?? emptyRatios, {
     crossValidation: opts.crossValidation ?? crossValidate(findings),
     structured: opts.structured ?? { noiseCount: 0, pointCount: 20, noiseRatio: 0 },
   });
@@ -322,6 +324,7 @@ const results = {};
   const withZeroRatio = score(
     [finding({ id: "U1", severity: "high", confidence: 0.85, evidenceRefs: ["TX-1"] })],
     {
+      compliance: mildCompliance,
       ratios: {
         metrics: [],
         avgDeviation: 0,
@@ -334,6 +337,7 @@ const results = {};
   const unavailable = score(
     [finding({ id: "U1", severity: "high", confidence: 0.85, evidenceRefs: ["TX-1"] })],
     {
+      compliance: mildCompliance,
       ratios: {
         metrics: [],
         avgDeviation: 0,
@@ -357,6 +361,32 @@ const results = {};
   results.unavailableRatio = {
     zeroLeg: withZeroRatio.total,
     redistributed: unavailable.total,
+  };
+}
+
+/* ---- Empty compliance checks redistribute 20% — not silent zero risk ---- */
+{
+  const withChecks = score(
+    [finding({ id: "C-U1", severity: "high", confidence: 0.85, evidenceRefs: ["TX-1"] })],
+    { compliance: mildCompliance }
+  );
+  const noChecks = score(
+    [finding({ id: "C-U1", severity: "high", confidence: 0.85, evidenceRefs: ["TX-1"] })],
+    { compliance: emptyCompliance }
+  );
+  assert(noChecks.components[1].weight === 0, "empty compliance drops compliance weight");
+  assert(
+    Math.abs(noChecks.components[0].weight + noChecks.components[2].weight - 1) < 0.001,
+    "empty compliance redistributes to pipeline+ratios"
+  );
+  assert(
+    noChecks.total >= withChecks.total - 0.05,
+    `empty compliance must not understate vs silent-zero (${noChecks.total} vs ${withChecks.total})`
+  );
+  assert(noChecks.components[1].detail.toLowerCase().includes("unavailable"));
+  results.unavailableCompliance = {
+    withChecks: withChecks.total,
+    noChecks: noChecks.total,
   };
 }
 

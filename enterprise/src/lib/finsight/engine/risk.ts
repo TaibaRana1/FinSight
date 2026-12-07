@@ -335,7 +335,7 @@ export function computeRisk(
   const pipe = computePipelineIntensity(findings, opts.crossValidation, structuredInput);
   const pipelineRaw = round1(pipe.pipelineRaw);
 
-  /* ---- compliance (20%) — unchanged methodology ---- */
+  /* ---- compliance (20%) — missing checks must not score as "clean 0" ---- */
   const applicable = compliance.checks.filter((c) => c.status !== "not_applicable");
   const violationWeightSum = applicable.reduce((s, c) => {
     if (c.status === "violation") return s + c.weight;
@@ -343,8 +343,10 @@ export function computeRisk(
     return s;
   }, 0);
   const maxPossible = applicable.length;
+  // Zero applicable checks ⇒ compliance leg unavailable (not a perfect pass).
+  const complianceUnavailable = maxPossible === 0;
   const complianceRaw = round1(
-    maxPossible > 0 ? 100 * Math.min(violationWeightSum / maxPossible, 1) : 0
+    complianceUnavailable ? 0 : 100 * Math.min(violationWeightSum / maxPossible, 1)
   );
 
   /* ---- ratios (10%) — mode-aware; never treat missing statements as "clean 0" ---- */
@@ -352,29 +354,33 @@ export function computeRisk(
     ratios.scope ??
     (ratios.metrics.length > 0 ? "statement_and_ledger" : "unavailable");
   // Only `unavailable` redistributes the 10% leg. Ledger hygiene and demo statement
-  // scopes keep 70/20/10 even when avgDeviation is 0 (computed, not missing).
+  // scopes keep their weight even when avgDeviation is 0 (computed, not missing).
   const ratiosUnavailable = ratioScope === "unavailable";
 
-  // Ledger hygiene / demo metrics: use avgDeviation for the 10% leg.
-  // Fully unavailable: exclude the ratios leg and renormalize 70/20 over the remaining 90%
-  // so missing statements are not silently scored as zero deviation risk.
   const ratiosRaw = ratiosUnavailable
     ? 0
     : round1(100 * Math.min(Math.max(ratios.avgDeviation, 0), 1));
 
-  const pipelineWeight = ratiosUnavailable
-    ? RISK_WEIGHTS.pipeline / (RISK_WEIGHTS.pipeline + RISK_WEIGHTS.compliance)
-    : RISK_WEIGHTS.pipeline;
-  const complianceWeight = ratiosUnavailable
-    ? RISK_WEIGHTS.compliance / (RISK_WEIGHTS.pipeline + RISK_WEIGHTS.compliance)
-    : RISK_WEIGHTS.compliance;
-  const ratiosWeight = ratiosUnavailable ? 0 : RISK_WEIGHTS.ratios;
+  // Renormalize active legs so unavailable components cannot silently lower risk.
+  const baseWeights = {
+    pipeline: RISK_WEIGHTS.pipeline,
+    compliance: complianceUnavailable ? 0 : RISK_WEIGHTS.compliance,
+    ratios: ratiosUnavailable ? 0 : RISK_WEIGHTS.ratios,
+  };
+  const weightSum = baseWeights.pipeline + baseWeights.compliance + baseWeights.ratios;
+  const pipelineWeight = weightSum > 0 ? baseWeights.pipeline / weightSum : 1;
+  const complianceWeight = weightSum > 0 ? baseWeights.compliance / weightSum : 0;
+  const ratiosWeight = weightSum > 0 ? baseWeights.ratios / weightSum : 0;
 
   const ratioDetail = ratiosUnavailable
-    ? "Ratio leg unavailable (no computable metrics) — 10% weight redistributed to pipeline and compliance so missing statements are not treated as zero risk"
+    ? "Ratio leg unavailable (no computable metrics) — weight redistributed so missing statements are not treated as zero risk"
     : ratioScope === "ledger_hygiene"
       ? `Ledger-hygiene only (statement ratios N/A) · avg deviation ${(ratios.avgDeviation * 100).toFixed(1)}% across ${ratios.metrics.length} metrics — Systems Limited statement figures were not used`
       : `Average normalised deviation ${(ratios.avgDeviation * 100).toFixed(1)}% across ${ratios.metrics.length} monitored ratios`;
+
+  const complianceDetail = complianceUnavailable
+    ? "Compliance leg unavailable (no applicable checks) — weight redistributed so missing checks are not treated as zero risk"
+    : `${compliance.violationCount} violations + ${compliance.warningCount} warnings of ${applicable.length} applicable checks (SOX / SEC / GAAP / FinCEN)`;
 
   const components = [
     {
@@ -387,11 +393,13 @@ export function computeRisk(
     },
     {
       key: "compliance" as const,
-      label: "Regulatory Compliance",
+      label: complianceUnavailable
+        ? "Regulatory Compliance (unavailable)"
+        : "Regulatory Compliance",
       rawScore: complianceRaw,
       weight: round1(complianceWeight * 100) / 100,
       contribution: round1(complianceRaw * complianceWeight),
-      detail: `${compliance.violationCount} violations + ${compliance.warningCount} warnings of ${applicable.length} applicable checks (SOX / SEC / GAAP / FinCEN)`,
+      detail: complianceDetail,
     },
     {
       key: "ratios" as const,
@@ -402,7 +410,7 @@ export function computeRisk(
             ? "Financial Ratio Deviations (unavailable)"
             : "Financial Ratio Deviations",
       rawScore: ratiosRaw,
-      weight: ratiosWeight,
+      weight: round1(ratiosWeight * 100) / 100,
       contribution: round1(ratiosRaw * ratiosWeight),
       detail: ratioDetail,
     },
@@ -459,9 +467,14 @@ export function computeRisk(
           ? "Some suspicious patterns exist but most checks pass. Keep monitoring and review the flagged items."
           : "The data looks clean. No material fraud indicators were found.";
 
-  const formula = ratiosUnavailable
-    ? `Risk = ${components[0].weight.toFixed(2)} × ${components[0].rawScore} + ${components[1].weight.toFixed(2)} × ${components[1].rawScore} (ratios unavailable — 10% redistributed) = ${total}`
-    : `Risk = 0.70 × ${components[0].rawScore} + 0.20 × ${components[1].rawScore} + 0.10 × ${components[2].rawScore} = ${total}`;
+  const redistributedBits = [
+    complianceUnavailable ? "compliance unavailable" : null,
+    ratiosUnavailable ? "ratios unavailable" : null,
+  ].filter(Boolean);
+  const formula =
+    redistributedBits.length > 0
+      ? `Risk = ${components[0].weight.toFixed(2)} × ${components[0].rawScore} + ${components[1].weight.toFixed(2)} × ${components[1].rawScore} + ${components[2].weight.toFixed(2)} × ${components[2].rawScore} (${redistributedBits.join("; ")}; weights renormalized) = ${total}`
+      : `Risk = 0.70 × ${components[0].rawScore} + 0.20 × ${components[1].rawScore} + 0.10 × ${components[2].rawScore} = ${total}`;
 
   return {
     total,

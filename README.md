@@ -8,7 +8,8 @@ Full install, ports, env vars, Prisma notes, and security honesty: **[`DEPLOYMEN
 | Path | Role | Port |
 | --- | --- | --- |
 | `enterprise/` | FinSight Enterprise (Next.js) — fraud engines, ledger, simulated RBAC, Claim Verification | **3000** |
-| `app.py`, `templates/`, `static/`, `mid2_web.py`, `mid2_actions.py` | Flask Mid-1 / Mid-2 bridge UI (`/` → `/mid2`) | **5000** (`127.0.0.1`) |
+| `app.py`, `templates/`, `static/`, `mid2_web.py`, `mid2_actions.py` | Flask Mid-1 / Mid-2 / CCAI / Causes / Dossier bridge (`/` → `/mid2`) | **5000** (`127.0.0.1`) |
+| `scripts/platform_kernel/` | Intelligence Kernel + SYS Trust dossier (Milestone 1) | served via `/dossier`, `/api/dossier` |
 | `finsight_mid1part/` | Mid-1 Python package (optional LLM / Streamlit extras) | n/a |
 | `FinSight Final iteration/` | Mid-2 pipeline (source of truth for SYS financial data & verification) | n/a |
 
@@ -38,7 +39,11 @@ python app.py
 # open http://127.0.0.1:5000/  — redirects to Final Iteration (/mid2)
 #   /mid1 — FYP-1 Mid Evaluation (optional LLM)
 #   /mid2 — Final Iteration (Systems Limited)
+#   /dossier — Financial Intelligence Dossier (SYS Trust only; Milestone 1)
+#   /api/dossier/SYS — dossier JSON
 ```
+
+Intelligence Kernel docs: [`FINSIGHT_INTELLIGENCE_KERNEL.md`](FINSIGHT_INTELLIGENCE_KERNEL.md).
 
 No API keys are required for Mid-1 template mode or Mid-2 bundle viewing.
 
@@ -56,6 +61,8 @@ Install Mid-1 extras from `finsight_mid1part/requirements.txt` when needed. Keep
 python -m pytest test_pipeline.py -q
 python -m pytest finsight_mid1part/tests/ -q
 ```
+
+**Legacy root POC** (`report_generator.py`, `finance_engine.py`, `trust_score.py`, …) is **test-only**. It deliberately inflates revenue (~8%) to exercise verification and is **not** served by Flask Mid-1/Mid-2. Do not demo it as a live financial report.
 
 ### Mid-2 (Python)
 

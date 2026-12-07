@@ -178,7 +178,7 @@ export function OverviewTab({
           </Card>
           {plainMode && (
             <PlainBox title="Reading this panel" tone="teal">
-              The dial shows overall fraud danger from 0 to 100. It is mostly driven by what the AI agents found (70%), then by broken regulation checks (20%), then unusual financial ratios (10%).
+              The dial shows a weighted investigative risk score from 0 to 100 (not a calibrated fraud probability). It is mostly driven by rule-based agent findings (70%), then applicable regulation checks (20%), then unusual financial ratios (10%). Missing legs are renormalized — they do not count as “clean.”
             </PlainBox>
           )}
         </div>

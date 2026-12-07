@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "note": "Minimal Milestone 1 identity registry. Future companies should be added here with stable company_id values; do not rely on display names alone.",
+  "companies": [
+    {
+      "company_id": "SYS",
+      "ticker": "SYS",
+      "display_name": "Systems Limited",
+      "exchange": "PSX",
+      "default_currency": "PKR",
+      "default_basis": "consolidated",
+      "lanes": {
+        "mid2_trust": true,
+        "cause_identification": false,
+        "ccai": false,
+        "enterprise_fraud": "static_claims_snapshot_only"
+      },
+      "periods": [
+        {
+          "period_id": "SYS::FY2024",
+          "label": "FY2024",
+          "kind": "annual",
+          "fiscal_year": 2024,
+          "notes": "Working figures follow AR2025 restated comparatives unless dual-basis original is selected."
+        },
+        {
+          "period_id": "SYS::FY2025",
+          "label": "FY2025",
+          "kind": "annual",
+          "fiscal_year": 2025,
+          "notes": "Primary reporting year for Mid-2 SYS trust demo."
+        }
+      ]
+    }
+  ]
+}

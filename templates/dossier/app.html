@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinSight — Financial Intelligence Dossier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='dossier/dossier.css') }}">
+</head>
+<body class="dossier-body">
+  <header class="dossier-header">
+    <div>
+      <p class="dossier-eyebrow">Milestone 1 · Intelligence Kernel</p>
+      <h1>Financial Intelligence Dossier</h1>
+      <p class="dossier-lead">
+        Company-level view assembled from standardised findings. This milestone includes
+        Mid-2 SYS Report Trust analysis only. Temporal, Cross-Company, and Fraud modules
+        are marked not integrated — no fabricated results.
+      </p>
+    </div>
+    <nav class="site-nav" aria-label="Project workspaces">
+      <a class="nav-link" href="/mid1">Report Trust · Mid-1</a>
+      <a class="nav-link" href="/mid2">Report Trust · Mid-2</a>
+      <a class="nav-link" href="/ccai">Cross-Company Intelligence</a>
+      <a class="nav-link" href="/causes">Anomaly Causes</a>
+      <a class="nav-link nav-link--active" href="/dossier">Dossier</a>
+      {% if enterprise_origin %}
+      <a class="btn btn--enterprise" href="{{ enterprise_origin.rstrip('/') }}/" target="_blank" rel="noopener noreferrer">Open Enterprise</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main class="dossier-main">
+    <section class="dossier-panel" id="dossier-status">
+      <p>Loading SYS Trust dossier…</p>
+    </section>
+    <section class="dossier-panel" id="dossier-modules" hidden></section>
+    <section class="dossier-panel" id="dossier-trust" hidden></section>
+    <section class="dossier-panel" id="dossier-verification" hidden></section>
+    <section class="dossier-panel" id="dossier-metrics" hidden></section>
+    <section class="dossier-panel" id="dossier-limitations" hidden></section>
+  </main>
+
+  <script src="{{ url_for('static', filename='dossier/dossier-app.js') }}"></script>
+</body>
+</html>
