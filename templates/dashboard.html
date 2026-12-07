@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinSight — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='reporting.css') }}">
+</head>
+<body class="reporting-body">
+  <header class="reporting-header">
+    <div>
+      <p class="reporting-eyebrow">FinSight product shell</p>
+      <h1>FinSight</h1>
+      <p class="reporting-lead">
+        The <strong>Financial Intelligence Dossier</strong> is the primary consolidated product.
+        Research reports and fraud investigation remain independent lanes with explicit coverage.
+      </p>
+    </div>
+    {% set active_nav = 'dashboard' %}
+    {% include 'partials/finsight_nav.html' %}
+  </header>
+
+  <main class="reporting-main">
+    <section class="reporting-panel reporting-panel--primary" aria-labelledby="primary-heading">
+      <p class="reporting-kicker">Primary product</p>
+      <h2 id="primary-heading">Financial Intelligence Dossier</h2>
+      <p>
+        Company Intelligence synthesises Trust, Causes, and CCAI adapters into structured findings,
+        relationships, and an executive summary. Module projections are views of those findings —
+        not separate LLM report engines.
+      </p>
+      <p class="reporting-meta">Registry deep links: <code>/dossier?company=KOHC&amp;period=FY2025</code></p>
+      <a class="btn btn--primary" href="/dossier">Open Company Intelligence</a>
+    </section>
+
+    <section class="reporting-grid" aria-label="Secondary workspaces">
+      <article class="reporting-card">
+        <p class="reporting-kicker">Research reports</p>
+        <h3>Reference &amp; experimental surfaces</h3>
+        <p>Mid-2 SYS pre-generated reference report, Mid-1 US sample generator, Causes and CCAI browsers.</p>
+        <a href="/research">Browse research reports</a>
+      </article>
+      <article class="reporting-card">
+        <p class="reporting-kicker">Fraud investigation</p>
+        <h3>Enterprise transaction lane</h3>
+        <p>Separate from financial-statement analysis. Opens the Enterprise app when configured.</p>
+        {% if enterprise_origin %}
+        <a href="{{ enterprise_origin.rstrip('/') }}/" target="_blank" rel="noopener noreferrer">Open Enterprise</a>
+        {% else %}
+        <a href="/fraud">Fraud Investigation entry</a>
+        {% endif %}
+      </article>
+    </section>
+
+    <section class="reporting-panel" aria-labelledby="terms-heading">
+      <h2 id="terms-heading">Report classification</h2>
+      <table class="reporting-table">
+        <thead>
+          <tr><th>Term</th><th>Meaning in FinSight</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Financial Intelligence Dossier</td><td>Primary consolidated synthesis of available module findings</td></tr>
+          <tr><td>Reference report</td><td>Previously generated research artefact (e.g. Mid-2 SYS gold)</td></tr>
+          <tr><td>Experimental report</td><td>Limited sample-data workflow (Mid-1 AAPL / MSFT / GOOGL)</td></tr>
+          <tr><td>Individual report</td><td>Module-specific browser of its own findings</td></tr>
+          <tr><td>Analytical finding</td><td>Structured result from an analytical module</td></tr>
+        </tbody>
+      </table>
+      <p class="reporting-meta">
+        Legacy POC (<code>report_generator.py</code>) uses fictional companies and is intentionally excluded from product navigation.
+      </p>
+    </section>
+  </main>
+</body>
+</html>

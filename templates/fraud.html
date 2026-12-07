@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinSight — Fraud Investigation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='reporting.css') }}">
+</head>
+<body class="reporting-body">
+  <header class="reporting-header">
+    <div>
+      <p class="reporting-eyebrow">Separate investigation lane</p>
+      <h1>Fraud Investigation</h1>
+      <p class="reporting-lead">
+        Enterprise Fraud &amp; Transaction Intelligence stays independent from financial-statement
+        dossier synthesis. It is not merged into Trust, Causes, or CCAI.
+      </p>
+    </div>
+    {% set active_nav = 'fraud' %}
+    {% include 'partials/finsight_nav.html' %}
+  </header>
+
+  <main class="reporting-main">
+    <section class="reporting-panel">
+      <h2>Enterprise entry</h2>
+      {% if enterprise_origin %}
+      <p>Enterprise UI is configured for this deployment.</p>
+      <a class="btn btn--primary" href="{{ enterprise_origin.rstrip('/') }}/" target="_blank" rel="noopener noreferrer">Open Enterprise Fraud UI</a>
+      {% else %}
+      <p>
+        Set <code>FINSIGHT_ENTERPRISE_ORIGIN</code> to the Enterprise app origin (for example
+        <code>http://127.0.0.1:3000</code>) to enable a direct launch link. Until then, run the
+        independently runnable Enterprise application separately.
+      </p>
+      {% endif %}
+      <p class="reporting-meta">
+        Return to the primary product: <a href="/dossier">Company Intelligence / Dossier</a>.
+      </p>
+    </section>
+  </main>
+</body>
+</html>
