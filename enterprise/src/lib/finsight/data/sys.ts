@@ -2,13 +2,13 @@
  * Systems Limited (SYS) financial evidence — synced from finalized Mid-2 artifacts.
  * Source of truth: FinSight Final iteration/data/{clean,metrics,claims,verification,reference}
  * Working FY2024 figures are AR2025 restated comparatives unless fy2024Basis / dual-basis says otherwise.
- * Static snapshot generated_at (independent reference): 2026-12-05T13:57:51.424899+00:00
+ * Static snapshot generated_at (independent reference): 2026-12-07T17:12:24.500847+00:00
  * Do not treat generation closed-loop trust as independent verification.
  */
 
 export const SYS_DATA_META = {
   sourceTree: "FinSight Final iteration/data",
-  independentReferenceGeneratedAt: "2026-12-05T13:57:51.424899+00:00",
+  independentReferenceGeneratedAt: "2026-12-07T17:12:24.500847+00:00",
   generationVerificationFile: "verification/SYS_FY2025_verification.json",
   independentVerificationFile: "verification/SYS_FY2025_independent_verification.json",
   note: "Independent verification is the primary honesty regime; generation is closed-loop only.",
