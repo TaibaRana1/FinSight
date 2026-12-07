@@ -1,0 +1,599 @@
+{
+  "availability": [
+    {
+      "path": "/causes",
+      "status": 200,
+      "expected": 200,
+      "ok": true
+    },
+    {
+      "path": "/api/causes/health",
+      "status": 200,
+      "expected": 200,
+      "ok": true
+    },
+    {
+      "path": "/api/causes/companies",
+      "status": 400,
+      "expected": 400,
+      "ok": true
+    },
+    {
+      "path": "/api/causes/companies?role=analyst",
+      "status": 200,
+      "expected": 200,
+      "ok": true
+    },
+    {
+      "path": "/mid1",
+      "status": 200,
+      "expected": 200,
+      "ok": true
+    },
+    {
+      "path": "/mid2",
+      "status": 200,
+      "expected": 200,
+      "ok": true
+    },
+    {
+      "path": "/ccai",
+      "status": 200,
+      "expected": 200,
+      "ok": true
+    },
+    {
+      "path": "/static/causes/causes.css",
+      "status": 200,
+      "expected": 200,
+      "ok": true
+    },
+    {
+      "path": "/static/causes/causes-api.js",
+      "status": 200,
+      "expected": 200,
+      "ok": true
+    },
+    {
+      "path": "/static/causes/causes-app.js",
+      "status": 200,
+      "expected": 200,
+      "ok": true
+    },
+    {
+      "path": "/static/style.css",
+      "status": 200,
+      "expected": 200,
+      "ok": true
+    }
+  ],
+  "companies": [
+    {
+      "ticker": "FCCL",
+      "basis": "separate",
+      "periods_frozen": [
+        2024,
+        2025
+      ],
+      "periods_api": [
+        2024,
+        2025
+      ],
+      "periods_match": true,
+      "anomaly_count_p2_priority": 5,
+      "anomaly_count_p5": 5,
+      "anomaly_count_api_overview": 5,
+      "anomaly_count_api_list": 5,
+      "anomalous_p2": 1,
+      "anomalous_api": 1,
+      "watch_p2": 4,
+      "watch_api": 4,
+      "explanations_p5": 5,
+      "explanations_api": 5,
+      "impacts_p6": 5,
+      "impacts_api": 5,
+      "counts_match": true,
+      "contamination": 0,
+      "fy": {
+        "2024": {
+          "p5": 1,
+          "api": 1,
+          "period_detail_present": true
+        },
+        "2025": {
+          "p5": 4,
+          "api": 4,
+          "period_detail_present": true
+        }
+      }
+    },
+    {
+      "ticker": "KML",
+      "basis": "separate",
+      "periods_frozen": [
+        2024,
+        2025
+      ],
+      "periods_api": [
+        2024,
+        2025
+      ],
+      "periods_match": true,
+      "anomaly_count_p2_priority": 13,
+      "anomaly_count_p5": 13,
+      "anomaly_count_api_overview": 13,
+      "anomaly_count_api_list": 13,
+      "anomalous_p2": 3,
+      "anomalous_api": 3,
+      "watch_p2": 10,
+      "watch_api": 10,
+      "explanations_p5": 13,
+      "explanations_api": 13,
+      "impacts_p6": 13,
+      "impacts_api": 13,
+      "counts_match": true,
+      "contamination": 0,
+      "fy": {
+        "2024": {
+          "p5": 8,
+          "api": 8,
+          "period_detail_present": true
+        },
+        "2025": {
+          "p5": 5,
+          "api": 5,
+          "period_detail_present": true
+        }
+      }
+    },
+    {
+      "ticker": "KOHC",
+      "basis": "separate",
+      "periods_frozen": [
+        2024,
+        2025
+      ],
+      "periods_api": [
+        2024,
+        2025
+      ],
+      "periods_match": true,
+      "anomaly_count_p2_priority": 7,
+      "anomaly_count_p5": 7,
+      "anomaly_count_api_overview": 7,
+      "anomaly_count_api_list": 7,
+      "anomalous_p2": 3,
+      "anomalous_api": 3,
+      "watch_p2": 4,
+      "watch_api": 4,
+      "explanations_p5": 7,
+      "explanations_api": 7,
+      "impacts_p6": 7,
+      "impacts_api": 7,
+      "counts_match": true,
+      "contamination": 0,
+      "fy": {
+        "2024": {
+          "p5": 3,
+          "api": 3,
+          "period_detail_present": true
+        },
+        "2025": {
+          "p5": 4,
+          "api": 4,
+          "period_detail_present": true
+        }
+      }
+    },
+    {
+      "ticker": "KTML",
+      "basis": "separate",
+      "periods_frozen": [
+        2024,
+        2025
+      ],
+      "periods_api": [
+        2024,
+        2025
+      ],
+      "periods_match": true,
+      "anomaly_count_p2_priority": 11,
+      "anomaly_count_p5": 11,
+      "anomaly_count_api_overview": 11,
+      "anomaly_count_api_list": 11,
+      "anomalous_p2": 2,
+      "anomalous_api": 2,
+      "watch_p2": 9,
+      "watch_api": 9,
+      "explanations_p5": 11,
+      "explanations_api": 11,
+      "impacts_p6": 11,
+      "impacts_api": 11,
+      "counts_match": true,
+      "contamination": 0,
+      "fy": {
+        "2024": {
+          "p5": 6,
+          "api": 6,
+          "period_detail_present": true
+        },
+        "2025": {
+          "p5": 5,
+          "api": 5,
+          "period_detail_present": true
+        }
+      }
+    },
+    {
+      "ticker": "MLCF",
+      "basis": "consolidated",
+      "periods_frozen": [
+        2024,
+        2025
+      ],
+      "periods_api": [
+        2024,
+        2025
+      ],
+      "periods_match": true,
+      "anomaly_count_p2_priority": 12,
+      "anomaly_count_p5": 12,
+      "anomaly_count_api_overview": 12,
+      "anomaly_count_api_list": 12,
+      "anomalous_p2": 3,
+      "anomalous_api": 3,
+      "watch_p2": 9,
+      "watch_api": 9,
+      "explanations_p5": 12,
+      "explanations_api": 12,
+      "impacts_p6": 12,
+      "impacts_api": 12,
+      "counts_match": true,
+      "contamination": 0,
+      "fy": {
+        "2024": {
+          "p5": 5,
+          "api": 5,
+          "period_detail_present": true
+        },
+        "2025": {
+          "p5": 7,
+          "api": 7,
+          "period_detail_present": true
+        }
+      }
+    },
+    {
+      "ticker": "NCL",
+      "basis": "consolidated",
+      "periods_frozen": [
+        2025
+      ],
+      "periods_api": [
+        2025
+      ],
+      "periods_match": true,
+      "anomaly_count_p2_priority": 3,
+      "anomaly_count_p5": 3,
+      "anomaly_count_api_overview": 3,
+      "anomaly_count_api_list": 3,
+      "anomalous_p2": 3,
+      "anomalous_api": 3,
+      "watch_p2": 0,
+      "watch_api": 0,
+      "explanations_p5": 3,
+      "explanations_api": 3,
+      "impacts_p6": 3,
+      "impacts_api": 3,
+      "counts_match": true,
+      "contamination": 0,
+      "fy": {
+        "2024": {
+          "p5": 0,
+          "api": 0,
+          "period_detail_present": false
+        },
+        "2025": {
+          "p5": 3,
+          "api": 3,
+          "period_detail_present": true
+        }
+      }
+    },
+    {
+      "ticker": "NML",
+      "basis": "consolidated",
+      "periods_frozen": [
+        2024,
+        2025
+      ],
+      "periods_api": [
+        2024,
+        2025
+      ],
+      "periods_match": true,
+      "anomaly_count_p2_priority": 10,
+      "anomaly_count_p5": 10,
+      "anomaly_count_api_overview": 10,
+      "anomaly_count_api_list": 10,
+      "anomalous_p2": 3,
+      "anomalous_api": 3,
+      "watch_p2": 7,
+      "watch_api": 7,
+      "explanations_p5": 10,
+      "explanations_api": 10,
+      "impacts_p6": 10,
+      "impacts_api": 10,
+      "counts_match": true,
+      "contamination": 0,
+      "fy": {
+        "2024": {
+          "p5": 4,
+          "api": 4,
+          "period_detail_present": true
+        },
+        "2025": {
+          "p5": 6,
+          "api": 6,
+          "period_detail_present": true
+        }
+      }
+    },
+    {
+      "ticker": "SFL",
+      "basis": "unconsolidated",
+      "periods_frozen": [
+        2024,
+        2025
+      ],
+      "periods_api": [
+        2024,
+        2025
+      ],
+      "periods_match": true,
+      "anomaly_count_p2_priority": 11,
+      "anomaly_count_p5": 11,
+      "anomaly_count_api_overview": 11,
+      "anomaly_count_api_list": 11,
+      "anomalous_p2": 7,
+      "anomalous_api": 7,
+      "watch_p2": 4,
+      "watch_api": 4,
+      "explanations_p5": 11,
+      "explanations_api": 11,
+      "impacts_p6": 11,
+      "impacts_api": 11,
+      "counts_match": true,
+      "contamination": 0,
+      "fy": {
+        "2024": {
+          "p5": 2,
+          "api": 2,
+          "period_detail_present": true
+        },
+        "2025": {
+          "p5": 9,
+          "api": 9,
+          "period_detail_present": true
+        }
+      }
+    }
+  ],
+  "traces": [
+    {
+      "explanation_id": "EXP::KOHC::separate::FY2025::gross_profit",
+      "ticker": "KOHC",
+      "year": 2025,
+      "metric": "gross_profit",
+      "anomaly_class": "ANOMALOUS",
+      "phase3_class": "DIRECT_MATHEMATICAL",
+      "phase5_class": "MATHEMATICALLY_SUPPORTED",
+      "rel_count": 0,
+      "rel_classes": [],
+      "impact_categories": [
+        "PROFITABILITY_POSITION_RELIEF"
+      ],
+      "has_p1": true,
+      "has_p2": true,
+      "has_p3": true,
+      "contrib_ui_count": 2,
+      "mismatches": [],
+      "source_ref_count": 2,
+      "source_docs": [
+        "data/raw/psx/cement/KOHC/annual/FY2024.pdf",
+        "data/raw/psx/cement/KOHC/annual/FY2025.pdf"
+      ],
+      "api_status_ok": true
+    },
+    {
+      "explanation_id": "EXP::FCCL::separate::FY2025::operating_cash_flow",
+      "ticker": "FCCL",
+      "year": 2025,
+      "metric": "operating_cash_flow",
+      "anomaly_class": "ANOMALOUS",
+      "phase3_class": "NOT_SUPPORTED",
+      "phase5_class": "UNRESOLVED",
+      "rel_count": 4,
+      "rel_classes": [
+        "UNSUPPORTED"
+      ],
+      "impact_categories": [
+        "LIQUIDITY_POSITION_RELIEF"
+      ],
+      "has_p1": true,
+      "has_p2": true,
+      "has_p3": true,
+      "contrib_ui_count": 0,
+      "mismatches": [],
+      "source_ref_count": 2,
+      "source_docs": [
+        "data/raw/psx/cement/FCCL/annual/FY2024.pdf",
+        "data/raw/psx/cement/FCCL/annual/FY2025.pdf"
+      ],
+      "api_status_ok": true
+    },
+    {
+      "explanation_id": "EXP::FCCL::separate::FY2025::profit_after_tax",
+      "ticker": "FCCL",
+      "year": 2025,
+      "metric": "profit_after_tax",
+      "anomaly_class": "WATCH",
+      "phase3_class": "PARTIAL_MATHEMATICAL",
+      "phase5_class": "PARTIALLY_SUPPORTED",
+      "rel_count": 1,
+      "rel_classes": [
+        "UNSUPPORTED"
+      ],
+      "impact_categories": [
+        "PROFITABILITY_POSITION_RELIEF"
+      ],
+      "has_p1": true,
+      "has_p2": true,
+      "has_p3": true,
+      "contrib_ui_count": 2,
+      "mismatches": [],
+      "source_ref_count": 2,
+      "source_docs": [
+        "data/raw/psx/cement/FCCL/annual/FY2024.pdf",
+        "data/raw/psx/cement/FCCL/annual/FY2025.pdf"
+      ],
+      "api_status_ok": true
+    },
+    {
+      "explanation_id": "EXP::KML::separate::FY2024::current_assets",
+      "ticker": "KML",
+      "year": 2024,
+      "metric": "current_assets",
+      "anomaly_class": "WATCH",
+      "phase3_class": "NOT_SUPPORTED",
+      "phase5_class": "ASSOCIATION_SUPPORTED",
+      "rel_count": 1,
+      "rel_classes": [
+        "STRONG_ASSOCIATION"
+      ],
+      "impact_categories": [
+        "LIQUIDITY_CASH_FLOW_PRESSURE"
+      ],
+      "has_p1": true,
+      "has_p2": true,
+      "has_p3": true,
+      "contrib_ui_count": 0,
+      "mismatches": [],
+      "source_ref_count": 2,
+      "source_docs": [
+        "data/raw/psx/textile/KML/annual/FY2023.pdf",
+        "data/raw/psx/textile/KML/annual/FY2024.pdf"
+      ],
+      "api_status_ok": true
+    },
+    {
+      "explanation_id": "EXP::FCCL::separate::FY2025::finance_cost",
+      "ticker": "FCCL",
+      "year": 2025,
+      "metric": "finance_cost",
+      "anomaly_class": "WATCH",
+      "phase3_class": "ASSOCIATIVE_ONLY",
+      "phase5_class": "ASSOCIATION_SUPPORTED",
+      "rel_count": 1,
+      "rel_classes": [
+        "MODERATE_ASSOCIATION"
+      ],
+      "impact_categories": [
+        "LEVERAGE_EXPOSURE_RELIEF"
+      ],
+      "has_p1": true,
+      "has_p2": true,
+      "has_p3": true,
+      "contrib_ui_count": 0,
+      "mismatches": [],
+      "source_ref_count": 2,
+      "source_docs": [
+        "data/raw/psx/cement/FCCL/annual/FY2024.pdf",
+        "data/raw/psx/cement/FCCL/annual/FY2025.pdf"
+      ],
+      "api_status_ok": true
+    }
+  ],
+  "filters": {
+    "anomalous_api": 25,
+    "anomalous_p2": 25,
+    "watch_api": 47,
+    "watch_p2": 47,
+    "all_anomalous_labeled": true,
+    "all_watch_labeled": true
+  },
+  "pdf": {
+    "anomalies_with_at_least_one_pdf_path": 72,
+    "anomalies_without_pdf_path": 0,
+    "insufficient_cases": 1,
+    "insufficient_sample": {
+      "explanation_id": "EXP::KML::separate::FY2024::gross_profit",
+      "impact_categories": [
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "phase5_class": "INSUFFICIENT_EVIDENCE",
+      "is_insufficient_flag": true
+    }
+  },
+  "rbac": {
+    "no_role_companies": 400,
+    "invalid_role": 400,
+    "analyst_ok": 200,
+    "header_auditor_ok": 200,
+    "detail_no_role": 400,
+    "company_level_acl": false,
+    "auth_type": "simulated_claim_header_or_query",
+    "classification": "Development/demo-only"
+  },
+  "freeze": {
+    "phase1": {
+      "ok": true,
+      "files_checked": 5,
+      "mismatches": {}
+    },
+    "phase2": {
+      "ok": true,
+      "files_checked": 7,
+      "mismatches": {}
+    },
+    "phase3": {
+      "ok": true,
+      "files_checked": 7,
+      "mismatches": {}
+    },
+    "phase4": {
+      "ok": true,
+      "files_checked": 7,
+      "mismatches": {}
+    },
+    "phase5": {
+      "ok": true,
+      "files_checked": 12,
+      "mismatches": {}
+    },
+    "phase6": {
+      "ok": true,
+      "files_checked": 9,
+      "mismatches": {}
+    }
+  },
+  "nav": {
+    "mid1_has_causes_link": true,
+    "mid2_has_causes_link": true,
+    "causes_has_assets": true,
+    "causes_title": true
+  },
+  "eighth_ticker": [
+    "SFL"
+  ],
+  "all_tickers": [
+    "FCCL",
+    "KML",
+    "KOHC",
+    "KTML",
+    "MLCF",
+    "NCL",
+    "NML",
+    "SFL"
+  ]
+}

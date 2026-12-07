@@ -428,11 +428,24 @@
       })
       .join("");
 
+    var phase5Weak =
+      ex.classification === "UNRESOLVED" ||
+      ex.classification === "INSUFFICIENT_EVIDENCE";
     var impactHtml = (d.impacts || [])
       .map(function (i) {
+        var isInsuff = !!i.is_insufficient_evidence;
+        var panelNote = phase5Weak
+          ? '<p class="causes-section-note"><strong>Not a confirmed cause.</strong> Phase 5 explanation is ' +
+            esc(ex.classification) +
+            ". The panel below is a directional <em>potential financial implication</em> only — it does not identify or prove why the anomaly occurred.</p>"
+          : '<p class="causes-section-note">Potential financial implication of the observed movement. Separate from the Phase 5 explanation above. Not proof of causation.</p>';
+        var implicationLabel = isInsuff
+          ? "Insufficient-evidence outcome"
+          : "Potential implication (not a confirmed cause)";
         return (
           '<div class="causes-panel">' +
-          "<h3>Financial impact</h3>" +
+          "<h3>Potential financial impact</h3>" +
+          panelNote +
           '<p><span class="causes-pill ' +
           pillClass("impact", i.impact_category) +
           '">' +
@@ -448,7 +461,9 @@
           '<div class="causes-callout"><strong>Historical comparison</strong><br>' +
           esc(i.historical_comparison) +
           "</div>" +
-          '<div class="causes-callout causes-callout--warn"><strong>Potential implication</strong><br>' +
+          '<div class="causes-callout causes-callout--warn"><strong>' +
+          implicationLabel +
+          "</strong><br>" +
           esc(i.explanation) +
           "</div>" +
           '<p class="causes-muted">Limitations: ' +
@@ -463,7 +478,7 @@
 
     if (!impactHtml) {
       impactHtml =
-        '<div class="causes-panel"><h3>Financial impact</h3><div class="causes-empty">No impact interpretation linked.</div></div>';
+        '<div class="causes-panel"><h3>Potential financial impact</h3><div class="causes-empty">No impact interpretation linked.</div></div>';
     }
 
     var evidenceHtml = (d.evidence || [])
@@ -531,7 +546,8 @@
       stat("Absolute Δ", fmtPkr(a.absolute_change)) +
       stat("% change", fmtPct(a.percentage_change, a.percentage_change_valid)) +
       "</div></div>" +
-      '<div class="causes-panel"><h3>Explanation</h3>' +
+      '<div class="causes-panel"><h3>Evidence-grounded explanation (Phase 5)</h3>' +
+      '<p class="causes-section-note">This is the anomaly-explanation layer. Accounting contributions and cross-statement associations below support or limit this explanation. Potential financial impact is a separate panel and is not itself a cause finding.</p>' +
       '<p class="causes-muted">Phase 5 classification: ' +
       esc(ex.classification) +
       " · strength " +
@@ -614,8 +630,10 @@
       "<li>No LLM rewriting of explanations or impact text.</li>" +
       "<li>Cross-statement associations are not causation.</li>" +
       "<li>Partial mathematical bridges remain explicitly partial.</li>" +
+      "<li>Potential financial impact is not a confirmed anomaly cause — especially when Phase 5 is UNRESOLVED or INSUFFICIENT_EVIDENCE.</li>" +
       "<li>Impact severity uses Phase 6 documented rules; the UI does not invent rankings.</li>" +
       "<li>Source PDF paths appear only when stored on frozen records.</li>" +
+      "<li>Access control is simulated (request role claim). This is not production authentication or multi-user RBAC.</li>" +
       "<li>Tier A universe only (8 companies / 15 metrics).</li>" +
       "<li>This lane is separate from CCAI.</li>" +
       "</ul></div>";
