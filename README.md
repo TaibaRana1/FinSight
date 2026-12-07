@@ -1,7 +1,8 @@
 # FinSight
 
 **Local FYP demonstration** — not a public multi-user deployment.  
-Full install, ports, env vars, Prisma notes, and security honesty: **[`DEPLOYMENT.md`](DEPLOYMENT.md)**.
+Full install, ports, env vars, Prisma notes, and security honesty: **[`DEPLOYMENT.md`](DEPLOYMENT.md)**.  
+Evaluator walkthrough: **[`DEMO_GUIDE.md`](DEMO_GUIDE.md)** · M6 validation: [`docs/research_report/FinSight_Milestone6_Validation_Report.md`](docs/research_report/FinSight_Milestone6_Validation_Report.md).
 
 ## Layout
 
@@ -9,7 +10,8 @@ Full install, ports, env vars, Prisma notes, and security honesty: **[`DEPLOYMEN
 | --- | --- | --- |
 | `enterprise/` | FinSight Enterprise (Next.js) — fraud engines, ledger, simulated RBAC, Claim Verification | **3000** |
 | `app.py`, `templates/`, `static/`, `mid2_web.py`, `mid2_actions.py` | Flask Mid-1 / Mid-2 / CCAI / Causes / Dossier bridge (`/` → `/mid2`) | **5000** (`127.0.0.1`) |
-| `scripts/platform_kernel/` | Intelligence Kernel + SYS Trust dossier (Milestone 1) | served via `/dossier`, `/api/dossier` |
+| `scripts/platform_kernel/` | Intelligence Kernel + unified Financial Intelligence Dossier (Milestone 4) | served via `/dossier`, `/api/dossier` |
+| `scripts/evaluation/` | Milestone 5 research evaluation harness | `python scripts/evaluation/run_evaluation.py` |
 | `finsight_mid1part/` | Mid-1 Python package (optional LLM / Streamlit extras) | n/a |
 | `FinSight Final iteration/` | Mid-2 pipeline (source of truth for SYS financial data & verification) | n/a |
 
@@ -39,11 +41,13 @@ python app.py
 # open http://127.0.0.1:5000/  — redirects to Final Iteration (/mid2)
 #   /mid1 — FYP-1 Mid Evaluation (optional LLM)
 #   /mid2 — Final Iteration (Systems Limited)
-#   /dossier — Financial Intelligence Dossier (SYS Trust only; Milestone 1)
-#   /api/dossier/SYS — dossier JSON
+#   /dossier — Unified Financial Intelligence Dossier (Trust + Causes + CCAI; Milestone 4)
+#   /api/dossier/SYS — Trust-only consolidated dossier JSON
+#   /api/dossier/KOHC — Causes + CCAI synthesised dossier JSON (Tier A example)
+#   /api/dossier/KOHC/reports/consolidated — consolidated report projection
 ```
 
-Intelligence Kernel docs: [`FINSIGHT_INTELLIGENCE_KERNEL.md`](FINSIGHT_INTELLIGENCE_KERNEL.md).
+Kernel: [`FINSIGHT_INTELLIGENCE_KERNEL.md`](FINSIGHT_INTELLIGENCE_KERNEL.md) · Causes: [`FINSIGHT_CAUSES_INTEGRATION.md`](FINSIGHT_CAUSES_INTEGRATION.md) · CCAI: [`FINSIGHT_CCAI_INTEGRATION.md`](FINSIGHT_CCAI_INTEGRATION.md).
 
 No API keys are required for Mid-1 template mode or Mid-2 bundle viewing.
 

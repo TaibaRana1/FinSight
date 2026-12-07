@@ -36,6 +36,15 @@ class IdentityTests(unittest.TestCase):
         self.assertEqual(sys_co.display_name, "Systems Limited")
         self.assertIsNotNone(sys_co.period("FY2025"))
 
+    def test_tier_a_causes_companies_registered(self):
+        ids = {c.company_id for c in list_companies()}
+        for ticker in ("FCCL", "KOHC", "MLCF", "NCL", "NML", "SFL", "KML", "KTML"):
+            self.assertIn(ticker, ids)
+            co = get_company(ticker)
+            assert co is not None
+            self.assertTrue(co.lanes.get("cause_identification"))
+
+
 
 class FindingValidationTests(unittest.TestCase):
     def _base(self, **overrides):

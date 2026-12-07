@@ -11,8 +11,8 @@ Then open: http://127.0.0.1:5000/  (redirects to /mid2)
   /api/ccai/* → CCAI read-only APIs (Phase 3)
   /causes  → Automatic Identification of Anomaly Causes (Phase 7)
   /api/causes/* → Cause Identification read-only APIs (Phase 7)
-  /dossier → Financial Intelligence Dossier (Milestone 1: Mid-2 SYS Trust)
-  /api/dossier/* → Intelligence Kernel dossier APIs
+  /dossier → Unified Financial Intelligence Dossier (Trust / Causes / CCAI when available)
+  /api/dossier/* → Intelligence Kernel dossier + report projection APIs
 
 Optional Mid-1 LLM / SEC ingest use process env vars (see DEPLOYMENT.md / README);
 those keys are never required for template Mid-1 or Mid-2 bundle viewing.
@@ -131,7 +131,7 @@ def causes_spa(subpath):
 @app.route("/dossier")
 @app.route("/dossier/")
 def dossier_index():
-    """Financial Intelligence Dossier — Milestone 1 SYS Trust only."""
+    """Unified Financial Intelligence Dossier (Milestone 4–6)."""
     return render_template(
         "dossier/app.html",
         enterprise_origin=_enterprise_origin(),

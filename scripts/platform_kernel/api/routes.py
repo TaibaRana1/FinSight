@@ -1,11 +1,24 @@
-"""Flask routes for Intelligence Kernel dossier (Milestone 1)."""
+"""Flask routes for Intelligence Kernel dossier (Milestone 4)."""
 
 from __future__ import annotations
 
 from flask import Blueprint, jsonify
 
+from platform_kernel.adapters.cause_identification import (
+    causes_artefacts_available,
+    missing_artefacts as causes_missing,
+)
+from platform_kernel.adapters.ccai_peer import (
+    ccai_artefacts_available,
+    missing_artefacts as ccai_missing,
+)
 from platform_kernel.adapters.mid2_sys_trust import missing_artefacts, mid2_artefacts_available
-from platform_kernel.dossier.service import build_sys_trust_dossier, dossier_catalog
+from platform_kernel.dossier.reports import REPORT_IDS, build_report, list_available_reports
+from platform_kernel.dossier.service import (
+    build_company_dossier,
+    company_supported,
+    dossier_catalog,
+)
 from platform_kernel.identity import get_company, list_companies
 from platform_kernel.metrics_dictionary import list_metrics
 from platform_kernel.validation import KernelValidationError
@@ -17,10 +30,16 @@ def register_routes(bp: Blueprint) -> None:
         return jsonify(
             {
                 "ok": True,
-                "feature": "FinSight Intelligence Kernel",
-                "milestone": 1,
+                "feature": "FinSight Intelligence Dossier",
+                "milestone": 4,
                 "mid2_sys_available": mid2_artefacts_available(),
                 "missing_mid2_artefacts": missing_artefacts(),
+                "causes_available": causes_artefacts_available(),
+                "missing_causes_artefacts": causes_missing(),
+                "ccai_available": ccai_artefacts_available(),
+                "missing_ccai_artefacts": ccai_missing(),
+                "synthesis": True,
+                "reports": sorted(REPORT_IDS),
             }
         )
 
@@ -37,71 +56,134 @@ def register_routes(bp: Blueprint) -> None:
             }
         )
 
-    @bp.get("/<company_id>")
-    def dossier(company_id: str):
-        # Registered after /health|/metrics|/companies so those paths win.
-        reserved = {"health", "metrics", "companies"}
-        if company_id.lower() in reserved:
-            return jsonify({"ok": False, "error": "not_found"}), 404
+    def _load_dossier_or_error(company_id: str):
         company = get_company(company_id)
         if company is None:
-            return (
+            return None, (
                 jsonify(
                     {
                         "ok": False,
                         "error": "unknown_company",
-                        "message": f"Company '{company_id}' is not in the Milestone 1 registry.",
+                        "message": f"Company '{company_id}' is not in the platform registry.",
                     }
                 ),
                 404,
             )
-        if company.company_id != "SYS":
-            return (
-                jsonify(
-                    {
-                        "ok": False,
-                        "error": "dossier_not_supported",
-                        "message": (
-                            f"Company '{company.company_id}' is registered but has no "
-                            "integrated Trust adapter in Milestone 1."
-                        ),
-                        "module_execution": {
-                            "mid2_trust": {
-                                "state": "not_integrated",
-                                "detail": "No adapter for this company yet.",
-                            },
-                            "cause_identification": {"state": "not_integrated"},
-                            "ccai": {"state": "not_integrated"},
-                            "enterprise_fraud": {"state": "not_integrated"},
-                        },
-                    }
-                ),
-                404,
-            )
-        if not mid2_artefacts_available():
-            return (
+        if not company_supported(company.company_id):
+            return None, (
                 jsonify(
                     {
                         "ok": False,
                         "error": "analysis_unavailable",
-                        "message": "Mid-2 SYS gold artefacts are missing.",
-                        "missing": missing_artefacts(),
+                        "message": (
+                            f"No integrated analysis artefacts available for '{company.company_id}'."
+                        ),
                         "module_execution": {
                             "mid2_trust": {
-                                "state": "integrated_not_run",
-                                "detail": "Adapter exists but gold artefacts are unavailable.",
-                            }
+                                "state": "integrated_not_run"
+                                if company.company_id == "SYS"
+                                else "not_integrated",
+                            },
+                            "cause_identification": {
+                                "state": "integrated_not_run"
+                                if company.lanes.get("cause_identification")
+                                else "not_integrated",
+                                "detail": (
+                                    "Causes adapter present but frozen artefacts unavailable."
+                                    if company.lanes.get("cause_identification")
+                                    else (
+                                        "Causes analysis is not available for this company "
+                                        "because it is outside the current Tier A research coverage."
+                                    )
+                                ),
+                            },
+                            "ccai": {
+                                "state": "integrated_not_run"
+                                if company.lanes.get("ccai")
+                                else "not_integrated",
+                            },
+                            "enterprise_fraud": {"state": "not_integrated"},
                         },
+                        "missing_mid2": missing_artefacts() if company.company_id == "SYS" else [],
+                        "missing_causes": causes_missing()
+                        if company.lanes.get("cause_identification")
+                        else [],
+                        "missing_ccai": ccai_missing() if company.lanes.get("ccai") else [],
                     }
                 ),
                 503,
             )
         try:
-            payload = build_sys_trust_dossier()
+            payload = build_company_dossier(company.company_id)
         except KernelValidationError as exc:
-            return jsonify({"ok": False, "error": "validation_error", "message": str(exc)}), 500
+            return None, (
+                jsonify({"ok": False, "error": "validation_error", "message": str(exc)}),
+                500,
+            )
         except FileNotFoundError as exc:
-            return jsonify({"ok": False, "error": "analysis_unavailable", "message": str(exc)}), 503
+            return None, (
+                jsonify({"ok": False, "error": "analysis_unavailable", "message": str(exc)}),
+                503,
+            )
         except Exception as exc:  # noqa: BLE001
-            return jsonify({"ok": False, "error": "dossier_failed", "message": str(exc)}), 500
-        return jsonify({"ok": True, "dossier": payload})
+            return None, (
+                jsonify({"ok": False, "error": "dossier_failed", "message": str(exc)}),
+                500,
+            )
+        return payload, None
+
+    @bp.get("/<company_id>/reports")
+    def dossier_reports(company_id: str):
+        reserved = {"health", "metrics", "companies"}
+        if company_id.lower() in reserved:
+            return jsonify({"ok": False, "error": "not_found"}), 404
+        payload, err = _load_dossier_or_error(company_id)
+        if err is not None:
+            return err
+        return jsonify(
+            {
+                "ok": True,
+                "company_id": payload["company"]["company_id"],
+                "reports": list_available_reports(payload),
+            }
+        )
+
+    @bp.get("/<company_id>/reports/<report_id>")
+    def dossier_report(company_id: str, report_id: str):
+        reserved = {"health", "metrics", "companies"}
+        if company_id.lower() in reserved:
+            return jsonify({"ok": False, "error": "not_found"}), 404
+        payload, err = _load_dossier_or_error(company_id)
+        if err is not None:
+            return err
+        try:
+            report = build_report(payload, report_id)
+        except KeyError:
+            return (
+                jsonify(
+                    {
+                        "ok": False,
+                        "error": "unknown_report",
+                        "message": f"Unknown report_id '{report_id}'.",
+                        "valid": sorted(REPORT_IDS),
+                    }
+                ),
+                404,
+            )
+        return jsonify(report)
+
+    @bp.get("/<company_id>")
+    def dossier(company_id: str):
+        reserved = {"health", "metrics", "companies"}
+        if company_id.lower() in reserved:
+            return jsonify({"ok": False, "error": "not_found"}), 404
+        payload, err = _load_dossier_or_error(company_id)
+        if err is not None:
+            return err
+        return jsonify(
+            {
+                "ok": True,
+                "dossier": payload,
+                "reports": list_available_reports(payload),
+            }
+        )

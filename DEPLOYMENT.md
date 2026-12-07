@@ -5,6 +5,8 @@
 
 This document describes how to **install, configure, run, test, and build** FinSight as it exists today. Every command below matches scripts and paths in this repository.
 
+**Evaluator quick path:** [`DEMO_GUIDE.md`](DEMO_GUIDE.md) · Milestone 6 validation report: [`docs/research_report/FinSight_Milestone6_Validation_Report.md`](docs/research_report/FinSight_Milestone6_Validation_Report.md). Primary financial-intelligence demo URL after `python app.py`: `http://127.0.0.1:5000/dossier`.
+
 ---
 
 ## 1. Architecture overview

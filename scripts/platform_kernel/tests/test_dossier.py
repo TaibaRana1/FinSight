@@ -42,11 +42,20 @@ class DossierAssemblyTests(unittest.TestCase):
         self.assertEqual(dossier["company"]["company_id"], "SYS")
         self.assertGreater(len(dossier["findings"]), 0)
         self.assertEqual(dossier["module_execution"]["mid2_trust"]["state"], "completed_with_findings")
-        self.assertEqual(dossier["module_execution"]["cause_identification"]["state"], "not_integrated")
+        # SYS is outside Tier A — Causes must not look "completed with zero findings".
+        self.assertEqual(
+            dossier["module_execution"]["cause_identification"]["state"],
+            "not_integrated",
+        )
+        self.assertIn(
+            "outside the current Tier A",
+            dossier["module_execution"]["cause_identification"]["detail"],
+        )
         self.assertEqual(dossier["module_execution"]["enterprise_fraud"]["state"], "not_integrated")
         self.assertTrue(dossier["sections"]["financial_trust_assessment"]["available"])
         self.assertTrue(dossier["sections"]["verification_findings"]["available"])
         self.assertTrue(dossier["sections"]["available_financial_metrics"]["available"])
+        self.assertFalse(dossier["sections"]["temporal_anomaly_findings"]["available"])
         # Evidence traceability: at least one evidence id collected
         evidence = dossier["sections"]["methodology_and_evidence"]["content"]["evidence_index"]
         self.assertGreaterEqual(len(evidence), 1)
@@ -73,7 +82,9 @@ class DossierApiTests(unittest.TestCase):
         self.assertEqual(res.status_code, 200)
         body = res.get_json()
         self.assertTrue(body["ok"])
-        self.assertEqual(body["milestone"], 1)
+        self.assertGreaterEqual(body["milestone"], 3)
+        self.assertIn("causes_available", body)
+        self.assertIn("ccai_available", body)
 
     def test_metrics_endpoint(self):
         res = self.client.get("/api/dossier/metrics")

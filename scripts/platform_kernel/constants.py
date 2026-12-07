@@ -10,8 +10,10 @@ FINDING_TYPES = frozenset(
         "financial_metric",
         "temporal_consistency",
         "restatement_difference",
-        # Reserved for future adapters (not emitted by Milestone 1):
-        "temporal_anomaly",
+        # Milestone 2 — Cause Identification (distinct concepts):
+        "temporal_anomaly",  # Phase 2 ANOMALOUS / WATCH only
+        "cause_identification",  # Phase 5 suggested explanation (not confirmed cause)
+        # Reserved for future adapters:
         "peer_anomaly",
         "transaction_anomaly",
         "fraud_investigation_lead",

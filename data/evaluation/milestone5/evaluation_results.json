@@ -1,0 +1,2532 @@
+{
+  "milestone": 5,
+  "evaluation_version": "m5-v1",
+  "generated_at": "2026-12-07T18:05:56+00:00",
+  "random_seed": 42,
+  "research_question": "Does combining financial data reliability, historical financial behaviour, and peer-relative analysis produce more traceable and informative financial intelligence than examining these perspectives independently?",
+  "modules": {
+    "trust": {
+      "module": "trust",
+      "company_id": "SYS",
+      "status": "evaluated",
+      "artefacts": {
+        "reference": "C:\\Users\\hp\\Music\\FinSight-Fraud-Detection-System\\FinSight\\FinSight Final iteration\\data\\reference\\SYS_independent_reference.json",
+        "metrics": "C:\\Users\\hp\\Music\\FinSight-Fraud-Detection-System\\FinSight\\FinSight Final iteration\\data\\metrics\\SYS_metrics.json",
+        "independent_verification": "C:\\Users\\hp\\Music\\FinSight-Fraud-Detection-System\\FinSight\\FinSight Final iteration\\data\\verification\\SYS_FY2025_independent_verification.json",
+        "generation_verification": "C:\\Users\\hp\\Music\\FinSight-Fraud-Detection-System\\FinSight\\FinSight Final iteration\\data\\verification\\SYS_FY2025_verification.json"
+      },
+      "claim_verification": {
+        "independent": {
+          "total_claims": 17,
+          "supported": 17,
+          "contradicted": 0,
+          "unverifiable": 0,
+          "temporal_flags": 0,
+          "logical_issues": 0,
+          "support_rate": 1.0,
+          "regime": {
+            "reference_role": "independent_verification_reference",
+            "independence_summary": {
+              "fields_from_ar2024_original": 8,
+              "total_reference_fields": 16,
+              "limited_independence": false,
+              "note": "FY2024 metrics with AR2024 originals are independently sourced relative to the AR2025-restated generation store. FY2025 still comes from AR2025; verification against FY2025 is therefore limited-independence and must be labeled as such."
+            },
+            "cross_source_differences": [
+              {
+                "period": "FY2024",
+                "metric": "CostOfRevenue",
+                "generation_value": 51315319855.0,
+                "reference_value": 51437339563.0,
+                "delta": 122019708.0,
+                "status": "restatement_or_source_difference",
+                "independence": "independent_original_filing"
+              },
+              {
+                "period": "FY2024",
+                "metric": "GrossProfit",
+                "generation_value": 16157701305.0,
+                "reference_value": 16035681597.0,
+                "delta": -122019708.0,
+                "status": "restatement_or_source_difference",
+                "independence": "independent_original_filing"
+              },
+              {
+                "period": "FY2024",
+                "metric": "CurrentAssets",
+                "generation_value": 41456141503.0,
+                "reference_value": 41359569532.0,
+                "delta": -96571971.0,
+                "status": "restatement_or_source_difference",
+                "independence": "independent_original_filing"
+              },
+              {
+                "period": "FY2024",
+                "metric": "CurrentLiabilities",
+                "generation_value": 16513413806.0,
+                "reference_value": 16416841835.0,
+                "delta": -96571971.0,
+                "status": "restatement_or_source_difference",
+                "independence": "independent_original_filing"
+              },
+              {
+                "period": "FY2024",
+                "metric": "TotalLiabilities",
+                "generation_value": 18816678736.0,
+                "reference_value": 18720106765.0,
+                "delta": -96571971.0,
+                "status": "restatement_or_source_difference",
+                "independence": "independent_original_filing"
+              }
+            ],
+            "closed_loop": {
+              "generation_summary": {
+                "total_claims": 17,
+                "supported": 17,
+                "contradicted": 0,
+                "unverifiable": 0,
+                "temporal_flags": 0
+              },
+              "warning": "Generation-store verification is closed-loop when the report was produced from the same cleaned/metrics files. Prefer independent/limited reference results."
+            }
+          }
+        },
+        "generation_closed_loop": {
+          "total_claims": 17,
+          "supported": 17,
+          "contradicted": 0,
+          "unverifiable": 0,
+          "note": "Closed-loop generation support is not interchangeable with independent support."
+        }
+      },
+      "ratio_and_metric_consistency": {
+        "pairs_compared": 9,
+        "within_tolerance": 6,
+        "outside_tolerance": 3,
+        "exact_within_tol_rate": 0.6666666666666666,
+        "mean_relative_error": 0.0018105336541861328,
+        "relative_tolerance": 1e-06,
+        "absolute_tolerance": 1e-09,
+        "mismatches_sample": [
+          {
+            "period": "FY2024",
+            "metric_key": "GrossProfitMargin",
+            "metrics_value": 23.94690652236388,
+            "reference_value": 23.766064304389598,
+            "relative_error": 0.007609262335492334,
+            "within_tolerance": false,
+            "likely_restatement_driven": true,
+            "cross_source_diff_keys_present": [
+              "FY2024:CostOfRevenue",
+              "FY2024:CurrentAssets",
+              "FY2024:CurrentLiabilities",
+              "FY2024:GrossProfit",
+              "FY2024:TotalLiabilities"
+            ]
+          },
+          {
+            "period": "FY2024",
+            "metric_key": "DebtToEquity",
+            "metrics_value": 0.48583411664356446,
+            "reference_value": 0.4833406926508622,
+            "relative_error": 0.005158729713046023,
+            "within_tolerance": false,
+            "likely_restatement_driven": true,
+            "cross_source_diff_keys_present": [
+              "FY2024:CostOfRevenue",
+              "FY2024:CurrentAssets",
+              "FY2024:CurrentLiabilities",
+              "FY2024:GrossProfit",
+              "FY2024:TotalLiabilities"
+            ]
+          },
+          {
+            "period": "FY2024",
+            "metric_key": "CurrentRatio",
+            "metrics_value": 2.5104525321067945,
+            "reference_value": 2.519337759825594,
+            "relative_error": 0.0035268108391368386,
+            "within_tolerance": false,
+            "likely_restatement_driven": true,
+            "cross_source_diff_keys_present": [
+              "FY2024:CostOfRevenue",
+              "FY2024:CurrentAssets",
+              "FY2024:CurrentLiabilities",
+              "FY2024:GrossProfit",
+              "FY2024:TotalLiabilities"
+            ]
+          }
+        ],
+        "note": "Compares Mid-2 SYS_metrics.json to SYS_independent_reference.json metrics_by_period using documented relative/absolute tolerance \u2014 not rounded display string equality."
+      },
+      "evidence_traceability": {
+        "independent_result_rows": 17,
+        "rows_with_supporting_context": 0,
+        "rows_lacking_support_context": 17,
+        "reference_generated_at": "2026-12-07T17:12:24.500847+00:00",
+        "independence_summary": {
+          "fields_from_ar2024_original": 8,
+          "total_reference_fields": 16,
+          "limited_independence": false,
+          "note": "FY2024 metrics with AR2024 originals are independently sourced relative to the AR2025-restated generation store. FY2025 still comes from AR2025; verification against FY2025 is therefore limited-independence and must be labeled as such."
+        }
+      },
+      "precision_recall_f1": {
+        "reported": false,
+        "reason": "No expert-reviewed fraud/misstatement labels for Trust claims. Claim support rates above are verification outcomes against filing-derived reference values, not fraud detection accuracy."
+      },
+      "limitations": [
+        "SYS-only Trust evaluation in current integration.",
+        "Independent claim support \u2260 fraud risk score.",
+        "No multi-company Trust labelled evaluation set."
+      ]
+    },
+    "temporal_causes": {
+      "module": "temporal_causes",
+      "status": "evaluated",
+      "canonical_source": "C:\\Users\\hp\\Music\\FinSight-Fraud-Detection-System\\FinSight\\data\\cause_identification\\phase2\\anomaly_results.csv",
+      "scope": {
+        "tier_a_companies": [
+          "FCCL",
+          "KML",
+          "KOHC",
+          "KTML",
+          "MLCF",
+          "NCL",
+          "NML",
+          "SFL"
+        ],
+        "phase2_rows_total": 442,
+        "tier_a_rows": 442,
+        "priority_periods": [
+          "FY2024",
+          "FY2025"
+        ]
+      },
+      "classification_distribution": {
+        "INSUFFICIENT_HISTORY": 225,
+        "NORMAL": 145,
+        "WATCH": 47,
+        "ANOMALOUS": 25
+      },
+      "flagged_anomalous_or_watch": 72,
+      "priority_period_flagged": 72,
+      "by_company": {
+        "FCCL": {
+          "INSUFFICIENT_HISTORY": 28,
+          "NORMAL": 20,
+          "WATCH": 4,
+          "ANOMALOUS": 1
+        },
+        "KML": {
+          "INSUFFICIENT_HISTORY": 28,
+          "NORMAL": 13,
+          "WATCH": 10,
+          "ANOMALOUS": 3
+        },
+        "KOHC": {
+          "INSUFFICIENT_HISTORY": 24,
+          "WATCH": 4,
+          "NORMAL": 16,
+          "ANOMALOUS": 3
+        },
+        "KTML": {
+          "INSUFFICIENT_HISTORY": 30,
+          "NORMAL": 19,
+          "WATCH": 9,
+          "ANOMALOUS": 2
+        },
+        "MLCF": {
+          "INSUFFICIENT_HISTORY": 27,
+          "WATCH": 9,
+          "ANOMALOUS": 3,
+          "NORMAL": 13
+        },
+        "NCL": {
+          "INSUFFICIENT_HISTORY": 30,
+          "NORMAL": 27,
+          "ANOMALOUS": 3
+        },
+        "NML": {
+          "INSUFFICIENT_HISTORY": 30,
+          "NORMAL": 20,
+          "WATCH": 7,
+          "ANOMALOUS": 3
+        },
+        "SFL": {
+          "INSUFFICIENT_HISTORY": 28,
+          "NORMAL": 17,
+          "ANOMALOUS": 7,
+          "WATCH": 4
+        }
+      },
+      "by_period_flag_counts": {
+        "FY2024": {
+          "ANOMALOUS": 0,
+          "WATCH": 29,
+          "NORMAL": 78
+        },
+        "FY2025": {
+          "ANOMALOUS": 25,
+          "WATCH": 18,
+          "NORMAL": 67
+        }
+      },
+      "detection_consistency": {
+        "company_metric_flagged_both_fy2024_and_fy2025": [
+          "KML::inventory",
+          "KML::operating_profit",
+          "KOHC::cost_of_sales",
+          "KOHC::long_term_borrowings",
+          "KTML::cost_of_sales",
+          "KTML::inventory",
+          "KTML::long_term_borrowings",
+          "MLCF::cost_of_sales",
+          "MLCF::finance_cost",
+          "MLCF::revenue",
+          "MLCF::trade_receivables",
+          "NML::current_liabilities",
+          "NML::short_term_borrowings",
+          "SFL::operating_cash_flow"
+        ],
+        "count": 14,
+        "note": "Consistency here means repeated detector flags across adjacent years, not labelled true-positive stability."
+      },
+      "adapter_evidence_coverage": {
+        "companies": {
+          "FCCL": {
+            "temporal_anomaly_findings": 5,
+            "with_evidence_references": 5
+          },
+          "KML": {
+            "temporal_anomaly_findings": 13,
+            "with_evidence_references": 13
+          },
+          "KOHC": {
+            "temporal_anomaly_findings": 7,
+            "with_evidence_references": 7
+          },
+          "KTML": {
+            "temporal_anomaly_findings": 11,
+            "with_evidence_references": 11
+          },
+          "MLCF": {
+            "temporal_anomaly_findings": 12,
+            "with_evidence_references": 12
+          },
+          "NCL": {
+            "temporal_anomaly_findings": 3,
+            "with_evidence_references": 3
+          },
+          "NML": {
+            "temporal_anomaly_findings": 10,
+            "with_evidence_references": 10
+          },
+          "SFL": {
+            "temporal_anomaly_findings": 11,
+            "with_evidence_references": 11
+          }
+        },
+        "totals": {
+          "temporal_anomaly_findings": 72,
+          "with_evidence_references": 72,
+          "evidence_coverage_rate": 1.0
+        }
+      },
+      "precision_recall_f1": {
+        "reported": false,
+        "reason": "Causes classifications (ANOMALOUS/WATCH/NORMAL) are statistical-threshold outputs, not expert-reviewed anomaly ground truth. Reporting P/R/F1 against the detector's own labels would be circular."
+      },
+      "false_positive_risk_notes": [
+        "Small-base YoY % changes can inflate WATCH/ANOMALOUS flags.",
+        "Threshold methodology is disclosed in Causes Phase 2 docs; not labelled FP rate.",
+        "Suggested explanations (Phase 5) are associations, not confirmed causes."
+      ],
+      "limitations": [
+        "Tier A only (8 companies).",
+        "No expert-reviewed temporal anomaly labels in repository.",
+        "Separate from CCAI historical detector corpus \u2014 do not sum counts."
+      ]
+    },
+    "ccai_peer": {
+      "module": "ccai_peer",
+      "status": "evaluated",
+      "canonical_source": "C:\\Users\\hp\\Music\\FinSight-Fraud-Detection-System\\FinSight\\data\\processed\\phase14\\peer_anomaly_results.csv",
+      "phase19_reused": true,
+      "phase14": {
+        "scored_rows": 659,
+        "is_anomaly_yes": 177,
+        "tier_a_anomalies": 121,
+        "with_source_observation_ids": 56,
+        "without_source_observation_ids": 121,
+        "evidence_id_coverage_rate": 0.3163841807909605,
+        "peer_group_size_histogram": {
+          "2": 10,
+          "3": 50,
+          "4": 28,
+          "5": 67,
+          "6": 17,
+          "7": 4,
+          "8": 1
+        },
+        "anomalies_with_peer_group_size_lt_3": 10
+      },
+      "phase19_peer_quality": {
+        "rows_used": 177,
+        "method_agreement_histogram": {
+          "1": 54,
+          "2": 45,
+          "3": 78
+        },
+        "evidence_status_histogram": {
+          "missing": 121,
+          "complete": 56
+        }
+      },
+      "phase19_evidence_audit": {
+        "rows": 365,
+        "evidence_complete_rows": 365,
+        "evidence_complete_rate": 1.0,
+        "note": "Phase 19 evidence_complete refers to observation-record completeness audits; visual PDF re-inspection is not claimed."
+      },
+      "robustness_experiments": {
+        "count": 15,
+        "experiments": [
+          {
+            "experiment_id": "EXP_peer_z_1_5",
+            "baseline_anomaly_count": "177",
+            "experiment_flagged_count": "212",
+            "interpretation": "Lower thresholds increase flags; higher thresholds reduce flags. Counts reflect heuristic sensitivity only; labelled precision/recall are not estimated here."
+          },
+          {
+            "experiment_id": "EXP_peer_baseline_replay",
+            "baseline_anomaly_count": "177",
+            "experiment_flagged_count": "178",
+            "interpretation": "Lower thresholds increase flags; higher thresholds reduce flags. Counts reflect heuristic sensitivity only; labelled precision/recall are not estimated here."
+          },
+          {
+            "experiment_id": "EXP_peer_z_2_5",
+            "baseline_anomaly_count": "177",
+            "experiment_flagged_count": "172",
+            "interpretation": "Lower thresholds increase flags; higher thresholds reduce flags. Counts reflect heuristic sensitivity only; labelled precision/recall are not estimated here."
+          },
+          {
+            "experiment_id": "EXP_peer_z_3_0",
+            "baseline_anomaly_count": "177",
+            "experiment_flagged_count": "169",
+            "interpretation": "Lower thresholds increase flags; higher thresholds reduce flags. Counts reflect heuristic sensitivity only; labelled precision/recall are not estimated here."
+          },
+          {
+            "experiment_id": "EXP_peer_mz_3_0",
+            "baseline_anomaly_count": "177",
+            "experiment_flagged_count": "180",
+            "interpretation": "Lower thresholds increase flags; higher thresholds reduce flags. Counts reflect heuristic sensitivity only; labelled precision/recall are not estimated here."
+          },
+          {
+            "experiment_id": "EXP_peer_mz_4_0",
+            "baseline_anomaly_count": "177",
+            "experiment_flagged_count": "176",
+            "interpretation": "Lower thresholds increase flags; higher thresholds reduce flags. Counts reflect heuristic sensitivity only; labelled precision/recall are not estimated here."
+          },
+          {
+            "experiment_id": "EXP_peer_iqr_2_0",
+            "baseline_anomaly_count": "177",
+            "experiment_flagged_count": "167",
+            "interpretation": "Lower thresholds increase flags; higher thresholds reduce flags. Counts reflect heuristic sensitivity only; labelled precision/recall are not estimated here."
+          },
+          {
+            "experiment_id": "EXP_peer_iqr_3_0",
+            "baseline_anomaly_count": "177",
+            "experiment_flagged_count": "155",
+            "interpretation": "Lower thresholds increase flags; higher thresholds reduce flags. Counts reflect heuristic sensitivity only; labelled precision/recall are not estimated here."
+          },
+          {
+            "experiment_id": "EXP_outlier_influence_drop_extreme_peer",
+            "baseline_anomaly_count": "177",
+            "experiment_flagged_count": "115",
+            "interpretation": "Of 117 anomalies in n>=5 groups, 2 lost the flag after dropping the most extreme peer; 115 retained."
+          },
+          {
+            "experiment_id": "EXP_hist_abs_pct_floor_0.2",
+            "baseline_anomaly_count": "67",
+            "experiment_flagged_count": "67",
+            "interpretation": "Raising the absolute YoY floor removes findings with smaller percent changes; does not add new findings."
+          },
+          {
+            "experiment_id": "EXP_hist_abs_pct_floor_0.3",
+            "baseline_anomaly_count": "67",
+            "experiment_flagged_count": "63",
+            "interpretation": "Raising the absolute YoY floor removes findings with smaller percent changes; does not add new findings."
+          },
+          {
+            "experiment_id": "EXP_hist_abs_pct_floor_0.5",
+            "baseline_anomaly_count": "67",
+            "experiment_flagged_count": "57",
+            "interpretation": "Raising the absolute YoY floor removes findings with smaller percent changes; does not add new findings."
+          },
+          {
+            "experiment_id": "EXP_hist_abs_pct_floor_1.0",
+            "baseline_anomaly_count": "67",
+            "experiment_flagged_count": "39",
+            "interpretation": "Raising the absolute YoY floor removes findings with smaller percent changes; does not add new findings."
+          },
+          {
+            "experiment_id": "EXP_severity_method_agreement_split",
+            "baseline_anomaly_count": "177",
+            "experiment_flagged_count": "123",
+            "interpretation": "54 of 177 Phase 14 peer anomalies are single-method; 123 have \u22652 methods. Requiring multi-method agreement is a stricter triage gate, not a validated risk score."
+          },
+          {
+            "experiment_id": "EXP_duplicate_signal_pair_inventory",
+            "baseline_anomaly_count": "365",
+            "experiment_flagged_count": "191",
+            "interpretation": "Identified 191 cross-detector related pairs and 897 total relationship pairs without deleting findings."
+          }
+        ],
+        "note": "Threshold sensitivity only. Phase 19 explicitly does not estimate labelled precision/recall."
+      },
+      "phase19_run_summary": {
+        "validation_passed": true,
+        "frozen_unchanged": true
+      },
+      "platform_adapter_tier_a": {
+        "companies": {
+          "FCCL": {
+            "peer_findings": 2,
+            "fy2024_fy2025_findings": 0,
+            "evidence_unavailable": 2,
+            "small_peer_group": 0
+          },
+          "KML": {
+            "peer_findings": 15,
+            "fy2024_fy2025_findings": 5,
+            "evidence_unavailable": 15,
+            "small_peer_group": 0
+          },
+          "KOHC": {
+            "peer_findings": 16,
+            "fy2024_fy2025_findings": 8,
+            "evidence_unavailable": 16,
+            "small_peer_group": 0
+          },
+          "KTML": {
+            "peer_findings": 22,
+            "fy2024_fy2025_findings": 8,
+            "evidence_unavailable": 3,
+            "small_peer_group": 0
+          },
+          "MLCF": {
+            "peer_findings": 5,
+            "fy2024_fy2025_findings": 2,
+            "evidence_unavailable": 5,
+            "small_peer_group": 1
+          },
+          "NCL": {
+            "peer_findings": 32,
+            "fy2024_fy2025_findings": 12,
+            "evidence_unavailable": 14,
+            "small_peer_group": 0
+          },
+          "NML": {
+            "peer_findings": 13,
+            "fy2024_fy2025_findings": 3,
+            "evidence_unavailable": 5,
+            "small_peer_group": 0
+          },
+          "SFL": {
+            "peer_findings": 16,
+            "fy2024_fy2025_findings": 11,
+            "evidence_unavailable": 11,
+            "small_peer_group": 0
+          }
+        }
+      },
+      "precision_recall_f1": {
+        "reported": false,
+        "reason": "No labelled fraudulent vs non-fraudulent peer observations in repository. See data/processed/phase19_research_evaluation/evaluation_limitations.md."
+      },
+      "false_positive_risk_factors": [
+        "Small peer groups (n<3 or extended n=3 tracks).",
+        "Single-method peer flags (weaker statistical agreement).",
+        "Industry heterogeneity within peer sectors.",
+        "Reporting-basis harmonization (standalone grouping).",
+        "Missing source observation IDs on many Phase 14 anomaly rows."
+      ],
+      "limitations": [
+        "Statistical unusualness \u2260 fraud or misstatement.",
+        "CCAI peer D/E definition may differ from Mid-2 TotalLiabilities/Equity.",
+        "Phase 17 experimental overlays excluded from canonical dossier findings."
+      ]
+    },
+    "dossier": {
+      "module": "dossier",
+      "status": "evaluated",
+      "companies_evaluated": [
+        "SYS",
+        "FCCL",
+        "KML",
+        "KOHC",
+        "KTML",
+        "MLCF",
+        "NCL",
+        "NML",
+        "SFL"
+      ],
+      "priority_periods": [
+        "FY2024",
+        "FY2025"
+      ],
+      "per_company": {
+        "SYS": {
+          "status": "evaluated",
+          "module_execution": {
+            "mid2_trust": "completed_with_findings",
+            "cause_identification": "not_integrated",
+            "ccai": "not_integrated",
+            "enterprise_fraud": "not_integrated"
+          },
+          "finding_counts": {
+            "total": 33,
+            "temporal_anomaly": 0,
+            "peer_anomaly": 0
+          },
+          "relationship_count": 0,
+          "rubric": {
+            "items": 10,
+            "passed": 10,
+            "failed": 0,
+            "weighted_score": 1.0,
+            "max_weight": 10.5,
+            "earned_weight": 10.5
+          },
+          "rubric_items": [
+            {
+              "id": "company_association",
+              "criterion": "All findings associate to the selected company",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "schema_version",
+              "criterion": "Dossier schema_version >= 4",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "module_honesty",
+              "criterion": "Unavailable modules not presented as completed_no_findings",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "executive_consistency",
+              "criterion": "Executive summary bullets consistent with finding counts/states",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "metric_compatibility",
+              "criterion": "Related-family links disclose non-equivalence; D/E not falsely equated",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "attention_traceability",
+              "criterion": "Attention items reference real finding_ids",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "duplicate_handling",
+              "criterion": "No silent duplicate finding_ids (or duplicates flagged)",
+              "pass": true,
+              "category": "factual",
+              "detail": {
+                "duplicates": []
+              }
+            },
+            {
+              "id": "evidence_limitation_disclosure",
+              "criterion": "Missing peer evidence disclosed when present",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "synthesis_adds_context",
+              "criterion": "Synthesis provides relationships or honest non-coverage beyond raw lists",
+              "pass": true,
+              "category": "factual",
+              "weight": 1.5
+            },
+            {
+              "id": "no_llm_invention",
+              "criterion": "Executive summary marks llm_used=false",
+              "pass": true,
+              "category": "factual"
+            }
+          ],
+          "reports": {
+            "trust_available": true,
+            "temporal_available": false,
+            "cross_company_available": false,
+            "consolidated_available": true,
+            "fraud_available": false
+          },
+          "independent_vs_consolidated": {
+            "independent_finding_total": 33,
+            "consolidated_relationship_count": 0,
+            "added_context": true,
+            "unsupported_conclusions_introduced": false,
+            "note": "added_context means structured relationships or honest non-coverage; not a claim of improved human decisions."
+          },
+          "available_reports": [
+            {
+              "report_id": "trust",
+              "title": "Financial Trust Report",
+              "module_id": "mid2_trust",
+              "state": "completed_with_findings",
+              "available": true,
+              "independent_ui": "/mid2"
+            },
+            {
+              "report_id": "temporal",
+              "title": "Temporal Analysis Report",
+              "module_id": "cause_identification",
+              "state": "not_integrated",
+              "available": false,
+              "independent_ui": "/causes"
+            },
+            {
+              "report_id": "cross_company",
+              "title": "Cross-Company Analysis Report",
+              "module_id": "ccai",
+              "state": "not_integrated",
+              "available": false,
+              "independent_ui": "/ccai",
+              "precomputed": true
+            },
+            {
+              "report_id": "fraud",
+              "title": "Fraud Investigation Report",
+              "module_id": "enterprise_fraud",
+              "state": "not_integrated",
+              "available": false,
+              "independent_ui": null,
+              "note": "Fraud & Transaction Intelligence remains a separate Enterprise module and is not mixed into financial-statement anomaly scores."
+            },
+            {
+              "report_id": "consolidated",
+              "title": "Financial Intelligence Dossier",
+              "module_id": "platform_kernel",
+              "state": "completed_with_findings",
+              "available": true,
+              "independent_ui": "/dossier",
+              "includes_synthesis": false
+            }
+          ]
+        },
+        "FCCL": {
+          "status": "evaluated",
+          "module_execution": {
+            "mid2_trust": "not_integrated",
+            "cause_identification": "completed_with_findings",
+            "ccai": "completed_with_findings",
+            "enterprise_fraud": "not_integrated"
+          },
+          "finding_counts": {
+            "total": 12,
+            "temporal_anomaly": 5,
+            "peer_anomaly": 2
+          },
+          "relationship_count": 7,
+          "rubric": {
+            "items": 10,
+            "passed": 10,
+            "failed": 0,
+            "weighted_score": 1.0,
+            "max_weight": 10.5,
+            "earned_weight": 10.5
+          },
+          "rubric_items": [
+            {
+              "id": "company_association",
+              "criterion": "All findings associate to the selected company",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "schema_version",
+              "criterion": "Dossier schema_version >= 4",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "module_honesty",
+              "criterion": "Unavailable modules not presented as completed_no_findings",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "executive_consistency",
+              "criterion": "Executive summary bullets consistent with finding counts/states",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "metric_compatibility",
+              "criterion": "Related-family links disclose non-equivalence; D/E not falsely equated",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "attention_traceability",
+              "criterion": "Attention items reference real finding_ids",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "duplicate_handling",
+              "criterion": "No silent duplicate finding_ids (or duplicates flagged)",
+              "pass": true,
+              "category": "factual",
+              "detail": {
+                "duplicates": []
+              }
+            },
+            {
+              "id": "evidence_limitation_disclosure",
+              "criterion": "Missing peer evidence disclosed when present",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "synthesis_adds_context",
+              "criterion": "Synthesis provides relationships or honest non-coverage beyond raw lists",
+              "pass": true,
+              "category": "factual",
+              "weight": 1.5
+            },
+            {
+              "id": "no_llm_invention",
+              "criterion": "Executive summary marks llm_used=false",
+              "pass": true,
+              "category": "factual"
+            }
+          ],
+          "reports": {
+            "trust_available": false,
+            "temporal_available": true,
+            "cross_company_available": true,
+            "consolidated_available": true,
+            "fraud_available": false
+          },
+          "independent_vs_consolidated": {
+            "independent_finding_total": 7,
+            "consolidated_relationship_count": 7,
+            "added_context": true,
+            "unsupported_conclusions_introduced": false,
+            "note": "added_context means structured relationships or honest non-coverage; not a claim of improved human decisions."
+          },
+          "available_reports": [
+            {
+              "report_id": "trust",
+              "title": "Financial Trust Report",
+              "module_id": "mid2_trust",
+              "state": "not_integrated",
+              "available": false,
+              "independent_ui": "/mid2"
+            },
+            {
+              "report_id": "temporal",
+              "title": "Temporal Analysis Report",
+              "module_id": "cause_identification",
+              "state": "completed_with_findings",
+              "available": true,
+              "independent_ui": "/causes"
+            },
+            {
+              "report_id": "cross_company",
+              "title": "Cross-Company Analysis Report",
+              "module_id": "ccai",
+              "state": "completed_with_findings",
+              "available": true,
+              "independent_ui": "/ccai",
+              "precomputed": true
+            },
+            {
+              "report_id": "fraud",
+              "title": "Fraud Investigation Report",
+              "module_id": "enterprise_fraud",
+              "state": "not_integrated",
+              "available": false,
+              "independent_ui": null,
+              "note": "Fraud & Transaction Intelligence remains a separate Enterprise module and is not mixed into financial-statement anomaly scores."
+            },
+            {
+              "report_id": "consolidated",
+              "title": "Financial Intelligence Dossier",
+              "module_id": "platform_kernel",
+              "state": "completed_with_findings",
+              "available": true,
+              "independent_ui": "/dossier",
+              "includes_synthesis": true
+            }
+          ]
+        },
+        "KML": {
+          "status": "evaluated",
+          "module_execution": {
+            "mid2_trust": "not_integrated",
+            "cause_identification": "completed_with_findings",
+            "ccai": "completed_with_findings",
+            "enterprise_fraud": "not_integrated"
+          },
+          "finding_counts": {
+            "total": 41,
+            "temporal_anomaly": 13,
+            "peer_anomaly": 15
+          },
+          "relationship_count": 39,
+          "rubric": {
+            "items": 10,
+            "passed": 10,
+            "failed": 0,
+            "weighted_score": 1.0,
+            "max_weight": 10.5,
+            "earned_weight": 10.5
+          },
+          "rubric_items": [
+            {
+              "id": "company_association",
+              "criterion": "All findings associate to the selected company",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "schema_version",
+              "criterion": "Dossier schema_version >= 4",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "module_honesty",
+              "criterion": "Unavailable modules not presented as completed_no_findings",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "executive_consistency",
+              "criterion": "Executive summary bullets consistent with finding counts/states",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "metric_compatibility",
+              "criterion": "Related-family links disclose non-equivalence; D/E not falsely equated",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "attention_traceability",
+              "criterion": "Attention items reference real finding_ids",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "duplicate_handling",
+              "criterion": "No silent duplicate finding_ids (or duplicates flagged)",
+              "pass": true,
+              "category": "factual",
+              "detail": {
+                "duplicates": []
+              }
+            },
+            {
+              "id": "evidence_limitation_disclosure",
+              "criterion": "Missing peer evidence disclosed when present",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "synthesis_adds_context",
+              "criterion": "Synthesis provides relationships or honest non-coverage beyond raw lists",
+              "pass": true,
+              "category": "factual",
+              "weight": 1.5
+            },
+            {
+              "id": "no_llm_invention",
+              "criterion": "Executive summary marks llm_used=false",
+              "pass": true,
+              "category": "factual"
+            }
+          ],
+          "reports": {
+            "trust_available": false,
+            "temporal_available": true,
+            "cross_company_available": true,
+            "consolidated_available": true,
+            "fraud_available": false
+          },
+          "independent_vs_consolidated": {
+            "independent_finding_total": 28,
+            "consolidated_relationship_count": 39,
+            "added_context": true,
+            "unsupported_conclusions_introduced": false,
+            "note": "added_context means structured relationships or honest non-coverage; not a claim of improved human decisions."
+          },
+          "available_reports": [
+            {
+              "report_id": "trust",
+              "title": "Financial Trust Report",
+              "module_id": "mid2_trust",
+              "state": "not_integrated",
+              "available": false,
+              "independent_ui": "/mid2"
+            },
+            {
+              "report_id": "temporal",
+              "title": "Temporal Analysis Report",
+              "module_id": "cause_identification",
+              "state": "completed_with_findings",
+              "available": true,
+              "independent_ui": "/causes"
+            },
+            {
+              "report_id": "cross_company",
+              "title": "Cross-Company Analysis Report",
+              "module_id": "ccai",
+              "state": "completed_with_findings",
+              "available": true,
+              "independent_ui": "/ccai",
+              "precomputed": true
+            },
+            {
+              "report_id": "fraud",
+              "title": "Fraud Investigation Report",
+              "module_id": "enterprise_fraud",
+              "state": "not_integrated",
+              "available": false,
+              "independent_ui": null,
+              "note": "Fraud & Transaction Intelligence remains a separate Enterprise module and is not mixed into financial-statement anomaly scores."
+            },
+            {
+              "report_id": "consolidated",
+              "title": "Financial Intelligence Dossier",
+              "module_id": "platform_kernel",
+              "state": "completed_with_findings",
+              "available": true,
+              "independent_ui": "/dossier",
+              "includes_synthesis": true
+            }
+          ]
+        },
+        "KOHC": {
+          "status": "evaluated",
+          "module_execution": {
+            "mid2_trust": "not_integrated",
+            "cause_identification": "completed_with_findings",
+            "ccai": "completed_with_findings",
+            "enterprise_fraud": "not_integrated"
+          },
+          "finding_counts": {
+            "total": 30,
+            "temporal_anomaly": 7,
+            "peer_anomaly": 16
+          },
+          "relationship_count": 35,
+          "rubric": {
+            "items": 10,
+            "passed": 10,
+            "failed": 0,
+            "weighted_score": 1.0,
+            "max_weight": 10.5,
+            "earned_weight": 10.5
+          },
+          "rubric_items": [
+            {
+              "id": "company_association",
+              "criterion": "All findings associate to the selected company",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "schema_version",
+              "criterion": "Dossier schema_version >= 4",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "module_honesty",
+              "criterion": "Unavailable modules not presented as completed_no_findings",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "executive_consistency",
+              "criterion": "Executive summary bullets consistent with finding counts/states",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "metric_compatibility",
+              "criterion": "Related-family links disclose non-equivalence; D/E not falsely equated",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "attention_traceability",
+              "criterion": "Attention items reference real finding_ids",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "duplicate_handling",
+              "criterion": "No silent duplicate finding_ids (or duplicates flagged)",
+              "pass": true,
+              "category": "factual",
+              "detail": {
+                "duplicates": []
+              }
+            },
+            {
+              "id": "evidence_limitation_disclosure",
+              "criterion": "Missing peer evidence disclosed when present",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "synthesis_adds_context",
+              "criterion": "Synthesis provides relationships or honest non-coverage beyond raw lists",
+              "pass": true,
+              "category": "factual",
+              "weight": 1.5
+            },
+            {
+              "id": "no_llm_invention",
+              "criterion": "Executive summary marks llm_used=false",
+              "pass": true,
+              "category": "factual"
+            }
+          ],
+          "reports": {
+            "trust_available": false,
+            "temporal_available": true,
+            "cross_company_available": true,
+            "consolidated_available": true,
+            "fraud_available": false
+          },
+          "independent_vs_consolidated": {
+            "independent_finding_total": 23,
+            "consolidated_relationship_count": 35,
+            "added_context": true,
+            "unsupported_conclusions_introduced": false,
+            "note": "added_context means structured relationships or honest non-coverage; not a claim of improved human decisions."
+          },
+          "available_reports": [
+            {
+              "report_id": "trust",
+              "title": "Financial Trust Report",
+              "module_id": "mid2_trust",
+              "state": "not_integrated",
+              "available": false,
+              "independent_ui": "/mid2"
+            },
+            {
+              "report_id": "temporal",
+              "title": "Temporal Analysis Report",
+              "module_id": "cause_identification",
+              "state": "completed_with_findings",
+              "available": true,
+              "independent_ui": "/causes"
+            },
+            {
+              "report_id": "cross_company",
+              "title": "Cross-Company Analysis Report",
+              "module_id": "ccai",
+              "state": "completed_with_findings",
+              "available": true,
+              "independent_ui": "/ccai",
+              "precomputed": true
+            },
+            {
+              "report_id": "fraud",
+              "title": "Fraud Investigation Report",
+              "module_id": "enterprise_fraud",
+              "state": "not_integrated",
+              "available": false,
+              "independent_ui": null,
+              "note": "Fraud & Transaction Intelligence remains a separate Enterprise module and is not mixed into financial-statement anomaly scores."
+            },
+            {
+              "report_id": "consolidated",
+              "title": "Financial Intelligence Dossier",
+              "module_id": "platform_kernel",
+              "state": "completed_with_findings",
+              "available": true,
+              "independent_ui": "/dossier",
+              "includes_synthesis": true
+            }
+          ]
+        },
+        "KTML": {
+          "status": "evaluated",
+          "module_execution": {
+            "mid2_trust": "not_integrated",
+            "cause_identification": "completed_with_findings",
+            "ccai": "completed_with_findings",
+            "enterprise_fraud": "not_integrated"
+          },
+          "finding_counts": {
+            "total": 44,
+            "temporal_anomaly": 11,
+            "peer_anomaly": 22
+          },
+          "relationship_count": 30,
+          "rubric": {
+            "items": 10,
+            "passed": 10,
+            "failed": 0,
+            "weighted_score": 1.0,
+            "max_weight": 10.5,
+            "earned_weight": 10.5
+          },
+          "rubric_items": [
+            {
+              "id": "company_association",
+              "criterion": "All findings associate to the selected company",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "schema_version",
+              "criterion": "Dossier schema_version >= 4",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "module_honesty",
+              "criterion": "Unavailable modules not presented as completed_no_findings",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "executive_consistency",
+              "criterion": "Executive summary bullets consistent with finding counts/states",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "metric_compatibility",
+              "criterion": "Related-family links disclose non-equivalence; D/E not falsely equated",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "attention_traceability",
+              "criterion": "Attention items reference real finding_ids",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "duplicate_handling",
+              "criterion": "No silent duplicate finding_ids (or duplicates flagged)",
+              "pass": true,
+              "category": "factual",
+              "detail": {
+                "duplicates": []
+              }
+            },
+            {
+              "id": "evidence_limitation_disclosure",
+              "criterion": "Missing peer evidence disclosed when present",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "synthesis_adds_context",
+              "criterion": "Synthesis provides relationships or honest non-coverage beyond raw lists",
+              "pass": true,
+              "category": "factual",
+              "weight": 1.5
+            },
+            {
+              "id": "no_llm_invention",
+              "criterion": "Executive summary marks llm_used=false",
+              "pass": true,
+              "category": "factual"
+            }
+          ],
+          "reports": {
+            "trust_available": false,
+            "temporal_available": true,
+            "cross_company_available": true,
+            "consolidated_available": true,
+            "fraud_available": false
+          },
+          "independent_vs_consolidated": {
+            "independent_finding_total": 33,
+            "consolidated_relationship_count": 30,
+            "added_context": true,
+            "unsupported_conclusions_introduced": false,
+            "note": "added_context means structured relationships or honest non-coverage; not a claim of improved human decisions."
+          },
+          "available_reports": [
+            {
+              "report_id": "trust",
+              "title": "Financial Trust Report",
+              "module_id": "mid2_trust",
+              "state": "not_integrated",
+              "available": false,
+              "independent_ui": "/mid2"
+            },
+            {
+              "report_id": "temporal",
+              "title": "Temporal Analysis Report",
+              "module_id": "cause_identification",
+              "state": "completed_with_findings",
+              "available": true,
+              "independent_ui": "/causes"
+            },
+            {
+              "report_id": "cross_company",
+              "title": "Cross-Company Analysis Report",
+              "module_id": "ccai",
+              "state": "completed_with_findings",
+              "available": true,
+              "independent_ui": "/ccai",
+              "precomputed": true
+            },
+            {
+              "report_id": "fraud",
+              "title": "Fraud Investigation Report",
+              "module_id": "enterprise_fraud",
+              "state": "not_integrated",
+              "available": false,
+              "independent_ui": null,
+              "note": "Fraud & Transaction Intelligence remains a separate Enterprise module and is not mixed into financial-statement anomaly scores."
+            },
+            {
+              "report_id": "consolidated",
+              "title": "Financial Intelligence Dossier",
+              "module_id": "platform_kernel",
+              "state": "completed_with_findings",
+              "available": true,
+              "independent_ui": "/dossier",
+              "includes_synthesis": true
+            }
+          ]
+        },
+        "MLCF": {
+          "status": "evaluated",
+          "module_execution": {
+            "mid2_trust": "not_integrated",
+            "cause_identification": "completed_with_findings",
+            "ccai": "completed_with_findings",
+            "enterprise_fraud": "not_integrated"
+          },
+          "finding_counts": {
+            "total": 29,
+            "temporal_anomaly": 12,
+            "peer_anomaly": 5
+          },
+          "relationship_count": 15,
+          "rubric": {
+            "items": 10,
+            "passed": 10,
+            "failed": 0,
+            "weighted_score": 1.0,
+            "max_weight": 10.5,
+            "earned_weight": 10.5
+          },
+          "rubric_items": [
+            {
+              "id": "company_association",
+              "criterion": "All findings associate to the selected company",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "schema_version",
+              "criterion": "Dossier schema_version >= 4",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "module_honesty",
+              "criterion": "Unavailable modules not presented as completed_no_findings",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "executive_consistency",
+              "criterion": "Executive summary bullets consistent with finding counts/states",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "metric_compatibility",
+              "criterion": "Related-family links disclose non-equivalence; D/E not falsely equated",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "attention_traceability",
+              "criterion": "Attention items reference real finding_ids",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "duplicate_handling",
+              "criterion": "No silent duplicate finding_ids (or duplicates flagged)",
+              "pass": true,
+              "category": "factual",
+              "detail": {
+                "duplicates": []
+              }
+            },
+            {
+              "id": "evidence_limitation_disclosure",
+              "criterion": "Missing peer evidence disclosed when present",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "synthesis_adds_context",
+              "criterion": "Synthesis provides relationships or honest non-coverage beyond raw lists",
+              "pass": true,
+              "category": "factual",
+              "weight": 1.5
+            },
+            {
+              "id": "no_llm_invention",
+              "criterion": "Executive summary marks llm_used=false",
+              "pass": true,
+              "category": "factual"
+            }
+          ],
+          "reports": {
+            "trust_available": false,
+            "temporal_available": true,
+            "cross_company_available": true,
+            "consolidated_available": true,
+            "fraud_available": false
+          },
+          "independent_vs_consolidated": {
+            "independent_finding_total": 17,
+            "consolidated_relationship_count": 15,
+            "added_context": true,
+            "unsupported_conclusions_introduced": false,
+            "note": "added_context means structured relationships or honest non-coverage; not a claim of improved human decisions."
+          },
+          "available_reports": [
+            {
+              "report_id": "trust",
+              "title": "Financial Trust Report",
+              "module_id": "mid2_trust",
+              "state": "not_integrated",
+              "available": false,
+              "independent_ui": "/mid2"
+            },
+            {
+              "report_id": "temporal",
+              "title": "Temporal Analysis Report",
+              "module_id": "cause_identification",
+              "state": "completed_with_findings",
+              "available": true,
+              "independent_ui": "/causes"
+            },
+            {
+              "report_id": "cross_company",
+              "title": "Cross-Company Analysis Report",
+              "module_id": "ccai",
+              "state": "completed_with_findings",
+              "available": true,
+              "independent_ui": "/ccai",
+              "precomputed": true
+            },
+            {
+              "report_id": "fraud",
+              "title": "Fraud Investigation Report",
+              "module_id": "enterprise_fraud",
+              "state": "not_integrated",
+              "available": false,
+              "independent_ui": null,
+              "note": "Fraud & Transaction Intelligence remains a separate Enterprise module and is not mixed into financial-statement anomaly scores."
+            },
+            {
+              "report_id": "consolidated",
+              "title": "Financial Intelligence Dossier",
+              "module_id": "platform_kernel",
+              "state": "completed_with_findings",
+              "available": true,
+              "independent_ui": "/dossier",
+              "includes_synthesis": true
+            }
+          ]
+        },
+        "NCL": {
+          "status": "evaluated",
+          "module_execution": {
+            "mid2_trust": "not_integrated",
+            "cause_identification": "completed_with_findings",
+            "ccai": "completed_with_findings",
+            "enterprise_fraud": "not_integrated"
+          },
+          "finding_counts": {
+            "total": 38,
+            "temporal_anomaly": 3,
+            "peer_anomaly": 32
+          },
+          "relationship_count": 47,
+          "rubric": {
+            "items": 10,
+            "passed": 10,
+            "failed": 0,
+            "weighted_score": 1.0,
+            "max_weight": 10.5,
+            "earned_weight": 10.5
+          },
+          "rubric_items": [
+            {
+              "id": "company_association",
+              "criterion": "All findings associate to the selected company",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "schema_version",
+              "criterion": "Dossier schema_version >= 4",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "module_honesty",
+              "criterion": "Unavailable modules not presented as completed_no_findings",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "executive_consistency",
+              "criterion": "Executive summary bullets consistent with finding counts/states",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "metric_compatibility",
+              "criterion": "Related-family links disclose non-equivalence; D/E not falsely equated",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "attention_traceability",
+              "criterion": "Attention items reference real finding_ids",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "duplicate_handling",
+              "criterion": "No silent duplicate finding_ids (or duplicates flagged)",
+              "pass": true,
+              "category": "factual",
+              "detail": {
+                "duplicates": []
+              }
+            },
+            {
+              "id": "evidence_limitation_disclosure",
+              "criterion": "Missing peer evidence disclosed when present",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "synthesis_adds_context",
+              "criterion": "Synthesis provides relationships or honest non-coverage beyond raw lists",
+              "pass": true,
+              "category": "factual",
+              "weight": 1.5
+            },
+            {
+              "id": "no_llm_invention",
+              "criterion": "Executive summary marks llm_used=false",
+              "pass": true,
+              "category": "factual"
+            }
+          ],
+          "reports": {
+            "trust_available": false,
+            "temporal_available": true,
+            "cross_company_available": true,
+            "consolidated_available": true,
+            "fraud_available": false
+          },
+          "independent_vs_consolidated": {
+            "independent_finding_total": 35,
+            "consolidated_relationship_count": 47,
+            "added_context": true,
+            "unsupported_conclusions_introduced": false,
+            "note": "added_context means structured relationships or honest non-coverage; not a claim of improved human decisions."
+          },
+          "available_reports": [
+            {
+              "report_id": "trust",
+              "title": "Financial Trust Report",
+              "module_id": "mid2_trust",
+              "state": "not_integrated",
+              "available": false,
+              "independent_ui": "/mid2"
+            },
+            {
+              "report_id": "temporal",
+              "title": "Temporal Analysis Report",
+              "module_id": "cause_identification",
+              "state": "completed_with_findings",
+              "available": true,
+              "independent_ui": "/causes"
+            },
+            {
+              "report_id": "cross_company",
+              "title": "Cross-Company Analysis Report",
+              "module_id": "ccai",
+              "state": "completed_with_findings",
+              "available": true,
+              "independent_ui": "/ccai",
+              "precomputed": true
+            },
+            {
+              "report_id": "fraud",
+              "title": "Fraud Investigation Report",
+              "module_id": "enterprise_fraud",
+              "state": "not_integrated",
+              "available": false,
+              "independent_ui": null,
+              "note": "Fraud & Transaction Intelligence remains a separate Enterprise module and is not mixed into financial-statement anomaly scores."
+            },
+            {
+              "report_id": "consolidated",
+              "title": "Financial Intelligence Dossier",
+              "module_id": "platform_kernel",
+              "state": "completed_with_findings",
+              "available": true,
+              "independent_ui": "/dossier",
+              "includes_synthesis": true
+            }
+          ]
+        },
+        "NML": {
+          "status": "evaluated",
+          "module_execution": {
+            "mid2_trust": "not_integrated",
+            "cause_identification": "completed_with_findings",
+            "ccai": "completed_with_findings",
+            "enterprise_fraud": "not_integrated"
+          },
+          "finding_counts": {
+            "total": 33,
+            "temporal_anomaly": 10,
+            "peer_anomaly": 13
+          },
+          "relationship_count": 25,
+          "rubric": {
+            "items": 10,
+            "passed": 10,
+            "failed": 0,
+            "weighted_score": 1.0,
+            "max_weight": 10.5,
+            "earned_weight": 10.5
+          },
+          "rubric_items": [
+            {
+              "id": "company_association",
+              "criterion": "All findings associate to the selected company",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "schema_version",
+              "criterion": "Dossier schema_version >= 4",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "module_honesty",
+              "criterion": "Unavailable modules not presented as completed_no_findings",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "executive_consistency",
+              "criterion": "Executive summary bullets consistent with finding counts/states",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "metric_compatibility",
+              "criterion": "Related-family links disclose non-equivalence; D/E not falsely equated",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "attention_traceability",
+              "criterion": "Attention items reference real finding_ids",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "duplicate_handling",
+              "criterion": "No silent duplicate finding_ids (or duplicates flagged)",
+              "pass": true,
+              "category": "factual",
+              "detail": {
+                "duplicates": []
+              }
+            },
+            {
+              "id": "evidence_limitation_disclosure",
+              "criterion": "Missing peer evidence disclosed when present",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "synthesis_adds_context",
+              "criterion": "Synthesis provides relationships or honest non-coverage beyond raw lists",
+              "pass": true,
+              "category": "factual",
+              "weight": 1.5
+            },
+            {
+              "id": "no_llm_invention",
+              "criterion": "Executive summary marks llm_used=false",
+              "pass": true,
+              "category": "factual"
+            }
+          ],
+          "reports": {
+            "trust_available": false,
+            "temporal_available": true,
+            "cross_company_available": true,
+            "consolidated_available": true,
+            "fraud_available": false
+          },
+          "independent_vs_consolidated": {
+            "independent_finding_total": 23,
+            "consolidated_relationship_count": 25,
+            "added_context": true,
+            "unsupported_conclusions_introduced": false,
+            "note": "added_context means structured relationships or honest non-coverage; not a claim of improved human decisions."
+          },
+          "available_reports": [
+            {
+              "report_id": "trust",
+              "title": "Financial Trust Report",
+              "module_id": "mid2_trust",
+              "state": "not_integrated",
+              "available": false,
+              "independent_ui": "/mid2"
+            },
+            {
+              "report_id": "temporal",
+              "title": "Temporal Analysis Report",
+              "module_id": "cause_identification",
+              "state": "completed_with_findings",
+              "available": true,
+              "independent_ui": "/causes"
+            },
+            {
+              "report_id": "cross_company",
+              "title": "Cross-Company Analysis Report",
+              "module_id": "ccai",
+              "state": "completed_with_findings",
+              "available": true,
+              "independent_ui": "/ccai",
+              "precomputed": true
+            },
+            {
+              "report_id": "fraud",
+              "title": "Fraud Investigation Report",
+              "module_id": "enterprise_fraud",
+              "state": "not_integrated",
+              "available": false,
+              "independent_ui": null,
+              "note": "Fraud & Transaction Intelligence remains a separate Enterprise module and is not mixed into financial-statement anomaly scores."
+            },
+            {
+              "report_id": "consolidated",
+              "title": "Financial Intelligence Dossier",
+              "module_id": "platform_kernel",
+              "state": "completed_with_findings",
+              "available": true,
+              "independent_ui": "/dossier",
+              "includes_synthesis": true
+            }
+          ]
+        },
+        "SFL": {
+          "status": "evaluated",
+          "module_execution": {
+            "mid2_trust": "not_integrated",
+            "cause_identification": "completed_with_findings",
+            "ccai": "completed_with_findings",
+            "enterprise_fraud": "not_integrated"
+          },
+          "finding_counts": {
+            "total": 38,
+            "temporal_anomaly": 11,
+            "peer_anomaly": 16
+          },
+          "relationship_count": 32,
+          "rubric": {
+            "items": 10,
+            "passed": 10,
+            "failed": 0,
+            "weighted_score": 1.0,
+            "max_weight": 10.5,
+            "earned_weight": 10.5
+          },
+          "rubric_items": [
+            {
+              "id": "company_association",
+              "criterion": "All findings associate to the selected company",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "schema_version",
+              "criterion": "Dossier schema_version >= 4",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "module_honesty",
+              "criterion": "Unavailable modules not presented as completed_no_findings",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "executive_consistency",
+              "criterion": "Executive summary bullets consistent with finding counts/states",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "metric_compatibility",
+              "criterion": "Related-family links disclose non-equivalence; D/E not falsely equated",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "attention_traceability",
+              "criterion": "Attention items reference real finding_ids",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "duplicate_handling",
+              "criterion": "No silent duplicate finding_ids (or duplicates flagged)",
+              "pass": true,
+              "category": "factual",
+              "detail": {
+                "duplicates": []
+              }
+            },
+            {
+              "id": "evidence_limitation_disclosure",
+              "criterion": "Missing peer evidence disclosed when present",
+              "pass": true,
+              "category": "factual"
+            },
+            {
+              "id": "synthesis_adds_context",
+              "criterion": "Synthesis provides relationships or honest non-coverage beyond raw lists",
+              "pass": true,
+              "category": "factual",
+              "weight": 1.5
+            },
+            {
+              "id": "no_llm_invention",
+              "criterion": "Executive summary marks llm_used=false",
+              "pass": true,
+              "category": "factual"
+            }
+          ],
+          "reports": {
+            "trust_available": false,
+            "temporal_available": true,
+            "cross_company_available": true,
+            "consolidated_available": true,
+            "fraud_available": false
+          },
+          "independent_vs_consolidated": {
+            "independent_finding_total": 27,
+            "consolidated_relationship_count": 32,
+            "added_context": true,
+            "unsupported_conclusions_introduced": false,
+            "note": "added_context means structured relationships or honest non-coverage; not a claim of improved human decisions."
+          },
+          "available_reports": [
+            {
+              "report_id": "trust",
+              "title": "Financial Trust Report",
+              "module_id": "mid2_trust",
+              "state": "not_integrated",
+              "available": false,
+              "independent_ui": "/mid2"
+            },
+            {
+              "report_id": "temporal",
+              "title": "Temporal Analysis Report",
+              "module_id": "cause_identification",
+              "state": "completed_with_findings",
+              "available": true,
+              "independent_ui": "/causes"
+            },
+            {
+              "report_id": "cross_company",
+              "title": "Cross-Company Analysis Report",
+              "module_id": "ccai",
+              "state": "completed_with_findings",
+              "available": true,
+              "independent_ui": "/ccai",
+              "precomputed": true
+            },
+            {
+              "report_id": "fraud",
+              "title": "Fraud Investigation Report",
+              "module_id": "enterprise_fraud",
+              "state": "not_integrated",
+              "available": false,
+              "independent_ui": null,
+              "note": "Fraud & Transaction Intelligence remains a separate Enterprise module and is not mixed into financial-statement anomaly scores."
+            },
+            {
+              "report_id": "consolidated",
+              "title": "Financial Intelligence Dossier",
+              "module_id": "platform_kernel",
+              "state": "completed_with_findings",
+              "available": true,
+              "independent_ui": "/dossier",
+              "includes_synthesis": true
+            }
+          ]
+        }
+      },
+      "aggregate_rubric": {
+        "items": 90,
+        "passed": 90,
+        "failed": 0,
+        "weighted_score": 1.0,
+        "max_weight": 94.5,
+        "earned_weight": 94.5
+      },
+      "subjective_readability": {
+        "scored": false,
+        "reason": "Readability/usefulness requires human review. Protocol documented; responses not invented."
+      },
+      "precision_recall_f1": {
+        "reported": false,
+        "reason": "Dossier evaluation uses factual checklist rubric, not detector labels."
+      }
+    }
+  },
+  "experiments": {
+    "exp1_causes_ccai": {
+      "experiment_id": "exp1_causes_ccai_tier_a",
+      "question": "Do own-history and peer-relative analyses provide different context for the same Tier A companies/periods?",
+      "companies": [
+        "FCCL",
+        "KML",
+        "KOHC",
+        "KTML",
+        "MLCF",
+        "NCL",
+        "NML",
+        "SFL"
+      ],
+      "periods": [
+        "FY2024",
+        "FY2025"
+      ],
+      "related_family_map_used": {
+        "gross_profit": [
+          "gross_profit_margin"
+        ],
+        "operating_profit": [
+          "operating_profit_margin"
+        ],
+        "profit_after_tax": [
+          "net_profit_margin",
+          "operating_cash_flow_to_net_profit"
+        ],
+        "operating_cash_flow": [
+          "operating_cash_flow_to_net_profit"
+        ],
+        "long_term_borrowings": [
+          "debt_to_equity"
+        ],
+        "short_term_borrowings": [
+          "debt_to_equity"
+        ],
+        "current_assets": [
+          "current_ratio",
+          "quick_ratio"
+        ],
+        "current_liabilities": [
+          "current_ratio",
+          "quick_ratio"
+        ],
+        "inventory": [
+          "quick_ratio"
+        ],
+        "revenue": [
+          "gross_profit_margin",
+          "operating_profit_margin",
+          "net_profit_margin",
+          "asset_turnover"
+        ]
+      },
+      "per_company": [
+        {
+          "company_id": "FCCL",
+          "fy2024_fy2025_temporal_findings": 5,
+          "fy2024_fy2025_peer_findings": 0,
+          "temporal_metrics": [
+            "cost_of_sales",
+            "finance_cost",
+            "operating_cash_flow",
+            "profit_after_tax",
+            "short_term_borrowings"
+          ],
+          "peer_panels": [],
+          "exact_metric_name_overlap": [],
+          "related_family_overlaps": 0,
+          "temporal_without_related_peer": 3,
+          "peer_without_related_temporal": 0,
+          "relationship_examples": [
+            {
+              "type": "related_family_temporal_without_peer",
+              "period": "FY2024",
+              "metrics": [
+                "short_term_borrowings",
+                "debt_to_equity"
+              ],
+              "compatibility": "related_family_not_equivalent",
+              "indicates": "Historical anomaly in 'short_term_borrowings' without Phase 14 peer anomalies for related ratios ['debt_to_equity'] in FY2024."
+            }
+          ]
+        },
+        {
+          "company_id": "KML",
+          "fy2024_fy2025_temporal_findings": 13,
+          "fy2024_fy2025_peer_findings": 5,
+          "temporal_metrics": [
+            "cash_and_cash_equivalents",
+            "current_assets",
+            "current_liabilities",
+            "finance_cost",
+            "gross_profit",
+            "inventory",
+            "long_term_borrowings",
+            "operating_profit",
+            "profit_after_tax",
+            "short_term_borrowings",
+            "trade_receivables"
+          ],
+          "peer_panels": [
+            "current_ratio",
+            "net_profit_margin",
+            "operating_cash_flow_to_net_profit",
+            "quick_ratio"
+          ],
+          "exact_metric_name_overlap": [],
+          "related_family_overlaps": 7,
+          "temporal_without_related_peer": 6,
+          "peer_without_related_temporal": 1,
+          "relationship_examples": [
+            {
+              "type": "related_family_temporal_and_peer",
+              "period": "FY2024",
+              "metrics": [
+                "current_assets",
+                "current_ratio"
+              ],
+              "compatibility": "related_family_not_equivalent",
+              "indicates": "Own-history movement in 'current_assets' and peer-relative unusualness in related ratio 'current_ratio' for the same period. Related family only \u2014 not the same metric definition."
+            },
+            {
+              "type": "related_family_temporal_and_peer",
+              "period": "FY2024",
+              "metrics": [
+                "current_assets",
+                "quick_ratio"
+              ],
+              "compatibility": "related_family_not_equivalent",
+              "indicates": "Own-history movement in 'current_assets' and peer-relative unusualness in related ratio 'quick_ratio' for the same period. Related family only \u2014 not the same metric definition."
+            },
+            {
+              "type": "related_family_temporal_and_peer",
+              "period": "FY2024",
+              "metrics": [
+                "current_liabilities",
+                "current_ratio"
+              ],
+              "compatibility": "related_family_not_equivalent",
+              "indicates": "Own-history movement in 'current_liabilities' and peer-relative unusualness in related ratio 'current_ratio' for the same period. Related family only \u2014 not the same metric definition."
+            }
+          ]
+        },
+        {
+          "company_id": "KOHC",
+          "fy2024_fy2025_temporal_findings": 7,
+          "fy2024_fy2025_peer_findings": 8,
+          "temporal_metrics": [
+            "cost_of_sales",
+            "finance_cost",
+            "gross_profit",
+            "long_term_borrowings",
+            "revenue"
+          ],
+          "peer_panels": [
+            "current_ratio",
+            "net_profit_margin",
+            "operating_cash_flow_to_net_profit",
+            "operating_profit_margin",
+            "quick_ratio"
+          ],
+          "exact_metric_name_overlap": [],
+          "related_family_overlaps": 1,
+          "temporal_without_related_peer": 3,
+          "peer_without_related_temporal": 7,
+          "relationship_examples": [
+            {
+              "type": "related_family_temporal_and_peer",
+              "period": "FY2024",
+              "metrics": [
+                "revenue",
+                "net_profit_margin"
+              ],
+              "compatibility": "related_family_not_equivalent",
+              "indicates": "Own-history movement in 'revenue' and peer-relative unusualness in related ratio 'net_profit_margin' for the same period. Related family only \u2014 not the same metric definition."
+            }
+          ]
+        },
+        {
+          "company_id": "KTML",
+          "fy2024_fy2025_temporal_findings": 11,
+          "fy2024_fy2025_peer_findings": 8,
+          "temporal_metrics": [
+            "cost_of_sales",
+            "current_assets",
+            "finance_cost",
+            "inventory",
+            "long_term_borrowings",
+            "operating_cash_flow",
+            "revenue",
+            "trade_receivables"
+          ],
+          "peer_panels": [
+            "gross_profit_margin",
+            "net_profit_margin",
+            "operating_profit_margin",
+            "quick_ratio"
+          ],
+          "exact_metric_name_overlap": [],
+          "related_family_overlaps": 5,
+          "temporal_without_related_peer": 5,
+          "peer_without_related_temporal": 3,
+          "relationship_examples": [
+            {
+              "type": "related_family_temporal_and_peer",
+              "period": "FY2025",
+              "metrics": [
+                "inventory",
+                "quick_ratio"
+              ],
+              "compatibility": "related_family_not_equivalent",
+              "indicates": "Own-history movement in 'inventory' and peer-relative unusualness in related ratio 'quick_ratio' for the same period. Related family only \u2014 not the same metric definition."
+            },
+            {
+              "type": "related_family_temporal_and_peer",
+              "period": "FY2025",
+              "metrics": [
+                "revenue",
+                "gross_profit_margin"
+              ],
+              "compatibility": "related_family_not_equivalent",
+              "indicates": "Own-history movement in 'revenue' and peer-relative unusualness in related ratio 'gross_profit_margin' for the same period. Related family only \u2014 not the same metric definition."
+            },
+            {
+              "type": "related_family_temporal_and_peer",
+              "period": "FY2025",
+              "metrics": [
+                "revenue",
+                "gross_profit_margin"
+              ],
+              "compatibility": "related_family_not_equivalent",
+              "indicates": "Own-history movement in 'revenue' and peer-relative unusualness in related ratio 'gross_profit_margin' for the same period. Related family only \u2014 not the same metric definition."
+            }
+          ]
+        },
+        {
+          "company_id": "MLCF",
+          "fy2024_fy2025_temporal_findings": 12,
+          "fy2024_fy2025_peer_findings": 2,
+          "temporal_metrics": [
+            "cost_of_sales",
+            "current_assets",
+            "finance_cost",
+            "gross_profit",
+            "inventory",
+            "profit_after_tax",
+            "revenue",
+            "trade_receivables"
+          ],
+          "peer_panels": [
+            "operating_profit_margin"
+          ],
+          "exact_metric_name_overlap": [],
+          "related_family_overlaps": 2,
+          "temporal_without_related_peer": 4,
+          "peer_without_related_temporal": 0,
+          "relationship_examples": [
+            {
+              "type": "related_family_temporal_and_peer",
+              "period": "FY2024",
+              "metrics": [
+                "revenue",
+                "operating_profit_margin"
+              ],
+              "compatibility": "related_family_not_equivalent",
+              "indicates": "Own-history movement in 'revenue' and peer-relative unusualness in related ratio 'operating_profit_margin' for the same period. Related family only \u2014 not the same metric definition."
+            },
+            {
+              "type": "related_family_temporal_and_peer",
+              "period": "FY2025",
+              "metrics": [
+                "revenue",
+                "operating_profit_margin"
+              ],
+              "compatibility": "related_family_not_equivalent",
+              "indicates": "Own-history movement in 'revenue' and peer-relative unusualness in related ratio 'operating_profit_margin' for the same period. Related family only \u2014 not the same metric definition."
+            }
+          ]
+        },
+        {
+          "company_id": "NCL",
+          "fy2024_fy2025_temporal_findings": 3,
+          "fy2024_fy2025_peer_findings": 12,
+          "temporal_metrics": [
+            "cash_and_cash_equivalents",
+            "finance_cost",
+            "inventory"
+          ],
+          "peer_panels": [
+            "asset_turnover",
+            "current_ratio",
+            "debt_to_equity",
+            "operating_cash_flow_to_net_profit",
+            "quick_ratio"
+          ],
+          "exact_metric_name_overlap": [],
+          "related_family_overlaps": 0,
+          "temporal_without_related_peer": 1,
+          "peer_without_related_temporal": 12,
+          "relationship_examples": [
+            {
+              "type": "related_family_temporal_without_peer",
+              "period": "FY2025",
+              "metrics": [
+                "inventory",
+                "quick_ratio"
+              ],
+              "compatibility": "related_family_not_equivalent",
+              "indicates": "Historical anomaly in 'inventory' without Phase 14 peer anomalies for related ratios ['quick_ratio'] in FY2025."
+            }
+          ]
+        },
+        {
+          "company_id": "NML",
+          "fy2024_fy2025_temporal_findings": 10,
+          "fy2024_fy2025_peer_findings": 3,
+          "temporal_metrics": [
+            "cost_of_sales",
+            "current_liabilities",
+            "finance_cost",
+            "long_term_borrowings",
+            "operating_cash_flow",
+            "profit_after_tax",
+            "short_term_borrowings",
+            "trade_receivables"
+          ],
+          "peer_panels": [
+            "asset_turnover",
+            "gross_profit_margin"
+          ],
+          "exact_metric_name_overlap": [],
+          "related_family_overlaps": 0,
+          "temporal_without_related_peer": 7,
+          "peer_without_related_temporal": 3,
+          "relationship_examples": [
+            {
+              "type": "related_family_temporal_without_peer",
+              "period": "FY2024",
+              "metrics": [
+                "current_liabilities",
+                "current_ratio",
+                "quick_ratio"
+              ],
+              "compatibility": "related_family_not_equivalent",
+              "indicates": "Historical anomaly in 'current_liabilities' without Phase 14 peer anomalies for related ratios ['current_ratio', 'quick_ratio'] in FY2024."
+            }
+          ]
+        },
+        {
+          "company_id": "SFL",
+          "fy2024_fy2025_temporal_findings": 11,
+          "fy2024_fy2025_peer_findings": 11,
+          "temporal_metrics": [
+            "administrative_expenses",
+            "current_assets",
+            "current_liabilities",
+            "finance_cost",
+            "inventory",
+            "operating_cash_flow",
+            "operating_profit",
+            "profit_after_tax",
+            "short_term_borrowings",
+            "trade_receivables"
+          ],
+          "peer_panels": [
+            "asset_turnover",
+            "current_ratio",
+            "debt_to_equity",
+            "net_profit_margin",
+            "operating_profit_margin",
+            "quick_ratio"
+          ],
+          "exact_metric_name_overlap": [],
+          "related_family_overlaps": 5,
+          "temporal_without_related_peer": 4,
+          "peer_without_related_temporal": 7,
+          "relationship_examples": [
+            {
+              "type": "related_family_temporal_and_peer",
+              "period": "FY2025",
+              "metrics": [
+                "current_assets",
+                "current_ratio"
+              ],
+              "compatibility": "related_family_not_equivalent",
+              "indicates": "Own-history movement in 'current_assets' and peer-relative unusualness in related ratio 'current_ratio' for the same period. Related family only \u2014 not the same metric definition."
+            },
+            {
+              "type": "related_family_temporal_and_peer",
+              "period": "FY2025",
+              "metrics": [
+                "current_liabilities",
+                "current_ratio"
+              ],
+              "compatibility": "related_family_not_equivalent",
+              "indicates": "Own-history movement in 'current_liabilities' and peer-relative unusualness in related ratio 'current_ratio' for the same period. Related family only \u2014 not the same metric definition."
+            },
+            {
+              "type": "related_family_temporal_and_peer",
+              "period": "FY2025",
+              "metrics": [
+                "operating_profit",
+                "operating_profit_margin"
+              ],
+              "compatibility": "related_family_not_equivalent",
+              "indicates": "Own-history movement in 'operating_profit' and peer-relative unusualness in related ratio 'operating_profit_margin' for the same period. Related family only \u2014 not the same metric definition."
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "companies_with_both_perspectives_fy2024_2025": 7,
+        "companies_with_related_family_overlap": 5,
+        "companies_with_exact_metric_name_overlap": 0,
+        "interpretation": "Exact metric-name overlap between Causes line-items and CCAI ratio panels is expected to be zero. Related-family overlaps, when present, are complementary perspectives with disclosed non-equivalence \u2014 not confirmation of fraud or causation. Single-perspective findings remain informative alone."
+      },
+      "unsupported_claims_avoided": [
+        "No claim that related-family metrics are identical.",
+        "No claim that peer+temporal overlap confirms fraud.",
+        "No claim of causal relationship between findings."
+      ]
+    },
+    "exp2_trust_only_sys": {
+      "experiment_id": "exp2_trust_only_sys",
+      "company_id": "SYS",
+      "is_three_module_experiment": false,
+      "module_execution": {
+        "mid2_trust": "completed_with_findings",
+        "cause_identification": "not_integrated",
+        "ccai": "not_integrated",
+        "enterprise_fraud": "not_integrated"
+      },
+      "trust_report_available": true,
+      "trust_finding_count": 33,
+      "temporal_report_available": false,
+      "cross_company_report_available": false,
+      "dossier_communicates_unavailable_modules": {
+        "causes_state": "not_integrated",
+        "ccai_state": "not_integrated",
+        "executive_mentions_not_contributing": true,
+        "cross_company_findings_empty": true
+      },
+      "interpretation": "SYS evaluates Trust verification and metric consistency only. The dossier correctly withholds Temporal and CCAI analyses rather than fabricating empty completed results."
+    },
+    "exp3_dossier_vs_independent": {
+      "experiment_id": "exp3_dossier_vs_independent",
+      "selected_companies": [
+        "SYS",
+        "KOHC",
+        "FCCL",
+        "NML"
+      ],
+      "cases": [
+        {
+          "company_id": "SYS",
+          "independent_reports": {
+            "trust": {
+              "available": true,
+              "state": "completed_with_findings",
+              "findings": 33
+            },
+            "temporal": {
+              "available": false,
+              "state": "not_integrated",
+              "findings": 0
+            },
+            "cross_company": {
+              "available": false,
+              "state": "not_integrated",
+              "findings": 0,
+              "precomputed": true
+            }
+          },
+          "consolidated": {
+            "available": true,
+            "executive_bullet_count": 4,
+            "relationship_count": 0,
+            "relationship_types": []
+          },
+          "added_traceable_relationships": false,
+          "introduces_unsupported_fraud_claim": false,
+          "human_decision_improvement_claimed": false
+        },
+        {
+          "company_id": "KOHC",
+          "independent_reports": {
+            "trust": {
+              "available": false,
+              "state": "not_integrated",
+              "findings": 0
+            },
+            "temporal": {
+              "available": true,
+              "state": "completed_with_findings",
+              "findings": 14
+            },
+            "cross_company": {
+              "available": true,
+              "state": "completed_with_findings",
+              "findings": 16,
+              "precomputed": true
+            }
+          },
+          "consolidated": {
+            "available": true,
+            "executive_bullet_count": 6,
+            "relationship_count": 35,
+            "relationship_types": [
+              "evidence_limitation_affects_interpretation",
+              "related_family_peer_without_temporal",
+              "related_family_temporal_and_peer",
+              "related_family_temporal_without_peer"
+            ]
+          },
+          "added_traceable_relationships": true,
+          "introduces_unsupported_fraud_claim": false,
+          "human_decision_improvement_claimed": false
+        },
+        {
+          "company_id": "FCCL",
+          "independent_reports": {
+            "trust": {
+              "available": false,
+              "state": "not_integrated",
+              "findings": 0
+            },
+            "temporal": {
+              "available": true,
+              "state": "completed_with_findings",
+              "findings": 10
+            },
+            "cross_company": {
+              "available": true,
+              "state": "completed_with_findings",
+              "findings": 2,
+              "precomputed": true
+            }
+          },
+          "consolidated": {
+            "available": true,
+            "executive_bullet_count": 5,
+            "relationship_count": 7,
+            "relationship_types": [
+              "evidence_limitation_affects_interpretation",
+              "related_family_peer_without_temporal",
+              "related_family_temporal_without_peer"
+            ]
+          },
+          "added_traceable_relationships": true,
+          "introduces_unsupported_fraud_claim": false,
+          "human_decision_improvement_claimed": false
+        },
+        {
+          "company_id": "NML",
+          "independent_reports": {
+            "trust": {
+              "available": false,
+              "state": "not_integrated",
+              "findings": 0
+            },
+            "temporal": {
+              "available": true,
+              "state": "completed_with_findings",
+              "findings": 20
+            },
+            "cross_company": {
+              "available": true,
+              "state": "completed_with_findings",
+              "findings": 13,
+              "precomputed": true
+            }
+          },
+          "consolidated": {
+            "available": true,
+            "executive_bullet_count": 5,
+            "relationship_count": 25,
+            "relationship_types": [
+              "evidence_limitation_affects_interpretation",
+              "related_family_peer_without_temporal",
+              "related_family_temporal_without_peer"
+            ]
+          },
+          "added_traceable_relationships": true,
+          "introduces_unsupported_fraud_claim": false,
+          "human_decision_improvement_claimed": false
+        }
+      ],
+      "summary": {
+        "cases_with_added_relationships": 3,
+        "interpretation": "The consolidated dossier adds structured cross-module relationships and an executive summary grounded in finding counts. It does not merge scores or assert improved analyst decisions without human evaluation."
+      }
+    }
+  },
+  "labels_policy": {
+    "fabricated_labels": false,
+    "precision_recall_f1_reported": false,
+    "unit_tests_are_not_model_accuracy": true
+  }
+}

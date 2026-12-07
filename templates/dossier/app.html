@@ -12,12 +12,12 @@
 <body class="dossier-body">
   <header class="dossier-header">
     <div>
-      <p class="dossier-eyebrow">Milestone 1 · Intelligence Kernel</p>
+      <p class="dossier-eyebrow">Milestone 6 · End-to-end validated Financial Intelligence Dossier</p>
       <h1>Financial Intelligence Dossier</h1>
       <p class="dossier-lead">
-        Company-level view assembled from standardised findings. This milestone includes
-        Mid-2 SYS Report Trust analysis only. Temporal, Cross-Company, and Fraud modules
-        are marked not integrated — no fabricated results.
+        Synthesises Report Trust, Temporal (Causes), and Cross-Company (CCAI) perspectives
+        when available — without merging incompatible scores or inventing evidence.
+        Statistical anomalies and suggested explanations are investigative signals, not fraud proof.
       </p>
     </div>
     <nav class="site-nav" aria-label="Project workspaces">
@@ -33,13 +33,52 @@
   </header>
 
   <main class="dossier-main">
-    <section class="dossier-panel" id="dossier-status">
-      <p>Loading SYS Trust dossier…</p>
+    <section class="dossier-panel" id="dossier-picker">
+      <div class="dossier-controls">
+        <div>
+          <label for="dossier-company">Company</label>
+          <select id="dossier-company" aria-label="Select dossier company">
+            <option value="SYS">SYS — Systems Limited (Trust)</option>
+          </select>
+        </div>
+        <div>
+          <label for="dossier-period">Reporting period filter</label>
+          <select id="dossier-period" aria-label="Filter by reporting period">
+            <option value="ALL">All periods in dossier</option>
+          </select>
+        </div>
+        <div>
+          <label for="dossier-report">Report view</label>
+          <select id="dossier-report" aria-label="Select report view">
+            <option value="consolidated">Consolidated dossier</option>
+            <option value="trust">Financial Trust Report</option>
+            <option value="temporal">Temporal Analysis Report</option>
+            <option value="cross_company">Cross-Company Analysis Report</option>
+            <option value="fraud">Fraud Investigation (separate)</option>
+          </select>
+        </div>
+      </div>
+      <p class="dossier-meta" id="dossier-picker-meta">
+        SYS = Trust-only. Tier A = Causes + CCAI. Individual research UIs remain linked below.
+      </p>
+      <p class="dossier-links" id="dossier-report-links"></p>
     </section>
+    <section class="dossier-panel" id="dossier-status">
+      <p>Loading dossier…</p>
+    </section>
+    <section class="dossier-panel" id="dossier-executive" hidden></section>
     <section class="dossier-panel" id="dossier-modules" hidden></section>
+    <section class="dossier-panel" id="dossier-context" hidden></section>
     <section class="dossier-panel" id="dossier-trust" hidden></section>
     <section class="dossier-panel" id="dossier-verification" hidden></section>
     <section class="dossier-panel" id="dossier-metrics" hidden></section>
+    <section class="dossier-panel" id="dossier-temporal-consistency" hidden></section>
+    <section class="dossier-panel" id="dossier-temporal-anomalies" hidden></section>
+    <section class="dossier-panel" id="dossier-causes" hidden></section>
+    <section class="dossier-panel" id="dossier-ccai" hidden></section>
+    <section class="dossier-panel" id="dossier-relationships" hidden></section>
+    <section class="dossier-panel" id="dossier-attention" hidden></section>
+    <section class="dossier-panel" id="dossier-methodology" hidden></section>
     <section class="dossier-panel" id="dossier-limitations" hidden></section>
   </main>
 
