@@ -1,0 +1,133 @@
+{
+  "entity": "MLCF",
+  "passed": true,
+  "error_count": 0,
+  "warning_count": 1,
+  "info_count": 3,
+  "errors": [],
+  "warnings": [
+    {
+      "level": "warning",
+      "code": "negative_value",
+      "message": "FY2025.TotalEquity is negative: -496000.0",
+      "period": "FY2025",
+      "metric": "TotalEquity"
+    }
+  ],
+  "infos": [
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2025: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2025"
+    },
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2024: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2024"
+    },
+    {
+      "level": "info",
+      "code": "restatement_note_preserved",
+      "message": "FY2024 restatement cross-check metadata preserved from source dataset",
+      "decision": "Use AR2025 comparative figures as the working prior-period dataset; AR2024 originals are the independent cross-check.",
+      "differences": [
+        "TotalEquity"
+      ]
+    }
+  ],
+  "restatement_metadata": {
+    "source": "AR2024",
+    "schema_note": "Legacy key names: 'ar2024_original' = AR2024 original filing, 'ar2025_restated' = AR2025 comparative column.",
+    "pl_pdf_page": 277,
+    "sofp_pdf_page": 276,
+    "matches": {
+      "Revenue": {
+        "ar2024_original": 66452348000.0,
+        "ar2025_restated": 66452348000.0,
+        "original_pdf_page": 277,
+        "original_pdf_path": "data/raw/psx/cement/MLCF/annual/FY2024.pdf",
+        "original_observation_id": "MLCF_FY2024_CONSOL_PL_revenue_CUR_2024",
+        "original_value_text": "66,452,348",
+        "status": "match"
+      },
+      "CostOfRevenue": {
+        "ar2024_original": 44021883000.0,
+        "ar2025_restated": 44021883000.0,
+        "original_pdf_page": 277,
+        "original_pdf_path": "data/raw/psx/cement/MLCF/annual/FY2024.pdf",
+        "original_observation_id": "MLCF_FY2024_CONSOL_PL_cost_of_sales_CUR_2024",
+        "original_value_text": "(44,021,883)",
+        "status": "match"
+      },
+      "GrossProfit": {
+        "ar2024_original": 22430465000.0,
+        "ar2025_restated": 22430465000.0,
+        "original_pdf_page": 277,
+        "original_pdf_path": "data/raw/psx/cement/MLCF/annual/FY2024.pdf",
+        "original_observation_id": "MLCF_FY2024_CONSOL_PL_gross_profit_CUR_2024",
+        "original_value_text": "22,430,465",
+        "status": "match"
+      },
+      "NetIncome": {
+        "ar2024_original": 6919777000.0,
+        "ar2025_restated": 6919777000.0,
+        "original_pdf_page": 277,
+        "original_pdf_path": "data/raw/psx/cement/MLCF/annual/FY2024.pdf",
+        "original_observation_id": "MLCF_FY2024_CONSOL_PL_profit_after_tax_CUR_2024",
+        "original_value_text": "6,919,777",
+        "status": "match"
+      },
+      "CurrentAssets": {
+        "ar2024_original": 27374875000.0,
+        "ar2025_restated": 27374875000.0,
+        "original_pdf_page": 276,
+        "original_pdf_path": "data/raw/psx/cement/MLCF/annual/FY2024.pdf",
+        "original_observation_id": "MLCF_FY2024_CONSOL_FP_current_assets_CUR_2024",
+        "original_value_text": "27,374,875",
+        "status": "match"
+      },
+      "CurrentLiabilities": {
+        "ar2024_original": 19028186000.0,
+        "ar2025_restated": 19028186000.0,
+        "original_pdf_page": 275,
+        "original_pdf_path": "data/raw/psx/cement/MLCF/annual/FY2024.pdf",
+        "original_observation_id": "MLCF_FY2024_CONSOL_FP_current_liabilities_CUR_2024",
+        "original_value_text": "19,028,186",
+        "status": "match"
+      }
+    },
+    "differences": {
+      "TotalEquity": {
+        "ar2024_original": 57643643000.0,
+        "ar2025_restated": 28713000.0,
+        "original_pdf_page": 275,
+        "original_pdf_path": "data/raw/psx/cement/MLCF/annual/FY2024.pdf",
+        "original_observation_id": "MLCF_FY2024_CONSOL_FP_equity_CUR_2024",
+        "original_value_text": "57,643,643",
+        "delta": -57614930000.0,
+        "status": "restated_or_reclassified_in_AR2025"
+      }
+    },
+    "decision": "Use AR2025 comparative figures as the working prior-period dataset; AR2024 originals are the independent cross-check."
+  },
+  "summary": {
+    "periods_checked": [
+      "FY2024",
+      "FY2025"
+    ],
+    "fields_checked": [
+      "Revenue",
+      "CostOfRevenue",
+      "GrossProfit",
+      "NetIncome",
+      "CurrentAssets",
+      "CurrentLiabilities",
+      "TotalLiabilities",
+      "TotalEquity"
+    ],
+    "currency": "PKR",
+    "basis": "consolidated"
+  }
+}

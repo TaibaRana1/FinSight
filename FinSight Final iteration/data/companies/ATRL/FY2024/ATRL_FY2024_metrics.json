@@ -1,0 +1,515 @@
+{
+  "entity": "ATRL",
+  "name": "Attock Refinery Limited",
+  "currency": "PKR",
+  "basis": "consolidated",
+  "period_kind": "annual",
+  "comparison": "FY2024 vs FY2023",
+  "metrics_by_period": {
+    "FY2023": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2023",
+        "value": 12.237008557631999,
+        "rounded": 12.24,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "ATRL-FY2023-GrossProfit",
+          "ATRL-FY2023-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "GrossProfit": 45200217000.0,
+          "Revenue": 369373093000.0
+        },
+        "source_document": "AR2024",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "GrossProfitMargin",
+            "period": "FY2023",
+            "value": 12.237008557631999,
+            "rounded": 12.24,
+            "unit": "percent",
+            "formula": "GrossProfit / Revenue * 100",
+            "inputs": [
+              "ATRL-FY2023-GrossProfit",
+              "ATRL-FY2023-Revenue"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "input_values": {
+              "GrossProfit": 45200217000.0,
+              "Revenue": 369373093000.0
+            },
+            "source_document": "AR2023",
+            "available": true
+          },
+          "restated": {
+            "metric": "GrossProfitMargin",
+            "period": "FY2023",
+            "value": 12.237008557631999,
+            "rounded": 12.24,
+            "unit": "percent",
+            "formula": "GrossProfit / Revenue * 100",
+            "inputs": [
+              "ATRL-FY2023-GrossProfit",
+              "ATRL-FY2023-Revenue"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "GrossProfit": 45200217000.0,
+              "Revenue": 369373093000.0
+            },
+            "source_document": "AR2024",
+            "available": true
+          }
+        }
+      },
+      "NetProfitMargin": {
+        "metric": "NetProfitMargin",
+        "period": "FY2023",
+        "value": 8.303196302390115,
+        "rounded": 8.3,
+        "unit": "percent",
+        "formula": "NetIncome / Revenue * 100",
+        "inputs": [
+          "ATRL-FY2023-NetIncome",
+          "ATRL-FY2023-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2023",
+        "value": 1.4667576790439518,
+        "rounded": 1.47,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "ATRL-FY2023-CurrentAssets",
+          "ATRL-FY2023-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "CurrentAssets": 97973609000.0,
+          "CurrentLiabilities": 66796043000.0
+        },
+        "source_document": "AR2024",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "CurrentRatio",
+            "period": "FY2023",
+            "value": 1.4667576790439518,
+            "rounded": 1.47,
+            "unit": "ratio",
+            "formula": "CurrentAssets / CurrentLiabilities",
+            "inputs": [
+              "ATRL-FY2023-CurrentAssets",
+              "ATRL-FY2023-CurrentLiabilities"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "input_values": {
+              "CurrentAssets": 97973609000.0,
+              "CurrentLiabilities": 66796043000.0
+            },
+            "source_document": "AR2023",
+            "available": true
+          },
+          "restated": {
+            "metric": "CurrentRatio",
+            "period": "FY2023",
+            "value": 1.4667576790439518,
+            "rounded": 1.47,
+            "unit": "ratio",
+            "formula": "CurrentAssets / CurrentLiabilities",
+            "inputs": [
+              "ATRL-FY2023-CurrentAssets",
+              "ATRL-FY2023-CurrentLiabilities"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "CurrentAssets": 97973609000.0,
+              "CurrentLiabilities": 66796043000.0
+            },
+            "source_document": "AR2024",
+            "available": true
+          }
+        }
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2023",
+        "value": null,
+        "rounded": null,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "available": false,
+        "unavailable_reason": "Missing restated inputs: TotalLiabilities, TotalEquity",
+        "by_basis": {
+          "original": {
+            "metric": "DebtToEquity",
+            "period": "FY2023",
+            "value": null,
+            "rounded": null,
+            "unit": "ratio",
+            "formula": "TotalLiabilities / TotalEquity",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "available": false,
+            "unavailable_reason": "Missing original inputs: TotalLiabilities, TotalEquity"
+          },
+          "restated": {
+            "metric": "DebtToEquity",
+            "period": "FY2023",
+            "value": null,
+            "rounded": null,
+            "unit": "ratio",
+            "formula": "TotalLiabilities / TotalEquity",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "available": false,
+            "unavailable_reason": "Missing restated inputs: TotalLiabilities, TotalEquity"
+          }
+        }
+      }
+    },
+    "FY2024": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2024",
+        "value": 7.556207136148406,
+        "rounded": 7.56,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "ATRL-FY2024-GrossProfit",
+          "ATRL-FY2024-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2024",
+        "available": true
+      },
+      "NetProfitMargin": {
+        "metric": "NetProfitMargin",
+        "period": "FY2024",
+        "value": 6.539173806818672,
+        "rounded": 6.54,
+        "unit": "percent",
+        "formula": "NetIncome / Revenue * 100",
+        "inputs": [
+          "ATRL-FY2024-NetIncome",
+          "ATRL-FY2024-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2024",
+        "value": 1.6966134367327328,
+        "rounded": 1.7,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "ATRL-FY2024-CurrentAssets",
+          "ATRL-FY2024-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2024",
+        "available": true
+      },
+      "RevenueGrowth": {
+        "metric": "RevenueGrowth",
+        "period": "FY2024",
+        "value": 3.708666727383957,
+        "rounded": 3.71,
+        "unit": "percent",
+        "formula": "(FY2024 Revenue - FY2023 Revenue) / abs(FY2023 Revenue) * 100",
+        "inputs": [
+          "ATRL-FY2024-Revenue",
+          "ATRL-FY2023-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      }
+    }
+  },
+  "dual_basis_fy2024_ratios": {
+    "original": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2023",
+        "value": 12.237008557631999,
+        "rounded": 12.24,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "ATRL-FY2023-GrossProfit",
+          "ATRL-FY2023-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "input_values": {
+          "GrossProfit": 45200217000.0,
+          "Revenue": 369373093000.0
+        },
+        "source_document": "AR2023",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2023",
+        "value": null,
+        "rounded": null,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "available": false,
+        "unavailable_reason": "Missing original inputs: TotalLiabilities, TotalEquity"
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2023",
+        "value": 1.4667576790439518,
+        "rounded": 1.47,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "ATRL-FY2023-CurrentAssets",
+          "ATRL-FY2023-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "input_values": {
+          "CurrentAssets": 97973609000.0,
+          "CurrentLiabilities": 66796043000.0
+        },
+        "source_document": "AR2023",
+        "available": true
+      }
+    },
+    "restated": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2023",
+        "value": 12.237008557631999,
+        "rounded": 12.24,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "ATRL-FY2023-GrossProfit",
+          "ATRL-FY2023-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "GrossProfit": 45200217000.0,
+          "Revenue": 369373093000.0
+        },
+        "source_document": "AR2024",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2023",
+        "value": null,
+        "rounded": null,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "available": false,
+        "unavailable_reason": "Missing restated inputs: TotalLiabilities, TotalEquity"
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2023",
+        "value": 1.4667576790439518,
+        "rounded": 1.47,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "ATRL-FY2023-CurrentAssets",
+          "ATRL-FY2023-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "CurrentAssets": 97973609000.0,
+          "CurrentLiabilities": 66796043000.0
+        },
+        "source_document": "AR2024",
+        "available": true
+      }
+    }
+  },
+  "headline_fy2025": {
+    "RevenueGrowth": 3.71,
+    "GrossProfitMargin": 7.56,
+    "NetProfitMargin": 6.54,
+    "DebtToEquity": null,
+    "CurrentRatio": 1.7
+  },
+  "benchmarks": {
+    "all_match": null,
+    "results": [],
+    "note": "No external benchmark exists for this company-year."
+  },
+  "current_period": "FY2024",
+  "prior_period": "FY2023",
+  "extended_metrics_by_period": {
+    "FY2023": {
+      "OperatingMargin": {
+        "metric": "OperatingMargin",
+        "period": "FY2023",
+        "value": 13.151588440146615,
+        "rounded": 13.15,
+        "unit": "percent",
+        "formula": "OperatingProfit / Revenue * 100",
+        "inputs": [
+          "ATRL-FY2023-OperatingProfit",
+          "ATRL-FY2023-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "OperatingProfit": 48578429000.0,
+          "Revenue": 369373093000.0
+        },
+        "available": true
+      },
+      "ReturnOnAssets": {
+        "metric": "ReturnOnAssets",
+        "period": "FY2023",
+        "value": 15.92544772816822,
+        "rounded": 15.93,
+        "unit": "percent",
+        "formula": "NetIncome / TotalAssets * 100",
+        "inputs": [
+          "ATRL-FY2023-NetIncome",
+          "ATRL-FY2023-TotalAssets"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 30669773000.0,
+          "TotalAssets": 192583427000.0
+        },
+        "available": true
+      },
+      "ReturnOnEquity": {
+        "metric": "ReturnOnEquity",
+        "period": "FY2023",
+        "value": null,
+        "rounded": null,
+        "unit": "percent",
+        "formula": "NetIncome / TotalEquity * 100",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "reported",
+        "available": false,
+        "unavailable_reason": "TotalEquity unavailable (not reported in Stage B for this basis/period)"
+      }
+    },
+    "FY2024": {
+      "OperatingMargin": {
+        "metric": "OperatingMargin",
+        "period": "FY2024",
+        "value": 10.311219112881444,
+        "rounded": 10.31,
+        "unit": "percent",
+        "formula": "OperatingProfit / Revenue * 100",
+        "inputs": [
+          "ATRL-FY2024-OperatingProfit",
+          "ATRL-FY2024-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "OperatingProfit": 39499384000.0,
+          "Revenue": 383071910000.0
+        },
+        "available": true
+      },
+      "ReturnOnAssets": {
+        "metric": "ReturnOnAssets",
+        "period": "FY2024",
+        "value": 10.898725434461893,
+        "rounded": 10.9,
+        "unit": "percent",
+        "formula": "NetIncome / TotalAssets * 100",
+        "inputs": [
+          "ATRL-FY2024-NetIncome",
+          "ATRL-FY2024-TotalAssets"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 25049738000.0,
+          "TotalAssets": 229840986000.0
+        },
+        "available": true
+      },
+      "ReturnOnEquity": {
+        "metric": "ReturnOnEquity",
+        "period": "FY2024",
+        "value": null,
+        "rounded": null,
+        "unit": "percent",
+        "formula": "NetIncome / TotalEquity * 100",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "reported",
+        "available": false,
+        "unavailable_reason": "TotalEquity unavailable (not reported in Stage B for this basis/period)"
+      }
+    }
+  },
+  "metrics_unavailable": [
+    {
+      "period": "FY2024",
+      "metric": "DebtToEquity",
+      "formula": "TotalLiabilities / TotalEquity",
+      "reason": "TotalLiabilities unavailable (not reported in Stage B for this basis/period); TotalEquity unavailable (not reported in Stage B for this basis/period)"
+    }
+  ]
+}

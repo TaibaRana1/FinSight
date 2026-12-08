@@ -1,0 +1,166 @@
+{
+  "ticker": "SYS",
+  "period": "FY2023",
+  "prior_period": "FY2022",
+  "report_type": "company_report",
+  "basis": "consolidated",
+  "tier": 3,
+  "generated_at": "2026-12-08T06:20:17.269060+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "SYS_FY2023_CONSOL_FP_current_assets_CMP_2022",
+    "SYS_FY2023_CONSOL_FP_current_assets_CUR_2023",
+    "SYS_FY2023_CONSOL_FP_current_liabilities_CMP_2022",
+    "SYS_FY2023_CONSOL_FP_current_liabilities_CUR_2023",
+    "SYS_FY2023_CONSOL_FP_equity_CMP_2022",
+    "SYS_FY2023_CONSOL_FP_equity_CUR_2023",
+    "SYS_FY2023_CONSOL_FP_total_assets_CMP_2022",
+    "SYS_FY2023_CONSOL_FP_total_assets_CUR_2023",
+    "SYS_FY2023_CONSOL_PL_gross_profit_CMP_2022",
+    "SYS_FY2023_CONSOL_PL_gross_profit_CUR_2023",
+    "SYS_FY2023_CONSOL_PL_operating_profit_CMP_2022",
+    "SYS_FY2023_CONSOL_PL_operating_profit_CUR_2023",
+    "SYS_FY2023_CONSOL_PL_profit_after_tax_CUR_2023",
+    "SYS_FY2023_CONSOL_PL_revenue_CMP_2022",
+    "SYS_FY2023_CONSOL_PL_revenue_CUR_2023"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [
+    "FY2023 TotalLiabilities derived as TotalAssets - TotalEquity",
+    "FY2022 TotalLiabilities derived as TotalAssets - TotalEquity"
+  ],
+  "registry_entry": {
+    "ticker": "SYS",
+    "name": "Systems Limited",
+    "sector": "technology",
+    "period": "FY2023",
+    "prior_period": "FY2022",
+    "basis": "consolidated",
+    "fiscal_year_end": "2023-12-31",
+    "tier": 3,
+    "eligible": true,
+    "completeness": "partial",
+    "periods_in_report": [
+      "FY2023",
+      "FY2022"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2023 annual report, comparative column",
+      "independent_prior_filing": false
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": false,
+    "source_flags": [],
+    "reasons": [
+      "missing or inconsistent required fields: FY2023 CostOfRevenue, FY2022 CostOfRevenue, FY2022 NetIncome"
+    ],
+    "field_status": {
+      "FY2023": {
+        "reported": 6,
+        "derived": 1,
+        "missing": 1,
+        "inconsistent": 0
+      },
+      "FY2022": {
+        "reported": 5,
+        "derived": 1,
+        "missing": 2,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [
+      "FY2022 TotalLiabilities",
+      "FY2023 TotalLiabilities"
+    ],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "moderate": 15
+      },
+      "pdfs": {
+        "data/raw/company_expansion/technology/SYS/annual/FY2023.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 15,
+      "text_matched": 15,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": [
+      "FY2023 TotalLiabilities derived as TotalAssets - TotalEquity",
+      "FY2022 TotalLiabilities derived as TotalAssets - TotalEquity"
+    ]
+  },
+  "verification_summary": {
+    "total_claims": 14,
+    "supported": 14,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 12,
+    "independent_pdf_contradicted": 0,
+    "limited_independence_supported": 2,
+    "unverifiable_claims": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/SYS/FY2023/SYS_FY2023_annual.json",
+      "sha256": "fc209cd077fc86bd1819a2fa09990a7bd961d5550e8e96a9127ebbf25096f2a2"
+    },
+    "clean_path": {
+      "path": "data/companies/SYS/FY2023/SYS_FY2023_cleaned.json",
+      "sha256": "a0e59dc6fd65cb82d0f799c1b2525cd2a62050890ecdea3ef1d0c071883b749c"
+    },
+    "validation_path": {
+      "path": "data/companies/SYS/FY2023/SYS_FY2023_validation.json",
+      "sha256": "67c56e942a4760f2cd545a9171fa436a2e7087c563caa1da08b71a7c2315f2e3"
+    },
+    "metrics_path": {
+      "path": "data/companies/SYS/FY2023/SYS_FY2023_metrics.json",
+      "sha256": "4212c20bdc8325eb988c74f81ab463206f874665a60bb2a7ef495d31bfbf84b2"
+    },
+    "reference_path": {
+      "path": "data/companies/SYS/FY2023/SYS_FY2023_independent_reference.json",
+      "sha256": "378b6cda663d0186de04f57814ab15a0cb6082d921d68986acddb6d27e23e4f0"
+    },
+    "report_txt_path": {
+      "path": "data/companies/SYS/FY2023/SYS_FY2023_report.txt",
+      "sha256": "1ea9b06ea9acc7c306d448c8c5a6de3e15d3c5f2fce125c31d21bdebd11028a3"
+    },
+    "report_json_path": {
+      "path": "data/companies/SYS/FY2023/SYS_FY2023_report.json",
+      "sha256": "46ef7526979e9d29367443370212a391cfc466ec97278def7e8cedbefc3ed7fa"
+    },
+    "claims_path": {
+      "path": "data/companies/SYS/FY2023/SYS_FY2023_claims.json",
+      "sha256": "1c3d51ed2adebde0045eb0566c4951fafc261a43303a835e8d8a83dc933021b3"
+    },
+    "verification_path": {
+      "path": "data/companies/SYS/FY2023/SYS_FY2023_verification.json",
+      "sha256": "1666242aee73bac4b0d74c6d41a5acc9322e4ce32b1160cbaae9cd82064a17f1"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/SYS/FY2023/SYS_FY2023_independent_verification.json",
+      "sha256": "bb06c3cabf69a17b6ec5f929482973bff14feb95340e5606654b01090a6c6327"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/SYS/FY2023/SYS_FY2023_pdf_verification.json",
+      "sha256": "59ae755b5db5d0a519046ed4cc6d97ce0dd8f5f71d387210a1874011ba978d60"
+    },
+    "refinement_path": {
+      "path": "data/companies/SYS/FY2023/SYS_FY2023_refinement.json",
+      "sha256": "d7db3d9296bed5d4d8410009625584d4bb85c3b831fef9d347e1e7aa42d3f7a1"
+    },
+    "summary_path": {
+      "path": "data/companies/SYS/FY2023/SYS_FY2023_mid2_pipeline_summary.json",
+      "sha256": "ed60c0e481e4bf9f98d74531d2f99ec434ee7db783bf077b65111c5aecccf014"
+    }
+  }
+}

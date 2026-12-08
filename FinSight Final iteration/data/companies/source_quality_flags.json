@@ -1,0 +1,1301 @@
+{
+  "generated_at": "2026-12-08T01:13:27.714105+00:00",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "note": "Stage B rows withheld because they contradict their own cited PDF page. Stage B itself is unchanged; these rows need remediation upstream.",
+  "counts": {
+    "source_unit_conflict": 125,
+    "source_value_not_on_page": 4
+  },
+  "flags": [
+    {
+      "observation_id": "BWCL_FY2021_SEPARATE_FP_equity_CUR_2021",
+      "ticker": "BWCL",
+      "report": "FY2021",
+      "code": "source_value_not_on_page",
+      "reason": "printed value '7,188,134' does not occur as a whole figure on cited page 21 (possible extraction truncation)",
+      "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2021.pdf",
+      "pdf_page": 21,
+      "value_text": "7,188,134"
+    },
+    {
+      "observation_id": "BWCL_FY2021_SEPARATE_FP_total_liabilities_CMP_2020",
+      "ticker": "BWCL",
+      "report": "FY2021",
+      "code": "source_value_not_on_page",
+      "reason": "printed value '4' does not occur as a whole figure on cited page 21 (possible extraction truncation)",
+      "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2021.pdf",
+      "pdf_page": 21,
+      "value_text": "4"
+    },
+    {
+      "observation_id": "BWCL_FY2021_SEPARATE_FP_total_liabilities_CUR_2021",
+      "ticker": "BWCL",
+      "report": "FY2021",
+      "code": "source_value_not_on_page",
+      "reason": "printed value '8,775,804' does not occur as a whole figure on cited page 21 (possible extraction truncation)",
+      "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2021.pdf",
+      "pdf_page": 21,
+      "value_text": "8,775,804"
+    },
+    {
+      "observation_id": "BWCL_FY2021_SEPARATE_PL_revenue_CUR_2021",
+      "ticker": "BWCL",
+      "report": "FY2021",
+      "code": "source_value_not_on_page",
+      "reason": "printed value '6,864,324' does not occur as a whole figure on cited page 22 (possible extraction truncation)",
+      "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2021.pdf",
+      "pdf_page": 22,
+      "value_text": "6,864,324"
+    },
+    {
+      "observation_id": "EFERT_FY2024_CONSOL_FP_current_assets_CMP_2023",
+      "ticker": "EFERT",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 150 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/EFERT/annual/FY2024.pdf",
+      "pdf_page": 150,
+      "value_text": "34,549,762"
+    },
+    {
+      "observation_id": "EFERT_FY2024_CONSOL_FP_current_assets_CUR_2024",
+      "ticker": "EFERT",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 150 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/EFERT/annual/FY2024.pdf",
+      "pdf_page": 150,
+      "value_text": "34,105,551"
+    },
+    {
+      "observation_id": "EFERT_FY2024_CONSOL_FP_current_liabilities_CMP_2023",
+      "ticker": "EFERT",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 150 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/EFERT/annual/FY2024.pdf",
+      "pdf_page": 150,
+      "value_text": "98,312,742"
+    },
+    {
+      "observation_id": "EFERT_FY2024_CONSOL_FP_current_liabilities_CUR_2024",
+      "ticker": "EFERT",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 150 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/EFERT/annual/FY2024.pdf",
+      "pdf_page": 150,
+      "value_text": "103,007,144"
+    },
+    {
+      "observation_id": "EFERT_FY2024_CONSOL_FP_equity_CMP_2023",
+      "ticker": "EFERT",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 150 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/EFERT/annual/FY2024.pdf",
+      "pdf_page": 150,
+      "value_text": "47,902,755"
+    },
+    {
+      "observation_id": "EFERT_FY2024_CONSOL_FP_equity_CUR_2024",
+      "ticker": "EFERT",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 150 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/EFERT/annual/FY2024.pdf",
+      "pdf_page": 150,
+      "value_text": "47,458,544"
+    },
+    {
+      "observation_id": "EFERT_FY2024_CONSOL_FP_total_assets_CMP_2023",
+      "ticker": "EFERT",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 150 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/EFERT/annual/FY2024.pdf",
+      "pdf_page": 150,
+      "value_text": "160,842,670"
+    },
+    {
+      "observation_id": "EFERT_FY2024_CONSOL_FP_total_assets_CUR_2024",
+      "ticker": "EFERT",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 150 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/EFERT/annual/FY2024.pdf",
+      "pdf_page": 150,
+      "value_text": "170,602,110"
+    },
+    {
+      "observation_id": "EFERT_FY2024_CONSOL_FP_total_liabilities_CMP_2023",
+      "ticker": "EFERT",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 150 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/EFERT/annual/FY2024.pdf",
+      "pdf_page": 150,
+      "value_text": "112,939,915"
+    },
+    {
+      "observation_id": "EFERT_FY2024_CONSOL_FP_total_liabilities_CUR_2024",
+      "ticker": "EFERT",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 150 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/EFERT/annual/FY2024.pdf",
+      "pdf_page": 150,
+      "value_text": "123,143,566"
+    },
+    {
+      "observation_id": "EFERT_FY2024_CONSOL_PL_gross_profit_CMP_2023",
+      "ticker": "EFERT",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 151 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/EFERT/annual/FY2024.pdf",
+      "pdf_page": 151,
+      "value_text": "72,297,228"
+    },
+    {
+      "observation_id": "EFERT_FY2024_CONSOL_PL_gross_profit_CUR_2024",
+      "ticker": "EFERT",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 151 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/EFERT/annual/FY2024.pdf",
+      "pdf_page": 151,
+      "value_text": "72,284,646"
+    },
+    {
+      "observation_id": "EFERT_FY2024_CONSOL_PL_profit_after_tax_CMP_2023",
+      "ticker": "EFERT",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 151 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/EFERT/annual/FY2024.pdf",
+      "pdf_page": 151,
+      "value_text": "26,191,102"
+    },
+    {
+      "observation_id": "EFERT_FY2024_CONSOL_PL_profit_after_tax_CUR_2024",
+      "ticker": "EFERT",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 151 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/EFERT/annual/FY2024.pdf",
+      "pdf_page": 151,
+      "value_text": "28,260,238"
+    },
+    {
+      "observation_id": "EFERT_FY2024_CONSOL_PL_revenue_CMP_2023",
+      "ticker": "EFERT",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 151 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/EFERT/annual/FY2024.pdf",
+      "pdf_page": 151,
+      "value_text": "223,704,592"
+    },
+    {
+      "observation_id": "EFERT_FY2024_CONSOL_PL_revenue_CUR_2024",
+      "ticker": "EFERT",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 151 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/EFERT/annual/FY2024.pdf",
+      "pdf_page": 151,
+      "value_text": "256,675,163"
+    },
+    {
+      "observation_id": "EFERT_FY2024_SEPARATE_FP_current_assets_CMP_2023",
+      "ticker": "EFERT",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 195 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/EFERT/annual/FY2024.pdf",
+      "pdf_page": 195,
+      "value_text": "31,673,351"
+    },
+    {
+      "observation_id": "EFERT_FY2024_SEPARATE_FP_current_assets_CUR_2024",
+      "ticker": "EFERT",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 195 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/EFERT/annual/FY2024.pdf",
+      "pdf_page": 195,
+      "value_text": "33,175,664"
+    },
+    {
+      "observation_id": "EFERT_FY2024_SEPARATE_FP_current_liabilities_CMP_2023",
+      "ticker": "EFERT",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 195 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/EFERT/annual/FY2024.pdf",
+      "pdf_page": 195,
+      "value_text": "88,077,760"
+    },
+    {
+      "observation_id": "EFERT_FY2024_SEPARATE_FP_current_liabilities_CUR_2024",
+      "ticker": "EFERT",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 195 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/EFERT/annual/FY2024.pdf",
+      "pdf_page": 195,
+      "value_text": "95,070,798"
+    },
+    {
+      "observation_id": "EFERT_FY2024_SEPARATE_FP_equity_CMP_2023",
+      "ticker": "EFERT",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 195 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/EFERT/annual/FY2024.pdf",
+      "pdf_page": 195,
+      "value_text": "45,026,344"
+    },
+    {
+      "observation_id": "EFERT_FY2024_SEPARATE_FP_equity_CUR_2024",
+      "ticker": "EFERT",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 195 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/EFERT/annual/FY2024.pdf",
+      "pdf_page": 195,
+      "value_text": "46,528,657"
+    },
+    {
+      "observation_id": "EFERT_FY2024_SEPARATE_FP_total_assets_CMP_2023",
+      "ticker": "EFERT",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 195 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/EFERT/annual/FY2024.pdf",
+      "pdf_page": 195,
+      "value_text": "147,726,705"
+    },
+    {
+      "observation_id": "EFERT_FY2024_SEPARATE_FP_total_assets_CUR_2024",
+      "ticker": "EFERT",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 195 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/EFERT/annual/FY2024.pdf",
+      "pdf_page": 195,
+      "value_text": "162,922,131"
+    },
+    {
+      "observation_id": "EFERT_FY2024_SEPARATE_FP_total_liabilities_CMP_2023",
+      "ticker": "EFERT",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 195 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/EFERT/annual/FY2024.pdf",
+      "pdf_page": 195,
+      "value_text": "102,700,361"
+    },
+    {
+      "observation_id": "EFERT_FY2024_SEPARATE_FP_total_liabilities_CUR_2024",
+      "ticker": "EFERT",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 195 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/EFERT/annual/FY2024.pdf",
+      "pdf_page": 195,
+      "value_text": "116,393,474"
+    },
+    {
+      "observation_id": "EFERT_FY2024_SEPARATE_PL_cost_of_sales_CMP_2023",
+      "ticker": "EFERT",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 196 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/EFERT/annual/FY2024.pdf",
+      "pdf_page": 196,
+      "value_text": "(102,243,887)"
+    },
+    {
+      "observation_id": "EFERT_FY2024_SEPARATE_PL_cost_of_sales_CUR_2024",
+      "ticker": "EFERT",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 196 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/EFERT/annual/FY2024.pdf",
+      "pdf_page": 196,
+      "value_text": "(125,170,873)"
+    },
+    {
+      "observation_id": "EFERT_FY2024_SEPARATE_PL_gross_profit_CMP_2023",
+      "ticker": "EFERT",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 196 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/EFERT/annual/FY2024.pdf",
+      "pdf_page": 196,
+      "value_text": "59,422,240"
+    },
+    {
+      "observation_id": "EFERT_FY2024_SEPARATE_PL_gross_profit_CUR_2024",
+      "ticker": "EFERT",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 196 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/EFERT/annual/FY2024.pdf",
+      "pdf_page": 196,
+      "value_text": "61,538,085"
+    },
+    {
+      "observation_id": "EFERT_FY2024_SEPARATE_PL_profit_after_tax_CMP_2023",
+      "ticker": "EFERT",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 196 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/EFERT/annual/FY2024.pdf",
+      "pdf_page": 196,
+      "value_text": "25,678,418"
+    },
+    {
+      "observation_id": "EFERT_FY2024_SEPARATE_PL_profit_after_tax_CUR_2024",
+      "ticker": "EFERT",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 196 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/EFERT/annual/FY2024.pdf",
+      "pdf_page": 196,
+      "value_text": "30,206,762"
+    },
+    {
+      "observation_id": "EFERT_FY2024_SEPARATE_PL_revenue_CMP_2023",
+      "ticker": "EFERT",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 196 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/EFERT/annual/FY2024.pdf",
+      "pdf_page": 196,
+      "value_text": "161,666,127"
+    },
+    {
+      "observation_id": "EFERT_FY2024_SEPARATE_PL_revenue_CUR_2024",
+      "ticker": "EFERT",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 196 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/EFERT/annual/FY2024.pdf",
+      "pdf_page": 196,
+      "value_text": "186,708,958"
+    },
+    {
+      "observation_id": "FFC_FY2023_CONSOL_FP_current_assets_CMP_2022",
+      "ticker": "FFC",
+      "report": "FY2023",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 351 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2023.pdf",
+      "pdf_page": 351,
+      "value_text": "179,685,759"
+    },
+    {
+      "observation_id": "FFC_FY2023_CONSOL_FP_current_assets_CUR_2023",
+      "ticker": "FFC",
+      "report": "FY2023",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 351 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2023.pdf",
+      "pdf_page": 351,
+      "value_text": "155,231,653"
+    },
+    {
+      "observation_id": "FFC_FY2023_CONSOL_FP_current_liabilities_CMP_2022",
+      "ticker": "FFC",
+      "report": "FY2023",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 350 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2023.pdf",
+      "pdf_page": 350,
+      "value_text": "169,998,548"
+    },
+    {
+      "observation_id": "FFC_FY2023_CONSOL_FP_current_liabilities_CUR_2023",
+      "ticker": "FFC",
+      "report": "FY2023",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 350 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2023.pdf",
+      "pdf_page": 350,
+      "value_text": "143,178,196"
+    },
+    {
+      "observation_id": "FFC_FY2023_CONSOL_FP_total_assets_CMP_2022",
+      "ticker": "FFC",
+      "report": "FY2023",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 351 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2023.pdf",
+      "pdf_page": 351,
+      "value_text": "327,918,622"
+    },
+    {
+      "observation_id": "FFC_FY2023_CONSOL_FP_total_assets_CUR_2023",
+      "ticker": "FFC",
+      "report": "FY2023",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 351 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2023.pdf",
+      "pdf_page": 351,
+      "value_text": "326,921,914"
+    },
+    {
+      "observation_id": "FFC_FY2023_CONSOL_FP_total_liabilities_CMP_2022",
+      "ticker": "FFC",
+      "report": "FY2023",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 350 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2023.pdf",
+      "pdf_page": 350,
+      "value_text": "206,372,757"
+    },
+    {
+      "observation_id": "FFC_FY2023_CONSOL_FP_total_liabilities_CUR_2023",
+      "ticker": "FFC",
+      "report": "FY2023",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 350 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2023.pdf",
+      "pdf_page": 350,
+      "value_text": "176,838,461"
+    },
+    {
+      "observation_id": "FFC_FY2023_CONSOL_PL_cost_of_sales_CMP_2022",
+      "ticker": "FFC",
+      "report": "FY2023",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 352 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2023.pdf",
+      "pdf_page": 352,
+      "value_text": "(75,989,405)"
+    },
+    {
+      "observation_id": "FFC_FY2023_CONSOL_PL_cost_of_sales_CUR_2023",
+      "ticker": "FFC",
+      "report": "FY2023",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 352 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2023.pdf",
+      "pdf_page": 352,
+      "value_text": "(104,545,753)"
+    },
+    {
+      "observation_id": "FFC_FY2023_CONSOL_PL_gross_profit_CMP_2022",
+      "ticker": "FFC",
+      "report": "FY2023",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 352 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2023.pdf",
+      "pdf_page": 352,
+      "value_text": "49,688,980"
+    },
+    {
+      "observation_id": "FFC_FY2023_CONSOL_PL_gross_profit_CUR_2023",
+      "ticker": "FFC",
+      "report": "FY2023",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 352 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2023.pdf",
+      "pdf_page": 352,
+      "value_text": "76,836,484"
+    },
+    {
+      "observation_id": "FFC_FY2023_CONSOL_PL_profit_after_tax_CMP_2022",
+      "ticker": "FFC",
+      "report": "FY2023",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 352 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2023.pdf",
+      "pdf_page": 352,
+      "value_text": "34,370,887"
+    },
+    {
+      "observation_id": "FFC_FY2023_CONSOL_PL_profit_after_tax_CUR_2023",
+      "ticker": "FFC",
+      "report": "FY2023",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 352 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2023.pdf",
+      "pdf_page": 352,
+      "value_text": "47,452,270"
+    },
+    {
+      "observation_id": "FFC_FY2023_CONSOL_PL_revenue_CMP_2022",
+      "ticker": "FFC",
+      "report": "FY2023",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 352 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2023.pdf",
+      "pdf_page": 352,
+      "value_text": "125,678,385"
+    },
+    {
+      "observation_id": "FFC_FY2023_CONSOL_PL_revenue_CUR_2023",
+      "ticker": "FFC",
+      "report": "FY2023",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 352 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2023.pdf",
+      "pdf_page": 352,
+      "value_text": "181,382,237"
+    },
+    {
+      "observation_id": "FFC_FY2023_SEPARATE_FP_current_assets_CMP_2022",
+      "ticker": "FFC",
+      "report": "FY2023",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 245 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2023.pdf",
+      "pdf_page": 245,
+      "value_text": "155,824,731"
+    },
+    {
+      "observation_id": "FFC_FY2023_SEPARATE_FP_current_assets_CUR_2023",
+      "ticker": "FFC",
+      "report": "FY2023",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 245 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2023.pdf",
+      "pdf_page": 245,
+      "value_text": "130,123,132"
+    },
+    {
+      "observation_id": "FFC_FY2023_SEPARATE_FP_current_liabilities_CMP_2022",
+      "ticker": "FFC",
+      "report": "FY2023",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 244 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2023.pdf",
+      "pdf_page": 244,
+      "value_text": "161,761,667"
+    },
+    {
+      "observation_id": "FFC_FY2023_SEPARATE_FP_current_liabilities_CUR_2023",
+      "ticker": "FFC",
+      "report": "FY2023",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 244 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2023.pdf",
+      "pdf_page": 244,
+      "value_text": "139,216,504"
+    },
+    {
+      "observation_id": "FFC_FY2023_SEPARATE_FP_total_assets_CMP_2022",
+      "ticker": "FFC",
+      "report": "FY2023",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 245 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2023.pdf",
+      "pdf_page": 245,
+      "value_text": "240,122,007"
+    },
+    {
+      "observation_id": "FFC_FY2023_SEPARATE_FP_total_assets_CUR_2023",
+      "ticker": "FFC",
+      "report": "FY2023",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 245 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2023.pdf",
+      "pdf_page": 245,
+      "value_text": "223,280,688"
+    },
+    {
+      "observation_id": "FFC_FY2023_SEPARATE_FP_total_liabilities_CMP_2022",
+      "ticker": "FFC",
+      "report": "FY2023",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 244 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2023.pdf",
+      "pdf_page": 244,
+      "value_text": "189,287,046"
+    },
+    {
+      "observation_id": "FFC_FY2023_SEPARATE_FP_total_liabilities_CUR_2023",
+      "ticker": "FFC",
+      "report": "FY2023",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 244 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2023.pdf",
+      "pdf_page": 244,
+      "value_text": "161,428,178"
+    },
+    {
+      "observation_id": "FFC_FY2023_SEPARATE_PL_cost_of_sales_CMP_2022",
+      "ticker": "FFC",
+      "report": "FY2023",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 246 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2023.pdf",
+      "pdf_page": 246,
+      "value_text": "(69,317,471)"
+    },
+    {
+      "observation_id": "FFC_FY2023_SEPARATE_PL_cost_of_sales_CUR_2023",
+      "ticker": "FFC",
+      "report": "FY2023",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 246 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2023.pdf",
+      "pdf_page": 246,
+      "value_text": "(95,219,741)"
+    },
+    {
+      "observation_id": "FFC_FY2023_SEPARATE_PL_gross_profit_CMP_2022",
+      "ticker": "FFC",
+      "report": "FY2023",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 246 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2023.pdf",
+      "pdf_page": 246,
+      "value_text": "40,046,346"
+    },
+    {
+      "observation_id": "FFC_FY2023_SEPARATE_PL_gross_profit_CUR_2023",
+      "ticker": "FFC",
+      "report": "FY2023",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 246 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2023.pdf",
+      "pdf_page": 246,
+      "value_text": "64,252,210"
+    },
+    {
+      "observation_id": "FFC_FY2023_SEPARATE_PL_profit_after_tax_CMP_2022",
+      "ticker": "FFC",
+      "report": "FY2023",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 246 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2023.pdf",
+      "pdf_page": 246,
+      "value_text": "20,049,510"
+    },
+    {
+      "observation_id": "FFC_FY2023_SEPARATE_PL_profit_after_tax_CUR_2023",
+      "ticker": "FFC",
+      "report": "FY2023",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 246 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2023.pdf",
+      "pdf_page": 246,
+      "value_text": "29,673,348"
+    },
+    {
+      "observation_id": "FFC_FY2023_SEPARATE_PL_revenue_CMP_2022",
+      "ticker": "FFC",
+      "report": "FY2023",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 246 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2023.pdf",
+      "pdf_page": 246,
+      "value_text": "109,363,817"
+    },
+    {
+      "observation_id": "FFC_FY2023_SEPARATE_PL_revenue_CUR_2023",
+      "ticker": "FFC",
+      "report": "FY2023",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 246 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2023.pdf",
+      "pdf_page": 246,
+      "value_text": "159,471,951"
+    },
+    {
+      "observation_id": "FFC_FY2024_CONSOL_FP_current_assets_CMP_2023",
+      "ticker": "FFC",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 391 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2024.pdf",
+      "pdf_page": 391,
+      "value_text": "155,362,104"
+    },
+    {
+      "observation_id": "FFC_FY2024_CONSOL_FP_current_assets_CUR_2024",
+      "ticker": "FFC",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 391 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2024.pdf",
+      "pdf_page": 391,
+      "value_text": "328,723,886"
+    },
+    {
+      "observation_id": "FFC_FY2024_CONSOL_FP_current_liabilities_CMP_2023",
+      "ticker": "FFC",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 390 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2024.pdf",
+      "pdf_page": 390,
+      "value_text": "143,308,647"
+    },
+    {
+      "observation_id": "FFC_FY2024_CONSOL_FP_current_liabilities_CUR_2024",
+      "ticker": "FFC",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 390 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2024.pdf",
+      "pdf_page": 390,
+      "value_text": "262,256,852"
+    },
+    {
+      "observation_id": "FFC_FY2024_CONSOL_FP_total_assets_CMP_2023",
+      "ticker": "FFC",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 391 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2024.pdf",
+      "pdf_page": 391,
+      "value_text": "327,052,365"
+    },
+    {
+      "observation_id": "FFC_FY2024_CONSOL_FP_total_assets_CUR_2024",
+      "ticker": "FFC",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 391 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2024.pdf",
+      "pdf_page": 391,
+      "value_text": "573,683,408"
+    },
+    {
+      "observation_id": "FFC_FY2024_CONSOL_FP_total_liabilities_CMP_2023",
+      "ticker": "FFC",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 390 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2024.pdf",
+      "pdf_page": 390,
+      "value_text": "176,968,912"
+    },
+    {
+      "observation_id": "FFC_FY2024_CONSOL_FP_total_liabilities_CUR_2024",
+      "ticker": "FFC",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 390 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2024.pdf",
+      "pdf_page": 390,
+      "value_text": "328,792,821"
+    },
+    {
+      "observation_id": "FFC_FY2024_CONSOL_PL_cost_of_sales_CMP_2023",
+      "ticker": "FFC",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 392 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2024.pdf",
+      "pdf_page": 392,
+      "value_text": "(104,545,753)"
+    },
+    {
+      "observation_id": "FFC_FY2024_CONSOL_PL_cost_of_sales_CUR_2024",
+      "ticker": "FFC",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 392 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2024.pdf",
+      "pdf_page": 392,
+      "value_text": "(267,509,156)"
+    },
+    {
+      "observation_id": "FFC_FY2024_CONSOL_PL_gross_profit_CMP_2023",
+      "ticker": "FFC",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 392 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2024.pdf",
+      "pdf_page": 392,
+      "value_text": "76,836,484"
+    },
+    {
+      "observation_id": "FFC_FY2024_CONSOL_PL_gross_profit_CUR_2024",
+      "ticker": "FFC",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 392 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2024.pdf",
+      "pdf_page": 392,
+      "value_text": "143,745,254"
+    },
+    {
+      "observation_id": "FFC_FY2024_CONSOL_PL_profit_after_tax_CMP_2023",
+      "ticker": "FFC",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 392 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2024.pdf",
+      "pdf_page": 392,
+      "value_text": "47,452,270"
+    },
+    {
+      "observation_id": "FFC_FY2024_CONSOL_PL_profit_after_tax_CUR_2024",
+      "ticker": "FFC",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 392 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2024.pdf",
+      "pdf_page": 392,
+      "value_text": "85,525,344"
+    },
+    {
+      "observation_id": "FFC_FY2024_CONSOL_PL_revenue_CMP_2023",
+      "ticker": "FFC",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 392 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2024.pdf",
+      "pdf_page": 392,
+      "value_text": "181,382,237"
+    },
+    {
+      "observation_id": "FFC_FY2024_CONSOL_PL_revenue_CUR_2024",
+      "ticker": "FFC",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 392 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2024.pdf",
+      "pdf_page": 392,
+      "value_text": "411,254,410"
+    },
+    {
+      "observation_id": "FFC_FY2024_SEPARATE_FP_current_assets_CMP_2023",
+      "ticker": "FFC",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 271 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2024.pdf",
+      "pdf_page": 271,
+      "value_text": "130,123,132"
+    },
+    {
+      "observation_id": "FFC_FY2024_SEPARATE_FP_current_assets_CUR_2024",
+      "ticker": "FFC",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 271 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2024.pdf",
+      "pdf_page": 271,
+      "value_text": "278,511,904"
+    },
+    {
+      "observation_id": "FFC_FY2024_SEPARATE_FP_current_liabilities_CMP_2023",
+      "ticker": "FFC",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 270 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2024.pdf",
+      "pdf_page": 270,
+      "value_text": "139,216,504"
+    },
+    {
+      "observation_id": "FFC_FY2024_SEPARATE_FP_current_liabilities_CUR_2024",
+      "ticker": "FFC",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 270 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2024.pdf",
+      "pdf_page": 270,
+      "value_text": "243,704,752"
+    },
+    {
+      "observation_id": "FFC_FY2024_SEPARATE_FP_total_assets_CMP_2023",
+      "ticker": "FFC",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 271 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2024.pdf",
+      "pdf_page": 271,
+      "value_text": "223,280,688"
+    },
+    {
+      "observation_id": "FFC_FY2024_SEPARATE_FP_total_assets_CUR_2024",
+      "ticker": "FFC",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 271 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2024.pdf",
+      "pdf_page": 271,
+      "value_text": "416,951,722"
+    },
+    {
+      "observation_id": "FFC_FY2024_SEPARATE_FP_total_liabilities_CMP_2023",
+      "ticker": "FFC",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 270 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2024.pdf",
+      "pdf_page": 270,
+      "value_text": "161,428,178"
+    },
+    {
+      "observation_id": "FFC_FY2024_SEPARATE_FP_total_liabilities_CUR_2024",
+      "ticker": "FFC",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 270 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2024.pdf",
+      "pdf_page": 270,
+      "value_text": "285,071,605"
+    },
+    {
+      "observation_id": "FFC_FY2024_SEPARATE_PL_cost_of_sales_CMP_2023",
+      "ticker": "FFC",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 272 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2024.pdf",
+      "pdf_page": 272,
+      "value_text": "(95,219,741)"
+    },
+    {
+      "observation_id": "FFC_FY2024_SEPARATE_PL_cost_of_sales_CUR_2024",
+      "ticker": "FFC",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 272 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2024.pdf",
+      "pdf_page": 272,
+      "value_text": "(246,364,351)"
+    },
+    {
+      "observation_id": "FFC_FY2024_SEPARATE_PL_gross_profit_CMP_2023",
+      "ticker": "FFC",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 272 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2024.pdf",
+      "pdf_page": 272,
+      "value_text": "64,252,210"
+    },
+    {
+      "observation_id": "FFC_FY2024_SEPARATE_PL_gross_profit_CUR_2024",
+      "ticker": "FFC",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 272 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2024.pdf",
+      "pdf_page": 272,
+      "value_text": "127,172,569"
+    },
+    {
+      "observation_id": "FFC_FY2024_SEPARATE_PL_profit_after_tax_CMP_2023",
+      "ticker": "FFC",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 272 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2024.pdf",
+      "pdf_page": 272,
+      "value_text": "29,673,348"
+    },
+    {
+      "observation_id": "FFC_FY2024_SEPARATE_PL_profit_after_tax_CUR_2024",
+      "ticker": "FFC",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 272 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2024.pdf",
+      "pdf_page": 272,
+      "value_text": "64,731,439"
+    },
+    {
+      "observation_id": "FFC_FY2024_SEPARATE_PL_revenue_CMP_2023",
+      "ticker": "FFC",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 272 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2024.pdf",
+      "pdf_page": 272,
+      "value_text": "159,471,951"
+    },
+    {
+      "observation_id": "FFC_FY2024_SEPARATE_PL_revenue_CUR_2024",
+      "ticker": "FFC",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 272 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/fertilizer/FFC/annual/FY2024.pdf",
+      "pdf_page": 272,
+      "value_text": "373,536,920"
+    },
+    {
+      "observation_id": "NATF_FY2024_CONSOL_FP_current_assets_CUR_2024",
+      "ticker": "NATF",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 106 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/food_consumer/NATF/annual/FY2024.pdf",
+      "pdf_page": 106,
+      "value_text": "1,137,334"
+    },
+    {
+      "observation_id": "NATF_FY2024_CONSOL_FP_current_liabilities_CUR_2024",
+      "ticker": "NATF",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 106 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/food_consumer/NATF/annual/FY2024.pdf",
+      "pdf_page": 106,
+      "value_text": "19,206,475"
+    },
+    {
+      "observation_id": "NATF_FY2024_CONSOL_FP_equity_CUR_2024",
+      "ticker": "NATF",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 106 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/food_consumer/NATF/annual/FY2024.pdf",
+      "pdf_page": 106,
+      "value_text": "14,056,021"
+    },
+    {
+      "observation_id": "NATF_FY2024_CONSOL_FP_total_assets_CUR_2024",
+      "ticker": "NATF",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 106 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/food_consumer/NATF/annual/FY2024.pdf",
+      "pdf_page": 106,
+      "value_text": "45,246,207"
+    },
+    {
+      "observation_id": "NATF_FY2024_UNCONSOL_FP_current_assets_CUR_2024",
+      "ticker": "NATF",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 73 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/food_consumer/NATF/annual/FY2024.pdf",
+      "pdf_page": 73,
+      "value_text": "712,989"
+    },
+    {
+      "observation_id": "NATF_FY2024_UNCONSOL_FP_current_liabilities_CMP_2023",
+      "ticker": "NATF",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 73 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/food_consumer/NATF/annual/FY2024.pdf",
+      "pdf_page": 73,
+      "value_text": "11,847,726"
+    },
+    {
+      "observation_id": "NATF_FY2024_UNCONSOL_FP_current_liabilities_CUR_2024",
+      "ticker": "NATF",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 73 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/food_consumer/NATF/annual/FY2024.pdf",
+      "pdf_page": 73,
+      "value_text": "14,186,341"
+    },
+    {
+      "observation_id": "NATF_FY2024_UNCONSOL_FP_total_assets_CMP_2023",
+      "ticker": "NATF",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 73 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/food_consumer/NATF/annual/FY2024.pdf",
+      "pdf_page": 73,
+      "value_text": "7,225,335"
+    },
+    {
+      "observation_id": "NATF_FY2024_UNCONSOL_FP_total_assets_CUR_2024",
+      "ticker": "NATF",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 73 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/food_consumer/NATF/annual/FY2024.pdf",
+      "pdf_page": 73,
+      "value_text": "9,971,575"
+    },
+    {
+      "observation_id": "NATF_FY2024_UNCONSOL_PL_cost_of_sales_CMP_2023",
+      "ticker": "NATF",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 73 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/food_consumer/NATF/annual/FY2024.pdf",
+      "pdf_page": 73,
+      "value_text": "(19,360,522)"
+    },
+    {
+      "observation_id": "NATF_FY2024_UNCONSOL_PL_cost_of_sales_CUR_2024",
+      "ticker": "NATF",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 73 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/food_consumer/NATF/annual/FY2024.pdf",
+      "pdf_page": 73,
+      "value_text": "(25,541,297)"
+    },
+    {
+      "observation_id": "NATF_FY2024_UNCONSOL_PL_gross_profit_CMP_2023",
+      "ticker": "NATF",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 73 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/food_consumer/NATF/annual/FY2024.pdf",
+      "pdf_page": 73,
+      "value_text": "10,242,354"
+    },
+    {
+      "observation_id": "NATF_FY2024_UNCONSOL_PL_gross_profit_CUR_2024",
+      "ticker": "NATF",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 73 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/food_consumer/NATF/annual/FY2024.pdf",
+      "pdf_page": 73,
+      "value_text": "11,835,948"
+    },
+    {
+      "observation_id": "NATF_FY2024_UNCONSOL_PL_profit_after_tax_CMP_2023",
+      "ticker": "NATF",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 73 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/food_consumer/NATF/annual/FY2024.pdf",
+      "pdf_page": 73,
+      "value_text": "2,151,461"
+    },
+    {
+      "observation_id": "NATF_FY2024_UNCONSOL_PL_profit_after_tax_CUR_2024",
+      "ticker": "NATF",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 73 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/food_consumer/NATF/annual/FY2024.pdf",
+      "pdf_page": 73,
+      "value_text": "1,268,568"
+    },
+    {
+      "observation_id": "NATF_FY2024_UNCONSOL_PL_revenue_CMP_2023",
+      "ticker": "NATF",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 73 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/food_consumer/NATF/annual/FY2024.pdf",
+      "pdf_page": 73,
+      "value_text": "29,602,876"
+    },
+    {
+      "observation_id": "NATF_FY2024_UNCONSOL_PL_revenue_CUR_2024",
+      "ticker": "NATF",
+      "report": "FY2024",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 73 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/food_consumer/NATF/annual/FY2024.pdf",
+      "pdf_page": 73,
+      "value_text": "37,377,245"
+    },
+    {
+      "observation_id": "NATF_FY2025_CONSOL_FP_current_liabilities_CUR_2025",
+      "ticker": "NATF",
+      "report": "FY2025",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 105 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/food_consumer/NATF/annual/FY2025.pdf",
+      "pdf_page": 105,
+      "value_text": "18,115,088"
+    },
+    {
+      "observation_id": "NATF_FY2025_CONSOL_FP_equity_CUR_2025",
+      "ticker": "NATF",
+      "report": "FY2025",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 105 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/food_consumer/NATF/annual/FY2025.pdf",
+      "pdf_page": 105,
+      "value_text": "16,022,233"
+    },
+    {
+      "observation_id": "NATF_FY2025_CONSOL_FP_total_assets_CUR_2025",
+      "ticker": "NATF",
+      "report": "FY2025",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 105 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/food_consumer/NATF/annual/FY2025.pdf",
+      "pdf_page": 105,
+      "value_text": "45,487,881"
+    },
+    {
+      "observation_id": "NATF_FY2025_UNCONSOL_FP_current_liabilities_CUR_2025",
+      "ticker": "NATF",
+      "report": "FY2025",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 72 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/food_consumer/NATF/annual/FY2025.pdf",
+      "pdf_page": 72,
+      "value_text": "10,711,960"
+    },
+    {
+      "observation_id": "NATF_FY2025_UNCONSOL_FP_total_assets_CUR_2025",
+      "ticker": "NATF",
+      "report": "FY2025",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 72 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/food_consumer/NATF/annual/FY2025.pdf",
+      "pdf_page": 72,
+      "value_text": "25,824,410"
+    },
+    {
+      "observation_id": "NATF_FY2025_UNCONSOL_PL_cost_of_sales_CUR_2025",
+      "ticker": "NATF",
+      "report": "FY2025",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 72 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/food_consumer/NATF/annual/FY2025.pdf",
+      "pdf_page": 72,
+      "value_text": "(28,751,644)"
+    },
+    {
+      "observation_id": "NATF_FY2025_UNCONSOL_PL_gross_profit_CUR_2025",
+      "ticker": "NATF",
+      "report": "FY2025",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 72 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/food_consumer/NATF/annual/FY2025.pdf",
+      "pdf_page": 72,
+      "value_text": "15,835,818"
+    },
+    {
+      "observation_id": "NATF_FY2025_UNCONSOL_PL_operating_profit_CUR_2025",
+      "ticker": "NATF",
+      "report": "FY2025",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 72 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/food_consumer/NATF/annual/FY2025.pdf",
+      "pdf_page": 72,
+      "value_text": "4,868,571"
+    },
+    {
+      "observation_id": "NATF_FY2025_UNCONSOL_PL_profit_after_tax_CUR_2025",
+      "ticker": "NATF",
+      "report": "FY2025",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 72 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/food_consumer/NATF/annual/FY2025.pdf",
+      "pdf_page": 72,
+      "value_text": "3,181,400"
+    },
+    {
+      "observation_id": "NATF_FY2025_UNCONSOL_PL_revenue_CUR_2025",
+      "ticker": "NATF",
+      "report": "FY2025",
+      "code": "source_unit_conflict",
+      "reason": "Stage B unit 'million' but cited page 72 declares amounts in thousand",
+      "pdf_path": "data/raw/company_expansion/food_consumer/NATF/annual/FY2025.pdf",
+      "pdf_page": 72,
+      "value_text": "44,587,462"
+    }
+  ]
+}

@@ -1,12 +1,22 @@
-"""Load and standardize Systems Limited annual financial JSON.
+"""Load and standardize a company's curated annual financial JSON.
 
-Does not invent or zero-fill missing values. Preserves evidence metadata.
+The company and periods come from the active run context (run_context.py); the default
+context is Systems Limited (SYS) FY2025 vs FY2024. Does not invent or zero-fill missing
+values. Preserves evidence and provenance metadata.
 """
 from __future__ import annotations
 
 import json
 from pathlib import Path
 from typing import Any
+
+import sys as _sys
+
+_FFI_ROOT = str(Path(__file__).resolve().parents[1])
+if _FFI_ROOT not in _sys.path:
+    _sys.path.insert(0, _FFI_ROOT)
+
+from run_context import get_context  # noqa: E402
 
 REQUIRED_FIELDS = (
     "Revenue",
@@ -19,8 +29,38 @@ REQUIRED_FIELDS = (
     "TotalEquity",
 )
 
+# Optional statement lines used only for extended ratios (operating margin, ROA, ROE).
+OPTIONAL_FIELDS = ("TotalAssets", "OperatingProfit")
+
+# Legacy constant (SYS default). Use required_periods() for the active run.
 REQUIRED_PERIODS = ("FY2024", "FY2025")
 ALLOWED_CURRENCY = "PKR"
+
+# Provenance metadata copied through unchanged when present (Stage B loader output).
+PROVENANCE_KEYS = (
+    "provenance",
+    "derived",
+    "formula",
+    "derived_from_observations",
+    "missing_declared",
+    "missing_reason",
+    "withheld_value",
+    "observation_id",
+    "report_id",
+    "pdf_path",
+    "original_value_text",
+    "original_unit",
+    "unit_scale_factor",
+    "value_source",
+    "validation_status",
+    "sign_normalized",
+    "sign_note",
+)
+
+
+def required_periods() -> tuple[str, ...]:
+    """Periods required for the active run (prior first, then current)."""
+    return get_context().periods
 
 # Canonical field names used throughout FinSight
 FIELD_ALIASES = {
@@ -48,11 +88,11 @@ def project_root() -> Path:
 
 
 def default_raw_path() -> Path:
-    return project_root() / "data" / "raw" / "SYS" / "SYS_annual.json"
+    return get_context().raw_path
 
 
 def default_clean_path() -> Path:
-    return project_root() / "data" / "clean" / "SYS_cleaned.json"
+    return get_context().clean_path
 
 
 def load_raw(path: Path | None = None) -> dict[str, Any]:
@@ -60,7 +100,7 @@ def load_raw(path: Path | None = None) -> dict[str, Any]:
     with raw_path.open(encoding="utf-8") as fh:
         data = json.load(fh)
     if not isinstance(data, dict):
-        raise ValueError("SYS_annual.json must be a JSON object")
+        raise ValueError(f"{raw_path.name} must be a JSON object")
     return data
 
 
@@ -137,6 +177,9 @@ def _clean_field(field_name: str, payload: Any, flags: list[str]) -> dict[str, A
         cleaned["derivation"] = payload["derivation"]
     if "role" in payload:
         cleaned["role"] = payload["role"]
+    for key in PROVENANCE_KEYS:
+        if key in payload:
+            cleaned[key] = payload[key]
 
     # Explicit original vs restated provenance for FY comparative figures.
     role = str(payload.get("role") or "").lower()
@@ -150,7 +193,7 @@ def _clean_field(field_name: str, payload: Any, flags: list[str]) -> dict[str, A
 
 def clean_period(period_key: str, block: dict[str, Any], flags: list[str]) -> dict[str, Any]:
     period_label = block.get("period", period_key)
-    if period_label not in REQUIRED_PERIODS:
+    if period_label not in required_periods():
         flags.append(f"{period_key}: unexpected period label '{period_label}'")
 
     raw_fields = block.get("fields") or {}
@@ -176,7 +219,14 @@ def clean_period(period_key: str, block: dict[str, Any], flags: list[str]) -> di
             )
             cleaned_fields[required]["metric"] = required
 
-    unknown = sorted(set(normalized_raw) - set(REQUIRED_FIELDS))
+    for optional in OPTIONAL_FIELDS:
+        if optional in normalized_raw:
+            cleaned_fields[optional] = _clean_field(
+                f"{period_key}.{optional}", normalized_raw[optional], flags
+            )
+            cleaned_fields[optional]["metric"] = optional
+
+    unknown = sorted(set(normalized_raw) - set(REQUIRED_FIELDS) - set(OPTIONAL_FIELDS))
     if unknown:
         flags.append(f"{period_key}: ignored non-required fields: {', '.join(unknown)}")
 
@@ -205,14 +255,17 @@ def clean_dataset(raw: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(periods_raw, dict):
         raise ValueError("periods must be an object")
 
-    for required_period in REQUIRED_PERIODS:
+    periods_needed = required_periods()
+    for required_period in periods_needed:
         if required_period not in periods_raw:
             flags.append(f"required period missing: {required_period}")
 
     cleaned_periods: dict[str, Any] = {}
     for period_key, block in periods_raw.items():
-        if period_key not in REQUIRED_PERIODS:
-            flags.append(f"skipping non-target period '{period_key}' (annual FY2024/FY2025 only)")
+        if period_key not in periods_needed:
+            flags.append(
+                f"skipping non-target period '{period_key}' (annual {'/'.join(periods_needed)} only)"
+            )
             continue
         if not isinstance(block, dict):
             raise ValueError(f"{period_key}: period block must be an object")
@@ -241,9 +294,13 @@ def clean_dataset(raw: dict[str, Any]) -> dict[str, Any]:
                 record["role"] = field.get("role")
             if field.get("value_basis") is not None:
                 record["value_basis"] = field.get("value_basis")
+            for key in ("provenance", "derived", "missing_declared", "missing_reason",
+                        "observation_id", "pdf_path", "unit_scale_factor"):
+                if key in field:
+                    record[key] = field[key]
             records.append(record)
 
-    return {
+    result = {
         "entity": raw.get("entity"),
         "name": raw.get("name"),
         "exchange": raw.get("exchange"),
@@ -256,8 +313,12 @@ def clean_dataset(raw: dict[str, Any]) -> dict[str, Any]:
         "records": records,
         "cleaning_flags": flags,
         "required_fields": list(REQUIRED_FIELDS),
-        "required_periods": list(REQUIRED_PERIODS),
+        "required_periods": list(periods_needed),
     }
+    for key in ("sector", "data_source"):
+        if raw.get(key) is not None:
+            result[key] = raw[key]
+    return result
 
 
 def save_cleaned(cleaned: dict[str, Any], path: Path | None = None) -> Path:

@@ -1,0 +1,323 @@
+{
+  "entity": "LUCK",
+  "source_claims": null,
+  "currency": "PKR",
+  "basis": "consolidated",
+  "period_kind": "annual",
+  "results": [
+    {
+      "claim_id": "C001",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 489.4,
+      "verified_value": 489.363447,
+      "unit": "PKR_billion",
+      "period": "FY2024",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 489.4 PKR_billion agrees with cleaned Revenue 489.363 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "LUCK-FY2024-Revenue"
+      ],
+      "source": "AR2024",
+      "pdf_page": 288,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C002",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 14.78,
+      "verified_value": 14.781804289522263,
+      "unit": "%",
+      "period": "FY2024",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 14.78 % agrees with computed NetProfitMargin 14.78180429 (rounded 14.78) within tolerance 0.005",
+      "evidence_ids": [
+        "LUCK-FY2024-NetProfitMargin",
+        "LUCK-FY2024-NetIncome",
+        "LUCK-FY2024-Revenue"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 288,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C003",
+      "metric": "Current ratio",
+      "metric_key": "CurrentRatio",
+      "claimed_value": 0.79,
+      "verified_value": 0.7882784788548527,
+      "unit": "x",
+      "period": "FY2024",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 0.79 x agrees with computed CurrentRatio 0.7882784789 (rounded 0.79) within tolerance 0.005",
+      "evidence_ids": [
+        "LUCK-FY2024-CurrentRatio",
+        "LUCK-FY2024-CurrentAssets",
+        "LUCK-FY2024-CurrentLiabilities"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 287,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C004",
+      "metric": "Net income",
+      "metric_key": "NetIncome",
+      "claimed_value": 72.3,
+      "verified_value": 72.336747,
+      "unit": "PKR_billion",
+      "period": "FY2024",
+      "comparison_period": "FY2023",
+      "value_basis": null,
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 72.3 PKR_billion agrees with cleaned NetIncome 72.3367 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "LUCK-FY2024-NetIncome"
+      ],
+      "source": "AR2024",
+      "pdf_page": 288,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": "FY2023",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C005",
+      "metric": "Net income",
+      "metric_key": "NetIncome",
+      "claimed_value": 59.5,
+      "verified_value": 59.537368,
+      "unit": "PKR_billion",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 59.5 PKR_billion agrees with cleaned NetIncome [restated] 59.5374 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "LUCK-FY2023-NetIncome"
+      ],
+      "source": "AR2024",
+      "pdf_page": 288,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C006",
+      "metric": "Debt-to-equity",
+      "metric_key": "DebtToEquity",
+      "claimed_value": 1.12,
+      "verified_value": 1.123615072611708,
+      "unit": "x",
+      "period": "FY2024",
+      "comparison_period": "FY2023",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 1.12 x agrees with computed DebtToEquity 1.123615073 (rounded 1.12) within tolerance 0.005",
+      "evidence_ids": [
+        "LUCK-FY2024-DebtToEquity",
+        "LUCK-FY2024-TotalLiabilities",
+        "LUCK-FY2024-TotalEquity"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 287,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": "FY2023",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C007",
+      "metric": "Debt-to-equity",
+      "metric_key": "DebtToEquity",
+      "claimed_value": 1.33,
+      "verified_value": 1.3308873079117116,
+      "unit": "x",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 1.33 x agrees with computed DebtToEquity [restated] 1.330887308 (rounded 1.33) within tolerance 0.005",
+      "evidence_ids": [
+        "LUCK-FY2023-DebtToEquity",
+        "LUCK-FY2023-TotalLiabilities",
+        "LUCK-FY2023-TotalEquity"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 287,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C008",
+      "metric": "Current ratio",
+      "metric_key": "CurrentRatio",
+      "claimed_value": 0.79,
+      "verified_value": 0.7882784788548527,
+      "unit": "x",
+      "period": "FY2024",
+      "comparison_period": "FY2023",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 0.79 x agrees with computed CurrentRatio 0.7882784789 (rounded 0.79) within tolerance 0.005",
+      "evidence_ids": [
+        "LUCK-FY2024-CurrentRatio",
+        "LUCK-FY2024-CurrentAssets",
+        "LUCK-FY2024-CurrentLiabilities"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 287,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": "FY2023",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C009",
+      "metric": "Current ratio",
+      "metric_key": "CurrentRatio",
+      "claimed_value": 0.69,
+      "verified_value": 0.6874024462234584,
+      "unit": "x",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 0.69 x agrees with computed CurrentRatio [restated] 0.6874024462 (rounded 0.69) within tolerance 0.005",
+      "evidence_ids": [
+        "LUCK-FY2023-CurrentRatio",
+        "LUCK-FY2023-CurrentAssets",
+        "LUCK-FY2023-CurrentLiabilities"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 287,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    }
+  ],
+  "summary": {
+    "total_claims": 9,
+    "supported": 9,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0
+  },
+  "note": "Initial verification compares extracted claims to cleaned source facts and independently computed metrics. No LLM was used for numerical checks.",
+  "logical_consistency": {
+    "issue_count": 0,
+    "issues": [],
+    "passed": true
+  }
+}

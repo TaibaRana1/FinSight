@@ -1,0 +1,849 @@
+{
+  "generated_at": "2026-12-08T01:45:04.444903+00:00",
+  "selection": "Deterministic stratified sample for manual review, with the page lines that carry each value.\n\n    Strata: grade (strong / moderate) x statement type x whether the page declares a detectable\n    unit. Within a stratum, observations are taken round-robin across companies (sorted by\n    ticker and observation id, no randomness), so the sample spans companies and sectors.",
+  "size": 24,
+  "observations": [
+    {
+      "ticker": "ANL",
+      "sector": "textile",
+      "report": "FY2021",
+      "period": "FY2021",
+      "metric": "CurrentAssets",
+      "statement_type": "financial_position",
+      "observation_id": "ANL_FY2021_SEPARATE_FP_current_assets_CUR_2021",
+      "stage_b_label": "Total current assets",
+      "stage_b_value_text": "22,628,100,470",
+      "stage_b_unit": "absolute",
+      "page_declared_unit": null,
+      "pdf_path": "data/raw/psx/textile/ANL/annual/FY2021.pdf",
+      "pdf_page": 49,
+      "page_head": [
+        "48 AZGARD NINE LIMITED",
+        "ANNUAL REPORT 2021TOMORROW’S DENIM TODAY",
+        "STATEMENT OF FINANCIAL POSITION",
+        "As at June 30, 2021",
+        "2021 2020"
+      ],
+      "value_lines": [
+        "22,628,100,470",
+        "22,628,100,470 22,981,326,174"
+      ],
+      "checks": {
+        "value_token": true,
+        "value_digits_anywhere": true,
+        "label_on_page": true,
+        "label_value_same_line": false,
+        "statement_on_page": true,
+        "unit_on_page": true,
+        "year_on_page": true,
+        "grade": "moderate"
+      }
+    },
+    {
+      "ticker": "ACPL",
+      "sector": "cement",
+      "report": "FY2023",
+      "period": "FY2023",
+      "metric": "CurrentLiabilities",
+      "statement_type": "financial_position",
+      "observation_id": "ACPL_FY2023_UNCONSOL_FP_current_liabilities_CUR_2023",
+      "stage_b_label": "Total current liabilities",
+      "stage_b_value_text": "14,226,488",
+      "stage_b_unit": "thousand",
+      "page_declared_unit": "thousand",
+      "pdf_path": "data/raw/psx/cement/ACPL/annual/FY2023.pdf",
+      "pdf_page": 86,
+      "page_head": [
+        "Attock Cement Pakistan Limited Annual Report 2023",
+        "83",
+        "Unconsolidated Statement of Financial Position",
+        "As at June 30, 2023",
+        "2023 2022"
+      ],
+      "value_lines": [
+        "14,226,488  11,379,910"
+      ],
+      "checks": {
+        "value_token": true,
+        "value_digits_anywhere": true,
+        "label_on_page": true,
+        "label_value_same_line": false,
+        "statement_on_page": true,
+        "unit_on_page": true,
+        "year_on_page": true,
+        "grade": "moderate"
+      }
+    },
+    {
+      "ticker": "ANL",
+      "sector": "textile",
+      "report": "FY2021",
+      "period": "FY2020",
+      "metric": "NetIncome",
+      "statement_type": "profit_or_loss",
+      "observation_id": "ANL_FY2021_SEPARATE_PL_profit_after_tax_CMP_2020",
+      "stage_b_label": "Profit / (loss) after taxation",
+      "stage_b_value_text": "(389,449,153)",
+      "stage_b_unit": "absolute",
+      "page_declared_unit": null,
+      "pdf_path": "data/raw/psx/textile/ANL/annual/FY2021.pdf",
+      "pdf_page": 50,
+      "page_head": [
+        "49AZGARD NINE LIMITED",
+        "TOMORROW’S DENIM TODAY ANNUAL REPORT 2021",
+        "STATEMENT OF PROFIT OR LOSS",
+        "For the year ended June 30, 2021",
+        "Lahore Chief Executive Officer Chief Financial OfficerDirector"
+      ],
+      "value_lines": [
+        "(389,449,153)"
+      ],
+      "checks": {
+        "value_token": true,
+        "value_digits_anywhere": true,
+        "label_on_page": true,
+        "label_value_same_line": false,
+        "statement_on_page": true,
+        "unit_on_page": true,
+        "year_on_page": true,
+        "grade": "moderate"
+      }
+    },
+    {
+      "ticker": "BWCL",
+      "sector": "cement",
+      "report": "FY2022",
+      "period": "FY2022",
+      "metric": "Revenue",
+      "statement_type": "profit_or_loss",
+      "observation_id": "BWCL_FY2022_SEPARATE_PL_revenue_CUR_2022",
+      "stage_b_label": "Net turnover",
+      "stage_b_value_text": "72,370,531",
+      "stage_b_unit": "thousand",
+      "page_declared_unit": "thousand",
+      "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2022.pdf",
+      "pdf_page": 40,
+      "page_head": [
+        "CHIEF FINANCIAL OFFICER  CHIEF EXECUTIVEDIRECTOR",
+        "BESTWAY CEMENT LIMITED",
+        "STATEMENT OF PROFIT OR LOSS",
+        "FOR THE YEAR ENDED 30 JUNE 2022",
+        "Gross turnover"
+      ],
+      "value_lines": [
+        "72,370,531"
+      ],
+      "checks": {
+        "value_token": true,
+        "value_digits_anywhere": true,
+        "label_on_page": true,
+        "label_value_same_line": false,
+        "statement_on_page": true,
+        "unit_on_page": true,
+        "year_on_page": true,
+        "grade": "moderate"
+      }
+    },
+    {
+      "ticker": "KML",
+      "sector": "textile",
+      "report": "FY2021",
+      "period": "FY2021",
+      "metric": "TotalLiabilities",
+      "statement_type": "financial_position",
+      "observation_id": "KML_FY2021_SEPARATE_FP_total_liabilities_CUR_2021",
+      "stage_b_label": "Total liabilities",
+      "stage_b_value_text": "8,471,796,748",
+      "stage_b_unit": "absolute",
+      "page_declared_unit": null,
+      "pdf_path": "data/raw/psx/textile/KML/annual/FY2021.pdf",
+      "pdf_page": 65,
+      "page_head": [
+        "64",
+        "Kohinoor Mills Limited",
+        "STATEMENT OF FINANCIAL POSITION",
+        "AS AT 30 JUNE 2021",
+        "AAMIR FAYYAZ SHEIKH  KAMRAN SHAHID"
+      ],
+      "value_lines": [
+        "Total liabilities   8,471,796,748   6,206,713,062"
+      ],
+      "checks": {
+        "value_token": true,
+        "value_digits_anywhere": true,
+        "label_on_page": true,
+        "label_value_same_line": true,
+        "statement_on_page": true,
+        "unit_on_page": true,
+        "year_on_page": true,
+        "grade": "strong"
+      }
+    },
+    {
+      "ticker": "ACPL",
+      "sector": "cement",
+      "report": "FY2023",
+      "period": "FY2023",
+      "metric": "TotalLiabilities",
+      "statement_type": "financial_position",
+      "observation_id": "ACPL_FY2023_UNCONSOL_FP_total_liabilities_CUR_2023",
+      "stage_b_label": "Total liabilities",
+      "stage_b_value_text": "24,698,754",
+      "stage_b_unit": "thousand",
+      "page_declared_unit": "thousand",
+      "pdf_path": "data/raw/psx/cement/ACPL/annual/FY2023.pdf",
+      "pdf_page": 86,
+      "page_head": [
+        "Attock Cement Pakistan Limited Annual Report 2023",
+        "83",
+        "Unconsolidated Statement of Financial Position",
+        "As at June 30, 2023",
+        "2023 2022"
+      ],
+      "value_lines": [
+        "Total liabilities  24,698,754  21,752,743"
+      ],
+      "checks": {
+        "value_token": true,
+        "value_digits_anywhere": true,
+        "label_on_page": true,
+        "label_value_same_line": true,
+        "statement_on_page": true,
+        "unit_on_page": true,
+        "year_on_page": true,
+        "grade": "strong"
+      }
+    },
+    {
+      "ticker": "ANL",
+      "sector": "textile",
+      "report": "FY2021",
+      "period": "FY2021",
+      "metric": "Revenue",
+      "statement_type": "profit_or_loss",
+      "observation_id": "ANL_FY2021_SEPARATE_PL_revenue_CUR_2021",
+      "stage_b_label": "Sales - net",
+      "stage_b_value_text": "22,070,230,674",
+      "stage_b_unit": "absolute",
+      "page_declared_unit": null,
+      "pdf_path": "data/raw/psx/textile/ANL/annual/FY2021.pdf",
+      "pdf_page": 50,
+      "page_head": [
+        "49AZGARD NINE LIMITED",
+        "TOMORROW’S DENIM TODAY ANNUAL REPORT 2021",
+        "STATEMENT OF PROFIT OR LOSS",
+        "For the year ended June 30, 2021",
+        "Lahore Chief Executive Officer Chief Financial OfficerDirector"
+      ],
+      "value_lines": [
+        "Sales - net 31 22,070,230,674          16,909,299,380"
+      ],
+      "checks": {
+        "value_token": true,
+        "value_digits_anywhere": true,
+        "label_on_page": true,
+        "label_value_same_line": true,
+        "statement_on_page": true,
+        "unit_on_page": true,
+        "year_on_page": true,
+        "grade": "strong"
+      }
+    },
+    {
+      "ticker": "ACPL",
+      "sector": "cement",
+      "report": "FY2023",
+      "period": "FY2023",
+      "metric": "Revenue",
+      "statement_type": "profit_or_loss",
+      "observation_id": "ACPL_FY2023_UNCONSOL_PL_revenue_CUR_2023",
+      "stage_b_label": "Revenue from contracts with customers",
+      "stage_b_value_text": "25,477,355",
+      "stage_b_unit": "thousand",
+      "page_declared_unit": "thousand",
+      "pdf_path": "data/raw/psx/cement/ACPL/annual/FY2023.pdf",
+      "pdf_page": 87,
+      "page_head": [
+        "Attock Cement Pakistan Limited Annual Report 2023",
+        "84",
+        "Unconsolidated Statement of Profit or Loss and other Comprehensive Income",
+        "For the year ended June 30, 2023",
+        "2023 2022"
+      ],
+      "value_lines": [
+        "Revenue from contracts with customers 26  25,477,355  20,479,142"
+      ],
+      "checks": {
+        "value_token": true,
+        "value_digits_anywhere": true,
+        "label_on_page": true,
+        "label_value_same_line": true,
+        "statement_on_page": true,
+        "unit_on_page": true,
+        "year_on_page": true,
+        "grade": "strong"
+      }
+    },
+    {
+      "ticker": "KML",
+      "sector": "textile",
+      "report": "FY2021",
+      "period": "FY2021",
+      "metric": "CurrentAssets",
+      "statement_type": "financial_position",
+      "observation_id": "KML_FY2021_SEPARATE_FP_current_assets_CUR_2021",
+      "stage_b_label": "Total current assets",
+      "stage_b_value_text": "6,439,637,836",
+      "stage_b_unit": "absolute",
+      "page_declared_unit": null,
+      "pdf_path": "data/raw/psx/textile/KML/annual/FY2021.pdf",
+      "pdf_page": 66,
+      "page_head": [
+        "65",
+        "Annual Report 2021",
+        "SHAHBAZ MUNIR",
+        "DIRECTOR",
+        "Note 2021 2020"
+      ],
+      "value_lines": [
+        "6,439,637,836   5,068,911,037"
+      ],
+      "checks": {
+        "value_token": true,
+        "value_digits_anywhere": true,
+        "label_on_page": true,
+        "label_value_same_line": false,
+        "statement_on_page": false,
+        "unit_on_page": true,
+        "year_on_page": true,
+        "grade": "moderate"
+      }
+    },
+    {
+      "ticker": "ATRL",
+      "sector": "refinery",
+      "report": "FY2022",
+      "period": "FY2022",
+      "metric": "CurrentAssets",
+      "statement_type": "financial_position",
+      "observation_id": "ATRL_FY2022_CONSOL_FP_current_assets_CUR_2022",
+      "stage_b_label": "Total current assets",
+      "stage_b_value_text": "78,891,693",
+      "stage_b_unit": "thousand",
+      "page_declared_unit": "thousand",
+      "pdf_path": "data/raw/company_expansion/refinery/ATRL/annual/FY2022.pdf",
+      "pdf_page": 187,
+      "page_head": [
+        "June 30, June 30,",
+        "2022 2021",
+        "Note Rs ‘000 Rs ‘000",
+        "ASSETS",
+        "NON CURRENT ASSETS"
+      ],
+      "value_lines": [
+        "78,891,693   42,193,898"
+      ],
+      "checks": {
+        "value_token": true,
+        "value_digits_anywhere": true,
+        "label_on_page": true,
+        "label_value_same_line": false,
+        "statement_on_page": false,
+        "unit_on_page": false,
+        "year_on_page": true,
+        "grade": "moderate"
+      }
+    },
+    {
+      "ticker": "SYS",
+      "sector": "technology",
+      "report": "FY2023",
+      "period": "FY2023",
+      "metric": "Revenue",
+      "statement_type": "profit_or_loss",
+      "observation_id": "SYS_FY2023_CONSOL_PL_revenue_CUR_2023",
+      "stage_b_label": "Revenue from contracts with customers - net",
+      "stage_b_value_text": "53,435,483,177",
+      "stage_b_unit": "absolute",
+      "page_declared_unit": null,
+      "pdf_path": "data/raw/company_expansion/technology/SYS/annual/FY2023.pdf",
+      "pdf_page": 176,
+      "page_head": [
+        "173 ANNUAL REPORT 2023 |",
+        "53,435,483,177",
+        "(39,778,797,390)",
+        "13,656,685,787",
+        ""
+      ],
+      "value_lines": [
+        "53,435,483,177"
+      ],
+      "checks": {
+        "value_token": true,
+        "value_digits_anywhere": true,
+        "label_on_page": true,
+        "label_value_same_line": false,
+        "statement_on_page": true,
+        "unit_on_page": true,
+        "year_on_page": true,
+        "grade": "moderate"
+      }
+    },
+    {
+      "ticker": "LUCK",
+      "sector": "cement",
+      "report": "FY2021",
+      "period": "FY2021",
+      "metric": "Revenue",
+      "statement_type": "profit_or_loss",
+      "observation_id": "PHASE15_REBIND_LUCK_2021_CONSOL_revenue_current",
+      "stage_b_label": "Revenue",
+      "stage_b_value_text": "267,725,109",
+      "stage_b_unit": "thousand",
+      "page_declared_unit": "thousand",
+      "pdf_path": "data/raw/psx/cement/LUCK/annual/FY2021.pdf",
+      "pdf_page": 237,
+      "page_head": [
+        "Note  2021  2020",
+        "",
+        "(PKR in ‘000’)",
+        "Revenue",
+        "31.1"
+      ],
+      "value_lines": [
+        "267,725,109"
+      ],
+      "checks": {
+        "value_token": true,
+        "value_digits_anywhere": true,
+        "label_on_page": true,
+        "label_value_same_line": false,
+        "statement_on_page": true,
+        "unit_on_page": null,
+        "year_on_page": true,
+        "grade": "moderate"
+      }
+    },
+    {
+      "ticker": "NCL",
+      "sector": "textile",
+      "report": "FY2021",
+      "period": "FY2021",
+      "metric": "TotalLiabilities",
+      "statement_type": "financial_position",
+      "observation_id": "NCL_FY2021_CONSOL_FP_total_liabilities_CUR_2021",
+      "stage_b_label": "Total liabilities",
+      "stage_b_value_text": "44,584,794,603",
+      "stage_b_unit": "absolute",
+      "page_declared_unit": null,
+      "pdf_path": "data/raw/psx/textile/NCL/annual/FY2021.pdf",
+      "pdf_page": 114,
+      "page_head": [
+        "2021 2020",
+        "Note Rupees Rupees",
+        "EQUITY AND LIABILITIES",
+        "SHARE CAPITAL AND RESERVES",
+        "Authorized share capital 3 4,200,000,000 4,200,000,000"
+      ],
+      "value_lines": [
+        "Total liabilities    44,584,794,603 46,158,768,358"
+      ],
+      "checks": {
+        "value_token": true,
+        "value_digits_anywhere": true,
+        "label_on_page": true,
+        "label_value_same_line": true,
+        "statement_on_page": true,
+        "unit_on_page": true,
+        "year_on_page": true,
+        "grade": "strong"
+      }
+    },
+    {
+      "ticker": "DGKC",
+      "sector": "cement",
+      "report": "FY2022",
+      "period": "FY2022",
+      "metric": "TotalEquity",
+      "statement_type": "financial_position",
+      "observation_id": "DGKC_FY2022_CONSOL_FP_equity_CUR_2022",
+      "stage_b_label": "Total equity",
+      "stage_b_value_text": "72,643,712",
+      "stage_b_unit": "thousand",
+      "page_declared_unit": "thousand",
+      "pdf_path": "data/raw/psx/cement/DGKC/annual/FY2022.pdf",
+      "pdf_page": 197,
+      "page_head": [
+        "2022 2021",
+        "Note (Rupees in thousand)",
+        "",
+        "EQUITY AND LIABILITIES",
+        "CAPITAL AND RESERVES"
+      ],
+      "value_lines": [
+        "Total equity  72,643,712 75,876,187"
+      ],
+      "checks": {
+        "value_token": true,
+        "value_digits_anywhere": true,
+        "label_on_page": true,
+        "label_value_same_line": true,
+        "statement_on_page": true,
+        "unit_on_page": true,
+        "year_on_page": true,
+        "grade": "strong"
+      }
+    },
+    {
+      "ticker": "KML",
+      "sector": "textile",
+      "report": "FY2021",
+      "period": "FY2021",
+      "metric": "Revenue",
+      "statement_type": "profit_or_loss",
+      "observation_id": "KML_FY2021_SEPARATE_PL_revenue_CUR_2021",
+      "stage_b_label": "REVENUE",
+      "stage_b_value_text": "13,241,029,839",
+      "stage_b_unit": "absolute",
+      "page_declared_unit": null,
+      "pdf_path": "data/raw/psx/textile/KML/annual/FY2021.pdf",
+      "pdf_page": 67,
+      "page_head": [
+        "66",
+        "Kohinoor Mills Limited",
+        "Note 2021 2020",
+        "Rupees Rupees",
+        ""
+      ],
+      "value_lines": [
+        "REVENUE 29  13,241,029,839   11,997,808,169"
+      ],
+      "checks": {
+        "value_token": true,
+        "value_digits_anywhere": true,
+        "label_on_page": true,
+        "label_value_same_line": true,
+        "statement_on_page": true,
+        "unit_on_page": true,
+        "year_on_page": true,
+        "grade": "strong"
+      }
+    },
+    {
+      "ticker": "ATRL",
+      "sector": "refinery",
+      "report": "FY2022",
+      "period": "FY2022",
+      "metric": "Revenue",
+      "statement_type": "profit_or_loss",
+      "observation_id": "ATRL_FY2022_CONSOL_PL_revenue_CUR_2022",
+      "stage_b_label": "Net sales",
+      "stage_b_value_text": "262,107,219",
+      "stage_b_unit": "thousand",
+      "page_declared_unit": "thousand",
+      "pdf_path": "data/raw/company_expansion/refinery/ATRL/annual/FY2022.pdf",
+      "pdf_page": 188,
+      "page_head": [
+        "2022 2021",
+        "Note Rs ‘000 Rs ‘000",
+        "Gross sales 24  305,519,808   192,361,466",
+        "Taxes, duties, levies and price differential 25  (43,412,589)  (64,525,537)",
+        "Net sales   262,107,219   127,835,929"
+      ],
+      "value_lines": [
+        "Net sales   262,107,219   127,835,929"
+      ],
+      "checks": {
+        "value_token": true,
+        "value_digits_anywhere": true,
+        "label_on_page": true,
+        "label_value_same_line": true,
+        "statement_on_page": true,
+        "unit_on_page": false,
+        "year_on_page": true,
+        "grade": "strong"
+      }
+    },
+    {
+      "ticker": "KOHC",
+      "sector": "cement",
+      "report": "FY2021",
+      "period": "FY2021",
+      "metric": "CurrentAssets",
+      "statement_type": "financial_position",
+      "observation_id": "KOHC_FY2021_SEPARATE_FP_current_assets_CUR_2021",
+      "stage_b_label": "Total current assets",
+      "stage_b_value_text": "9,848,798,714",
+      "stage_b_unit": "absolute",
+      "page_declared_unit": null,
+      "pdf_path": "data/raw/psx/cement/KOHC/annual/FY2021.pdf",
+      "pdf_page": 45,
+      "page_head": [
+        "(Restated)",
+        "2021 2020",
+        "Note Rupees Rupees",
+        "ASSETS",
+        "Non current assets"
+      ],
+      "value_lines": [
+        "9,848,798,714   5,237,623,778"
+      ],
+      "checks": {
+        "value_token": true,
+        "value_digits_anywhere": true,
+        "label_on_page": true,
+        "label_value_same_line": false,
+        "statement_on_page": false,
+        "unit_on_page": true,
+        "year_on_page": true,
+        "grade": "moderate"
+      }
+    },
+    {
+      "ticker": "BWCL",
+      "sector": "cement",
+      "report": "FY2022",
+      "period": "FY2022",
+      "metric": "CurrentAssets",
+      "statement_type": "financial_position",
+      "observation_id": "BWCL_FY2022_SEPARATE_FP_current_assets_CUR_2022",
+      "stage_b_label": "Total current assets",
+      "stage_b_value_text": "25,690,357",
+      "stage_b_unit": "thousand",
+      "page_declared_unit": "thousand",
+      "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2022.pdf",
+      "pdf_page": 39,
+      "page_head": [
+        "ANNUAL REPORT 2022 35",
+        "CHIEF FINANCIAL OFFICER  CHIEF EXECUTIVEDIRECTOR",
+        "BESTWAY CEMENT LIMITED",
+        "STATEMENT OF FINANCIAL POSITION",
+        "AS AT 30 JUNE 2022"
+      ],
+      "value_lines": [
+        "25,690,357"
+      ],
+      "checks": {
+        "value_token": true,
+        "value_digits_anywhere": true,
+        "label_on_page": true,
+        "label_value_same_line": false,
+        "statement_on_page": true,
+        "unit_on_page": true,
+        "year_on_page": true,
+        "grade": "moderate"
+      }
+    },
+    {
+      "ticker": "ANL",
+      "sector": "textile",
+      "report": "FY2021",
+      "period": "FY2020",
+      "metric": "OperatingProfit",
+      "statement_type": "profit_or_loss",
+      "observation_id": "ANL_FY2021_SEPARATE_PL_operating_profit_CMP_2020",
+      "stage_b_label": "Profit from operations",
+      "stage_b_value_text": "1,027,353,373",
+      "stage_b_unit": "absolute",
+      "page_declared_unit": null,
+      "pdf_path": "data/raw/psx/textile/ANL/annual/FY2021.pdf",
+      "pdf_page": 50,
+      "page_head": [
+        "49AZGARD NINE LIMITED",
+        "TOMORROW’S DENIM TODAY ANNUAL REPORT 2021",
+        "STATEMENT OF PROFIT OR LOSS",
+        "For the year ended June 30, 2021",
+        "Lahore Chief Executive Officer Chief Financial OfficerDirector"
+      ],
+      "value_lines": [
+        "1,027,353,373"
+      ],
+      "checks": {
+        "value_token": true,
+        "value_digits_anywhere": true,
+        "label_on_page": true,
+        "label_value_same_line": false,
+        "statement_on_page": true,
+        "unit_on_page": true,
+        "year_on_page": true,
+        "grade": "moderate"
+      }
+    },
+    {
+      "ticker": "BWCL",
+      "sector": "cement",
+      "report": "FY2022",
+      "period": "FY2022",
+      "metric": "CostOfRevenue",
+      "statement_type": "profit_or_loss",
+      "observation_id": "BWCL_FY2022_SEPARATE_PL_cost_of_sales_CUR_2022",
+      "stage_b_label": "Cost of sales",
+      "stage_b_value_text": "(49,377,451)",
+      "stage_b_unit": "thousand",
+      "page_declared_unit": "thousand",
+      "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2022.pdf",
+      "pdf_page": 40,
+      "page_head": [
+        "CHIEF FINANCIAL OFFICER  CHIEF EXECUTIVEDIRECTOR",
+        "BESTWAY CEMENT LIMITED",
+        "STATEMENT OF PROFIT OR LOSS",
+        "FOR THE YEAR ENDED 30 JUNE 2022",
+        "Gross turnover"
+      ],
+      "value_lines": [
+        "(49,377,451)"
+      ],
+      "checks": {
+        "value_token": true,
+        "value_digits_anywhere": true,
+        "label_on_page": true,
+        "label_value_same_line": false,
+        "statement_on_page": true,
+        "unit_on_page": true,
+        "year_on_page": true,
+        "grade": "moderate"
+      }
+    },
+    {
+      "ticker": "SFL",
+      "sector": "textile",
+      "report": "FY2021",
+      "period": "FY2021",
+      "metric": "TotalLiabilities",
+      "statement_type": "financial_position",
+      "observation_id": "SFL_FY2021_CONSOL_FP_total_liabilities_CUR_2021",
+      "stage_b_label": "Total liabilities",
+      "stage_b_value_text": "29,691,826,355",
+      "stage_b_unit": "absolute",
+      "page_declared_unit": null,
+      "pdf_path": "data/raw/psx/textile/SFL/annual/FY2021.pdf",
+      "pdf_page": 116,
+      "page_head": [
+        "114",
+        "Annual Report 2021",
+        "Note 2021 Rupees 2020 Rupees",
+        "ASSETS",
+        "Non current assets"
+      ],
+      "value_lines": [
+        "Total liabilities 29,691,826,355  26,195,771,120"
+      ],
+      "checks": {
+        "value_token": true,
+        "value_digits_anywhere": true,
+        "label_on_page": true,
+        "label_value_same_line": true,
+        "statement_on_page": true,
+        "unit_on_page": true,
+        "year_on_page": true,
+        "grade": "strong"
+      }
+    },
+    {
+      "ticker": "FML",
+      "sector": "textile",
+      "report": "FY2025",
+      "period": "FY2025",
+      "metric": "TotalAssets",
+      "statement_type": "financial_position",
+      "observation_id": "FML_FY2025_SEPARATE_FP_total_assets_CUR_2025",
+      "stage_b_label": "TOTAL ASSETS",
+      "stage_b_value_text": "83,817,015",
+      "stage_b_unit": "thousand",
+      "page_declared_unit": "thousand",
+      "pdf_path": "data/raw/psx/textile/FML/annual/FY2025.pdf",
+      "pdf_page": 86,
+      "page_head": [
+        "Note 2025",
+        "-----------(Rupees in '000)-----------",
+        "2024",
+        "ASSETS",
+        "Non-current assets"
+      ],
+      "value_lines": [
+        "TOTAL ASSETS  83,817,015   80,880,043",
+        "TOTAL EQUITY AND LIABILITIES   83,817,015   80,880,043"
+      ],
+      "checks": {
+        "value_token": true,
+        "value_digits_anywhere": true,
+        "label_on_page": true,
+        "label_value_same_line": true,
+        "statement_on_page": true,
+        "unit_on_page": true,
+        "year_on_page": true,
+        "grade": "strong"
+      }
+    },
+    {
+      "ticker": "KOHC",
+      "sector": "cement",
+      "report": "FY2021",
+      "period": "FY2021",
+      "metric": "Revenue",
+      "statement_type": "profit_or_loss",
+      "observation_id": "KOHC_FY2021_SEPARATE_PL_revenue_CUR_2021",
+      "stage_b_label": "Sales-net",
+      "stage_b_value_text": "24,057,375,992",
+      "stage_b_unit": "absolute",
+      "page_declared_unit": null,
+      "pdf_path": "data/raw/psx/cement/KOHC/annual/FY2021.pdf",
+      "pdf_page": 46,
+      "page_head": [
+        "STATEMENT OF",
+        "PROFIT OR LOSS",
+        "For the year ended 30 June 2021",
+        "(Restated)",
+        "2021 2020"
+      ],
+      "value_lines": [
+        "Sales-net 25   24,057,375,992  11,300,240,540"
+      ],
+      "checks": {
+        "value_token": true,
+        "value_digits_anywhere": true,
+        "label_on_page": true,
+        "label_value_same_line": true,
+        "statement_on_page": true,
+        "unit_on_page": true,
+        "year_on_page": true,
+        "grade": "strong"
+      }
+    },
+    {
+      "ticker": "DGKC",
+      "sector": "cement",
+      "report": "FY2022",
+      "period": "FY2022",
+      "metric": "Revenue",
+      "statement_type": "profit_or_loss",
+      "observation_id": "DGKC_FY2022_CONSOL_PL_revenue_CUR_2022",
+      "stage_b_label": "Revenue",
+      "stage_b_value_text": "62,259,476",
+      "stage_b_unit": "thousand",
+      "page_declared_unit": "thousand",
+      "pdf_path": "data/raw/psx/cement/DGKC/annual/FY2022.pdf",
+      "pdf_page": 199,
+      "page_head": [
+        "2022 2021",
+        "Note (Rupees in thousand)",
+        "Revenue  32 62,259,476 49,074,877",
+        "Cost of sales 33 (50,934,245) (40,067,473)",
+        "Gross profit     11,325,231 9,007,404"
+      ],
+      "value_lines": [
+        "Revenue  32 62,259,476 49,074,877"
+      ],
+      "checks": {
+        "value_token": true,
+        "value_digits_anywhere": true,
+        "label_on_page": true,
+        "label_value_same_line": true,
+        "statement_on_page": true,
+        "unit_on_page": true,
+        "year_on_page": true,
+        "grade": "strong"
+      }
+    }
+  ]
+}

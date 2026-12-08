@@ -1,0 +1,456 @@
+{
+  "entity": "ACPL",
+  "name": "Attock Cement Pakistan Limited",
+  "currency": "PKR",
+  "basis": "unconsolidated",
+  "period_kind": "annual",
+  "comparison": "FY2023 vs FY2022",
+  "metrics_by_period": {
+    "FY2022": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2022",
+        "value": 18.078682202603996,
+        "rounded": 18.08,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "ACPL-FY2022-GrossProfit",
+          "ACPL-FY2022-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "GrossProfit": 3702359000.0,
+          "Revenue": 20479142000.0
+        },
+        "source_document": "AR2023",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "GrossProfitMargin",
+            "period": "FY2022",
+            "value": null,
+            "rounded": null,
+            "unit": "percent",
+            "formula": "GrossProfit / Revenue * 100",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "available": false,
+            "unavailable_reason": "Missing original inputs: GrossProfit, Revenue"
+          },
+          "restated": {
+            "metric": "GrossProfitMargin",
+            "period": "FY2022",
+            "value": 18.078682202603996,
+            "rounded": 18.08,
+            "unit": "percent",
+            "formula": "GrossProfit / Revenue * 100",
+            "inputs": [
+              "ACPL-FY2022-GrossProfit",
+              "ACPL-FY2022-Revenue"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "GrossProfit": 3702359000.0,
+              "Revenue": 20479142000.0
+            },
+            "source_document": "AR2023",
+            "available": true
+          }
+        }
+      },
+      "NetProfitMargin": {
+        "metric": "NetProfitMargin",
+        "period": "FY2022",
+        "value": 5.4767480004777545,
+        "rounded": 5.48,
+        "unit": "percent",
+        "formula": "NetIncome / Revenue * 100",
+        "inputs": [
+          "ACPL-FY2022-NetIncome",
+          "ACPL-FY2022-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2022",
+        "value": null,
+        "rounded": null,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "available": false,
+        "unavailable_reason": "Missing restated inputs: TotalEquity",
+        "by_basis": {
+          "original": {
+            "metric": "DebtToEquity",
+            "period": "FY2022",
+            "value": null,
+            "rounded": null,
+            "unit": "ratio",
+            "formula": "TotalLiabilities / TotalEquity",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "available": false,
+            "unavailable_reason": "Missing original inputs: TotalLiabilities, TotalEquity"
+          },
+          "restated": {
+            "metric": "DebtToEquity",
+            "period": "FY2022",
+            "value": null,
+            "rounded": null,
+            "unit": "ratio",
+            "formula": "TotalLiabilities / TotalEquity",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "available": false,
+            "unavailable_reason": "Missing restated inputs: TotalEquity"
+          }
+        }
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2022",
+        "value": null,
+        "rounded": null,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "available": false,
+        "unavailable_reason": "Missing restated inputs: CurrentAssets",
+        "by_basis": {
+          "original": {
+            "metric": "CurrentRatio",
+            "period": "FY2022",
+            "value": null,
+            "rounded": null,
+            "unit": "ratio",
+            "formula": "CurrentAssets / CurrentLiabilities",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "available": false,
+            "unavailable_reason": "Missing original inputs: CurrentAssets, CurrentLiabilities"
+          },
+          "restated": {
+            "metric": "CurrentRatio",
+            "period": "FY2022",
+            "value": null,
+            "rounded": null,
+            "unit": "ratio",
+            "formula": "CurrentAssets / CurrentLiabilities",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "available": false,
+            "unavailable_reason": "Missing restated inputs: CurrentAssets"
+          }
+        }
+      }
+    },
+    "FY2023": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2023",
+        "value": 22.27093432579638,
+        "rounded": 22.27,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "ACPL-FY2023-GrossProfit",
+          "ACPL-FY2023-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2023",
+        "available": true
+      },
+      "NetProfitMargin": {
+        "metric": "NetProfitMargin",
+        "period": "FY2023",
+        "value": 5.9506255653304665,
+        "rounded": 5.95,
+        "unit": "percent",
+        "formula": "NetIncome / Revenue * 100",
+        "inputs": [
+          "ACPL-FY2023-NetIncome",
+          "ACPL-FY2023-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      },
+      "RevenueGrowth": {
+        "metric": "RevenueGrowth",
+        "period": "FY2023",
+        "value": 24.406359407049376,
+        "rounded": 24.41,
+        "unit": "percent",
+        "formula": "(FY2023 Revenue - FY2022 Revenue) / abs(FY2022 Revenue) * 100",
+        "inputs": [
+          "ACPL-FY2023-Revenue",
+          "ACPL-FY2022-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      }
+    }
+  },
+  "dual_basis_fy2024_ratios": {
+    "original": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2022",
+        "value": null,
+        "rounded": null,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "available": false,
+        "unavailable_reason": "Missing original inputs: GrossProfit, Revenue"
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2022",
+        "value": null,
+        "rounded": null,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "available": false,
+        "unavailable_reason": "Missing original inputs: TotalLiabilities, TotalEquity"
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2022",
+        "value": null,
+        "rounded": null,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "available": false,
+        "unavailable_reason": "Missing original inputs: CurrentAssets, CurrentLiabilities"
+      }
+    },
+    "restated": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2022",
+        "value": 18.078682202603996,
+        "rounded": 18.08,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "ACPL-FY2022-GrossProfit",
+          "ACPL-FY2022-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "GrossProfit": 3702359000.0,
+          "Revenue": 20479142000.0
+        },
+        "source_document": "AR2023",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2022",
+        "value": null,
+        "rounded": null,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "available": false,
+        "unavailable_reason": "Missing restated inputs: TotalEquity"
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2022",
+        "value": null,
+        "rounded": null,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "available": false,
+        "unavailable_reason": "Missing restated inputs: CurrentAssets"
+      }
+    }
+  },
+  "headline_fy2025": {
+    "RevenueGrowth": 24.41,
+    "GrossProfitMargin": 22.27,
+    "NetProfitMargin": 5.95,
+    "DebtToEquity": null,
+    "CurrentRatio": null
+  },
+  "benchmarks": {
+    "all_match": null,
+    "results": [],
+    "note": "No external benchmark exists for this company-year."
+  },
+  "current_period": "FY2023",
+  "prior_period": "FY2022",
+  "extended_metrics_by_period": {
+    "FY2022": {
+      "OperatingMargin": {
+        "metric": "OperatingMargin",
+        "period": "FY2022",
+        "value": 12.515573162195956,
+        "rounded": 12.52,
+        "unit": "percent",
+        "formula": "OperatingProfit / Revenue * 100",
+        "inputs": [
+          "ACPL-FY2022-OperatingProfit",
+          "ACPL-FY2022-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "OperatingProfit": 2563082000.0,
+          "Revenue": 20479142000.0
+        },
+        "available": true
+      },
+      "ReturnOnAssets": {
+        "metric": "ReturnOnAssets",
+        "period": "FY2022",
+        "value": 2.8579731146049023,
+        "rounded": 2.86,
+        "unit": "percent",
+        "formula": "NetIncome / TotalAssets * 100",
+        "inputs": [
+          "ACPL-FY2022-NetIncome",
+          "ACPL-FY2022-TotalAssets"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 1121591000.0,
+          "TotalAssets": 39244281000.0
+        },
+        "available": true
+      },
+      "ReturnOnEquity": {
+        "metric": "ReturnOnEquity",
+        "period": "FY2022",
+        "value": null,
+        "rounded": null,
+        "unit": "percent",
+        "formula": "NetIncome / TotalEquity * 100",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "reported",
+        "available": false,
+        "unavailable_reason": "TotalEquity unavailable (not reported in Stage B for this basis/period)"
+      }
+    },
+    "FY2023": {
+      "OperatingMargin": {
+        "metric": "OperatingMargin",
+        "period": "FY2023",
+        "value": 12.433672961734057,
+        "rounded": 12.43,
+        "unit": "percent",
+        "formula": "OperatingProfit / Revenue * 100",
+        "inputs": [
+          "ACPL-FY2023-OperatingProfit",
+          "ACPL-FY2023-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "OperatingProfit": 3167771000.0,
+          "Revenue": 25477355000.0
+        },
+        "available": true
+      },
+      "ReturnOnAssets": {
+        "metric": "ReturnOnAssets",
+        "period": "FY2023",
+        "value": 3.471849899105206,
+        "rounded": 3.47,
+        "unit": "percent",
+        "formula": "NetIncome / TotalAssets * 100",
+        "inputs": [
+          "ACPL-FY2023-NetIncome",
+          "ACPL-FY2023-TotalAssets"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 1516062000.0,
+          "TotalAssets": 43667268000.0
+        },
+        "available": true
+      },
+      "ReturnOnEquity": {
+        "metric": "ReturnOnEquity",
+        "period": "FY2023",
+        "value": null,
+        "rounded": null,
+        "unit": "percent",
+        "formula": "NetIncome / TotalEquity * 100",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "reported",
+        "available": false,
+        "unavailable_reason": "TotalEquity unavailable (not reported in Stage B for this basis/period)"
+      }
+    }
+  },
+  "metrics_unavailable": [
+    {
+      "period": "FY2023",
+      "metric": "DebtToEquity",
+      "formula": "TotalLiabilities / TotalEquity",
+      "reason": "TotalEquity unavailable (not reported in Stage B for this basis/period)"
+    },
+    {
+      "period": "FY2023",
+      "metric": "CurrentRatio",
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "reason": "CurrentAssets unavailable (not reported in Stage B for this basis/period)"
+    }
+  ]
+}

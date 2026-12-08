@@ -1,0 +1,487 @@
+{
+  "entity": "HUBC",
+  "name": "The Hub Power Company Limited",
+  "currency": "PKR",
+  "basis": "consolidated",
+  "period_kind": "annual",
+  "comparison": "FY2024 vs FY2023",
+  "metrics_by_period": {
+    "FY2023": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2023",
+        "value": 46.18998368860146,
+        "rounded": 46.19,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "HUBC-FY2023-GrossProfit",
+          "HUBC-FY2023-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "GrossProfit": 52778080000.0,
+          "Revenue": 114263041000.0
+        },
+        "source_document": "AR2024",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "GrossProfitMargin",
+            "period": "FY2023",
+            "value": null,
+            "rounded": null,
+            "unit": "percent",
+            "formula": "GrossProfit / Revenue * 100",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "available": false,
+            "unavailable_reason": "Missing original inputs: GrossProfit, Revenue"
+          },
+          "restated": {
+            "metric": "GrossProfitMargin",
+            "period": "FY2023",
+            "value": 46.18998368860146,
+            "rounded": 46.19,
+            "unit": "percent",
+            "formula": "GrossProfit / Revenue * 100",
+            "inputs": [
+              "HUBC-FY2023-GrossProfit",
+              "HUBC-FY2023-Revenue"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "GrossProfit": 52778080000.0,
+              "Revenue": 114263041000.0
+            },
+            "source_document": "AR2024",
+            "available": true
+          }
+        }
+      },
+      "NetProfitMargin": {
+        "metric": "NetProfitMargin",
+        "period": "FY2023",
+        "value": 54.26701535100925,
+        "rounded": 54.27,
+        "unit": "percent",
+        "formula": "NetIncome / Revenue * 100",
+        "inputs": [
+          "HUBC-FY2023-NetIncome",
+          "HUBC-FY2023-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2023",
+        "value": 1.1790093650816522,
+        "rounded": 1.18,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "HUBC-FY2023-CurrentAssets",
+          "HUBC-FY2023-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "CurrentAssets": 145730204000.0,
+          "CurrentLiabilities": 123603941000.0
+        },
+        "source_document": "AR2024",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "CurrentRatio",
+            "period": "FY2023",
+            "value": null,
+            "rounded": null,
+            "unit": "ratio",
+            "formula": "CurrentAssets / CurrentLiabilities",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "available": false,
+            "unavailable_reason": "Missing original inputs: CurrentAssets, CurrentLiabilities"
+          },
+          "restated": {
+            "metric": "CurrentRatio",
+            "period": "FY2023",
+            "value": 1.1790093650816522,
+            "rounded": 1.18,
+            "unit": "ratio",
+            "formula": "CurrentAssets / CurrentLiabilities",
+            "inputs": [
+              "HUBC-FY2023-CurrentAssets",
+              "HUBC-FY2023-CurrentLiabilities"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "CurrentAssets": 145730204000.0,
+              "CurrentLiabilities": 123603941000.0
+            },
+            "source_document": "AR2024",
+            "available": true
+          }
+        }
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2023",
+        "value": null,
+        "rounded": null,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "available": false,
+        "unavailable_reason": "Missing restated inputs: TotalLiabilities, TotalEquity",
+        "by_basis": {
+          "original": {
+            "metric": "DebtToEquity",
+            "period": "FY2023",
+            "value": null,
+            "rounded": null,
+            "unit": "ratio",
+            "formula": "TotalLiabilities / TotalEquity",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "available": false,
+            "unavailable_reason": "Missing original inputs: TotalLiabilities, TotalEquity"
+          },
+          "restated": {
+            "metric": "DebtToEquity",
+            "period": "FY2023",
+            "value": null,
+            "rounded": null,
+            "unit": "ratio",
+            "formula": "TotalLiabilities / TotalEquity",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "available": false,
+            "unavailable_reason": "Missing restated inputs: TotalLiabilities, TotalEquity"
+          }
+        }
+      }
+    },
+    "FY2024": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2024",
+        "value": 52.36213515404683,
+        "rounded": 52.36,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "HUBC-FY2024-GrossProfit",
+          "HUBC-FY2024-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2024",
+        "available": true
+      },
+      "NetProfitMargin": {
+        "metric": "NetProfitMargin",
+        "period": "FY2024",
+        "value": 57.68785636753538,
+        "rounded": 57.69,
+        "unit": "percent",
+        "formula": "NetIncome / Revenue * 100",
+        "inputs": [
+          "HUBC-FY2024-NetIncome",
+          "HUBC-FY2024-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2024",
+        "value": 1.3356357488924306,
+        "rounded": 1.34,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "HUBC-FY2024-CurrentAssets",
+          "HUBC-FY2024-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2024",
+        "available": true
+      },
+      "RevenueGrowth": {
+        "metric": "RevenueGrowth",
+        "period": "FY2024",
+        "value": 14.232504104279878,
+        "rounded": 14.23,
+        "unit": "percent",
+        "formula": "(FY2024 Revenue - FY2023 Revenue) / abs(FY2023 Revenue) * 100",
+        "inputs": [
+          "HUBC-FY2024-Revenue",
+          "HUBC-FY2023-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      }
+    }
+  },
+  "dual_basis_fy2024_ratios": {
+    "original": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2023",
+        "value": null,
+        "rounded": null,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "available": false,
+        "unavailable_reason": "Missing original inputs: GrossProfit, Revenue"
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2023",
+        "value": null,
+        "rounded": null,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "available": false,
+        "unavailable_reason": "Missing original inputs: TotalLiabilities, TotalEquity"
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2023",
+        "value": null,
+        "rounded": null,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "available": false,
+        "unavailable_reason": "Missing original inputs: CurrentAssets, CurrentLiabilities"
+      }
+    },
+    "restated": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2023",
+        "value": 46.18998368860146,
+        "rounded": 46.19,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "HUBC-FY2023-GrossProfit",
+          "HUBC-FY2023-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "GrossProfit": 52778080000.0,
+          "Revenue": 114263041000.0
+        },
+        "source_document": "AR2024",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2023",
+        "value": null,
+        "rounded": null,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "available": false,
+        "unavailable_reason": "Missing restated inputs: TotalLiabilities, TotalEquity"
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2023",
+        "value": 1.1790093650816522,
+        "rounded": 1.18,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "HUBC-FY2023-CurrentAssets",
+          "HUBC-FY2023-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "CurrentAssets": 145730204000.0,
+          "CurrentLiabilities": 123603941000.0
+        },
+        "source_document": "AR2024",
+        "available": true
+      }
+    }
+  },
+  "headline_fy2025": {
+    "RevenueGrowth": 14.23,
+    "GrossProfitMargin": 52.36,
+    "NetProfitMargin": 57.69,
+    "DebtToEquity": null,
+    "CurrentRatio": 1.34
+  },
+  "benchmarks": {
+    "all_match": null,
+    "results": [],
+    "note": "No external benchmark exists for this company-year."
+  },
+  "current_period": "FY2024",
+  "prior_period": "FY2023",
+  "extended_metrics_by_period": {
+    "FY2023": {
+      "OperatingMargin": {
+        "metric": "OperatingMargin",
+        "period": "FY2023",
+        "value": 48.5069235992065,
+        "rounded": 48.51,
+        "unit": "percent",
+        "formula": "OperatingProfit / Revenue * 100",
+        "inputs": [
+          "HUBC-FY2023-OperatingProfit",
+          "HUBC-FY2023-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "OperatingProfit": 55425486000.0,
+          "Revenue": 114263041000.0
+        },
+        "available": true
+      },
+      "ReturnOnAssets": {
+        "metric": "ReturnOnAssets",
+        "period": "FY2023",
+        "value": 15.289055379907968,
+        "rounded": 15.29,
+        "unit": "percent",
+        "formula": "NetIncome / TotalAssets * 100",
+        "inputs": [
+          "HUBC-FY2023-NetIncome",
+          "HUBC-FY2023-TotalAssets"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 62007142000.0,
+          "TotalAssets": 405565553000.0
+        },
+        "available": true
+      },
+      "ReturnOnEquity": {
+        "metric": "ReturnOnEquity",
+        "period": "FY2023",
+        "value": null,
+        "rounded": null,
+        "unit": "percent",
+        "formula": "NetIncome / TotalEquity * 100",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "reported",
+        "available": false,
+        "unavailable_reason": "TotalEquity unavailable (not reported in Stage B for this basis/period)"
+      }
+    },
+    "FY2024": {
+      "OperatingMargin": {
+        "metric": "OperatingMargin",
+        "period": "FY2024",
+        "value": 51.58855547442967,
+        "rounded": 51.59,
+        "unit": "percent",
+        "formula": "OperatingProfit / Revenue * 100",
+        "inputs": [
+          "HUBC-FY2024-OperatingProfit",
+          "HUBC-FY2024-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "OperatingProfit": 67336237000.0,
+          "Revenue": 130525533000.0
+        },
+        "available": true
+      },
+      "ReturnOnAssets": {
+        "metric": "ReturnOnAssets",
+        "period": "FY2024",
+        "value": 16.629118188884107,
+        "rounded": 16.63,
+        "unit": "percent",
+        "formula": "NetIncome / TotalAssets * 100",
+        "inputs": [
+          "HUBC-FY2024-NetIncome",
+          "HUBC-FY2024-TotalAssets"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 75297382000.0,
+          "TotalAssets": 452804419000.0
+        },
+        "available": true
+      },
+      "ReturnOnEquity": {
+        "metric": "ReturnOnEquity",
+        "period": "FY2024",
+        "value": null,
+        "rounded": null,
+        "unit": "percent",
+        "formula": "NetIncome / TotalEquity * 100",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "reported",
+        "available": false,
+        "unavailable_reason": "TotalEquity unavailable (not reported in Stage B for this basis/period)"
+      }
+    }
+  },
+  "metrics_unavailable": [
+    {
+      "period": "FY2024",
+      "metric": "DebtToEquity",
+      "formula": "TotalLiabilities / TotalEquity",
+      "reason": "TotalLiabilities unavailable (not reported in Stage B for this basis/period); TotalEquity unavailable (not reported in Stage B for this basis/period)"
+    }
+  ]
+}

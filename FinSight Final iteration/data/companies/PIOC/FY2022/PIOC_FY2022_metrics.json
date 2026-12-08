@@ -1,0 +1,527 @@
+{
+  "entity": "PIOC",
+  "name": "Pioneer Cement Limited",
+  "currency": "PKR",
+  "basis": "separate",
+  "period_kind": "annual",
+  "comparison": "FY2022 vs FY2021",
+  "metrics_by_period": {
+    "FY2021": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2021",
+        "value": 18.87441357564224,
+        "rounded": 18.87,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "PIOC-FY2021-GrossProfit",
+          "PIOC-FY2021-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "GrossProfit": 4117945000.0,
+          "Revenue": 21817605000.0
+        },
+        "source_document": "AR2022",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "GrossProfitMargin",
+            "period": "FY2021",
+            "value": null,
+            "rounded": null,
+            "unit": "percent",
+            "formula": "GrossProfit / Revenue * 100",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "available": false,
+            "unavailable_reason": "Missing original inputs: Revenue"
+          },
+          "restated": {
+            "metric": "GrossProfitMargin",
+            "period": "FY2021",
+            "value": 18.87441357564224,
+            "rounded": 18.87,
+            "unit": "percent",
+            "formula": "GrossProfit / Revenue * 100",
+            "inputs": [
+              "PIOC-FY2021-GrossProfit",
+              "PIOC-FY2021-Revenue"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "GrossProfit": 4117945000.0,
+              "Revenue": 21817605000.0
+            },
+            "source_document": "AR2022",
+            "available": true
+          }
+        }
+      },
+      "NetProfitMargin": {
+        "metric": "NetProfitMargin",
+        "period": "FY2021",
+        "value": 9.04978342031584,
+        "rounded": 9.05,
+        "unit": "percent",
+        "formula": "NetIncome / Revenue * 100",
+        "inputs": [
+          "PIOC-FY2021-NetIncome",
+          "PIOC-FY2021-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2021",
+        "value": 2.4094913734354395,
+        "rounded": 2.41,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "PIOC-FY2021-TotalLiabilities",
+          "PIOC-FY2021-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "TotalLiabilities": 36381609000.0,
+          "TotalEquity": 15099290000.0
+        },
+        "source_document": "AR2022",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "DebtToEquity",
+            "period": "FY2021",
+            "value": null,
+            "rounded": null,
+            "unit": "ratio",
+            "formula": "TotalLiabilities / TotalEquity",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "available": false,
+            "unavailable_reason": "Missing original inputs: TotalEquity"
+          },
+          "restated": {
+            "metric": "DebtToEquity",
+            "period": "FY2021",
+            "value": 2.4094913734354395,
+            "rounded": 2.41,
+            "unit": "ratio",
+            "formula": "TotalLiabilities / TotalEquity",
+            "inputs": [
+              "PIOC-FY2021-TotalLiabilities",
+              "PIOC-FY2021-TotalEquity"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "TotalLiabilities": 36381609000.0,
+              "TotalEquity": 15099290000.0
+            },
+            "source_document": "AR2022",
+            "available": true
+          }
+        }
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2021",
+        "value": 0.49359556628810297,
+        "rounded": 0.49,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "PIOC-FY2021-CurrentAssets",
+          "PIOC-FY2021-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "CurrentAssets": 8382541000.0,
+          "CurrentLiabilities": 16982610000.0
+        },
+        "source_document": "AR2022",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "CurrentRatio",
+            "period": "FY2021",
+            "value": null,
+            "rounded": null,
+            "unit": "ratio",
+            "formula": "CurrentAssets / CurrentLiabilities",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "available": false,
+            "unavailable_reason": "Missing original inputs: CurrentAssets"
+          },
+          "restated": {
+            "metric": "CurrentRatio",
+            "period": "FY2021",
+            "value": 0.49359556628810297,
+            "rounded": 0.49,
+            "unit": "ratio",
+            "formula": "CurrentAssets / CurrentLiabilities",
+            "inputs": [
+              "PIOC-FY2021-CurrentAssets",
+              "PIOC-FY2021-CurrentLiabilities"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "CurrentAssets": 8382541000.0,
+              "CurrentLiabilities": 16982610000.0
+            },
+            "source_document": "AR2022",
+            "available": true
+          }
+        }
+      }
+    },
+    "FY2022": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2022",
+        "value": 22.595016243660012,
+        "rounded": 22.6,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "PIOC-FY2022-GrossProfit",
+          "PIOC-FY2022-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2022",
+        "available": true
+      },
+      "NetProfitMargin": {
+        "metric": "NetProfitMargin",
+        "period": "FY2022",
+        "value": 3.2945298796171434,
+        "rounded": 3.29,
+        "unit": "percent",
+        "formula": "NetIncome / Revenue * 100",
+        "inputs": [
+          "PIOC-FY2022-NetIncome",
+          "PIOC-FY2022-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2022",
+        "value": 1.4180308841311515,
+        "rounded": 1.42,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "PIOC-FY2022-TotalLiabilities",
+          "PIOC-FY2022-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2022",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2022",
+        "value": 0.5022643296893549,
+        "rounded": 0.5,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "PIOC-FY2022-CurrentAssets",
+          "PIOC-FY2022-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2022",
+        "available": true
+      },
+      "RevenueGrowth": {
+        "metric": "RevenueGrowth",
+        "period": "FY2022",
+        "value": 46.11689504874619,
+        "rounded": 46.12,
+        "unit": "percent",
+        "formula": "(FY2022 Revenue - FY2021 Revenue) / abs(FY2021 Revenue) * 100",
+        "inputs": [
+          "PIOC-FY2022-Revenue",
+          "PIOC-FY2021-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      }
+    }
+  },
+  "dual_basis_fy2024_ratios": {
+    "original": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2021",
+        "value": null,
+        "rounded": null,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "available": false,
+        "unavailable_reason": "Missing original inputs: Revenue"
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2021",
+        "value": null,
+        "rounded": null,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "available": false,
+        "unavailable_reason": "Missing original inputs: TotalEquity"
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2021",
+        "value": null,
+        "rounded": null,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "available": false,
+        "unavailable_reason": "Missing original inputs: CurrentAssets"
+      }
+    },
+    "restated": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2021",
+        "value": 18.87441357564224,
+        "rounded": 18.87,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "PIOC-FY2021-GrossProfit",
+          "PIOC-FY2021-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "GrossProfit": 4117945000.0,
+          "Revenue": 21817605000.0
+        },
+        "source_document": "AR2022",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2021",
+        "value": 2.4094913734354395,
+        "rounded": 2.41,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "PIOC-FY2021-TotalLiabilities",
+          "PIOC-FY2021-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "TotalLiabilities": 36381609000.0,
+          "TotalEquity": 15099290000.0
+        },
+        "source_document": "AR2022",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2021",
+        "value": 0.49359556628810297,
+        "rounded": 0.49,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "PIOC-FY2021-CurrentAssets",
+          "PIOC-FY2021-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "CurrentAssets": 8382541000.0,
+          "CurrentLiabilities": 16982610000.0
+        },
+        "source_document": "AR2022",
+        "available": true
+      }
+    }
+  },
+  "headline_fy2025": {
+    "RevenueGrowth": 46.12,
+    "GrossProfitMargin": 22.6,
+    "NetProfitMargin": 3.29,
+    "DebtToEquity": 1.42,
+    "CurrentRatio": 0.5
+  },
+  "benchmarks": {
+    "all_match": null,
+    "results": [],
+    "note": "No external benchmark exists for this company-year."
+  },
+  "current_period": "FY2022",
+  "prior_period": "FY2021",
+  "extended_metrics_by_period": {
+    "FY2021": {
+      "OperatingMargin": {
+        "metric": "OperatingMargin",
+        "period": "FY2021",
+        "value": 17.042145551723024,
+        "rounded": 17.04,
+        "unit": "percent",
+        "formula": "OperatingProfit / Revenue * 100",
+        "inputs": [
+          "PIOC-FY2021-OperatingProfit",
+          "PIOC-FY2021-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "OperatingProfit": 3718188000.0,
+          "Revenue": 21817605000.0
+        },
+        "available": true
+      },
+      "ReturnOnAssets": {
+        "metric": "ReturnOnAssets",
+        "period": "FY2021",
+        "value": 3.835298214197852,
+        "rounded": 3.84,
+        "unit": "percent",
+        "formula": "NetIncome / TotalAssets * 100",
+        "inputs": [
+          "PIOC-FY2021-NetIncome",
+          "PIOC-FY2021-TotalAssets"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 1974446000.0,
+          "TotalAssets": 51480899000.0
+        },
+        "available": true
+      },
+      "ReturnOnEquity": {
+        "metric": "ReturnOnEquity",
+        "period": "FY2021",
+        "value": 13.076416175859926,
+        "rounded": 13.08,
+        "unit": "percent",
+        "formula": "NetIncome / TotalEquity * 100",
+        "inputs": [
+          "PIOC-FY2021-NetIncome",
+          "PIOC-FY2021-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 1974446000.0,
+          "TotalEquity": 15099290000.0
+        },
+        "available": true
+      }
+    },
+    "FY2022": {
+      "OperatingMargin": {
+        "metric": "OperatingMargin",
+        "period": "FY2022",
+        "value": 20.817999017353223,
+        "rounded": 20.82,
+        "unit": "percent",
+        "formula": "OperatingProfit / Revenue * 100",
+        "inputs": [
+          "PIOC-FY2022-OperatingProfit",
+          "PIOC-FY2022-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "OperatingProfit": 6636613000.0,
+          "Revenue": 31879207000.0
+        },
+        "available": true
+      },
+      "ReturnOnAssets": {
+        "metric": "ReturnOnAssets",
+        "period": "FY2022",
+        "value": 1.4589510460504111,
+        "rounded": 1.46,
+        "unit": "percent",
+        "formula": "NetIncome / TotalAssets * 100",
+        "inputs": [
+          "PIOC-FY2022-NetIncome",
+          "PIOC-FY2022-TotalAssets"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 1050270000.0,
+          "TotalAssets": 71988022000.0
+        },
+        "available": true
+      },
+      "ReturnOnEquity": {
+        "metric": "ReturnOnEquity",
+        "period": "FY2022",
+        "value": 3.5277886877853435,
+        "rounded": 3.53,
+        "unit": "percent",
+        "formula": "NetIncome / TotalEquity * 100",
+        "inputs": [
+          "PIOC-FY2022-NetIncome",
+          "PIOC-FY2022-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 1050270000.0,
+          "TotalEquity": 29771341000.0
+        },
+        "available": true
+      }
+    }
+  },
+  "metrics_unavailable": []
+}

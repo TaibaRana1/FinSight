@@ -1,0 +1,421 @@
+{
+  "entity": "PIOC",
+  "source_claims": null,
+  "currency": "PKR",
+  "basis": "separate",
+  "period_kind": "annual",
+  "results": [
+    {
+      "claim_id": "C001",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 35.5,
+      "verified_value": 35.519271,
+      "unit": "PKR_billion",
+      "period": "FY2024",
+      "comparison_period": "FY2023",
+      "value_basis": null,
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 35.5 PKR_billion agrees with cleaned Revenue 35.5193 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "PIOC-FY2024-Revenue"
+      ],
+      "source": "AR2024",
+      "pdf_page": 124,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": "FY2023",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C002",
+      "metric": "Revenue growth",
+      "metric_key": "RevenueGrowth",
+      "claimed_value": -1.79,
+      "verified_value": -1.7862331833468839,
+      "unit": "%",
+      "period": "FY2024",
+      "comparison_period": "FY2023",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed -1.79 % agrees with computed RevenueGrowth -1.786233183 (rounded -1.79) within tolerance 0.005",
+      "evidence_ids": [
+        "PIOC-FY2024-RevenueGrowth",
+        "PIOC-FY2024-Revenue",
+        "PIOC-FY2023-Revenue"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 124,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": "FY2023",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C003",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 35.5,
+      "verified_value": 35.519271,
+      "unit": "PKR_billion",
+      "period": "FY2024",
+      "comparison_period": "FY2023",
+      "value_basis": null,
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 35.5 PKR_billion agrees with cleaned Revenue 35.5193 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "PIOC-FY2024-Revenue"
+      ],
+      "source": "AR2024",
+      "pdf_page": 124,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": "FY2023",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C004",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 36.2,
+      "verified_value": 36.165267,
+      "unit": "PKR_billion",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 36.2 PKR_billion agrees with cleaned Revenue [restated] 36.1653 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "PIOC-FY2023-Revenue"
+      ],
+      "source": "AR2024",
+      "pdf_page": 124,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C005",
+      "metric": "Net income",
+      "metric_key": "NetIncome",
+      "claimed_value": 5.2,
+      "verified_value": 5.176168,
+      "unit": "PKR_billion",
+      "period": "FY2024",
+      "comparison_period": "FY2023",
+      "value_basis": null,
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 5.2 PKR_billion agrees with cleaned NetIncome 5.17617 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "PIOC-FY2024-NetIncome"
+      ],
+      "source": "AR2024",
+      "pdf_page": 124,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": "FY2023",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C006",
+      "metric": "Net income",
+      "metric_key": "NetIncome",
+      "claimed_value": 2.6,
+      "verified_value": 2.611106,
+      "unit": "PKR_billion",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 2.6 PKR_billion agrees with cleaned NetIncome [restated] 2.61111 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "PIOC-FY2023-NetIncome"
+      ],
+      "source": "AR2024",
+      "pdf_page": 124,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C007",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 33.12,
+      "verified_value": 33.1179572914095,
+      "unit": "%",
+      "period": "FY2024",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 33.12 % agrees with computed GrossProfitMargin 33.11795729 (rounded 33.12) within tolerance 0.005",
+      "evidence_ids": [
+        "PIOC-FY2024-GrossProfitMargin",
+        "PIOC-FY2024-GrossProfit",
+        "PIOC-FY2024-Revenue"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 124,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C008",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 14.57,
+      "verified_value": 14.572844132977842,
+      "unit": "%",
+      "period": "FY2024",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 14.57 % agrees with computed NetProfitMargin 14.57284413 (rounded 14.57) within tolerance 0.005",
+      "evidence_ids": [
+        "PIOC-FY2024-NetProfitMargin",
+        "PIOC-FY2024-NetIncome",
+        "PIOC-FY2024-Revenue"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 124,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C009",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 33.12,
+      "verified_value": 33.1179572914095,
+      "unit": "%",
+      "period": "FY2024",
+      "comparison_period": "FY2023",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 33.12 % agrees with computed GrossProfitMargin 33.11795729 (rounded 33.12) within tolerance 0.005",
+      "evidence_ids": [
+        "PIOC-FY2024-GrossProfitMargin",
+        "PIOC-FY2024-GrossProfit",
+        "PIOC-FY2024-Revenue"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 124,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": "FY2023",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C010",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 26.02,
+      "verified_value": 26.017736852322976,
+      "unit": "%",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 26.02 % agrees with computed GrossProfitMargin [restated] 26.01773685 (rounded 26.02) within tolerance 0.005",
+      "evidence_ids": [
+        "PIOC-FY2023-GrossProfitMargin",
+        "PIOC-FY2023-GrossProfit",
+        "PIOC-FY2023-Revenue"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 124,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C011",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 14.57,
+      "verified_value": 14.572844132977842,
+      "unit": "%",
+      "period": "FY2024",
+      "comparison_period": "FY2023",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 14.57 % agrees with computed NetProfitMargin 14.57284413 (rounded 14.57) within tolerance 0.005",
+      "evidence_ids": [
+        "PIOC-FY2024-NetProfitMargin",
+        "PIOC-FY2024-NetIncome",
+        "PIOC-FY2024-Revenue"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 124,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": "FY2023",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C012",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 7.22,
+      "verified_value": 7.219927340782525,
+      "unit": "%",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 7.22 % agrees with computed NetProfitMargin [restated] 7.219927341 (rounded 7.22) within tolerance 0.005",
+      "evidence_ids": [
+        "PIOC-FY2023-NetProfitMargin",
+        "PIOC-FY2023-NetIncome",
+        "PIOC-FY2023-Revenue"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 124,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    }
+  ],
+  "summary": {
+    "total_claims": 12,
+    "supported": 12,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0
+  },
+  "note": "Initial verification compares extracted claims to cleaned source facts and independently computed metrics. No LLM was used for numerical checks.",
+  "logical_consistency": {
+    "issue_count": 0,
+    "issues": [],
+    "passed": true
+  }
+}

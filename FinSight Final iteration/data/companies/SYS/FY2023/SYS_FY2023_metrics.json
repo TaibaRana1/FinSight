@@ -1,0 +1,509 @@
+{
+  "entity": "SYS",
+  "name": "Systems Limited",
+  "currency": "PKR",
+  "basis": "consolidated",
+  "period_kind": "annual",
+  "comparison": "FY2023 vs FY2022",
+  "metrics_by_period": {
+    "FY2022": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2022",
+        "value": 27.192377663475252,
+        "rounded": 27.19,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "SYS-FY2022-GrossProfit",
+          "SYS-FY2022-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "GrossProfit": 8636279367.0,
+          "Revenue": 31759927263.0
+        },
+        "source_document": "AR2023",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "GrossProfitMargin",
+            "period": "FY2022",
+            "value": null,
+            "rounded": null,
+            "unit": "percent",
+            "formula": "GrossProfit / Revenue * 100",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "available": false,
+            "unavailable_reason": "Missing original inputs: GrossProfit, Revenue"
+          },
+          "restated": {
+            "metric": "GrossProfitMargin",
+            "period": "FY2022",
+            "value": 27.192377663475252,
+            "rounded": 27.19,
+            "unit": "percent",
+            "formula": "GrossProfit / Revenue * 100",
+            "inputs": [
+              "SYS-FY2022-GrossProfit",
+              "SYS-FY2022-Revenue"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "GrossProfit": 8636279367.0,
+              "Revenue": 31759927263.0
+            },
+            "source_document": "AR2023",
+            "available": true
+          }
+        }
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2022",
+        "value": 0.6715413175012458,
+        "rounded": 0.67,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "SYS-FY2022-TotalLiabilities",
+          "SYS-FY2022-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "TotalLiabilities": 15397287051.0,
+          "TotalEquity": 22928279541.0
+        },
+        "source_document": "AR2023",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "DebtToEquity",
+            "period": "FY2022",
+            "value": null,
+            "rounded": null,
+            "unit": "ratio",
+            "formula": "TotalLiabilities / TotalEquity",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "available": false,
+            "unavailable_reason": "Missing original inputs: TotalLiabilities, TotalEquity"
+          },
+          "restated": {
+            "metric": "DebtToEquity",
+            "period": "FY2022",
+            "value": 0.6715413175012458,
+            "rounded": 0.67,
+            "unit": "ratio",
+            "formula": "TotalLiabilities / TotalEquity",
+            "inputs": [
+              "SYS-FY2022-TotalLiabilities",
+              "SYS-FY2022-TotalEquity"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "TotalLiabilities": 15397287051.0,
+              "TotalEquity": 22928279541.0
+            },
+            "source_document": "AR2023",
+            "available": true
+          }
+        }
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2022",
+        "value": 1.8112059238491254,
+        "rounded": 1.81,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "SYS-FY2022-CurrentAssets",
+          "SYS-FY2022-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "CurrentAssets": 24275016409.0,
+          "CurrentLiabilities": 13402681655.0
+        },
+        "source_document": "AR2023",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "CurrentRatio",
+            "period": "FY2022",
+            "value": null,
+            "rounded": null,
+            "unit": "ratio",
+            "formula": "CurrentAssets / CurrentLiabilities",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "available": false,
+            "unavailable_reason": "Missing original inputs: CurrentAssets, CurrentLiabilities"
+          },
+          "restated": {
+            "metric": "CurrentRatio",
+            "period": "FY2022",
+            "value": 1.8112059238491254,
+            "rounded": 1.81,
+            "unit": "ratio",
+            "formula": "CurrentAssets / CurrentLiabilities",
+            "inputs": [
+              "SYS-FY2022-CurrentAssets",
+              "SYS-FY2022-CurrentLiabilities"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "CurrentAssets": 24275016409.0,
+              "CurrentLiabilities": 13402681655.0
+            },
+            "source_document": "AR2023",
+            "available": true
+          }
+        }
+      }
+    },
+    "FY2023": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2023",
+        "value": 25.55733564111981,
+        "rounded": 25.56,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "SYS-FY2023-GrossProfit",
+          "SYS-FY2023-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2023",
+        "available": true
+      },
+      "NetProfitMargin": {
+        "metric": "NetProfitMargin",
+        "period": "FY2023",
+        "value": 16.26052461099467,
+        "rounded": 16.26,
+        "unit": "percent",
+        "formula": "NetIncome / Revenue * 100",
+        "inputs": [
+          "SYS-FY2023-NetIncome",
+          "SYS-FY2023-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2023",
+        "value": 0.5670793255225717,
+        "rounded": 0.57,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "SYS-FY2023-TotalLiabilities",
+          "SYS-FY2023-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2023",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2023",
+        "value": 2.1807662974067714,
+        "rounded": 2.18,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "SYS-FY2023-CurrentAssets",
+          "SYS-FY2023-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2023",
+        "available": true
+      },
+      "RevenueGrowth": {
+        "metric": "RevenueGrowth",
+        "period": "FY2023",
+        "value": 68.248128323807,
+        "rounded": 68.25,
+        "unit": "percent",
+        "formula": "(FY2023 Revenue - FY2022 Revenue) / abs(FY2022 Revenue) * 100",
+        "inputs": [
+          "SYS-FY2023-Revenue",
+          "SYS-FY2022-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      }
+    }
+  },
+  "dual_basis_fy2024_ratios": {
+    "original": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2022",
+        "value": null,
+        "rounded": null,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "available": false,
+        "unavailable_reason": "Missing original inputs: GrossProfit, Revenue"
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2022",
+        "value": null,
+        "rounded": null,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "available": false,
+        "unavailable_reason": "Missing original inputs: TotalLiabilities, TotalEquity"
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2022",
+        "value": null,
+        "rounded": null,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "available": false,
+        "unavailable_reason": "Missing original inputs: CurrentAssets, CurrentLiabilities"
+      }
+    },
+    "restated": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2022",
+        "value": 27.192377663475252,
+        "rounded": 27.19,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "SYS-FY2022-GrossProfit",
+          "SYS-FY2022-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "GrossProfit": 8636279367.0,
+          "Revenue": 31759927263.0
+        },
+        "source_document": "AR2023",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2022",
+        "value": 0.6715413175012458,
+        "rounded": 0.67,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "SYS-FY2022-TotalLiabilities",
+          "SYS-FY2022-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "TotalLiabilities": 15397287051.0,
+          "TotalEquity": 22928279541.0
+        },
+        "source_document": "AR2023",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2022",
+        "value": 1.8112059238491254,
+        "rounded": 1.81,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "SYS-FY2022-CurrentAssets",
+          "SYS-FY2022-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "CurrentAssets": 24275016409.0,
+          "CurrentLiabilities": 13402681655.0
+        },
+        "source_document": "AR2023",
+        "available": true
+      }
+    }
+  },
+  "headline_fy2025": {
+    "RevenueGrowth": 68.25,
+    "GrossProfitMargin": 25.56,
+    "NetProfitMargin": 16.26,
+    "DebtToEquity": 0.57,
+    "CurrentRatio": 2.18
+  },
+  "benchmarks": {
+    "all_match": null,
+    "results": [],
+    "note": "No external benchmark exists for this company-year."
+  },
+  "current_period": "FY2023",
+  "prior_period": "FY2022",
+  "extended_metrics_by_period": {
+    "FY2022": {
+      "OperatingMargin": {
+        "metric": "OperatingMargin",
+        "period": "FY2022",
+        "value": 16.88551819905344,
+        "rounded": 16.89,
+        "unit": "percent",
+        "formula": "OperatingProfit / Revenue * 100",
+        "inputs": [
+          "SYS-FY2022-OperatingProfit",
+          "SYS-FY2022-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "OperatingProfit": 5362828298.0,
+          "Revenue": 31759927263.0
+        },
+        "available": true
+      },
+      "ReturnOnAssets": {
+        "metric": "ReturnOnAssets",
+        "period": "FY2022",
+        "value": null,
+        "rounded": null,
+        "unit": "percent",
+        "formula": "NetIncome / TotalAssets * 100",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "reported",
+        "available": false,
+        "unavailable_reason": "NetIncome unavailable (not reported in Stage B for this basis/period)"
+      },
+      "ReturnOnEquity": {
+        "metric": "ReturnOnEquity",
+        "period": "FY2022",
+        "value": null,
+        "rounded": null,
+        "unit": "percent",
+        "formula": "NetIncome / TotalEquity * 100",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "reported",
+        "available": false,
+        "unavailable_reason": "NetIncome unavailable (not reported in Stage B for this basis/period)"
+      }
+    },
+    "FY2023": {
+      "OperatingMargin": {
+        "metric": "OperatingMargin",
+        "period": "FY2023",
+        "value": 14.4708097265382,
+        "rounded": 14.47,
+        "unit": "percent",
+        "formula": "OperatingProfit / Revenue * 100",
+        "inputs": [
+          "SYS-FY2023-OperatingProfit",
+          "SYS-FY2023-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "OperatingProfit": 7732547097.0,
+          "Revenue": 53435483177.0
+        },
+        "available": true
+      },
+      "ReturnOnAssets": {
+        "metric": "ReturnOnAssets",
+        "period": "FY2023",
+        "value": 17.149278749060713,
+        "rounded": 17.15,
+        "unit": "percent",
+        "formula": "NetIncome / TotalAssets * 100",
+        "inputs": [
+          "SYS-FY2023-NetIncome",
+          "SYS-FY2023-TotalAssets"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 8688889893.0,
+          "TotalAssets": 50666211799.0
+        },
+        "available": true
+      },
+      "ReturnOnEquity": {
+        "metric": "ReturnOnEquity",
+        "period": "FY2023",
+        "value": 26.87428017527664,
+        "rounded": 26.87,
+        "unit": "percent",
+        "formula": "NetIncome / TotalEquity * 100",
+        "inputs": [
+          "SYS-FY2023-NetIncome",
+          "SYS-FY2023-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 8688889893.0,
+          "TotalEquity": 32331619066.0
+        },
+        "available": true
+      }
+    }
+  },
+  "metrics_unavailable": [
+    {
+      "period": "FY2022",
+      "metric": "NetProfitMargin",
+      "formula": "NetIncome / Revenue * 100",
+      "reason": "NetIncome unavailable (not reported in Stage B for this basis/period)"
+    }
+  ]
+}

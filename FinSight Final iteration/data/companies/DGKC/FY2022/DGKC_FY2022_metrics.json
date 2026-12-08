@@ -1,0 +1,545 @@
+{
+  "entity": "DGKC",
+  "name": "D.G. Khan Cement Company Limited",
+  "currency": "PKR",
+  "basis": "consolidated",
+  "period_kind": "annual",
+  "comparison": "FY2022 vs FY2021",
+  "metrics_by_period": {
+    "FY2021": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2021",
+        "value": 18.354409731887866,
+        "rounded": 18.35,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "DGKC-FY2021-GrossProfit",
+          "DGKC-FY2021-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "GrossProfit": 9007404000.0,
+          "Revenue": 49074877000.0
+        },
+        "source_document": "AR2022",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "GrossProfitMargin",
+            "period": "FY2021",
+            "value": 18.354409731887866,
+            "rounded": 18.35,
+            "unit": "percent",
+            "formula": "GrossProfit / Revenue * 100",
+            "inputs": [
+              "DGKC-FY2021-GrossProfit",
+              "DGKC-FY2021-Revenue"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "input_values": {
+              "GrossProfit": 9007404000.0,
+              "Revenue": 49074877000.0
+            },
+            "source_document": "AR2021",
+            "available": true
+          },
+          "restated": {
+            "metric": "GrossProfitMargin",
+            "period": "FY2021",
+            "value": 18.354409731887866,
+            "rounded": 18.35,
+            "unit": "percent",
+            "formula": "GrossProfit / Revenue * 100",
+            "inputs": [
+              "DGKC-FY2021-GrossProfit",
+              "DGKC-FY2021-Revenue"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "GrossProfit": 9007404000.0,
+              "Revenue": 49074877000.0
+            },
+            "source_document": "AR2022",
+            "available": true
+          }
+        }
+      },
+      "NetProfitMargin": {
+        "metric": "NetProfitMargin",
+        "period": "FY2021",
+        "value": 8.340689269582887,
+        "rounded": 8.34,
+        "unit": "percent",
+        "formula": "NetIncome / Revenue * 100",
+        "inputs": [
+          "DGKC-FY2021-NetIncome",
+          "DGKC-FY2021-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2021",
+        "value": 0.8991638048443314,
+        "rounded": 0.9,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "DGKC-FY2021-TotalLiabilities",
+          "DGKC-FY2021-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "TotalLiabilities": 68225121000.0,
+          "TotalEquity": 75876187000.0
+        },
+        "source_document": "AR2022",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "DebtToEquity",
+            "period": "FY2021",
+            "value": null,
+            "rounded": null,
+            "unit": "ratio",
+            "formula": "TotalLiabilities / TotalEquity",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "available": false,
+            "unavailable_reason": "Missing original inputs: TotalLiabilities"
+          },
+          "restated": {
+            "metric": "DebtToEquity",
+            "period": "FY2021",
+            "value": 0.8991638048443314,
+            "rounded": 0.9,
+            "unit": "ratio",
+            "formula": "TotalLiabilities / TotalEquity",
+            "inputs": [
+              "DGKC-FY2021-TotalLiabilities",
+              "DGKC-FY2021-TotalEquity"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "TotalLiabilities": 68225121000.0,
+              "TotalEquity": 75876187000.0
+            },
+            "source_document": "AR2022",
+            "available": true
+          }
+        }
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2021",
+        "value": 0.9462929477723655,
+        "rounded": 0.95,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "DGKC-FY2021-CurrentAssets",
+          "DGKC-FY2021-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "CurrentAssets": 40858207000.0,
+          "CurrentLiabilities": 43177123000.0
+        },
+        "source_document": "AR2022",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "CurrentRatio",
+            "period": "FY2021",
+            "value": 0.9462929477723655,
+            "rounded": 0.95,
+            "unit": "ratio",
+            "formula": "CurrentAssets / CurrentLiabilities",
+            "inputs": [
+              "DGKC-FY2021-CurrentAssets",
+              "DGKC-FY2021-CurrentLiabilities"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "input_values": {
+              "CurrentAssets": 40858207000.0,
+              "CurrentLiabilities": 43177123000.0
+            },
+            "source_document": "AR2021",
+            "available": true
+          },
+          "restated": {
+            "metric": "CurrentRatio",
+            "period": "FY2021",
+            "value": 0.9462929477723655,
+            "rounded": 0.95,
+            "unit": "ratio",
+            "formula": "CurrentAssets / CurrentLiabilities",
+            "inputs": [
+              "DGKC-FY2021-CurrentAssets",
+              "DGKC-FY2021-CurrentLiabilities"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "CurrentAssets": 40858207000.0,
+              "CurrentLiabilities": 43177123000.0
+            },
+            "source_document": "AR2022",
+            "available": true
+          }
+        }
+      }
+    },
+    "FY2022": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2022",
+        "value": 18.19037314094966,
+        "rounded": 18.19,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "DGKC-FY2022-GrossProfit",
+          "DGKC-FY2022-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2022",
+        "available": true
+      },
+      "NetProfitMargin": {
+        "metric": "NetProfitMargin",
+        "period": "FY2022",
+        "value": 5.432782633763252,
+        "rounded": 5.43,
+        "unit": "percent",
+        "formula": "NetIncome / Revenue * 100",
+        "inputs": [
+          "DGKC-FY2022-NetIncome",
+          "DGKC-FY2022-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2022",
+        "value": 0.9491136961723542,
+        "rounded": 0.95,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "DGKC-FY2022-TotalLiabilities",
+          "DGKC-FY2022-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2022",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2022",
+        "value": 0.9203157308916142,
+        "rounded": 0.92,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "DGKC-FY2022-CurrentAssets",
+          "DGKC-FY2022-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2022",
+        "available": true
+      },
+      "RevenueGrowth": {
+        "metric": "RevenueGrowth",
+        "period": "FY2022",
+        "value": 26.866290464670957,
+        "rounded": 26.87,
+        "unit": "percent",
+        "formula": "(FY2022 Revenue - FY2021 Revenue) / abs(FY2021 Revenue) * 100",
+        "inputs": [
+          "DGKC-FY2022-Revenue",
+          "DGKC-FY2021-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      }
+    }
+  },
+  "dual_basis_fy2024_ratios": {
+    "original": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2021",
+        "value": 18.354409731887866,
+        "rounded": 18.35,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "DGKC-FY2021-GrossProfit",
+          "DGKC-FY2021-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "input_values": {
+          "GrossProfit": 9007404000.0,
+          "Revenue": 49074877000.0
+        },
+        "source_document": "AR2021",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2021",
+        "value": null,
+        "rounded": null,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "available": false,
+        "unavailable_reason": "Missing original inputs: TotalLiabilities"
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2021",
+        "value": 0.9462929477723655,
+        "rounded": 0.95,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "DGKC-FY2021-CurrentAssets",
+          "DGKC-FY2021-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "input_values": {
+          "CurrentAssets": 40858207000.0,
+          "CurrentLiabilities": 43177123000.0
+        },
+        "source_document": "AR2021",
+        "available": true
+      }
+    },
+    "restated": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2021",
+        "value": 18.354409731887866,
+        "rounded": 18.35,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "DGKC-FY2021-GrossProfit",
+          "DGKC-FY2021-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "GrossProfit": 9007404000.0,
+          "Revenue": 49074877000.0
+        },
+        "source_document": "AR2022",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2021",
+        "value": 0.8991638048443314,
+        "rounded": 0.9,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "DGKC-FY2021-TotalLiabilities",
+          "DGKC-FY2021-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "TotalLiabilities": 68225121000.0,
+          "TotalEquity": 75876187000.0
+        },
+        "source_document": "AR2022",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2021",
+        "value": 0.9462929477723655,
+        "rounded": 0.95,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "DGKC-FY2021-CurrentAssets",
+          "DGKC-FY2021-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "CurrentAssets": 40858207000.0,
+          "CurrentLiabilities": 43177123000.0
+        },
+        "source_document": "AR2022",
+        "available": true
+      }
+    }
+  },
+  "headline_fy2025": {
+    "RevenueGrowth": 26.87,
+    "GrossProfitMargin": 18.19,
+    "NetProfitMargin": 5.43,
+    "DebtToEquity": 0.95,
+    "CurrentRatio": 0.92
+  },
+  "benchmarks": {
+    "all_match": null,
+    "results": [],
+    "note": "No external benchmark exists for this company-year."
+  },
+  "current_period": "FY2022",
+  "prior_period": "FY2021",
+  "extended_metrics_by_period": {
+    "FY2021": {
+      "OperatingMargin": {
+        "metric": "OperatingMargin",
+        "period": "FY2021",
+        "value": null,
+        "rounded": null,
+        "unit": "percent",
+        "formula": "OperatingProfit / Revenue * 100",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "reported",
+        "available": false,
+        "unavailable_reason": "OperatingProfit unavailable (not in source data)"
+      },
+      "ReturnOnAssets": {
+        "metric": "ReturnOnAssets",
+        "period": "FY2021",
+        "value": 2.8404898309458786,
+        "rounded": 2.84,
+        "unit": "percent",
+        "formula": "NetIncome / TotalAssets * 100",
+        "inputs": [
+          "DGKC-FY2021-NetIncome",
+          "DGKC-FY2021-TotalAssets"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 4093183000.0,
+          "TotalAssets": 144101308000.0
+        },
+        "available": true
+      },
+      "ReturnOnEquity": {
+        "metric": "ReturnOnEquity",
+        "period": "FY2021",
+        "value": 5.394555474960807,
+        "rounded": 5.39,
+        "unit": "percent",
+        "formula": "NetIncome / TotalEquity * 100",
+        "inputs": [
+          "DGKC-FY2021-NetIncome",
+          "DGKC-FY2021-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 4093183000.0,
+          "TotalEquity": 75876187000.0
+        },
+        "available": true
+      }
+    },
+    "FY2022": {
+      "OperatingMargin": {
+        "metric": "OperatingMargin",
+        "period": "FY2022",
+        "value": null,
+        "rounded": null,
+        "unit": "percent",
+        "formula": "OperatingProfit / Revenue * 100",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "reported",
+        "available": false,
+        "unavailable_reason": "OperatingProfit unavailable (not in source data)"
+      },
+      "ReturnOnAssets": {
+        "metric": "ReturnOnAssets",
+        "period": "FY2022",
+        "value": 2.388870399778788,
+        "rounded": 2.39,
+        "unit": "percent",
+        "formula": "NetIncome / TotalAssets * 100",
+        "inputs": [
+          "DGKC-FY2022-NetIncome",
+          "DGKC-FY2022-TotalAssets"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 3382422000.0,
+          "TotalAssets": 141590854000.0
+        },
+        "available": true
+      },
+      "ReturnOnEquity": {
+        "metric": "ReturnOnEquity",
+        "period": "FY2022",
+        "value": 4.656180014589563,
+        "rounded": 4.66,
+        "unit": "percent",
+        "formula": "NetIncome / TotalEquity * 100",
+        "inputs": [
+          "DGKC-FY2022-NetIncome",
+          "DGKC-FY2022-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 3382422000.0,
+          "TotalEquity": 72643712000.0
+        },
+        "available": true
+      }
+    }
+  },
+  "metrics_unavailable": []
+}

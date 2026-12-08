@@ -1,0 +1,171 @@
+{
+  "ticker": "MLCF",
+  "period": "FY2024",
+  "prior_period": "FY2023",
+  "report_type": "company_report",
+  "basis": "consolidated",
+  "tier": 2,
+  "generated_at": "2026-12-08T06:20:05.515623+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "MLCF_FY2024_CONSOL_FP_current_assets_CMP_2023",
+    "MLCF_FY2024_CONSOL_FP_current_assets_CUR_2024",
+    "MLCF_FY2024_CONSOL_FP_current_liabilities_CMP_2023",
+    "MLCF_FY2024_CONSOL_FP_current_liabilities_CUR_2024",
+    "MLCF_FY2024_CONSOL_FP_equity_CMP_2023",
+    "MLCF_FY2024_CONSOL_FP_equity_CUR_2024",
+    "MLCF_FY2024_CONSOL_FP_total_assets_CMP_2023",
+    "MLCF_FY2024_CONSOL_FP_total_assets_CUR_2024",
+    "MLCF_FY2024_CONSOL_PL_cost_of_sales_CMP_2023",
+    "MLCF_FY2024_CONSOL_PL_cost_of_sales_CUR_2024",
+    "MLCF_FY2024_CONSOL_PL_gross_profit_CMP_2023",
+    "MLCF_FY2024_CONSOL_PL_gross_profit_CUR_2024",
+    "MLCF_FY2024_CONSOL_PL_operating_profit_CMP_2023",
+    "MLCF_FY2024_CONSOL_PL_operating_profit_CUR_2024",
+    "MLCF_FY2024_CONSOL_PL_profit_after_tax_CMP_2023",
+    "MLCF_FY2024_CONSOL_PL_profit_after_tax_CUR_2024",
+    "MLCF_FY2024_CONSOL_PL_revenue_CMP_2023",
+    "MLCF_FY2024_CONSOL_PL_revenue_CUR_2024"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [
+    "FY2024 TotalLiabilities derived as TotalAssets - TotalEquity",
+    "FY2023 TotalLiabilities derived as TotalAssets - TotalEquity"
+  ],
+  "registry_entry": {
+    "ticker": "MLCF",
+    "name": "Maple Leaf Cement Factory Limited",
+    "sector": "cement",
+    "period": "FY2024",
+    "prior_period": "FY2023",
+    "basis": "consolidated",
+    "fiscal_year_end": "2024-06-30",
+    "tier": 2,
+    "eligible": true,
+    "completeness": "complete_with_derived",
+    "periods_in_report": [
+      "FY2024",
+      "FY2023"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2024 annual report, comparative column",
+      "independent_prior_filing": true
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": true,
+    "source_flags": [],
+    "reasons": [
+      "complete, with derived TotalLiabilities = TotalAssets - TotalEquity"
+    ],
+    "field_status": {
+      "FY2024": {
+        "reported": 7,
+        "derived": 1,
+        "missing": 0,
+        "inconsistent": 0
+      },
+      "FY2023": {
+        "reported": 7,
+        "derived": 1,
+        "missing": 0,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [
+      "FY2023 TotalLiabilities",
+      "FY2024 TotalLiabilities"
+    ],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 16,
+        "moderate": 8
+      },
+      "pdfs": {
+        "data/raw/psx/cement/MLCF/annual/FY2024.pdf": "archive",
+        "data/raw/psx/cement/MLCF/annual/FY2023.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 24,
+      "text_matched": 24,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": [
+      "FY2024 TotalLiabilities derived as TotalAssets - TotalEquity",
+      "FY2023 TotalLiabilities derived as TotalAssets - TotalEquity"
+    ]
+  },
+  "verification_summary": {
+    "total_claims": 17,
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 15,
+    "independent_pdf_contradicted": 0,
+    "limited_independence_supported": 2,
+    "unverifiable_claims": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/MLCF/FY2024/MLCF_FY2024_annual.json",
+      "sha256": "504891e0ed6656882d16240d31542dc26b0ca4277ee66bb1415a77d0441edb9e"
+    },
+    "clean_path": {
+      "path": "data/companies/MLCF/FY2024/MLCF_FY2024_cleaned.json",
+      "sha256": "6d02daa4ff9ab6f1938f497b80aa417410c07f05b741a52a5f0b8aaae897c83d"
+    },
+    "validation_path": {
+      "path": "data/companies/MLCF/FY2024/MLCF_FY2024_validation.json",
+      "sha256": "477a98f8132fe43251ceb55ce41ec39852f39e85713a576af3b8c92daa64f92d"
+    },
+    "metrics_path": {
+      "path": "data/companies/MLCF/FY2024/MLCF_FY2024_metrics.json",
+      "sha256": "c19fb8512bd9226d6c5582c7f23503e14a5d1a66d78f5a09125fa908ce3a21b3"
+    },
+    "reference_path": {
+      "path": "data/companies/MLCF/FY2024/MLCF_FY2024_independent_reference.json",
+      "sha256": "d59feec42b2f64a745ad64b035564c3d4e1c195dfb4166f5230b59739a25f85d"
+    },
+    "report_txt_path": {
+      "path": "data/companies/MLCF/FY2024/MLCF_FY2024_report.txt",
+      "sha256": "48f2451e6fca7c182ff521e3b7e2f7da9acb88f795bc83690584b7a6380c5b0e"
+    },
+    "report_json_path": {
+      "path": "data/companies/MLCF/FY2024/MLCF_FY2024_report.json",
+      "sha256": "5c17ad8375eb3052629d4ad2eccf1be8ac12983326081c094efe14e0200933bf"
+    },
+    "claims_path": {
+      "path": "data/companies/MLCF/FY2024/MLCF_FY2024_claims.json",
+      "sha256": "4972ad4e0d8500d295bc57a0e6b3a2311fef449d36c5ea0545f6881fb85ffb97"
+    },
+    "verification_path": {
+      "path": "data/companies/MLCF/FY2024/MLCF_FY2024_verification.json",
+      "sha256": "17dcd8dc143ff4c1fd459c682126dba0cc43ae1a5a11cc7dd2e5aa232bdcae0c"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/MLCF/FY2024/MLCF_FY2024_independent_verification.json",
+      "sha256": "d0e70d044112fa9de15c7c4e6009b27ddde3c43cd4e030f389c37b2d7ba32233"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/MLCF/FY2024/MLCF_FY2024_pdf_verification.json",
+      "sha256": "3ac7052b232598487d26f7fcd7e05198cc46c002ed51a6d7a2f35fa795f600b4"
+    },
+    "refinement_path": {
+      "path": "data/companies/MLCF/FY2024/MLCF_FY2024_refinement.json",
+      "sha256": "a2721b523058f8f18fa6158c2f13ff35a65256869420a2c53ef68f9e2b344a50"
+    },
+    "summary_path": {
+      "path": "data/companies/MLCF/FY2024/MLCF_FY2024_mid2_pipeline_summary.json",
+      "sha256": "23bb6b2c6573c80530115f423973382efaaa5fe11bcc7ce37167e923f7378e72"
+    }
+  }
+}

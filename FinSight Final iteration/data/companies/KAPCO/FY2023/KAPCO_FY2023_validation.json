@@ -1,0 +1,129 @@
+{
+  "entity": "KAPCO",
+  "passed": true,
+  "error_count": 0,
+  "warning_count": 1,
+  "info_count": 3,
+  "errors": [],
+  "warnings": [
+    {
+      "level": "warning",
+      "code": "negative_value",
+      "message": "FY2023.GrossProfit is negative: -568847000.0",
+      "period": "FY2023",
+      "metric": "GrossProfit"
+    }
+  ],
+  "infos": [
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2023: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2023"
+    },
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2022: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2022"
+    },
+    {
+      "level": "info",
+      "code": "restatement_note_preserved",
+      "message": "FY2022 restatement cross-check metadata preserved from source dataset",
+      "decision": "Use AR2023 comparative figures as the working prior-period dataset; AR2022 originals are the independent cross-check.",
+      "differences": []
+    }
+  ],
+  "restatement_metadata": {
+    "source": "AR2022",
+    "schema_note": "Legacy key names: 'ar2024_original' = AR2022 original filing, 'ar2025_restated' = AR2023 comparative column.",
+    "pl_pdf_page": 68,
+    "sofp_pdf_page": 67,
+    "matches": {
+      "Revenue": {
+        "ar2024_original": 136599624000.0,
+        "ar2025_restated": 136599624000.0,
+        "original_pdf_page": 68,
+        "original_pdf_path": "data/raw/company_expansion/power_generation/KAPCO/annual/FY2022.pdf",
+        "original_observation_id": "KAPCO_FY2022_SEPARATE_PL_revenue_CUR_2022",
+        "original_value_text": "136,599,624",
+        "status": "match"
+      },
+      "CostOfRevenue": {
+        "ar2024_original": 128067519000.0,
+        "ar2025_restated": 128067519000.0,
+        "original_pdf_page": 68,
+        "original_pdf_path": "data/raw/company_expansion/power_generation/KAPCO/annual/FY2022.pdf",
+        "original_observation_id": "KAPCO_FY2022_SEPARATE_PL_cost_of_sales_CUR_2022",
+        "original_value_text": "(128,067,519)",
+        "status": "match"
+      },
+      "GrossProfit": {
+        "ar2024_original": 8532105000.0,
+        "ar2025_restated": 8532105000.0,
+        "original_pdf_page": 68,
+        "original_pdf_path": "data/raw/company_expansion/power_generation/KAPCO/annual/FY2022.pdf",
+        "original_observation_id": "KAPCO_FY2022_SEPARATE_PL_gross_profit_CUR_2022",
+        "original_value_text": "8,532,105",
+        "status": "match"
+      },
+      "NetIncome": {
+        "ar2024_original": 9893620000.0,
+        "ar2025_restated": 9893620000.0,
+        "original_pdf_page": 68,
+        "original_pdf_path": "data/raw/company_expansion/power_generation/KAPCO/annual/FY2022.pdf",
+        "original_observation_id": "KAPCO_FY2022_SEPARATE_PL_profit_after_tax_CUR_2022",
+        "original_value_text": "9,893,620",
+        "status": "match"
+      },
+      "CurrentAssets": {
+        "ar2024_original": 133776976000.0,
+        "ar2025_restated": 133776976000.0,
+        "original_pdf_page": 67,
+        "original_pdf_path": "data/raw/company_expansion/power_generation/KAPCO/annual/FY2022.pdf",
+        "original_observation_id": "KAPCO_FY2022_SEPARATE_FP_current_assets_CUR_2022",
+        "original_value_text": "133,776,976",
+        "status": "match"
+      },
+      "CurrentLiabilities": {
+        "ar2024_original": 66283265000.0,
+        "ar2025_restated": 66283265000.0,
+        "original_pdf_page": 66,
+        "original_pdf_path": "data/raw/company_expansion/power_generation/KAPCO/annual/FY2022.pdf",
+        "original_observation_id": "KAPCO_FY2022_SEPARATE_FP_current_liabilities_CUR_2022",
+        "original_value_text": "66,283,265",
+        "status": "match"
+      },
+      "TotalEquity": {
+        "ar2024_original": 68595908000.0,
+        "ar2025_restated": 68595908000.0,
+        "original_pdf_page": 66,
+        "original_pdf_path": "data/raw/company_expansion/power_generation/KAPCO/annual/FY2022.pdf",
+        "original_observation_id": "KAPCO_FY2022_SEPARATE_FP_equity_CUR_2022",
+        "original_value_text": "68,595,908",
+        "status": "match"
+      }
+    },
+    "differences": {},
+    "decision": "Use AR2023 comparative figures as the working prior-period dataset; AR2022 originals are the independent cross-check."
+  },
+  "summary": {
+    "periods_checked": [
+      "FY2022",
+      "FY2023"
+    ],
+    "fields_checked": [
+      "Revenue",
+      "CostOfRevenue",
+      "GrossProfit",
+      "NetIncome",
+      "CurrentAssets",
+      "CurrentLiabilities",
+      "TotalLiabilities",
+      "TotalEquity"
+    ],
+    "currency": "PKR",
+    "basis": "separate"
+  }
+}

@@ -1,0 +1,515 @@
+{
+  "entity": "MLCF",
+  "name": "Maple Leaf Cement Factory Limited",
+  "currency": "PKR",
+  "basis": "consolidated",
+  "period_kind": "annual",
+  "comparison": "FY2022 vs FY2021",
+  "metrics_by_period": {
+    "FY2021": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2021",
+        "value": 23.914030105153312,
+        "rounded": 23.91,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "MLCF-FY2021-GrossProfit",
+          "MLCF-FY2021-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "GrossProfit": 8498640000.0,
+          "Revenue": 35538301000.0
+        },
+        "source_document": "AR2022",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "GrossProfitMargin",
+            "period": "FY2021",
+            "value": 24.131527278158323,
+            "rounded": 24.13,
+            "unit": "percent",
+            "formula": "GrossProfit / Revenue * 100",
+            "inputs": [
+              "MLCF-FY2021-GrossProfit",
+              "MLCF-FY2021-Revenue"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "input_values": {
+              "GrossProfit": 8600520000.0,
+              "Revenue": 35640181000.0
+            },
+            "source_document": "AR2021",
+            "available": true
+          },
+          "restated": {
+            "metric": "GrossProfitMargin",
+            "period": "FY2021",
+            "value": 23.914030105153312,
+            "rounded": 23.91,
+            "unit": "percent",
+            "formula": "GrossProfit / Revenue * 100",
+            "inputs": [
+              "MLCF-FY2021-GrossProfit",
+              "MLCF-FY2021-Revenue"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "GrossProfit": 8498640000.0,
+              "Revenue": 35538301000.0
+            },
+            "source_document": "AR2022",
+            "available": true
+          }
+        }
+      },
+      "NetProfitMargin": {
+        "metric": "NetProfitMargin",
+        "period": "FY2021",
+        "value": 10.772867279164528,
+        "rounded": 10.77,
+        "unit": "percent",
+        "formula": "NetIncome / Revenue * 100",
+        "inputs": [
+          "MLCF-FY2021-NetIncome",
+          "MLCF-FY2021-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2021",
+        "value": 1.4523902164029672,
+        "rounded": 1.45,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "MLCF-FY2021-CurrentAssets",
+          "MLCF-FY2021-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "CurrentAssets": 17338845000.0,
+          "CurrentLiabilities": 11938145000.0
+        },
+        "source_document": "AR2022",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "CurrentRatio",
+            "period": "FY2021",
+            "value": 1.4523902164029672,
+            "rounded": 1.45,
+            "unit": "ratio",
+            "formula": "CurrentAssets / CurrentLiabilities",
+            "inputs": [
+              "MLCF-FY2021-CurrentAssets",
+              "MLCF-FY2021-CurrentLiabilities"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "input_values": {
+              "CurrentAssets": 17338845000.0,
+              "CurrentLiabilities": 11938145000.0
+            },
+            "source_document": "AR2021",
+            "available": true
+          },
+          "restated": {
+            "metric": "CurrentRatio",
+            "period": "FY2021",
+            "value": 1.4523902164029672,
+            "rounded": 1.45,
+            "unit": "ratio",
+            "formula": "CurrentAssets / CurrentLiabilities",
+            "inputs": [
+              "MLCF-FY2021-CurrentAssets",
+              "MLCF-FY2021-CurrentLiabilities"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "CurrentAssets": 17338845000.0,
+              "CurrentLiabilities": 11938145000.0
+            },
+            "source_document": "AR2022",
+            "available": true
+          }
+        }
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2021",
+        "value": null,
+        "rounded": null,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "available": false,
+        "unavailable_reason": "Missing restated inputs: TotalLiabilities, TotalEquity",
+        "by_basis": {
+          "original": {
+            "metric": "DebtToEquity",
+            "period": "FY2021",
+            "value": null,
+            "rounded": null,
+            "unit": "ratio",
+            "formula": "TotalLiabilities / TotalEquity",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "available": false,
+            "unavailable_reason": "Missing original inputs: TotalLiabilities, TotalEquity"
+          },
+          "restated": {
+            "metric": "DebtToEquity",
+            "period": "FY2021",
+            "value": null,
+            "rounded": null,
+            "unit": "ratio",
+            "formula": "TotalLiabilities / TotalEquity",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "available": false,
+            "unavailable_reason": "Missing restated inputs: TotalLiabilities, TotalEquity"
+          }
+        }
+      }
+    },
+    "FY2022": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2022",
+        "value": 27.286566659567136,
+        "rounded": 27.29,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "MLCF-FY2022-GrossProfit",
+          "MLCF-FY2022-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2022",
+        "available": true
+      },
+      "NetProfitMargin": {
+        "metric": "NetProfitMargin",
+        "period": "FY2022",
+        "value": 9.384090007955956,
+        "rounded": 9.38,
+        "unit": "percent",
+        "formula": "NetIncome / Revenue * 100",
+        "inputs": [
+          "MLCF-FY2022-NetIncome",
+          "MLCF-FY2022-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2022",
+        "value": 1.2524095057061564,
+        "rounded": 1.25,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "MLCF-FY2022-CurrentAssets",
+          "MLCF-FY2022-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2022",
+        "available": true
+      },
+      "RevenueGrowth": {
+        "metric": "RevenueGrowth",
+        "period": "FY2022",
+        "value": 36.5276916305031,
+        "rounded": 36.53,
+        "unit": "percent",
+        "formula": "(FY2022 Revenue - FY2021 Revenue) / abs(FY2021 Revenue) * 100",
+        "inputs": [
+          "MLCF-FY2022-Revenue",
+          "MLCF-FY2021-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      }
+    }
+  },
+  "dual_basis_fy2024_ratios": {
+    "original": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2021",
+        "value": 24.131527278158323,
+        "rounded": 24.13,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "MLCF-FY2021-GrossProfit",
+          "MLCF-FY2021-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "input_values": {
+          "GrossProfit": 8600520000.0,
+          "Revenue": 35640181000.0
+        },
+        "source_document": "AR2021",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2021",
+        "value": null,
+        "rounded": null,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "available": false,
+        "unavailable_reason": "Missing original inputs: TotalLiabilities, TotalEquity"
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2021",
+        "value": 1.4523902164029672,
+        "rounded": 1.45,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "MLCF-FY2021-CurrentAssets",
+          "MLCF-FY2021-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "input_values": {
+          "CurrentAssets": 17338845000.0,
+          "CurrentLiabilities": 11938145000.0
+        },
+        "source_document": "AR2021",
+        "available": true
+      }
+    },
+    "restated": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2021",
+        "value": 23.914030105153312,
+        "rounded": 23.91,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "MLCF-FY2021-GrossProfit",
+          "MLCF-FY2021-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "GrossProfit": 8498640000.0,
+          "Revenue": 35538301000.0
+        },
+        "source_document": "AR2022",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2021",
+        "value": null,
+        "rounded": null,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "available": false,
+        "unavailable_reason": "Missing restated inputs: TotalLiabilities, TotalEquity"
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2021",
+        "value": 1.4523902164029672,
+        "rounded": 1.45,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "MLCF-FY2021-CurrentAssets",
+          "MLCF-FY2021-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "CurrentAssets": 17338845000.0,
+          "CurrentLiabilities": 11938145000.0
+        },
+        "source_document": "AR2022",
+        "available": true
+      }
+    }
+  },
+  "headline_fy2025": {
+    "RevenueGrowth": 36.53,
+    "GrossProfitMargin": 27.29,
+    "NetProfitMargin": 9.38,
+    "DebtToEquity": null,
+    "CurrentRatio": 1.25
+  },
+  "benchmarks": {
+    "all_match": null,
+    "results": [],
+    "note": "No external benchmark exists for this company-year."
+  },
+  "current_period": "FY2022",
+  "prior_period": "FY2021",
+  "extended_metrics_by_period": {
+    "FY2021": {
+      "OperatingMargin": {
+        "metric": "OperatingMargin",
+        "period": "FY2021",
+        "value": 17.719603421671735,
+        "rounded": 17.72,
+        "unit": "percent",
+        "formula": "OperatingProfit / Revenue * 100",
+        "inputs": [
+          "MLCF-FY2021-OperatingProfit",
+          "MLCF-FY2021-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "OperatingProfit": 6297246000.0,
+          "Revenue": 35538301000.0
+        },
+        "available": true
+      },
+      "ReturnOnAssets": {
+        "metric": "ReturnOnAssets",
+        "period": "FY2021",
+        "value": 5.751132160623296,
+        "rounded": 5.75,
+        "unit": "percent",
+        "formula": "NetIncome / TotalAssets * 100",
+        "inputs": [
+          "MLCF-FY2021-NetIncome",
+          "MLCF-FY2021-TotalAssets"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 3828494000.0,
+          "TotalAssets": 66569397000.0
+        },
+        "available": true
+      },
+      "ReturnOnEquity": {
+        "metric": "ReturnOnEquity",
+        "period": "FY2021",
+        "value": null,
+        "rounded": null,
+        "unit": "percent",
+        "formula": "NetIncome / TotalEquity * 100",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "reported",
+        "available": false,
+        "unavailable_reason": "TotalEquity unavailable (not reported in Stage B for this basis/period)"
+      }
+    },
+    "FY2022": {
+      "OperatingMargin": {
+        "metric": "OperatingMargin",
+        "period": "FY2022",
+        "value": 20.193240582129846,
+        "rounded": 20.19,
+        "unit": "percent",
+        "formula": "OperatingProfit / Revenue * 100",
+        "inputs": [
+          "MLCF-FY2022-OperatingProfit",
+          "MLCF-FY2022-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "OperatingProfit": 9797684000.0,
+          "Revenue": 48519622000.0
+        },
+        "available": true
+      },
+      "ReturnOnAssets": {
+        "metric": "ReturnOnAssets",
+        "period": "FY2022",
+        "value": 5.521158832867069,
+        "rounded": 5.52,
+        "unit": "percent",
+        "formula": "NetIncome / TotalAssets * 100",
+        "inputs": [
+          "MLCF-FY2022-NetIncome",
+          "MLCF-FY2022-TotalAssets"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 4553125000.0,
+          "TotalAssets": 82466836000.0
+        },
+        "available": true
+      },
+      "ReturnOnEquity": {
+        "metric": "ReturnOnEquity",
+        "period": "FY2022",
+        "value": null,
+        "rounded": null,
+        "unit": "percent",
+        "formula": "NetIncome / TotalEquity * 100",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "reported",
+        "available": false,
+        "unavailable_reason": "TotalEquity unavailable (not reported in Stage B for this basis/period)"
+      }
+    }
+  },
+  "metrics_unavailable": [
+    {
+      "period": "FY2022",
+      "metric": "DebtToEquity",
+      "formula": "TotalLiabilities / TotalEquity",
+      "reason": "TotalLiabilities unavailable (not reported in Stage B for this basis/period); TotalEquity unavailable (not reported in Stage B for this basis/period)"
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "ticker": "DGKC",
+  "period": "FY2023",
+  "prior_period": "FY2022",
+  "report_type": "company_report",
+  "basis": "consolidated",
+  "tier": 2,
+  "generated_at": "2026-12-08T06:19:45.623695+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "DGKC_FY2023_CONSOL_FP_current_assets_CMP_2022",
+    "DGKC_FY2023_CONSOL_FP_current_assets_CUR_2023",
+    "DGKC_FY2023_CONSOL_FP_current_liabilities_CMP_2022",
+    "DGKC_FY2023_CONSOL_FP_current_liabilities_CUR_2023",
+    "DGKC_FY2023_CONSOL_FP_equity_CMP_2022",
+    "DGKC_FY2023_CONSOL_FP_equity_CUR_2023",
+    "DGKC_FY2023_CONSOL_FP_total_assets_CMP_2022",
+    "DGKC_FY2023_CONSOL_FP_total_assets_CUR_2023",
+    "DGKC_FY2023_CONSOL_PL_cost_of_sales_CMP_2022",
+    "DGKC_FY2023_CONSOL_PL_cost_of_sales_CUR_2023",
+    "DGKC_FY2023_CONSOL_PL_gross_profit_CMP_2022",
+    "DGKC_FY2023_CONSOL_PL_gross_profit_CUR_2023",
+    "DGKC_FY2023_CONSOL_PL_profit_after_tax_CMP_2022",
+    "DGKC_FY2023_CONSOL_PL_profit_after_tax_CUR_2023",
+    "DGKC_FY2023_CONSOL_PL_revenue_CMP_2022",
+    "DGKC_FY2023_CONSOL_PL_revenue_CUR_2023"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [
+    "FY2023 TotalLiabilities derived as TotalAssets - TotalEquity",
+    "FY2022 TotalLiabilities derived as TotalAssets - TotalEquity"
+  ],
+  "registry_entry": {
+    "ticker": "DGKC",
+    "name": "D.G. Khan Cement Company Limited",
+    "sector": "cement",
+    "period": "FY2023",
+    "prior_period": "FY2022",
+    "basis": "consolidated",
+    "fiscal_year_end": "2023-06-30",
+    "tier": 2,
+    "eligible": true,
+    "completeness": "complete_with_derived",
+    "periods_in_report": [
+      "FY2023",
+      "FY2022"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2023 annual report, comparative column",
+      "independent_prior_filing": true
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": true,
+    "source_flags": [],
+    "reasons": [
+      "complete, with derived TotalLiabilities = TotalAssets - TotalEquity"
+    ],
+    "field_status": {
+      "FY2023": {
+        "reported": 7,
+        "derived": 1,
+        "missing": 0,
+        "inconsistent": 0
+      },
+      "FY2022": {
+        "reported": 7,
+        "derived": 1,
+        "missing": 0,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [
+      "FY2022 TotalLiabilities",
+      "FY2023 TotalLiabilities"
+    ],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 15,
+        "moderate": 8
+      },
+      "pdfs": {
+        "data/raw/psx/cement/DGKC/annual/FY2023.pdf": "archive",
+        "data/raw/psx/cement/DGKC/annual/FY2022.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 23,
+      "text_matched": 23,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": [
+      "FY2023 TotalLiabilities derived as TotalAssets - TotalEquity",
+      "FY2022 TotalLiabilities derived as TotalAssets - TotalEquity"
+    ]
+  },
+  "verification_summary": {
+    "total_claims": 17,
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 12,
+    "independent_pdf_contradicted": 0,
+    "limited_independence_supported": 5,
+    "unverifiable_claims": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/DGKC/FY2023/DGKC_FY2023_annual.json",
+      "sha256": "75e1ea4cf335d2dc439108610ec2340374a92bfe3e4bc5647cb1c7c5ff5e9578"
+    },
+    "clean_path": {
+      "path": "data/companies/DGKC/FY2023/DGKC_FY2023_cleaned.json",
+      "sha256": "a1433f16c1366bbf7360abb9d70b6002c63a36c9a50871ef66ad32c86f35d143"
+    },
+    "validation_path": {
+      "path": "data/companies/DGKC/FY2023/DGKC_FY2023_validation.json",
+      "sha256": "6bd34e57aac0e1157b199b5b9ffd3bbdb5281403556d5c4516ddc4a1714b75b9"
+    },
+    "metrics_path": {
+      "path": "data/companies/DGKC/FY2023/DGKC_FY2023_metrics.json",
+      "sha256": "c8562c691cfadab36f15334edd118c6cd641d686ffd87f21c2a49347269becbc"
+    },
+    "reference_path": {
+      "path": "data/companies/DGKC/FY2023/DGKC_FY2023_independent_reference.json",
+      "sha256": "5c26d42db1560f5376cd43f8481613edeff18b638a6eab5148a702cb8aa5ddc4"
+    },
+    "report_txt_path": {
+      "path": "data/companies/DGKC/FY2023/DGKC_FY2023_report.txt",
+      "sha256": "9c5e6c0c308ede59a97c993e37e80dc8060f452a8f4e61aa3bcfe03ba4db752c"
+    },
+    "report_json_path": {
+      "path": "data/companies/DGKC/FY2023/DGKC_FY2023_report.json",
+      "sha256": "44c94fcd383ca5df0ef75fdcabe20aef47c4dcd4c7354d0b05f472cca53d3ab9"
+    },
+    "claims_path": {
+      "path": "data/companies/DGKC/FY2023/DGKC_FY2023_claims.json",
+      "sha256": "e7d4ae51d69de76017cda1bfe3b9bc94d0c7c7806beeb5352ee60973a7146adf"
+    },
+    "verification_path": {
+      "path": "data/companies/DGKC/FY2023/DGKC_FY2023_verification.json",
+      "sha256": "86a9818d45bd5f23abb49fcbda88dab0d047f6fb36422fcd00ae14c68dbcf0c0"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/DGKC/FY2023/DGKC_FY2023_independent_verification.json",
+      "sha256": "2ea8d619f6f09f99c7d986a9d378e65b3946ee24fbb80d035d7d71ceceb35bd9"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/DGKC/FY2023/DGKC_FY2023_pdf_verification.json",
+      "sha256": "8c449832ea878a58c8f1fd9e618516daff264013c8ad80713b8a4389b9e4b5e3"
+    },
+    "refinement_path": {
+      "path": "data/companies/DGKC/FY2023/DGKC_FY2023_refinement.json",
+      "sha256": "d57f208dd4939b9f00a09d8f2819b1e8a8c462bf43c5efa4d187684f9a66328e"
+    },
+    "summary_path": {
+      "path": "data/companies/DGKC/FY2023/DGKC_FY2023_mid2_pipeline_summary.json",
+      "sha256": "ed0bdeb078882b172689ab7b614a0af2b235162ee04ba169a079da073a3a0c67"
+    }
+  }
+}

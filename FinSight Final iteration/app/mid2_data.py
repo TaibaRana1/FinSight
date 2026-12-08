@@ -1,4 +1,8 @@
-"""Load Mid-2 / Iteration-2 SYS pipeline outputs for the Mid-2 Streamlit UI."""
+"""Load Mid-2 / Iteration-2 SYS pipeline outputs for the LEGACY Mid-2 Streamlit UI.
+
+SYS-only by design (curated FY2025 reference files). The multi-company loader used by the
+primary Flask /mid2 interface is ``mid2_web.py`` at the repository root.
+"""
 from __future__ import annotations
 
 import html

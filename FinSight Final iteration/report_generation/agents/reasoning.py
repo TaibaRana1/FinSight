@@ -3,6 +3,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from run_context import get_context
+
 
 def _find_metric(computed: list[dict[str, Any]], period: str, name: str) -> dict[str, Any] | None:
     for row in computed:
@@ -24,19 +26,22 @@ def reason_over_evidence(packet: dict[str, Any]) -> dict[str, Any]:
     insights: list[dict[str, Any]] = []
     anomalies: list[dict[str, Any]] = []
 
-    growth = _find_metric(computed, "FY2025", "RevenueGrowth")
-    gpm25 = _find_metric(computed, "FY2025", "GrossProfitMargin")
-    gpm24 = _find_metric(computed, "FY2024", "GrossProfitMargin")
-    npm25 = _find_metric(computed, "FY2025", "NetProfitMargin")
-    npm24 = _find_metric(computed, "FY2024", "NetProfitMargin")
-    de25 = _find_metric(computed, "FY2025", "DebtToEquity")
-    de24 = _find_metric(computed, "FY2024", "DebtToEquity")
-    cr25 = _find_metric(computed, "FY2025", "CurrentRatio")
-    cr24 = _find_metric(computed, "FY2024", "CurrentRatio")
-    rev25 = _find_fact(facts, "FY2025", "Revenue")
-    rev24 = _find_fact(facts, "FY2024", "Revenue")
-    ni25 = _find_fact(facts, "FY2025", "NetIncome")
-    ni24 = _find_fact(facts, "FY2024", "NetIncome")
+    # Variable names keep the SYS-era suffixes: *25 = current period, *24 = prior period.
+    ctx = get_context()
+    cur, prior = ctx.cur, ctx.prev
+    growth = _find_metric(computed, cur, "RevenueGrowth")
+    gpm25 = _find_metric(computed, cur, "GrossProfitMargin")
+    gpm24 = _find_metric(computed, prior, "GrossProfitMargin")
+    npm25 = _find_metric(computed, cur, "NetProfitMargin")
+    npm24 = _find_metric(computed, prior, "NetProfitMargin")
+    de25 = _find_metric(computed, cur, "DebtToEquity")
+    de24 = _find_metric(computed, prior, "DebtToEquity")
+    cr25 = _find_metric(computed, cur, "CurrentRatio")
+    cr24 = _find_metric(computed, prior, "CurrentRatio")
+    rev25 = _find_fact(facts, cur, "Revenue")
+    rev24 = _find_fact(facts, prior, "Revenue")
+    ni25 = _find_fact(facts, cur, "NetIncome")
+    ni24 = _find_fact(facts, prior, "NetIncome")
 
     def add_insight(category: str, text: str, evidence_ids: list[str], claim_type: str = "interpretation"):
         insights.append(
@@ -52,7 +57,7 @@ def reason_over_evidence(packet: dict[str, Any]) -> dict[str, Any]:
         direction = "increased" if float(growth["rounded"]) >= 0 else "decreased"
         add_insight(
             "performance",
-            f"Revenue {direction} by {growth['rounded']}% in FY2025 versus FY2024 "
+            f"Revenue {direction} by {abs(float(growth['rounded'])):g}% in {cur} versus {prior} "
             f"(Python-computed growth; formula={growth.get('formula')}).",
             [growth.get("evidence_id"), *(growth.get("inputs") or [])],
         )
@@ -61,8 +66,8 @@ def reason_over_evidence(packet: dict[str, Any]) -> dict[str, Any]:
         delta = float(gpm25["rounded"]) - float(gpm24["rounded"])
         add_insight(
             "profitability",
-            f"Gross profit margin moved from {gpm24['rounded']}% in FY2024 to "
-            f"{gpm25['rounded']}% in FY2025 (change {delta:+.2f} percentage points).",
+            f"Gross profit margin moved from {gpm24['rounded']}% in {prior} to "
+            f"{gpm25['rounded']}% in {cur} (change {delta:+.2f} percentage points).",
             [gpm25.get("evidence_id"), gpm24.get("evidence_id")],
         )
 
@@ -70,18 +75,19 @@ def reason_over_evidence(packet: dict[str, Any]) -> dict[str, Any]:
         delta = float(npm25["rounded"]) - float(npm24["rounded"])
         add_insight(
             "profitability",
-            f"Net profit margin moved from {npm24['rounded']}% in FY2024 to "
-            f"{npm25['rounded']}% in FY2025 (change {delta:+.2f} percentage points).",
+            f"Net profit margin moved from {npm24['rounded']}% in {prior} to "
+            f"{npm25['rounded']}% in {cur} (change {delta:+.2f} percentage points).",
             [npm25.get("evidence_id"), npm24.get("evidence_id")],
         )
 
     if de25 and de24 and de25.get("rounded") is not None and de24.get("rounded") is not None:
         add_insight(
             "solvency",
-            f"Debt-to-equity (total liabilities/equity) was {de25['rounded']}x in FY2025 "
-            f"versus {de24['rounded']}x in FY2024.",
+            f"Debt-to-equity (total liabilities/equity) was {de25['rounded']}x in {cur} "
+            f"versus {de24['rounded']}x in {prior}.",
             [de25.get("evidence_id"), de24.get("evidence_id")],
         )
+    if de25 and de25.get("rounded") is not None:
         if float(de25["rounded"]) > 2.0:
             anomalies.append(
                 {
@@ -94,9 +100,10 @@ def reason_over_evidence(packet: dict[str, Any]) -> dict[str, Any]:
     if cr25 and cr24 and cr25.get("rounded") is not None and cr24.get("rounded") is not None:
         add_insight(
             "liquidity",
-            f"Current ratio was {cr25['rounded']}x in FY2025 versus {cr24['rounded']}x in FY2024.",
+            f"Current ratio was {cr25['rounded']}x in {cur} versus {cr24['rounded']}x in {prior}.",
             [cr25.get("evidence_id"), cr24.get("evidence_id")],
         )
+    if cr25 and cr25.get("rounded") is not None:
         if float(cr25["rounded"]) < 1.0:
             anomalies.append(
                 {
@@ -107,14 +114,16 @@ def reason_over_evidence(packet: dict[str, Any]) -> dict[str, Any]:
             )
 
     # Identity sanity: gross profit vs revenue - cogs if all present
-    for period in ("FY2025", "FY2024"):
+    for period in tuple(reversed(ctx.periods)):
         rev = _find_fact(facts, period, "Revenue")
         cogs = _find_fact(facts, period, "CostOfRevenue")
         gp = _find_fact(facts, period, "GrossProfit")
         if rev and cogs and gp and None not in (rev.get("value"), cogs.get("value"), gp.get("value")):
             expected = float(rev["value"]) - float(cogs["value"])
             delta = abs(expected - float(gp["value"]))
-            if delta > 1.0:
+            # 1 PKR, or one unit of the printed scale (figures reported in thousands).
+            tolerance = max(1.0, *(float(f.get("unit_scale_factor") or 1) for f in (rev, cogs, gp)))
+            if delta > tolerance:
                 anomalies.append(
                     {
                         "code": "gross_profit_identity",
@@ -161,7 +170,10 @@ def reason_over_evidence(packet: dict[str, Any]) -> dict[str, Any]:
         "evidence_ids": [],
     }
     # Only allow a cautious outlook label when we have growth + liquidity evidence
-    if growth and cr25 and not anomalies:
+    growth_positive = bool(growth and growth.get("rounded") is not None
+                           and float(growth["rounded"]) > 0)
+    liquidity_ok = bool(cr25 and cr25.get("rounded") is not None and float(cr25["rounded"]) >= 1.0)
+    if growth and cr25 and not anomalies and growth_positive and liquidity_ok:
         investment_stance = {
             "allowed": True,
             "stance": "neutral_to_constructive_on_historicals_only",

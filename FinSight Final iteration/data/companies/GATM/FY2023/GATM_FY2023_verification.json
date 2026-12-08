@@ -1,0 +1,257 @@
+{
+  "entity": "GATM",
+  "source_claims": null,
+  "currency": "PKR",
+  "basis": "consolidated",
+  "period_kind": "annual",
+  "results": [
+    {
+      "claim_id": "C001",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 138.9,
+      "verified_value": 138.926684,
+      "unit": "PKR_billion",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Claimed 138.9 PKR_billion agrees with cleaned Revenue 138.927 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "GATM-FY2023-Revenue"
+      ],
+      "source": "AR2023",
+      "pdf_page": 113,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C002",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 3.53,
+      "verified_value": 3.525229897519184,
+      "unit": "%",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 3.53 % agrees with computed NetProfitMargin 3.525229898 (rounded 3.53) within tolerance 0.005",
+      "evidence_ids": [
+        "GATM-FY2023-NetProfitMargin",
+        "GATM-FY2023-NetIncome",
+        "GATM-FY2023-Revenue"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 113,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C003",
+      "metric": "Current ratio",
+      "metric_key": "CurrentRatio",
+      "claimed_value": 1.11,
+      "verified_value": 1.1068415330715502,
+      "unit": "x",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 1.11 x agrees with computed CurrentRatio 1.106841533 (rounded 1.11) within tolerance 0.005",
+      "evidence_ids": [
+        "GATM-FY2023-CurrentRatio",
+        "GATM-FY2023-CurrentAssets",
+        "GATM-FY2023-CurrentLiabilities"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 112,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C004",
+      "metric": "Net income",
+      "metric_key": "NetIncome",
+      "claimed_value": 4.9,
+      "verified_value": 4.897485,
+      "unit": "PKR_billion",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Claimed 4.9 PKR_billion agrees with cleaned NetIncome 4.89748 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "GATM-FY2023-NetIncome"
+      ],
+      "source": "AR2023",
+      "pdf_page": 113,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C005",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 20.28,
+      "verified_value": 20.28399814106266,
+      "unit": "%",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 20.28 % agrees with computed GrossProfitMargin 20.28399814 (rounded 20.28) within tolerance 0.005",
+      "evidence_ids": [
+        "GATM-FY2023-GrossProfitMargin",
+        "GATM-FY2023-GrossProfit",
+        "GATM-FY2023-Revenue"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 113,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C006",
+      "metric": "Debt-to-equity",
+      "metric_key": "DebtToEquity",
+      "claimed_value": 3.71,
+      "verified_value": 3.7144011689474574,
+      "unit": "x",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 3.71 x agrees with computed DebtToEquity 3.714401169 (rounded 3.71) within tolerance 0.005",
+      "evidence_ids": [
+        "GATM-FY2023-DebtToEquity",
+        "GATM-FY2023-TotalLiabilities",
+        "GATM-FY2023-TotalEquity"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 112,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C007",
+      "metric": "Current ratio",
+      "metric_key": "CurrentRatio",
+      "claimed_value": 1.11,
+      "verified_value": 1.1068415330715502,
+      "unit": "x",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 1.11 x agrees with computed CurrentRatio 1.106841533 (rounded 1.11) within tolerance 0.005",
+      "evidence_ids": [
+        "GATM-FY2023-CurrentRatio",
+        "GATM-FY2023-CurrentAssets",
+        "GATM-FY2023-CurrentLiabilities"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 112,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    }
+  ],
+  "summary": {
+    "total_claims": 7,
+    "supported": 7,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0
+  },
+  "note": "Initial verification compares extracted claims to cleaned source facts and independently computed metrics. No LLM was used for numerical checks.",
+  "logical_consistency": {
+    "issue_count": 0,
+    "issues": [],
+    "passed": true
+  }
+}

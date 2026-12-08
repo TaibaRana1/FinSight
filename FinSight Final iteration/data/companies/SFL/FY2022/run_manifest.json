@@ -1,0 +1,164 @@
+{
+  "ticker": "SFL",
+  "period": "FY2022",
+  "prior_period": "FY2021",
+  "report_type": "company_report",
+  "basis": "consolidated",
+  "tier": 1,
+  "generated_at": "2026-12-08T06:20:15.585538+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "SFL_FY2022_CONSOL_FP_current_assets_CMP_2021",
+    "SFL_FY2022_CONSOL_FP_current_assets_CUR_2022",
+    "SFL_FY2022_CONSOL_FP_current_liabilities_CMP_2021",
+    "SFL_FY2022_CONSOL_FP_current_liabilities_CUR_2022",
+    "SFL_FY2022_CONSOL_FP_equity_CMP_2021",
+    "SFL_FY2022_CONSOL_FP_equity_CUR_2022",
+    "SFL_FY2022_CONSOL_FP_total_assets_CMP_2021",
+    "SFL_FY2022_CONSOL_FP_total_assets_CUR_2022",
+    "SFL_FY2022_CONSOL_FP_total_liabilities_CMP_2021",
+    "SFL_FY2022_CONSOL_FP_total_liabilities_CUR_2022",
+    "SFL_FY2022_CONSOL_PL_cost_of_sales_CMP_2021",
+    "SFL_FY2022_CONSOL_PL_cost_of_sales_CUR_2022",
+    "SFL_FY2022_CONSOL_PL_gross_profit_CMP_2021",
+    "SFL_FY2022_CONSOL_PL_gross_profit_CUR_2022",
+    "SFL_FY2022_CONSOL_PL_operating_profit_CMP_2021",
+    "SFL_FY2022_CONSOL_PL_operating_profit_CUR_2022",
+    "SFL_FY2022_CONSOL_PL_profit_after_tax_CMP_2021",
+    "SFL_FY2022_CONSOL_PL_profit_after_tax_CUR_2022",
+    "SFL_FY2022_CONSOL_PL_revenue_CMP_2021",
+    "SFL_FY2022_CONSOL_PL_revenue_CUR_2022"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [],
+  "registry_entry": {
+    "ticker": "SFL",
+    "name": "Sapphire Fibres Limited",
+    "sector": "textile",
+    "period": "FY2022",
+    "prior_period": "FY2021",
+    "basis": "consolidated",
+    "fiscal_year_end": "2022-06-30",
+    "tier": 1,
+    "eligible": true,
+    "completeness": "complete_reported",
+    "periods_in_report": [
+      "FY2022",
+      "FY2021"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2022 annual report, comparative column",
+      "independent_prior_filing": true
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": true,
+    "source_flags": [],
+    "reasons": [
+      "complete: all required fields reported for both periods"
+    ],
+    "field_status": {
+      "FY2022": {
+        "reported": 8,
+        "derived": 0,
+        "missing": 0,
+        "inconsistent": 0
+      },
+      "FY2021": {
+        "reported": 8,
+        "derived": 0,
+        "missing": 0,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 22,
+        "moderate": 6
+      },
+      "pdfs": {
+        "data/raw/psx/textile/SFL/annual/FY2022.pdf": "archive",
+        "data/raw/psx/textile/SFL/annual/FY2021.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 28,
+      "text_matched": 28,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": []
+  },
+  "verification_summary": {
+    "total_claims": 17,
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 17,
+    "independent_pdf_contradicted": 0,
+    "limited_independence_supported": 0,
+    "unverifiable_claims": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/SFL/FY2022/SFL_FY2022_annual.json",
+      "sha256": "509f145a537b19ec4d7aff7e9d6f8de33f207bbcae4567ffacce3af4b8215466"
+    },
+    "clean_path": {
+      "path": "data/companies/SFL/FY2022/SFL_FY2022_cleaned.json",
+      "sha256": "2d8f92cb8d6714f0ea85b6c06fda1b2993d21f63b2fcc91bfca30225d19ecc72"
+    },
+    "validation_path": {
+      "path": "data/companies/SFL/FY2022/SFL_FY2022_validation.json",
+      "sha256": "5ffb57d410c9039b82c22ddcba694922f1068d56079e752cd420f86816f1e4a3"
+    },
+    "metrics_path": {
+      "path": "data/companies/SFL/FY2022/SFL_FY2022_metrics.json",
+      "sha256": "54b799e3874588af4eda40717129117800e4dc664b2e9ce551720bc9a28eec3c"
+    },
+    "reference_path": {
+      "path": "data/companies/SFL/FY2022/SFL_FY2022_independent_reference.json",
+      "sha256": "79774e82f616217ee6aa0208f5b7daf4bd094141ff44db06160ca32bfa5e450d"
+    },
+    "report_txt_path": {
+      "path": "data/companies/SFL/FY2022/SFL_FY2022_report.txt",
+      "sha256": "888d7096089fb2be27593a2aae4d96885e9b17e1f99bbd7d53617ca0abc0fbe8"
+    },
+    "report_json_path": {
+      "path": "data/companies/SFL/FY2022/SFL_FY2022_report.json",
+      "sha256": "5e975cb204a50ec0aa98c18179c2af89b746d04c6ba7e5974697f0964cdeaa37"
+    },
+    "claims_path": {
+      "path": "data/companies/SFL/FY2022/SFL_FY2022_claims.json",
+      "sha256": "db3f0a41329ee28c345e8de1591d2fba8de5f6567ab9c7760a178dde51769198"
+    },
+    "verification_path": {
+      "path": "data/companies/SFL/FY2022/SFL_FY2022_verification.json",
+      "sha256": "dec197dc1121b03ab4ec6dbbbffae30bf1ae57b42a688c3a27f584345652d229"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/SFL/FY2022/SFL_FY2022_independent_verification.json",
+      "sha256": "41c98e815e0e2ffabbf234554b71c30145df26876001236b8ace88251557d6f2"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/SFL/FY2022/SFL_FY2022_pdf_verification.json",
+      "sha256": "0024ad7f281cd1a2d0175a93d81229ec391cf9f9a6a8a6a464826808d44b9e51"
+    },
+    "refinement_path": {
+      "path": "data/companies/SFL/FY2022/SFL_FY2022_refinement.json",
+      "sha256": "da390ebc07981f90554d3057c611da6de06644b130882a0b7929042fb9225be1"
+    },
+    "summary_path": {
+      "path": "data/companies/SFL/FY2022/SFL_FY2022_mid2_pipeline_summary.json",
+      "sha256": "813d4bf07d85f1af72a3afbd0aa3bbc4eb3d4482e5e4b9b8fc99e381a1d1c88b"
+    }
+  }
+}

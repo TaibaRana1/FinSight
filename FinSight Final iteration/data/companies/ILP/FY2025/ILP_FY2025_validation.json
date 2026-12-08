@@ -1,0 +1,103 @@
+{
+  "entity": "ILP",
+  "passed": true,
+  "error_count": 0,
+  "warning_count": 0,
+  "info_count": 3,
+  "errors": [],
+  "warnings": [],
+  "infos": [
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2025: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2025"
+    },
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2024: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2024"
+    },
+    {
+      "level": "info",
+      "code": "restatement_note_preserved",
+      "message": "FY2024 restatement cross-check metadata preserved from source dataset",
+      "decision": "Use AR2025 comparative figures as the working prior-period dataset; AR2024 originals are the independent cross-check.",
+      "differences": []
+    }
+  ],
+  "restatement_metadata": {
+    "source": "AR2024",
+    "schema_note": "Legacy key names: 'ar2024_original' = AR2024 original filing, 'ar2025_restated' = AR2025 comparative column.",
+    "pl_pdf_page": 153,
+    "sofp_pdf_page": 152,
+    "matches": {
+      "Revenue": {
+        "ar2024_original": 158182719000.0,
+        "ar2025_restated": 158182719000.0,
+        "original_pdf_page": 153,
+        "original_pdf_path": "data/raw/psx/textile/ILP/annual/FY2024.pdf",
+        "original_observation_id": "ILP_FY2024_CONSOL_PL_revenue_CUR_2024",
+        "original_value_text": "158,182,719",
+        "status": "match"
+      },
+      "CostOfRevenue": {
+        "ar2024_original": 114017105000.0,
+        "ar2025_restated": 114017105000.0,
+        "original_pdf_page": 153,
+        "original_pdf_path": "data/raw/psx/textile/ILP/annual/FY2024.pdf",
+        "original_observation_id": "ILP_FY2024_CONSOL_PL_cost_of_sales_CUR_2024",
+        "original_value_text": "(114,017,105)",
+        "status": "match"
+      },
+      "CurrentAssets": {
+        "ar2024_original": 83775294000.0,
+        "ar2025_restated": 83775294000.0,
+        "original_pdf_page": 152,
+        "original_pdf_path": "data/raw/psx/textile/ILP/annual/FY2024.pdf",
+        "original_observation_id": "ILP_FY2024_CONSOL_FP_current_assets_CUR_2024",
+        "original_value_text": "83,775,294",
+        "status": "match"
+      },
+      "CurrentLiabilities": {
+        "ar2024_original": 71980210000.0,
+        "ar2025_restated": 71980210000.0,
+        "original_pdf_page": 152,
+        "original_pdf_path": "data/raw/psx/textile/ILP/annual/FY2024.pdf",
+        "original_observation_id": "ILP_FY2024_CONSOL_FP_current_liabilities_CUR_2024",
+        "original_value_text": "71,980,210",
+        "status": "match"
+      },
+      "TotalEquity": {
+        "ar2024_original": 55487136000.0,
+        "ar2025_restated": 55487136000.0,
+        "original_pdf_page": 152,
+        "original_pdf_path": "data/raw/psx/textile/ILP/annual/FY2024.pdf",
+        "original_observation_id": "ILP_FY2024_CONSOL_FP_equity_CUR_2024",
+        "original_value_text": "55,487,136",
+        "status": "match"
+      }
+    },
+    "differences": {},
+    "decision": "Use AR2025 comparative figures as the working prior-period dataset; AR2024 originals are the independent cross-check."
+  },
+  "summary": {
+    "periods_checked": [
+      "FY2024",
+      "FY2025"
+    ],
+    "fields_checked": [
+      "Revenue",
+      "CostOfRevenue",
+      "GrossProfit",
+      "NetIncome",
+      "CurrentAssets",
+      "CurrentLiabilities",
+      "TotalLiabilities",
+      "TotalEquity"
+    ],
+    "currency": "PKR",
+    "basis": "consolidated"
+  }
+}

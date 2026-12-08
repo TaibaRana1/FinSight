@@ -1,0 +1,569 @@
+{
+  "entity": "NCL",
+  "name": "Nishat Chunian Limited",
+  "currency": "PKR",
+  "basis": "consolidated",
+  "period_kind": "annual",
+  "comparison": "FY2022 vs FY2021",
+  "metrics_by_period": {
+    "FY2021": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2021",
+        "value": 21.04457899414685,
+        "rounded": 21.04,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "NCL-FY2021-GrossProfit",
+          "NCL-FY2021-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "GrossProfit": 12937327611.0,
+          "Revenue": 61475820517.0
+        },
+        "source_document": "AR2022",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "GrossProfitMargin",
+            "period": "FY2021",
+            "value": 21.04457899414685,
+            "rounded": 21.04,
+            "unit": "percent",
+            "formula": "GrossProfit / Revenue * 100",
+            "inputs": [
+              "NCL-FY2021-GrossProfit",
+              "NCL-FY2021-Revenue"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "input_values": {
+              "GrossProfit": 12937327611.0,
+              "Revenue": 61475820517.0
+            },
+            "source_document": "AR2021",
+            "available": true
+          },
+          "restated": {
+            "metric": "GrossProfitMargin",
+            "period": "FY2021",
+            "value": 21.04457899414685,
+            "rounded": 21.04,
+            "unit": "percent",
+            "formula": "GrossProfit / Revenue * 100",
+            "inputs": [
+              "NCL-FY2021-GrossProfit",
+              "NCL-FY2021-Revenue"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "GrossProfit": 12937327611.0,
+              "Revenue": 61475820517.0
+            },
+            "source_document": "AR2022",
+            "available": true
+          }
+        }
+      },
+      "NetProfitMargin": {
+        "metric": "NetProfitMargin",
+        "period": "FY2021",
+        "value": 13.154132738681865,
+        "rounded": 13.15,
+        "unit": "percent",
+        "formula": "NetIncome / Revenue * 100",
+        "inputs": [
+          "NCL-FY2021-NetIncome",
+          "NCL-FY2021-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2021",
+        "value": 1.1471711094120352,
+        "rounded": 1.15,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "NCL-FY2021-TotalLiabilities",
+          "NCL-FY2021-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "TotalLiabilities": 44584794603.0,
+          "TotalEquity": 38864990791.0
+        },
+        "source_document": "AR2022",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "DebtToEquity",
+            "period": "FY2021",
+            "value": 1.1471711094120352,
+            "rounded": 1.15,
+            "unit": "ratio",
+            "formula": "TotalLiabilities / TotalEquity",
+            "inputs": [
+              "NCL-FY2021-TotalLiabilities",
+              "NCL-FY2021-TotalEquity"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "input_values": {
+              "TotalLiabilities": 44584794603.0,
+              "TotalEquity": 38864990791.0
+            },
+            "source_document": "AR2021",
+            "available": true
+          },
+          "restated": {
+            "metric": "DebtToEquity",
+            "period": "FY2021",
+            "value": 1.1471711094120352,
+            "rounded": 1.15,
+            "unit": "ratio",
+            "formula": "TotalLiabilities / TotalEquity",
+            "inputs": [
+              "NCL-FY2021-TotalLiabilities",
+              "NCL-FY2021-TotalEquity"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "TotalLiabilities": 44584794603.0,
+              "TotalEquity": 38864990791.0
+            },
+            "source_document": "AR2022",
+            "available": true
+          }
+        }
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2021",
+        "value": 1.4813763798578459,
+        "rounded": 1.48,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "NCL-FY2021-CurrentAssets",
+          "NCL-FY2021-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "CurrentAssets": 56142342160.0,
+          "CurrentLiabilities": 37898769633.0
+        },
+        "source_document": "AR2022",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "CurrentRatio",
+            "period": "FY2021",
+            "value": 1.4813763798578459,
+            "rounded": 1.48,
+            "unit": "ratio",
+            "formula": "CurrentAssets / CurrentLiabilities",
+            "inputs": [
+              "NCL-FY2021-CurrentAssets",
+              "NCL-FY2021-CurrentLiabilities"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "input_values": {
+              "CurrentAssets": 56142342160.0,
+              "CurrentLiabilities": 37898769633.0
+            },
+            "source_document": "AR2021",
+            "available": true
+          },
+          "restated": {
+            "metric": "CurrentRatio",
+            "period": "FY2021",
+            "value": 1.4813763798578459,
+            "rounded": 1.48,
+            "unit": "ratio",
+            "formula": "CurrentAssets / CurrentLiabilities",
+            "inputs": [
+              "NCL-FY2021-CurrentAssets",
+              "NCL-FY2021-CurrentLiabilities"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "CurrentAssets": 56142342160.0,
+              "CurrentLiabilities": 37898769633.0
+            },
+            "source_document": "AR2022",
+            "available": true
+          }
+        }
+      }
+    },
+    "FY2022": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2022",
+        "value": 19.054523243807736,
+        "rounded": 19.05,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "NCL-FY2022-GrossProfit",
+          "NCL-FY2022-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2022",
+        "available": true
+      },
+      "NetProfitMargin": {
+        "metric": "NetProfitMargin",
+        "period": "FY2022",
+        "value": 11.19143906120653,
+        "rounded": 11.19,
+        "unit": "percent",
+        "formula": "NetIncome / Revenue * 100",
+        "inputs": [
+          "NCL-FY2022-NetIncome",
+          "NCL-FY2022-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2022",
+        "value": 1.0030710425336895,
+        "rounded": 1.0,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "NCL-FY2022-TotalLiabilities",
+          "NCL-FY2022-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2022",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2022",
+        "value": 1.8755431153635882,
+        "rounded": 1.88,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "NCL-FY2022-CurrentAssets",
+          "NCL-FY2022-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2022",
+        "available": true
+      },
+      "RevenueGrowth": {
+        "metric": "RevenueGrowth",
+        "period": "FY2022",
+        "value": 43.187657356534345,
+        "rounded": 43.19,
+        "unit": "percent",
+        "formula": "(FY2022 Revenue - FY2021 Revenue) / abs(FY2021 Revenue) * 100",
+        "inputs": [
+          "NCL-FY2022-Revenue",
+          "NCL-FY2021-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      }
+    }
+  },
+  "dual_basis_fy2024_ratios": {
+    "original": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2021",
+        "value": 21.04457899414685,
+        "rounded": 21.04,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "NCL-FY2021-GrossProfit",
+          "NCL-FY2021-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "input_values": {
+          "GrossProfit": 12937327611.0,
+          "Revenue": 61475820517.0
+        },
+        "source_document": "AR2021",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2021",
+        "value": 1.1471711094120352,
+        "rounded": 1.15,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "NCL-FY2021-TotalLiabilities",
+          "NCL-FY2021-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "input_values": {
+          "TotalLiabilities": 44584794603.0,
+          "TotalEquity": 38864990791.0
+        },
+        "source_document": "AR2021",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2021",
+        "value": 1.4813763798578459,
+        "rounded": 1.48,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "NCL-FY2021-CurrentAssets",
+          "NCL-FY2021-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "input_values": {
+          "CurrentAssets": 56142342160.0,
+          "CurrentLiabilities": 37898769633.0
+        },
+        "source_document": "AR2021",
+        "available": true
+      }
+    },
+    "restated": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2021",
+        "value": 21.04457899414685,
+        "rounded": 21.04,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "NCL-FY2021-GrossProfit",
+          "NCL-FY2021-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "GrossProfit": 12937327611.0,
+          "Revenue": 61475820517.0
+        },
+        "source_document": "AR2022",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2021",
+        "value": 1.1471711094120352,
+        "rounded": 1.15,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "NCL-FY2021-TotalLiabilities",
+          "NCL-FY2021-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "TotalLiabilities": 44584794603.0,
+          "TotalEquity": 38864990791.0
+        },
+        "source_document": "AR2022",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2021",
+        "value": 1.4813763798578459,
+        "rounded": 1.48,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "NCL-FY2021-CurrentAssets",
+          "NCL-FY2021-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "CurrentAssets": 56142342160.0,
+          "CurrentLiabilities": 37898769633.0
+        },
+        "source_document": "AR2022",
+        "available": true
+      }
+    }
+  },
+  "headline_fy2025": {
+    "RevenueGrowth": 43.19,
+    "GrossProfitMargin": 19.05,
+    "NetProfitMargin": 11.19,
+    "DebtToEquity": 1.0,
+    "CurrentRatio": 1.88
+  },
+  "benchmarks": {
+    "all_match": null,
+    "results": [],
+    "note": "No external benchmark exists for this company-year."
+  },
+  "current_period": "FY2022",
+  "prior_period": "FY2021",
+  "extended_metrics_by_period": {
+    "FY2021": {
+      "OperatingMargin": {
+        "metric": "OperatingMargin",
+        "period": "FY2021",
+        "value": 18.739091856145873,
+        "rounded": 18.74,
+        "unit": "percent",
+        "formula": "OperatingProfit / Revenue * 100",
+        "inputs": [
+          "NCL-FY2021-OperatingProfit",
+          "NCL-FY2021-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "OperatingProfit": 11520010476.0,
+          "Revenue": 61475820517.0
+        },
+        "available": true
+      },
+      "ReturnOnAssets": {
+        "metric": "ReturnOnAssets",
+        "period": "FY2021",
+        "value": 9.690391646688912,
+        "rounded": 9.69,
+        "unit": "percent",
+        "formula": "NetIncome / TotalAssets * 100",
+        "inputs": [
+          "NCL-FY2021-NetIncome",
+          "NCL-FY2021-TotalAssets"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 8086611033.0,
+          "TotalAssets": 83449785394.0
+        },
+        "available": true
+      },
+      "ReturnOnEquity": {
+        "metric": "ReturnOnEquity",
+        "period": "FY2021",
+        "value": 20.80692898265815,
+        "rounded": 20.81,
+        "unit": "percent",
+        "formula": "NetIncome / TotalEquity * 100",
+        "inputs": [
+          "NCL-FY2021-NetIncome",
+          "NCL-FY2021-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 8086611033.0,
+          "TotalEquity": 38864990791.0
+        },
+        "available": true
+      }
+    },
+    "FY2022": {
+      "OperatingMargin": {
+        "metric": "OperatingMargin",
+        "period": "FY2022",
+        "value": 15.822229064745393,
+        "rounded": 15.82,
+        "unit": "percent",
+        "formula": "OperatingProfit / Revenue * 100",
+        "inputs": [
+          "NCL-FY2022-OperatingProfit",
+          "NCL-FY2022-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "OperatingProfit": 13927641693.0,
+          "Revenue": 88025787239.0
+        },
+        "available": true
+      },
+      "ReturnOnAssets": {
+        "metric": "ReturnOnAssets",
+        "period": "FY2022",
+        "value": 10.50940036715213,
+        "rounded": 10.51,
+        "unit": "percent",
+        "formula": "NetIncome / TotalAssets * 100",
+        "inputs": [
+          "NCL-FY2022-NetIncome",
+          "NCL-FY2022-TotalAssets"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 9851352337.0,
+          "TotalAssets": 93738481672.0
+        },
+        "available": true
+      },
+      "ReturnOnEquity": {
+        "metric": "ReturnOnEquity",
+        "period": "FY2022",
+        "value": 21.051075549835357,
+        "rounded": 21.05,
+        "unit": "percent",
+        "formula": "NetIncome / TotalEquity * 100",
+        "inputs": [
+          "NCL-FY2022-NetIncome",
+          "NCL-FY2022-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 9851352337.0,
+          "TotalEquity": 46797382460.0
+        },
+        "available": true
+      }
+    }
+  },
+  "metrics_unavailable": []
+}

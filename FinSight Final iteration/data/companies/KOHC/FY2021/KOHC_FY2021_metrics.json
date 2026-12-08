@@ -1,0 +1,517 @@
+{
+  "entity": "KOHC",
+  "name": "Kohat Cement Company Limited",
+  "currency": "PKR",
+  "basis": "separate",
+  "period_kind": "annual",
+  "comparison": "FY2021 vs FY2020",
+  "metrics_by_period": {
+    "FY2020": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2020",
+        "value": -0.215219418683277,
+        "rounded": -0.22,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "KOHC-FY2020-GrossProfit",
+          "KOHC-FY2020-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "GrossProfit": -24320312.0,
+          "Revenue": 11300240540.0
+        },
+        "source_document": "AR2021",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "GrossProfitMargin",
+            "period": "FY2020",
+            "value": null,
+            "rounded": null,
+            "unit": "percent",
+            "formula": "GrossProfit / Revenue * 100",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "available": false,
+            "unavailable_reason": "Missing original inputs: GrossProfit, Revenue"
+          },
+          "restated": {
+            "metric": "GrossProfitMargin",
+            "period": "FY2020",
+            "value": -0.215219418683277,
+            "rounded": -0.22,
+            "unit": "percent",
+            "formula": "GrossProfit / Revenue * 100",
+            "inputs": [
+              "KOHC-FY2020-GrossProfit",
+              "KOHC-FY2020-Revenue"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "GrossProfit": -24320312.0,
+              "Revenue": 11300240540.0
+            },
+            "source_document": "AR2021",
+            "available": true
+          }
+        }
+      },
+      "NetProfitMargin": {
+        "metric": "NetProfitMargin",
+        "period": "FY2020",
+        "value": -3.9267809957609985,
+        "rounded": -3.93,
+        "unit": "percent",
+        "formula": "NetIncome / Revenue * 100",
+        "inputs": [
+          "KOHC-FY2020-NetIncome",
+          "KOHC-FY2020-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2020",
+        "value": 0.695798648086675,
+        "rounded": 0.7,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "KOHC-FY2020-TotalLiabilities",
+          "KOHC-FY2020-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "TotalLiabilities": 13029993982.0,
+          "TotalEquity": 18726673324.0
+        },
+        "source_document": "AR2021",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "DebtToEquity",
+            "period": "FY2020",
+            "value": null,
+            "rounded": null,
+            "unit": "ratio",
+            "formula": "TotalLiabilities / TotalEquity",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "available": false,
+            "unavailable_reason": "Missing original inputs: TotalLiabilities, TotalEquity"
+          },
+          "restated": {
+            "metric": "DebtToEquity",
+            "period": "FY2020",
+            "value": 0.695798648086675,
+            "rounded": 0.7,
+            "unit": "ratio",
+            "formula": "TotalLiabilities / TotalEquity",
+            "inputs": [
+              "KOHC-FY2020-TotalLiabilities",
+              "KOHC-FY2020-TotalEquity"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "TotalLiabilities": 13029993982.0,
+              "TotalEquity": 18726673324.0
+            },
+            "source_document": "AR2021",
+            "available": true
+          }
+        }
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2020",
+        "value": 0.8340765214256285,
+        "rounded": 0.83,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "KOHC-FY2020-CurrentAssets",
+          "KOHC-FY2020-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "CurrentAssets": 5237623778.0,
+          "CurrentLiabilities": 6279548271.0
+        },
+        "source_document": "AR2021",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "CurrentRatio",
+            "period": "FY2020",
+            "value": null,
+            "rounded": null,
+            "unit": "ratio",
+            "formula": "CurrentAssets / CurrentLiabilities",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "available": false,
+            "unavailable_reason": "Missing original inputs: CurrentAssets, CurrentLiabilities"
+          },
+          "restated": {
+            "metric": "CurrentRatio",
+            "period": "FY2020",
+            "value": 0.8340765214256285,
+            "rounded": 0.83,
+            "unit": "ratio",
+            "formula": "CurrentAssets / CurrentLiabilities",
+            "inputs": [
+              "KOHC-FY2020-CurrentAssets",
+              "KOHC-FY2020-CurrentLiabilities"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "CurrentAssets": 5237623778.0,
+              "CurrentLiabilities": 6279548271.0
+            },
+            "source_document": "AR2021",
+            "available": true
+          }
+        }
+      }
+    },
+    "FY2021": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2021",
+        "value": 24.79634130082893,
+        "rounded": 24.8,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "KOHC-FY2021-GrossProfit",
+          "KOHC-FY2021-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2021",
+        "available": true
+      },
+      "NetProfitMargin": {
+        "metric": "NetProfitMargin",
+        "period": "FY2021",
+        "value": 14.538190898970257,
+        "rounded": 14.54,
+        "unit": "percent",
+        "formula": "NetIncome / Revenue * 100",
+        "inputs": [
+          "KOHC-FY2021-NetIncome",
+          "KOHC-FY2021-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2021",
+        "value": 0.6238152183846396,
+        "rounded": 0.62,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "KOHC-FY2021-TotalLiabilities",
+          "KOHC-FY2021-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2021",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2021",
+        "value": 1.3006446691414963,
+        "rounded": 1.3,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "KOHC-FY2021-CurrentAssets",
+          "KOHC-FY2021-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2021",
+        "available": true
+      },
+      "RevenueGrowth": {
+        "metric": "RevenueGrowth",
+        "period": "FY2021",
+        "value": 112.89260088617547,
+        "rounded": 112.89,
+        "unit": "percent",
+        "formula": "(FY2021 Revenue - FY2020 Revenue) / abs(FY2020 Revenue) * 100",
+        "inputs": [
+          "KOHC-FY2021-Revenue",
+          "KOHC-FY2020-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      }
+    }
+  },
+  "dual_basis_fy2024_ratios": {
+    "original": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2020",
+        "value": null,
+        "rounded": null,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "available": false,
+        "unavailable_reason": "Missing original inputs: GrossProfit, Revenue"
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2020",
+        "value": null,
+        "rounded": null,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "available": false,
+        "unavailable_reason": "Missing original inputs: TotalLiabilities, TotalEquity"
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2020",
+        "value": null,
+        "rounded": null,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "available": false,
+        "unavailable_reason": "Missing original inputs: CurrentAssets, CurrentLiabilities"
+      }
+    },
+    "restated": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2020",
+        "value": -0.215219418683277,
+        "rounded": -0.22,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "KOHC-FY2020-GrossProfit",
+          "KOHC-FY2020-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "GrossProfit": -24320312.0,
+          "Revenue": 11300240540.0
+        },
+        "source_document": "AR2021",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2020",
+        "value": 0.695798648086675,
+        "rounded": 0.7,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "KOHC-FY2020-TotalLiabilities",
+          "KOHC-FY2020-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "TotalLiabilities": 13029993982.0,
+          "TotalEquity": 18726673324.0
+        },
+        "source_document": "AR2021",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2020",
+        "value": 0.8340765214256285,
+        "rounded": 0.83,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "KOHC-FY2020-CurrentAssets",
+          "KOHC-FY2020-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "CurrentAssets": 5237623778.0,
+          "CurrentLiabilities": 6279548271.0
+        },
+        "source_document": "AR2021",
+        "available": true
+      }
+    }
+  },
+  "headline_fy2025": {
+    "RevenueGrowth": 112.89,
+    "GrossProfitMargin": 24.8,
+    "NetProfitMargin": 14.54,
+    "DebtToEquity": 0.62,
+    "CurrentRatio": 1.3
+  },
+  "benchmarks": {
+    "all_match": null,
+    "results": [],
+    "note": "No external benchmark exists for this company-year."
+  },
+  "current_period": "FY2021",
+  "prior_period": "FY2020",
+  "extended_metrics_by_period": {
+    "FY2020": {
+      "OperatingMargin": {
+        "metric": "OperatingMargin",
+        "period": "FY2020",
+        "value": null,
+        "rounded": null,
+        "unit": "percent",
+        "formula": "OperatingProfit / Revenue * 100",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "reported",
+        "available": false,
+        "unavailable_reason": "OperatingProfit unavailable (not in source data)"
+      },
+      "ReturnOnAssets": {
+        "metric": "ReturnOnAssets",
+        "period": "FY2020",
+        "value": -1.3972993252858181,
+        "rounded": -1.4,
+        "unit": "percent",
+        "formula": "NetIncome / TotalAssets * 100",
+        "inputs": [
+          "KOHC-FY2020-NetIncome",
+          "KOHC-FY2020-TotalAssets"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": -443735698.0,
+          "TotalAssets": 31756667306.0
+        },
+        "available": true
+      },
+      "ReturnOnEquity": {
+        "metric": "ReturnOnEquity",
+        "period": "FY2020",
+        "value": -2.3695383067921134,
+        "rounded": -2.37,
+        "unit": "percent",
+        "formula": "NetIncome / TotalEquity * 100",
+        "inputs": [
+          "KOHC-FY2020-NetIncome",
+          "KOHC-FY2020-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": -443735698.0,
+          "TotalEquity": 18726673324.0
+        },
+        "available": true
+      }
+    },
+    "FY2021": {
+      "OperatingMargin": {
+        "metric": "OperatingMargin",
+        "period": "FY2021",
+        "value": null,
+        "rounded": null,
+        "unit": "percent",
+        "formula": "OperatingProfit / Revenue * 100",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "reported",
+        "available": false,
+        "unavailable_reason": "OperatingProfit unavailable (not in source data)"
+      },
+      "ReturnOnAssets": {
+        "metric": "ReturnOnAssets",
+        "period": "FY2021",
+        "value": 9.69189697465852,
+        "rounded": 9.69,
+        "unit": "percent",
+        "formula": "NetIncome / TotalAssets * 100",
+        "inputs": [
+          "KOHC-FY2021-NetIncome",
+          "KOHC-FY2021-TotalAssets"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 3497507247.0,
+          "TotalAssets": 36086921437.0
+        },
+        "available": true
+      },
+      "ReturnOnEquity": {
+        "metric": "ReturnOnEquity",
+        "period": "FY2021",
+        "value": 15.737849802466553,
+        "rounded": 15.74,
+        "unit": "percent",
+        "formula": "NetIncome / TotalEquity * 100",
+        "inputs": [
+          "KOHC-FY2021-NetIncome",
+          "KOHC-FY2021-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 3497507247.0,
+          "TotalEquity": 22223539371.0
+        },
+        "available": true
+      }
+    }
+  },
+  "metrics_unavailable": []
+}

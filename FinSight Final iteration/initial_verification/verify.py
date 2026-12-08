@@ -9,7 +9,14 @@ import json
 from pathlib import Path
 from typing import Any
 
-from rules import (
+import sys as _sys
+
+_FFI_ROOT = str(Path(__file__).resolve().parents[1])
+if _FFI_ROOT not in _sys.path:
+    _sys.path.insert(0, _FFI_ROOT)
+
+from run_context import get_context  # noqa: E402
+from rules import (  # noqa: E402
     COMPUTED_METRIC_KEYS,
     SOURCE_FACT_KEYS,
     STATUS_CONTRADICTED,
@@ -34,19 +41,19 @@ def project_root() -> Path:
 
 
 def default_claims_path() -> Path:
-    return project_root() / "data" / "claims" / "SYS_FY2025_claims.json"
+    return get_context().claims_path
 
 
 def default_cleaned_path() -> Path:
-    return project_root() / "data" / "clean" / "SYS_cleaned.json"
+    return get_context().clean_path
 
 
 def default_metrics_path() -> Path:
-    return project_root() / "data" / "metrics" / "SYS_metrics.json"
+    return get_context().metrics_path
 
 
 def default_verification_path() -> Path:
-    return project_root() / "data" / "verification" / "SYS_FY2025_verification.json"
+    return get_context().verification_path
 
 
 def load_json(path: Path) -> dict[str, Any]:
@@ -169,14 +176,18 @@ class EvidenceIndex:
                     if vb and isinstance(payload, dict):
                         self.metrics_by_basis[(period, metric_name, vb)] = payload
 
-        # Also index top-level dual_basis_fy2024_ratios if present
+        # Also index top-level dual-basis prior-period ratios if present
+        # (legacy key name dual_basis_fy2024_ratios; each variant carries its own period).
+        prior_period = get_context().prev
         for basis_name, block in (metrics.get("dual_basis_fy2024_ratios") or {}).items():
             nb = normalize_value_basis(basis_name)
             if not nb or not isinstance(block, dict):
                 continue
             for metric_name, variant in block.items():
                 if isinstance(variant, dict):
-                    self.metrics_by_basis.setdefault(("FY2024", metric_name, nb), variant)
+                    variant_period = variant.get("period") or prior_period
+                    if variant_period:
+                        self.metrics_by_basis.setdefault((variant_period, metric_name, nb), variant)
 
     def get_fact(self, entity: str | None, metric: str, period: str) -> dict[str, Any] | None:
         ent = entity or self.entity
@@ -444,8 +455,9 @@ def verify_claim(
     # currency / consolidation metadata checks (dataset level)
     if index.currency and index.currency != "PKR" and metric_key in SOURCE_FACT_KEYS:
         reasons.append(f"Unexpected dataset currency {index.currency}")
-    if index.basis and str(index.basis).lower() != "consolidated":
-        reasons.append(f"Dataset basis is {index.basis}, expected consolidated")
+    expected_basis = str(get_context().basis or "consolidated").lower()
+    if index.basis and str(index.basis).lower() != expected_basis:
+        reasons.append(f"Dataset basis is {index.basis}, expected {expected_basis}")
     if index.period_kind and index.period_kind != "annual":
         temporal_check["issues"].append(f"dataset period_kind={index.period_kind}")
 
@@ -501,7 +513,11 @@ def verify_claim(
                     "unit": "PKR",
                     "evidence_id": evidence_id,
                     "value_basis": claim_value_basis,
-                    "source": "AR2024" if claim_value_basis == VALUE_BASIS_ORIGINAL else "AR2025",
+                    "source": (
+                        get_context().prev_doc
+                        if claim_value_basis == VALUE_BASIS_ORIGINAL
+                        else get_context().cur_doc
+                    ),
                 }
 
         if period_fact is None:
@@ -682,12 +698,44 @@ def verify_claim(
             result_base["reason"] = "; ".join(reasons)
             return result_base
 
-        # Dual-basis FY2024 ratios: require matching value_basis; never guess.
-        dual_ratio = metric_key in {
-            "GrossProfitMargin",
-            "DebtToEquity",
-            "CurrentRatio",
-        } and period == "FY2024"
+        # Dual-basis prior-period ratios: require matching value_basis; never guess.
+        dual_ratio = (
+            metric_key in {"GrossProfitMargin", "DebtToEquity", "CurrentRatio"}
+            # NetProfitMargin is dual-basis only when the reference provides both variants.
+            or (metric_key == "NetProfitMargin"
+                and (period, metric_key) in index.dual_basis_ratio_diff)
+        ) and get_context().prev is not None and period == get_context().prev
+
+        # Revenue growth whose prior-year revenue differs between the original prior-year
+        # filing and the current filing's comparative column: the claim cannot be confirmed
+        # without knowing its basis. Never guess (Unverifiable, both values reported).
+        growth_basis_sensitive = (
+            metric_key == "RevenueGrowth"
+            and claim_value_basis is None
+            and period == get_context().cur
+            and index.ratio_basis_is_ambiguous(period, metric_key)
+        )
+        if growth_basis_sensitive:
+            variants = {
+                nb: index.metrics_by_basis.get((period, metric_key, nb))
+                for nb in (VALUE_BASIS_ORIGINAL, VALUE_BASIS_RESTATED)
+            }
+            shown = ", ".join(
+                f"{nb} basis {float(v['value']):.2f}%"
+                for nb, v in variants.items()
+                if v and v.get("value") is not None
+            )
+            provenance_check["issues"].append(
+                f"{period} {metric_key} depends on prior-year revenue that differs between "
+                f"filings ({shown}); claim does not state its basis"
+            )
+            reasons.append(provenance_check["issues"][-1])
+            primary = index.get_metric(period, metric_key)
+            if primary and primary.get("value") is not None:
+                result_base["verified_value"] = primary.get("value")
+            result_base["status"] = STATUS_UNVERIFIABLE
+            result_base["reason"] = "; ".join(reasons + temporal_check["issues"])
+            return result_base
 
         if dual_ratio and claim_value_basis is None and index.ratio_basis_is_ambiguous(period, metric_key):
             provenance_check["issues"].append(

@@ -1,0 +1,591 @@
+{
+  "entity": "DGKC",
+  "source_claims": null,
+  "currency": "PKR",
+  "basis": "consolidated",
+  "period_kind": "annual",
+  "results": [
+    {
+      "claim_id": "C001",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 62.3,
+      "verified_value": 62.259476,
+      "unit": "PKR_billion",
+      "period": "FY2022",
+      "comparison_period": "FY2021",
+      "value_basis": null,
+      "source_filing": "AR2022",
+      "status": "Supported",
+      "reason": "Claimed 62.3 PKR_billion agrees with cleaned Revenue 62.2595 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "DGKC-FY2022-Revenue"
+      ],
+      "source": "AR2022",
+      "pdf_page": 199,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": "FY2021",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C002",
+      "metric": "Revenue growth",
+      "metric_key": "RevenueGrowth",
+      "claimed_value": 26.87,
+      "verified_value": 26.866290464670957,
+      "unit": "%",
+      "period": "FY2022",
+      "comparison_period": "FY2021",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 26.87 % agrees with computed RevenueGrowth 26.86629046 (rounded 26.87) within tolerance 0.005",
+      "evidence_ids": [
+        "DGKC-FY2022-RevenueGrowth",
+        "DGKC-FY2022-Revenue",
+        "DGKC-FY2021-Revenue"
+      ],
+      "source": "computed:AR2022",
+      "pdf_page": 199,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": "FY2021",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C003",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 5.43,
+      "verified_value": 5.432782633763252,
+      "unit": "%",
+      "period": "FY2022",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 5.43 % agrees with computed NetProfitMargin 5.432782634 (rounded 5.43) within tolerance 0.005",
+      "evidence_ids": [
+        "DGKC-FY2022-NetProfitMargin",
+        "DGKC-FY2022-NetIncome",
+        "DGKC-FY2022-Revenue"
+      ],
+      "source": "computed:AR2022",
+      "pdf_page": 199,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C004",
+      "metric": "Current ratio",
+      "metric_key": "CurrentRatio",
+      "claimed_value": 0.92,
+      "verified_value": 0.9203157308916142,
+      "unit": "x",
+      "period": "FY2022",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 0.92 x agrees with computed CurrentRatio 0.9203157309 (rounded 0.92) within tolerance 0.005",
+      "evidence_ids": [
+        "DGKC-FY2022-CurrentRatio",
+        "DGKC-FY2022-CurrentAssets",
+        "DGKC-FY2022-CurrentLiabilities"
+      ],
+      "source": "computed:AR2022",
+      "pdf_page": 198,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C005",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 62.3,
+      "verified_value": 62.259476,
+      "unit": "PKR_billion",
+      "period": "FY2022",
+      "comparison_period": "FY2021",
+      "value_basis": null,
+      "source_filing": "AR2022",
+      "status": "Supported",
+      "reason": "Claimed 62.3 PKR_billion agrees with cleaned Revenue 62.2595 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "DGKC-FY2022-Revenue"
+      ],
+      "source": "AR2022",
+      "pdf_page": 199,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": "FY2021",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C006",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 49.1,
+      "verified_value": 49.074877,
+      "unit": "PKR_billion",
+      "period": "FY2021",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2022",
+      "status": "Supported",
+      "reason": "Claimed 49.1 PKR_billion agrees with cleaned Revenue [restated] 49.0749 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "DGKC-FY2021-Revenue"
+      ],
+      "source": "AR2022",
+      "pdf_page": 199,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2021",
+        "evidence_period": "FY2021",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C007",
+      "metric": "Net income",
+      "metric_key": "NetIncome",
+      "claimed_value": 3.4,
+      "verified_value": 3.382422,
+      "unit": "PKR_billion",
+      "period": "FY2022",
+      "comparison_period": "FY2021",
+      "value_basis": null,
+      "source_filing": "AR2022",
+      "status": "Supported",
+      "reason": "Claimed 3.4 PKR_billion agrees with cleaned NetIncome 3.38242 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "DGKC-FY2022-NetIncome"
+      ],
+      "source": "AR2022",
+      "pdf_page": 199,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": "FY2021",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C008",
+      "metric": "Net income",
+      "metric_key": "NetIncome",
+      "claimed_value": 4.1,
+      "verified_value": 4.093183,
+      "unit": "PKR_billion",
+      "period": "FY2021",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2022",
+      "status": "Supported",
+      "reason": "Claimed 4.1 PKR_billion agrees with cleaned NetIncome [restated] 4.09318 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "DGKC-FY2021-NetIncome"
+      ],
+      "source": "AR2022",
+      "pdf_page": 199,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2021",
+        "evidence_period": "FY2021",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C009",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 18.19,
+      "verified_value": 18.19037314094966,
+      "unit": "%",
+      "period": "FY2022",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 18.19 % agrees with computed GrossProfitMargin 18.19037314 (rounded 18.19) within tolerance 0.005",
+      "evidence_ids": [
+        "DGKC-FY2022-GrossProfitMargin",
+        "DGKC-FY2022-GrossProfit",
+        "DGKC-FY2022-Revenue"
+      ],
+      "source": "computed:AR2022",
+      "pdf_page": 199,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C010",
+      "metric": "Debt-to-equity",
+      "metric_key": "DebtToEquity",
+      "claimed_value": 0.95,
+      "verified_value": 0.9491136961723542,
+      "unit": "x",
+      "period": "FY2022",
+      "comparison_period": "FY2021",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 0.95 x agrees with computed DebtToEquity 0.9491136962 (rounded 0.95) within tolerance 0.005",
+      "evidence_ids": [
+        "DGKC-FY2022-DebtToEquity",
+        "DGKC-FY2022-TotalLiabilities",
+        "DGKC-FY2022-TotalEquity"
+      ],
+      "source": "computed:AR2022",
+      "pdf_page": 198,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": "FY2021",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C011",
+      "metric": "Debt-to-equity",
+      "metric_key": "DebtToEquity",
+      "claimed_value": 0.9,
+      "verified_value": 0.8991638048443314,
+      "unit": "x",
+      "period": "FY2021",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2022",
+      "status": "Supported",
+      "reason": "Claimed 0.9 x agrees with computed DebtToEquity [restated] 0.8991638048 (rounded 0.9) within tolerance 0.005",
+      "evidence_ids": [
+        "DGKC-FY2021-DebtToEquity",
+        "DGKC-FY2021-TotalLiabilities",
+        "DGKC-FY2021-TotalEquity"
+      ],
+      "source": "computed:AR2022",
+      "pdf_page": 198,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2021",
+        "evidence_period": "FY2021",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C012",
+      "metric": "Current ratio",
+      "metric_key": "CurrentRatio",
+      "claimed_value": 0.92,
+      "verified_value": 0.9203157308916142,
+      "unit": "x",
+      "period": "FY2022",
+      "comparison_period": "FY2021",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 0.92 x agrees with computed CurrentRatio 0.9203157309 (rounded 0.92) within tolerance 0.005",
+      "evidence_ids": [
+        "DGKC-FY2022-CurrentRatio",
+        "DGKC-FY2022-CurrentAssets",
+        "DGKC-FY2022-CurrentLiabilities"
+      ],
+      "source": "computed:AR2022",
+      "pdf_page": 198,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": "FY2021",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C013",
+      "metric": "Current ratio",
+      "metric_key": "CurrentRatio",
+      "claimed_value": 0.95,
+      "verified_value": 0.9462929477723655,
+      "unit": "x",
+      "period": "FY2021",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2022",
+      "status": "Supported",
+      "reason": "Claimed 0.95 x agrees with computed CurrentRatio [restated] 0.9462929478 (rounded 0.95) within tolerance 0.005",
+      "evidence_ids": [
+        "DGKC-FY2021-CurrentRatio",
+        "DGKC-FY2021-CurrentAssets",
+        "DGKC-FY2021-CurrentLiabilities"
+      ],
+      "source": "computed:AR2022",
+      "pdf_page": 198,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2021",
+        "evidence_period": "FY2021",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C014",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 18.19,
+      "verified_value": 18.19037314094966,
+      "unit": "%",
+      "period": "FY2022",
+      "comparison_period": "FY2021",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 18.19 % agrees with computed GrossProfitMargin 18.19037314 (rounded 18.19) within tolerance 0.005",
+      "evidence_ids": [
+        "DGKC-FY2022-GrossProfitMargin",
+        "DGKC-FY2022-GrossProfit",
+        "DGKC-FY2022-Revenue"
+      ],
+      "source": "computed:AR2022",
+      "pdf_page": 199,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": "FY2021",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C015",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 18.35,
+      "verified_value": 18.354409731887866,
+      "unit": "%",
+      "period": "FY2021",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2022",
+      "status": "Supported",
+      "reason": "Claimed 18.35 % agrees with computed GrossProfitMargin [restated] 18.35440973 (rounded 18.35) within tolerance 0.005",
+      "evidence_ids": [
+        "DGKC-FY2021-GrossProfitMargin",
+        "DGKC-FY2021-GrossProfit",
+        "DGKC-FY2021-Revenue"
+      ],
+      "source": "computed:AR2022",
+      "pdf_page": 199,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2021",
+        "evidence_period": "FY2021",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C016",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 5.43,
+      "verified_value": 5.432782633763252,
+      "unit": "%",
+      "period": "FY2022",
+      "comparison_period": "FY2021",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 5.43 % agrees with computed NetProfitMargin 5.432782634 (rounded 5.43) within tolerance 0.005",
+      "evidence_ids": [
+        "DGKC-FY2022-NetProfitMargin",
+        "DGKC-FY2022-NetIncome",
+        "DGKC-FY2022-Revenue"
+      ],
+      "source": "computed:AR2022",
+      "pdf_page": 199,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": "FY2021",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C017",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 8.34,
+      "verified_value": 8.340689269582887,
+      "unit": "%",
+      "period": "FY2021",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2022",
+      "status": "Supported",
+      "reason": "Claimed 8.34 % agrees with computed NetProfitMargin [restated] 8.34068927 (rounded 8.34) within tolerance 0.005",
+      "evidence_ids": [
+        "DGKC-FY2021-NetProfitMargin",
+        "DGKC-FY2021-NetIncome",
+        "DGKC-FY2021-Revenue"
+      ],
+      "source": "computed:AR2022",
+      "pdf_page": 199,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2021",
+        "evidence_period": "FY2021",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    }
+  ],
+  "summary": {
+    "total_claims": 17,
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0
+  },
+  "note": "Initial verification compares extracted claims to cleaned source facts and independently computed metrics. No LLM was used for numerical checks.",
+  "logical_consistency": {
+    "issue_count": 0,
+    "issues": [],
+    "passed": true
+  }
+}

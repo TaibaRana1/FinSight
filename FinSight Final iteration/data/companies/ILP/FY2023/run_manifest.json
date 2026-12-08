@@ -1,0 +1,171 @@
+{
+  "ticker": "ILP",
+  "period": "FY2023",
+  "prior_period": "FY2022",
+  "report_type": "company_report",
+  "basis": "separate",
+  "tier": 2,
+  "generated_at": "2026-12-08T06:19:53.850886+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "ILP_FY2023_SEPARATE_FP_current_assets_CMP_2022",
+    "ILP_FY2023_SEPARATE_FP_current_assets_CUR_2023",
+    "ILP_FY2023_SEPARATE_FP_current_liabilities_CMP_2022",
+    "ILP_FY2023_SEPARATE_FP_current_liabilities_CUR_2023",
+    "ILP_FY2023_SEPARATE_FP_equity_CMP_2022",
+    "ILP_FY2023_SEPARATE_FP_equity_CUR_2023",
+    "ILP_FY2023_SEPARATE_FP_total_assets_CMP_2022",
+    "ILP_FY2023_SEPARATE_FP_total_assets_CUR_2023",
+    "ILP_FY2023_SEPARATE_PL_cost_of_sales_CMP_2022",
+    "ILP_FY2023_SEPARATE_PL_cost_of_sales_CUR_2023",
+    "ILP_FY2023_SEPARATE_PL_gross_profit_CMP_2022",
+    "ILP_FY2023_SEPARATE_PL_gross_profit_CUR_2023",
+    "ILP_FY2023_SEPARATE_PL_operating_profit_CMP_2022",
+    "ILP_FY2023_SEPARATE_PL_operating_profit_CUR_2023",
+    "ILP_FY2023_SEPARATE_PL_profit_after_tax_CMP_2022",
+    "ILP_FY2023_SEPARATE_PL_profit_after_tax_CUR_2023",
+    "ILP_FY2023_SEPARATE_PL_revenue_CMP_2022",
+    "ILP_FY2023_SEPARATE_PL_revenue_CUR_2023"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [
+    "FY2023 TotalLiabilities derived as TotalAssets - TotalEquity",
+    "FY2022 TotalLiabilities derived as TotalAssets - TotalEquity"
+  ],
+  "registry_entry": {
+    "ticker": "ILP",
+    "name": "Interloop Limited",
+    "sector": "textile",
+    "period": "FY2023",
+    "prior_period": "FY2022",
+    "basis": "separate",
+    "fiscal_year_end": "2023-06-30",
+    "tier": 2,
+    "eligible": true,
+    "completeness": "complete_with_derived",
+    "periods_in_report": [
+      "FY2023",
+      "FY2022"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2023 annual report, comparative column",
+      "independent_prior_filing": true
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": true,
+    "source_flags": [],
+    "reasons": [
+      "complete, with derived TotalLiabilities = TotalAssets - TotalEquity"
+    ],
+    "field_status": {
+      "FY2023": {
+        "reported": 7,
+        "derived": 1,
+        "missing": 0,
+        "inconsistent": 0
+      },
+      "FY2022": {
+        "reported": 7,
+        "derived": 1,
+        "missing": 0,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [
+      "FY2022 TotalLiabilities",
+      "FY2023 TotalLiabilities"
+    ],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 15,
+        "moderate": 9
+      },
+      "pdfs": {
+        "data/raw/psx/textile/ILP/annual/FY2023.pdf": "archive",
+        "data/raw/psx/textile/ILP/annual/FY2022.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 24,
+      "text_matched": 24,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": [
+      "FY2023 TotalLiabilities derived as TotalAssets - TotalEquity",
+      "FY2022 TotalLiabilities derived as TotalAssets - TotalEquity"
+    ]
+  },
+  "verification_summary": {
+    "total_claims": 17,
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 15,
+    "independent_pdf_contradicted": 0,
+    "limited_independence_supported": 2,
+    "unverifiable_claims": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/ILP/FY2023/ILP_FY2023_annual.json",
+      "sha256": "400d487af7b5e1b4bdeda889b85c85821f461a7e732542f40713dca9be8d2d0b"
+    },
+    "clean_path": {
+      "path": "data/companies/ILP/FY2023/ILP_FY2023_cleaned.json",
+      "sha256": "4464e1b742bb61477910e110f0a00d5975fa215e0a508b7e1a849c35b6020be2"
+    },
+    "validation_path": {
+      "path": "data/companies/ILP/FY2023/ILP_FY2023_validation.json",
+      "sha256": "64039407171fbbd9b142b1ebfc6e08e206bc5e57e43f0577114f8f060a6bea19"
+    },
+    "metrics_path": {
+      "path": "data/companies/ILP/FY2023/ILP_FY2023_metrics.json",
+      "sha256": "51d2edb9dfde77c9c1a151919ca53635a1c7d6cba9389613f0f6dec61fe64d89"
+    },
+    "reference_path": {
+      "path": "data/companies/ILP/FY2023/ILP_FY2023_independent_reference.json",
+      "sha256": "8d305d1ae1ade0d426daff019238db545b653c04081d22a78c10dac5bb43548c"
+    },
+    "report_txt_path": {
+      "path": "data/companies/ILP/FY2023/ILP_FY2023_report.txt",
+      "sha256": "1d7317274935c1da9a8626a2467638c292e5031efbd2298dc4211162a584af15"
+    },
+    "report_json_path": {
+      "path": "data/companies/ILP/FY2023/ILP_FY2023_report.json",
+      "sha256": "3ff390b67ce98daf1ba1630cfdfe70d2a7cca03cfd90e0a11150e726879f9384"
+    },
+    "claims_path": {
+      "path": "data/companies/ILP/FY2023/ILP_FY2023_claims.json",
+      "sha256": "6e1e0a03fbdbfaf6985a5d8f703612d7813bf6dc7a6d2c90177945564f9e5a55"
+    },
+    "verification_path": {
+      "path": "data/companies/ILP/FY2023/ILP_FY2023_verification.json",
+      "sha256": "f91b6c3f786a9530fedd5a5b5b99aff5138903b23d701553e456d4b726192714"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/ILP/FY2023/ILP_FY2023_independent_verification.json",
+      "sha256": "d2156169e8b4f2eebd3195104d7a460489f7a933614ef99b19f57290874c572e"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/ILP/FY2023/ILP_FY2023_pdf_verification.json",
+      "sha256": "7c051362dc7bb1e21f876a16b73bd401bad24b29108b6f9dcc918f0f48524651"
+    },
+    "refinement_path": {
+      "path": "data/companies/ILP/FY2023/ILP_FY2023_refinement.json",
+      "sha256": "5d990c67ef54f5e0b788d67a06363b98d61bffe2d2ecc30c3c90c4d8e3965bc2"
+    },
+    "summary_path": {
+      "path": "data/companies/ILP/FY2023/ILP_FY2023_mid2_pipeline_summary.json",
+      "sha256": "13378b107cee463b9e8d1ccbca1973d9da0866a7ac7bc822d185bab3f1ca87b1"
+    }
+  }
+}

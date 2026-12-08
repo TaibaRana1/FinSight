@@ -218,21 +218,28 @@ def normalize_value_basis(raw: Any) -> str | None:
 
 
 def infer_value_basis_from_fact(fact: dict[str, Any] | None) -> str | None:
-    """Infer original/restated basis from cleaned/reference fact metadata."""
+    """Infer original/restated basis from cleaned/reference fact metadata.
+
+    Filing labels come from the active run context (AR2025 / AR2024 / FY2024 for SYS).
+    """
     if not fact:
         return None
+    from run_context import get_context  # local import: rules has no other project deps
+
+    ctx = get_context()
+    cur_doc, prev_doc, prior = ctx.cur_doc, ctx.prev_doc, ctx.prev
     for key in ("value_basis", "role", "independence", "note", "source"):
         basis = normalize_value_basis(fact.get(key))
         if basis:
-            # source=AR2025 alone is not enough for FY2025 current-year facts
-            if key == "source" and str(fact.get("source") or "").upper() == "AR2025":
+            # source=<current filing> alone is not enough for current-year facts
+            if key == "source" and str(fact.get("source") or "").upper() == cur_doc:
                 role = normalize_value_basis(fact.get("role"))
                 if role:
                     return role
-                if fact.get("period") == "FY2024" or "FY2024" in str(fact.get("evidence_id") or ""):
+                if prior and (fact.get("period") == prior or prior in str(fact.get("evidence_id") or "")):
                     return VALUE_BASIS_RESTATED
                 return None
-            if key == "source" and "AR2024" in str(fact.get("source") or "").upper():
+            if key == "source" and prev_doc and prev_doc in str(fact.get("source") or "").upper():
                 return VALUE_BASIS_ORIGINAL
             if key != "source":
                 return basis

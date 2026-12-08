@@ -6,8 +6,15 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from agents.orchestrator import generate_with_agents
-from agents.writer_agent import llm_available
+import sys as _sys
+
+_FFI_ROOT = str(Path(__file__).resolve().parents[1])
+if _FFI_ROOT not in _sys.path:
+    _sys.path.insert(0, _FFI_ROOT)
+
+from agents.orchestrator import generate_with_agents  # noqa: E402
+from agents.writer_agent import llm_available  # noqa: E402
+from run_context import get_context  # noqa: E402
 
 
 def project_root() -> Path:
@@ -15,23 +22,23 @@ def project_root() -> Path:
 
 
 def default_clean_path() -> Path:
-    return project_root() / "data" / "clean" / "SYS_cleaned.json"
+    return get_context().clean_path
 
 
 def default_metrics_path() -> Path:
-    return project_root() / "data" / "metrics" / "SYS_metrics.json"
+    return get_context().metrics_path
 
 
 def default_reference_path() -> Path:
-    return project_root() / "data" / "reference" / "SYS_independent_reference.json"
+    return get_context().reference_path
 
 
 def default_report_txt_path() -> Path:
-    return project_root() / "data" / "reports" / "generated" / "SYS_FY2025_report.txt"
+    return get_context().report_txt_path
 
 
 def default_report_json_path() -> Path:
-    return project_root() / "data" / "reports" / "generated" / "SYS_FY2025_report.json"
+    return get_context().report_json_path
 
 
 def load_json(path: Path) -> dict[str, Any]:
@@ -44,7 +51,9 @@ def load_json(path: Path) -> dict[str, Any]:
 
 def build_claim_ledger(cleaned: dict[str, Any], metrics: dict[str, Any]) -> list[dict[str, Any]]:
     claims: list[dict[str, Any]] = []
-    entity = cleaned.get("entity") or "SYS"
+    ctx = get_context()
+    cur, prior = ctx.cur, ctx.prev
+    entity = cleaned.get("entity") or ctx.ticker
 
     def fmt_pkr_billions(value: float) -> str:
         return f"PKR {value / 1_000_000_000:,.1f} billion"
@@ -56,11 +65,13 @@ def build_claim_ledger(cleaned: dict[str, Any], metrics: dict[str, Any]) -> list
         return f"{value:.2f}x"
 
     for period, metric in (
-        ("FY2025", "Revenue"),
-        ("FY2024", "Revenue"),
-        ("FY2025", "NetIncome"),
-        ("FY2024", "NetIncome"),
+        (cur, "Revenue"),
+        (prior, "Revenue"),
+        (cur, "NetIncome"),
+        (prior, "NetIncome"),
     ):
+        if period is None:
+            continue
         field = ((cleaned.get("periods") or {}).get(period) or {}).get("fields", {}).get(metric)
         if not field or field.get("value") is None:
             continue
@@ -79,17 +90,19 @@ def build_claim_ledger(cleaned: dict[str, Any], metrics: dict[str, Any]) -> list
         )
 
     metric_specs = (
-        ("FY2025", "RevenueGrowth", "percent", fmt_pct),
-        ("FY2025", "GrossProfitMargin", "percent", fmt_pct),
-        ("FY2024", "GrossProfitMargin", "percent", fmt_pct),
-        ("FY2025", "NetProfitMargin", "percent", fmt_pct),
-        ("FY2024", "NetProfitMargin", "percent", fmt_pct),
-        ("FY2025", "DebtToEquity", "ratio", fmt_ratio),
-        ("FY2024", "DebtToEquity", "ratio", fmt_ratio),
-        ("FY2025", "CurrentRatio", "ratio", fmt_ratio),
-        ("FY2024", "CurrentRatio", "ratio", fmt_ratio),
+        (cur, "RevenueGrowth", "percent", fmt_pct),
+        (cur, "GrossProfitMargin", "percent", fmt_pct),
+        (prior, "GrossProfitMargin", "percent", fmt_pct),
+        (cur, "NetProfitMargin", "percent", fmt_pct),
+        (prior, "NetProfitMargin", "percent", fmt_pct),
+        (cur, "DebtToEquity", "ratio", fmt_ratio),
+        (prior, "DebtToEquity", "ratio", fmt_ratio),
+        (cur, "CurrentRatio", "ratio", fmt_ratio),
+        (prior, "CurrentRatio", "ratio", fmt_ratio),
     )
     for period, name, unit, formatter in metric_specs:
+        if period is None:
+            continue
         item = ((metrics.get("metrics_by_period") or {}).get(period) or {}).get(name)
         if not item or item.get("rounded") is None:
             continue
@@ -155,8 +168,8 @@ def generate_report_bundle(
             "exchange": cleaned.get("exchange"),
             "basis": cleaned.get("basis"),
         },
-        "periods": ["FY2024", "FY2025"],
-        "comparison": "FY2025 vs FY2024",
+        "periods": list(get_context().periods),
+        "comparison": get_context().comparison,
         "currency": cleaned.get("currency"),
         "period_kind": "annual",
         "inputs": {
@@ -178,6 +191,8 @@ def generate_report_bundle(
         "claims": claims,
         "evidence_ids": evidence_ids,
         "headline_metrics_fy2025": metrics.get("headline_fy2025"),
+        **({"current_period": get_context().cur, "prior_period": get_context().prev}
+           if not get_context().legacy_sys else {}),
         "verification_feedback_applied": bool(verification_feedback),
         "llm_available": llm_available(),
     }

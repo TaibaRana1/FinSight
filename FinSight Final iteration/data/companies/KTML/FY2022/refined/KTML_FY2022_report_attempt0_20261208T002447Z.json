@@ -1,0 +1,474 @@
+{
+  "label": "FINSIGHT FINANCIAL ANALYSIS REPORT",
+  "disclaimer": "FinSight evidence-grounded analysis report. Not an official filing; not personalized investment advice.",
+  "generation_mode": "multi_agent_deterministic",
+  "mode_note": "Fallback deterministic Writer Agent used (no ANTHROPIC_API_KEY / anthropic package). This is NOT an LLM-generated report.",
+  "generated_at": "2026-12-08T00:24:47.352515+00:00",
+  "company": {
+    "entity": "KTML",
+    "name": "Kohinoor Textile Mills Limited",
+    "exchange": "PSX",
+    "basis": "consolidated"
+  },
+  "periods": [
+    "FY2021",
+    "FY2022"
+  ],
+  "comparison": "FY2022 vs FY2021",
+  "currency": "PKR",
+  "period_kind": "annual",
+  "inputs": {
+    "cleaned": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\KTML\\FY2022\\KTML_FY2022_cleaned.json",
+    "metrics": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\KTML\\FY2022\\KTML_FY2022_metrics.json",
+    "reference": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\KTML\\FY2022\\KTML_FY2022_independent_reference.json"
+  },
+  "agents": {
+    "retriever_evidence_ids": 29,
+    "reasoning_insight_count": 5,
+    "consistency": {
+      "issue_count": 0,
+      "unsupported_count": 0,
+      "high_severity": 0
+    },
+    "writer_mode": "multi_agent_deterministic"
+  },
+  "agent_traces": {
+    "reasoning": {
+      "agent": "reasoning",
+      "insights": [
+        {
+          "category": "performance",
+          "text": "Revenue increased by 34.42% in FY2022 versus FY2021 (Python-computed growth; formula=(FY2022 Revenue - FY2021 Revenue) / abs(FY2021 Revenue) * 100).",
+          "evidence_ids": [
+            "KTML-FY2022-RevenueGrowth",
+            "KTML-FY2022-Revenue",
+            "KTML-FY2021-Revenue"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "profitability",
+          "text": "Gross profit margin moved from 23.61% in FY2021 to 27.43% in FY2022 (change +3.82 percentage points).",
+          "evidence_ids": [
+            "KTML-FY2022-GrossProfitMargin",
+            "KTML-FY2021-GrossProfitMargin"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "profitability",
+          "text": "Net profit margin moved from 16.89% in FY2021 to 6.06% in FY2022 (change -10.83 percentage points).",
+          "evidence_ids": [
+            "KTML-FY2022-NetProfitMargin",
+            "KTML-FY2021-NetProfitMargin"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "solvency",
+          "text": "Debt-to-equity (total liabilities/equity) was 0.97x in FY2022 versus 0.81x in FY2021.",
+          "evidence_ids": [
+            "KTML-FY2022-DebtToEquity",
+            "KTML-FY2021-DebtToEquity"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "liquidity",
+          "text": "Current ratio was 1.38x in FY2022 versus 1.61x in FY2021.",
+          "evidence_ids": [
+            "KTML-FY2022-CurrentRatio",
+            "KTML-FY2021-CurrentRatio"
+          ],
+          "claim_type": "interpretation"
+        }
+      ],
+      "anomalies": [],
+      "risk_factors": [
+        {
+          "level": "moderate_disclosure",
+          "text": "No formula-level anomalies detected in the available annual evidence. This does not eliminate operational, currency, concentration, or market risks that are outside the current evidence store.",
+          "evidence_ids": []
+        }
+      ],
+      "investment_stance": {
+        "allowed": true,
+        "stance": "neutral_to_constructive_on_historicals_only",
+        "rationale": "Historical annuals show positive revenue growth and current ratio above 1.0x, but this is not a buy/sell recommendation. Outlook is descriptive of verified historicals only.",
+        "evidence_ids": [
+          "KTML-FY2022-RevenueGrowth",
+          "KTML-FY2022-CurrentRatio"
+        ]
+      },
+      "key_figures": {
+        "revenue_fy2025": {
+          "kind": "source_fact",
+          "entity": "KTML",
+          "metric": "Revenue",
+          "period": "FY2022",
+          "value": 87976565000.0,
+          "unit": "PKR",
+          "evidence_id": "KTML-FY2022-Revenue",
+          "source": "AR2022",
+          "pdf_page": 285,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "revenue_fy2024": {
+          "kind": "source_fact",
+          "entity": "KTML",
+          "metric": "Revenue",
+          "period": "FY2021",
+          "value": 65450738000.0,
+          "unit": "PKR",
+          "evidence_id": "KTML-FY2021-Revenue",
+          "source": "AR2022",
+          "pdf_page": 285,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "net_income_fy2025": {
+          "kind": "source_fact",
+          "entity": "KTML",
+          "metric": "NetIncome",
+          "period": "FY2022",
+          "value": 5330386000.0,
+          "unit": "PKR",
+          "evidence_id": "KTML-FY2022-NetIncome",
+          "source": "AR2022",
+          "pdf_page": 285,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "net_income_fy2024": {
+          "kind": "source_fact",
+          "entity": "KTML",
+          "metric": "NetIncome",
+          "period": "FY2021",
+          "value": 11053635000.0,
+          "unit": "PKR",
+          "evidence_id": "KTML-FY2021-NetIncome",
+          "source": "AR2022",
+          "pdf_page": 285,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "revenue_growth_fy2025": {
+          "kind": "computed_metric",
+          "metric": "RevenueGrowth",
+          "period": "FY2022",
+          "value": 34.41645990301897,
+          "rounded": 34.42,
+          "unit": "percent",
+          "formula": "(FY2022 Revenue - FY2021 Revenue) / abs(FY2021 Revenue) * 100",
+          "inputs": [
+            "KTML-FY2022-Revenue",
+            "KTML-FY2021-Revenue"
+          ],
+          "evidence_id": "KTML-FY2022-RevenueGrowth",
+          "source": "computed"
+        },
+        "gross_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "GrossProfitMargin",
+          "period": "FY2022",
+          "value": 27.42581277184441,
+          "rounded": 27.43,
+          "unit": "percent",
+          "formula": "GrossProfit / Revenue * 100",
+          "inputs": [
+            "KTML-FY2022-GrossProfit",
+            "KTML-FY2022-Revenue"
+          ],
+          "evidence_id": "KTML-FY2022-GrossProfitMargin",
+          "source": "computed"
+        },
+        "net_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "NetProfitMargin",
+          "period": "FY2022",
+          "value": 6.0588703366629515,
+          "rounded": 6.06,
+          "unit": "percent",
+          "formula": "NetIncome / Revenue * 100",
+          "inputs": [
+            "KTML-FY2022-NetIncome",
+            "KTML-FY2022-Revenue"
+          ],
+          "evidence_id": "KTML-FY2022-NetProfitMargin",
+          "source": "computed"
+        },
+        "debt_to_equity_fy2025": {
+          "kind": "computed_metric",
+          "metric": "DebtToEquity",
+          "period": "FY2022",
+          "value": 0.9689550434031685,
+          "rounded": 0.97,
+          "unit": "ratio",
+          "formula": "TotalLiabilities / TotalEquity",
+          "inputs": [
+            "KTML-FY2022-TotalLiabilities",
+            "KTML-FY2022-TotalEquity"
+          ],
+          "evidence_id": "KTML-FY2022-DebtToEquity",
+          "source": "computed"
+        },
+        "current_ratio_fy2025": {
+          "kind": "computed_metric",
+          "metric": "CurrentRatio",
+          "period": "FY2022",
+          "value": 1.3835925854644875,
+          "rounded": 1.38,
+          "unit": "ratio",
+          "formula": "CurrentAssets / CurrentLiabilities",
+          "inputs": [
+            "KTML-FY2022-CurrentAssets",
+            "KTML-FY2022-CurrentLiabilities"
+          ],
+          "evidence_id": "KTML-FY2022-CurrentRatio",
+          "source": "computed"
+        }
+      }
+    },
+    "consistency": {
+      "agent": "consistency",
+      "passed": true,
+      "issues": [],
+      "unsupported_conclusions": [],
+      "cross_source_differences": [],
+      "independence_limited": false,
+      "summary": {
+        "issue_count": 0,
+        "unsupported_count": 0,
+        "high_severity": 0
+      }
+    }
+  },
+  "report_text": "FINSIGHT FINANCIAL ANALYSIS REPORT\nGeneration mode: multi_agent_deterministic\nThis report is produced by FinSight's evidence-grounded pipeline. It is not an official company filing and is not personalized investment advice.\nCompany: Kohinoor Textile Mills Limited (KTML)\nBasis: consolidated\nCurrency: PKR\nPeriods covered: FY2022 compared with FY2021\n\n1. Executive Summary\nIn FY2022, Kohinoor Textile Mills Limited reported consolidated revenue of PKR 88.0 billion [KTML-FY2022-Revenue] with revenue growth of 34.42% versus FY2021 [KTML-FY2022-RevenueGrowth]. Net profit margin was 6.06% [KTML-FY2022-NetProfitMargin] and the current ratio was 1.38x [KTML-FY2022-CurrentRatio].\n\n2. Company and Reporting Period Overview\nKohinoor Textile Mills Limited (KTML) is analysed on a consolidated annual basis in PKR. This report uses FinSight cleaned statement facts and Python-computed ratios only. Quarterly figures are not mixed into the annual comparison.\n\n3. Financial Performance Analysis\nRevenue was PKR 88.0 billion in FY2022 [KTML-FY2022-Revenue] compared with PKR 65.5 billion in FY2021 [KTML-FY2021-Revenue]. Profit for the year was PKR 5.3 billion in FY2022 [KTML-FY2022-NetIncome] compared with PKR 11.1 billion in FY2021 [KTML-FY2021-NetIncome]. Gross profit margin was 27.43% [KTML-FY2022-GrossProfitMargin] and net profit margin was 6.06% [KTML-FY2022-NetProfitMargin] in FY2022.\n\n4. Revenue and Profitability Analysis\nRevenue increased by 34.42% in FY2022 versus FY2021 (Python-computed growth; formula=(FY2022 Revenue - FY2021 Revenue) / abs(FY2021 Revenue) * 100). [KTML-FY2022-RevenueGrowth KTML-FY2022-Revenue KTML-FY2021-Revenue] Gross profit margin moved from 23.61% in FY2021 to 27.43% in FY2022 (change +3.82 percentage points). [KTML-FY2022-GrossProfitMargin KTML-FY2021-GrossProfitMargin] Net profit margin moved from 16.89% in FY2021 to 6.06% in FY2022 (change -10.83 percentage points). [KTML-FY2022-NetProfitMargin KTML-FY2021-NetProfitMargin]\n\n5. Financial Ratio Analysis\nDebt-to-equity (total liabilities / total equity) was 0.97x in FY2022 [KTML-FY2022-DebtToEquity], compared with 0.81x in FY2021 [KTML-FY2021-DebtToEquity]. Current ratio was 1.38x in FY2022 [KTML-FY2022-CurrentRatio], compared with 1.61x in FY2021 [KTML-FY2021-CurrentRatio].\n\n6. Year-over-Year Comparisons\nGross profit margin was 27.43% in FY2022 [KTML-FY2022-GrossProfitMargin], compared with 23.61% in FY2021 [KTML-FY2021-GrossProfitMargin]. Net profit margin was 6.06% in FY2022 [KTML-FY2022-NetProfitMargin], compared with 16.89% in FY2021 [KTML-FY2021-NetProfitMargin]. Revenue increased by 34.42% in FY2022 versus FY2021 (Python-computed growth; formula=(FY2022 Revenue - FY2021 Revenue) / abs(FY2021 Revenue) * 100). Gross profit margin moved from 23.61% in FY2021 to 27.43% in FY2022 (change +3.82 percentage points). Net profit margin moved from 16.89% in FY2021 to 6.06% in FY2022 (change -10.83 percentage points). Debt-to-equity (total liabilities/equity) was 0.97x in FY2022 versus 0.81x in FY2021. Current ratio was 1.38x in FY2022 versus 1.61x in FY2021.\n\n7. Liquidity and Solvency Analysis\nDebt-to-equity (total liabilities/equity) was 0.97x in FY2022 versus 0.81x in FY2021. Current ratio was 1.38x in FY2022 versus 1.61x in FY2021.\n\n8. Risk Assessment\n[moderate_disclosure] No formula-level anomalies detected in the available annual evidence. This does not eliminate operational, currency, concentration, or market risks that are outside the current evidence store.\n\n9. Market and Industry Insights\nNo supporting news, market, or industry evidence is available in the current packet. This section is omitted from decision support.\n\n10. Investment Outlook and Recommendations\nStance: neutral_to_constructive_on_historicals_only. Historical annuals show positive revenue growth and current ratio above 1.0x, but this is not a buy/sell recommendation. Outlook is descriptive of verified historicals only. Evidence: KTML-FY2022-RevenueGrowth, KTML-FY2022-CurrentRatio.\n\n11. Limitations and Uncertainty\nAll numerical claims are restricted to FinSight cleaned facts and Python-computed metrics. LLM components (when enabled) may only narrate provided evidence.\n\n12. References and Evidence Citations\nKTML-FY2021-CostOfRevenue, KTML-FY2021-CurrentAssets, KTML-FY2021-CurrentLiabilities, KTML-FY2021-CurrentRatio, KTML-FY2021-DebtToEquity, KTML-FY2021-GrossProfit, KTML-FY2021-GrossProfitMargin, KTML-FY2021-NetIncome, KTML-FY2021-NetProfitMargin, KTML-FY2021-OperatingProfit, KTML-FY2021-Revenue, KTML-FY2021-TotalAssets, KTML-FY2021-TotalEquity, KTML-FY2021-TotalLiabilities, KTML-FY2022-CostOfRevenue, KTML-FY2022-CurrentAssets, KTML-FY2022-CurrentLiabilities, KTML-FY2022-CurrentRatio, KTML-FY2022-DebtToEquity, KTML-FY2022-GrossProfit, KTML-FY2022-GrossProfitMargin, KTML-FY2022-NetIncome, KTML-FY2022-NetProfitMargin, KTML-FY2022-OperatingProfit, KTML-FY2022-Revenue, KTML-FY2022-RevenueGrowth, KTML-FY2022-TotalAssets, KTML-FY2022-TotalEquity, KTML-FY2022-TotalLiabilities\n",
+  "claims": [
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2022",
+      "value": 87976565000.0,
+      "display": "PKR 88.0 billion",
+      "unit": "PKR",
+      "evidence_id": "KTML-FY2022-Revenue",
+      "source": "AR2022",
+      "pdf_page": 285
+    },
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2021",
+      "value": 65450738000.0,
+      "display": "PKR 65.5 billion",
+      "unit": "PKR",
+      "evidence_id": "KTML-FY2021-Revenue",
+      "source": "AR2022",
+      "pdf_page": 285
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2022",
+      "value": 5330386000.0,
+      "display": "PKR 5.3 billion",
+      "unit": "PKR",
+      "evidence_id": "KTML-FY2022-NetIncome",
+      "source": "AR2022",
+      "pdf_page": 285
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2021",
+      "value": 11053635000.0,
+      "display": "PKR 11.1 billion",
+      "unit": "PKR",
+      "evidence_id": "KTML-FY2021-NetIncome",
+      "source": "AR2022",
+      "pdf_page": 285
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "RevenueGrowth",
+      "period": "FY2022",
+      "value": 34.42,
+      "raw_value": 34.41645990301897,
+      "display": "34.42%",
+      "unit": "percent",
+      "evidence_id": "KTML-FY2022-RevenueGrowth",
+      "input_evidence_ids": [
+        "KTML-FY2022-Revenue",
+        "KTML-FY2021-Revenue"
+      ],
+      "formula": "(FY2022 Revenue - FY2021 Revenue) / abs(FY2021 Revenue) * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2022",
+      "value": 27.43,
+      "raw_value": 27.42581277184441,
+      "display": "27.43%",
+      "unit": "percent",
+      "evidence_id": "KTML-FY2022-GrossProfitMargin",
+      "input_evidence_ids": [
+        "KTML-FY2022-GrossProfit",
+        "KTML-FY2022-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2021",
+      "value": 23.61,
+      "raw_value": 23.610425905358014,
+      "display": "23.61%",
+      "unit": "percent",
+      "evidence_id": "KTML-FY2021-GrossProfitMargin",
+      "input_evidence_ids": [
+        "KTML-FY2021-GrossProfit",
+        "KTML-FY2021-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2022",
+      "value": 6.06,
+      "raw_value": 6.0588703366629515,
+      "display": "6.06%",
+      "unit": "percent",
+      "evidence_id": "KTML-FY2022-NetProfitMargin",
+      "input_evidence_ids": [
+        "KTML-FY2022-NetIncome",
+        "KTML-FY2022-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2021",
+      "value": 16.89,
+      "raw_value": 16.88848031018382,
+      "display": "16.89%",
+      "unit": "percent",
+      "evidence_id": "KTML-FY2021-NetProfitMargin",
+      "input_evidence_ids": [
+        "KTML-FY2021-NetIncome",
+        "KTML-FY2021-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "DebtToEquity",
+      "period": "FY2022",
+      "value": 0.97,
+      "raw_value": 0.9689550434031685,
+      "display": "0.97x",
+      "unit": "ratio",
+      "evidence_id": "KTML-FY2022-DebtToEquity",
+      "input_evidence_ids": [
+        "KTML-FY2022-TotalLiabilities",
+        "KTML-FY2022-TotalEquity"
+      ],
+      "formula": "TotalLiabilities / TotalEquity",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "DebtToEquity",
+      "period": "FY2021",
+      "value": 0.81,
+      "raw_value": 0.8088567332595435,
+      "display": "0.81x",
+      "unit": "ratio",
+      "evidence_id": "KTML-FY2021-DebtToEquity",
+      "input_evidence_ids": [
+        "KTML-FY2021-TotalLiabilities",
+        "KTML-FY2021-TotalEquity"
+      ],
+      "formula": "TotalLiabilities / TotalEquity",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2022",
+      "value": 1.38,
+      "raw_value": 1.3835925854644875,
+      "display": "1.38x",
+      "unit": "ratio",
+      "evidence_id": "KTML-FY2022-CurrentRatio",
+      "input_evidence_ids": [
+        "KTML-FY2022-CurrentAssets",
+        "KTML-FY2022-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2021",
+      "value": 1.61,
+      "raw_value": 1.6085360762903123,
+      "display": "1.61x",
+      "unit": "ratio",
+      "evidence_id": "KTML-FY2021-CurrentRatio",
+      "input_evidence_ids": [
+        "KTML-FY2021-CurrentAssets",
+        "KTML-FY2021-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    }
+  ],
+  "evidence_ids": [
+    "KTML-FY2022-Revenue",
+    "KTML-FY2021-Revenue",
+    "KTML-FY2022-NetIncome",
+    "KTML-FY2021-NetIncome",
+    "KTML-FY2022-RevenueGrowth",
+    "KTML-FY2022-GrossProfitMargin",
+    "KTML-FY2022-GrossProfit",
+    "KTML-FY2021-GrossProfitMargin",
+    "KTML-FY2021-GrossProfit",
+    "KTML-FY2022-NetProfitMargin",
+    "KTML-FY2021-NetProfitMargin",
+    "KTML-FY2022-DebtToEquity",
+    "KTML-FY2022-TotalLiabilities",
+    "KTML-FY2022-TotalEquity",
+    "KTML-FY2021-DebtToEquity",
+    "KTML-FY2021-TotalLiabilities",
+    "KTML-FY2021-TotalEquity",
+    "KTML-FY2022-CurrentRatio",
+    "KTML-FY2022-CurrentAssets",
+    "KTML-FY2022-CurrentLiabilities",
+    "KTML-FY2021-CurrentRatio",
+    "KTML-FY2021-CurrentAssets",
+    "KTML-FY2021-CurrentLiabilities"
+  ],
+  "headline_metrics_fy2025": {
+    "RevenueGrowth": 34.42,
+    "GrossProfitMargin": 27.43,
+    "NetProfitMargin": 6.06,
+    "DebtToEquity": 0.97,
+    "CurrentRatio": 1.38
+  },
+  "current_period": "FY2022",
+  "prior_period": "FY2021",
+  "verification_feedback_applied": false,
+  "llm_available": false
+}

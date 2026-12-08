@@ -1,0 +1,134 @@
+{
+  "entity": "KML",
+  "passed": true,
+  "error_count": 0,
+  "warning_count": 5,
+  "info_count": 1,
+  "errors": [],
+  "warnings": [
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2024.CostOfRevenue not available: not reported in Stage B for this basis/period",
+      "period": "FY2024",
+      "metric": "CostOfRevenue",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "negative_value",
+      "message": "FY2024.NetIncome is negative: -19622748.0",
+      "period": "FY2024",
+      "metric": "NetIncome"
+    },
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2023.CostOfRevenue not available: not reported in Stage B for this basis/period",
+      "period": "FY2023",
+      "metric": "CostOfRevenue",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2024.CostOfRevenue: missing value kept as null"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2023.CostOfRevenue: missing value kept as null"
+    }
+  ],
+  "infos": [
+    {
+      "level": "info",
+      "code": "restatement_note_preserved",
+      "message": "FY2023 restatement cross-check metadata preserved from source dataset",
+      "decision": "Use AR2024 comparative figures as the working prior-period dataset; AR2023 originals are the independent cross-check.",
+      "differences": []
+    }
+  ],
+  "restatement_metadata": {
+    "source": "AR2023",
+    "schema_note": "Legacy key names: 'ar2024_original' = AR2023 original filing, 'ar2025_restated' = AR2024 comparative column.",
+    "pl_pdf_page": 70,
+    "sofp_pdf_page": 69,
+    "matches": {
+      "Revenue": {
+        "ar2024_original": 28208445061.0,
+        "ar2025_restated": 28208445061.0,
+        "original_pdf_page": 70,
+        "original_pdf_path": "data/raw/psx/textile/KML/annual/FY2023.pdf",
+        "original_observation_id": "KML_FY2023_SEPARATE_PL_revenue_CUR_2023",
+        "original_value_text": "28,208,445,061",
+        "status": "match"
+      },
+      "GrossProfit": {
+        "ar2024_original": 5867163690.0,
+        "ar2025_restated": 5867163690.0,
+        "original_pdf_page": 70,
+        "original_pdf_path": "data/raw/psx/textile/KML/annual/FY2023.pdf",
+        "original_observation_id": "KML_FY2023_SEPARATE_PL_gross_profit_CUR_2023",
+        "original_value_text": "5,867,163,690",
+        "status": "match"
+      },
+      "NetIncome": {
+        "ar2024_original": 2001511478.0,
+        "ar2025_restated": 2001511478.0,
+        "original_pdf_page": 70,
+        "original_pdf_path": "data/raw/psx/textile/KML/annual/FY2023.pdf",
+        "original_observation_id": "KML_FY2023_SEPARATE_PL_profit_after_tax_CUR_2023",
+        "original_value_text": "2,001,511,478",
+        "status": "match"
+      },
+      "CurrentAssets": {
+        "ar2024_original": 13462502633.0,
+        "ar2025_restated": 13462502633.0,
+        "original_pdf_page": 69,
+        "original_pdf_path": "data/raw/psx/textile/KML/annual/FY2023.pdf",
+        "original_observation_id": "KML_FY2023_SEPARATE_FP_current_assets_CUR_2023",
+        "original_value_text": "13,462,502,633",
+        "status": "match"
+      },
+      "CurrentLiabilities": {
+        "ar2024_original": 12833338884.0,
+        "ar2025_restated": 12833338884.0,
+        "original_pdf_page": 68,
+        "original_pdf_path": "data/raw/psx/textile/KML/annual/FY2023.pdf",
+        "original_observation_id": "KML_FY2023_SEPARATE_FP_current_liabilities_CUR_2023",
+        "original_value_text": "12,833,338,884",
+        "status": "match"
+      },
+      "TotalEquity": {
+        "ar2024_original": 7889460270.0,
+        "ar2025_restated": 7889460270.0,
+        "original_pdf_page": 68,
+        "original_pdf_path": "data/raw/psx/textile/KML/annual/FY2023.pdf",
+        "original_observation_id": "KML_FY2023_SEPARATE_FP_equity_CUR_2023",
+        "original_value_text": "7,889,460,270",
+        "status": "match"
+      }
+    },
+    "differences": {},
+    "decision": "Use AR2024 comparative figures as the working prior-period dataset; AR2023 originals are the independent cross-check."
+  },
+  "summary": {
+    "periods_checked": [
+      "FY2023",
+      "FY2024"
+    ],
+    "fields_checked": [
+      "Revenue",
+      "CostOfRevenue",
+      "GrossProfit",
+      "NetIncome",
+      "CurrentAssets",
+      "CurrentLiabilities",
+      "TotalLiabilities",
+      "TotalEquity"
+    ],
+    "currency": "PKR",
+    "basis": "separate"
+  }
+}

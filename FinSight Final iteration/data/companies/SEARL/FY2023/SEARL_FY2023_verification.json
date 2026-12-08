@@ -1,0 +1,591 @@
+{
+  "entity": "SEARL",
+  "source_claims": null,
+  "currency": "PKR",
+  "basis": "consolidated",
+  "period_kind": "annual",
+  "results": [
+    {
+      "claim_id": "C001",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 34.0,
+      "verified_value": 33.96951,
+      "unit": "PKR_billion",
+      "period": "FY2023",
+      "comparison_period": "FY2022",
+      "value_basis": null,
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Claimed 34.0 PKR_billion agrees with cleaned Revenue 33.9695 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "SEARL-FY2023-Revenue"
+      ],
+      "source": "AR2023",
+      "pdf_page": 174,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": "FY2022",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C002",
+      "metric": "Revenue growth",
+      "metric_key": "RevenueGrowth",
+      "claimed_value": 13.57,
+      "verified_value": 13.57371209079983,
+      "unit": "%",
+      "period": "FY2023",
+      "comparison_period": "FY2022",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 13.57 % agrees with computed RevenueGrowth 13.57371209 (rounded 13.57) within tolerance 0.005",
+      "evidence_ids": [
+        "SEARL-FY2023-RevenueGrowth",
+        "SEARL-FY2023-Revenue",
+        "SEARL-FY2022-Revenue"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 174,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": "FY2022",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C003",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 1.22,
+      "verified_value": 1.2159521877118626,
+      "unit": "%",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 1.22 % agrees with computed NetProfitMargin 1.215952188 (rounded 1.22) within tolerance 0.005",
+      "evidence_ids": [
+        "SEARL-FY2023-NetProfitMargin",
+        "SEARL-FY2023-NetIncome",
+        "SEARL-FY2023-Revenue"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 174,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C004",
+      "metric": "Current ratio",
+      "metric_key": "CurrentRatio",
+      "claimed_value": 1.36,
+      "verified_value": 1.3607644428595431,
+      "unit": "x",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 1.36 x agrees with computed CurrentRatio 1.360764443 (rounded 1.36) within tolerance 0.005",
+      "evidence_ids": [
+        "SEARL-FY2023-CurrentRatio",
+        "SEARL-FY2023-CurrentAssets",
+        "SEARL-FY2023-CurrentLiabilities"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 173,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C005",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 34.0,
+      "verified_value": 33.96951,
+      "unit": "PKR_billion",
+      "period": "FY2023",
+      "comparison_period": "FY2022",
+      "value_basis": null,
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Claimed 34.0 PKR_billion agrees with cleaned Revenue 33.9695 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "SEARL-FY2023-Revenue"
+      ],
+      "source": "AR2023",
+      "pdf_page": 174,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": "FY2022",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C006",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 29.9,
+      "verified_value": 29.909659,
+      "unit": "PKR_billion",
+      "period": "FY2022",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Claimed 29.9 PKR_billion agrees with cleaned Revenue [restated] 29.9097 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "SEARL-FY2022-Revenue"
+      ],
+      "source": "AR2023",
+      "pdf_page": 174,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C007",
+      "metric": "Net income",
+      "metric_key": "NetIncome",
+      "claimed_value": 0.4,
+      "verified_value": 0.413053,
+      "unit": "PKR_billion",
+      "period": "FY2023",
+      "comparison_period": "FY2022",
+      "value_basis": null,
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Claimed 0.4 PKR_billion agrees with cleaned NetIncome 0.413053 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "SEARL-FY2023-NetIncome"
+      ],
+      "source": "AR2023",
+      "pdf_page": 174,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": "FY2022",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C008",
+      "metric": "Net income",
+      "metric_key": "NetIncome",
+      "claimed_value": 2.4,
+      "verified_value": 2.415854,
+      "unit": "PKR_billion",
+      "period": "FY2022",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Claimed 2.4 PKR_billion agrees with cleaned NetIncome [restated] 2.41585 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "SEARL-FY2022-NetIncome"
+      ],
+      "source": "AR2023",
+      "pdf_page": 174,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C009",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 38.94,
+      "verified_value": 38.941836370321504,
+      "unit": "%",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 38.94 % agrees with computed GrossProfitMargin 38.94183637 (rounded 38.94) within tolerance 0.005",
+      "evidence_ids": [
+        "SEARL-FY2023-GrossProfitMargin",
+        "SEARL-FY2023-GrossProfit",
+        "SEARL-FY2023-Revenue"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 174,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C010",
+      "metric": "Debt-to-equity",
+      "metric_key": "DebtToEquity",
+      "claimed_value": 0.97,
+      "verified_value": 0.9729436383491676,
+      "unit": "x",
+      "period": "FY2023",
+      "comparison_period": "FY2022",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 0.97 x agrees with computed DebtToEquity 0.9729436383 (rounded 0.97) within tolerance 0.005",
+      "evidence_ids": [
+        "SEARL-FY2023-DebtToEquity",
+        "SEARL-FY2023-TotalLiabilities",
+        "SEARL-FY2023-TotalEquity"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 173,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": "FY2022",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C011",
+      "metric": "Debt-to-equity",
+      "metric_key": "DebtToEquity",
+      "claimed_value": 0.82,
+      "verified_value": 0.8158796149177205,
+      "unit": "x",
+      "period": "FY2022",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Claimed 0.82 x agrees with computed DebtToEquity [restated] 0.8158796149 (rounded 0.82) within tolerance 0.005",
+      "evidence_ids": [
+        "SEARL-FY2022-DebtToEquity",
+        "SEARL-FY2022-TotalLiabilities",
+        "SEARL-FY2022-TotalEquity"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 173,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C012",
+      "metric": "Current ratio",
+      "metric_key": "CurrentRatio",
+      "claimed_value": 1.36,
+      "verified_value": 1.3607644428595431,
+      "unit": "x",
+      "period": "FY2023",
+      "comparison_period": "FY2022",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 1.36 x agrees with computed CurrentRatio 1.360764443 (rounded 1.36) within tolerance 0.005",
+      "evidence_ids": [
+        "SEARL-FY2023-CurrentRatio",
+        "SEARL-FY2023-CurrentAssets",
+        "SEARL-FY2023-CurrentLiabilities"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 173,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": "FY2022",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C013",
+      "metric": "Current ratio",
+      "metric_key": "CurrentRatio",
+      "claimed_value": 1.71,
+      "verified_value": 1.710189343662139,
+      "unit": "x",
+      "period": "FY2022",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Claimed 1.71 x agrees with computed CurrentRatio [restated] 1.710189344 (rounded 1.71) within tolerance 0.005",
+      "evidence_ids": [
+        "SEARL-FY2022-CurrentRatio",
+        "SEARL-FY2022-CurrentAssets",
+        "SEARL-FY2022-CurrentLiabilities"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 173,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C014",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 38.94,
+      "verified_value": 38.941836370321504,
+      "unit": "%",
+      "period": "FY2023",
+      "comparison_period": "FY2022",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 38.94 % agrees with computed GrossProfitMargin 38.94183637 (rounded 38.94) within tolerance 0.005",
+      "evidence_ids": [
+        "SEARL-FY2023-GrossProfitMargin",
+        "SEARL-FY2023-GrossProfit",
+        "SEARL-FY2023-Revenue"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 174,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": "FY2022",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C015",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 43.89,
+      "verified_value": 43.89148000650893,
+      "unit": "%",
+      "period": "FY2022",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Claimed 43.89 % agrees with computed GrossProfitMargin [restated] 43.89148001 (rounded 43.89) within tolerance 0.005",
+      "evidence_ids": [
+        "SEARL-FY2022-GrossProfitMargin",
+        "SEARL-FY2022-GrossProfit",
+        "SEARL-FY2022-Revenue"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 174,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C016",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 1.22,
+      "verified_value": 1.2159521877118626,
+      "unit": "%",
+      "period": "FY2023",
+      "comparison_period": "FY2022",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 1.22 % agrees with computed NetProfitMargin 1.215952188 (rounded 1.22) within tolerance 0.005",
+      "evidence_ids": [
+        "SEARL-FY2023-NetProfitMargin",
+        "SEARL-FY2023-NetIncome",
+        "SEARL-FY2023-Revenue"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 174,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": "FY2022",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C017",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 8.08,
+      "verified_value": 8.0771699871269,
+      "unit": "%",
+      "period": "FY2022",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Claimed 8.08 % agrees with computed NetProfitMargin [restated] 8.077169987 (rounded 8.08) within tolerance 0.005",
+      "evidence_ids": [
+        "SEARL-FY2022-NetProfitMargin",
+        "SEARL-FY2022-NetIncome",
+        "SEARL-FY2022-Revenue"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 174,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    }
+  ],
+  "summary": {
+    "total_claims": 17,
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0
+  },
+  "note": "Initial verification compares extracted claims to cleaned source facts and independently computed metrics. No LLM was used for numerical checks.",
+  "logical_consistency": {
+    "issue_count": 0,
+    "issues": [],
+    "passed": true
+  }
+}

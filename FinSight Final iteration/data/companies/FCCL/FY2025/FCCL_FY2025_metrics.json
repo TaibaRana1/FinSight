@@ -1,0 +1,555 @@
+{
+  "entity": "FCCL",
+  "name": "Fauji Cement Company Limited",
+  "currency": "PKR",
+  "basis": "separate",
+  "period_kind": "annual",
+  "comparison": "FY2025 vs FY2024",
+  "metrics_by_period": {
+    "FY2024": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2024",
+        "value": 32.089986350224734,
+        "rounded": 32.09,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "FCCL-FY2024-GrossProfit",
+          "FCCL-FY2024-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "GrossProfit": 25680405000.0,
+          "Revenue": 80026226000.0
+        },
+        "source_document": "AR2025",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "GrossProfitMargin",
+            "period": "FY2024",
+            "value": 32.089986350224734,
+            "rounded": 32.09,
+            "unit": "percent",
+            "formula": "GrossProfit / Revenue * 100",
+            "inputs": [
+              "FCCL-FY2024-GrossProfit",
+              "FCCL-FY2024-Revenue"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "input_values": {
+              "GrossProfit": 25680405000.0,
+              "Revenue": 80026226000.0
+            },
+            "source_document": "AR2024",
+            "available": true
+          },
+          "restated": {
+            "metric": "GrossProfitMargin",
+            "period": "FY2024",
+            "value": 32.089986350224734,
+            "rounded": 32.09,
+            "unit": "percent",
+            "formula": "GrossProfit / Revenue * 100",
+            "inputs": [
+              "FCCL-FY2024-GrossProfit",
+              "FCCL-FY2024-Revenue"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "GrossProfit": 25680405000.0,
+              "Revenue": 80026226000.0
+            },
+            "source_document": "AR2025",
+            "available": true
+          }
+        }
+      },
+      "NetProfitMargin": {
+        "metric": "NetProfitMargin",
+        "period": "FY2024",
+        "value": 10.275526425549545,
+        "rounded": 10.28,
+        "unit": "percent",
+        "formula": "NetIncome / Revenue * 100",
+        "inputs": [
+          "FCCL-FY2024-NetIncome",
+          "FCCL-FY2024-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2024",
+        "value": 2.1165322225613585,
+        "rounded": 2.12,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "FCCL-FY2024-TotalLiabilities",
+          "FCCL-FY2024-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "TotalLiabilities": 100264320000.0,
+          "TotalEquity": 47371979000.0
+        },
+        "source_document": "AR2025",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "DebtToEquity",
+            "period": "FY2024",
+            "value": null,
+            "rounded": null,
+            "unit": "ratio",
+            "formula": "TotalLiabilities / TotalEquity",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "available": false,
+            "unavailable_reason": "Missing original inputs: TotalLiabilities"
+          },
+          "restated": {
+            "metric": "DebtToEquity",
+            "period": "FY2024",
+            "value": 2.1165322225613585,
+            "rounded": 2.12,
+            "unit": "ratio",
+            "formula": "TotalLiabilities / TotalEquity",
+            "inputs": [
+              "FCCL-FY2024-TotalLiabilities",
+              "FCCL-FY2024-TotalEquity"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "TotalLiabilities": 100264320000.0,
+              "TotalEquity": 47371979000.0
+            },
+            "source_document": "AR2025",
+            "available": true
+          }
+        }
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2024",
+        "value": 0.9597477311673012,
+        "rounded": 0.96,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "FCCL-FY2024-CurrentAssets",
+          "FCCL-FY2024-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "CurrentAssets": 25784071000.0,
+          "CurrentLiabilities": 26865467000.0
+        },
+        "source_document": "AR2025",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "CurrentRatio",
+            "period": "FY2024",
+            "value": 0.9597477311673012,
+            "rounded": 0.96,
+            "unit": "ratio",
+            "formula": "CurrentAssets / CurrentLiabilities",
+            "inputs": [
+              "FCCL-FY2024-CurrentAssets",
+              "FCCL-FY2024-CurrentLiabilities"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "input_values": {
+              "CurrentAssets": 25784071000.0,
+              "CurrentLiabilities": 26865467000.0
+            },
+            "source_document": "AR2024",
+            "available": true
+          },
+          "restated": {
+            "metric": "CurrentRatio",
+            "period": "FY2024",
+            "value": 0.9597477311673012,
+            "rounded": 0.96,
+            "unit": "ratio",
+            "formula": "CurrentAssets / CurrentLiabilities",
+            "inputs": [
+              "FCCL-FY2024-CurrentAssets",
+              "FCCL-FY2024-CurrentLiabilities"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "CurrentAssets": 25784071000.0,
+              "CurrentLiabilities": 26865467000.0
+            },
+            "source_document": "AR2025",
+            "available": true
+          }
+        }
+      }
+    },
+    "FY2025": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2025",
+        "value": 35.49084220292906,
+        "rounded": 35.49,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "FCCL-FY2025-GrossProfit",
+          "FCCL-FY2025-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2025",
+        "available": true
+      },
+      "NetProfitMargin": {
+        "metric": "NetProfitMargin",
+        "period": "FY2025",
+        "value": 14.980611609777778,
+        "rounded": 14.98,
+        "unit": "percent",
+        "formula": "NetIncome / Revenue * 100",
+        "inputs": [
+          "FCCL-FY2025-NetIncome",
+          "FCCL-FY2025-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2025",
+        "value": 2.5015454282991585,
+        "rounded": 2.5,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "FCCL-FY2025-TotalLiabilities",
+          "FCCL-FY2025-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2025",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2025",
+        "value": 1.3210140828410362,
+        "rounded": 1.32,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "FCCL-FY2025-CurrentAssets",
+          "FCCL-FY2025-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2025",
+        "available": true
+      },
+      "RevenueGrowth": {
+        "metric": "RevenueGrowth",
+        "period": "FY2025",
+        "value": 11.15896931088566,
+        "rounded": 11.16,
+        "unit": "percent",
+        "formula": "(FY2025 Revenue - FY2024 Revenue) / abs(FY2024 Revenue) * 100",
+        "inputs": [
+          "FCCL-FY2025-Revenue",
+          "FCCL-FY2024-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      }
+    }
+  },
+  "dual_basis_fy2024_ratios": {
+    "original": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2024",
+        "value": 32.089986350224734,
+        "rounded": 32.09,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "FCCL-FY2024-GrossProfit",
+          "FCCL-FY2024-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "input_values": {
+          "GrossProfit": 25680405000.0,
+          "Revenue": 80026226000.0
+        },
+        "source_document": "AR2024",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2024",
+        "value": null,
+        "rounded": null,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "available": false,
+        "unavailable_reason": "Missing original inputs: TotalLiabilities"
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2024",
+        "value": 0.9597477311673012,
+        "rounded": 0.96,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "FCCL-FY2024-CurrentAssets",
+          "FCCL-FY2024-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "input_values": {
+          "CurrentAssets": 25784071000.0,
+          "CurrentLiabilities": 26865467000.0
+        },
+        "source_document": "AR2024",
+        "available": true
+      }
+    },
+    "restated": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2024",
+        "value": 32.089986350224734,
+        "rounded": 32.09,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "FCCL-FY2024-GrossProfit",
+          "FCCL-FY2024-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "GrossProfit": 25680405000.0,
+          "Revenue": 80026226000.0
+        },
+        "source_document": "AR2025",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2024",
+        "value": 2.1165322225613585,
+        "rounded": 2.12,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "FCCL-FY2024-TotalLiabilities",
+          "FCCL-FY2024-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "TotalLiabilities": 100264320000.0,
+          "TotalEquity": 47371979000.0
+        },
+        "source_document": "AR2025",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2024",
+        "value": 0.9597477311673012,
+        "rounded": 0.96,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "FCCL-FY2024-CurrentAssets",
+          "FCCL-FY2024-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "CurrentAssets": 25784071000.0,
+          "CurrentLiabilities": 26865467000.0
+        },
+        "source_document": "AR2025",
+        "available": true
+      }
+    }
+  },
+  "headline_fy2025": {
+    "RevenueGrowth": 11.16,
+    "GrossProfitMargin": 35.49,
+    "NetProfitMargin": 14.98,
+    "DebtToEquity": 2.5,
+    "CurrentRatio": 1.32
+  },
+  "benchmarks": {
+    "all_match": null,
+    "results": [],
+    "note": "No external benchmark exists for this company-year."
+  },
+  "current_period": "FY2025",
+  "prior_period": "FY2024",
+  "extended_metrics_by_period": {
+    "FY2024": {
+      "OperatingMargin": {
+        "metric": "OperatingMargin",
+        "period": "FY2024",
+        "value": 25.731482076888145,
+        "rounded": 25.73,
+        "unit": "percent",
+        "formula": "OperatingProfit / Revenue * 100",
+        "inputs": [
+          "FCCL-FY2024-OperatingProfit",
+          "FCCL-FY2024-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "OperatingProfit": 20591934000.0,
+          "Revenue": 80026226000.0
+        },
+        "available": true
+      },
+      "ReturnOnAssets": {
+        "metric": "ReturnOnAssets",
+        "period": "FY2024",
+        "value": 5.5698470198037136,
+        "rounded": 5.57,
+        "unit": "percent",
+        "formula": "NetIncome / TotalAssets * 100",
+        "inputs": [
+          "FCCL-FY2024-NetIncome",
+          "FCCL-FY2024-TotalAssets"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 8223116000.0,
+          "TotalAssets": 147636299000.0
+        },
+        "available": true
+      },
+      "ReturnOnEquity": {
+        "metric": "ReturnOnEquity",
+        "period": "FY2024",
+        "value": 17.358607711955624,
+        "rounded": 17.36,
+        "unit": "percent",
+        "formula": "NetIncome / TotalEquity * 100",
+        "inputs": [
+          "FCCL-FY2024-NetIncome",
+          "FCCL-FY2024-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 8223116000.0,
+          "TotalEquity": 47371979000.0
+        },
+        "available": true
+      }
+    },
+    "FY2025": {
+      "OperatingMargin": {
+        "metric": "OperatingMargin",
+        "period": "FY2025",
+        "value": 29.485053609676875,
+        "rounded": 29.49,
+        "unit": "percent",
+        "formula": "OperatingProfit / Revenue * 100",
+        "inputs": [
+          "FCCL-FY2025-OperatingProfit",
+          "FCCL-FY2025-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "OperatingProfit": 26228821000.0,
+          "Revenue": 88956328000.0
+        },
+        "available": true
+      },
+      "ReturnOnAssets": {
+        "metric": "ReturnOnAssets",
+        "period": "FY2025",
+        "value": 8.285110619191592,
+        "rounded": 8.29,
+        "unit": "percent",
+        "formula": "NetIncome / TotalAssets * 100",
+        "inputs": [
+          "FCCL-FY2025-NetIncome",
+          "FCCL-FY2025-TotalAssets"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 13326202000.0,
+          "TotalAssets": 160845191000.0
+        },
+        "available": true
+      },
+      "ReturnOnEquity": {
+        "metric": "ReturnOnEquity",
+        "period": "FY2025",
+        "value": 29.010691211583133,
+        "rounded": 29.01,
+        "unit": "percent",
+        "formula": "NetIncome / TotalEquity * 100",
+        "inputs": [
+          "FCCL-FY2025-NetIncome",
+          "FCCL-FY2025-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 13326202000.0,
+          "TotalEquity": 45935486000.0
+        },
+        "available": true
+      }
+    }
+  },
+  "metrics_unavailable": []
+}

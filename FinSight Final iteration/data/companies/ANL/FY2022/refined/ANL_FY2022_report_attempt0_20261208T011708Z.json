@@ -1,0 +1,420 @@
+{
+  "label": "FINSIGHT FINANCIAL ANALYSIS REPORT",
+  "disclaimer": "FinSight evidence-grounded analysis report. Not an official filing; not personalized investment advice.",
+  "generation_mode": "multi_agent_deterministic",
+  "mode_note": "Fallback deterministic Writer Agent used (no ANTHROPIC_API_KEY / anthropic package). This is NOT an LLM-generated report.",
+  "generated_at": "2026-12-08T01:17:08.021369+00:00",
+  "company": {
+    "entity": "ANL",
+    "name": "Azgard Nine Limited",
+    "exchange": "PSX",
+    "basis": "separate"
+  },
+  "periods": [
+    "FY2021",
+    "FY2022"
+  ],
+  "comparison": "FY2022 vs FY2021",
+  "currency": "PKR",
+  "period_kind": "annual",
+  "inputs": {
+    "cleaned": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\ANL\\FY2022\\ANL_FY2022_cleaned.json",
+    "metrics": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\ANL\\FY2022\\ANL_FY2022_metrics.json",
+    "reference": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\ANL\\FY2022\\ANL_FY2022_independent_reference.json"
+  },
+  "agents": {
+    "retriever_evidence_ids": 24,
+    "reasoning_insight_count": 4,
+    "consistency": {
+      "issue_count": 0,
+      "unsupported_count": 1,
+      "high_severity": 0
+    },
+    "writer_mode": "multi_agent_deterministic"
+  },
+  "agent_traces": {
+    "reasoning": {
+      "agent": "reasoning",
+      "insights": [
+        {
+          "category": "performance",
+          "text": "Revenue increased by 53.01% in FY2022 versus FY2021 (Python-computed growth; formula=(FY2022 Revenue - FY2021 Revenue) / abs(FY2021 Revenue) * 100).",
+          "evidence_ids": [
+            "ANL-FY2022-RevenueGrowth",
+            "ANL-FY2022-Revenue",
+            "ANL-FY2021-Revenue"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "profitability",
+          "text": "Gross profit margin moved from 14.45% in FY2021 to 13.79% in FY2022 (change -0.66 percentage points).",
+          "evidence_ids": [
+            "ANL-FY2022-GrossProfitMargin",
+            "ANL-FY2021-GrossProfitMargin"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "profitability",
+          "text": "Net profit margin moved from 34.25% in FY2021 to 3.13% in FY2022 (change -31.12 percentage points).",
+          "evidence_ids": [
+            "ANL-FY2022-NetProfitMargin",
+            "ANL-FY2021-NetProfitMargin"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "liquidity",
+          "text": "Current ratio was 3.06x in FY2022 versus 5.16x in FY2021.",
+          "evidence_ids": [
+            "ANL-FY2022-CurrentRatio",
+            "ANL-FY2021-CurrentRatio"
+          ],
+          "claim_type": "interpretation"
+        }
+      ],
+      "anomalies": [],
+      "risk_factors": [
+        {
+          "level": "moderate_disclosure",
+          "text": "No formula-level anomalies detected in the available annual evidence. This does not eliminate operational, currency, concentration, or market risks that are outside the current evidence store.",
+          "evidence_ids": []
+        }
+      ],
+      "investment_stance": {
+        "allowed": true,
+        "stance": "neutral_to_constructive_on_historicals_only",
+        "rationale": "Historical annuals show positive revenue growth and current ratio above 1.0x, but this is not a buy/sell recommendation. Outlook is descriptive of verified historicals only.",
+        "evidence_ids": [
+          "ANL-FY2022-RevenueGrowth",
+          "ANL-FY2022-CurrentRatio"
+        ]
+      },
+      "key_figures": {
+        "revenue_fy2025": {
+          "kind": "source_fact",
+          "entity": "ANL",
+          "metric": "Revenue",
+          "period": "FY2022",
+          "value": 33768785938.0,
+          "unit": "PKR",
+          "evidence_id": "ANL-FY2022-Revenue",
+          "source": "AR2022",
+          "pdf_page": 57,
+          "provenance": "reported",
+          "unit_scale_factor": 1.0
+        },
+        "revenue_fy2024": {
+          "kind": "source_fact",
+          "entity": "ANL",
+          "metric": "Revenue",
+          "period": "FY2021",
+          "value": 22070230674.0,
+          "unit": "PKR",
+          "evidence_id": "ANL-FY2021-Revenue",
+          "source": "AR2022",
+          "pdf_page": 57,
+          "provenance": "reported",
+          "unit_scale_factor": 1.0
+        },
+        "net_income_fy2025": {
+          "kind": "source_fact",
+          "entity": "ANL",
+          "metric": "NetIncome",
+          "period": "FY2022",
+          "value": 1058182308.0,
+          "unit": "PKR",
+          "evidence_id": "ANL-FY2022-NetIncome",
+          "source": "AR2022",
+          "pdf_page": 57,
+          "provenance": "reported",
+          "unit_scale_factor": 1.0
+        },
+        "net_income_fy2024": {
+          "kind": "source_fact",
+          "entity": "ANL",
+          "metric": "NetIncome",
+          "period": "FY2021",
+          "value": 7559400077.0,
+          "unit": "PKR",
+          "evidence_id": "ANL-FY2021-NetIncome",
+          "source": "AR2022",
+          "pdf_page": 57,
+          "provenance": "reported",
+          "unit_scale_factor": 1.0
+        },
+        "revenue_growth_fy2025": {
+          "kind": "computed_metric",
+          "metric": "RevenueGrowth",
+          "period": "FY2022",
+          "value": 53.00603984072342,
+          "rounded": 53.01,
+          "unit": "percent",
+          "formula": "(FY2022 Revenue - FY2021 Revenue) / abs(FY2021 Revenue) * 100",
+          "inputs": [
+            "ANL-FY2022-Revenue",
+            "ANL-FY2021-Revenue"
+          ],
+          "evidence_id": "ANL-FY2022-RevenueGrowth",
+          "source": "computed"
+        },
+        "gross_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "GrossProfitMargin",
+          "period": "FY2022",
+          "value": 13.794318873507851,
+          "rounded": 13.79,
+          "unit": "percent",
+          "formula": "GrossProfit / Revenue * 100",
+          "inputs": [
+            "ANL-FY2022-GrossProfit",
+            "ANL-FY2022-Revenue"
+          ],
+          "evidence_id": "ANL-FY2022-GrossProfitMargin",
+          "source": "computed"
+        },
+        "net_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "NetProfitMargin",
+          "period": "FY2022",
+          "value": 3.1336107550411754,
+          "rounded": 3.13,
+          "unit": "percent",
+          "formula": "NetIncome / Revenue * 100",
+          "inputs": [
+            "ANL-FY2022-NetIncome",
+            "ANL-FY2022-Revenue"
+          ],
+          "evidence_id": "ANL-FY2022-NetProfitMargin",
+          "source": "computed"
+        },
+        "debt_to_equity_fy2025": null,
+        "current_ratio_fy2025": {
+          "kind": "computed_metric",
+          "metric": "CurrentRatio",
+          "period": "FY2022",
+          "value": 3.055136148061767,
+          "rounded": 3.06,
+          "unit": "ratio",
+          "formula": "CurrentAssets / CurrentLiabilities",
+          "inputs": [
+            "ANL-FY2022-CurrentAssets",
+            "ANL-FY2022-CurrentLiabilities"
+          ],
+          "evidence_id": "ANL-FY2022-CurrentRatio",
+          "source": "computed"
+        }
+      }
+    },
+    "consistency": {
+      "agent": "consistency",
+      "passed": false,
+      "issues": [],
+      "unsupported_conclusions": [
+        {
+          "code": "missing_required_evidence",
+          "period": "FY2022",
+          "metric": "DebtToEquity",
+          "message": "Missing metric evidence for FY2022 DebtToEquity."
+        }
+      ],
+      "cross_source_differences": [],
+      "independence_limited": false,
+      "summary": {
+        "issue_count": 0,
+        "unsupported_count": 1,
+        "high_severity": 0
+      }
+    }
+  },
+  "report_text": "FINSIGHT FINANCIAL ANALYSIS REPORT\nGeneration mode: multi_agent_deterministic\nThis report is produced by FinSight's evidence-grounded pipeline. It is not an official company filing and is not personalized investment advice.\nCompany: Azgard Nine Limited (ANL)\nBasis: separate\nCurrency: PKR\nPeriods covered: FY2022 compared with FY2021\n\n1. Executive Summary\nIn FY2022, Azgard Nine Limited reported separate revenue of PKR 33.8 billion [ANL-FY2022-Revenue] with revenue growth of 53.01% versus FY2021 [ANL-FY2022-RevenueGrowth]. Net profit margin was 3.13% [ANL-FY2022-NetProfitMargin] and the current ratio was 3.06x [ANL-FY2022-CurrentRatio].\n\n2. Company and Reporting Period Overview\nAzgard Nine Limited (ANL) is analysed on a separate annual basis in PKR. This report uses FinSight cleaned statement facts and Python-computed ratios only. Quarterly figures are not mixed into the annual comparison.\n\n3. Financial Performance Analysis\nRevenue was PKR 33.8 billion in FY2022 [ANL-FY2022-Revenue] compared with PKR 22.1 billion in FY2021 [ANL-FY2021-Revenue]. Profit for the year was PKR 1.1 billion in FY2022 [ANL-FY2022-NetIncome] compared with PKR 7.6 billion in FY2021 [ANL-FY2021-NetIncome]. Gross profit margin was 13.79% [ANL-FY2022-GrossProfitMargin] and net profit margin was 3.13% [ANL-FY2022-NetProfitMargin] in FY2022.\n\n4. Revenue and Profitability Analysis\nRevenue increased by 53.01% in FY2022 versus FY2021 (Python-computed growth; formula=(FY2022 Revenue - FY2021 Revenue) / abs(FY2021 Revenue) * 100). [ANL-FY2022-RevenueGrowth ANL-FY2022-Revenue ANL-FY2021-Revenue] Gross profit margin moved from 14.45% in FY2021 to 13.79% in FY2022 (change -0.66 percentage points). [ANL-FY2022-GrossProfitMargin ANL-FY2021-GrossProfitMargin] Net profit margin moved from 34.25% in FY2021 to 3.13% in FY2022 (change -31.12 percentage points). [ANL-FY2022-NetProfitMargin ANL-FY2021-NetProfitMargin]\n\n5. Financial Ratio Analysis\nCurrent ratio was 3.06x in FY2022 [ANL-FY2022-CurrentRatio], compared with 5.16x in FY2021 [ANL-FY2021-CurrentRatio].\n\n6. Year-over-Year Comparisons\nGross profit margin was 13.79% in FY2022 [ANL-FY2022-GrossProfitMargin], compared with 14.45% in FY2021 [ANL-FY2021-GrossProfitMargin]. Net profit margin was 3.13% in FY2022 [ANL-FY2022-NetProfitMargin], compared with 34.25% in FY2021 [ANL-FY2021-NetProfitMargin]. Revenue increased by 53.01% in FY2022 versus FY2021 (Python-computed growth; formula=(FY2022 Revenue - FY2021 Revenue) / abs(FY2021 Revenue) * 100). Gross profit margin moved from 14.45% in FY2021 to 13.79% in FY2022 (change -0.66 percentage points). Net profit margin moved from 34.25% in FY2021 to 3.13% in FY2022 (change -31.12 percentage points). Current ratio was 3.06x in FY2022 versus 5.16x in FY2021.\n\n7. Liquidity and Solvency Analysis\nCurrent ratio was 3.06x in FY2022 versus 5.16x in FY2021.\n\n8. Risk Assessment\n[moderate_disclosure] No formula-level anomalies detected in the available annual evidence. This does not eliminate operational, currency, concentration, or market risks that are outside the current evidence store.\n\n9. Market and Industry Insights\nNo supporting news, market, or industry evidence is available in the current packet. This section is omitted from decision support.\n\n10. Investment Outlook and Recommendations\nStance: neutral_to_constructive_on_historicals_only. Historical annuals show positive revenue growth and current ratio above 1.0x, but this is not a buy/sell recommendation. Outlook is descriptive of verified historicals only. Evidence: ANL-FY2022-RevenueGrowth, ANL-FY2022-CurrentRatio.\n\n11. Limitations and Uncertainty\nAll numerical claims are restricted to FinSight cleaned facts and Python-computed metrics. LLM components (when enabled) may only narrate provided evidence. Figures not available from the source data and excluded from analysis (not treated as zero): FY2022 TotalLiabilities (missing); FY2021 TotalLiabilities (missing). Ratios not computed: FY2022 DebtToEquity. Unsupported/missing: Missing metric evidence for FY2022 DebtToEquity.\n\n12. References and Evidence Citations\nANL-FY2021-CostOfRevenue, ANL-FY2021-CurrentAssets, ANL-FY2021-CurrentLiabilities, ANL-FY2021-CurrentRatio, ANL-FY2021-DebtToEquity, ANL-FY2021-GrossProfit, ANL-FY2021-GrossProfitMargin, ANL-FY2021-NetIncome, ANL-FY2021-NetProfitMargin, ANL-FY2021-OperatingProfit, ANL-FY2021-Revenue, ANL-FY2021-TotalEquity, ANL-FY2022-CostOfRevenue, ANL-FY2022-CurrentAssets, ANL-FY2022-CurrentLiabilities, ANL-FY2022-CurrentRatio, ANL-FY2022-GrossProfit, ANL-FY2022-GrossProfitMargin, ANL-FY2022-NetIncome, ANL-FY2022-NetProfitMargin, ANL-FY2022-OperatingProfit, ANL-FY2022-Revenue, ANL-FY2022-RevenueGrowth, ANL-FY2022-TotalEquity\n",
+  "claims": [
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2022",
+      "value": 33768785938.0,
+      "display": "PKR 33.8 billion",
+      "unit": "PKR",
+      "evidence_id": "ANL-FY2022-Revenue",
+      "source": "AR2022",
+      "pdf_page": 57
+    },
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2021",
+      "value": 22070230674.0,
+      "display": "PKR 22.1 billion",
+      "unit": "PKR",
+      "evidence_id": "ANL-FY2021-Revenue",
+      "source": "AR2022",
+      "pdf_page": 57
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2022",
+      "value": 1058182308.0,
+      "display": "PKR 1.1 billion",
+      "unit": "PKR",
+      "evidence_id": "ANL-FY2022-NetIncome",
+      "source": "AR2022",
+      "pdf_page": 57
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2021",
+      "value": 7559400077.0,
+      "display": "PKR 7.6 billion",
+      "unit": "PKR",
+      "evidence_id": "ANL-FY2021-NetIncome",
+      "source": "AR2022",
+      "pdf_page": 57
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "RevenueGrowth",
+      "period": "FY2022",
+      "value": 53.01,
+      "raw_value": 53.00603984072342,
+      "display": "53.01%",
+      "unit": "percent",
+      "evidence_id": "ANL-FY2022-RevenueGrowth",
+      "input_evidence_ids": [
+        "ANL-FY2022-Revenue",
+        "ANL-FY2021-Revenue"
+      ],
+      "formula": "(FY2022 Revenue - FY2021 Revenue) / abs(FY2021 Revenue) * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2022",
+      "value": 13.79,
+      "raw_value": 13.794318873507851,
+      "display": "13.79%",
+      "unit": "percent",
+      "evidence_id": "ANL-FY2022-GrossProfitMargin",
+      "input_evidence_ids": [
+        "ANL-FY2022-GrossProfit",
+        "ANL-FY2022-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2021",
+      "value": 14.45,
+      "raw_value": 14.447501061945628,
+      "display": "14.45%",
+      "unit": "percent",
+      "evidence_id": "ANL-FY2021-GrossProfitMargin",
+      "input_evidence_ids": [
+        "ANL-FY2021-GrossProfit",
+        "ANL-FY2021-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2022",
+      "value": 3.13,
+      "raw_value": 3.1336107550411754,
+      "display": "3.13%",
+      "unit": "percent",
+      "evidence_id": "ANL-FY2022-NetProfitMargin",
+      "input_evidence_ids": [
+        "ANL-FY2022-NetIncome",
+        "ANL-FY2022-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2021",
+      "value": 34.25,
+      "raw_value": 34.251568045029124,
+      "display": "34.25%",
+      "unit": "percent",
+      "evidence_id": "ANL-FY2021-NetProfitMargin",
+      "input_evidence_ids": [
+        "ANL-FY2021-NetIncome",
+        "ANL-FY2021-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2022",
+      "value": 3.06,
+      "raw_value": 3.055136148061767,
+      "display": "3.06x",
+      "unit": "ratio",
+      "evidence_id": "ANL-FY2022-CurrentRatio",
+      "input_evidence_ids": [
+        "ANL-FY2022-CurrentAssets",
+        "ANL-FY2022-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2021",
+      "value": 5.16,
+      "raw_value": 5.158506068378111,
+      "display": "5.16x",
+      "unit": "ratio",
+      "evidence_id": "ANL-FY2021-CurrentRatio",
+      "input_evidence_ids": [
+        "ANL-FY2021-CurrentAssets",
+        "ANL-FY2021-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    }
+  ],
+  "evidence_ids": [
+    "ANL-FY2022-Revenue",
+    "ANL-FY2021-Revenue",
+    "ANL-FY2022-NetIncome",
+    "ANL-FY2021-NetIncome",
+    "ANL-FY2022-RevenueGrowth",
+    "ANL-FY2022-GrossProfitMargin",
+    "ANL-FY2022-GrossProfit",
+    "ANL-FY2021-GrossProfitMargin",
+    "ANL-FY2021-GrossProfit",
+    "ANL-FY2022-NetProfitMargin",
+    "ANL-FY2021-NetProfitMargin",
+    "ANL-FY2022-CurrentRatio",
+    "ANL-FY2022-CurrentAssets",
+    "ANL-FY2022-CurrentLiabilities",
+    "ANL-FY2021-CurrentRatio",
+    "ANL-FY2021-CurrentAssets",
+    "ANL-FY2021-CurrentLiabilities"
+  ],
+  "headline_metrics_fy2025": {
+    "RevenueGrowth": 53.01,
+    "GrossProfitMargin": 13.79,
+    "NetProfitMargin": 3.13,
+    "DebtToEquity": null,
+    "CurrentRatio": 3.06
+  },
+  "current_period": "FY2022",
+  "prior_period": "FY2021",
+  "verification_feedback_applied": false,
+  "llm_available": false
+}

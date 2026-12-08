@@ -73,7 +73,8 @@ class Milestone7NavigationTests(unittest.TestCase):
         self.assertIn("Experimental report", r_html)
         self.assertIn("Individual report", r_html)
         self.assertIn("AAPL, MSFT, GOOGL only", r_html)
-        self.assertIn("Systems Limited (SYS) only", r_html)
+        # Mid-2 is no longer SYS-only; the page now describes registry-driven coverage.
+        self.assertIn("Mid-2 eligibility registry", r_html)
         self.assertIn("pre-generated gold report retrieved from disk", r_html)
 
         fraud = self.client.get("/fraud")
@@ -140,19 +141,23 @@ class Milestone7NavigationTests(unittest.TestCase):
         self.assertEqual(s["generation_status"], "pre_generated_on_disk")
         self.assertFalse(s["live_generation"])
 
+        # Mid-2 now covers every eligible company-year in the eligibility registry; SYS FY2025
+        # stays the curated reference retrieved from disk. The old "SYS only" wording was
+        # outdated and is no longer rendered.
         page = self.client.get("/mid2")
         html = page.get_data(as_text=True)
-        self.assertIn("pre-generated and retrieved from disk", html)
-        self.assertIn("not a live report-generation operation", html)
-        self.assertIn("Systems Limited (SYS) only", html)
+        self.assertIn("curated reference report, retrieved from disk", html)
+        self.assertIn("eligibility registry", html)
+        self.assertNotIn("Systems Limited (SYS) only", html)
 
-        bad_co = self.client.get("/mid2?company=KOHC")
+        # NRL has no eligible report-year in the registry.
+        bad_co = self.client.get("/mid2?company=NRL")
         self.assertEqual(bad_co.status_code, 200)
-        self.assertIn("KOHC is not covered", bad_co.get_data(as_text=True))
+        self.assertIn("NRL is not covered", bad_co.get_data(as_text=True))
 
         bad_p = self.client.get("/mid2?company=SYS&period=FY2021")
         self.assertEqual(bad_p.status_code, 200)
-        self.assertIn("outside that window", bad_p.get_data(as_text=True))
+        self.assertIn("SYS FY2021 is not covered", bad_p.get_data(as_text=True))
 
     def test_dossier_module_availability_and_no_fake_zero_findings(self) -> None:
         kohc = self.client.get("/api/dossier/KOHC").get_json()["dossier"]
@@ -184,9 +189,13 @@ class Milestone7NavigationTests(unittest.TestCase):
         self.assertEqual(ctx["modules"]["causes"]["href"], "/causes/company/KOHC?period=FY2025")
         self.assertTrue(ctx["modules"]["ccai"]["supported"])
         self.assertEqual(ctx["modules"]["ccai"]["href"], "/ccai/companies/KOHC?period=FY2025")
-        # Mid-2 and Mid-1 must not pretend KOHC is supported
-        self.assertFalse(ctx["modules"]["mid2"]["supported"])
-        self.assertEqual(ctx["modules"]["mid2"]["href"], "/mid2")
+        # KOHC FY2025 is eligible in the Mid-2 registry; Mid-1 must not pretend to support it.
+        self.assertTrue(ctx["modules"]["mid2"]["supported"])
+        self.assertEqual(ctx["modules"]["mid2"]["href"], "/mid2?company=KOHC&period=FY2025")
+        nrl = self.client.get("/api/navigation/context?company=NRL&period=FY2025").get_json()
+        if nrl["company"]["ok"]:
+            self.assertFalse(nrl["modules"]["mid2"]["supported"])
+            self.assertEqual(nrl["modules"]["mid2"]["href"], "/mid2")
         self.assertFalse(ctx["modules"]["mid1"]["supported"])
         self.assertEqual(ctx["modules"]["mid1"]["href"], "/mid1")
 

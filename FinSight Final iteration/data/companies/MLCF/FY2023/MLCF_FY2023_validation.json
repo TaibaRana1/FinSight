@@ -1,0 +1,165 @@
+{
+  "entity": "MLCF",
+  "passed": true,
+  "error_count": 0,
+  "warning_count": 8,
+  "info_count": 3,
+  "errors": [],
+  "warnings": [
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2023.TotalLiabilities not available: not reported in Stage B for this basis/period",
+      "period": "FY2023",
+      "metric": "TotalLiabilities",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2023.TotalEquity not available: not reported in Stage B for this basis/period",
+      "period": "FY2023",
+      "metric": "TotalEquity",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2022.TotalLiabilities not available: not reported in Stage B for this basis/period",
+      "period": "FY2022",
+      "metric": "TotalLiabilities",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2022.TotalEquity not available: not reported in Stage B for this basis/period",
+      "period": "FY2022",
+      "metric": "TotalEquity",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2023.TotalLiabilities: missing value kept as null"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2023.TotalEquity: missing value kept as null"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2022.TotalLiabilities: missing value kept as null"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2022.TotalEquity: missing value kept as null"
+    }
+  ],
+  "infos": [
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2023: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2023"
+    },
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2022: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2022"
+    },
+    {
+      "level": "info",
+      "code": "restatement_note_preserved",
+      "message": "FY2022 restatement cross-check metadata preserved from source dataset",
+      "decision": "Use AR2023 comparative figures as the working prior-period dataset; AR2022 originals are the independent cross-check.",
+      "differences": []
+    }
+  ],
+  "restatement_metadata": {
+    "source": "AR2022",
+    "schema_note": "Legacy key names: 'ar2024_original' = AR2022 original filing, 'ar2025_restated' = AR2023 comparative column.",
+    "pl_pdf_page": 273,
+    "sofp_pdf_page": 272,
+    "matches": {
+      "Revenue": {
+        "ar2024_original": 48519622000.0,
+        "ar2025_restated": 48519622000.0,
+        "original_pdf_page": 273,
+        "original_pdf_path": "data/raw/psx/cement/MLCF/annual/FY2022.pdf",
+        "original_observation_id": "MLCF_FY2022_CONSOL_PL_revenue_CUR_2022",
+        "original_value_text": "48,519,622",
+        "status": "match"
+      },
+      "CostOfRevenue": {
+        "ar2024_original": 35280283000.0,
+        "ar2025_restated": 35280283000.0,
+        "original_pdf_page": 273,
+        "original_pdf_path": "data/raw/psx/cement/MLCF/annual/FY2022.pdf",
+        "original_observation_id": "MLCF_FY2022_CONSOL_PL_cost_of_sales_CUR_2022",
+        "original_value_text": "(35,280,283)",
+        "status": "match"
+      },
+      "GrossProfit": {
+        "ar2024_original": 13239339000.0,
+        "ar2025_restated": 13239339000.0,
+        "original_pdf_page": 273,
+        "original_pdf_path": "data/raw/psx/cement/MLCF/annual/FY2022.pdf",
+        "original_observation_id": "MLCF_FY2022_CONSOL_PL_gross_profit_CUR_2022",
+        "original_value_text": "13,239,339",
+        "status": "match"
+      },
+      "NetIncome": {
+        "ar2024_original": 4553125000.0,
+        "ar2025_restated": 4553125000.0,
+        "original_pdf_page": 273,
+        "original_pdf_path": "data/raw/psx/cement/MLCF/annual/FY2022.pdf",
+        "original_observation_id": "MLCF_FY2022_CONSOL_PL_profit_after_tax_CUR_2022",
+        "original_value_text": "4,553,125",
+        "status": "match"
+      },
+      "CurrentAssets": {
+        "ar2024_original": 20899258000.0,
+        "ar2025_restated": 20899258000.0,
+        "original_pdf_page": 272,
+        "original_pdf_path": "data/raw/psx/cement/MLCF/annual/FY2022.pdf",
+        "original_observation_id": "MLCF_FY2022_CONSOL_FP_current_assets_CUR_2022",
+        "original_value_text": "20,899,258",
+        "status": "match"
+      },
+      "CurrentLiabilities": {
+        "ar2024_original": 16687240000.0,
+        "ar2025_restated": 16687240000.0,
+        "original_pdf_page": 271,
+        "original_pdf_path": "data/raw/psx/cement/MLCF/annual/FY2022.pdf",
+        "original_observation_id": "MLCF_FY2022_CONSOL_FP_current_liabilities_CUR_2022",
+        "original_value_text": "16,687,240",
+        "status": "match"
+      }
+    },
+    "differences": {},
+    "decision": "Use AR2023 comparative figures as the working prior-period dataset; AR2022 originals are the independent cross-check."
+  },
+  "summary": {
+    "periods_checked": [
+      "FY2022",
+      "FY2023"
+    ],
+    "fields_checked": [
+      "Revenue",
+      "CostOfRevenue",
+      "GrossProfit",
+      "NetIncome",
+      "CurrentAssets",
+      "CurrentLiabilities",
+      "TotalLiabilities",
+      "TotalEquity"
+    ],
+    "currency": "PKR",
+    "basis": "consolidated"
+  }
+}

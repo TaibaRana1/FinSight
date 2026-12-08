@@ -6,6 +6,8 @@ import json
 import os
 from typing import Any
 
+from run_context import get_context
+
 
 def llm_available() -> bool:
     return bool(os.getenv("ANTHROPIC_API_KEY")) and importlib.util.find_spec("anthropic") is not None
@@ -41,6 +43,8 @@ def compose_structured_report(
     currency = packet.get("currency") or "PKR"
     basis = packet.get("basis") or "consolidated"
     keys = reasoning.get("key_figures") or {}
+    ctx = get_context()
+    cur, prior = ctx.cur, ctx.prev
 
     rev25 = keys.get("revenue_fy2025") or {}
     rev24 = keys.get("revenue_fy2024") or {}
@@ -61,16 +65,23 @@ def compose_structured_report(
         f"Company: {name} ({entity})\n"
         f"Basis: {basis}\n"
         f"Currency: {currency}\n"
-        "Periods covered: FY2025 compared with FY2024"
+        + (f"Periods covered: {cur} compared with {prior}" if prior
+           else f"Period covered: {cur} only (no comparative period available)")
     )
 
     # 1. Executive Summary
     exec_bits = []
     if rev25.get("value") is not None and growth.get("rounded") is not None:
         exec_bits.append(
-            f"In FY2025, {name} reported consolidated revenue of "
+            f"In {cur}, {name} reported {basis} revenue of "
             f"{_fmt_pkr_billions(float(rev25['value']))} [{_eid(rev25)}] with revenue growth of "
-            f"{_fmt_pct(float(growth['rounded']))} versus FY2024 [{_eid(growth)}]."
+            f"{_fmt_pct(float(growth['rounded']))} versus {prior} [{_eid(growth)}]."
+        )
+    elif rev25.get("value") is not None:
+        exec_bits.append(
+            f"In {cur}, {name} reported {basis} revenue of "
+            f"{_fmt_pkr_billions(float(rev25['value']))} [{_eid(rev25)}]. Revenue growth is not "
+            "reported because a comparable prior-period revenue figure is unavailable."
         )
     if npm.get("rounded") is not None and cr.get("rounded") is not None:
         exec_bits.append(
@@ -91,19 +102,29 @@ def compose_structured_report(
     perf = []
     if rev25.get("value") is not None and rev24.get("value") is not None:
         perf.append(
-            f"Revenue was {_fmt_pkr_billions(float(rev25['value']))} in FY2025 [{_eid(rev25)}] "
-            f"compared with {_fmt_pkr_billions(float(rev24['value']))} in FY2024 [{_eid(rev24)}]."
+            f"Revenue was {_fmt_pkr_billions(float(rev25['value']))} in {cur} [{_eid(rev25)}] "
+            f"compared with {_fmt_pkr_billions(float(rev24['value']))} in {prior} [{_eid(rev24)}]."
         )
     if ni25.get("value") is not None and ni24.get("value") is not None:
         perf.append(
-            f"Profit for the year was {_fmt_pkr_billions(float(ni25['value']))} in FY2025 "
-            f"[{_eid(ni25)}] compared with {_fmt_pkr_billions(float(ni24['value']))} in FY2024 "
+            f"Profit for the year was {_fmt_pkr_billions(float(ni25['value']))} in {cur} "
+            f"[{_eid(ni25)}] compared with {_fmt_pkr_billions(float(ni24['value']))} in {prior} "
             f"[{_eid(ni24)}]."
+        )
+    elif ni25.get("value") is not None:
+        perf.append(
+            f"Profit for the year was {_fmt_pkr_billions(float(ni25['value']))} in {cur} "
+            f"[{_eid(ni25)}]."
         )
     if gpm.get("rounded") is not None and npm.get("rounded") is not None:
         perf.append(
             f"Gross profit margin was {_fmt_pct(float(gpm['rounded']))} [{_eid(gpm)}] and "
-            f"net profit margin was {_fmt_pct(float(npm['rounded']))} [{_eid(npm)}] in FY2025."
+            f"net profit margin was {_fmt_pct(float(npm['rounded']))} [{_eid(npm)}] in {cur}."
+        )
+    elif npm.get("rounded") is not None:
+        perf.append(
+            f"Net profit margin was {_fmt_pct(float(npm['rounded']))} [{_eid(npm)}] in {cur}; "
+            "gross profit margin is unavailable for this period."
         )
     sections.append("3. Financial Performance Analysis\n" + " ".join(perf))
     sections.append(
@@ -118,50 +139,60 @@ def compose_structured_report(
 
     # 5–7 Ratios / YoY / liquidity — keep explicit Mid-2 cited comparatives for claim extraction
     computed = { (c.get("period"), c.get("metric")): c for c in packet.get("computed_metrics") or [] }
-    gpm24 = computed.get(("FY2024", "GrossProfitMargin")) or {}
-    npm24 = computed.get(("FY2024", "NetProfitMargin")) or {}
-    de24 = computed.get(("FY2024", "DebtToEquity")) or {}
-    cr24 = computed.get(("FY2024", "CurrentRatio")) or {}
+    gpm24 = computed.get((prior, "GrossProfitMargin")) or {}
+    npm24 = computed.get((prior, "NetProfitMargin")) or {}
+    de24 = computed.get((prior, "DebtToEquity")) or {}
+    cr24 = computed.get((prior, "CurrentRatio")) or {}
 
     ratio_lines = []
     if de.get("rounded") is not None and de24.get("rounded") is not None:
         ratio_lines.append(
             f"Debt-to-equity (total liabilities / total equity) was "
-            f"{_fmt_ratio(float(de['rounded']))} in FY2025 [{_eid(de)}], compared with "
-            f"{_fmt_ratio(float(de24['rounded']))} in FY2024 [{_eid(de24)}]."
+            f"{_fmt_ratio(float(de['rounded']))} in {cur} [{_eid(de)}], compared with "
+            f"{_fmt_ratio(float(de24['rounded']))} in {prior} [{_eid(de24)}]."
         )
     elif de.get("rounded") is not None:
         ratio_lines.append(
             f"Debt-to-equity (total liabilities / total equity) was "
-            f"{_fmt_ratio(float(de['rounded']))} in FY2025 [{_eid(de)}]."
+            f"{_fmt_ratio(float(de['rounded']))} in {cur} [{_eid(de)}]."
         )
     if cr.get("rounded") is not None and cr24.get("rounded") is not None:
         ratio_lines.append(
-            f"Current ratio was {_fmt_ratio(float(cr['rounded']))} in FY2025 [{_eid(cr)}], "
-            f"compared with {_fmt_ratio(float(cr24['rounded']))} in FY2024 [{_eid(cr24)}]."
+            f"Current ratio was {_fmt_ratio(float(cr['rounded']))} in {cur} [{_eid(cr)}], "
+            f"compared with {_fmt_ratio(float(cr24['rounded']))} in {prior} [{_eid(cr24)}]."
         )
     elif cr.get("rounded") is not None:
         ratio_lines.append(
-            f"Current ratio was {_fmt_ratio(float(cr['rounded']))} in FY2025 [{_eid(cr)}]."
+            f"Current ratio was {_fmt_ratio(float(cr['rounded']))} in {cur} [{_eid(cr)}]."
+        )
+    if not ratio_lines:
+        ratio_lines.append(
+            "Leverage and liquidity ratios are unavailable for this period because their "
+            "statement inputs are missing in the source data (see Limitations)."
         )
     sections.append("5. Financial Ratio Analysis\n" + " ".join(ratio_lines))
 
     yoy = []
     if gpm.get("rounded") is not None and gpm24.get("rounded") is not None:
         yoy.append(
-            f"Gross profit margin was {_fmt_pct(float(gpm['rounded']))} in FY2025 [{_eid(gpm)}], "
-            f"compared with {_fmt_pct(float(gpm24['rounded']))} in FY2024 [{_eid(gpm24)}]."
+            f"Gross profit margin was {_fmt_pct(float(gpm['rounded']))} in {cur} [{_eid(gpm)}], "
+            f"compared with {_fmt_pct(float(gpm24['rounded']))} in {prior} [{_eid(gpm24)}]."
         )
     if npm.get("rounded") is not None and npm24.get("rounded") is not None:
         yoy.append(
-            f"Net profit margin was {_fmt_pct(float(npm['rounded']))} in FY2025 [{_eid(npm)}], "
-            f"compared with {_fmt_pct(float(npm24['rounded']))} in FY2024 [{_eid(npm24)}]."
+            f"Net profit margin was {_fmt_pct(float(npm['rounded']))} in {cur} [{_eid(npm)}], "
+            f"compared with {_fmt_pct(float(npm24['rounded']))} in {prior} [{_eid(npm24)}]."
         )
     yoy.extend(
         i["text"]
         for i in (reasoning.get("insights") or [])
         if i.get("category") in {"performance", "profitability", "solvency", "liquidity"}
     )
+    if not prior:
+        yoy.append(
+            f"No comparative period is available for {cur}, so year-over-year comparisons "
+            "and temporal verification are not performed."
+        )
     sections.append("6. Year-over-Year Comparisons\n" + " ".join(yoy))
     sections.append(
         "7. Liquidity and Solvency Analysis\n"
@@ -226,7 +257,30 @@ def compose_structured_report(
     ]
     if consistency.get("independence_limited"):
         lim.append(
-            "Independent reference coverage is partial (FY2025 still tied to the same annual filing family)."
+            f"Independent reference coverage is partial ({cur} still tied to the same annual filing family)."
+        )
+    derived = packet.get("derived_fields") or []
+    if derived:
+        lim.append(
+            "Derived figures (not printed in the filing, computed from printed lines): "
+            + "; ".join(f"{d.get('period')} {d.get('metric')} = TotalAssets - TotalEquity"
+                        for d in derived)
+            + "."
+        )
+    gaps = packet.get("data_gaps") or []
+    if gaps:
+        lim.append(
+            "Figures not available from the source data and excluded from analysis "
+            "(not treated as zero): "
+            + "; ".join(f"{g.get('period')} {g.get('metric')} ({g.get('provenance')})" for g in gaps)
+            + "."
+        )
+    unavailable = packet.get("metrics_unavailable") or []
+    if unavailable:
+        lim.append(
+            "Ratios not computed: "
+            + "; ".join(f"{u.get('period')} {u.get('metric')}" for u in unavailable)
+            + "."
         )
     for issue in (consistency.get("issues") or [])[:5]:
         lim.append(f"Consistency note: {issue.get('message')}")
@@ -269,6 +323,10 @@ Rules:
   12. References and Evidence Citations
 - Distinguish facts, computed metrics, and interpretations.
 - Currency is PKR unless stated otherwise.
+- Use only the periods present in the packet; if there is no prior period, say so and do not
+  write year-over-year comparisons.
+- State every item in data_gaps and metrics_unavailable as unavailable; never treat it as zero.
+- Label every item in derived_fields as derived.
 - Begin with a one-line label that this is a FinSight generated analysis report.
 """
 
@@ -289,6 +347,11 @@ def compose_llm_report(
             "facts": packet.get("facts"),
             "computed_metrics": packet.get("computed_metrics"),
             "headline_fy2025": packet.get("headline_fy2025"),
+            "current_period": get_context().cur,
+            "prior_period": get_context().prev,
+            "data_gaps": packet.get("data_gaps"),
+            "derived_fields": packet.get("derived_fields"),
+            "metrics_unavailable": packet.get("metrics_unavailable"),
             "news": packet.get("news"),
             "market": packet.get("market"),
             "industry": packet.get("industry"),

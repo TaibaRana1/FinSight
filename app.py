@@ -10,7 +10,7 @@ Then open: http://127.0.0.1:5000/
   /research → Research Reports hub
   /dossier  → Financial Intelligence Dossier
   /mid1     → Experimental Report Generation
-  /mid2     → SYS Reference Report and Verification
+  /mid2     → Company Report Generation and Verification (SYS reference + Stage B companies)
   /fraud    → Fraud Investigation
   /ccai     → Cross-Company Anomaly Intelligence
   /causes   → Anomaly Cause Identification
@@ -20,6 +20,7 @@ Optional Report Generation LLM / SEC ingest use environment variables.
 
 import json
 import os
+import subprocess
 import sys
 
 try:
@@ -32,7 +33,7 @@ except ImportError:
     pass
 
 import requests
-from flask import Flask, jsonify, request, render_template
+from flask import Flask, Response, jsonify, request, render_template
 
 from finsight_mid1part.src import demo_tools, finqa, ingest, llm
 from finsight_mid1part.src.pipeline import build_store
@@ -40,6 +41,7 @@ from finsight_mid1part.src.verify import decision_verdict, verify_report
 from finsight_mid1part.src.writer import generate_report as generate_mid1_report
 import mid2_actions
 import mid2_web
+import report_jobs
 
 # CCAI Phase 3 read-only APIs (scripts/ccai) — separate intelligence lane.
 _SCRIPTS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripts")
@@ -135,15 +137,59 @@ def mid1():
     )
 
 
+def _mid2_page_context(company: str | None, period: str | None) -> dict:
+    """/mid2 coverage context, driven by the eligibility registry for Stage B companies.
+
+    No company, or SYS FY2025, keeps the shared reporting_nav behaviour unchanged.
+    """
+    ticker = (company or "").strip().upper()
+    period_in = (period or "").strip().upper()
+    if not ticker or (ticker == "SYS" and period_in in {"", "FY2025"}):
+        context = dict(mid2_coverage(company, period))
+        context["requested_company"] = "SYS" if ticker == "SYS" else ""
+        context["requested_period"] = context.get("period") or ""
+        return context
+    try:
+        ticker, period_u = mid2_web.normalise_request(ticker, period_in or None)
+    except mid2_web.BundleRequestError:
+        period_u = ""
+    if not period_u:
+        listed = next(
+            (c for c in mid2_web.eligible_companies()["companies"] if c["ticker"] == ticker), None
+        )
+        if listed:
+            period_u = listed["years"][0]["period"]
+    entry = mid2_web.registry_entry(ticker, period_u) if period_u else None
+    supported = bool(entry and entry.get("eligible"))
+    if entry is None:
+        message = f"{ticker} {period_u}".strip() + " is not covered by the eligibility registry."
+    elif not supported:
+        message = (f"{ticker} {period_u} is unsupported (Tier {entry.get('tier')}): "
+                   + "; ".join(entry.get("reasons") or []))
+    else:
+        message = None
+    return {
+        "module": "mid2",
+        "supported": supported,
+        "company_id": ticker,
+        "period": period_u or None,
+        "requested_company": ticker,
+        "requested_period": period_u,
+        "tier": (entry or {}).get("tier"),
+        "message": message,
+        "generation_status": "on_demand" if supported else "unsupported",
+    }
+
+
 @app.route("/mid2")
 def mid2():
-    """SYS evidence-grounded reference report."""
+    """Company report generation and verification (SYS reference + eligible companies)."""
     requested_company = request.args.get("company") or request.args.get("ticker")
     requested_period = request.args.get("period")
     return render_template(
         "mid2.html",
         enterprise_origin=_enterprise_origin(),
-        mid2_context=mid2_coverage(requested_company, requested_period),
+        mid2_context=_mid2_page_context(requested_company, requested_period),
     )
 
 
@@ -383,30 +429,122 @@ def api_mid1_demo_error(ticker):
     return jsonify({"report_text": edited})
 
 
+def _mid2_request_args() -> tuple[str | None, str | None]:
+    return (request.args.get("company") or request.args.get("ticker"),
+            request.args.get("period"))
+
+
+def _request_error_status(error: Exception) -> int:
+    """400 for a malformed request, 422 for a well-formed but unsupported company-year."""
+    text = str(error)
+    return 400 if text.startswith("Invalid") or "is required" in text else 422
+
+
 @app.route("/api/mid2/status")
 def api_mid2_status():
+    company, period = _mid2_request_args()
+    try:
+        ticker, period_u = mid2_web.normalise_request(company, period)
+    except mid2_web.BundleRequestError as error:
+        return jsonify({"error": str(error)}), 400
+    entry = mid2_web.registry_entry(ticker, period_u)
+    legacy = mid2_web.is_legacy(ticker, period_u)
     return jsonify({
-        "available": mid2_web.available(),
-        "missing": mid2_web.missing_files(),
-        "report_type": "reference_report",
-        "company_id": "SYS",
-        "supported_periods": ["FY2024", "FY2025"],
-        "generation_status": "pre_generated_on_disk",
-        "live_generation": False,
+        "company_id": ticker,
+        "period": period_u,
+        "available": mid2_web.available(ticker, period_u),
+        "missing": mid2_web.missing_files(ticker, period_u),
+        "report_type": "reference_report" if legacy else "company_report",
+        "eligible": bool(entry and entry.get("eligible")),
+        "tier": (entry or {}).get("tier"),
+        # Periods covered by this one report (current + comparative column), kept distinct
+        # from the company's eligible report-years.
+        "supported_periods": sorted((entry or {}).get("periods_in_report") or []),
+        "eligible_report_years": [
+            y["period"] for c in mid2_web.eligible_companies()["companies"]
+            if c["ticker"] == ticker for y in reversed(c["years"])
+        ],
+        "completeness": (entry or {}).get("completeness"),
+        "history": (entry or {}).get("history"),
+        "temporal_verification": (entry or {}).get("temporal_verification"),
+        "generation_status": "pre_generated_on_disk" if legacy else "on_demand",
+        "live_generation": not legacy,
     })
 
 
 @app.route("/api/mid2/bundle")
 def api_mid2_bundle():
-    if not mid2_web.available():
-        return jsonify({
-            "error": "Mid-2 outputs missing: " + ", ".join(mid2_web.missing_files()),
-            "missing": mid2_web.missing_files(),
-        }), 404
+    company, period = _mid2_request_args()
     try:
-        return jsonify(mid2_web.load_bundle())
-    except (OSError, json.JSONDecodeError, FileNotFoundError) as error:
+        return jsonify(mid2_web.load_bundle(company, period))
+    except mid2_web.BundleRequestError as error:
+        return jsonify({"error": str(error)}), _request_error_status(error)
+    except mid2_web.BundleNotGenerated as error:
+        ticker, period_u = mid2_web.normalise_request(company, period)
+        return jsonify({
+            "error": str(error),
+            "not_generated": True,
+            "company": ticker,
+            "period": period_u,
+            "missing": mid2_web.missing_files(ticker, period_u),
+        }), 404
+    except mid2_web.BundleMismatch as error:
+        return jsonify({"error": f"Bundle integrity check failed: {error}"}), 409
+    except (OSError, json.JSONDecodeError) as error:
         return jsonify({"error": str(error)}), 500
+
+
+@app.route("/api/companies/eligible")
+def api_companies_eligible():
+    """Company / year dropdown data from the Stage B eligibility registry."""
+    return jsonify(mid2_web.eligible_companies())
+
+
+@app.route("/api/reports/generate", methods=["POST"])
+def api_reports_generate():
+    """Run the Mid-2 pipeline for one eligible company-year, then return its bundle."""
+    body = request.get_json(silent=True)
+    if not isinstance(body, dict):
+        return jsonify({"error": "A JSON body with company and period is required."}), 400
+    company, period = body.get("company"), body.get("period")
+    if not isinstance(company, str) or not isinstance(period, str):
+        return jsonify({"error": "company and period must be strings."}), 400
+    try:
+        job = report_jobs.generate(company, period)
+        bundle = mid2_web.load_bundle(company, period)
+    except mid2_web.BundleRequestError as error:
+        return jsonify({"error": str(error)}), _request_error_status(error)
+    except report_jobs.GenerationBusy as error:
+        return jsonify({"error": str(error)}), 409
+    except report_jobs.GenerationFailed as error:
+        return jsonify({
+            "error": str(error), "exit_code": error.exit_code, "output_tail": error.output_tail,
+        }), 500
+    except subprocess.TimeoutExpired:
+        return jsonify({"error": f"Report generation timed out for {company} {period}."}), 504
+    except mid2_web.BundleMismatch as error:
+        return jsonify({"error": f"Bundle integrity check failed: {error}"}), 409
+    return jsonify({"job": job, "bundle": bundle})
+
+
+@app.route("/api/evidence/pdf")
+def api_evidence_pdf():
+    """Serve an evidence PDF cited by the registry (allow-listed, read-only, inline)."""
+    relpath, data = mid2_web.read_evidence_pdf(request.args.get("path") or "")
+    if relpath is None:
+        return jsonify({"error": "Invalid evidence path."}), 400
+    if relpath not in mid2_web.pdf_allowlist():
+        return jsonify({"error": "This PDF is not cited as evidence."}), 403
+    if data is None:
+        return jsonify({
+            "error": "Evidence PDF is not available on this machine "
+                     "(neither data/raw nor data.zip holds it).",
+        }), 404
+    filename = relpath.rsplit("/", 1)[-1]
+    return Response(data, mimetype="application/pdf", headers={
+        "Content-Disposition": f'inline; filename="{filename}"',
+        "X-Content-Type-Options": "nosniff",
+    })
 
 
 @app.route("/api/mid2/samples")
@@ -466,11 +604,15 @@ def api_mid2_demo_error():
     if not isinstance(body, dict):
         return jsonify({"error": "A JSON request body is required."}), 400
     action = body.get("action")
+    company = body.get("company") if isinstance(body.get("company"), str) else None
+    period = body.get("period") if isinstance(body.get("period"), str) else None
     try:
-        return jsonify(mid2_actions.run_demo_error(action if isinstance(action, str) else ""))
-    except ValueError as error:
+        return jsonify(mid2_actions.run_demo_error(
+            action if isinstance(action, str) else "", company, period
+        ))
+    except ValueError as error:  # includes BundleRequestError
         return jsonify({"error": str(error)}), 422
-    except FileNotFoundError as error:
+    except FileNotFoundError as error:  # includes BundleNotGenerated
         return jsonify({"error": str(error)}), 404
     except Exception as error:  # noqa: BLE001
         return jsonify({"error": str(error)}), 500

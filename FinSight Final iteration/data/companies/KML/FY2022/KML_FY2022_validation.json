@@ -1,0 +1,121 @@
+{
+  "entity": "KML",
+  "passed": true,
+  "error_count": 0,
+  "warning_count": 0,
+  "info_count": 3,
+  "errors": [],
+  "warnings": [],
+  "infos": [
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2022: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2022"
+    },
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2021: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2021"
+    },
+    {
+      "level": "info",
+      "code": "restatement_note_preserved",
+      "message": "FY2021 restatement cross-check metadata preserved from source dataset",
+      "decision": "Use AR2022 comparative figures as the working prior-period dataset; AR2021 originals are the independent cross-check.",
+      "differences": []
+    }
+  ],
+  "restatement_metadata": {
+    "source": "AR2021",
+    "schema_note": "Legacy key names: 'ar2024_original' = AR2021 original filing, 'ar2025_restated' = AR2022 comparative column.",
+    "pl_pdf_page": 67,
+    "sofp_pdf_page": 66,
+    "matches": {
+      "Revenue": {
+        "ar2024_original": 13241029839.0,
+        "ar2025_restated": 13241029839.0,
+        "original_pdf_page": 67,
+        "original_pdf_path": "data/raw/psx/textile/KML/annual/FY2021.pdf",
+        "original_observation_id": "KML_FY2021_SEPARATE_PL_revenue_CUR_2021",
+        "original_value_text": "13,241,029,839",
+        "status": "match"
+      },
+      "GrossProfit": {
+        "ar2024_original": 1719833805.0,
+        "ar2025_restated": 1719833805.0,
+        "original_pdf_page": 67,
+        "original_pdf_path": "data/raw/psx/textile/KML/annual/FY2021.pdf",
+        "original_observation_id": "KML_FY2021_SEPARATE_PL_gross_profit_CUR_2021",
+        "original_value_text": "1,719,833,805",
+        "status": "match"
+      },
+      "NetIncome": {
+        "ar2024_original": 267783027.0,
+        "ar2025_restated": 267783027.0,
+        "original_pdf_page": 67,
+        "original_pdf_path": "data/raw/psx/textile/KML/annual/FY2021.pdf",
+        "original_observation_id": "KML_FY2021_SEPARATE_PL_profit_after_tax_CUR_2021",
+        "original_value_text": "267,783,027",
+        "status": "match"
+      },
+      "CurrentAssets": {
+        "ar2024_original": 6439637836.0,
+        "ar2025_restated": 6439637836.0,
+        "original_pdf_page": 66,
+        "original_pdf_path": "data/raw/psx/textile/KML/annual/FY2021.pdf",
+        "original_observation_id": "KML_FY2021_SEPARATE_FP_current_assets_CUR_2021",
+        "original_value_text": "6,439,637,836",
+        "status": "match"
+      },
+      "CurrentLiabilities": {
+        "ar2024_original": 7148805921.0,
+        "ar2025_restated": 7148805921.0,
+        "original_pdf_page": 65,
+        "original_pdf_path": "data/raw/psx/textile/KML/annual/FY2021.pdf",
+        "original_observation_id": "KML_FY2021_SEPARATE_FP_current_liabilities_CUR_2021",
+        "original_value_text": "7,148,805,921",
+        "status": "match"
+      },
+      "TotalLiabilities": {
+        "ar2024_original": 8471796748.0,
+        "ar2025_restated": 8471796748.0,
+        "original_pdf_page": 65,
+        "original_pdf_path": "data/raw/psx/textile/KML/annual/FY2021.pdf",
+        "original_observation_id": "KML_FY2021_SEPARATE_FP_total_liabilities_CUR_2021",
+        "original_value_text": "8,471,796,748",
+        "status": "match"
+      },
+      "TotalEquity": {
+        "ar2024_original": 5101548843.0,
+        "ar2025_restated": 5101548843.0,
+        "original_pdf_page": 65,
+        "original_pdf_path": "data/raw/psx/textile/KML/annual/FY2021.pdf",
+        "original_observation_id": "KML_FY2021_SEPARATE_FP_equity_CUR_2021",
+        "original_value_text": "5,101,548,843",
+        "status": "match"
+      }
+    },
+    "differences": {},
+    "decision": "Use AR2022 comparative figures as the working prior-period dataset; AR2021 originals are the independent cross-check."
+  },
+  "summary": {
+    "periods_checked": [
+      "FY2021",
+      "FY2022"
+    ],
+    "fields_checked": [
+      "Revenue",
+      "CostOfRevenue",
+      "GrossProfit",
+      "NetIncome",
+      "CurrentAssets",
+      "CurrentLiabilities",
+      "TotalLiabilities",
+      "TotalEquity"
+    ],
+    "currency": "PKR",
+    "basis": "separate"
+  }
+}

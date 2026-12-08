@@ -1,0 +1,167 @@
+{
+  "ticker": "KOHC",
+  "period": "FY2024",
+  "prior_period": "FY2023",
+  "report_type": "company_report",
+  "basis": "separate",
+  "tier": 3,
+  "generated_at": "2026-12-08T06:19:58.995125+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "KOHC_FY2024_SEPARATE_FP_current_assets_CMP_2023",
+    "KOHC_FY2024_SEPARATE_FP_current_assets_CUR_2024",
+    "KOHC_FY2024_SEPARATE_FP_current_liabilities_CMP_2023",
+    "KOHC_FY2024_SEPARATE_FP_current_liabilities_CUR_2024",
+    "KOHC_FY2024_SEPARATE_FP_equity_CUR_2024",
+    "KOHC_FY2024_SEPARATE_FP_total_assets_CMP_2023",
+    "KOHC_FY2024_SEPARATE_FP_total_assets_CUR_2024",
+    "KOHC_FY2024_SEPARATE_PL_cost_of_sales_CMP_2023",
+    "KOHC_FY2024_SEPARATE_PL_cost_of_sales_CUR_2024",
+    "KOHC_FY2024_SEPARATE_PL_gross_profit_CMP_2023",
+    "KOHC_FY2024_SEPARATE_PL_gross_profit_CUR_2024",
+    "KOHC_FY2024_SEPARATE_PL_operating_profit_CMP_2023",
+    "KOHC_FY2024_SEPARATE_PL_operating_profit_CUR_2024",
+    "KOHC_FY2024_SEPARATE_PL_profit_after_tax_CMP_2023",
+    "KOHC_FY2024_SEPARATE_PL_profit_after_tax_CUR_2024",
+    "KOHC_FY2024_SEPARATE_PL_revenue_CMP_2023",
+    "KOHC_FY2024_SEPARATE_PL_revenue_CUR_2024"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [
+    "FY2024 TotalLiabilities derived as TotalAssets - TotalEquity"
+  ],
+  "registry_entry": {
+    "ticker": "KOHC",
+    "name": "Kohat Cement Company Limited",
+    "sector": "cement",
+    "period": "FY2024",
+    "prior_period": "FY2023",
+    "basis": "separate",
+    "fiscal_year_end": "2024-06-30",
+    "tier": 3,
+    "eligible": true,
+    "completeness": "partial",
+    "periods_in_report": [
+      "FY2024",
+      "FY2023"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2024 annual report, comparative column",
+      "independent_prior_filing": true
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": true,
+    "source_flags": [],
+    "reasons": [
+      "missing or inconsistent required fields: FY2023 TotalLiabilities, FY2023 TotalEquity"
+    ],
+    "field_status": {
+      "FY2024": {
+        "reported": 7,
+        "derived": 1,
+        "missing": 0,
+        "inconsistent": 0
+      },
+      "FY2023": {
+        "reported": 6,
+        "derived": 0,
+        "missing": 2,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [
+      "FY2024 TotalLiabilities"
+    ],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 14,
+        "moderate": 9
+      },
+      "pdfs": {
+        "data/raw/psx/cement/KOHC/annual/FY2024.pdf": "archive",
+        "data/raw/psx/cement/KOHC/annual/FY2023.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 23,
+      "text_matched": 23,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": [
+      "FY2024 TotalLiabilities derived as TotalAssets - TotalEquity"
+    ]
+  },
+  "verification_summary": {
+    "total_claims": 16,
+    "supported": 16,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 15,
+    "independent_pdf_contradicted": 0,
+    "limited_independence_supported": 1,
+    "unverifiable_claims": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/KOHC/FY2024/KOHC_FY2024_annual.json",
+      "sha256": "d6741d213fafc1bd871dd418d74abff5db6ad80d06e0559d1bf1fe6df92c3f96"
+    },
+    "clean_path": {
+      "path": "data/companies/KOHC/FY2024/KOHC_FY2024_cleaned.json",
+      "sha256": "507b65e427db20150ce391219a80feb440142a93e564ec89e62f842fd91843f7"
+    },
+    "validation_path": {
+      "path": "data/companies/KOHC/FY2024/KOHC_FY2024_validation.json",
+      "sha256": "c078f1ac78803e00a7f829424670a0a240aa8a3b70408e7d8ed4e0070e0f143b"
+    },
+    "metrics_path": {
+      "path": "data/companies/KOHC/FY2024/KOHC_FY2024_metrics.json",
+      "sha256": "aed5b0d63b071d3dec86920d8a6c6fe858ee97a1b44dfa2fe172edb342b2d68e"
+    },
+    "reference_path": {
+      "path": "data/companies/KOHC/FY2024/KOHC_FY2024_independent_reference.json",
+      "sha256": "cff0be61eda1cecbf2792c4b180a67ef1c527c8aaf90ec5d1869f23e110297ee"
+    },
+    "report_txt_path": {
+      "path": "data/companies/KOHC/FY2024/KOHC_FY2024_report.txt",
+      "sha256": "afe716c698ddf11a743cb6519129f459e4b72c6058d86f2e654c7683e2d28a7c"
+    },
+    "report_json_path": {
+      "path": "data/companies/KOHC/FY2024/KOHC_FY2024_report.json",
+      "sha256": "fdb5dcabac7f2ccafb455899466d2ec593c85ae62174f52226f36303d418d507"
+    },
+    "claims_path": {
+      "path": "data/companies/KOHC/FY2024/KOHC_FY2024_claims.json",
+      "sha256": "69315f85c5f115786b06dfc0e6e2f866841cd25593d800449e1aabf62100a531"
+    },
+    "verification_path": {
+      "path": "data/companies/KOHC/FY2024/KOHC_FY2024_verification.json",
+      "sha256": "bfb1c69100dadbc0c6e1db258d6d7c00442517d54b7a33c50321d677fbe9a21e"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/KOHC/FY2024/KOHC_FY2024_independent_verification.json",
+      "sha256": "a57b5dbed95541d01164c2d530c3261a9bfb95b021ad2a005285a0a236b46e6a"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/KOHC/FY2024/KOHC_FY2024_pdf_verification.json",
+      "sha256": "94d3b506e45db00b5e18ad3386641bffc2937dba1330c08734d16236865dbe75"
+    },
+    "refinement_path": {
+      "path": "data/companies/KOHC/FY2024/KOHC_FY2024_refinement.json",
+      "sha256": "580ac5df72cfe8e2c84603f86d7e15675ee34edb7bbc75744d6077d7eeb4e7ce"
+    },
+    "summary_path": {
+      "path": "data/companies/KOHC/FY2024/KOHC_FY2024_mid2_pipeline_summary.json",
+      "sha256": "86dcdbac89210f13d4939fc2b8128bae70079259eb1e2fded4f47f8ab51bbb14"
+    }
+  }
+}

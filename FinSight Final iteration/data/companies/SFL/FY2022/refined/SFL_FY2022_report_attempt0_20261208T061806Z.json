@@ -1,0 +1,474 @@
+{
+  "label": "FINSIGHT FINANCIAL ANALYSIS REPORT",
+  "disclaimer": "FinSight evidence-grounded analysis report. Not an official filing; not personalized investment advice.",
+  "generation_mode": "multi_agent_deterministic",
+  "mode_note": "Fallback deterministic Writer Agent used (no ANTHROPIC_API_KEY / anthropic package). This is NOT an LLM-generated report.",
+  "generated_at": "2026-12-08T06:18:06.647091+00:00",
+  "company": {
+    "entity": "SFL",
+    "name": "Sapphire Fibres Limited",
+    "exchange": "PSX",
+    "basis": "consolidated"
+  },
+  "periods": [
+    "FY2021",
+    "FY2022"
+  ],
+  "comparison": "FY2022 vs FY2021",
+  "currency": "PKR",
+  "period_kind": "annual",
+  "inputs": {
+    "cleaned": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\SFL\\FY2022\\SFL_FY2022_cleaned.json",
+    "metrics": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\SFL\\FY2022\\SFL_FY2022_metrics.json",
+    "reference": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\SFL\\FY2022\\SFL_FY2022_independent_reference.json"
+  },
+  "agents": {
+    "retriever_evidence_ids": 29,
+    "reasoning_insight_count": 5,
+    "consistency": {
+      "issue_count": 0,
+      "unsupported_count": 0,
+      "high_severity": 0
+    },
+    "writer_mode": "multi_agent_deterministic"
+  },
+  "agent_traces": {
+    "reasoning": {
+      "agent": "reasoning",
+      "insights": [
+        {
+          "category": "performance",
+          "text": "Revenue increased by 65.43% in FY2022 versus FY2021 (Python-computed growth; formula=(FY2022 Revenue - FY2021 Revenue) / abs(FY2021 Revenue) * 100).",
+          "evidence_ids": [
+            "SFL-FY2022-RevenueGrowth",
+            "SFL-FY2022-Revenue",
+            "SFL-FY2021-Revenue"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "profitability",
+          "text": "Gross profit margin moved from 18.06% in FY2021 to 19.63% in FY2022 (change +1.57 percentage points).",
+          "evidence_ids": [
+            "SFL-FY2022-GrossProfitMargin",
+            "SFL-FY2021-GrossProfitMargin"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "profitability",
+          "text": "Net profit margin moved from 11.62% in FY2021 to 12.47% in FY2022 (change +0.85 percentage points).",
+          "evidence_ids": [
+            "SFL-FY2022-NetProfitMargin",
+            "SFL-FY2021-NetProfitMargin"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "solvency",
+          "text": "Debt-to-equity (total liabilities/equity) was 0.78x in FY2022 versus 0.84x in FY2021.",
+          "evidence_ids": [
+            "SFL-FY2022-DebtToEquity",
+            "SFL-FY2021-DebtToEquity"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "liquidity",
+          "text": "Current ratio was 1.62x in FY2022 versus 1.43x in FY2021.",
+          "evidence_ids": [
+            "SFL-FY2022-CurrentRatio",
+            "SFL-FY2021-CurrentRatio"
+          ],
+          "claim_type": "interpretation"
+        }
+      ],
+      "anomalies": [],
+      "risk_factors": [
+        {
+          "level": "moderate_disclosure",
+          "text": "No formula-level anomalies detected in the available annual evidence. This does not eliminate operational, currency, concentration, or market risks that are outside the current evidence store.",
+          "evidence_ids": []
+        }
+      ],
+      "investment_stance": {
+        "allowed": true,
+        "stance": "neutral_to_constructive_on_historicals_only",
+        "rationale": "Historical annuals show positive revenue growth and current ratio above 1.0x, but this is not a buy/sell recommendation. Outlook is descriptive of verified historicals only.",
+        "evidence_ids": [
+          "SFL-FY2022-RevenueGrowth",
+          "SFL-FY2022-CurrentRatio"
+        ]
+      },
+      "key_figures": {
+        "revenue_fy2025": {
+          "kind": "source_fact",
+          "entity": "SFL",
+          "metric": "Revenue",
+          "period": "FY2022",
+          "value": 65729421620.0,
+          "unit": "PKR",
+          "evidence_id": "SFL-FY2022-Revenue",
+          "source": "AR2022",
+          "pdf_page": 121,
+          "provenance": "reported",
+          "unit_scale_factor": 1.0
+        },
+        "revenue_fy2024": {
+          "kind": "source_fact",
+          "entity": "SFL",
+          "metric": "Revenue",
+          "period": "FY2021",
+          "value": 39732449120.0,
+          "unit": "PKR",
+          "evidence_id": "SFL-FY2021-Revenue",
+          "source": "AR2022",
+          "pdf_page": 121,
+          "provenance": "reported",
+          "unit_scale_factor": 1.0
+        },
+        "net_income_fy2025": {
+          "kind": "source_fact",
+          "entity": "SFL",
+          "metric": "NetIncome",
+          "period": "FY2022",
+          "value": 8193386404.0,
+          "unit": "PKR",
+          "evidence_id": "SFL-FY2022-NetIncome",
+          "source": "AR2022",
+          "pdf_page": 121,
+          "provenance": "reported",
+          "unit_scale_factor": 1.0
+        },
+        "net_income_fy2024": {
+          "kind": "source_fact",
+          "entity": "SFL",
+          "metric": "NetIncome",
+          "period": "FY2021",
+          "value": 4616008541.0,
+          "unit": "PKR",
+          "evidence_id": "SFL-FY2021-NetIncome",
+          "source": "AR2022",
+          "pdf_page": 121,
+          "provenance": "reported",
+          "unit_scale_factor": 1.0
+        },
+        "revenue_growth_fy2025": {
+          "kind": "computed_metric",
+          "metric": "RevenueGrowth",
+          "period": "FY2022",
+          "value": 65.43007812451708,
+          "rounded": 65.43,
+          "unit": "percent",
+          "formula": "(FY2022 Revenue - FY2021 Revenue) / abs(FY2021 Revenue) * 100",
+          "inputs": [
+            "SFL-FY2022-Revenue",
+            "SFL-FY2021-Revenue"
+          ],
+          "evidence_id": "SFL-FY2022-RevenueGrowth",
+          "source": "computed"
+        },
+        "gross_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "GrossProfitMargin",
+          "period": "FY2022",
+          "value": 19.629310400130066,
+          "rounded": 19.63,
+          "unit": "percent",
+          "formula": "GrossProfit / Revenue * 100",
+          "inputs": [
+            "SFL-FY2022-GrossProfit",
+            "SFL-FY2022-Revenue"
+          ],
+          "evidence_id": "SFL-FY2022-GrossProfitMargin",
+          "source": "computed"
+        },
+        "net_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "NetProfitMargin",
+          "period": "FY2022",
+          "value": 12.46532557576459,
+          "rounded": 12.47,
+          "unit": "percent",
+          "formula": "NetIncome / Revenue * 100",
+          "inputs": [
+            "SFL-FY2022-NetIncome",
+            "SFL-FY2022-Revenue"
+          ],
+          "evidence_id": "SFL-FY2022-NetProfitMargin",
+          "source": "computed"
+        },
+        "debt_to_equity_fy2025": {
+          "kind": "computed_metric",
+          "metric": "DebtToEquity",
+          "period": "FY2022",
+          "value": 0.7836793115848681,
+          "rounded": 0.78,
+          "unit": "ratio",
+          "formula": "TotalLiabilities / TotalEquity",
+          "inputs": [
+            "SFL-FY2022-TotalLiabilities",
+            "SFL-FY2022-TotalEquity"
+          ],
+          "evidence_id": "SFL-FY2022-DebtToEquity",
+          "source": "computed"
+        },
+        "current_ratio_fy2025": {
+          "kind": "computed_metric",
+          "metric": "CurrentRatio",
+          "period": "FY2022",
+          "value": 1.6212698452494463,
+          "rounded": 1.62,
+          "unit": "ratio",
+          "formula": "CurrentAssets / CurrentLiabilities",
+          "inputs": [
+            "SFL-FY2022-CurrentAssets",
+            "SFL-FY2022-CurrentLiabilities"
+          ],
+          "evidence_id": "SFL-FY2022-CurrentRatio",
+          "source": "computed"
+        }
+      }
+    },
+    "consistency": {
+      "agent": "consistency",
+      "passed": true,
+      "issues": [],
+      "unsupported_conclusions": [],
+      "cross_source_differences": [],
+      "independence_limited": false,
+      "summary": {
+        "issue_count": 0,
+        "unsupported_count": 0,
+        "high_severity": 0
+      }
+    }
+  },
+  "report_text": "FINSIGHT FINANCIAL ANALYSIS REPORT\nGeneration mode: multi_agent_deterministic\nThis report is produced by FinSight's evidence-grounded pipeline. It is not an official company filing and is not personalized investment advice.\nCompany: Sapphire Fibres Limited (SFL)\nBasis: consolidated\nCurrency: PKR\nPeriods covered: FY2022 compared with FY2021\n\n1. Executive Summary\nIn FY2022, Sapphire Fibres Limited reported consolidated revenue of PKR 65.7 billion [SFL-FY2022-Revenue] with revenue growth of 65.43% versus FY2021 [SFL-FY2022-RevenueGrowth]. Net profit margin was 12.47% [SFL-FY2022-NetProfitMargin] and the current ratio was 1.62x [SFL-FY2022-CurrentRatio].\n\n2. Company and Reporting Period Overview\nSapphire Fibres Limited (SFL) is analysed on a consolidated annual basis in PKR. This report uses FinSight cleaned statement facts and Python-computed ratios only. Quarterly figures are not mixed into the annual comparison.\n\n3. Financial Performance Analysis\nRevenue was PKR 65.7 billion in FY2022 [SFL-FY2022-Revenue] compared with PKR 39.7 billion in FY2021 [SFL-FY2021-Revenue]. Profit for the year was PKR 8.2 billion in FY2022 [SFL-FY2022-NetIncome] compared with PKR 4.6 billion in FY2021 [SFL-FY2021-NetIncome]. Gross profit margin was 19.63% [SFL-FY2022-GrossProfitMargin] and net profit margin was 12.47% [SFL-FY2022-NetProfitMargin] in FY2022.\n\n4. Revenue and Profitability Analysis\nRevenue increased by 65.43% in FY2022 versus FY2021 (Python-computed growth; formula=(FY2022 Revenue - FY2021 Revenue) / abs(FY2021 Revenue) * 100). [SFL-FY2022-RevenueGrowth SFL-FY2022-Revenue SFL-FY2021-Revenue] Gross profit margin moved from 18.06% in FY2021 to 19.63% in FY2022 (change +1.57 percentage points). [SFL-FY2022-GrossProfitMargin SFL-FY2021-GrossProfitMargin] Net profit margin moved from 11.62% in FY2021 to 12.47% in FY2022 (change +0.85 percentage points). [SFL-FY2022-NetProfitMargin SFL-FY2021-NetProfitMargin]\n\n5. Financial Ratio Analysis\nDebt-to-equity (total liabilities / total equity) was 0.78x in FY2022 [SFL-FY2022-DebtToEquity], compared with 0.84x in FY2021 [SFL-FY2021-DebtToEquity]. Current ratio was 1.62x in FY2022 [SFL-FY2022-CurrentRatio], compared with 1.43x in FY2021 [SFL-FY2021-CurrentRatio].\n\n6. Year-over-Year Comparisons\nGross profit margin was 19.63% in FY2022 [SFL-FY2022-GrossProfitMargin], compared with 18.06% in FY2021 [SFL-FY2021-GrossProfitMargin]. Net profit margin was 12.47% in FY2022 [SFL-FY2022-NetProfitMargin], compared with 11.62% in FY2021 [SFL-FY2021-NetProfitMargin]. Revenue increased by 65.43% in FY2022 versus FY2021 (Python-computed growth; formula=(FY2022 Revenue - FY2021 Revenue) / abs(FY2021 Revenue) * 100). Gross profit margin moved from 18.06% in FY2021 to 19.63% in FY2022 (change +1.57 percentage points). Net profit margin moved from 11.62% in FY2021 to 12.47% in FY2022 (change +0.85 percentage points). Debt-to-equity (total liabilities/equity) was 0.78x in FY2022 versus 0.84x in FY2021. Current ratio was 1.62x in FY2022 versus 1.43x in FY2021.\n\n7. Liquidity and Solvency Analysis\nDebt-to-equity (total liabilities/equity) was 0.78x in FY2022 versus 0.84x in FY2021. Current ratio was 1.62x in FY2022 versus 1.43x in FY2021.\n\n8. Risk Assessment\n[moderate_disclosure] No formula-level anomalies detected in the available annual evidence. This does not eliminate operational, currency, concentration, or market risks that are outside the current evidence store.\n\n9. Market and Industry Insights\nNo supporting news, market, or industry evidence is available in the current packet. This section is omitted from decision support.\n\n10. Investment Outlook and Recommendations\nStance: neutral_to_constructive_on_historicals_only. Historical annuals show positive revenue growth and current ratio above 1.0x, but this is not a buy/sell recommendation. Outlook is descriptive of verified historicals only. Evidence: SFL-FY2022-RevenueGrowth, SFL-FY2022-CurrentRatio.\n\n11. Limitations and Uncertainty\nAll numerical claims are restricted to FinSight cleaned facts and Python-computed metrics. LLM components (when enabled) may only narrate provided evidence.\n\n12. References and Evidence Citations\nSFL-FY2021-CostOfRevenue, SFL-FY2021-CurrentAssets, SFL-FY2021-CurrentLiabilities, SFL-FY2021-CurrentRatio, SFL-FY2021-DebtToEquity, SFL-FY2021-GrossProfit, SFL-FY2021-GrossProfitMargin, SFL-FY2021-NetIncome, SFL-FY2021-NetProfitMargin, SFL-FY2021-OperatingProfit, SFL-FY2021-Revenue, SFL-FY2021-TotalAssets, SFL-FY2021-TotalEquity, SFL-FY2021-TotalLiabilities, SFL-FY2022-CostOfRevenue, SFL-FY2022-CurrentAssets, SFL-FY2022-CurrentLiabilities, SFL-FY2022-CurrentRatio, SFL-FY2022-DebtToEquity, SFL-FY2022-GrossProfit, SFL-FY2022-GrossProfitMargin, SFL-FY2022-NetIncome, SFL-FY2022-NetProfitMargin, SFL-FY2022-OperatingProfit, SFL-FY2022-Revenue, SFL-FY2022-RevenueGrowth, SFL-FY2022-TotalAssets, SFL-FY2022-TotalEquity, SFL-FY2022-TotalLiabilities\n",
+  "claims": [
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2022",
+      "value": 65729421620.0,
+      "display": "PKR 65.7 billion",
+      "unit": "PKR",
+      "evidence_id": "SFL-FY2022-Revenue",
+      "source": "AR2022",
+      "pdf_page": 121
+    },
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2021",
+      "value": 39732449120.0,
+      "display": "PKR 39.7 billion",
+      "unit": "PKR",
+      "evidence_id": "SFL-FY2021-Revenue",
+      "source": "AR2022",
+      "pdf_page": 121
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2022",
+      "value": 8193386404.0,
+      "display": "PKR 8.2 billion",
+      "unit": "PKR",
+      "evidence_id": "SFL-FY2022-NetIncome",
+      "source": "AR2022",
+      "pdf_page": 121
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2021",
+      "value": 4616008541.0,
+      "display": "PKR 4.6 billion",
+      "unit": "PKR",
+      "evidence_id": "SFL-FY2021-NetIncome",
+      "source": "AR2022",
+      "pdf_page": 121
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "RevenueGrowth",
+      "period": "FY2022",
+      "value": 65.43,
+      "raw_value": 65.43007812451708,
+      "display": "65.43%",
+      "unit": "percent",
+      "evidence_id": "SFL-FY2022-RevenueGrowth",
+      "input_evidence_ids": [
+        "SFL-FY2022-Revenue",
+        "SFL-FY2021-Revenue"
+      ],
+      "formula": "(FY2022 Revenue - FY2021 Revenue) / abs(FY2021 Revenue) * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2022",
+      "value": 19.63,
+      "raw_value": 19.629310400130066,
+      "display": "19.63%",
+      "unit": "percent",
+      "evidence_id": "SFL-FY2022-GrossProfitMargin",
+      "input_evidence_ids": [
+        "SFL-FY2022-GrossProfit",
+        "SFL-FY2022-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2021",
+      "value": 18.06,
+      "raw_value": 18.06114918143259,
+      "display": "18.06%",
+      "unit": "percent",
+      "evidence_id": "SFL-FY2021-GrossProfitMargin",
+      "input_evidence_ids": [
+        "SFL-FY2021-GrossProfit",
+        "SFL-FY2021-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2022",
+      "value": 12.47,
+      "raw_value": 12.46532557576459,
+      "display": "12.47%",
+      "unit": "percent",
+      "evidence_id": "SFL-FY2022-NetProfitMargin",
+      "input_evidence_ids": [
+        "SFL-FY2022-NetIncome",
+        "SFL-FY2022-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2021",
+      "value": 11.62,
+      "raw_value": 11.61772969760491,
+      "display": "11.62%",
+      "unit": "percent",
+      "evidence_id": "SFL-FY2021-NetProfitMargin",
+      "input_evidence_ids": [
+        "SFL-FY2021-NetIncome",
+        "SFL-FY2021-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "DebtToEquity",
+      "period": "FY2022",
+      "value": 0.78,
+      "raw_value": 0.7836793115848681,
+      "display": "0.78x",
+      "unit": "ratio",
+      "evidence_id": "SFL-FY2022-DebtToEquity",
+      "input_evidence_ids": [
+        "SFL-FY2022-TotalLiabilities",
+        "SFL-FY2022-TotalEquity"
+      ],
+      "formula": "TotalLiabilities / TotalEquity",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "DebtToEquity",
+      "period": "FY2021",
+      "value": 0.84,
+      "raw_value": 0.8445119555455581,
+      "display": "0.84x",
+      "unit": "ratio",
+      "evidence_id": "SFL-FY2021-DebtToEquity",
+      "input_evidence_ids": [
+        "SFL-FY2021-TotalLiabilities",
+        "SFL-FY2021-TotalEquity"
+      ],
+      "formula": "TotalLiabilities / TotalEquity",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2022",
+      "value": 1.62,
+      "raw_value": 1.6212698452494463,
+      "display": "1.62x",
+      "unit": "ratio",
+      "evidence_id": "SFL-FY2022-CurrentRatio",
+      "input_evidence_ids": [
+        "SFL-FY2022-CurrentAssets",
+        "SFL-FY2022-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2021",
+      "value": 1.43,
+      "raw_value": 1.4267095995050119,
+      "display": "1.43x",
+      "unit": "ratio",
+      "evidence_id": "SFL-FY2021-CurrentRatio",
+      "input_evidence_ids": [
+        "SFL-FY2021-CurrentAssets",
+        "SFL-FY2021-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    }
+  ],
+  "evidence_ids": [
+    "SFL-FY2022-Revenue",
+    "SFL-FY2021-Revenue",
+    "SFL-FY2022-NetIncome",
+    "SFL-FY2021-NetIncome",
+    "SFL-FY2022-RevenueGrowth",
+    "SFL-FY2022-GrossProfitMargin",
+    "SFL-FY2022-GrossProfit",
+    "SFL-FY2021-GrossProfitMargin",
+    "SFL-FY2021-GrossProfit",
+    "SFL-FY2022-NetProfitMargin",
+    "SFL-FY2021-NetProfitMargin",
+    "SFL-FY2022-DebtToEquity",
+    "SFL-FY2022-TotalLiabilities",
+    "SFL-FY2022-TotalEquity",
+    "SFL-FY2021-DebtToEquity",
+    "SFL-FY2021-TotalLiabilities",
+    "SFL-FY2021-TotalEquity",
+    "SFL-FY2022-CurrentRatio",
+    "SFL-FY2022-CurrentAssets",
+    "SFL-FY2022-CurrentLiabilities",
+    "SFL-FY2021-CurrentRatio",
+    "SFL-FY2021-CurrentAssets",
+    "SFL-FY2021-CurrentLiabilities"
+  ],
+  "headline_metrics_fy2025": {
+    "RevenueGrowth": 65.43,
+    "GrossProfitMargin": 19.63,
+    "NetProfitMargin": 12.47,
+    "DebtToEquity": 0.78,
+    "CurrentRatio": 1.62
+  },
+  "current_period": "FY2022",
+  "prior_period": "FY2021",
+  "verification_feedback_applied": false,
+  "llm_available": false
+}

@@ -1,0 +1,112 @@
+{
+  "entity": "DGKC",
+  "passed": true,
+  "error_count": 0,
+  "warning_count": 0,
+  "info_count": 3,
+  "errors": [],
+  "warnings": [],
+  "infos": [
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2022: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2022"
+    },
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2021: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2021"
+    },
+    {
+      "level": "info",
+      "code": "restatement_note_preserved",
+      "message": "FY2021 restatement cross-check metadata preserved from source dataset",
+      "decision": "Use AR2022 comparative figures as the working prior-period dataset; AR2021 originals are the independent cross-check.",
+      "differences": []
+    }
+  ],
+  "restatement_metadata": {
+    "source": "AR2021",
+    "schema_note": "Legacy key names: 'ar2024_original' = AR2021 original filing, 'ar2025_restated' = AR2022 comparative column.",
+    "pl_pdf_page": 177,
+    "sofp_pdf_page": 176,
+    "matches": {
+      "Revenue": {
+        "ar2024_original": 49074877000.0,
+        "ar2025_restated": 49074877000.0,
+        "original_pdf_page": 177,
+        "original_pdf_path": "data/raw/psx/cement/DGKC/annual/FY2021.pdf",
+        "original_observation_id": "DGKC_FY2021_CONSOL_PL_revenue_CUR_2021",
+        "original_value_text": "49,074,877",
+        "status": "match"
+      },
+      "CostOfRevenue": {
+        "ar2024_original": 40067473000.0,
+        "ar2025_restated": 40067473000.0,
+        "original_pdf_page": 177,
+        "original_pdf_path": "data/raw/psx/cement/DGKC/annual/FY2021.pdf",
+        "original_observation_id": "DGKC_FY2021_CONSOL_PL_cost_of_sales_CUR_2021",
+        "original_value_text": "(40,067,473)",
+        "status": "match"
+      },
+      "GrossProfit": {
+        "ar2024_original": 9007404000.0,
+        "ar2025_restated": 9007404000.0,
+        "original_pdf_page": 177,
+        "original_pdf_path": "data/raw/psx/cement/DGKC/annual/FY2021.pdf",
+        "original_observation_id": "DGKC_FY2021_CONSOL_PL_gross_profit_CUR_2021",
+        "original_value_text": "9,007,404",
+        "status": "match"
+      },
+      "CurrentAssets": {
+        "ar2024_original": 40858207000.0,
+        "ar2025_restated": 40858207000.0,
+        "original_pdf_page": 176,
+        "original_pdf_path": "data/raw/psx/cement/DGKC/annual/FY2021.pdf",
+        "original_observation_id": "DGKC_FY2021_CONSOL_FP_current_assets_CUR_2021",
+        "original_value_text": "40,858,207",
+        "status": "match"
+      },
+      "CurrentLiabilities": {
+        "ar2024_original": 43177123000.0,
+        "ar2025_restated": 43177123000.0,
+        "original_pdf_page": 175,
+        "original_pdf_path": "data/raw/psx/cement/DGKC/annual/FY2021.pdf",
+        "original_observation_id": "DGKC_FY2021_CONSOL_FP_current_liabilities_CUR_2021",
+        "original_value_text": "43,177,123",
+        "status": "match"
+      },
+      "TotalEquity": {
+        "ar2024_original": 75876187000.0,
+        "ar2025_restated": 75876187000.0,
+        "original_pdf_page": 175,
+        "original_pdf_path": "data/raw/psx/cement/DGKC/annual/FY2021.pdf",
+        "original_observation_id": "DGKC_FY2021_CONSOL_FP_equity_CUR_2021",
+        "original_value_text": "75,876,187",
+        "status": "match"
+      }
+    },
+    "differences": {},
+    "decision": "Use AR2022 comparative figures as the working prior-period dataset; AR2021 originals are the independent cross-check."
+  },
+  "summary": {
+    "periods_checked": [
+      "FY2021",
+      "FY2022"
+    ],
+    "fields_checked": [
+      "Revenue",
+      "CostOfRevenue",
+      "GrossProfit",
+      "NetIncome",
+      "CurrentAssets",
+      "CurrentLiabilities",
+      "TotalLiabilities",
+      "TotalEquity"
+    ],
+    "currency": "PKR",
+    "basis": "consolidated"
+  }
+}

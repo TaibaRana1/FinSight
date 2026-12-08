@@ -12,6 +12,8 @@ from typing import Any
 
 from independent import verify_against_independent_reference
 from logical import apply_logical_flags, check_logical_consistency
+from pdf_verify import apply_pdf_verification, save_pdf_verification, verify_claims_against_pdf
+from run_context import get_context
 from verify import load_json, verify_claims_document
 
 
@@ -62,12 +64,14 @@ def run_refinement_loop(
     from writer import generate_report_bundle, save_report_bundle  # noqa: WPS433
 
     history: list[dict[str, Any]] = []
+    last_pdf_doc: dict[str, Any] | None = None
     feedback: list[dict[str, Any]] | None = None
     final_bundle = None
     final_claims = None
     final_verification = None
 
-    out_dir = root / "data" / "reports" / "generated" / "refined"
+    ctx = get_context()
+    out_dir = ctx.refined_dir
     out_dir.mkdir(parents=True, exist_ok=True)
 
     for attempt in range(max_retries + 1):
@@ -79,8 +83,8 @@ def run_refinement_loop(
         )
         # Preserve each attempt
         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-        txt_path = out_dir / f"SYS_FY2025_report_attempt{attempt}_{stamp}.txt"
-        json_path = out_dir / f"SYS_FY2025_report_attempt{attempt}_{stamp}.json"
+        txt_path = out_dir / f"{ctx.stem}_report_attempt{attempt}_{stamp}.txt"
+        json_path = out_dir / f"{ctx.stem}_report_attempt{attempt}_{stamp}.json"
         save_report_bundle(bundle, txt_path=txt_path, json_path=json_path)
 
         claims_doc = build_claims_document(
@@ -122,6 +126,14 @@ def run_refinement_loop(
                     "ok": False,
                     "warning": "Independent reference missing; skipped.",
                 }
+            # Independent re-read of every claim from the original PDF. Contradictions found
+            # here are not "refined away": the writer reads Stage B, so regenerating cannot fix
+            # an extraction error; they stay Contradicted in the final verification.
+            pdf_doc = verify_claims_against_pdf(numeric_doc, cleaned)
+            last_pdf_doc = pdf_doc
+            if isinstance(independent_verification, dict) and \
+                    independent_verification.get("results") is not None:
+                independent_verification = apply_pdf_verification(independent_verification, pdf_doc)
 
         # Refinement feedback prefers independent contradictions when available;
         # otherwise uses generation-store failures.
@@ -217,11 +229,12 @@ def run_refinement_loop(
 
     # Persist primary refined outputs (also refresh main generated paths on last success)
     assert final_bundle is not None and final_claims is not None and final_verification is not None
-    main_txt = root / "data" / "reports" / "generated" / "SYS_FY2025_report.txt"
-    main_json = root / "data" / "reports" / "generated" / "SYS_FY2025_report.json"
+    main_txt = ctx.report_txt_path
+    main_json = ctx.report_json_path
     save_report_bundle(final_bundle, txt_path=main_txt, json_path=main_json)
 
-    claims_path = root / "data" / "claims" / "SYS_FY2025_claims.json"
+    claims_path = ctx.claims_path
+    claims_path.parent.mkdir(parents=True, exist_ok=True)
     claims_path.write_text(json.dumps(final_claims, indent=2) + "\n", encoding="utf-8")
 
     # UI-compatible file stays generation-store verification (stable Mid-2 demo contract)
@@ -237,18 +250,22 @@ def run_refinement_loop(
         generation_final,
         check_logical_consistency(generation_final.get("results") or [], cleaned=cleaned),
     )
-    verification_path = root / "data" / "verification" / "SYS_FY2025_verification.json"
+    verification_path = ctx.verification_path
+    verification_path.parent.mkdir(parents=True, exist_ok=True)
     verification_path.write_text(json.dumps(generation_final, indent=2) + "\n", encoding="utf-8")
 
-    independent_path = root / "data" / "verification" / "SYS_FY2025_independent_verification.json"
+    independent_path = ctx.independent_verification_path
     independent_path.write_text(json.dumps(final_verification, indent=2) + "\n", encoding="utf-8")
+    if last_pdf_doc is not None:
+        save_pdf_verification(last_pdf_doc, ctx.pdf_verification_path)
 
-    refinement_path = root / "data" / "verification" / "SYS_FY2025_refinement.json"
+    refinement_path = ctx.refinement_path
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "max_retries": max_retries,
         "attempts": history,
         "final_summary": final_verification.get("summary"),
+        "pdf_verification_summary": (last_pdf_doc or {}).get("summary"),
         "final_feedback_remaining": feedback,
         "paths": {
             "report_txt": str(main_txt),

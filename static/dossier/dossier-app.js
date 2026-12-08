@@ -761,14 +761,29 @@
           linkItems.push(
             '<a class="reporting-pill-link" href="' +
               esc(mid2Href) +
-              '">Mid-2 Reference Report (pre-generated on disk)</a>'
+              '">' +
+              (companyId === "SYS"
+                ? "Mid-2 Reference Report (pre-generated on disk)"
+                : "Mid-2 Company Report") +
+              "</a>"
+          );
+        } else if (mod && mod.supported) {
+          // Trust (the SYS-only adapter) is unavailable, but Mid-2 covers this company-year.
+          linkItems.push(
+            '<span class="reporting-pill-link reporting-pill-link--disabled" title="Trust adapter covers SYS only">' +
+              "Trust · SYS only</span>"
+          );
+          linkItems.push(
+            '<a class="reporting-pill-link" href="' +
+              esc(mod.href || "/mid2?company=" + encodeURIComponent(companyId) + periodSuffix) +
+              '">Mid-2 Company Report</a>'
           );
         } else {
           linkItems.push(
             '<span class="reporting-pill-link reporting-pill-link--disabled" title="' +
               esc((mod && mod.message) || "SYS only") +
               '">Trust / Mid-2 Reference · unavailable (' +
-              esc((mod && mod.message) || "SYS FY2024–FY2025 only") +
+              esc((mod && mod.message) || "not in the Mid-2 eligibility registry") +
               ")</span>"
           );
         }

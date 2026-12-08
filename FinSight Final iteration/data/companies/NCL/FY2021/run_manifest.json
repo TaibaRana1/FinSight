@@ -1,0 +1,163 @@
+{
+  "ticker": "NCL",
+  "period": "FY2021",
+  "prior_period": "FY2020",
+  "report_type": "company_report",
+  "basis": "consolidated",
+  "tier": 1,
+  "generated_at": "2026-12-08T06:20:05.610002+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "NCL_FY2021_CONSOL_FP_current_assets_CMP_2020",
+    "NCL_FY2021_CONSOL_FP_current_assets_CUR_2021",
+    "NCL_FY2021_CONSOL_FP_current_liabilities_CMP_2020",
+    "NCL_FY2021_CONSOL_FP_current_liabilities_CUR_2021",
+    "NCL_FY2021_CONSOL_FP_equity_CMP_2020",
+    "NCL_FY2021_CONSOL_FP_equity_CUR_2021",
+    "NCL_FY2021_CONSOL_FP_total_assets_CMP_2020",
+    "NCL_FY2021_CONSOL_FP_total_assets_CUR_2021",
+    "NCL_FY2021_CONSOL_FP_total_liabilities_CMP_2020",
+    "NCL_FY2021_CONSOL_FP_total_liabilities_CUR_2021",
+    "NCL_FY2021_CONSOL_PL_cost_of_sales_CMP_2020",
+    "NCL_FY2021_CONSOL_PL_cost_of_sales_CUR_2021",
+    "NCL_FY2021_CONSOL_PL_gross_profit_CMP_2020",
+    "NCL_FY2021_CONSOL_PL_gross_profit_CUR_2021",
+    "NCL_FY2021_CONSOL_PL_operating_profit_CMP_2020",
+    "NCL_FY2021_CONSOL_PL_operating_profit_CUR_2021",
+    "NCL_FY2021_CONSOL_PL_profit_after_tax_CMP_2020",
+    "NCL_FY2021_CONSOL_PL_profit_after_tax_CUR_2021",
+    "NCL_FY2021_CONSOL_PL_revenue_CMP_2020",
+    "NCL_FY2021_CONSOL_PL_revenue_CUR_2021"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [],
+  "registry_entry": {
+    "ticker": "NCL",
+    "name": "Nishat Chunian Limited",
+    "sector": "textile",
+    "period": "FY2021",
+    "prior_period": "FY2020",
+    "basis": "consolidated",
+    "fiscal_year_end": "2021-06-30",
+    "tier": 1,
+    "eligible": true,
+    "completeness": "complete_reported",
+    "periods_in_report": [
+      "FY2021",
+      "FY2020"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2021 annual report, comparative column",
+      "independent_prior_filing": false
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": false,
+    "source_flags": [],
+    "reasons": [
+      "complete: all required fields reported for both periods"
+    ],
+    "field_status": {
+      "FY2021": {
+        "reported": 8,
+        "derived": 0,
+        "missing": 0,
+        "inconsistent": 0
+      },
+      "FY2020": {
+        "reported": 8,
+        "derived": 0,
+        "missing": 0,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 16,
+        "moderate": 4
+      },
+      "pdfs": {
+        "data/raw/psx/textile/NCL/annual/FY2021.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 20,
+      "text_matched": 20,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": []
+  },
+  "verification_summary": {
+    "total_claims": 17,
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 17,
+    "independent_pdf_contradicted": 0,
+    "limited_independence_supported": 0,
+    "unverifiable_claims": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/NCL/FY2021/NCL_FY2021_annual.json",
+      "sha256": "dd245ecdc114540b61c9fecd9a6804eb827d95a5b892a326d99a6c8d29c4e5c4"
+    },
+    "clean_path": {
+      "path": "data/companies/NCL/FY2021/NCL_FY2021_cleaned.json",
+      "sha256": "a1ce3ccc00b0eb75ff87f8875a8bf2b259977601a4ab987226d8e2056ec27dc2"
+    },
+    "validation_path": {
+      "path": "data/companies/NCL/FY2021/NCL_FY2021_validation.json",
+      "sha256": "7eebae5cf10bc7f320097a420e1687cd1acfa08ef8d66792946dc0e2d262e9dd"
+    },
+    "metrics_path": {
+      "path": "data/companies/NCL/FY2021/NCL_FY2021_metrics.json",
+      "sha256": "f25cf3d5a5f97b4d57b3c29b888462dabdf52f7db0d5701808b4d0cc01916813"
+    },
+    "reference_path": {
+      "path": "data/companies/NCL/FY2021/NCL_FY2021_independent_reference.json",
+      "sha256": "2927612bddc8808669699e178b99a36a054a66ceb673488cc8ef0dda22a948c3"
+    },
+    "report_txt_path": {
+      "path": "data/companies/NCL/FY2021/NCL_FY2021_report.txt",
+      "sha256": "435eda18abeffe1c003366d73100c29163db5bef1f6899e058bdb75fd712b02a"
+    },
+    "report_json_path": {
+      "path": "data/companies/NCL/FY2021/NCL_FY2021_report.json",
+      "sha256": "ce263ff37812f8da3f2891f1535b78e2e0b35663500339d88b2e9af5b8d9efff"
+    },
+    "claims_path": {
+      "path": "data/companies/NCL/FY2021/NCL_FY2021_claims.json",
+      "sha256": "9ceb53682193d861d90ea55a5090cff5377fec1171e176873a9e44ce69817829"
+    },
+    "verification_path": {
+      "path": "data/companies/NCL/FY2021/NCL_FY2021_verification.json",
+      "sha256": "1179f0839787514e7776ce3fcf7a3279f9ae673f5e05d32deb55956cdcc0fc3c"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/NCL/FY2021/NCL_FY2021_independent_verification.json",
+      "sha256": "af200ecb143304a2231ebe49f237d3a19d8cfe2afed072cbb1982dad380f3f1a"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/NCL/FY2021/NCL_FY2021_pdf_verification.json",
+      "sha256": "a8d6132721def0650a07478cddb6e72e1329c585281c24ea22d994992dd4029d"
+    },
+    "refinement_path": {
+      "path": "data/companies/NCL/FY2021/NCL_FY2021_refinement.json",
+      "sha256": "f6b06af2196bbc5fb77632c0e0477a881feb0353970c2b7626691b57e56d691b"
+    },
+    "summary_path": {
+      "path": "data/companies/NCL/FY2021/NCL_FY2021_mid2_pipeline_summary.json",
+      "sha256": "a066adf4a4ea2677df33d21d9dc12455d1016cae34610dde860a2c85767a37ff"
+    }
+  }
+}

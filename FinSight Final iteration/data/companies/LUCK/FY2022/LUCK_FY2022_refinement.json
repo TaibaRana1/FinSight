@@ -1,0 +1,119 @@
+{
+  "generated_at": "2026-12-08T06:20:02.108615+00:00",
+  "max_retries": 1,
+  "attempts": [
+    {
+      "attempt": 0,
+      "txt_path": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\LUCK\\FY2022\\refined\\LUCK_FY2022_report_attempt0_20261208T062001Z.txt",
+      "json_path": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\LUCK\\FY2022\\refined\\LUCK_FY2022_report_attempt0_20261208T062001Z.json",
+      "generation_mode": "multi_agent_deterministic",
+      "summary": {
+        "total_claims": 9,
+        "supported": 6,
+        "contradicted": 3,
+        "unverifiable": 0,
+        "temporal_flags": 0,
+        "logical_issues": 0,
+        "independent_pdf_supported": 6,
+        "independent_pdf_contradicted": 3,
+        "limited_independence_supported": 0,
+        "unverifiable_claims": 0,
+        "extraction_errors_detected": 3
+      },
+      "feedback_in": null,
+      "logical_issues": [],
+      "qualitative_unverifiable": 1,
+      "generation_summary": {
+        "total_claims": 9,
+        "supported": 9,
+        "contradicted": 0,
+        "unverifiable": 0,
+        "temporal_flags": 0,
+        "logical_issues": 0
+      },
+      "independent_summary": {
+        "total_claims": 9,
+        "supported": 6,
+        "contradicted": 3,
+        "unverifiable": 0,
+        "temporal_flags": 0,
+        "logical_issues": 0,
+        "independent_pdf_supported": 6,
+        "independent_pdf_contradicted": 3,
+        "limited_independence_supported": 0,
+        "unverifiable_claims": 0,
+        "extraction_errors_detected": 3
+      }
+    },
+    {
+      "attempt": 1,
+      "txt_path": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\LUCK\\FY2022\\refined\\LUCK_FY2022_report_attempt1_20261208T062002Z.txt",
+      "json_path": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\LUCK\\FY2022\\refined\\LUCK_FY2022_report_attempt1_20261208T062002Z.json",
+      "generation_mode": "multi_agent_deterministic",
+      "summary": {
+        "total_claims": 9,
+        "supported": 6,
+        "contradicted": 3,
+        "unverifiable": 0,
+        "temporal_flags": 0,
+        "logical_issues": 0,
+        "independent_pdf_supported": 6,
+        "independent_pdf_contradicted": 3,
+        "limited_independence_supported": 0,
+        "unverifiable_claims": 0,
+        "extraction_errors_detected": 3
+      },
+      "feedback_in": [
+        {
+          "claim_id": null,
+          "metric": "CurrentAssets",
+          "metric_key": "CurrentAssets",
+          "status": "Unverifiable",
+          "reason": "Cross-source restatement difference for FY2021 CurrentAssets: generation=110807779000.0 reference=110665145000.0.",
+          "evidence_ids": [],
+          "period": "FY2021"
+        },
+        {
+          "claim_id": null,
+          "metric": "CurrentLiabilities",
+          "metric_key": "CurrentLiabilities",
+          "status": "Unverifiable",
+          "reason": "Cross-source restatement difference for FY2021 CurrentLiabilities: generation=204371328000.0 reference=160399596000.0.",
+          "evidence_ids": [],
+          "period": "FY2021"
+        }
+      ],
+      "logical_issues": [],
+      "qualitative_unverifiable": 1
+    }
+  ],
+  "final_summary": {
+    "total_claims": 9,
+    "supported": 6,
+    "contradicted": 3,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 6,
+    "independent_pdf_contradicted": 3,
+    "limited_independence_supported": 0,
+    "unverifiable_claims": 0,
+    "extraction_errors_detected": 3
+  },
+  "pdf_verification_summary": {
+    "total_claims": 9,
+    "supported": 6,
+    "contradicted": 3,
+    "unverifiable": 0,
+    "extraction_errors_detected": 3,
+    "evidence_rejected": 0
+  },
+  "final_feedback_remaining": [],
+  "paths": {
+    "report_txt": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\LUCK\\FY2022\\LUCK_FY2022_report.txt",
+    "report_json": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\LUCK\\FY2022\\LUCK_FY2022_report.json",
+    "claims": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\LUCK\\FY2022\\LUCK_FY2022_claims.json",
+    "verification": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\LUCK\\FY2022\\LUCK_FY2022_verification.json"
+  },
+  "note": "Refinement sends verification feedback into report generation limitations/risk sections. It does not rewrite contradicted source numbers."
+}

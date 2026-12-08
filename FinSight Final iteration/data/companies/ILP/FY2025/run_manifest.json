@@ -1,0 +1,171 @@
+{
+  "ticker": "ILP",
+  "period": "FY2025",
+  "prior_period": "FY2024",
+  "report_type": "company_report",
+  "basis": "consolidated",
+  "tier": 2,
+  "generated_at": "2026-12-08T06:19:54.678483+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "ILP_FY2025_CONSOL_FP_current_assets_CMP_2024",
+    "ILP_FY2025_CONSOL_FP_current_assets_CUR_2025",
+    "ILP_FY2025_CONSOL_FP_current_liabilities_CMP_2024",
+    "ILP_FY2025_CONSOL_FP_current_liabilities_CUR_2025",
+    "ILP_FY2025_CONSOL_FP_equity_CMP_2024",
+    "ILP_FY2025_CONSOL_FP_equity_CUR_2025",
+    "ILP_FY2025_CONSOL_FP_total_assets_CMP_2024",
+    "ILP_FY2025_CONSOL_FP_total_assets_CUR_2025",
+    "ILP_FY2025_CONSOL_PL_cost_of_sales_CMP_2024",
+    "ILP_FY2025_CONSOL_PL_cost_of_sales_CUR_2025",
+    "ILP_FY2025_CONSOL_PL_gross_profit_CMP_2024",
+    "ILP_FY2025_CONSOL_PL_gross_profit_CUR_2025",
+    "ILP_FY2025_CONSOL_PL_operating_profit_CMP_2024",
+    "ILP_FY2025_CONSOL_PL_operating_profit_CUR_2025",
+    "ILP_FY2025_CONSOL_PL_profit_after_tax_CMP_2024",
+    "ILP_FY2025_CONSOL_PL_profit_after_tax_CUR_2025",
+    "ILP_FY2025_CONSOL_PL_revenue_CMP_2024",
+    "ILP_FY2025_CONSOL_PL_revenue_CUR_2025"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [
+    "FY2025 TotalLiabilities derived as TotalAssets - TotalEquity",
+    "FY2024 TotalLiabilities derived as TotalAssets - TotalEquity"
+  ],
+  "registry_entry": {
+    "ticker": "ILP",
+    "name": "Interloop Limited",
+    "sector": "textile",
+    "period": "FY2025",
+    "prior_period": "FY2024",
+    "basis": "consolidated",
+    "fiscal_year_end": "2025-06-30",
+    "tier": 2,
+    "eligible": true,
+    "completeness": "complete_with_derived",
+    "periods_in_report": [
+      "FY2025",
+      "FY2024"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2025 annual report, comparative column",
+      "independent_prior_filing": true
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": true,
+    "source_flags": [],
+    "reasons": [
+      "complete, with derived TotalLiabilities = TotalAssets - TotalEquity"
+    ],
+    "field_status": {
+      "FY2025": {
+        "reported": 7,
+        "derived": 1,
+        "missing": 0,
+        "inconsistent": 0
+      },
+      "FY2024": {
+        "reported": 7,
+        "derived": 1,
+        "missing": 0,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [
+      "FY2024 TotalLiabilities",
+      "FY2025 TotalLiabilities"
+    ],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 17,
+        "moderate": 6
+      },
+      "pdfs": {
+        "data/raw/psx/textile/ILP/annual/FY2025.pdf": "archive",
+        "data/raw/psx/textile/ILP/annual/FY2024.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 23,
+      "text_matched": 23,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": [
+      "FY2025 TotalLiabilities derived as TotalAssets - TotalEquity",
+      "FY2024 TotalLiabilities derived as TotalAssets - TotalEquity"
+    ]
+  },
+  "verification_summary": {
+    "total_claims": 17,
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 17,
+    "independent_pdf_contradicted": 0,
+    "limited_independence_supported": 0,
+    "unverifiable_claims": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/ILP/FY2025/ILP_FY2025_annual.json",
+      "sha256": "109977579918e7f871aa6191a4f7ea7f7d630b5a1ff0addf7bd67802a4540504"
+    },
+    "clean_path": {
+      "path": "data/companies/ILP/FY2025/ILP_FY2025_cleaned.json",
+      "sha256": "467e6c73e900857da294fbf50d633490adf4bd2dd6e7d3c50b01fac6effa8e4a"
+    },
+    "validation_path": {
+      "path": "data/companies/ILP/FY2025/ILP_FY2025_validation.json",
+      "sha256": "cea6178839491a4bb4d5472f5a222419778f5d16ae1a224687cf9b4139bf9163"
+    },
+    "metrics_path": {
+      "path": "data/companies/ILP/FY2025/ILP_FY2025_metrics.json",
+      "sha256": "23fed31a9697a86823cb504812e80c687bdb8df58a2a99b71d4a7ff44714f01d"
+    },
+    "reference_path": {
+      "path": "data/companies/ILP/FY2025/ILP_FY2025_independent_reference.json",
+      "sha256": "2d125cefbbec7516569859904ec7b8a2adbcf40233cfa9f6af3e2a0edefe0cf3"
+    },
+    "report_txt_path": {
+      "path": "data/companies/ILP/FY2025/ILP_FY2025_report.txt",
+      "sha256": "df86f0d518e0f880046fada85fde482d221440e7a647e4dd191ad6f8b10ceb15"
+    },
+    "report_json_path": {
+      "path": "data/companies/ILP/FY2025/ILP_FY2025_report.json",
+      "sha256": "ae186fc35ac517e1450750b05997f048510ead2594133e6dcff6bcd8bcd95ebe"
+    },
+    "claims_path": {
+      "path": "data/companies/ILP/FY2025/ILP_FY2025_claims.json",
+      "sha256": "6559a152d252c7f711e628b58f10bb7c3af72d2f7e8b72ea7ed91546c98e9a6e"
+    },
+    "verification_path": {
+      "path": "data/companies/ILP/FY2025/ILP_FY2025_verification.json",
+      "sha256": "b3df5254aa111a5ef0922fe2123934553b1039902c739bbab7d667c79cc55255"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/ILP/FY2025/ILP_FY2025_independent_verification.json",
+      "sha256": "15d197b24cf839c5bd40ff5588e917c67a1d6dbde028ff2cd51b5ef83b29dc1e"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/ILP/FY2025/ILP_FY2025_pdf_verification.json",
+      "sha256": "16e8ec23a5fc0f7bf62236adbb94240eb6451f0a9a949667b12e935e75ca179d"
+    },
+    "refinement_path": {
+      "path": "data/companies/ILP/FY2025/ILP_FY2025_refinement.json",
+      "sha256": "e08f6856ced3ef0bf734f44a91f31f092c6b31d384a567edf8277e28ad4f1905"
+    },
+    "summary_path": {
+      "path": "data/companies/ILP/FY2025/ILP_FY2025_mid2_pipeline_summary.json",
+      "sha256": "ced3d173fd62fbca49a85629c25095e4dd1c6234981e463a83ddf4b2f46eee45"
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "entity": "KAPCO",
+  "passed": true,
+  "error_count": 0,
+  "warning_count": 4,
+  "info_count": 2,
+  "errors": [],
+  "warnings": [
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2021.CostOfRevenue not available: inconsistent: Revenue - CostOfRevenue - GrossProfit = 19287369000 PKR (tolerance 1000); observations KAPCO_FY2022_SEPARATE_PL_revenue_CMP_2021, KAPCO_FY2022_SEPARATE_PL_cost_of_sales_CMP_2021, KAPCO_FY2022_SEPARATE_PL_gross_profit_CMP_2021",
+      "period": "FY2021",
+      "metric": "CostOfRevenue",
+      "provenance": "inconsistent"
+    },
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2021.GrossProfit not available: inconsistent: Revenue - CostOfRevenue - GrossProfit = 19287369000 PKR (tolerance 1000); observations KAPCO_FY2022_SEPARATE_PL_revenue_CMP_2021, KAPCO_FY2022_SEPARATE_PL_cost_of_sales_CMP_2021, KAPCO_FY2022_SEPARATE_PL_gross_profit_CMP_2021",
+      "period": "FY2021",
+      "metric": "GrossProfit",
+      "provenance": "inconsistent"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2021.CostOfRevenue: missing value kept as null"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2021.GrossProfit: missing value kept as null"
+    }
+  ],
+  "infos": [
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2022: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2022"
+    },
+    {
+      "level": "info",
+      "code": "restatement_note_preserved",
+      "message": "FY2021 restatement cross-check metadata preserved from source dataset",
+      "decision": "Use AR2022 comparative figures as the working prior-period dataset; AR2021 originals are the independent cross-check.",
+      "differences": []
+    }
+  ],
+  "restatement_metadata": {
+    "source": "AR2021",
+    "schema_note": "Legacy key names: 'ar2024_original' = AR2021 original filing, 'ar2025_restated' = AR2022 comparative column.",
+    "pl_pdf_page": 72,
+    "sofp_pdf_page": 71,
+    "matches": {
+      "NetIncome": {
+        "ar2024_original": 10229424000.0,
+        "ar2025_restated": 10229424000.0,
+        "original_pdf_page": 72,
+        "original_pdf_path": "data/raw/company_expansion/power_generation/KAPCO/annual/FY2021.pdf",
+        "original_observation_id": "KAPCO_FY2021_SEPARATE_PL_profit_after_tax_CUR_2021",
+        "original_value_text": "10,229,424",
+        "status": "match"
+      },
+      "CurrentAssets": {
+        "ar2024_original": 148712682000.0,
+        "ar2025_restated": 148712682000.0,
+        "original_pdf_page": 71,
+        "original_pdf_path": "data/raw/company_expansion/power_generation/KAPCO/annual/FY2021.pdf",
+        "original_observation_id": "KAPCO_FY2021_SEPARATE_FP_current_assets_CUR_2021",
+        "original_value_text": "148,712,682",
+        "status": "match"
+      },
+      "CurrentLiabilities": {
+        "ar2024_original": 73169691000.0,
+        "ar2025_restated": 73169691000.0,
+        "original_pdf_page": 70,
+        "original_pdf_path": "data/raw/company_expansion/power_generation/KAPCO/annual/FY2021.pdf",
+        "original_observation_id": "KAPCO_FY2021_SEPARATE_FP_current_liabilities_CUR_2021",
+        "original_value_text": "73,169,691",
+        "status": "match"
+      }
+    },
+    "differences": {},
+    "decision": "Use AR2022 comparative figures as the working prior-period dataset; AR2021 originals are the independent cross-check."
+  },
+  "summary": {
+    "periods_checked": [
+      "FY2021",
+      "FY2022"
+    ],
+    "fields_checked": [
+      "Revenue",
+      "CostOfRevenue",
+      "GrossProfit",
+      "NetIncome",
+      "CurrentAssets",
+      "CurrentLiabilities",
+      "TotalLiabilities",
+      "TotalEquity"
+    ],
+    "currency": "PKR",
+    "basis": "separate"
+  }
+}

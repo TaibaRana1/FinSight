@@ -1,0 +1,164 @@
+{
+  "ticker": "NML",
+  "period": "FY2023",
+  "prior_period": "FY2022",
+  "report_type": "company_report",
+  "basis": "consolidated",
+  "tier": 1,
+  "generated_at": "2026-12-08T06:20:09.937399+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "NML_FY2023_CONSOL_FP_current_assets_CMP_2022",
+    "NML_FY2023_CONSOL_FP_current_assets_CUR_2023",
+    "NML_FY2023_CONSOL_FP_current_liabilities_CMP_2022",
+    "NML_FY2023_CONSOL_FP_current_liabilities_CUR_2023",
+    "NML_FY2023_CONSOL_FP_equity_CMP_2022",
+    "NML_FY2023_CONSOL_FP_equity_CUR_2023",
+    "NML_FY2023_CONSOL_FP_total_assets_CMP_2022",
+    "NML_FY2023_CONSOL_FP_total_assets_CUR_2023",
+    "NML_FY2023_CONSOL_FP_total_liabilities_CMP_2022",
+    "NML_FY2023_CONSOL_FP_total_liabilities_CUR_2023",
+    "NML_FY2023_CONSOL_PL_cost_of_sales_CMP_2022",
+    "NML_FY2023_CONSOL_PL_cost_of_sales_CUR_2023",
+    "NML_FY2023_CONSOL_PL_gross_profit_CMP_2022",
+    "NML_FY2023_CONSOL_PL_gross_profit_CUR_2023",
+    "NML_FY2023_CONSOL_PL_operating_profit_CMP_2022",
+    "NML_FY2023_CONSOL_PL_operating_profit_CUR_2023",
+    "NML_FY2023_CONSOL_PL_profit_after_tax_CMP_2022",
+    "NML_FY2023_CONSOL_PL_profit_after_tax_CUR_2023",
+    "NML_FY2023_CONSOL_PL_revenue_CMP_2022",
+    "NML_FY2023_CONSOL_PL_revenue_CUR_2023"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [],
+  "registry_entry": {
+    "ticker": "NML",
+    "name": "Nishat Mills Limited",
+    "sector": "textile",
+    "period": "FY2023",
+    "prior_period": "FY2022",
+    "basis": "consolidated",
+    "fiscal_year_end": "2023-06-30",
+    "tier": 1,
+    "eligible": true,
+    "completeness": "complete_reported",
+    "periods_in_report": [
+      "FY2023",
+      "FY2022"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2023 annual report, comparative column",
+      "independent_prior_filing": true
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": true,
+    "source_flags": [],
+    "reasons": [
+      "complete: all required fields reported for both periods"
+    ],
+    "field_status": {
+      "FY2023": {
+        "reported": 8,
+        "derived": 0,
+        "missing": 0,
+        "inconsistent": 0
+      },
+      "FY2022": {
+        "reported": 8,
+        "derived": 0,
+        "missing": 0,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 20,
+        "moderate": 8
+      },
+      "pdfs": {
+        "data/raw/psx/textile/NML/annual/FY2023.pdf": "archive",
+        "data/raw/psx/textile/NML/annual/FY2022.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 28,
+      "text_matched": 28,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": []
+  },
+  "verification_summary": {
+    "total_claims": 17,
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 17,
+    "independent_pdf_contradicted": 0,
+    "limited_independence_supported": 0,
+    "unverifiable_claims": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/NML/FY2023/NML_FY2023_annual.json",
+      "sha256": "64d952ef5b092d63b6d82d299e18fea6e5b0a55e510ce0cdef5b3ba60734011c"
+    },
+    "clean_path": {
+      "path": "data/companies/NML/FY2023/NML_FY2023_cleaned.json",
+      "sha256": "75a3289f891428d384157fc48610020b0ea2788ebbeb0d49beff705eb2eaf7fb"
+    },
+    "validation_path": {
+      "path": "data/companies/NML/FY2023/NML_FY2023_validation.json",
+      "sha256": "3367786e6336f3f3451ec45273ea72ee63bce9824f7ddd0b46b6efd0475e4e6b"
+    },
+    "metrics_path": {
+      "path": "data/companies/NML/FY2023/NML_FY2023_metrics.json",
+      "sha256": "70fbfd3bb666e3f571e106f2bc65cd649fbecab65b8417bbce5e44befe71b6ea"
+    },
+    "reference_path": {
+      "path": "data/companies/NML/FY2023/NML_FY2023_independent_reference.json",
+      "sha256": "5694e2fa3c72edb6f331b87401599a3382dede415d8b834864eca5eba791247a"
+    },
+    "report_txt_path": {
+      "path": "data/companies/NML/FY2023/NML_FY2023_report.txt",
+      "sha256": "0e562fcb99fdd978b87b457262f843c33bb3dfa923c3289abc5f436f1b42f6a2"
+    },
+    "report_json_path": {
+      "path": "data/companies/NML/FY2023/NML_FY2023_report.json",
+      "sha256": "738e084566a9a9ff11abee98163eb550ab1e84a84c33139d5938f1484a2ed66b"
+    },
+    "claims_path": {
+      "path": "data/companies/NML/FY2023/NML_FY2023_claims.json",
+      "sha256": "2c966a381e2bf7ce569d1c893fe63172d27d1275c0ea0c1c1ae114f6e210a26b"
+    },
+    "verification_path": {
+      "path": "data/companies/NML/FY2023/NML_FY2023_verification.json",
+      "sha256": "74cd5d85cd6f549e48fcdda0e18c9d59b6ccb790e2c9cbde118e4671d00bb8f8"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/NML/FY2023/NML_FY2023_independent_verification.json",
+      "sha256": "d83085711ec3b07de1750c129848187879ecbefe3c6e284c5e8d5196d2f9cd17"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/NML/FY2023/NML_FY2023_pdf_verification.json",
+      "sha256": "438821b82c5b845f36d63b0edfab579bb140199bf47506dc70f9e88d4b46e67b"
+    },
+    "refinement_path": {
+      "path": "data/companies/NML/FY2023/NML_FY2023_refinement.json",
+      "sha256": "38bd7430d4be1b96e27ffb164379ccb9026a7948b3300444c5140592d38d518d"
+    },
+    "summary_path": {
+      "path": "data/companies/NML/FY2023/NML_FY2023_mid2_pipeline_summary.json",
+      "sha256": "51358c59db78d1016a7eee04e4bb04d14b4a31394e875cf684b665f0e84e297a"
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "entity": "LUCK",
+  "passed": true,
+  "error_count": 0,
+  "warning_count": 8,
+  "info_count": 1,
+  "errors": [],
+  "warnings": [
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2023.CostOfRevenue not available: inconsistent: Revenue - CostOfRevenue - GrossProfit = 74333974000 PKR (tolerance 1000); observations PHASE15_REBIND_LUCK_2023_CONSOL_revenue_current, PHASE15_REBIND_LUCK_2023_CONSOL_cost_of_sales_current, LUCK_FY2023_CONSOL_PL_gross_profit_CUR_2023",
+      "period": "FY2023",
+      "metric": "CostOfRevenue",
+      "provenance": "inconsistent"
+    },
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2023.GrossProfit not available: inconsistent: Revenue - CostOfRevenue - GrossProfit = 74333974000 PKR (tolerance 1000); observations PHASE15_REBIND_LUCK_2023_CONSOL_revenue_current, PHASE15_REBIND_LUCK_2023_CONSOL_cost_of_sales_current, LUCK_FY2023_CONSOL_PL_gross_profit_CUR_2023",
+      "period": "FY2023",
+      "metric": "GrossProfit",
+      "provenance": "inconsistent"
+    },
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2022.Revenue not available: not reported in Stage B for this basis/period",
+      "period": "FY2022",
+      "metric": "Revenue",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2022.CostOfRevenue not available: not reported in Stage B for this basis/period",
+      "period": "FY2022",
+      "metric": "CostOfRevenue",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2023.CostOfRevenue: missing value kept as null"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2023.GrossProfit: missing value kept as null"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2022.Revenue: missing value kept as null"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2022.CostOfRevenue: missing value kept as null"
+    }
+  ],
+  "infos": [
+    {
+      "level": "info",
+      "code": "restatement_note_preserved",
+      "message": "FY2022 restatement cross-check metadata preserved from source dataset",
+      "decision": "Use AR2023 comparative figures as the working prior-period dataset; AR2022 originals are the independent cross-check.",
+      "differences": []
+    }
+  ],
+  "restatement_metadata": {
+    "source": "AR2022",
+    "schema_note": "Legacy key names: 'ar2024_original' = AR2022 original filing, 'ar2025_restated' = AR2023 comparative column.",
+    "pl_pdf_page": 274,
+    "sofp_pdf_page": 273,
+    "matches": {
+      "NetIncome": {
+        "ar2024_original": 36422670000.0,
+        "ar2025_restated": 36422670000.0,
+        "original_pdf_page": 274,
+        "original_pdf_path": "data/raw/psx/cement/LUCK/annual/FY2022.pdf",
+        "original_observation_id": "LUCK_FY2022_CONSOL_PL_profit_after_tax_CUR_2022",
+        "original_value_text": "36,422,670",
+        "status": "match"
+      },
+      "CurrentAssets": {
+        "ar2024_original": 175725553000.0,
+        "ar2025_restated": 175725553000.0,
+        "original_pdf_page": 273,
+        "original_pdf_path": "data/raw/psx/cement/LUCK/annual/FY2022.pdf",
+        "original_observation_id": "LUCK_FY2022_CONSOL_FP_current_assets_CUR_2022",
+        "original_value_text": "175,725,553",
+        "status": "match"
+      },
+      "CurrentLiabilities": {
+        "ar2024_original": 303928825000.0,
+        "ar2025_restated": 303928825000.0,
+        "original_pdf_page": 273,
+        "original_pdf_path": "data/raw/psx/cement/LUCK/annual/FY2022.pdf",
+        "original_observation_id": "LUCK_FY2022_CONSOL_FP_current_liabilities_CUR_2022",
+        "original_value_text": "303,928,825",
+        "status": "match"
+      },
+      "TotalEquity": {
+        "ar2024_original": 199758489000.0,
+        "ar2025_restated": 199758489000.0,
+        "original_pdf_page": 273,
+        "original_pdf_path": "data/raw/psx/cement/LUCK/annual/FY2022.pdf",
+        "original_observation_id": "LUCK_FY2022_CONSOL_FP_equity_CUR_2022",
+        "original_value_text": "199,758,489",
+        "status": "match"
+      }
+    },
+    "differences": {},
+    "decision": "Use AR2023 comparative figures as the working prior-period dataset; AR2022 originals are the independent cross-check."
+  },
+  "summary": {
+    "periods_checked": [
+      "FY2022",
+      "FY2023"
+    ],
+    "fields_checked": [
+      "Revenue",
+      "CostOfRevenue",
+      "GrossProfit",
+      "NetIncome",
+      "CurrentAssets",
+      "CurrentLiabilities",
+      "TotalLiabilities",
+      "TotalEquity"
+    ],
+    "currency": "PKR",
+    "basis": "consolidated"
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "ticker": "SEARL",
+  "period": "FY2024",
+  "prior_period": "FY2023",
+  "report_type": "company_report",
+  "basis": "unconsolidated",
+  "tier": 3,
+  "generated_at": "2026-12-08T06:20:14.773613+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "SEARL_FY2024_UNCONSOL_FP_current_liabilities_CMP_2023",
+    "SEARL_FY2024_UNCONSOL_FP_current_liabilities_CUR_2024",
+    "SEARL_FY2024_UNCONSOL_FP_equity_CMP_2023",
+    "SEARL_FY2024_UNCONSOL_FP_equity_CUR_2024",
+    "SEARL_FY2024_UNCONSOL_FP_total_assets_CMP_2023",
+    "SEARL_FY2024_UNCONSOL_FP_total_assets_CUR_2024",
+    "SEARL_FY2024_UNCONSOL_FP_total_liabilities_CMP_2023",
+    "SEARL_FY2024_UNCONSOL_FP_total_liabilities_CUR_2024",
+    "SEARL_FY2024_UNCONSOL_PL_cost_of_sales_CMP_2023",
+    "SEARL_FY2024_UNCONSOL_PL_cost_of_sales_CUR_2024",
+    "SEARL_FY2024_UNCONSOL_PL_gross_profit_CMP_2023",
+    "SEARL_FY2024_UNCONSOL_PL_gross_profit_CUR_2024",
+    "SEARL_FY2024_UNCONSOL_PL_profit_after_tax_CMP_2023",
+    "SEARL_FY2024_UNCONSOL_PL_profit_after_tax_CUR_2024",
+    "SEARL_FY2024_UNCONSOL_PL_revenue_CMP_2023",
+    "SEARL_FY2024_UNCONSOL_PL_revenue_CUR_2024"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [],
+  "registry_entry": {
+    "ticker": "SEARL",
+    "name": "The Searle Company Limited",
+    "sector": "pharmaceuticals",
+    "period": "FY2024",
+    "prior_period": "FY2023",
+    "basis": "unconsolidated",
+    "fiscal_year_end": "2024-06-30",
+    "tier": 3,
+    "eligible": true,
+    "completeness": "partial",
+    "periods_in_report": [
+      "FY2024",
+      "FY2023"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2024 annual report, comparative column",
+      "independent_prior_filing": true
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": true,
+    "source_flags": [],
+    "reasons": [
+      "missing or inconsistent required fields: FY2024 CurrentAssets, FY2023 CurrentAssets"
+    ],
+    "field_status": {
+      "FY2024": {
+        "reported": 7,
+        "derived": 0,
+        "missing": 1,
+        "inconsistent": 0
+      },
+      "FY2023": {
+        "reported": 7,
+        "derived": 0,
+        "missing": 1,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 20,
+        "moderate": 3
+      },
+      "pdfs": {
+        "data/raw/company_expansion/pharmaceuticals/SEARL/annual/FY2024.pdf": "archive",
+        "data/raw/company_expansion/pharmaceuticals/SEARL/annual/FY2023.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 23,
+      "text_matched": 23,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": []
+  },
+  "verification_summary": {
+    "total_claims": 14,
+    "supported": 14,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 14,
+    "independent_pdf_contradicted": 0,
+    "limited_independence_supported": 0,
+    "unverifiable_claims": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/SEARL/FY2024/SEARL_FY2024_annual.json",
+      "sha256": "f8bf8e5d69cdc25b0a830f310f75d1a8d700530f6f6705fb8036aeb203ee726f"
+    },
+    "clean_path": {
+      "path": "data/companies/SEARL/FY2024/SEARL_FY2024_cleaned.json",
+      "sha256": "f616eec1c4543e588bbb11952f5a39bf9920daa1a3182d719d1508cb47d3e382"
+    },
+    "validation_path": {
+      "path": "data/companies/SEARL/FY2024/SEARL_FY2024_validation.json",
+      "sha256": "82897d30ce7fbf47b6b758f225ca5623c2e7ab9a2b27473c8a27bb4375f06236"
+    },
+    "metrics_path": {
+      "path": "data/companies/SEARL/FY2024/SEARL_FY2024_metrics.json",
+      "sha256": "1536cd8f97a1a2c954ed41937d184f9540bff1503ffd3f34aaa5e2e1092067da"
+    },
+    "reference_path": {
+      "path": "data/companies/SEARL/FY2024/SEARL_FY2024_independent_reference.json",
+      "sha256": "7b66b04390b04c0787316789798ccbab31edc417dc641a48c3988ad446544eea"
+    },
+    "report_txt_path": {
+      "path": "data/companies/SEARL/FY2024/SEARL_FY2024_report.txt",
+      "sha256": "cb87c913a89e2214604f45f4974a228845f8f2ae7e372c4de0b7f26f26369a0a"
+    },
+    "report_json_path": {
+      "path": "data/companies/SEARL/FY2024/SEARL_FY2024_report.json",
+      "sha256": "74c38202c711a321d6e27eda63ac40cdd6b882415c6b9e480ef5109a09d6356e"
+    },
+    "claims_path": {
+      "path": "data/companies/SEARL/FY2024/SEARL_FY2024_claims.json",
+      "sha256": "306ff544eed1bfda2093de89d3ed20bf1bdc75bf7e84f40dbd3ef0a275d92e1c"
+    },
+    "verification_path": {
+      "path": "data/companies/SEARL/FY2024/SEARL_FY2024_verification.json",
+      "sha256": "9995d9609633dad53aeb7b04e83429740161effc871c43f5e028808b800534b0"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/SEARL/FY2024/SEARL_FY2024_independent_verification.json",
+      "sha256": "1f6fde641accdb737e737103e6617da603fce930af3e0ccbe2cb3f4410358582"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/SEARL/FY2024/SEARL_FY2024_pdf_verification.json",
+      "sha256": "26cf573d7b85c29645ccea72ecbad892fed7c5fc71c12d61f61fda15ad65f5e8"
+    },
+    "refinement_path": {
+      "path": "data/companies/SEARL/FY2024/SEARL_FY2024_refinement.json",
+      "sha256": "fb9842c529f55b027825bdfb68c5a10661e19985833f315cccee68119750c411"
+    },
+    "summary_path": {
+      "path": "data/companies/SEARL/FY2024/SEARL_FY2024_mid2_pipeline_summary.json",
+      "sha256": "d62c14e999cd25ae62fe16ee664fba4a4d141babfda698270795de9c42c61929"
+    }
+  }
+}

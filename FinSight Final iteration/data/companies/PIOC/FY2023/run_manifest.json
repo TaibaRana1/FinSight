@@ -1,0 +1,170 @@
+{
+  "ticker": "PIOC",
+  "period": "FY2023",
+  "prior_period": "FY2022",
+  "report_type": "company_report",
+  "basis": "separate",
+  "tier": 3,
+  "generated_at": "2026-12-08T06:20:11.635893+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "PIOC_FY2023_SEPARATE_FP_current_assets_CMP_2022",
+    "PIOC_FY2023_SEPARATE_FP_current_assets_CUR_2023",
+    "PIOC_FY2023_SEPARATE_FP_current_liabilities_CUR_2023",
+    "PIOC_FY2023_SEPARATE_FP_equity_CMP_2022",
+    "PIOC_FY2023_SEPARATE_FP_equity_CUR_2023",
+    "PIOC_FY2023_SEPARATE_FP_total_assets_CMP_2022",
+    "PIOC_FY2023_SEPARATE_FP_total_assets_CUR_2023",
+    "PIOC_FY2023_SEPARATE_PL_cost_of_sales_CMP_2022",
+    "PIOC_FY2023_SEPARATE_PL_cost_of_sales_CUR_2023",
+    "PIOC_FY2023_SEPARATE_PL_gross_profit_CMP_2022",
+    "PIOC_FY2023_SEPARATE_PL_gross_profit_CUR_2023",
+    "PIOC_FY2023_SEPARATE_PL_operating_profit_CMP_2022",
+    "PIOC_FY2023_SEPARATE_PL_operating_profit_CUR_2023",
+    "PIOC_FY2023_SEPARATE_PL_profit_after_tax_CMP_2022",
+    "PIOC_FY2023_SEPARATE_PL_profit_after_tax_CUR_2023",
+    "PIOC_FY2023_SEPARATE_PL_revenue_CMP_2022",
+    "PIOC_FY2023_SEPARATE_PL_revenue_CUR_2023"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [
+    "FY2023 TotalLiabilities derived as TotalAssets - TotalEquity",
+    "FY2022 TotalLiabilities derived as TotalAssets - TotalEquity"
+  ],
+  "registry_entry": {
+    "ticker": "PIOC",
+    "name": "Pioneer Cement Limited",
+    "sector": "cement",
+    "period": "FY2023",
+    "prior_period": "FY2022",
+    "basis": "separate",
+    "fiscal_year_end": "2023-06-30",
+    "tier": 3,
+    "eligible": true,
+    "completeness": "partial",
+    "periods_in_report": [
+      "FY2023",
+      "FY2022"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2023 annual report, comparative column",
+      "independent_prior_filing": true
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": true,
+    "source_flags": [],
+    "reasons": [
+      "missing or inconsistent required fields: FY2022 CurrentLiabilities"
+    ],
+    "field_status": {
+      "FY2023": {
+        "reported": 7,
+        "derived": 1,
+        "missing": 0,
+        "inconsistent": 0
+      },
+      "FY2022": {
+        "reported": 6,
+        "derived": 1,
+        "missing": 1,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [
+      "FY2022 TotalLiabilities",
+      "FY2023 TotalLiabilities"
+    ],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 17,
+        "moderate": 7
+      },
+      "pdfs": {
+        "data/raw/psx/cement/PIOC/annual/FY2023.pdf": "archive",
+        "data/raw/psx/cement/PIOC/annual/FY2022.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 24,
+      "text_matched": 24,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": [
+      "FY2023 TotalLiabilities derived as TotalAssets - TotalEquity",
+      "FY2022 TotalLiabilities derived as TotalAssets - TotalEquity"
+    ]
+  },
+  "verification_summary": {
+    "total_claims": 16,
+    "supported": 16,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 12,
+    "independent_pdf_contradicted": 0,
+    "limited_independence_supported": 4,
+    "unverifiable_claims": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/PIOC/FY2023/PIOC_FY2023_annual.json",
+      "sha256": "128d5d6e77c51f7996762a742fa301f829f18824a0371242ee962648980a567f"
+    },
+    "clean_path": {
+      "path": "data/companies/PIOC/FY2023/PIOC_FY2023_cleaned.json",
+      "sha256": "5e63cf181904c30654339e283a76d5fd2da05688c50464b3b22506c34ed0c6dd"
+    },
+    "validation_path": {
+      "path": "data/companies/PIOC/FY2023/PIOC_FY2023_validation.json",
+      "sha256": "46cd1c0cf143b43dd26c9b4dc38c95f842b55073b1b135a1c9e1f716ef370511"
+    },
+    "metrics_path": {
+      "path": "data/companies/PIOC/FY2023/PIOC_FY2023_metrics.json",
+      "sha256": "8818f14a99bcc18089e848d2c989f668c25b444abaaba7592f0c611537a49a84"
+    },
+    "reference_path": {
+      "path": "data/companies/PIOC/FY2023/PIOC_FY2023_independent_reference.json",
+      "sha256": "e4a2bc707dd27a2f2de3b8597b138f641f38d9c580f78793c5fdd5eb7c4fbe22"
+    },
+    "report_txt_path": {
+      "path": "data/companies/PIOC/FY2023/PIOC_FY2023_report.txt",
+      "sha256": "8f85313d9758664a804facadd46e7254f79e1b698ebc55b594be6b18215dd2dd"
+    },
+    "report_json_path": {
+      "path": "data/companies/PIOC/FY2023/PIOC_FY2023_report.json",
+      "sha256": "92317d29042e26d76aa2492fd63213e6f0405217e1bd8c51536b155224d580a4"
+    },
+    "claims_path": {
+      "path": "data/companies/PIOC/FY2023/PIOC_FY2023_claims.json",
+      "sha256": "3a7eee5bde6ce7bb9bb97055b3c6aaf15a93634fbd8c4b8a06ff6780c0eab1bc"
+    },
+    "verification_path": {
+      "path": "data/companies/PIOC/FY2023/PIOC_FY2023_verification.json",
+      "sha256": "4ce14da4fb0d42e2421d9cfc0323da7f4e3a25be26d6c76d8caf8e74050538f5"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/PIOC/FY2023/PIOC_FY2023_independent_verification.json",
+      "sha256": "8ad16d201557b4a7650f0f01733a635507caced1dd2393f1dfd02fc325c3398a"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/PIOC/FY2023/PIOC_FY2023_pdf_verification.json",
+      "sha256": "fd15f89b7f2103fad2cb1ec17d62df45a745efffbf29dfad1a2a35835af2d1a6"
+    },
+    "refinement_path": {
+      "path": "data/companies/PIOC/FY2023/PIOC_FY2023_refinement.json",
+      "sha256": "2fdc08495ecd162ab19496967eedaedf850da3aa842221afae31ee2f7f46a1d0"
+    },
+    "summary_path": {
+      "path": "data/companies/PIOC/FY2023/PIOC_FY2023_mid2_pipeline_summary.json",
+      "sha256": "ad5cac19d7c610b432642ed1670dba7275c61869f9df1eeefa669b7d111fd87b"
+    }
+  }
+}

@@ -20,7 +20,7 @@
   <header class="hero mid2-hero">
     <div class="hero__top">
       <div>
-        <p class="hero__eyebrow">Reference report · Systems Limited (SYS) · FY2024–FY2025</p>
+        <p class="hero__eyebrow" id="mid2-hero-eyebrow">Company report · generation &amp; verification</p>
         <h1 class="hero__mark">FinSight</h1>
       </div>
       {% set active_nav = 'research' %}
@@ -28,13 +28,14 @@
       {% include 'partials/finsight_nav.html' %}
     </div>
     <p class="hero__pitch">
-      SYS evidence-grounded reference report (Mid-2): inspect the pre-generated Systems Limited
-      report retrieved from disk, extracted claims, independent verification, live error demos,
-      and external PDF verification against official SYS evidence.
+      Evidence-grounded company reports (Mid-2): pick a company and financial year, generate its
+      report from Stage B corrected observations, then inspect extracted claims, source,
+      calculation and claim verification against the annual-report PDF pages, data quality, live error demos and
+      external PDF verification.
     </p>
     <div class="reporting-sublinks" aria-label="Related dossier and research surfaces">
       <span>Context links:</span>
-      <a href="/dossier?company=SYS{% if mid2_context and mid2_context.period %}&period={{ mid2_context.period }}{% endif %}">Company Intelligence (SYS Dossier)</a>
+      <a id="mid2-dossier-link" href="/dossier?company={{ (mid2_context.requested_company if mid2_context and mid2_context.requested_company else 'SYS') }}{% if mid2_context and mid2_context.period %}&period={{ mid2_context.period }}{% endif %}">Company Intelligence (Dossier)</a>
       <a href="/research">Research Reports</a>
       <a href="/ccai">Cross-Company Intelligence</a>
       <a href="/causes">Anomaly Causes</a>
@@ -43,58 +44,93 @@
       {% endif %}
     </div>
     <ol class="pipeline mid2-pipeline" aria-label="Mid2 auditing pipeline">
-      <li><span>01</span>Cleaned data</li>
+      <li><span>01</span>Stage B data</li>
       <li><span>02</span>Python metrics</li>
-      <li><span>03</span>Pre-generated report</li>
+      <li><span>03</span>Generated report</li>
       <li><span>04</span>Claim extraction</li>
       <li><span>05</span>Verification</li>
     </ol>
   </header>
 
   <div class="workspace-shell">
-    <section class="workspace-card" aria-label="Mid2 Systems Limited audit">
+    <section class="workspace-card" aria-label="Mid2 company report and audit"
+      id="mid2-root"
+      data-initial-company="{{ mid2_context.requested_company if mid2_context and mid2_context.requested_company else '' }}"
+      data-initial-period="{{ mid2_context.requested_period if mid2_context and mid2_context.requested_period else '' }}">
       <div class="reporting-notice reporting-notice--info" role="note" aria-label="Mid-2 coverage and generation status">
-        <span class="reporting-badge reporting-badge--reference">Reference report</span>
-        <strong>SYS evidence-grounded reference report.</strong>
-        Coverage: <strong>Systems Limited (SYS) only · FY2024–FY2025</strong>.
-        The existing gold report is <strong>pre-generated and retrieved from disk</strong> —
-        <strong>not a live report-generation operation</strong>.
-        For consolidated company intelligence across all covered PSX issuers, open
-        <a href="/dossier?company=SYS{% if mid2_context and mid2_context.period %}&period={{ mid2_context.period }}{% endif %}">Company Intelligence (/dossier)</a>.
+        <span class="reporting-badge reporting-badge--reference" id="mid2-mode-badge">Company report</span>
+        <span id="mid2-mode-text">
+          Reports are generated from <strong>Stage B corrected observations</strong> for every company-year
+          the eligibility registry supports, and each figure is traced to its annual-report PDF page.
+          <strong>SYS FY2025</strong> remains the curated reference report, retrieved from disk.
+        </span>
       </div>
-      {% if mid2_context and not mid2_context.supported %}
+      {% if mid2_context and not mid2_context.supported and mid2_context.message %}
       <div id="mid2-context-notice" class="reporting-notice reporting-notice--warn" role="alert">
         <strong>Coverage notice:</strong> {{ mid2_context.message }}
-        {% if mid2_context.company_id and mid2_context.company_id != 'SYS' %}
+        {% if mid2_context.company_id %}
         <a href="/dossier?company={{ mid2_context.company_id }}">Open {{ mid2_context.company_id }} in Company Intelligence</a>
         {% endif %}
       </div>
-      {% elif mid2_context and mid2_context.period %}
-      <div id="mid2-context-notice" class="reporting-notice reporting-notice--info" role="status">
-        <strong>Active context:</strong> SYS · {{ mid2_context.period }}
-        (viewing pre-generated SYS FY2024–FY2025 reference bundle).
-        <a href="/dossier?company=SYS&amp;period={{ mid2_context.period }}">Back to SYS Dossier ({{ mid2_context.period }})</a>
-      </div>
       {% endif %}
+
+      <section class="panel mid2-picker" aria-label="Choose company and year">
+        <div class="mid2-picker__row">
+          <label class="mid2-field">
+            <span>Company</span>
+            <select id="mid2-company-select" aria-describedby="mid2-picker-status">
+              <option value="">Loading companies…</option>
+            </select>
+          </label>
+          <label class="mid2-field">
+            <span>Financial year</span>
+            <select id="mid2-period-select" aria-describedby="mid2-picker-status" disabled>
+              <option value="">—</option>
+            </select>
+          </label>
+          <div class="mid2-picker__actions">
+            <button type="button" id="mid2-generate" class="btn" disabled>Generate report</button>
+            <button type="button" id="mid2-view" class="btn btn--ghost" disabled>View saved report</button>
+          </div>
+        </div>
+        <p id="mid2-picker-status" class="message" role="status" aria-live="polite">Loading the eligibility registry…</p>
+      </section>
+
       <div class="workspace-card__head">
         <div>
-          <p class="workspace-card__kicker">Reference report · Retrieved from disk (read-only gold artefact)</p>
-          <h2 class="workspace-card__title">Systems Limited (SYS) reference report &amp; audit</h2>
+          <p class="workspace-card__kicker" id="mid2-workspace-kicker">Company report</p>
+          <h2 class="workspace-card__title" id="mid2-workspace-title">Report &amp; audit</h2>
         </div>
         <span id="mid2-ready" class="ready-line">Loading verification outputs…</span>
       </div>
 
+      <section id="mid2-header" class="panel mid2-header" aria-label="Report header" hidden>
+        <dl class="mid2-header__grid">
+          <div><dt>Company</dt><dd id="mid2-h-company">—</dd></div>
+          <div><dt>Financial year</dt><dd id="mid2-h-period">—</dd></div>
+          <div><dt>Reporting period</dt><dd id="mid2-h-period-end">—</dd></div>
+          <div><dt>Comparison</dt><dd id="mid2-h-comparison">—</dd></div>
+          <div><dt>Data source</dt><dd id="mid2-h-source">—</dd></div>
+          <div><dt>Coverage</dt><dd id="mid2-h-tier">—</dd></div>
+          <div><dt>Verification status</dt><dd id="mid2-h-verification">—</dd></div>
+          <div><dt>Report writer</dt><dd id="mid2-h-genmode">—</dd></div>
+          <div><dt>Evidence coverage</dt><dd id="mid2-h-coverage">—</dd></div>
+          <div><dt>Derived figures</dt><dd id="mid2-h-derived">—</dd></div>
+          <div><dt>Missing / inconsistent</dt><dd id="mid2-h-missing">—</dd></div>
+        </dl>
+        <p id="mid2-h-notes" class="message" hidden></p>
+      </section>
+
       <div id="mid2-empty" class="mid2-empty" hidden>
         <div class="mid2-empty__icon" aria-hidden="true">&#9679;</div>
-        <h3 class="mid2-empty__title">Verification outputs not found yet</h3>
-        <p class="mid2-empty__text">
-          This page renders the gold outputs produced by the verification pipeline
-          (cleaned facts, metrics, report, claims and verification files). Once the
-          pipeline outputs are in the project folder, reload this page and every
-          number, claim and chart below is populated automatically.
+        <h3 class="mid2-empty__title" id="mid2-empty-title">Report not generated yet</h3>
+        <p class="mid2-empty__text" id="mid2-empty-text">
+          No pipeline outputs exist for this company-year yet. Use <strong>Generate report</strong>
+          above to run the pipeline (Stage B data, metrics, report, claim extraction and
+          verification). Every number, claim and chart below is then populated automatically.
         </p>
         <div id="mid2-empty-files" class="mid2-empty__files"></div>
-        <p class="mid2-empty__hint">Tip: everything on this tab is read-only — pipeline outputs are never modified by the UI.</p>
+        <p class="mid2-empty__hint">Generation writes only to this company-year's own folder; the Stage B dataset and PDFs are never modified.</p>
       </div>
 
       <div id="mid2-workspace-body">
@@ -120,10 +156,10 @@
       </nav>
 
       <div id="mid2-tab-dashboard" class="mid2-panel" hidden>
-        <p id="mid2-regime-note" class="message">Independent verification is primary when available; generation is a separate closed-loop check.</p>
-        <section class="kpi-grid mid1-kpi" aria-label="Independent verification trust summary">
+        <p id="mid2-regime-note" class="message">Claims are checked against the reference store. Only claims about the prior year are checked against a different filing (independent); current-year claims are checked against the same annual report the report was written from (limited independence). Generation is a separate, circular closed-loop check.</p>
+        <section class="kpi-grid mid1-kpi" aria-label="Reference verification trust summary">
           <article class="kpi-card">
-            <span class="kpi-card__label">Independent claim support</span>
+            <span class="kpi-card__label">Reference claim support</span>
             <strong id="mid2-trust" class="kpi-card__value">—</strong>
           </article>
           <article class="kpi-card">
@@ -158,6 +194,57 @@
           </article>
         </section>
 
+        <section class="panel mid2-trust" aria-label="Coverage-adjusted trust">
+          <h2 class="panel__title">Report trust (coverage-adjusted): <span id="mid2-trust-label">—</span></h2>
+          <p class="message"><strong>Independence:</strong> <span id="mid2-trust-independence">—</span></p>
+          <p id="mid2-trust-caveat" class="mid2-demo__note"></p>
+          <section class="kpi-grid mid1-kpi">
+            <article class="kpi-card">
+              <span class="kpi-card__label">Trust score</span>
+              <strong id="mid2-trust-adjusted" class="kpi-card__value">—</strong>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-card__label">Claim support</span>
+              <strong id="mid2-trust-support" class="kpi-card__value">—</strong>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-card__label">Independently verified (PDF)</span>
+              <strong id="mid2-trust-pdf" class="kpi-card__value">—</strong>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-card__label">Limited independence</span>
+              <strong id="mid2-trust-limited" class="kpi-card__value">—</strong>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-card__label">Unverifiable</span>
+              <strong id="mid2-trust-unverifiable" class="kpi-card__value kpi-card__value--warn">—</strong>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-card__label">Contradicted</span>
+              <strong id="mid2-trust-contradicted" class="kpi-card__value kpi-card__value--warn">—</strong>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-card__label">Evidence coverage</span>
+              <strong id="mid2-trust-coverage" class="kpi-card__value">—</strong>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-card__label">Directly reported</span>
+              <strong id="mid2-trust-direct" class="kpi-card__value">—</strong>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-card__label">Derived inputs</span>
+              <strong id="mid2-trust-derived" class="kpi-card__value kpi-card__value--warn">0</strong>
+            </article>
+          </section>
+          <p id="mid2-trust-method" class="mid2-demo__note"></p>
+          <ul id="mid2-trust-skipped" class="mid2-skipped"></ul>
+        </section>
+
+        <section class="panel" aria-label="Verification levels">
+          <h2 class="panel__title">Verification levels</h2>
+          <div id="mid2-levels" class="mid2-levels"></div>
+        </section>
+
         <section class="mid1-metrics" aria-label="Headline metrics">
           <div class="mid1-metrics__head">
             <h3 class="mid1-metrics__title" id="mid2-headline-title">Headline metrics</h3>
@@ -185,6 +272,41 @@
                 </tr>
               </thead>
               <tbody id="mid2-restatement"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Extended ratios">
+          <h2 class="panel__title">Extended ratios</h2>
+          <p class="mid2-demo__note">Operating margin, return on assets and return on equity, computed in Python. A ratio is shown as unavailable, never estimated, when an input is missing.</p>
+          <div class="mid1__table-wrap">
+            <table>
+              <thead><tr><th>Period</th><th>Ratio</th><th>Value</th><th>Formula</th><th>Note</th></tr></thead>
+              <tbody id="mid2-extended"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Data quality and provenance">
+          <h2 class="panel__title" id="mid2-dq-title">Data quality &amp; provenance</h2>
+          <p class="mid2-demo__note">Every input figure with its provenance: <b>reported</b> (Stage B observation),
+            <b>derived</b> (computed from reported figures, formula shown), <b>missing</b> (not reported) or
+            <b>inconsistent</b> (withheld because it failed an accounting identity or contradicted its cited page). Missing figures are never treated as zero.<br>
+            <b>Source evidence</b> grades each reported figure against its cited PDF page:
+            <b>Strong</b> = figure, line-item label, statement title and year found together, label and figure on one extracted line;
+            <b>Moderate</b> = figure and label found on the cited page, but PDF text extraction split them across lines;
+            <b>Manually curated</b> = SYS reference page references, curated by hand and not machine-audited.
+            "Unit not confirmed" means the page carries no detectable thousand/million declaration, so the unit could not be independently confirmed.
+            Not every figure has equally strong evidence.</p>
+          <div class="mid1__table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Period</th><th>Figure</th><th>Value</th><th>Provenance</th><th>Reason / formula</th>
+                  <th>Source label</th><th>PDF page</th><th>Source evidence</th><th>Observation</th>
+                </tr>
+              </thead>
+              <tbody id="mid2-data-quality"></tbody>
             </table>
           </div>
         </section>
@@ -222,7 +344,7 @@
                 <tr>
                   <th>Claim ID</th><th>Metric</th><th>Claimed</th><th>Period</th>
                   <th>Basis</th><th>Filing</th><th>Compare</th>
-                  <th>Evidence ID</th><th>Status</th><th>Mode</th>
+                  <th>Evidence ID</th><th>Status</th><th>Independence</th>
                 </tr>
               </thead>
               <tbody id="mid2-claims"></tbody>
@@ -239,7 +361,7 @@
               <thead>
                 <tr>
                   <th>Kind</th><th>Evidence ID</th><th>Metric</th><th>Period</th>
-                  <th>Value</th><th>Source</th><th>PDF page</th><th>Formula / inputs</th>
+                  <th>Value</th><th>Source</th><th>PDF page</th><th>Provenance</th><th>Formula / inputs</th>
                 </tr>
               </thead>
               <tbody id="mid2-evidence"></tbody>
@@ -252,7 +374,7 @@
         <section class="panel mid2-demo">
           <div class="mid2-demo__head">
             <div>
-              <h2 class="panel__title">Interactive error demo</h2>
+              <h2 class="panel__title">Interactive error demo <small id="mid2-demo-company"></small></h2>
               <p class="mid2-demo__note">
                 Inject a wrong calculation or a period mismatch, then watch the verifier
                 flag it live. Gold verification files on disk are not overwritten — use Reset to restore.
@@ -268,15 +390,16 @@
         </section>
 
         <section class="panel">
-          <h2 class="panel__title">Independent verification (primary)</h2>
-          <p class="mid2-demo__note">Matched against the independent reference store. Not the same as generation closed-loop trust.</p>
+          <h2 class="panel__title">Claim verification (primary)</h2>
+          <p class="mid2-demo__note">Each numeric claim is re-read from the original annual-report PDF page (Independently Verified (PDF)) and also matched against the reference store. "Limited Independence" means only the same extracted data agreed: the PDF figure could not be located unambiguously. The PDF value column is the figure read from the PDF (ratios recomputed from PDF-read inputs).</p>
+          <p id="mid2-pdf-check-note" class="message"></p>
           <div class="mid1__table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Claim ID</th><th>Metric</th><th>Period</th><th>Basis</th><th>Claimed</th>
-                  <th>Verified</th><th>Status</th><th>Mode</th><th>Temporal</th>
-                  <th>Source</th><th>Evidence IDs</th><th>Reason</th>
+                  <th>Claim ID</th><th>Metric</th><th>Period</th><th>Basis</th><th>Reported value</th>
+                  <th>Reference-store value</th><th>PDF value</th><th>Status</th><th>Independence</th>
+                  <th>Source PDF / page</th><th>Temporal</th><th>Evidence IDs</th><th>Explanation</th>
                 </tr>
               </thead>
               <tbody id="mid2-verification"></tbody>
@@ -291,9 +414,9 @@
             <table>
               <thead>
                 <tr>
-                  <th>Claim ID</th><th>Metric</th><th>Period</th><th>Basis</th><th>Claimed</th>
-                  <th>Verified</th><th>Status</th><th>Mode</th><th>Temporal</th>
-                  <th>Source</th><th>Evidence IDs</th><th>Reason</th>
+                  <th>Claim ID</th><th>Metric</th><th>Period</th><th>Basis</th><th>Reported value</th>
+                  <th>Reference-store value</th><th>PDF value</th><th>Status</th><th>Independence</th>
+                  <th>Source PDF / page</th><th>Temporal</th><th>Evidence IDs</th><th>Explanation</th>
                 </tr>
               </thead>
               <tbody id="mid2-generation-verification"></tbody>

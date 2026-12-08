@@ -4,3 +4,6 @@ python-dotenv>=1.0
 # Optional — enables the real AES-256-GCM demo cipher in the Security & Trail tab.
 # Without it, that tab shows an honest "unavailable" state instead of fake output.
 cryptography>=42.0
+# PDF page extraction for the Stage B / PSX extraction scripts (scripts/phase15,
+# scripts/psx_extraction) and the Phase 15 tests (imported as `fitz`).
+PyMuPDF>=1.23

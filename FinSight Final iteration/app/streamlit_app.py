@@ -1,4 +1,10 @@
-"""FinSight Mid-2 UI (separate from Mid-1).
+"""LEGACY FinSight Mid-2 UI: SYS-only reference interface (Streamlit).
+
+This interface reads only the curated Systems Limited (SYS) FY2025 reference outputs through
+``mid2_data.py``. It does not support other companies. The primary, multi-company Mid-2
+interface is the Flask page ``/mid2`` (``python app.py`` at the repository root, port 5000),
+which serves every eligible company-year in the eligibility registry. This file is kept for
+the existing SYS reference workflow and tests.
 
 Run:
     cd "FinSight Final iteration"
@@ -23,7 +29,7 @@ if str(ROOT) not in sys.path:
 
 import mid2_data as data
 
-st.set_page_config(page_title="FinSight Mid-2", layout="wide")
+st.set_page_config(page_title="FinSight Mid-2 (legacy, SYS only)", layout="wide")
 
 NAV = [
     "Dashboard",
@@ -434,8 +440,13 @@ def page_external_audit() -> None:
 
 
 def main() -> None:
-    st.title("FinSight Mid-2")
+    st.title("FinSight Mid-2 — legacy SYS-only reference interface")
     st.caption("Systems Limited auditing pipeline · separate from Mid-1 live demo")
+    st.warning(
+        "Legacy interface: this Streamlit app shows the Systems Limited (SYS) FY2025 reference "
+        "report only. For all eligible companies use the Flask Mid-2 interface at "
+        "http://127.0.0.1:5000/mid2 (run `python app.py` from the repository root)."
+    )
 
     with st.sidebar:
         st.markdown("### Mid-2 Navigation")

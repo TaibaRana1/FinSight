@@ -1,0 +1,169 @@
+{
+  "ticker": "ILP",
+  "period": "FY2022",
+  "prior_period": "FY2021",
+  "report_type": "company_report",
+  "basis": "separate",
+  "tier": 3,
+  "generated_at": "2026-12-08T06:19:52.827609+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "ILP_FY2022_SEPARATE_FP_current_assets_CMP_2021",
+    "ILP_FY2022_SEPARATE_FP_current_assets_CUR_2022",
+    "ILP_FY2022_SEPARATE_FP_current_liabilities_CMP_2021",
+    "ILP_FY2022_SEPARATE_FP_current_liabilities_CUR_2022",
+    "ILP_FY2022_SEPARATE_FP_equity_CMP_2021",
+    "ILP_FY2022_SEPARATE_FP_equity_CUR_2022",
+    "ILP_FY2022_SEPARATE_FP_total_assets_CMP_2021",
+    "ILP_FY2022_SEPARATE_FP_total_assets_CUR_2022",
+    "ILP_FY2022_SEPARATE_PL_gross_profit_CMP_2021",
+    "ILP_FY2022_SEPARATE_PL_gross_profit_CUR_2022",
+    "ILP_FY2022_SEPARATE_PL_operating_profit_CMP_2021",
+    "ILP_FY2022_SEPARATE_PL_operating_profit_CUR_2022",
+    "ILP_FY2022_SEPARATE_PL_profit_after_tax_CMP_2021",
+    "ILP_FY2022_SEPARATE_PL_profit_after_tax_CUR_2022",
+    "ILP_FY2022_SEPARATE_PL_revenue_CMP_2021",
+    "ILP_FY2022_SEPARATE_PL_revenue_CUR_2022"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [
+    "FY2022 TotalLiabilities derived as TotalAssets - TotalEquity",
+    "FY2021 TotalLiabilities derived as TotalAssets - TotalEquity"
+  ],
+  "registry_entry": {
+    "ticker": "ILP",
+    "name": "Interloop Limited",
+    "sector": "textile",
+    "period": "FY2022",
+    "prior_period": "FY2021",
+    "basis": "separate",
+    "fiscal_year_end": "2022-06-30",
+    "tier": 3,
+    "eligible": true,
+    "completeness": "partial",
+    "periods_in_report": [
+      "FY2022",
+      "FY2021"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2022 annual report, comparative column",
+      "independent_prior_filing": true
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": true,
+    "source_flags": [],
+    "reasons": [
+      "missing or inconsistent required fields: FY2022 CostOfRevenue, FY2021 CostOfRevenue"
+    ],
+    "field_status": {
+      "FY2022": {
+        "reported": 6,
+        "derived": 1,
+        "missing": 1,
+        "inconsistent": 0
+      },
+      "FY2021": {
+        "reported": 6,
+        "derived": 1,
+        "missing": 1,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [
+      "FY2021 TotalLiabilities",
+      "FY2022 TotalLiabilities"
+    ],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 13,
+        "moderate": 9
+      },
+      "pdfs": {
+        "data/raw/psx/textile/ILP/annual/FY2022.pdf": "archive",
+        "data/raw/psx/textile/ILP/annual/FY2021.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 22,
+      "text_matched": 22,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": [
+      "FY2022 TotalLiabilities derived as TotalAssets - TotalEquity",
+      "FY2021 TotalLiabilities derived as TotalAssets - TotalEquity"
+    ]
+  },
+  "verification_summary": {
+    "total_claims": 17,
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 15,
+    "independent_pdf_contradicted": 0,
+    "limited_independence_supported": 2,
+    "unverifiable_claims": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/ILP/FY2022/ILP_FY2022_annual.json",
+      "sha256": "8027da4d7ecc22093f71ae8d5730b646814a19f9524f35b2b7aaa03a1067a26f"
+    },
+    "clean_path": {
+      "path": "data/companies/ILP/FY2022/ILP_FY2022_cleaned.json",
+      "sha256": "9c0bd6207a4a72c10d5cbf339a01d23f761253cffe6bca3fc53ac813abf2c351"
+    },
+    "validation_path": {
+      "path": "data/companies/ILP/FY2022/ILP_FY2022_validation.json",
+      "sha256": "4cd47328a798a5e88a22e8dd44c658dfdf2ec3d072cbbc7be09b3c5560281fd4"
+    },
+    "metrics_path": {
+      "path": "data/companies/ILP/FY2022/ILP_FY2022_metrics.json",
+      "sha256": "cf0eb276bc19d1c4ca2fd9a2cb2cfed9b10706867cb4a8dba4193d30c0bad7f3"
+    },
+    "reference_path": {
+      "path": "data/companies/ILP/FY2022/ILP_FY2022_independent_reference.json",
+      "sha256": "3be76623315b2929618e82e85b09346517d37dd2ba52c067d9f1291407693b08"
+    },
+    "report_txt_path": {
+      "path": "data/companies/ILP/FY2022/ILP_FY2022_report.txt",
+      "sha256": "ed630463c7f1c30b325c4bfa9054bbc26511e272a4ec15e210b7add1aadd1d53"
+    },
+    "report_json_path": {
+      "path": "data/companies/ILP/FY2022/ILP_FY2022_report.json",
+      "sha256": "cfd97afce925f824e36323cd79f94744a0f6e1c83585ee0d3e0bd841f86ad4c4"
+    },
+    "claims_path": {
+      "path": "data/companies/ILP/FY2022/ILP_FY2022_claims.json",
+      "sha256": "24b4363752f95482f0ddbed45ecddcaa1a222296b9adae4ebf9e99b707d244fd"
+    },
+    "verification_path": {
+      "path": "data/companies/ILP/FY2022/ILP_FY2022_verification.json",
+      "sha256": "184e19ec0e3af1b39807aed90717057887a716678c3088c3464214a34f09a0f3"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/ILP/FY2022/ILP_FY2022_independent_verification.json",
+      "sha256": "191aff931a97529d98e9592b40967ba6131fd5a5596df54dae3d89b088c2257f"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/ILP/FY2022/ILP_FY2022_pdf_verification.json",
+      "sha256": "c7dde8cb3e5911eabe465b4206c343f723f9c5402fb0f1f0107a4ea2286b5e7f"
+    },
+    "refinement_path": {
+      "path": "data/companies/ILP/FY2022/ILP_FY2022_refinement.json",
+      "sha256": "2c61e9b8c6627d8d81a5100383a61f2787c516b29226879cb2167f03bb92df08"
+    },
+    "summary_path": {
+      "path": "data/companies/ILP/FY2022/ILP_FY2022_mid2_pipeline_summary.json",
+      "sha256": "27d2b26bb024037f32e195d4c019675e81dfcdae71e1e5291977b73fbd95a515"
+    }
+  }
+}

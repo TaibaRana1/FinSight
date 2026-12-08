@@ -1,0 +1,155 @@
+{
+  "entity": "SEARL",
+  "passed": true,
+  "error_count": 0,
+  "warning_count": 5,
+  "info_count": 3,
+  "errors": [],
+  "warnings": [
+    {
+      "level": "warning",
+      "code": "negative_value",
+      "message": "FY2024.NetIncome is negative: -3330859000.0",
+      "period": "FY2024",
+      "metric": "NetIncome"
+    },
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2024.CurrentAssets not available: not reported in Stage B for this basis/period",
+      "period": "FY2024",
+      "metric": "CurrentAssets",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2023.CurrentAssets not available: not reported in Stage B for this basis/period",
+      "period": "FY2023",
+      "metric": "CurrentAssets",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2024.CurrentAssets: missing value kept as null"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2023.CurrentAssets: missing value kept as null"
+    }
+  ],
+  "infos": [
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2024: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2024"
+    },
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2023: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2023"
+    },
+    {
+      "level": "info",
+      "code": "restatement_note_preserved",
+      "message": "FY2023 restatement cross-check metadata preserved from source dataset",
+      "decision": "Use AR2024 comparative figures as the working prior-period dataset; AR2023 originals are the independent cross-check.",
+      "differences": []
+    }
+  ],
+  "restatement_metadata": {
+    "source": "AR2023",
+    "schema_note": "Legacy key names: 'ar2024_original' = AR2023 original filing, 'ar2025_restated' = AR2024 comparative column.",
+    "pl_pdf_page": 73,
+    "sofp_pdf_page": 72,
+    "matches": {
+      "Revenue": {
+        "ar2024_original": 21641282000.0,
+        "ar2025_restated": 21641282000.0,
+        "original_pdf_page": 73,
+        "original_pdf_path": "data/raw/company_expansion/pharmaceuticals/SEARL/annual/FY2023.pdf",
+        "original_observation_id": "SEARL_FY2023_UNCONSOL_PL_revenue_CUR_2023",
+        "original_value_text": "21,641,282",
+        "status": "match"
+      },
+      "CostOfRevenue": {
+        "ar2024_original": 12097595000.0,
+        "ar2025_restated": 12097595000.0,
+        "original_pdf_page": 73,
+        "original_pdf_path": "data/raw/company_expansion/pharmaceuticals/SEARL/annual/FY2023.pdf",
+        "original_observation_id": "SEARL_FY2023_UNCONSOL_PL_cost_of_sales_CUR_2023",
+        "original_value_text": "(12,097,595)",
+        "status": "match"
+      },
+      "GrossProfit": {
+        "ar2024_original": 9543687000.0,
+        "ar2025_restated": 9543687000.0,
+        "original_pdf_page": 73,
+        "original_pdf_path": "data/raw/company_expansion/pharmaceuticals/SEARL/annual/FY2023.pdf",
+        "original_observation_id": "SEARL_FY2023_UNCONSOL_PL_gross_profit_CUR_2023",
+        "original_value_text": "9,543,687",
+        "status": "match"
+      },
+      "NetIncome": {
+        "ar2024_original": 302137000.0,
+        "ar2025_restated": 302137000.0,
+        "original_pdf_page": 73,
+        "original_pdf_path": "data/raw/company_expansion/pharmaceuticals/SEARL/annual/FY2023.pdf",
+        "original_observation_id": "SEARL_FY2023_UNCONSOL_PL_profit_after_tax_CUR_2023",
+        "original_value_text": "302,137",
+        "status": "match"
+      },
+      "CurrentLiabilities": {
+        "ar2024_original": 16839490000.0,
+        "ar2025_restated": 16839490000.0,
+        "original_pdf_page": 72,
+        "original_pdf_path": "data/raw/company_expansion/pharmaceuticals/SEARL/annual/FY2023.pdf",
+        "original_observation_id": "SEARL_FY2023_UNCONSOL_FP_current_liabilities_CUR_2023",
+        "original_value_text": "16,839,490",
+        "status": "match"
+      },
+      "TotalLiabilities": {
+        "ar2024_original": 23131547000.0,
+        "ar2025_restated": 23131547000.0,
+        "original_pdf_page": 72,
+        "original_pdf_path": "data/raw/company_expansion/pharmaceuticals/SEARL/annual/FY2023.pdf",
+        "original_observation_id": "SEARL_FY2023_UNCONSOL_FP_total_liabilities_CUR_2023",
+        "original_value_text": "23,131,547",
+        "status": "match"
+      },
+      "TotalEquity": {
+        "ar2024_original": 27668759000.0,
+        "ar2025_restated": 27668759000.0,
+        "original_pdf_page": 72,
+        "original_pdf_path": "data/raw/company_expansion/pharmaceuticals/SEARL/annual/FY2023.pdf",
+        "original_observation_id": "SEARL_FY2023_UNCONSOL_FP_equity_CUR_2023",
+        "original_value_text": "27,668,759",
+        "status": "match"
+      }
+    },
+    "differences": {},
+    "decision": "Use AR2024 comparative figures as the working prior-period dataset; AR2023 originals are the independent cross-check."
+  },
+  "summary": {
+    "periods_checked": [
+      "FY2023",
+      "FY2024"
+    ],
+    "fields_checked": [
+      "Revenue",
+      "CostOfRevenue",
+      "GrossProfit",
+      "NetIncome",
+      "CurrentAssets",
+      "CurrentLiabilities",
+      "TotalLiabilities",
+      "TotalEquity"
+    ],
+    "currency": "PKR",
+    "basis": "unconsolidated"
+  }
+}

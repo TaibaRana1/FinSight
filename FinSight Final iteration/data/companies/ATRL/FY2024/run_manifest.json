@@ -1,0 +1,160 @@
+{
+  "ticker": "ATRL",
+  "period": "FY2024",
+  "prior_period": "FY2023",
+  "report_type": "company_report",
+  "basis": "consolidated",
+  "tier": 3,
+  "generated_at": "2026-12-08T06:19:43.835707+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "ATRL_FY2024_CONSOL_FP_current_assets_CMP_2023",
+    "ATRL_FY2024_CONSOL_FP_current_assets_CUR_2024",
+    "ATRL_FY2024_CONSOL_FP_current_liabilities_CMP_2023",
+    "ATRL_FY2024_CONSOL_FP_current_liabilities_CUR_2024",
+    "ATRL_FY2024_CONSOL_FP_total_assets_CMP_2023",
+    "ATRL_FY2024_CONSOL_FP_total_assets_CUR_2024",
+    "ATRL_FY2024_CONSOL_PL_cost_of_sales_CMP_2023",
+    "ATRL_FY2024_CONSOL_PL_cost_of_sales_CUR_2024",
+    "ATRL_FY2024_CONSOL_PL_gross_profit_CMP_2023",
+    "ATRL_FY2024_CONSOL_PL_gross_profit_CUR_2024",
+    "ATRL_FY2024_CONSOL_PL_operating_profit_CMP_2023",
+    "ATRL_FY2024_CONSOL_PL_operating_profit_CUR_2024",
+    "ATRL_FY2024_CONSOL_PL_profit_after_tax_CMP_2023",
+    "ATRL_FY2024_CONSOL_PL_profit_after_tax_CUR_2024",
+    "ATRL_FY2024_CONSOL_PL_revenue_CMP_2023",
+    "ATRL_FY2024_CONSOL_PL_revenue_CUR_2024"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [],
+  "registry_entry": {
+    "ticker": "ATRL",
+    "name": "Attock Refinery Limited",
+    "sector": "refinery",
+    "period": "FY2024",
+    "prior_period": "FY2023",
+    "basis": "consolidated",
+    "fiscal_year_end": "2024-06-30",
+    "tier": 3,
+    "eligible": true,
+    "completeness": "partial",
+    "periods_in_report": [
+      "FY2024",
+      "FY2023"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2024 annual report, comparative column",
+      "independent_prior_filing": true
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": true,
+    "source_flags": [],
+    "reasons": [
+      "missing or inconsistent required fields: FY2024 TotalLiabilities, FY2024 TotalEquity, FY2023 TotalLiabilities, FY2023 TotalEquity"
+    ],
+    "field_status": {
+      "FY2024": {
+        "reported": 6,
+        "derived": 0,
+        "missing": 2,
+        "inconsistent": 0
+      },
+      "FY2023": {
+        "reported": 6,
+        "derived": 0,
+        "missing": 2,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 14,
+        "moderate": 8
+      },
+      "pdfs": {
+        "data/raw/company_expansion/refinery/ATRL/annual/FY2024.pdf": "archive",
+        "data/raw/company_expansion/refinery/ATRL/annual/FY2023.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 22,
+      "text_matched": 22,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": []
+  },
+  "verification_summary": {
+    "total_claims": 15,
+    "supported": 15,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 12,
+    "independent_pdf_contradicted": 0,
+    "limited_independence_supported": 3,
+    "unverifiable_claims": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/ATRL/FY2024/ATRL_FY2024_annual.json",
+      "sha256": "03ca32d2cbda9125f859085ecfe53aed4563507f20c5304a039a3b24ed3ef14d"
+    },
+    "clean_path": {
+      "path": "data/companies/ATRL/FY2024/ATRL_FY2024_cleaned.json",
+      "sha256": "8761980a9fa27a8493370fbd2403da87dec23ca2a5d31e7b54158235cc83190a"
+    },
+    "validation_path": {
+      "path": "data/companies/ATRL/FY2024/ATRL_FY2024_validation.json",
+      "sha256": "7c1f576600d254c47cc718b2e607a3621d81be1fae0602afe60f5ed74ebda18c"
+    },
+    "metrics_path": {
+      "path": "data/companies/ATRL/FY2024/ATRL_FY2024_metrics.json",
+      "sha256": "70c624f120d05ee3c0ed4d5422567ec2350ee6d52551992d2c2d1b1815a43eff"
+    },
+    "reference_path": {
+      "path": "data/companies/ATRL/FY2024/ATRL_FY2024_independent_reference.json",
+      "sha256": "cc32f6d35419b88de017676c7f30832b50ee5c56938b0b225e3fb6e0f015eee3"
+    },
+    "report_txt_path": {
+      "path": "data/companies/ATRL/FY2024/ATRL_FY2024_report.txt",
+      "sha256": "799028912c4a898f6cf9b415f0a1fa7ea865a6a14ee8f27ca620a897f85b7b8b"
+    },
+    "report_json_path": {
+      "path": "data/companies/ATRL/FY2024/ATRL_FY2024_report.json",
+      "sha256": "9075f5a0eb2d987fbedf7f5982ebeb05b3819697b1e4a393b801a4a355af0993"
+    },
+    "claims_path": {
+      "path": "data/companies/ATRL/FY2024/ATRL_FY2024_claims.json",
+      "sha256": "53a02be2b5e403f3dffcb8802cf5d84861d0c782ce02dac1a2a65de26c0cc5a4"
+    },
+    "verification_path": {
+      "path": "data/companies/ATRL/FY2024/ATRL_FY2024_verification.json",
+      "sha256": "bf65d0cb442fcd21102b40e1b1c7e6ebc27e263b87c5ec90755d751368bb60fe"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/ATRL/FY2024/ATRL_FY2024_independent_verification.json",
+      "sha256": "446a1f62d83143e9783619cc2d8f72e0471c19981fc660ddaed8c3b00d4f8a0c"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/ATRL/FY2024/ATRL_FY2024_pdf_verification.json",
+      "sha256": "fcde3ac3a3c6479f4face54f327e23985c73a902a4468ef0185e6b16d236d834"
+    },
+    "refinement_path": {
+      "path": "data/companies/ATRL/FY2024/ATRL_FY2024_refinement.json",
+      "sha256": "78a09d8a922a383295581b499751f1deaf66fb077130045b3b9ddf1fa7f2d226"
+    },
+    "summary_path": {
+      "path": "data/companies/ATRL/FY2024/ATRL_FY2024_mid2_pipeline_summary.json",
+      "sha256": "80096b16ece4f2cdad8828b701c1c2d90498890d808bc4afeba971439285cd85"
+    }
+  }
+}

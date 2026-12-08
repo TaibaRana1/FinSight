@@ -43,11 +43,12 @@ Flask is **optional** and **not** required for Enterprise to run. Keep demos on 
 ## Quick start
 
 ```bash
-pip install -r requirements.txt   # Flask, requests, python-dotenv (+ optional: cryptography)
+pip install -r requirements.txt   # Flask, requests, python-dotenv, PyMuPDF (+ optional: cryptography)
 python app.py
 # open http://127.0.0.1:5000/  — redirects to Final Iteration (/mid2)
 #   /mid1 — FYP-1 Mid Evaluation (optional LLM)
-#   /mid2 — Final Iteration (Systems Limited)
+#   /mid2 — Final Iteration: multi-company report generation & verification (primary Mid-2 UI;
+#           SYS FY2025 curated reference + every eligible Stage B company-year)
 #   /dossier — Unified Financial Intelligence Dossier (Trust + Causes + CCAI; Milestone 4)
 #   /api/dossier/SYS — Trust-only consolidated dossier JSON
 #   /api/dossier/KOHC — Causes + CCAI synthesised dossier JSON (Tier A example)
@@ -111,7 +112,9 @@ python pipeline_mid2.py --skip-pdf-ingest --max-retries 1
 
 - Working FY2024 statement figures follow **AR2025 restated** comparatives.
 - **Original vs restated** FY2024 ratios are exposed (Flask dashboard + Enterprise `SYS_DUAL_BASIS_FY2024`).
-- **Independent verification** is the primary trust regime; generation closed-loop is labeled separately.
+- **Reference verification** is the primary trust regime. Each claim is labelled `independent` (checked against an independent prior-year original filing) or `limited_independence` (checked against the same cited Stage B observation, which confirms consistency with the cited evidence, not the correctness of the original figure). Generation closed-loop (circular) is labeled separately.
+- The primary Mid-2 interface is Flask `/mid2`. `app/streamlit_app.py` is a **legacy SYS-only** reference interface and does not support other companies.
+- Reports are written by the deterministic template writer unless an LLM provider is configured; the UI shows the generation mode. Live LLM generation has not been tested.
 - Trust scores are **not interchangeable** — see `enterprise/docs/TRUST_SCORES.md` (legacy root pipeline weighted deduction ≠ Mid-2/Enterprise claim support rate ≠ fraud risk).
 - Enterprise Claims embeds a **static Mid-2 snapshot** (`sys.ts`); `npm run test:sys-snapshot` fails if Mid-2 `generated_at` drifts.
 - Simulated UI roles are **not** real login security — see `DEPLOYMENT.md` §12.

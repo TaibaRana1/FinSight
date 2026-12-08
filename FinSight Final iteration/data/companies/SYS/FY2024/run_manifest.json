@@ -1,0 +1,168 @@
+{
+  "ticker": "SYS",
+  "period": "FY2024",
+  "prior_period": "FY2023",
+  "report_type": "company_report",
+  "basis": "consolidated",
+  "tier": 3,
+  "generated_at": "2026-12-08T06:20:18.162417+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "SYS_FY2024_CONSOL_FP_current_assets_CMP_2023",
+    "SYS_FY2024_CONSOL_FP_current_assets_CUR_2024",
+    "SYS_FY2024_CONSOL_FP_current_liabilities_CMP_2023",
+    "SYS_FY2024_CONSOL_FP_current_liabilities_CUR_2024",
+    "SYS_FY2024_CONSOL_FP_equity_CMP_2023",
+    "SYS_FY2024_CONSOL_FP_equity_CUR_2024",
+    "SYS_FY2024_CONSOL_FP_total_assets_CMP_2023",
+    "SYS_FY2024_CONSOL_FP_total_assets_CUR_2024",
+    "SYS_FY2024_CONSOL_PL_gross_profit_CMP_2023",
+    "SYS_FY2024_CONSOL_PL_gross_profit_CUR_2024",
+    "SYS_FY2024_CONSOL_PL_operating_profit_CMP_2023",
+    "SYS_FY2024_CONSOL_PL_operating_profit_CUR_2024",
+    "SYS_FY2024_CONSOL_PL_profit_after_tax_CMP_2023",
+    "SYS_FY2024_CONSOL_PL_profit_after_tax_CUR_2024",
+    "SYS_FY2024_CONSOL_PL_revenue_CMP_2023",
+    "SYS_FY2024_CONSOL_PL_revenue_CUR_2024"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [
+    "FY2024 TotalLiabilities derived as TotalAssets - TotalEquity",
+    "FY2023 TotalLiabilities derived as TotalAssets - TotalEquity"
+  ],
+  "registry_entry": {
+    "ticker": "SYS",
+    "name": "Systems Limited",
+    "sector": "technology",
+    "period": "FY2024",
+    "prior_period": "FY2023",
+    "basis": "consolidated",
+    "fiscal_year_end": "2024-12-31",
+    "tier": 3,
+    "eligible": true,
+    "completeness": "partial",
+    "periods_in_report": [
+      "FY2024",
+      "FY2023"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2024 annual report, comparative column",
+      "independent_prior_filing": true
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": true,
+    "source_flags": [],
+    "reasons": [
+      "missing or inconsistent required fields: FY2024 CostOfRevenue, FY2023 CostOfRevenue"
+    ],
+    "field_status": {
+      "FY2024": {
+        "reported": 6,
+        "derived": 1,
+        "missing": 1,
+        "inconsistent": 0
+      },
+      "FY2023": {
+        "reported": 6,
+        "derived": 1,
+        "missing": 1,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [
+      "FY2023 TotalLiabilities",
+      "FY2024 TotalLiabilities"
+    ],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "moderate": 22
+      },
+      "pdfs": {
+        "data/raw/company_expansion/technology/SYS/annual/FY2024.pdf": "archive",
+        "data/raw/company_expansion/technology/SYS/annual/FY2023.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 22,
+      "text_matched": 22,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": [
+      "FY2024 TotalLiabilities derived as TotalAssets - TotalEquity",
+      "FY2023 TotalLiabilities derived as TotalAssets - TotalEquity"
+    ]
+  },
+  "verification_summary": {
+    "total_claims": 17,
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 15,
+    "independent_pdf_contradicted": 0,
+    "limited_independence_supported": 2,
+    "unverifiable_claims": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/SYS/FY2024/SYS_FY2024_annual.json",
+      "sha256": "00108b4130ef5d6ed1b2eb9a0648e492dc7c75f575b19bfdd197acc469a5bfd5"
+    },
+    "clean_path": {
+      "path": "data/companies/SYS/FY2024/SYS_FY2024_cleaned.json",
+      "sha256": "81f55ec39eb345176c952b47e77b69a11b1c7bd3f737cb1bfa319c09d4669e42"
+    },
+    "validation_path": {
+      "path": "data/companies/SYS/FY2024/SYS_FY2024_validation.json",
+      "sha256": "25250915c4e682d4adfe853e87b445453ece637f68a69030113d417d4034b79b"
+    },
+    "metrics_path": {
+      "path": "data/companies/SYS/FY2024/SYS_FY2024_metrics.json",
+      "sha256": "d37054f02417d73f8f3bec6ea90d51874449c3b71ec838ddcd47f002002cd68a"
+    },
+    "reference_path": {
+      "path": "data/companies/SYS/FY2024/SYS_FY2024_independent_reference.json",
+      "sha256": "4198b5a217dc575927b63f4621997fda76a6cf807ca020ac25a77a86720602c6"
+    },
+    "report_txt_path": {
+      "path": "data/companies/SYS/FY2024/SYS_FY2024_report.txt",
+      "sha256": "0cbb03bd5014a38177edfe200e62ebc94552cba52a270f538a9dfe3e43e92d7f"
+    },
+    "report_json_path": {
+      "path": "data/companies/SYS/FY2024/SYS_FY2024_report.json",
+      "sha256": "e6b2c90f1d63df6010788eff1175a78c6072df4f4d04fcd801ff5bdb6704c37a"
+    },
+    "claims_path": {
+      "path": "data/companies/SYS/FY2024/SYS_FY2024_claims.json",
+      "sha256": "8d74985f3285cb8c1de8a9fa3ba371e8671c30f9f2b4e3417e4e70641da49447"
+    },
+    "verification_path": {
+      "path": "data/companies/SYS/FY2024/SYS_FY2024_verification.json",
+      "sha256": "0cf014faebcacea4cffc68107dd851fcd9b5c9acbdabcc2e9f3e7c64705e60f3"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/SYS/FY2024/SYS_FY2024_independent_verification.json",
+      "sha256": "f235c107087131e17a1f3c82bf37e6878a36fe950b1457774086bfa9b4daaa01"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/SYS/FY2024/SYS_FY2024_pdf_verification.json",
+      "sha256": "bc0067bf7c6e8142cd335fa181ec36fc347f2e921d49b6d34f525fe5fbfeb6a4"
+    },
+    "refinement_path": {
+      "path": "data/companies/SYS/FY2024/SYS_FY2024_refinement.json",
+      "sha256": "6ecc9eea21e2d416882638626f9e997f5770245b613eacaf5ae496cf04183a1a"
+    },
+    "summary_path": {
+      "path": "data/companies/SYS/FY2024/SYS_FY2024_mid2_pipeline_summary.json",
+      "sha256": "271b5b83c841a3152970656ef3219537c521053720f92e74231080a0caa2c769"
+    }
+  }
+}

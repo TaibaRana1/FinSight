@@ -1,0 +1,203 @@
+{
+  "ticker": "LUCK",
+  "period": "FY2024",
+  "prior_period": "FY2023",
+  "report_type": "company_report",
+  "basis": "consolidated",
+  "tier": 3,
+  "generated_at": "2026-12-08T06:20:02.937084+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "LUCK_FY2024_CONSOL_FP_current_assets_CMP_2023",
+    "LUCK_FY2024_CONSOL_FP_current_assets_CUR_2024",
+    "LUCK_FY2024_CONSOL_FP_current_liabilities_CMP_2023",
+    "LUCK_FY2024_CONSOL_FP_current_liabilities_CUR_2024",
+    "LUCK_FY2024_CONSOL_FP_equity_CMP_2023",
+    "LUCK_FY2024_CONSOL_FP_equity_CUR_2024",
+    "LUCK_FY2024_CONSOL_FP_total_assets_CMP_2023",
+    "LUCK_FY2024_CONSOL_FP_total_assets_CUR_2024",
+    "LUCK_FY2024_CONSOL_PL_gross_profit_CMP_2023",
+    "LUCK_FY2024_CONSOL_PL_gross_profit_CUR_2024",
+    "LUCK_FY2024_CONSOL_PL_profit_after_tax_CMP_2023",
+    "LUCK_FY2024_CONSOL_PL_profit_after_tax_CUR_2024",
+    "PHASE15_REBIND_LUCK_2024_CONSOL_cost_of_sales_current",
+    "PHASE15_REBIND_LUCK_2024_CONSOL_revenue_current"
+  ],
+  "excluded_rows": [
+    {
+      "observation_id": "LUCK_FY2024_CONSOL_PL_revenue_CUR_2024",
+      "metric": "Revenue",
+      "reason": "quarantined"
+    },
+    {
+      "observation_id": "LUCK_FY2024_CONSOL_PL_cost_of_sales_CUR_2024",
+      "metric": "CostOfRevenue",
+      "reason": "quarantined"
+    },
+    {
+      "observation_id": "LUCK_FY2024_CONSOL_PL_revenue_CMP_2023",
+      "metric": "Revenue",
+      "reason": "quarantined"
+    },
+    {
+      "observation_id": "LUCK_FY2024_CONSOL_PL_cost_of_sales_CMP_2023",
+      "metric": "CostOfRevenue",
+      "reason": "quarantined"
+    },
+    {
+      "observation_id": "PHASE15_REBIND_LUCK_2024_CONSOL_revenue_comparative",
+      "metric": "Revenue",
+      "reason": "comparative_period_label=unavailable"
+    },
+    {
+      "observation_id": "PHASE15_REBIND_LUCK_2024_CONSOL_cost_of_sales_comparative",
+      "metric": "CostOfRevenue",
+      "reason": "comparative_period_label=unavailable"
+    }
+  ],
+  "loader_notes": [
+    "FY2024 TotalLiabilities derived as TotalAssets - TotalEquity",
+    "FY2024 gross-profit identity failed; CostOfRevenue/GrossProfit withheld",
+    "FY2023 TotalLiabilities derived as TotalAssets - TotalEquity"
+  ],
+  "registry_entry": {
+    "ticker": "LUCK",
+    "name": "Lucky Cement Limited",
+    "sector": "cement",
+    "period": "FY2024",
+    "prior_period": "FY2023",
+    "basis": "consolidated",
+    "fiscal_year_end": "2024-06-30",
+    "tier": 3,
+    "eligible": true,
+    "completeness": "partial",
+    "periods_in_report": [
+      "FY2024",
+      "FY2023"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2024 annual report, comparative column",
+      "independent_prior_filing": true
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": true,
+    "source_flags": [],
+    "reasons": [
+      "missing or inconsistent required fields: FY2024 CostOfRevenue, FY2024 GrossProfit, FY2023 Revenue, FY2023 CostOfRevenue"
+    ],
+    "field_status": {
+      "FY2024": {
+        "reported": 5,
+        "derived": 1,
+        "missing": 0,
+        "inconsistent": 2
+      },
+      "FY2023": {
+        "reported": 5,
+        "derived": 1,
+        "missing": 2,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [
+      "FY2023 TotalLiabilities",
+      "FY2024 TotalLiabilities"
+    ],
+    "inconsistent_fields": [
+      "FY2024 CostOfRevenue",
+      "FY2024 GrossProfit"
+    ],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "moderate": 14,
+        "strong": 2
+      },
+      "pdfs": {
+        "data/raw/psx/cement/LUCK/annual/FY2024.pdf": "archive",
+        "data/raw/psx/cement/LUCK/annual/FY2023.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 16,
+      "text_matched": 16,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": [
+      "FY2024 TotalLiabilities derived as TotalAssets - TotalEquity",
+      "FY2024 gross-profit identity failed; CostOfRevenue/GrossProfit withheld",
+      "FY2023 TotalLiabilities derived as TotalAssets - TotalEquity"
+    ]
+  },
+  "verification_summary": {
+    "total_claims": 9,
+    "supported": 6,
+    "contradicted": 3,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 6,
+    "independent_pdf_contradicted": 3,
+    "limited_independence_supported": 0,
+    "unverifiable_claims": 0,
+    "extraction_errors_detected": 3
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/LUCK/FY2024/LUCK_FY2024_annual.json",
+      "sha256": "495d7378ba0af08366ecfbe2e73f5205a822e64ccf5028560ea4eb5f5e8b1dc0"
+    },
+    "clean_path": {
+      "path": "data/companies/LUCK/FY2024/LUCK_FY2024_cleaned.json",
+      "sha256": "6b6f2eb4cb2d914a8d4c541daf5363a8a33f78bb14ddb2a9737e22b80b71ceed"
+    },
+    "validation_path": {
+      "path": "data/companies/LUCK/FY2024/LUCK_FY2024_validation.json",
+      "sha256": "797dc0e93325e54d43110cb071e264c7bd68e6ca8dc6b590f7892834b1de1ce9"
+    },
+    "metrics_path": {
+      "path": "data/companies/LUCK/FY2024/LUCK_FY2024_metrics.json",
+      "sha256": "db80c180893a5af4105e4076f7593ba91a31765c549fd212bcadc2694616f888"
+    },
+    "reference_path": {
+      "path": "data/companies/LUCK/FY2024/LUCK_FY2024_independent_reference.json",
+      "sha256": "a368a32b6587cb07532314b56aa998216227f4a37e8343c80a0714b017e44391"
+    },
+    "report_txt_path": {
+      "path": "data/companies/LUCK/FY2024/LUCK_FY2024_report.txt",
+      "sha256": "5eb4c4011e756337865787fdc077e0316c48342cae7876ebd6cd6871c3ffd683"
+    },
+    "report_json_path": {
+      "path": "data/companies/LUCK/FY2024/LUCK_FY2024_report.json",
+      "sha256": "90fe37f2211e45e702c5dd296998ebf7d3d4c2cbaff2bdd7ec078b96ad8c90a8"
+    },
+    "claims_path": {
+      "path": "data/companies/LUCK/FY2024/LUCK_FY2024_claims.json",
+      "sha256": "4671968a5998f423f317679e1ad876230f5c2ec379c62a186c38b59c2677d00b"
+    },
+    "verification_path": {
+      "path": "data/companies/LUCK/FY2024/LUCK_FY2024_verification.json",
+      "sha256": "1a0a854dc255efd14b3dab7bacd60ad21ea0ce38d20f96ae200dfb45617ab169"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/LUCK/FY2024/LUCK_FY2024_independent_verification.json",
+      "sha256": "b987d31ccadddf160991f9e8a77abfe0e18764c0c61b8a23b217006393a1889b"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/LUCK/FY2024/LUCK_FY2024_pdf_verification.json",
+      "sha256": "e3cea375f5ef607a7a376ab7e8cd6b27e2fc0b82fc1e2c8dfafc8342e281397b"
+    },
+    "refinement_path": {
+      "path": "data/companies/LUCK/FY2024/LUCK_FY2024_refinement.json",
+      "sha256": "b132ad71d9e33887723f5f700cde11ddef093d7cfb222bde3f1f1b84c784ae73"
+    },
+    "summary_path": {
+      "path": "data/companies/LUCK/FY2024/LUCK_FY2024_mid2_pipeline_summary.json",
+      "sha256": "26a99f0b4a0b7f5f146cab3184bb35bd043f0f1d17d0b37a4efda88b0647804a"
+    }
+  }
+}

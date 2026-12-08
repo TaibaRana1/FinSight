@@ -1,0 +1,169 @@
+{
+  "ticker": "KML",
+  "period": "FY2023",
+  "prior_period": "FY2022",
+  "report_type": "company_report",
+  "basis": "separate",
+  "tier": 3,
+  "generated_at": "2026-12-08T06:19:56.267748+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "KML_FY2023_SEPARATE_FP_current_assets_CMP_2022",
+    "KML_FY2023_SEPARATE_FP_current_assets_CUR_2023",
+    "KML_FY2023_SEPARATE_FP_current_liabilities_CMP_2022",
+    "KML_FY2023_SEPARATE_FP_current_liabilities_CUR_2023",
+    "KML_FY2023_SEPARATE_FP_equity_CMP_2022",
+    "KML_FY2023_SEPARATE_FP_equity_CUR_2023",
+    "KML_FY2023_SEPARATE_FP_total_assets_CMP_2022",
+    "KML_FY2023_SEPARATE_FP_total_assets_CUR_2023",
+    "KML_FY2023_SEPARATE_PL_gross_profit_CMP_2022",
+    "KML_FY2023_SEPARATE_PL_gross_profit_CUR_2023",
+    "KML_FY2023_SEPARATE_PL_operating_profit_CMP_2022",
+    "KML_FY2023_SEPARATE_PL_operating_profit_CUR_2023",
+    "KML_FY2023_SEPARATE_PL_profit_after_tax_CMP_2022",
+    "KML_FY2023_SEPARATE_PL_profit_after_tax_CUR_2023",
+    "KML_FY2023_SEPARATE_PL_revenue_CMP_2022",
+    "KML_FY2023_SEPARATE_PL_revenue_CUR_2023"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [
+    "FY2023 TotalLiabilities derived as TotalAssets - TotalEquity",
+    "FY2022 TotalLiabilities derived as TotalAssets - TotalEquity"
+  ],
+  "registry_entry": {
+    "ticker": "KML",
+    "name": "Kohinoor Mills Limited",
+    "sector": "textile",
+    "period": "FY2023",
+    "prior_period": "FY2022",
+    "basis": "separate",
+    "fiscal_year_end": "2023-06-30",
+    "tier": 3,
+    "eligible": true,
+    "completeness": "partial",
+    "periods_in_report": [
+      "FY2023",
+      "FY2022"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2023 annual report, comparative column",
+      "independent_prior_filing": true
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": true,
+    "source_flags": [],
+    "reasons": [
+      "missing or inconsistent required fields: FY2023 CostOfRevenue, FY2022 CostOfRevenue"
+    ],
+    "field_status": {
+      "FY2023": {
+        "reported": 6,
+        "derived": 1,
+        "missing": 1,
+        "inconsistent": 0
+      },
+      "FY2022": {
+        "reported": 6,
+        "derived": 1,
+        "missing": 1,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [
+      "FY2022 TotalLiabilities",
+      "FY2023 TotalLiabilities"
+    ],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 15,
+        "moderate": 8
+      },
+      "pdfs": {
+        "data/raw/psx/textile/KML/annual/FY2023.pdf": "archive",
+        "data/raw/psx/textile/KML/annual/FY2022.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 23,
+      "text_matched": 23,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": [
+      "FY2023 TotalLiabilities derived as TotalAssets - TotalEquity",
+      "FY2022 TotalLiabilities derived as TotalAssets - TotalEquity"
+    ]
+  },
+  "verification_summary": {
+    "total_claims": 17,
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 17,
+    "independent_pdf_contradicted": 0,
+    "limited_independence_supported": 0,
+    "unverifiable_claims": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/KML/FY2023/KML_FY2023_annual.json",
+      "sha256": "50e8042c0c16abaa52b4e2b3fc27d5c15b12f29eb325eb6bafeed7e14ed3460e"
+    },
+    "clean_path": {
+      "path": "data/companies/KML/FY2023/KML_FY2023_cleaned.json",
+      "sha256": "457ec2f414a56463913d2b5146a73e1c4cf608825b0354ab311a55f1f6154a0d"
+    },
+    "validation_path": {
+      "path": "data/companies/KML/FY2023/KML_FY2023_validation.json",
+      "sha256": "7058c148324b1971ccd83ec0eabfe578135d2bccd4c2bfeba3303ec648a3e2da"
+    },
+    "metrics_path": {
+      "path": "data/companies/KML/FY2023/KML_FY2023_metrics.json",
+      "sha256": "8a3f702943cde8037213301120d474058072b207514312572c21366316d97231"
+    },
+    "reference_path": {
+      "path": "data/companies/KML/FY2023/KML_FY2023_independent_reference.json",
+      "sha256": "b67192cbac341083481aa3fc684b81f7debd50c911fe62a08dcf289cc6717311"
+    },
+    "report_txt_path": {
+      "path": "data/companies/KML/FY2023/KML_FY2023_report.txt",
+      "sha256": "62ce89af243d3408da1f4d7c1151fae412e468c4bbf77f689dd4aa45abd173cb"
+    },
+    "report_json_path": {
+      "path": "data/companies/KML/FY2023/KML_FY2023_report.json",
+      "sha256": "a34b50939219c1aaac45de2c12ca08153e6c83adef34ae3c1f46cf05014b26d4"
+    },
+    "claims_path": {
+      "path": "data/companies/KML/FY2023/KML_FY2023_claims.json",
+      "sha256": "a0c1ffe26c7cb659283a86ed4d2c5edadf54104ef7d5f1e767bdebfd1a44adca"
+    },
+    "verification_path": {
+      "path": "data/companies/KML/FY2023/KML_FY2023_verification.json",
+      "sha256": "a4e726e6f341e277a62ed9b326fcd1a25ba2f25d8f8487b37f9dfc866899271c"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/KML/FY2023/KML_FY2023_independent_verification.json",
+      "sha256": "f79e1fd57213492d593d36946325b2ff64d0717478a486331dc51b584c94426d"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/KML/FY2023/KML_FY2023_pdf_verification.json",
+      "sha256": "f13a866bad4a097e412da3f487e02e930e528813111b3691f73ca42dd2e06506"
+    },
+    "refinement_path": {
+      "path": "data/companies/KML/FY2023/KML_FY2023_refinement.json",
+      "sha256": "547e4a3e1d4ead2e333e7a454e1770e50e9648af25fa7f6dfa6675654225f481"
+    },
+    "summary_path": {
+      "path": "data/companies/KML/FY2023/KML_FY2023_mid2_pipeline_summary.json",
+      "sha256": "bdcb19e628c4e6a3e7bc58b06c5c825aef2d9a28f762371a6679bcf8e4b36fa8"
+    }
+  }
+}

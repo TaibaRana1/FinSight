@@ -1,0 +1,161 @@
+{
+  "ticker": "BWCL",
+  "period": "FY2023",
+  "prior_period": "FY2022",
+  "report_type": "company_report",
+  "basis": "separate",
+  "tier": 3,
+  "generated_at": "2026-12-08T06:19:43.419532+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "BWCL_FY2023_SEPARATE_FP_current_liabilities_CMP_2022",
+    "BWCL_FY2023_SEPARATE_FP_current_liabilities_CUR_2023",
+    "BWCL_FY2023_SEPARATE_FP_equity_CMP_2022",
+    "BWCL_FY2023_SEPARATE_FP_equity_CUR_2023",
+    "BWCL_FY2023_SEPARATE_FP_total_assets_CMP_2022",
+    "BWCL_FY2023_SEPARATE_FP_total_assets_CUR_2023",
+    "BWCL_FY2023_SEPARATE_FP_total_liabilities_CMP_2022",
+    "BWCL_FY2023_SEPARATE_FP_total_liabilities_CUR_2023",
+    "BWCL_FY2023_SEPARATE_PL_cost_of_sales_CMP_2022",
+    "BWCL_FY2023_SEPARATE_PL_cost_of_sales_CUR_2023",
+    "BWCL_FY2023_SEPARATE_PL_gross_profit_CMP_2022",
+    "BWCL_FY2023_SEPARATE_PL_gross_profit_CUR_2023",
+    "BWCL_FY2023_SEPARATE_PL_operating_profit_CMP_2022",
+    "BWCL_FY2023_SEPARATE_PL_operating_profit_CUR_2023",
+    "BWCL_FY2023_SEPARATE_PL_profit_after_tax_CMP_2022",
+    "BWCL_FY2023_SEPARATE_PL_profit_after_tax_CUR_2023",
+    "BWCL_FY2023_SEPARATE_PL_revenue_CMP_2022",
+    "BWCL_FY2023_SEPARATE_PL_revenue_CUR_2023"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [],
+  "registry_entry": {
+    "ticker": "BWCL",
+    "name": "Bestway Cement Limited",
+    "sector": "cement",
+    "period": "FY2023",
+    "prior_period": "FY2022",
+    "basis": "separate",
+    "fiscal_year_end": "2023-06-30",
+    "tier": 3,
+    "eligible": true,
+    "completeness": "partial",
+    "periods_in_report": [
+      "FY2023",
+      "FY2022"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2023 annual report, comparative column",
+      "independent_prior_filing": true
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": true,
+    "source_flags": [],
+    "reasons": [
+      "missing or inconsistent required fields: FY2023 CurrentAssets, FY2022 CurrentAssets"
+    ],
+    "field_status": {
+      "FY2023": {
+        "reported": 7,
+        "derived": 0,
+        "missing": 1,
+        "inconsistent": 0
+      },
+      "FY2022": {
+        "reported": 7,
+        "derived": 0,
+        "missing": 1,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "moderate": 25
+      },
+      "pdfs": {
+        "data/raw/psx/cement/BWCL/annual/FY2023.pdf": "archive",
+        "data/raw/psx/cement/BWCL/annual/FY2022.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 25,
+      "text_matched": 25,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": []
+  },
+  "verification_summary": {
+    "total_claims": 14,
+    "supported": 14,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 0,
+    "independent_pdf_contradicted": 0,
+    "limited_independence_supported": 14,
+    "unverifiable_claims": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/BWCL/FY2023/BWCL_FY2023_annual.json",
+      "sha256": "464e4357569243cadb6f0199458d947b74a503f1a314206c7f0f9deb0f2bd836"
+    },
+    "clean_path": {
+      "path": "data/companies/BWCL/FY2023/BWCL_FY2023_cleaned.json",
+      "sha256": "93eb19109fe9328113e8cc08dd82e9afff0412118bc68f89433f21c2ee34e338"
+    },
+    "validation_path": {
+      "path": "data/companies/BWCL/FY2023/BWCL_FY2023_validation.json",
+      "sha256": "b905e0834c3da5ffb1281d13e8a7afd8dbeecf33b66eba4285ba2fbce273cab8"
+    },
+    "metrics_path": {
+      "path": "data/companies/BWCL/FY2023/BWCL_FY2023_metrics.json",
+      "sha256": "45a5eeaed918b82b8775bfb2093b32141b92b737c0677b442991333c07455d2c"
+    },
+    "reference_path": {
+      "path": "data/companies/BWCL/FY2023/BWCL_FY2023_independent_reference.json",
+      "sha256": "3470d493daffe147c1a33d592a99ab04d07e222f0c80b7bce87c638d71d611a9"
+    },
+    "report_txt_path": {
+      "path": "data/companies/BWCL/FY2023/BWCL_FY2023_report.txt",
+      "sha256": "e4bdc1130c99597ecc213e01c5bcb206998c7e97029116b380ff5984f09bf6fa"
+    },
+    "report_json_path": {
+      "path": "data/companies/BWCL/FY2023/BWCL_FY2023_report.json",
+      "sha256": "7638c4e8034f4bf0ac48d8e4c7c38a1167a495d3027a24f09e0ea0b2da1b0332"
+    },
+    "claims_path": {
+      "path": "data/companies/BWCL/FY2023/BWCL_FY2023_claims.json",
+      "sha256": "7be3eb8c2ff7050ea29a508aecf442cd6139363f6bdc827f999ed89510d3c2d2"
+    },
+    "verification_path": {
+      "path": "data/companies/BWCL/FY2023/BWCL_FY2023_verification.json",
+      "sha256": "abac09514592095cb6c044e0ba4f3e2db5e66ce8bc5f6a30ee355f82ef9b4d0c"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/BWCL/FY2023/BWCL_FY2023_independent_verification.json",
+      "sha256": "282cdc3cfbeca3c4edf4067994b29fe96cb010e089c6c16c14030a129fe813b1"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/BWCL/FY2023/BWCL_FY2023_pdf_verification.json",
+      "sha256": "a3b52939b3eddc52a07af4b09101f79fbfda58a5b54c851a11b224e3b2fa8ad7"
+    },
+    "refinement_path": {
+      "path": "data/companies/BWCL/FY2023/BWCL_FY2023_refinement.json",
+      "sha256": "73cb23df807f8b5e0cbaca44c8d11370c9b45946a9d8afea73bfcae7d55211d9"
+    },
+    "summary_path": {
+      "path": "data/companies/BWCL/FY2023/BWCL_FY2023_mid2_pipeline_summary.json",
+      "sha256": "fe8861087a31c6dc99b2b08fc21295149e8bff99d172ff20af1c1243b732eed7"
+    }
+  }
+}

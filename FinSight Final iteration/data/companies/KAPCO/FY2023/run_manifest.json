@@ -1,0 +1,171 @@
+{
+  "ticker": "KAPCO",
+  "period": "FY2023",
+  "prior_period": "FY2022",
+  "report_type": "company_report",
+  "basis": "separate",
+  "tier": 2,
+  "generated_at": "2026-12-08T06:19:55.428465+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "KAPCO_FY2023_SEPARATE_FP_current_assets_CMP_2022",
+    "KAPCO_FY2023_SEPARATE_FP_current_assets_CUR_2023",
+    "KAPCO_FY2023_SEPARATE_FP_current_liabilities_CMP_2022",
+    "KAPCO_FY2023_SEPARATE_FP_current_liabilities_CUR_2023",
+    "KAPCO_FY2023_SEPARATE_FP_equity_CMP_2022",
+    "KAPCO_FY2023_SEPARATE_FP_equity_CUR_2023",
+    "KAPCO_FY2023_SEPARATE_FP_total_assets_CMP_2022",
+    "KAPCO_FY2023_SEPARATE_FP_total_assets_CUR_2023",
+    "KAPCO_FY2023_SEPARATE_PL_cost_of_sales_CMP_2022",
+    "KAPCO_FY2023_SEPARATE_PL_cost_of_sales_CUR_2023",
+    "KAPCO_FY2023_SEPARATE_PL_gross_profit_CMP_2022",
+    "KAPCO_FY2023_SEPARATE_PL_gross_profit_CUR_2023",
+    "KAPCO_FY2023_SEPARATE_PL_operating_profit_CMP_2022",
+    "KAPCO_FY2023_SEPARATE_PL_operating_profit_CUR_2023",
+    "KAPCO_FY2023_SEPARATE_PL_profit_after_tax_CMP_2022",
+    "KAPCO_FY2023_SEPARATE_PL_profit_after_tax_CUR_2023",
+    "KAPCO_FY2023_SEPARATE_PL_revenue_CMP_2022",
+    "KAPCO_FY2023_SEPARATE_PL_revenue_CUR_2023"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [
+    "FY2023 TotalLiabilities derived as TotalAssets - TotalEquity",
+    "FY2022 TotalLiabilities derived as TotalAssets - TotalEquity"
+  ],
+  "registry_entry": {
+    "ticker": "KAPCO",
+    "name": "Kot Addu Power Company Limited",
+    "sector": "power_generation",
+    "period": "FY2023",
+    "prior_period": "FY2022",
+    "basis": "separate",
+    "fiscal_year_end": "2023-06-30",
+    "tier": 2,
+    "eligible": true,
+    "completeness": "complete_with_derived",
+    "periods_in_report": [
+      "FY2023",
+      "FY2022"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2023 annual report, comparative column",
+      "independent_prior_filing": true
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": true,
+    "source_flags": [],
+    "reasons": [
+      "complete, with derived TotalLiabilities = TotalAssets - TotalEquity"
+    ],
+    "field_status": {
+      "FY2023": {
+        "reported": 7,
+        "derived": 1,
+        "missing": 0,
+        "inconsistent": 0
+      },
+      "FY2022": {
+        "reported": 7,
+        "derived": 1,
+        "missing": 0,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [
+      "FY2022 TotalLiabilities",
+      "FY2023 TotalLiabilities"
+    ],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 14,
+        "moderate": 11
+      },
+      "pdfs": {
+        "data/raw/company_expansion/power_generation/KAPCO/annual/FY2023.pdf": "archive",
+        "data/raw/company_expansion/power_generation/KAPCO/annual/FY2022.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 25,
+      "text_matched": 25,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": [
+      "FY2023 TotalLiabilities derived as TotalAssets - TotalEquity",
+      "FY2022 TotalLiabilities derived as TotalAssets - TotalEquity"
+    ]
+  },
+  "verification_summary": {
+    "total_claims": 17,
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 12,
+    "independent_pdf_contradicted": 0,
+    "limited_independence_supported": 5,
+    "unverifiable_claims": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/KAPCO/FY2023/KAPCO_FY2023_annual.json",
+      "sha256": "f5b2f22fc0d0bc216195ee5b9c62e98c1b1aebb13bd6ef5c8f8c1af56ec5f44a"
+    },
+    "clean_path": {
+      "path": "data/companies/KAPCO/FY2023/KAPCO_FY2023_cleaned.json",
+      "sha256": "334bae7f959f9ed03c1a55d3b27fc07bede5c896bfc873987c8623ef3760f5d7"
+    },
+    "validation_path": {
+      "path": "data/companies/KAPCO/FY2023/KAPCO_FY2023_validation.json",
+      "sha256": "bf1bd865fa472798fe0e54f30b3ffd908cee45f99081f226dd32731ee2c33f61"
+    },
+    "metrics_path": {
+      "path": "data/companies/KAPCO/FY2023/KAPCO_FY2023_metrics.json",
+      "sha256": "29b486cedbd9f464febb4f2738801a1b5f4f059c5d5285b370af036ff16f7f2b"
+    },
+    "reference_path": {
+      "path": "data/companies/KAPCO/FY2023/KAPCO_FY2023_independent_reference.json",
+      "sha256": "b3812042be3bef65ce4cead4669e10ea4ab49d42896ab2dfc1ac99e071eeb36c"
+    },
+    "report_txt_path": {
+      "path": "data/companies/KAPCO/FY2023/KAPCO_FY2023_report.txt",
+      "sha256": "3d79d8eaf444b0bcb9f977f3ad38ea6ef627599bb23dd5ad99107fd39dc1d7b0"
+    },
+    "report_json_path": {
+      "path": "data/companies/KAPCO/FY2023/KAPCO_FY2023_report.json",
+      "sha256": "93fa71106ce1fbc607bfe924f8b36a4b1e13a353ba0b108e201d1e5819bf2f37"
+    },
+    "claims_path": {
+      "path": "data/companies/KAPCO/FY2023/KAPCO_FY2023_claims.json",
+      "sha256": "0aa29a8cfa21c62b6610c22831c18730611fd2ee8a0963e782332b8d23bedac3"
+    },
+    "verification_path": {
+      "path": "data/companies/KAPCO/FY2023/KAPCO_FY2023_verification.json",
+      "sha256": "b169fbef6d36f8cc4c6ebbeba0979cd6474a9937575fc1b2bc93366fd8fac2ae"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/KAPCO/FY2023/KAPCO_FY2023_independent_verification.json",
+      "sha256": "cb7766d22ce7cd1a2f6e02a78fb8e567b12b6a45c0b153c5a40f189ca9afd262"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/KAPCO/FY2023/KAPCO_FY2023_pdf_verification.json",
+      "sha256": "9da00be5b7c38e5af696a3b36640277da84732f5676b8264ddbd0828260c9c73"
+    },
+    "refinement_path": {
+      "path": "data/companies/KAPCO/FY2023/KAPCO_FY2023_refinement.json",
+      "sha256": "09f0ce8fd7db5405b4f3201becfaf1492132c20a496484c34e2afb41efaa4330"
+    },
+    "summary_path": {
+      "path": "data/companies/KAPCO/FY2023/KAPCO_FY2023_mid2_pipeline_summary.json",
+      "sha256": "de1bf1c8caabf25f9ad29a99ede4867fa9c6a545ac94722b1c6b78cd884f59c0"
+    }
+  }
+}

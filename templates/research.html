@@ -38,11 +38,11 @@
 
     <section class="reporting-panel" aria-labelledby="mid2-heading">
       <p class="reporting-badge reporting-badge--reference">Reference report</p>
-      <h2 id="mid2-heading">SYS evidence-grounded reference report (Mid-2)</h2>
+      <h2 id="mid2-heading">Evidence-grounded company reports (Mid-2)</h2>
       <ul class="reporting-list">
-        <li>Coverage: Systems Limited (SYS) only · FY2024–FY2025</li>
-        <li>Status: pre-generated gold report retrieved from disk</li>
-        <li>Not a live report-generation operation in this UI</li>
+        <li>Coverage: every eligible company-year in the Mid-2 eligibility registry (Tiers 1–3), generated from Stage B corrected observations</li>
+        <li>SYS FY2025 (with FY2024 comparative): curated reference: pre-generated gold report retrieved from disk</li>
+        <li>Other company-years are generated on demand by the template writer; the multi-agent LLM writer is not run live in this UI</li>
       </ul>
       {% if nav_context and nav_context.company and nav_context.company.supplied and not nav_context.modules.mid2.supported %}
       <p class="reporting-notice reporting-notice--warn">{{ nav_context.modules.mid2.message }}</p>

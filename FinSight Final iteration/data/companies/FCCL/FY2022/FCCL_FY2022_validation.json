@@ -1,0 +1,160 @@
+{
+  "entity": "FCCL",
+  "passed": true,
+  "error_count": 0,
+  "warning_count": 8,
+  "info_count": 3,
+  "errors": [],
+  "warnings": [
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2022.TotalLiabilities not available: not reported in Stage B for this basis/period",
+      "period": "FY2022",
+      "metric": "TotalLiabilities",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2022.TotalEquity not available: not reported in Stage B for this basis/period",
+      "period": "FY2022",
+      "metric": "TotalEquity",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2021.TotalLiabilities not available: not reported in Stage B for this basis/period",
+      "period": "FY2021",
+      "metric": "TotalLiabilities",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2021.TotalEquity not available: not reported in Stage B for this basis/period",
+      "period": "FY2021",
+      "metric": "TotalEquity",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2022.TotalLiabilities: missing value kept as null"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2022.TotalEquity: missing value kept as null"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2021.TotalLiabilities: missing value kept as null"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2021.TotalEquity: missing value kept as null"
+    }
+  ],
+  "infos": [
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2022: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2022"
+    },
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2021: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2021"
+    },
+    {
+      "level": "info",
+      "code": "restatement_note_preserved",
+      "message": "FY2021 restatement cross-check metadata preserved from source dataset",
+      "decision": "Use AR2022 comparative figures as the working prior-period dataset; AR2021 originals are the independent cross-check.",
+      "differences": [
+        "CurrentLiabilities"
+      ]
+    }
+  ],
+  "restatement_metadata": {
+    "source": "AR2021",
+    "schema_note": "Legacy key names: 'ar2024_original' = AR2021 original filing, 'ar2025_restated' = AR2022 comparative column.",
+    "pl_pdf_page": 166,
+    "sofp_pdf_page": 165,
+    "matches": {
+      "Revenue": {
+        "ar2024_original": 24271285000.0,
+        "ar2025_restated": 24271285000.0,
+        "original_pdf_page": 166,
+        "original_pdf_path": "data/raw/psx/cement/FCCL/annual/FY2021.pdf",
+        "original_observation_id": "FCCL_FY2021_SEPARATE_PL_revenue_CUR_2021",
+        "original_value_text": "24,271,285",
+        "status": "match"
+      },
+      "CostOfRevenue": {
+        "ar2024_original": 18206880000.0,
+        "ar2025_restated": 18206880000.0,
+        "original_pdf_page": 166,
+        "original_pdf_path": "data/raw/psx/cement/FCCL/annual/FY2021.pdf",
+        "original_observation_id": "FCCL_FY2021_SEPARATE_PL_cost_of_sales_CUR_2021",
+        "original_value_text": "(18,206,880)",
+        "status": "match"
+      },
+      "GrossProfit": {
+        "ar2024_original": 6064405000.0,
+        "ar2025_restated": 6064405000.0,
+        "original_pdf_page": 166,
+        "original_pdf_path": "data/raw/psx/cement/FCCL/annual/FY2021.pdf",
+        "original_observation_id": "FCCL_FY2021_SEPARATE_PL_gross_profit_CUR_2021",
+        "original_value_text": "6,064,405",
+        "status": "match"
+      },
+      "CurrentAssets": {
+        "ar2024_original": 12438732000.0,
+        "ar2025_restated": 12438732000.0,
+        "original_pdf_page": 165,
+        "original_pdf_path": "data/raw/psx/cement/FCCL/annual/FY2021.pdf",
+        "original_observation_id": "FCCL_FY2021_SEPARATE_FP_current_assets_CUR_2021",
+        "original_value_text": "12,438,732",
+        "status": "match"
+      }
+    },
+    "differences": {
+      "CurrentLiabilities": {
+        "ar2024_original": 6146335000.0,
+        "ar2025_restated": 6161989000.0,
+        "original_pdf_page": 164,
+        "original_pdf_path": "data/raw/psx/cement/FCCL/annual/FY2021.pdf",
+        "original_observation_id": "FCCL_FY2021_SEPARATE_FP_current_liabilities_CUR_2021",
+        "original_value_text": "6,146,335",
+        "delta": 15654000.0,
+        "status": "restated_or_reclassified_in_AR2022"
+      }
+    },
+    "decision": "Use AR2022 comparative figures as the working prior-period dataset; AR2021 originals are the independent cross-check."
+  },
+  "summary": {
+    "periods_checked": [
+      "FY2021",
+      "FY2022"
+    ],
+    "fields_checked": [
+      "Revenue",
+      "CostOfRevenue",
+      "GrossProfit",
+      "NetIncome",
+      "CurrentAssets",
+      "CurrentLiabilities",
+      "TotalLiabilities",
+      "TotalEquity"
+    ],
+    "currency": "PKR",
+    "basis": "separate"
+  }
+}

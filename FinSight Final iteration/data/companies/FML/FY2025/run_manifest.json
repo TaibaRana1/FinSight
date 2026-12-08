@@ -1,0 +1,171 @@
+{
+  "ticker": "FML",
+  "period": "FY2025",
+  "prior_period": "FY2024",
+  "report_type": "company_report",
+  "basis": "separate",
+  "tier": 2,
+  "generated_at": "2026-12-08T06:19:50.296908+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "FML_FY2025_SEPARATE_FP_current_assets_CMP_2024",
+    "FML_FY2025_SEPARATE_FP_current_assets_CUR_2025",
+    "FML_FY2025_SEPARATE_FP_current_liabilities_CMP_2024",
+    "FML_FY2025_SEPARATE_FP_current_liabilities_CUR_2025",
+    "FML_FY2025_SEPARATE_FP_equity_CMP_2024",
+    "FML_FY2025_SEPARATE_FP_equity_CUR_2025",
+    "FML_FY2025_SEPARATE_FP_total_assets_CMP_2024",
+    "FML_FY2025_SEPARATE_FP_total_assets_CUR_2025",
+    "FML_FY2025_SEPARATE_PL_cost_of_sales_CMP_2024",
+    "FML_FY2025_SEPARATE_PL_cost_of_sales_CUR_2025",
+    "FML_FY2025_SEPARATE_PL_gross_profit_CMP_2024",
+    "FML_FY2025_SEPARATE_PL_gross_profit_CUR_2025",
+    "FML_FY2025_SEPARATE_PL_operating_profit_CMP_2024",
+    "FML_FY2025_SEPARATE_PL_operating_profit_CUR_2025",
+    "FML_FY2025_SEPARATE_PL_profit_after_tax_CMP_2024",
+    "FML_FY2025_SEPARATE_PL_profit_after_tax_CUR_2025",
+    "FML_FY2025_SEPARATE_PL_revenue_CMP_2024",
+    "FML_FY2025_SEPARATE_PL_revenue_CUR_2025"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [
+    "FY2025 TotalLiabilities derived as TotalAssets - TotalEquity",
+    "FY2024 TotalLiabilities derived as TotalAssets - TotalEquity"
+  ],
+  "registry_entry": {
+    "ticker": "FML",
+    "name": "Feroze1888 Mills Limited",
+    "sector": "textile",
+    "period": "FY2025",
+    "prior_period": "FY2024",
+    "basis": "separate",
+    "fiscal_year_end": "2025-06-30",
+    "tier": 2,
+    "eligible": true,
+    "completeness": "complete_with_derived",
+    "periods_in_report": [
+      "FY2025",
+      "FY2024"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2025 annual report, comparative column",
+      "independent_prior_filing": true
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": true,
+    "source_flags": [],
+    "reasons": [
+      "complete, with derived TotalLiabilities = TotalAssets - TotalEquity"
+    ],
+    "field_status": {
+      "FY2025": {
+        "reported": 7,
+        "derived": 1,
+        "missing": 0,
+        "inconsistent": 0
+      },
+      "FY2024": {
+        "reported": 7,
+        "derived": 1,
+        "missing": 0,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [
+      "FY2024 TotalLiabilities",
+      "FY2025 TotalLiabilities"
+    ],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 15,
+        "moderate": 9
+      },
+      "pdfs": {
+        "data/raw/psx/textile/FML/annual/FY2025.pdf": "archive",
+        "data/raw/psx/textile/FML/annual/FY2024.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 24,
+      "text_matched": 24,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": [
+      "FY2025 TotalLiabilities derived as TotalAssets - TotalEquity",
+      "FY2024 TotalLiabilities derived as TotalAssets - TotalEquity"
+    ]
+  },
+  "verification_summary": {
+    "total_claims": 17,
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 0,
+    "independent_pdf_contradicted": 0,
+    "limited_independence_supported": 17,
+    "unverifiable_claims": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/FML/FY2025/FML_FY2025_annual.json",
+      "sha256": "fa6d9cbf13497dac9fbf89ce4a53e035ed2a8c256d109694fe748c06508cacd1"
+    },
+    "clean_path": {
+      "path": "data/companies/FML/FY2025/FML_FY2025_cleaned.json",
+      "sha256": "39f98a6696483032bc33384c56ea4a2d205f8ddd300a240623a8bf8a118318ba"
+    },
+    "validation_path": {
+      "path": "data/companies/FML/FY2025/FML_FY2025_validation.json",
+      "sha256": "0a461e7618a2156a1b8b13569d3796d2f78324963ebe9855becf669680be51b3"
+    },
+    "metrics_path": {
+      "path": "data/companies/FML/FY2025/FML_FY2025_metrics.json",
+      "sha256": "903f01a157b415640f64342babe00d0f54b7818c978c8f7f639af6ac5b607c26"
+    },
+    "reference_path": {
+      "path": "data/companies/FML/FY2025/FML_FY2025_independent_reference.json",
+      "sha256": "3bdbe9df190087056829f35c7c0a4903e63f3d1a426ab7236ab808303de1254c"
+    },
+    "report_txt_path": {
+      "path": "data/companies/FML/FY2025/FML_FY2025_report.txt",
+      "sha256": "8d513f67f9951ad6113bd55b428ce1daf98aa1661aba7ce9450642dbce52bcf1"
+    },
+    "report_json_path": {
+      "path": "data/companies/FML/FY2025/FML_FY2025_report.json",
+      "sha256": "54733aee74c2b77263374d584575ac64c610ea9f7b9fe2121b89574d1c2d7ce9"
+    },
+    "claims_path": {
+      "path": "data/companies/FML/FY2025/FML_FY2025_claims.json",
+      "sha256": "271745ff1e40c8d9ad5a3817dc28f7dcc3da047594e26b96f7466d561abf68b5"
+    },
+    "verification_path": {
+      "path": "data/companies/FML/FY2025/FML_FY2025_verification.json",
+      "sha256": "7c20847a72e0b7777752f343103ccc1a0aa8b06ce12745a74c03f2e1285856f5"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/FML/FY2025/FML_FY2025_independent_verification.json",
+      "sha256": "fde9a97a190d873c18ac1b7b821446747b9cf90f15ea36d46ed81a9aac3587ad"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/FML/FY2025/FML_FY2025_pdf_verification.json",
+      "sha256": "7f52df69b15548edc1752a168da42e9cea79725ff3bb55db85e385f3fdfab145"
+    },
+    "refinement_path": {
+      "path": "data/companies/FML/FY2025/FML_FY2025_refinement.json",
+      "sha256": "08906a85dff653b3b0c3faecbaadfdf0a78cd5b337f6b87b3e79c0fb6119bed7"
+    },
+    "summary_path": {
+      "path": "data/companies/FML/FY2025/FML_FY2025_mid2_pipeline_summary.json",
+      "sha256": "194326d21a6b08c1b05b4c5807056c0bfd50b50d5b22a5b78a233e59a7c33663"
+    }
+  }
+}

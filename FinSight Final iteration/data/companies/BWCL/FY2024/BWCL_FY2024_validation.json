@@ -1,0 +1,135 @@
+{
+  "entity": "BWCL",
+  "passed": true,
+  "error_count": 0,
+  "warning_count": 2,
+  "info_count": 3,
+  "errors": [],
+  "warnings": [
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2023.CurrentAssets not available: not reported in Stage B for this basis/period",
+      "period": "FY2023",
+      "metric": "CurrentAssets",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2023.CurrentAssets: missing value kept as null"
+    }
+  ],
+  "infos": [
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2024: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2024"
+    },
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2023: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2023"
+    },
+    {
+      "level": "info",
+      "code": "restatement_note_preserved",
+      "message": "FY2023 restatement cross-check metadata preserved from source dataset",
+      "decision": "Use AR2024 comparative figures as the working prior-period dataset; AR2023 originals are the independent cross-check.",
+      "differences": []
+    }
+  ],
+  "restatement_metadata": {
+    "source": "AR2023",
+    "schema_note": "Legacy key names: 'ar2024_original' = AR2023 original filing, 'ar2025_restated' = AR2024 comparative column.",
+    "pl_pdf_page": 43,
+    "sofp_pdf_page": 41,
+    "matches": {
+      "Revenue": {
+        "ar2024_original": 87741812000.0,
+        "ar2025_restated": 87741812000.0,
+        "original_pdf_page": 43,
+        "original_pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+        "original_observation_id": "BWCL_FY2023_SEPARATE_PL_revenue_CUR_2023",
+        "original_value_text": "87,741,812",
+        "status": "match"
+      },
+      "CostOfRevenue": {
+        "ar2024_original": 60425675000.0,
+        "ar2025_restated": 60425675000.0,
+        "original_pdf_page": 43,
+        "original_pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+        "original_observation_id": "BWCL_FY2023_SEPARATE_PL_cost_of_sales_CUR_2023",
+        "original_value_text": "(60,425,675)",
+        "status": "match"
+      },
+      "GrossProfit": {
+        "ar2024_original": 27316137000.0,
+        "ar2025_restated": 27316137000.0,
+        "original_pdf_page": 43,
+        "original_pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+        "original_observation_id": "BWCL_FY2023_SEPARATE_PL_gross_profit_CUR_2023",
+        "original_value_text": "27,316,137",
+        "status": "match"
+      },
+      "NetIncome": {
+        "ar2024_original": 11891698000.0,
+        "ar2025_restated": 11891698000.0,
+        "original_pdf_page": 43,
+        "original_pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+        "original_observation_id": "BWCL_FY2023_SEPARATE_PL_profit_after_tax_CUR_2023",
+        "original_value_text": "11,891,698",
+        "status": "match"
+      },
+      "CurrentLiabilities": {
+        "ar2024_original": 44573069000.0,
+        "ar2025_restated": 44573069000.0,
+        "original_pdf_page": 41,
+        "original_pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+        "original_observation_id": "BWCL_FY2023_SEPARATE_FP_current_liabilities_CUR_2023",
+        "original_value_text": "44,573,069",
+        "status": "match"
+      },
+      "TotalLiabilities": {
+        "ar2024_original": 113294060000.0,
+        "ar2025_restated": 113294060000.0,
+        "original_pdf_page": 41,
+        "original_pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+        "original_observation_id": "BWCL_FY2023_SEPARATE_FP_total_liabilities_CUR_2023",
+        "original_value_text": "113,294,060",
+        "status": "match"
+      },
+      "TotalEquity": {
+        "ar2024_original": 61845616000.0,
+        "ar2025_restated": 61845616000.0,
+        "original_pdf_page": 41,
+        "original_pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+        "original_observation_id": "BWCL_FY2023_SEPARATE_FP_equity_CUR_2023",
+        "original_value_text": "61,845,616",
+        "status": "match"
+      }
+    },
+    "differences": {},
+    "decision": "Use AR2024 comparative figures as the working prior-period dataset; AR2023 originals are the independent cross-check."
+  },
+  "summary": {
+    "periods_checked": [
+      "FY2023",
+      "FY2024"
+    ],
+    "fields_checked": [
+      "Revenue",
+      "CostOfRevenue",
+      "GrossProfit",
+      "NetIncome",
+      "CurrentAssets",
+      "CurrentLiabilities",
+      "TotalLiabilities",
+      "TotalEquity"
+    ],
+    "currency": "PKR",
+    "basis": "separate"
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "entity": "ATRL",
+  "passed": true,
+  "error_count": 0,
+  "warning_count": 8,
+  "info_count": 3,
+  "errors": [],
+  "warnings": [
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2024.TotalLiabilities not available: not reported in Stage B for this basis/period",
+      "period": "FY2024",
+      "metric": "TotalLiabilities",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2024.TotalEquity not available: not reported in Stage B for this basis/period",
+      "period": "FY2024",
+      "metric": "TotalEquity",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2023.TotalLiabilities not available: not reported in Stage B for this basis/period",
+      "period": "FY2023",
+      "metric": "TotalLiabilities",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2023.TotalEquity not available: not reported in Stage B for this basis/period",
+      "period": "FY2023",
+      "metric": "TotalEquity",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2024.TotalLiabilities: missing value kept as null"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2024.TotalEquity: missing value kept as null"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2023.TotalLiabilities: missing value kept as null"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2023.TotalEquity: missing value kept as null"
+    }
+  ],
+  "infos": [
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2024: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2024"
+    },
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2023: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2023"
+    },
+    {
+      "level": "info",
+      "code": "restatement_note_preserved",
+      "message": "FY2023 restatement cross-check metadata preserved from source dataset",
+      "decision": "Use AR2024 comparative figures as the working prior-period dataset; AR2023 originals are the independent cross-check.",
+      "differences": []
+    }
+  ],
+  "restatement_metadata": {
+    "source": "AR2023",
+    "schema_note": "Legacy key names: 'ar2024_original' = AR2023 original filing, 'ar2025_restated' = AR2024 comparative column.",
+    "pl_pdf_page": 194,
+    "sofp_pdf_page": 193,
+    "matches": {
+      "Revenue": {
+        "ar2024_original": 369373093000.0,
+        "ar2025_restated": 369373093000.0,
+        "original_pdf_page": 194,
+        "original_pdf_path": "data/raw/company_expansion/refinery/ATRL/annual/FY2023.pdf",
+        "original_observation_id": "ATRL_FY2023_CONSOL_PL_revenue_CUR_2023",
+        "original_value_text": "369,373,093",
+        "status": "match"
+      },
+      "CostOfRevenue": {
+        "ar2024_original": 324172876000.0,
+        "ar2025_restated": 324172876000.0,
+        "original_pdf_page": 194,
+        "original_pdf_path": "data/raw/company_expansion/refinery/ATRL/annual/FY2023.pdf",
+        "original_observation_id": "ATRL_FY2023_CONSOL_PL_cost_of_sales_CUR_2023",
+        "original_value_text": "(324,172,876)",
+        "status": "match"
+      },
+      "GrossProfit": {
+        "ar2024_original": 45200217000.0,
+        "ar2025_restated": 45200217000.0,
+        "original_pdf_page": 194,
+        "original_pdf_path": "data/raw/company_expansion/refinery/ATRL/annual/FY2023.pdf",
+        "original_observation_id": "ATRL_FY2023_CONSOL_PL_gross_profit_CUR_2023",
+        "original_value_text": "45,200,217",
+        "status": "match"
+      },
+      "NetIncome": {
+        "ar2024_original": 30669773000.0,
+        "ar2025_restated": 30669773000.0,
+        "original_pdf_page": 194,
+        "original_pdf_path": "data/raw/company_expansion/refinery/ATRL/annual/FY2023.pdf",
+        "original_observation_id": "ATRL_FY2023_CONSOL_PL_profit_after_tax_CUR_2023",
+        "original_value_text": "30,669,773",
+        "status": "match"
+      },
+      "CurrentAssets": {
+        "ar2024_original": 97973609000.0,
+        "ar2025_restated": 97973609000.0,
+        "original_pdf_page": 193,
+        "original_pdf_path": "data/raw/company_expansion/refinery/ATRL/annual/FY2023.pdf",
+        "original_observation_id": "ATRL_FY2023_CONSOL_FP_current_assets_CUR_2023",
+        "original_value_text": "97,973,609",
+        "status": "match"
+      },
+      "CurrentLiabilities": {
+        "ar2024_original": 66796043000.0,
+        "ar2025_restated": 66796043000.0,
+        "original_pdf_page": 192,
+        "original_pdf_path": "data/raw/company_expansion/refinery/ATRL/annual/FY2023.pdf",
+        "original_observation_id": "ATRL_FY2023_CONSOL_FP_current_liabilities_CUR_2023",
+        "original_value_text": "66,796,043",
+        "status": "match"
+      }
+    },
+    "differences": {},
+    "decision": "Use AR2024 comparative figures as the working prior-period dataset; AR2023 originals are the independent cross-check."
+  },
+  "summary": {
+    "periods_checked": [
+      "FY2023",
+      "FY2024"
+    ],
+    "fields_checked": [
+      "Revenue",
+      "CostOfRevenue",
+      "GrossProfit",
+      "NetIncome",
+      "CurrentAssets",
+      "CurrentLiabilities",
+      "TotalLiabilities",
+      "TotalEquity"
+    ],
+    "currency": "PKR",
+    "basis": "consolidated"
+  }
+}

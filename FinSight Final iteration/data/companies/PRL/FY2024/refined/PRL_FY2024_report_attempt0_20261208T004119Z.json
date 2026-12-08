@@ -1,0 +1,270 @@
+{
+  "label": "FINSIGHT FINANCIAL ANALYSIS REPORT",
+  "disclaimer": "FinSight evidence-grounded analysis report. Not an official filing; not personalized investment advice.",
+  "generation_mode": "multi_agent_deterministic",
+  "mode_note": "Fallback deterministic Writer Agent used (no ANTHROPIC_API_KEY / anthropic package). This is NOT an LLM-generated report.",
+  "generated_at": "2026-12-08T00:41:19.810370+00:00",
+  "company": {
+    "entity": "PRL",
+    "name": "Pakistan Refinery Limited",
+    "exchange": "PSX",
+    "basis": "separate"
+  },
+  "periods": [
+    "FY2024"
+  ],
+  "comparison": "FY2024 only (no comparative period available)",
+  "currency": "PKR",
+  "period_kind": "annual",
+  "inputs": {
+    "cleaned": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\PRL\\FY2024\\PRL_FY2024_cleaned.json",
+    "metrics": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\PRL\\FY2024\\PRL_FY2024_metrics.json",
+    "reference": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\PRL\\FY2024\\PRL_FY2024_independent_reference.json"
+  },
+  "agents": {
+    "retriever_evidence_ids": 9,
+    "reasoning_insight_count": 0,
+    "consistency": {
+      "issue_count": 1,
+      "unsupported_count": 2,
+      "high_severity": 1
+    },
+    "writer_mode": "multi_agent_deterministic"
+  },
+  "agent_traces": {
+    "reasoning": {
+      "agent": "reasoning",
+      "insights": [],
+      "anomalies": [
+        {
+          "code": "weak_liquidity",
+          "message": "Current ratio below 1.0x indicates current liabilities exceed current assets.",
+          "evidence_ids": [
+            "PRL-FY2024-CurrentRatio"
+          ]
+        }
+      ],
+      "risk_factors": [
+        {
+          "level": "elevated",
+          "text": "Current ratio below 1.0x indicates current liabilities exceed current assets.",
+          "evidence_ids": [
+            "PRL-FY2024-CurrentRatio"
+          ]
+        }
+      ],
+      "investment_stance": {
+        "allowed": false,
+        "stance": "no_recommendation",
+        "rationale": "Investment recommendations are withheld unless broader market, peer, and forward-looking evidence packs are available. Current packet is limited to historical annual statements and computed ratios.",
+        "evidence_ids": []
+      },
+      "key_figures": {
+        "revenue_fy2025": {
+          "kind": "source_fact",
+          "entity": "PRL",
+          "metric": "Revenue",
+          "period": "FY2024",
+          "value": 305539679000.0,
+          "unit": "PKR",
+          "evidence_id": "PRL-FY2024-Revenue",
+          "source": "AR2024",
+          "pdf_page": 108,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "revenue_fy2024": null,
+        "net_income_fy2025": {
+          "kind": "source_fact",
+          "entity": "PRL",
+          "metric": "NetIncome",
+          "period": "FY2024",
+          "value": 4061635000.0,
+          "unit": "PKR",
+          "evidence_id": "PRL-FY2024-NetIncome",
+          "source": "AR2024",
+          "pdf_page": 108,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "net_income_fy2024": null,
+        "revenue_growth_fy2025": null,
+        "gross_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "GrossProfitMargin",
+          "period": "FY2024",
+          "value": 4.939864128089236,
+          "rounded": 4.94,
+          "unit": "percent",
+          "formula": "GrossProfit / Revenue * 100",
+          "inputs": [
+            "PRL-FY2024-GrossProfit",
+            "PRL-FY2024-Revenue"
+          ],
+          "evidence_id": "PRL-FY2024-GrossProfitMargin",
+          "source": "computed"
+        },
+        "net_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "NetProfitMargin",
+          "period": "FY2024",
+          "value": 1.3293314352143442,
+          "rounded": 1.33,
+          "unit": "percent",
+          "formula": "NetIncome / Revenue * 100",
+          "inputs": [
+            "PRL-FY2024-NetIncome",
+            "PRL-FY2024-Revenue"
+          ],
+          "evidence_id": "PRL-FY2024-NetProfitMargin",
+          "source": "computed"
+        },
+        "debt_to_equity_fy2025": null,
+        "current_ratio_fy2025": {
+          "kind": "computed_metric",
+          "metric": "CurrentRatio",
+          "period": "FY2024",
+          "value": 0.984604923332447,
+          "rounded": 0.98,
+          "unit": "ratio",
+          "formula": "CurrentAssets / CurrentLiabilities",
+          "inputs": [
+            "PRL-FY2024-CurrentAssets",
+            "PRL-FY2024-CurrentLiabilities"
+          ],
+          "evidence_id": "PRL-FY2024-CurrentRatio",
+          "source": "computed"
+        }
+      }
+    },
+    "consistency": {
+      "agent": "consistency",
+      "passed": false,
+      "issues": [
+        {
+          "code": "weak_liquidity",
+          "severity": "high",
+          "message": "Current ratio below 1.0x indicates current liabilities exceed current assets.",
+          "evidence_ids": [
+            "PRL-FY2024-CurrentRatio"
+          ]
+        }
+      ],
+      "unsupported_conclusions": [
+        {
+          "code": "no_comparative_period",
+          "period": "FY2024",
+          "metric": "RevenueGrowth",
+          "message": "No comparative period for FY2024: growth and temporal checks unavailable."
+        },
+        {
+          "code": "missing_required_evidence",
+          "period": "FY2024",
+          "metric": "DebtToEquity",
+          "message": "Missing metric evidence for FY2024 DebtToEquity."
+        }
+      ],
+      "cross_source_differences": [],
+      "independence_limited": true,
+      "summary": {
+        "issue_count": 1,
+        "unsupported_count": 2,
+        "high_severity": 1
+      }
+    }
+  },
+  "report_text": "FINSIGHT FINANCIAL ANALYSIS REPORT\nGeneration mode: multi_agent_deterministic\nThis report is produced by FinSight's evidence-grounded pipeline. It is not an official company filing and is not personalized investment advice.\nCompany: Pakistan Refinery Limited (PRL)\nBasis: separate\nCurrency: PKR\nPeriod covered: FY2024 only (no comparative period available)\n\n1. Executive Summary\nIn FY2024, Pakistan Refinery Limited reported separate revenue of PKR 305.5 billion [PRL-FY2024-Revenue]. Revenue growth is not reported because a comparable prior-period revenue figure is unavailable. Net profit margin was 1.33% [PRL-FY2024-NetProfitMargin] and the current ratio was 0.98x [PRL-FY2024-CurrentRatio].\n\n2. Company and Reporting Period Overview\nPakistan Refinery Limited (PRL) is analysed on a separate annual basis in PKR. This report uses FinSight cleaned statement facts and Python-computed ratios only. Quarterly figures are not mixed into the annual comparison.\n\n3. Financial Performance Analysis\nProfit for the year was PKR 4.1 billion in FY2024 [PRL-FY2024-NetIncome]. Gross profit margin was 4.94% [PRL-FY2024-GrossProfitMargin] and net profit margin was 1.33% [PRL-FY2024-NetProfitMargin] in FY2024.\n\n4. Revenue and Profitability Analysis\n\n\n5. Financial Ratio Analysis\nCurrent ratio was 0.98x in FY2024 [PRL-FY2024-CurrentRatio].\n\n6. Year-over-Year Comparisons\nNo comparative period is available for FY2024, so year-over-year comparisons and temporal verification are not performed.\n\n7. Liquidity and Solvency Analysis\n\n\n8. Risk Assessment\n[elevated] Current ratio below 1.0x indicates current liabilities exceed current assets.\n\n9. Market and Industry Insights\nNo supporting news, market, or industry evidence is available in the current packet. This section is omitted from decision support.\n\n10. Investment Outlook and Recommendations\nNo investment recommendation is issued. Reason: Investment recommendations are withheld unless broader market, peer, and forward-looking evidence packs are available. Current packet is limited to historical annual statements and computed ratios.\n\n11. Limitations and Uncertainty\nAll numerical claims are restricted to FinSight cleaned facts and Python-computed metrics. LLM components (when enabled) may only narrate provided evidence. Independent reference coverage is partial (FY2024 still tied to the same annual filing family). Figures not available from the source data and excluded from analysis (not treated as zero): FY2024 CostOfRevenue (missing); FY2024 TotalLiabilities (missing); FY2024 TotalEquity (missing). Ratios not computed: FY2024 DebtToEquity; FY2024 RevenueGrowth. Consistency note: Current ratio below 1.0x indicates current liabilities exceed current assets. Unsupported/missing: No comparative period for FY2024: growth and temporal checks unavailable. Unsupported/missing: Missing metric evidence for FY2024 DebtToEquity.\n\n12. References and Evidence Citations\nPRL-FY2024-CurrentAssets, PRL-FY2024-CurrentLiabilities, PRL-FY2024-CurrentRatio, PRL-FY2024-GrossProfit, PRL-FY2024-GrossProfitMargin, PRL-FY2024-NetIncome, PRL-FY2024-NetProfitMargin, PRL-FY2024-Revenue, PRL-FY2024-TotalAssets\n",
+  "claims": [
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2024",
+      "value": 305539679000.0,
+      "display": "PKR 305.5 billion",
+      "unit": "PKR",
+      "evidence_id": "PRL-FY2024-Revenue",
+      "source": "AR2024",
+      "pdf_page": 108
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2024",
+      "value": 4061635000.0,
+      "display": "PKR 4.1 billion",
+      "unit": "PKR",
+      "evidence_id": "PRL-FY2024-NetIncome",
+      "source": "AR2024",
+      "pdf_page": 108
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2024",
+      "value": 4.94,
+      "raw_value": 4.939864128089236,
+      "display": "4.94%",
+      "unit": "percent",
+      "evidence_id": "PRL-FY2024-GrossProfitMargin",
+      "input_evidence_ids": [
+        "PRL-FY2024-GrossProfit",
+        "PRL-FY2024-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2024",
+      "value": 1.33,
+      "raw_value": 1.3293314352143442,
+      "display": "1.33%",
+      "unit": "percent",
+      "evidence_id": "PRL-FY2024-NetProfitMargin",
+      "input_evidence_ids": [
+        "PRL-FY2024-NetIncome",
+        "PRL-FY2024-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2024",
+      "value": 0.98,
+      "raw_value": 0.984604923332447,
+      "display": "0.98x",
+      "unit": "ratio",
+      "evidence_id": "PRL-FY2024-CurrentRatio",
+      "input_evidence_ids": [
+        "PRL-FY2024-CurrentAssets",
+        "PRL-FY2024-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    }
+  ],
+  "evidence_ids": [
+    "PRL-FY2024-Revenue",
+    "PRL-FY2024-NetIncome",
+    "PRL-FY2024-GrossProfitMargin",
+    "PRL-FY2024-GrossProfit",
+    "PRL-FY2024-NetProfitMargin",
+    "PRL-FY2024-CurrentRatio",
+    "PRL-FY2024-CurrentAssets",
+    "PRL-FY2024-CurrentLiabilities"
+  ],
+  "headline_metrics_fy2025": {
+    "RevenueGrowth": null,
+    "GrossProfitMargin": 4.94,
+    "NetProfitMargin": 1.33,
+    "DebtToEquity": null,
+    "CurrentRatio": 0.98
+  },
+  "current_period": "FY2024",
+  "prior_period": null,
+  "verification_feedback_applied": false,
+  "llm_available": false
+}

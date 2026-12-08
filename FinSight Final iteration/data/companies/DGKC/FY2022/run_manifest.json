@@ -1,0 +1,169 @@
+{
+  "ticker": "DGKC",
+  "period": "FY2022",
+  "prior_period": "FY2021",
+  "report_type": "company_report",
+  "basis": "consolidated",
+  "tier": 2,
+  "generated_at": "2026-12-08T06:19:45.451439+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "DGKC_FY2022_CONSOL_FP_current_assets_CMP_2021",
+    "DGKC_FY2022_CONSOL_FP_current_assets_CUR_2022",
+    "DGKC_FY2022_CONSOL_FP_current_liabilities_CMP_2021",
+    "DGKC_FY2022_CONSOL_FP_current_liabilities_CUR_2022",
+    "DGKC_FY2022_CONSOL_FP_equity_CMP_2021",
+    "DGKC_FY2022_CONSOL_FP_equity_CUR_2022",
+    "DGKC_FY2022_CONSOL_FP_total_assets_CMP_2021",
+    "DGKC_FY2022_CONSOL_FP_total_assets_CUR_2022",
+    "DGKC_FY2022_CONSOL_PL_cost_of_sales_CMP_2021",
+    "DGKC_FY2022_CONSOL_PL_cost_of_sales_CUR_2022",
+    "DGKC_FY2022_CONSOL_PL_gross_profit_CMP_2021",
+    "DGKC_FY2022_CONSOL_PL_gross_profit_CUR_2022",
+    "DGKC_FY2022_CONSOL_PL_profit_after_tax_CMP_2021",
+    "DGKC_FY2022_CONSOL_PL_profit_after_tax_CUR_2022",
+    "DGKC_FY2022_CONSOL_PL_revenue_CMP_2021",
+    "DGKC_FY2022_CONSOL_PL_revenue_CUR_2022"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [
+    "FY2022 TotalLiabilities derived as TotalAssets - TotalEquity",
+    "FY2021 TotalLiabilities derived as TotalAssets - TotalEquity"
+  ],
+  "registry_entry": {
+    "ticker": "DGKC",
+    "name": "D.G. Khan Cement Company Limited",
+    "sector": "cement",
+    "period": "FY2022",
+    "prior_period": "FY2021",
+    "basis": "consolidated",
+    "fiscal_year_end": "2022-06-30",
+    "tier": 2,
+    "eligible": true,
+    "completeness": "complete_with_derived",
+    "periods_in_report": [
+      "FY2022",
+      "FY2021"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2022 annual report, comparative column",
+      "independent_prior_filing": true
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": true,
+    "source_flags": [],
+    "reasons": [
+      "complete, with derived TotalLiabilities = TotalAssets - TotalEquity"
+    ],
+    "field_status": {
+      "FY2022": {
+        "reported": 7,
+        "derived": 1,
+        "missing": 0,
+        "inconsistent": 0
+      },
+      "FY2021": {
+        "reported": 7,
+        "derived": 1,
+        "missing": 0,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [
+      "FY2021 TotalLiabilities",
+      "FY2022 TotalLiabilities"
+    ],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 14,
+        "moderate": 8
+      },
+      "pdfs": {
+        "data/raw/psx/cement/DGKC/annual/FY2022.pdf": "archive",
+        "data/raw/psx/cement/DGKC/annual/FY2021.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 22,
+      "text_matched": 22,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": [
+      "FY2022 TotalLiabilities derived as TotalAssets - TotalEquity",
+      "FY2021 TotalLiabilities derived as TotalAssets - TotalEquity"
+    ]
+  },
+  "verification_summary": {
+    "total_claims": 17,
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 12,
+    "independent_pdf_contradicted": 0,
+    "limited_independence_supported": 5,
+    "unverifiable_claims": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/DGKC/FY2022/DGKC_FY2022_annual.json",
+      "sha256": "43af75d852f66cdc8002347ad92a682a5080775c67b435031bc0825730d63e09"
+    },
+    "clean_path": {
+      "path": "data/companies/DGKC/FY2022/DGKC_FY2022_cleaned.json",
+      "sha256": "6728af9a4abac0ef1eb048c4a0137182ac96992d9568ab4cd0b1c1d4fe66ed00"
+    },
+    "validation_path": {
+      "path": "data/companies/DGKC/FY2022/DGKC_FY2022_validation.json",
+      "sha256": "7a7465dd38035b6495d79b1861d7df748aac2bac422a49c1b9591552af22b13b"
+    },
+    "metrics_path": {
+      "path": "data/companies/DGKC/FY2022/DGKC_FY2022_metrics.json",
+      "sha256": "8d4d9a5fe7b48d0e6cada38c4f24ea2c7161c54679742b9eab5194d42cc766f4"
+    },
+    "reference_path": {
+      "path": "data/companies/DGKC/FY2022/DGKC_FY2022_independent_reference.json",
+      "sha256": "0512e8fcf87c56c3843d3e969ce6588d17cf1e7dbbb1d5de86d5294bf7486d81"
+    },
+    "report_txt_path": {
+      "path": "data/companies/DGKC/FY2022/DGKC_FY2022_report.txt",
+      "sha256": "e9e8d7555c1cc47757794fcec696d62b215552f1f144cc8c6c0e38e337627da6"
+    },
+    "report_json_path": {
+      "path": "data/companies/DGKC/FY2022/DGKC_FY2022_report.json",
+      "sha256": "5f5710442ebea94ff41da483916fae8bca02f2a287d36f91931fd66fb9586a28"
+    },
+    "claims_path": {
+      "path": "data/companies/DGKC/FY2022/DGKC_FY2022_claims.json",
+      "sha256": "a4835e6d7d9766d49afb22628c0e467a2034fca27e2a902a4cc66d7a32eef5e0"
+    },
+    "verification_path": {
+      "path": "data/companies/DGKC/FY2022/DGKC_FY2022_verification.json",
+      "sha256": "6c41db3d843d40f8e28637c12a99efa36acac32016f65831cdc6f11847f939e2"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/DGKC/FY2022/DGKC_FY2022_independent_verification.json",
+      "sha256": "6ccd01dce9fb07b85cb7a8682f89c4b27e45f70cb3173ad3840a2a904dc2d84f"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/DGKC/FY2022/DGKC_FY2022_pdf_verification.json",
+      "sha256": "c972f704cffd64fa6629ded509d95a08584395ea7662f03394000371cda94a80"
+    },
+    "refinement_path": {
+      "path": "data/companies/DGKC/FY2022/DGKC_FY2022_refinement.json",
+      "sha256": "2c84bb97ee79a5f9d4ee514252cbcc2cdb355b7c4e09617cf1399918f0cd4b5a"
+    },
+    "summary_path": {
+      "path": "data/companies/DGKC/FY2022/DGKC_FY2022_mid2_pipeline_summary.json",
+      "sha256": "2e8d7a46769fc9a8f77ceb51d0069447f53abc6fd3ae1b00ffea6059ab390767"
+    }
+  }
+}

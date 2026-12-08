@@ -1,0 +1,118 @@
+{
+  "entity": "MLCF",
+  "passed": true,
+  "error_count": 0,
+  "warning_count": 0,
+  "info_count": 3,
+  "errors": [],
+  "warnings": [],
+  "infos": [
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2024: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2024"
+    },
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2023: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2023"
+    },
+    {
+      "level": "info",
+      "code": "restatement_note_preserved",
+      "message": "FY2023 restatement cross-check metadata preserved from source dataset",
+      "decision": "Use AR2024 comparative figures as the working prior-period dataset; AR2023 originals are the independent cross-check.",
+      "differences": [
+        "CostOfRevenue",
+        "GrossProfit"
+      ]
+    }
+  ],
+  "restatement_metadata": {
+    "source": "AR2023",
+    "schema_note": "Legacy key names: 'ar2024_original' = AR2023 original filing, 'ar2025_restated' = AR2024 comparative column.",
+    "pl_pdf_page": 143,
+    "sofp_pdf_page": 142,
+    "matches": {
+      "Revenue": {
+        "ar2024_original": 62075259000.0,
+        "ar2025_restated": 62075259000.0,
+        "original_pdf_page": 143,
+        "original_pdf_path": "data/raw/psx/cement/MLCF/annual/FY2023.pdf",
+        "original_observation_id": "MLCF_FY2023_CONSOL_PL_revenue_CUR_2023",
+        "original_value_text": "62,075,259",
+        "status": "match"
+      },
+      "NetIncome": {
+        "ar2024_original": 5770762000.0,
+        "ar2025_restated": 5770762000.0,
+        "original_pdf_page": 143,
+        "original_pdf_path": "data/raw/psx/cement/MLCF/annual/FY2023.pdf",
+        "original_observation_id": "MLCF_FY2023_CONSOL_PL_profit_after_tax_CUR_2023",
+        "original_value_text": "5,770,762",
+        "status": "match"
+      },
+      "CurrentAssets": {
+        "ar2024_original": 22755735000.0,
+        "ar2025_restated": 22755735000.0,
+        "original_pdf_page": 142,
+        "original_pdf_path": "data/raw/psx/cement/MLCF/annual/FY2023.pdf",
+        "original_observation_id": "MLCF_FY2023_CONSOL_FP_current_assets_CUR_2023",
+        "original_value_text": "22,755,735",
+        "status": "match"
+      },
+      "CurrentLiabilities": {
+        "ar2024_original": 15048289000.0,
+        "ar2025_restated": 15048289000.0,
+        "original_pdf_page": 142,
+        "original_pdf_path": "data/raw/psx/cement/MLCF/annual/FY2023.pdf",
+        "original_observation_id": "MLCF_FY2023_CONSOL_FP_current_liabilities_CUR_2023",
+        "original_value_text": "15,048,289",
+        "status": "match"
+      }
+    },
+    "differences": {
+      "CostOfRevenue": {
+        "ar2024_original": 44461714000.0,
+        "ar2025_restated": 42712117000.0,
+        "original_pdf_page": 143,
+        "original_pdf_path": "data/raw/psx/cement/MLCF/annual/FY2023.pdf",
+        "original_observation_id": "MLCF_FY2023_CONSOL_PL_cost_of_sales_CUR_2023",
+        "original_value_text": "(44,461,714)",
+        "delta": -1749597000.0,
+        "status": "restated_or_reclassified_in_AR2024"
+      },
+      "GrossProfit": {
+        "ar2024_original": 17613545000.0,
+        "ar2025_restated": 19363142000.0,
+        "original_pdf_page": 143,
+        "original_pdf_path": "data/raw/psx/cement/MLCF/annual/FY2023.pdf",
+        "original_observation_id": "MLCF_FY2023_CONSOL_PL_gross_profit_CUR_2023",
+        "original_value_text": "17,613,545",
+        "delta": 1749597000.0,
+        "status": "restated_or_reclassified_in_AR2024"
+      }
+    },
+    "decision": "Use AR2024 comparative figures as the working prior-period dataset; AR2023 originals are the independent cross-check."
+  },
+  "summary": {
+    "periods_checked": [
+      "FY2023",
+      "FY2024"
+    ],
+    "fields_checked": [
+      "Revenue",
+      "CostOfRevenue",
+      "GrossProfit",
+      "NetIncome",
+      "CurrentAssets",
+      "CurrentLiabilities",
+      "TotalLiabilities",
+      "TotalEquity"
+    ],
+    "currency": "PKR",
+    "basis": "consolidated"
+  }
+}

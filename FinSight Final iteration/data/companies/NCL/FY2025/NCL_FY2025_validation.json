@@ -1,0 +1,130 @@
+{
+  "entity": "NCL",
+  "passed": true,
+  "error_count": 0,
+  "warning_count": 0,
+  "info_count": 3,
+  "errors": [],
+  "warnings": [],
+  "infos": [
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2025: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2025"
+    },
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2024: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2024"
+    },
+    {
+      "level": "info",
+      "code": "restatement_note_preserved",
+      "message": "FY2024 restatement cross-check metadata preserved from source dataset",
+      "decision": "Use AR2025 comparative figures as the working prior-period dataset; AR2024 originals are the independent cross-check.",
+      "differences": []
+    }
+  ],
+  "restatement_metadata": {
+    "source": "AR2024",
+    "schema_note": "Legacy key names: 'ar2024_original' = AR2024 original filing, 'ar2025_restated' = AR2025 comparative column.",
+    "pl_pdf_page": 124,
+    "sofp_pdf_page": 123,
+    "matches": {
+      "Revenue": {
+        "ar2024_original": 89045617565.0,
+        "ar2025_restated": 89045617565.0,
+        "original_pdf_page": 124,
+        "original_pdf_path": "data/raw/psx/textile/NCL/annual/FY2024.pdf",
+        "original_observation_id": "NCL_FY2024_CONSOL_PL_revenue_CUR_2024",
+        "original_value_text": "89,045,617,565",
+        "status": "match"
+      },
+      "CostOfRevenue": {
+        "ar2024_original": 77980476498.0,
+        "ar2025_restated": 77980476498.0,
+        "original_pdf_page": 124,
+        "original_pdf_path": "data/raw/psx/textile/NCL/annual/FY2024.pdf",
+        "original_observation_id": "NCL_FY2024_CONSOL_PL_cost_of_sales_CUR_2024",
+        "original_value_text": "(77,980,476,498)",
+        "status": "match"
+      },
+      "GrossProfit": {
+        "ar2024_original": 11065141067.0,
+        "ar2025_restated": 11065141067.0,
+        "original_pdf_page": 124,
+        "original_pdf_path": "data/raw/psx/textile/NCL/annual/FY2024.pdf",
+        "original_observation_id": "NCL_FY2024_CONSOL_PL_gross_profit_CUR_2024",
+        "original_value_text": "11,065,141,067",
+        "status": "match"
+      },
+      "NetIncome": {
+        "ar2024_original": 710699662.0,
+        "ar2025_restated": 710699662.0,
+        "original_pdf_page": 124,
+        "original_pdf_path": "data/raw/psx/textile/NCL/annual/FY2024.pdf",
+        "original_observation_id": "NCL_FY2024_CONSOL_PL_profit_after_tax_CUR_2024",
+        "original_value_text": "710,699,662",
+        "status": "match"
+      },
+      "CurrentAssets": {
+        "ar2024_original": 44306850440.0,
+        "ar2025_restated": 44306850440.0,
+        "original_pdf_page": 123,
+        "original_pdf_path": "data/raw/psx/textile/NCL/annual/FY2024.pdf",
+        "original_observation_id": "NCL_FY2024_CONSOL_FP_current_assets_CUR_2024",
+        "original_value_text": "44,306,850,440",
+        "status": "match"
+      },
+      "CurrentLiabilities": {
+        "ar2024_original": 36471725232.0,
+        "ar2025_restated": 36471725232.0,
+        "original_pdf_page": 122,
+        "original_pdf_path": "data/raw/psx/textile/NCL/annual/FY2024.pdf",
+        "original_observation_id": "NCL_FY2024_CONSOL_FP_current_liabilities_CUR_2024",
+        "original_value_text": "36,471,725,232",
+        "status": "match"
+      },
+      "TotalLiabilities": {
+        "ar2024_original": 47415660434.0,
+        "ar2025_restated": 47415660434.0,
+        "original_pdf_page": 122,
+        "original_pdf_path": "data/raw/psx/textile/NCL/annual/FY2024.pdf",
+        "original_observation_id": "NCL_FY2024_CONSOL_FP_total_liabilities_CUR_2024",
+        "original_value_text": "47,415,660,434",
+        "status": "match"
+      },
+      "TotalEquity": {
+        "ar2024_original": 21281908621.0,
+        "ar2025_restated": 21281908621.0,
+        "original_pdf_page": 122,
+        "original_pdf_path": "data/raw/psx/textile/NCL/annual/FY2024.pdf",
+        "original_observation_id": "NCL_FY2024_CONSOL_FP_equity_CUR_2024",
+        "original_value_text": "21,281,908,621",
+        "status": "match"
+      }
+    },
+    "differences": {},
+    "decision": "Use AR2025 comparative figures as the working prior-period dataset; AR2024 originals are the independent cross-check."
+  },
+  "summary": {
+    "periods_checked": [
+      "FY2024",
+      "FY2025"
+    ],
+    "fields_checked": [
+      "Revenue",
+      "CostOfRevenue",
+      "GrossProfit",
+      "NetIncome",
+      "CurrentAssets",
+      "CurrentLiabilities",
+      "TotalLiabilities",
+      "TotalEquity"
+    ],
+    "currency": "PKR",
+    "basis": "consolidated"
+  }
+}

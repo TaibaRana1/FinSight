@@ -1,0 +1,521 @@
+{
+  "label": "FINSIGHT FINANCIAL ANALYSIS REPORT",
+  "disclaimer": "FinSight evidence-grounded analysis report. Not an official filing; not personalized investment advice.",
+  "generation_mode": "multi_agent_deterministic",
+  "mode_note": "Fallback deterministic Writer Agent used (no ANTHROPIC_API_KEY / anthropic package). This is NOT an LLM-generated report.",
+  "generated_at": "2026-12-08T06:17:46.751957+00:00",
+  "company": {
+    "entity": "KOHC",
+    "name": "Kohat Cement Company Limited",
+    "exchange": "PSX",
+    "basis": "separate"
+  },
+  "periods": [
+    "FY2024",
+    "FY2025"
+  ],
+  "comparison": "FY2025 vs FY2024",
+  "currency": "PKR",
+  "period_kind": "annual",
+  "inputs": {
+    "cleaned": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\KOHC\\FY2025\\KOHC_FY2025_cleaned.json",
+    "metrics": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\KOHC\\FY2025\\KOHC_FY2025_metrics.json",
+    "reference": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\KOHC\\FY2025\\KOHC_FY2025_independent_reference.json"
+  },
+  "agents": {
+    "retriever_evidence_ids": 29,
+    "reasoning_insight_count": 5,
+    "consistency": {
+      "issue_count": 3,
+      "unsupported_count": 0,
+      "high_severity": 0
+    },
+    "writer_mode": "multi_agent_deterministic"
+  },
+  "agent_traces": {
+    "reasoning": {
+      "agent": "reasoning",
+      "insights": [
+        {
+          "category": "performance",
+          "text": "Revenue decreased by 2.88% in FY2025 versus FY2024 (Python-computed growth; formula=(FY2025 Revenue - FY2024 Revenue) / abs(FY2024 Revenue) * 100).",
+          "evidence_ids": [
+            "KOHC-FY2025-RevenueGrowth",
+            "KOHC-FY2025-Revenue",
+            "KOHC-FY2024-Revenue"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "profitability",
+          "text": "Gross profit margin moved from 29.13% in FY2024 to 39.22% in FY2025 (change +10.09 percentage points).",
+          "evidence_ids": [
+            "KOHC-FY2025-GrossProfitMargin",
+            "KOHC-FY2024-GrossProfitMargin"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "profitability",
+          "text": "Net profit margin moved from 23.01% in FY2024 to 30.84% in FY2025 (change +7.83 percentage points).",
+          "evidence_ids": [
+            "KOHC-FY2025-NetProfitMargin",
+            "KOHC-FY2024-NetProfitMargin"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "solvency",
+          "text": "Debt-to-equity (total liabilities/equity) was 0.39x in FY2025 versus 0.43x in FY2024.",
+          "evidence_ids": [
+            "KOHC-FY2025-DebtToEquity",
+            "KOHC-FY2024-DebtToEquity"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "liquidity",
+          "text": "Current ratio was 3.31x in FY2025 versus 2.9x in FY2024.",
+          "evidence_ids": [
+            "KOHC-FY2025-CurrentRatio",
+            "KOHC-FY2024-CurrentRatio"
+          ],
+          "claim_type": "interpretation"
+        }
+      ],
+      "anomalies": [],
+      "risk_factors": [
+        {
+          "level": "moderate_disclosure",
+          "text": "No formula-level anomalies detected in the available annual evidence. This does not eliminate operational, currency, concentration, or market risks that are outside the current evidence store.",
+          "evidence_ids": []
+        }
+      ],
+      "investment_stance": {
+        "allowed": false,
+        "stance": "no_recommendation",
+        "rationale": "Investment recommendations are withheld unless broader market, peer, and forward-looking evidence packs are available. Current packet is limited to historical annual statements and computed ratios.",
+        "evidence_ids": []
+      },
+      "key_figures": {
+        "revenue_fy2025": {
+          "kind": "source_fact",
+          "entity": "KOHC",
+          "metric": "Revenue",
+          "period": "FY2025",
+          "value": 37535700372.0,
+          "unit": "PKR",
+          "evidence_id": "KOHC-FY2025-Revenue",
+          "source": "AR2025",
+          "pdf_page": 70,
+          "provenance": "reported",
+          "unit_scale_factor": 1.0
+        },
+        "revenue_fy2024": {
+          "kind": "source_fact",
+          "entity": "KOHC",
+          "metric": "Revenue",
+          "period": "FY2024",
+          "value": 38647767972.0,
+          "unit": "PKR",
+          "evidence_id": "KOHC-FY2024-Revenue",
+          "source": "AR2025",
+          "pdf_page": 70,
+          "provenance": "reported",
+          "unit_scale_factor": 1.0
+        },
+        "net_income_fy2025": {
+          "kind": "source_fact",
+          "entity": "KOHC",
+          "metric": "NetIncome",
+          "period": "FY2025",
+          "value": 11575154071.0,
+          "unit": "PKR",
+          "evidence_id": "KOHC-FY2025-NetIncome",
+          "source": "AR2025",
+          "pdf_page": 70,
+          "provenance": "reported",
+          "unit_scale_factor": 1.0
+        },
+        "net_income_fy2024": {
+          "kind": "source_fact",
+          "entity": "KOHC",
+          "metric": "NetIncome",
+          "period": "FY2024",
+          "value": 8893454787.0,
+          "unit": "PKR",
+          "evidence_id": "KOHC-FY2024-NetIncome",
+          "source": "AR2025",
+          "pdf_page": 70,
+          "provenance": "reported",
+          "unit_scale_factor": 1.0
+        },
+        "revenue_growth_fy2025": {
+          "kind": "computed_metric",
+          "metric": "RevenueGrowth",
+          "period": "FY2025",
+          "value": -2.8774432738410254,
+          "rounded": -2.88,
+          "unit": "percent",
+          "formula": "(FY2025 Revenue - FY2024 Revenue) / abs(FY2024 Revenue) * 100",
+          "inputs": [
+            "KOHC-FY2025-Revenue",
+            "KOHC-FY2024-Revenue"
+          ],
+          "evidence_id": "KOHC-FY2025-RevenueGrowth",
+          "source": "computed"
+        },
+        "gross_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "GrossProfitMargin",
+          "period": "FY2025",
+          "value": 39.22027817544515,
+          "rounded": 39.22,
+          "unit": "percent",
+          "formula": "GrossProfit / Revenue * 100",
+          "inputs": [
+            "KOHC-FY2025-GrossProfit",
+            "KOHC-FY2025-Revenue"
+          ],
+          "evidence_id": "KOHC-FY2025-GrossProfitMargin",
+          "source": "computed"
+        },
+        "net_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "NetProfitMargin",
+          "period": "FY2025",
+          "value": 30.837719707594857,
+          "rounded": 30.84,
+          "unit": "percent",
+          "formula": "NetIncome / Revenue * 100",
+          "inputs": [
+            "KOHC-FY2025-NetIncome",
+            "KOHC-FY2025-Revenue"
+          ],
+          "evidence_id": "KOHC-FY2025-NetProfitMargin",
+          "source": "computed"
+        },
+        "debt_to_equity_fy2025": {
+          "kind": "computed_metric",
+          "metric": "DebtToEquity",
+          "period": "FY2025",
+          "value": 0.3928483048536595,
+          "rounded": 0.39,
+          "unit": "ratio",
+          "formula": "TotalLiabilities / TotalEquity",
+          "inputs": [
+            "KOHC-FY2025-TotalLiabilities",
+            "KOHC-FY2025-TotalEquity"
+          ],
+          "evidence_id": "KOHC-FY2025-DebtToEquity",
+          "source": "computed"
+        },
+        "current_ratio_fy2025": {
+          "kind": "computed_metric",
+          "metric": "CurrentRatio",
+          "period": "FY2025",
+          "value": 3.3112486871727715,
+          "rounded": 3.31,
+          "unit": "ratio",
+          "formula": "CurrentAssets / CurrentLiabilities",
+          "inputs": [
+            "KOHC-FY2025-CurrentAssets",
+            "KOHC-FY2025-CurrentLiabilities"
+          ],
+          "evidence_id": "KOHC-FY2025-CurrentRatio",
+          "source": "computed"
+        }
+      }
+    },
+    "consistency": {
+      "agent": "consistency",
+      "passed": true,
+      "issues": [
+        {
+          "code": "cross_source_difference",
+          "severity": "medium",
+          "message": "FY2024 NetIncome: generation 8893454787.0 vs reference 8893454788.0 (delta=1.0). May reflect restatement.",
+          "period": "FY2024",
+          "metric": "NetIncome"
+        },
+        {
+          "code": "cross_source_difference",
+          "severity": "medium",
+          "message": "FY2024 CurrentAssets: generation 32212396773.0 vs reference 32294207845.0 (delta=81811072.0). May reflect restatement.",
+          "period": "FY2024",
+          "metric": "CurrentAssets"
+        },
+        {
+          "code": "cross_source_difference",
+          "severity": "medium",
+          "message": "FY2024 TotalEquity: generation 41090305291.0 vs reference 7007559162.0 (delta=-34082746129.0). May reflect restatement.",
+          "period": "FY2024",
+          "metric": "TotalEquity"
+        }
+      ],
+      "unsupported_conclusions": [],
+      "cross_source_differences": [
+        {
+          "period": "FY2024",
+          "metric": "NetIncome",
+          "generation_value": 8893454787.0,
+          "reference_value": 8893454788.0,
+          "delta": 1.0,
+          "status": "restatement_or_source_difference",
+          "independence": "independent_original_filing"
+        },
+        {
+          "period": "FY2024",
+          "metric": "CurrentAssets",
+          "generation_value": 32212396773.0,
+          "reference_value": 32294207845.0,
+          "delta": 81811072.0,
+          "status": "restatement_or_source_difference",
+          "independence": "independent_original_filing"
+        },
+        {
+          "period": "FY2024",
+          "metric": "TotalEquity",
+          "generation_value": 41090305291.0,
+          "reference_value": 7007559162.0,
+          "delta": -34082746129.0,
+          "status": "restatement_or_source_difference",
+          "independence": "independent_original_filing"
+        }
+      ],
+      "independence_limited": false,
+      "summary": {
+        "issue_count": 3,
+        "unsupported_count": 0,
+        "high_severity": 0
+      }
+    }
+  },
+  "report_text": "FINSIGHT FINANCIAL ANALYSIS REPORT\nGeneration mode: multi_agent_deterministic\nThis report is produced by FinSight's evidence-grounded pipeline. It is not an official company filing and is not personalized investment advice.\nCompany: Kohat Cement Company Limited (KOHC)\nBasis: separate\nCurrency: PKR\nPeriods covered: FY2025 compared with FY2024\n\n1. Executive Summary\nIn FY2025, Kohat Cement Company Limited reported separate revenue of PKR 37.5 billion [KOHC-FY2025-Revenue] with revenue growth of -2.88% versus FY2024 [KOHC-FY2025-RevenueGrowth]. Net profit margin was 30.84% [KOHC-FY2025-NetProfitMargin] and the current ratio was 3.31x [KOHC-FY2025-CurrentRatio].\n\n2. Company and Reporting Period Overview\nKohat Cement Company Limited (KOHC) is analysed on a separate annual basis in PKR. This report uses FinSight cleaned statement facts and Python-computed ratios only. Quarterly figures are not mixed into the annual comparison.\n\n3. Financial Performance Analysis\nRevenue was PKR 37.5 billion in FY2025 [KOHC-FY2025-Revenue] compared with PKR 38.6 billion in FY2024 [KOHC-FY2024-Revenue]. Profit for the year was PKR 11.6 billion in FY2025 [KOHC-FY2025-NetIncome] compared with PKR 8.9 billion in FY2024 [KOHC-FY2024-NetIncome]. Gross profit margin was 39.22% [KOHC-FY2025-GrossProfitMargin] and net profit margin was 30.84% [KOHC-FY2025-NetProfitMargin] in FY2025.\n\n4. Revenue and Profitability Analysis\nRevenue decreased by 2.88% in FY2025 versus FY2024 (Python-computed growth; formula=(FY2025 Revenue - FY2024 Revenue) / abs(FY2024 Revenue) * 100). [KOHC-FY2025-RevenueGrowth KOHC-FY2025-Revenue KOHC-FY2024-Revenue] Gross profit margin moved from 29.13% in FY2024 to 39.22% in FY2025 (change +10.09 percentage points). [KOHC-FY2025-GrossProfitMargin KOHC-FY2024-GrossProfitMargin] Net profit margin moved from 23.01% in FY2024 to 30.84% in FY2025 (change +7.83 percentage points). [KOHC-FY2025-NetProfitMargin KOHC-FY2024-NetProfitMargin]\n\n5. Financial Ratio Analysis\nDebt-to-equity (total liabilities / total equity) was 0.39x in FY2025 [KOHC-FY2025-DebtToEquity], compared with 0.43x in FY2024 [KOHC-FY2024-DebtToEquity]. Current ratio was 3.31x in FY2025 [KOHC-FY2025-CurrentRatio], compared with 2.90x in FY2024 [KOHC-FY2024-CurrentRatio].\n\n6. Year-over-Year Comparisons\nGross profit margin was 39.22% in FY2025 [KOHC-FY2025-GrossProfitMargin], compared with 29.13% in FY2024 [KOHC-FY2024-GrossProfitMargin]. Net profit margin was 30.84% in FY2025 [KOHC-FY2025-NetProfitMargin], compared with 23.01% in FY2024 [KOHC-FY2024-NetProfitMargin]. Revenue decreased by 2.88% in FY2025 versus FY2024 (Python-computed growth; formula=(FY2025 Revenue - FY2024 Revenue) / abs(FY2024 Revenue) * 100). Gross profit margin moved from 29.13% in FY2024 to 39.22% in FY2025 (change +10.09 percentage points). Net profit margin moved from 23.01% in FY2024 to 30.84% in FY2025 (change +7.83 percentage points). Debt-to-equity (total liabilities/equity) was 0.39x in FY2025 versus 0.43x in FY2024. Current ratio was 3.31x in FY2025 versus 2.9x in FY2024.\n\n7. Liquidity and Solvency Analysis\nDebt-to-equity (total liabilities/equity) was 0.39x in FY2025 versus 0.43x in FY2024. Current ratio was 3.31x in FY2025 versus 2.9x in FY2024.\n\n8. Risk Assessment\n[moderate_disclosure] No formula-level anomalies detected in the available annual evidence. This does not eliminate operational, currency, concentration, or market risks that are outside the current evidence store.\n\n9. Market and Industry Insights\nNo supporting news, market, or industry evidence is available in the current packet. This section is omitted from decision support.\n\n10. Investment Outlook and Recommendations\nNo investment recommendation is issued. Reason: Investment recommendations are withheld unless broader market, peer, and forward-looking evidence packs are available. Current packet is limited to historical annual statements and computed ratios.\n\n11. Limitations and Uncertainty\nAll numerical claims are restricted to FinSight cleaned facts and Python-computed metrics. LLM components (when enabled) may only narrate provided evidence. Derived figures (not printed in the filing, computed from printed lines): FY2025 TotalLiabilities = TotalAssets - TotalEquity; FY2024 TotalLiabilities = TotalAssets - TotalEquity. Consistency note: FY2024 NetIncome: generation 8893454787.0 vs reference 8893454788.0 (delta=1.0). May reflect restatement. Consistency note: FY2024 CurrentAssets: generation 32212396773.0 vs reference 32294207845.0 (delta=81811072.0). May reflect restatement. Consistency note: FY2024 TotalEquity: generation 41090305291.0 vs reference 7007559162.0 (delta=-34082746129.0). May reflect restatement.\n\n12. References and Evidence Citations\nKOHC-FY2024-CostOfRevenue, KOHC-FY2024-CurrentAssets, KOHC-FY2024-CurrentLiabilities, KOHC-FY2024-CurrentRatio, KOHC-FY2024-DebtToEquity, KOHC-FY2024-GrossProfit, KOHC-FY2024-GrossProfitMargin, KOHC-FY2024-NetIncome, KOHC-FY2024-NetProfitMargin, KOHC-FY2024-OperatingProfit, KOHC-FY2024-Revenue, KOHC-FY2024-TotalAssets, KOHC-FY2024-TotalEquity, KOHC-FY2024-TotalLiabilities, KOHC-FY2025-CostOfRevenue, KOHC-FY2025-CurrentAssets, KOHC-FY2025-CurrentLiabilities, KOHC-FY2025-CurrentRatio, KOHC-FY2025-DebtToEquity, KOHC-FY2025-GrossProfit, KOHC-FY2025-GrossProfitMargin, KOHC-FY2025-NetIncome, KOHC-FY2025-NetProfitMargin, KOHC-FY2025-OperatingProfit, KOHC-FY2025-Revenue, KOHC-FY2025-RevenueGrowth, KOHC-FY2025-TotalAssets, KOHC-FY2025-TotalEquity, KOHC-FY2025-TotalLiabilities\n",
+  "claims": [
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2025",
+      "value": 37535700372.0,
+      "display": "PKR 37.5 billion",
+      "unit": "PKR",
+      "evidence_id": "KOHC-FY2025-Revenue",
+      "source": "AR2025",
+      "pdf_page": 70
+    },
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2024",
+      "value": 38647767972.0,
+      "display": "PKR 38.6 billion",
+      "unit": "PKR",
+      "evidence_id": "KOHC-FY2024-Revenue",
+      "source": "AR2025",
+      "pdf_page": 70
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2025",
+      "value": 11575154071.0,
+      "display": "PKR 11.6 billion",
+      "unit": "PKR",
+      "evidence_id": "KOHC-FY2025-NetIncome",
+      "source": "AR2025",
+      "pdf_page": 70
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2024",
+      "value": 8893454787.0,
+      "display": "PKR 8.9 billion",
+      "unit": "PKR",
+      "evidence_id": "KOHC-FY2024-NetIncome",
+      "source": "AR2025",
+      "pdf_page": 70
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "RevenueGrowth",
+      "period": "FY2025",
+      "value": -2.88,
+      "raw_value": -2.8774432738410254,
+      "display": "-2.88%",
+      "unit": "percent",
+      "evidence_id": "KOHC-FY2025-RevenueGrowth",
+      "input_evidence_ids": [
+        "KOHC-FY2025-Revenue",
+        "KOHC-FY2024-Revenue"
+      ],
+      "formula": "(FY2025 Revenue - FY2024 Revenue) / abs(FY2024 Revenue) * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2025",
+      "value": 39.22,
+      "raw_value": 39.22027817544515,
+      "display": "39.22%",
+      "unit": "percent",
+      "evidence_id": "KOHC-FY2025-GrossProfitMargin",
+      "input_evidence_ids": [
+        "KOHC-FY2025-GrossProfit",
+        "KOHC-FY2025-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2024",
+      "value": 29.13,
+      "raw_value": 29.12585146742559,
+      "display": "29.13%",
+      "unit": "percent",
+      "evidence_id": "KOHC-FY2024-GrossProfitMargin",
+      "input_evidence_ids": [
+        "KOHC-FY2024-GrossProfit",
+        "KOHC-FY2024-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2025",
+      "value": 30.84,
+      "raw_value": 30.837719707594857,
+      "display": "30.84%",
+      "unit": "percent",
+      "evidence_id": "KOHC-FY2025-NetProfitMargin",
+      "input_evidence_ids": [
+        "KOHC-FY2025-NetIncome",
+        "KOHC-FY2025-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2024",
+      "value": 23.01,
+      "raw_value": 23.01156121989564,
+      "display": "23.01%",
+      "unit": "percent",
+      "evidence_id": "KOHC-FY2024-NetProfitMargin",
+      "input_evidence_ids": [
+        "KOHC-FY2024-NetIncome",
+        "KOHC-FY2024-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "DebtToEquity",
+      "period": "FY2025",
+      "value": 0.39,
+      "raw_value": 0.3928483048536595,
+      "display": "0.39x",
+      "unit": "ratio",
+      "evidence_id": "KOHC-FY2025-DebtToEquity",
+      "input_evidence_ids": [
+        "KOHC-FY2025-TotalLiabilities",
+        "KOHC-FY2025-TotalEquity"
+      ],
+      "formula": "TotalLiabilities / TotalEquity",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "DebtToEquity",
+      "period": "FY2024",
+      "value": 0.43,
+      "raw_value": 0.4320481383692331,
+      "display": "0.43x",
+      "unit": "ratio",
+      "evidence_id": "KOHC-FY2024-DebtToEquity",
+      "input_evidence_ids": [
+        "KOHC-FY2024-TotalLiabilities",
+        "KOHC-FY2024-TotalEquity"
+      ],
+      "formula": "TotalLiabilities / TotalEquity",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2025",
+      "value": 3.31,
+      "raw_value": 3.3112486871727715,
+      "display": "3.31x",
+      "unit": "ratio",
+      "evidence_id": "KOHC-FY2025-CurrentRatio",
+      "input_evidence_ids": [
+        "KOHC-FY2025-CurrentAssets",
+        "KOHC-FY2025-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2024",
+      "value": 2.9,
+      "raw_value": 2.903159053016002,
+      "display": "2.90x",
+      "unit": "ratio",
+      "evidence_id": "KOHC-FY2024-CurrentRatio",
+      "input_evidence_ids": [
+        "KOHC-FY2024-CurrentAssets",
+        "KOHC-FY2024-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    }
+  ],
+  "evidence_ids": [
+    "KOHC-FY2025-Revenue",
+    "KOHC-FY2024-Revenue",
+    "KOHC-FY2025-NetIncome",
+    "KOHC-FY2024-NetIncome",
+    "KOHC-FY2025-RevenueGrowth",
+    "KOHC-FY2025-GrossProfitMargin",
+    "KOHC-FY2025-GrossProfit",
+    "KOHC-FY2024-GrossProfitMargin",
+    "KOHC-FY2024-GrossProfit",
+    "KOHC-FY2025-NetProfitMargin",
+    "KOHC-FY2024-NetProfitMargin",
+    "KOHC-FY2025-DebtToEquity",
+    "KOHC-FY2025-TotalLiabilities",
+    "KOHC-FY2025-TotalEquity",
+    "KOHC-FY2024-DebtToEquity",
+    "KOHC-FY2024-TotalLiabilities",
+    "KOHC-FY2024-TotalEquity",
+    "KOHC-FY2025-CurrentRatio",
+    "KOHC-FY2025-CurrentAssets",
+    "KOHC-FY2025-CurrentLiabilities",
+    "KOHC-FY2024-CurrentRatio",
+    "KOHC-FY2024-CurrentAssets",
+    "KOHC-FY2024-CurrentLiabilities"
+  ],
+  "headline_metrics_fy2025": {
+    "RevenueGrowth": -2.88,
+    "GrossProfitMargin": 39.22,
+    "NetProfitMargin": 30.84,
+    "DebtToEquity": 0.39,
+    "CurrentRatio": 3.31
+  },
+  "current_period": "FY2025",
+  "prior_period": "FY2024",
+  "verification_feedback_applied": false,
+  "llm_available": false
+}

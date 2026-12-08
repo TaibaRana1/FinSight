@@ -1,0 +1,167 @@
+{
+  "ticker": "FATIMA",
+  "period": "FY2025",
+  "prior_period": "FY2024",
+  "report_type": "company_report",
+  "basis": "consolidated",
+  "tier": 3,
+  "generated_at": "2026-12-08T06:19:47.168250+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "FATIMA_FY2025_CONSOL_FP_current_assets_CMP_2024",
+    "FATIMA_FY2025_CONSOL_FP_current_assets_CUR_2025",
+    "FATIMA_FY2025_CONSOL_FP_equity_CMP_2024",
+    "FATIMA_FY2025_CONSOL_FP_equity_CUR_2025",
+    "FATIMA_FY2025_CONSOL_FP_total_assets_CMP_2024",
+    "FATIMA_FY2025_CONSOL_FP_total_assets_CUR_2025",
+    "FATIMA_FY2025_CONSOL_PL_cost_of_sales_CMP_2024",
+    "FATIMA_FY2025_CONSOL_PL_cost_of_sales_CUR_2025",
+    "FATIMA_FY2025_CONSOL_PL_gross_profit_CMP_2024",
+    "FATIMA_FY2025_CONSOL_PL_gross_profit_CUR_2025",
+    "FATIMA_FY2025_CONSOL_PL_profit_after_tax_CMP_2024",
+    "FATIMA_FY2025_CONSOL_PL_profit_after_tax_CUR_2025",
+    "FATIMA_FY2025_CONSOL_PL_revenue_CMP_2024",
+    "FATIMA_FY2025_CONSOL_PL_revenue_CUR_2025"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [
+    "FY2025 TotalLiabilities derived as TotalAssets - TotalEquity",
+    "FY2024 TotalLiabilities derived as TotalAssets - TotalEquity"
+  ],
+  "registry_entry": {
+    "ticker": "FATIMA",
+    "name": "Fatima Fertilizer Company Limited",
+    "sector": "fertilizer",
+    "period": "FY2025",
+    "prior_period": "FY2024",
+    "basis": "consolidated",
+    "fiscal_year_end": "2025-12-31",
+    "tier": 3,
+    "eligible": true,
+    "completeness": "partial",
+    "periods_in_report": [
+      "FY2025",
+      "FY2024"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2025 annual report, comparative column",
+      "independent_prior_filing": true
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": true,
+    "source_flags": [],
+    "reasons": [
+      "missing or inconsistent required fields: FY2025 CurrentLiabilities, FY2024 CurrentLiabilities"
+    ],
+    "field_status": {
+      "FY2025": {
+        "reported": 6,
+        "derived": 1,
+        "missing": 1,
+        "inconsistent": 0
+      },
+      "FY2024": {
+        "reported": 6,
+        "derived": 1,
+        "missing": 1,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [
+      "FY2024 TotalLiabilities",
+      "FY2025 TotalLiabilities"
+    ],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 12,
+        "moderate": 8
+      },
+      "pdfs": {
+        "data/raw/company_expansion/fertilizer/FATIMA/annual/FY2025.pdf": "archive",
+        "data/raw/company_expansion/fertilizer/FATIMA/annual/FY2024.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 20,
+      "text_matched": 20,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": [
+      "FY2025 TotalLiabilities derived as TotalAssets - TotalEquity",
+      "FY2024 TotalLiabilities derived as TotalAssets - TotalEquity"
+    ]
+  },
+  "verification_summary": {
+    "total_claims": 14,
+    "supported": 14,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 12,
+    "independent_pdf_contradicted": 0,
+    "limited_independence_supported": 2,
+    "unverifiable_claims": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/FATIMA/FY2025/FATIMA_FY2025_annual.json",
+      "sha256": "d24fa2351d8ca81839551d3113f159c942a2d96cbc041aaeed85b49b8c9d7df1"
+    },
+    "clean_path": {
+      "path": "data/companies/FATIMA/FY2025/FATIMA_FY2025_cleaned.json",
+      "sha256": "74fca5601b1c5fe33fac9b249b431ca244030879718a3f2924d03cc973493ddd"
+    },
+    "validation_path": {
+      "path": "data/companies/FATIMA/FY2025/FATIMA_FY2025_validation.json",
+      "sha256": "08cefbb2a5f9c90a9b4c46d653cac8fcbf0518e1d49cfceebd03db2b0366940a"
+    },
+    "metrics_path": {
+      "path": "data/companies/FATIMA/FY2025/FATIMA_FY2025_metrics.json",
+      "sha256": "6919a3b53a4cb36a454fe4a4351f9a2ac1437347079c3e61744b00833839b758"
+    },
+    "reference_path": {
+      "path": "data/companies/FATIMA/FY2025/FATIMA_FY2025_independent_reference.json",
+      "sha256": "62f250b96610c3fa2611eed7ca325e21c887efe383e6c8b7967c965092726aa9"
+    },
+    "report_txt_path": {
+      "path": "data/companies/FATIMA/FY2025/FATIMA_FY2025_report.txt",
+      "sha256": "a8ea1298c7c8ddad7d53e28ff5a1d464fe4c51c924bf7d49447afa0333552874"
+    },
+    "report_json_path": {
+      "path": "data/companies/FATIMA/FY2025/FATIMA_FY2025_report.json",
+      "sha256": "4da698f66484ea35b7b798ab8714ecc978f4189d4c0b1855916617aadd7d7917"
+    },
+    "claims_path": {
+      "path": "data/companies/FATIMA/FY2025/FATIMA_FY2025_claims.json",
+      "sha256": "895df250230bdeeb90fa45e92106049f82b40455d5ff47a5eeeb3f3a63085fcb"
+    },
+    "verification_path": {
+      "path": "data/companies/FATIMA/FY2025/FATIMA_FY2025_verification.json",
+      "sha256": "0e9dae3bf7a95abb90133e7d2ad58e8b01e9a3f0747d641cdb3ebff10ac355f6"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/FATIMA/FY2025/FATIMA_FY2025_independent_verification.json",
+      "sha256": "8582f1472561ff2b9b671d74d750205d3742554bae04b03a0faaadb85ad0df2a"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/FATIMA/FY2025/FATIMA_FY2025_pdf_verification.json",
+      "sha256": "61886b5d7db2e32cb55042945d1954eaa79482f0dbf07975120fc86b1b15a2d5"
+    },
+    "refinement_path": {
+      "path": "data/companies/FATIMA/FY2025/FATIMA_FY2025_refinement.json",
+      "sha256": "cb1eb74946d916c3bf6bf73ea4862745bacf47b882a635da4637ca37d47ba09a"
+    },
+    "summary_path": {
+      "path": "data/companies/FATIMA/FY2025/FATIMA_FY2025_mid2_pipeline_summary.json",
+      "sha256": "aa24d22bbbb2b70198f633eb645fc13614303dc7510b0ad7641fff3ac054771d"
+    }
+  }
+}

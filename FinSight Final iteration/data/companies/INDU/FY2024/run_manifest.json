@@ -1,0 +1,157 @@
+{
+  "ticker": "INDU",
+  "period": "FY2024",
+  "prior_period": "FY2023",
+  "report_type": "company_report",
+  "basis": "separate",
+  "tier": 3,
+  "generated_at": "2026-12-08T06:19:54.158284+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "INDU_FY2024_SEPARATE_FP_current_assets_CMP_2023",
+    "INDU_FY2024_SEPARATE_FP_current_assets_CUR_2024",
+    "INDU_FY2024_SEPARATE_FP_current_liabilities_CMP_2023",
+    "INDU_FY2024_SEPARATE_FP_current_liabilities_CUR_2024",
+    "INDU_FY2024_SEPARATE_FP_total_assets_CMP_2023",
+    "INDU_FY2024_SEPARATE_FP_total_assets_CUR_2024",
+    "INDU_FY2024_SEPARATE_PL_cost_of_sales_CMP_2023",
+    "INDU_FY2024_SEPARATE_PL_cost_of_sales_CUR_2024",
+    "INDU_FY2024_SEPARATE_PL_gross_profit_CMP_2023",
+    "INDU_FY2024_SEPARATE_PL_gross_profit_CUR_2024",
+    "INDU_FY2024_SEPARATE_PL_profit_after_tax_CMP_2023",
+    "INDU_FY2024_SEPARATE_PL_profit_after_tax_CUR_2024",
+    "INDU_FY2024_SEPARATE_PL_revenue_CMP_2023",
+    "INDU_FY2024_SEPARATE_PL_revenue_CUR_2024"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [],
+  "registry_entry": {
+    "ticker": "INDU",
+    "name": "Indus Motor Company Limited",
+    "sector": "automobile",
+    "period": "FY2024",
+    "prior_period": "FY2023",
+    "basis": "separate",
+    "fiscal_year_end": "2024-06-30",
+    "tier": 3,
+    "eligible": true,
+    "completeness": "partial",
+    "periods_in_report": [
+      "FY2024",
+      "FY2023"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2024 annual report, comparative column",
+      "independent_prior_filing": false
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": false,
+    "source_flags": [],
+    "reasons": [
+      "missing or inconsistent required fields: FY2024 TotalLiabilities, FY2024 TotalEquity, FY2023 TotalLiabilities, FY2023 TotalEquity"
+    ],
+    "field_status": {
+      "FY2024": {
+        "reported": 6,
+        "derived": 0,
+        "missing": 2,
+        "inconsistent": 0
+      },
+      "FY2023": {
+        "reported": 6,
+        "derived": 0,
+        "missing": 2,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 10,
+        "moderate": 4
+      },
+      "pdfs": {
+        "data/raw/company_expansion/automobile/INDU/annual/FY2024.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 14,
+      "text_matched": 14,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": []
+  },
+  "verification_summary": {
+    "total_claims": 15,
+    "supported": 15,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 0,
+    "independent_pdf_contradicted": 0,
+    "limited_independence_supported": 15,
+    "unverifiable_claims": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/INDU/FY2024/INDU_FY2024_annual.json",
+      "sha256": "ddca90c935d0ff3654fc2d320f8c60a9c19b44bded885ee5171f73a5ddb9ea51"
+    },
+    "clean_path": {
+      "path": "data/companies/INDU/FY2024/INDU_FY2024_cleaned.json",
+      "sha256": "91c8d24d14eda9bedda1d1495d941c60afb39ce0825435ad71f882ee081d6a72"
+    },
+    "validation_path": {
+      "path": "data/companies/INDU/FY2024/INDU_FY2024_validation.json",
+      "sha256": "c0c10ab3e667c87d6aa777bcc48a0f6e0f6eee102e143aaefb75a5140398171d"
+    },
+    "metrics_path": {
+      "path": "data/companies/INDU/FY2024/INDU_FY2024_metrics.json",
+      "sha256": "7855f820d7a7aeec4ebabeca91949d8727d0b4727bff6380171c225e84025eb0"
+    },
+    "reference_path": {
+      "path": "data/companies/INDU/FY2024/INDU_FY2024_independent_reference.json",
+      "sha256": "83c25eab899e9ecf4216bc8f84e89684dde8389c474dec060a04e6c44d98abe0"
+    },
+    "report_txt_path": {
+      "path": "data/companies/INDU/FY2024/INDU_FY2024_report.txt",
+      "sha256": "558a489a9a513f64170e11dba77f5caa9cee792ffad2328b623a9e9a2332194e"
+    },
+    "report_json_path": {
+      "path": "data/companies/INDU/FY2024/INDU_FY2024_report.json",
+      "sha256": "ea87dc0d57dd0573fdaa54c21f072831ae3b1e6ec9f312faa16ad0d0b8f84856"
+    },
+    "claims_path": {
+      "path": "data/companies/INDU/FY2024/INDU_FY2024_claims.json",
+      "sha256": "42a591b64767883ed2ebe8371401e21c4e2076fe7080c08491b3acb906e95b97"
+    },
+    "verification_path": {
+      "path": "data/companies/INDU/FY2024/INDU_FY2024_verification.json",
+      "sha256": "aaa67f952c27cbc258c90260331464e165698a80aebb379e5e8848e866e19cd4"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/INDU/FY2024/INDU_FY2024_independent_verification.json",
+      "sha256": "1f0289ec79682c06c8ffee6e013cb1518f8e86da2c7f16ce81833594e3d00ed3"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/INDU/FY2024/INDU_FY2024_pdf_verification.json",
+      "sha256": "71c0abed54a47a632bbf4eb1b43ed226017145955d2fbc4480e1266f3b819ab6"
+    },
+    "refinement_path": {
+      "path": "data/companies/INDU/FY2024/INDU_FY2024_refinement.json",
+      "sha256": "5ea3a029da7c16e00045c326edc31e41dd34e2bcea9cb423fdbb2a4e4df38cd6"
+    },
+    "summary_path": {
+      "path": "data/companies/INDU/FY2024/INDU_FY2024_mid2_pipeline_summary.json",
+      "sha256": "91a6b04b09080318494fddfb8b24ed393c01548c98c401908015ba7f7c2919ba"
+    }
+  }
+}

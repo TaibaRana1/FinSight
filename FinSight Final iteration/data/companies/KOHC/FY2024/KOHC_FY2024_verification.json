@@ -1,0 +1,557 @@
+{
+  "entity": "KOHC",
+  "source_claims": null,
+  "currency": "PKR",
+  "basis": "separate",
+  "period_kind": "annual",
+  "results": [
+    {
+      "claim_id": "C001",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 38.6,
+      "verified_value": 38.647767972,
+      "unit": "PKR_billion",
+      "period": "FY2024",
+      "comparison_period": "FY2023",
+      "value_basis": null,
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 38.6 PKR_billion agrees with cleaned Revenue 38.6478 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "KOHC-FY2024-Revenue"
+      ],
+      "source": "AR2024",
+      "pdf_page": 60,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": "FY2023",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C002",
+      "metric": "Revenue growth",
+      "metric_key": "RevenueGrowth",
+      "claimed_value": -0.7,
+      "verified_value": -0.7036379009701605,
+      "unit": "%",
+      "period": "FY2024",
+      "comparison_period": "FY2023",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed -0.7 % agrees with computed RevenueGrowth -0.703637901 (rounded -0.7) within tolerance 0.005",
+      "evidence_ids": [
+        "KOHC-FY2024-RevenueGrowth",
+        "KOHC-FY2024-Revenue",
+        "KOHC-FY2023-Revenue"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 60,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": "FY2023",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C003",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 23.01,
+      "verified_value": 23.011561222483113,
+      "unit": "%",
+      "period": "FY2024",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 23.01 % agrees with computed NetProfitMargin 23.01156122 (rounded 23.01) within tolerance 0.005",
+      "evidence_ids": [
+        "KOHC-FY2024-NetProfitMargin",
+        "KOHC-FY2024-NetIncome",
+        "KOHC-FY2024-Revenue"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 60,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C004",
+      "metric": "Current ratio",
+      "metric_key": "CurrentRatio",
+      "claimed_value": 2.91,
+      "verified_value": 2.910532318531992,
+      "unit": "x",
+      "period": "FY2024",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 2.91 x agrees with computed CurrentRatio 2.910532319 (rounded 2.91) within tolerance 0.005",
+      "evidence_ids": [
+        "KOHC-FY2024-CurrentRatio",
+        "KOHC-FY2024-CurrentAssets",
+        "KOHC-FY2024-CurrentLiabilities"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 59,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C005",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 38.6,
+      "verified_value": 38.647767972,
+      "unit": "PKR_billion",
+      "period": "FY2024",
+      "comparison_period": "FY2023",
+      "value_basis": null,
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 38.6 PKR_billion agrees with cleaned Revenue 38.6478 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "KOHC-FY2024-Revenue"
+      ],
+      "source": "AR2024",
+      "pdf_page": 60,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": "FY2023",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C006",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 38.9,
+      "verified_value": 38.92163535,
+      "unit": "PKR_billion",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 38.9 PKR_billion agrees with cleaned Revenue [restated] 38.9216 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "KOHC-FY2023-Revenue"
+      ],
+      "source": "AR2024",
+      "pdf_page": 60,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C007",
+      "metric": "Net income",
+      "metric_key": "NetIncome",
+      "claimed_value": 8.9,
+      "verified_value": 8.893454788,
+      "unit": "PKR_billion",
+      "period": "FY2024",
+      "comparison_period": "FY2023",
+      "value_basis": null,
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 8.9 PKR_billion agrees with cleaned NetIncome 8.89345 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "KOHC-FY2024-NetIncome"
+      ],
+      "source": "AR2024",
+      "pdf_page": 60,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": "FY2023",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C008",
+      "metric": "Net income",
+      "metric_key": "NetIncome",
+      "claimed_value": 5.8,
+      "verified_value": 5.820751145,
+      "unit": "PKR_billion",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 5.8 PKR_billion agrees with cleaned NetIncome [restated] 5.82075 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "KOHC-FY2023-NetIncome"
+      ],
+      "source": "AR2024",
+      "pdf_page": 60,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C009",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 29.13,
+      "verified_value": 29.12585146742559,
+      "unit": "%",
+      "period": "FY2024",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 29.13 % agrees with computed GrossProfitMargin 29.12585147 (rounded 29.13) within tolerance 0.005",
+      "evidence_ids": [
+        "KOHC-FY2024-GrossProfitMargin",
+        "KOHC-FY2024-GrossProfit",
+        "KOHC-FY2024-Revenue"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 60,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C010",
+      "metric": "Debt-to-equity",
+      "metric_key": "DebtToEquity",
+      "claimed_value": 7.4,
+      "verified_value": 7.397117146879109,
+      "unit": "x",
+      "period": "FY2024",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 7.4 x agrees with computed DebtToEquity 7.397117147 (rounded 7.4) within tolerance 0.005",
+      "evidence_ids": [
+        "KOHC-FY2024-DebtToEquity",
+        "KOHC-FY2024-TotalLiabilities",
+        "KOHC-FY2024-TotalEquity"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 59,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C011",
+      "metric": "Current ratio",
+      "metric_key": "CurrentRatio",
+      "claimed_value": 2.91,
+      "verified_value": 2.910532318531992,
+      "unit": "x",
+      "period": "FY2024",
+      "comparison_period": "FY2023",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 2.91 x agrees with computed CurrentRatio 2.910532319 (rounded 2.91) within tolerance 0.005",
+      "evidence_ids": [
+        "KOHC-FY2024-CurrentRatio",
+        "KOHC-FY2024-CurrentAssets",
+        "KOHC-FY2024-CurrentLiabilities"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 59,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": "FY2023",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C012",
+      "metric": "Current ratio",
+      "metric_key": "CurrentRatio",
+      "claimed_value": 2.31,
+      "verified_value": 2.311570515459215,
+      "unit": "x",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 2.31 x agrees with computed CurrentRatio [restated] 2.311570515 (rounded 2.31) within tolerance 0.005",
+      "evidence_ids": [
+        "KOHC-FY2023-CurrentRatio",
+        "KOHC-FY2023-CurrentAssets",
+        "KOHC-FY2023-CurrentLiabilities"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 59,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C013",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 29.13,
+      "verified_value": 29.12585146742559,
+      "unit": "%",
+      "period": "FY2024",
+      "comparison_period": "FY2023",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 29.13 % agrees with computed GrossProfitMargin 29.12585147 (rounded 29.13) within tolerance 0.005",
+      "evidence_ids": [
+        "KOHC-FY2024-GrossProfitMargin",
+        "KOHC-FY2024-GrossProfit",
+        "KOHC-FY2024-Revenue"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 60,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": "FY2023",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C014",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 26.8,
+      "verified_value": 26.80435681898962,
+      "unit": "%",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 26.8 % agrees with computed GrossProfitMargin [restated] 26.80435682 (rounded 26.8) within tolerance 0.005",
+      "evidence_ids": [
+        "KOHC-FY2023-GrossProfitMargin",
+        "KOHC-FY2023-GrossProfit",
+        "KOHC-FY2023-Revenue"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 60,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C015",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 23.01,
+      "verified_value": 23.011561222483113,
+      "unit": "%",
+      "period": "FY2024",
+      "comparison_period": "FY2023",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 23.01 % agrees with computed NetProfitMargin 23.01156122 (rounded 23.01) within tolerance 0.005",
+      "evidence_ids": [
+        "KOHC-FY2024-NetProfitMargin",
+        "KOHC-FY2024-NetIncome",
+        "KOHC-FY2024-Revenue"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 60,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": "FY2023",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C016",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 14.96,
+      "verified_value": 14.955052871384552,
+      "unit": "%",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 14.96 % agrees with computed NetProfitMargin [restated] 14.95505287 (rounded 14.96) within tolerance 0.005",
+      "evidence_ids": [
+        "KOHC-FY2023-NetProfitMargin",
+        "KOHC-FY2023-NetIncome",
+        "KOHC-FY2023-Revenue"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 60,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    }
+  ],
+  "summary": {
+    "total_claims": 16,
+    "supported": 16,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0
+  },
+  "note": "Initial verification compares extracted claims to cleaned source facts and independently computed metrics. No LLM was used for numerical checks.",
+  "logical_consistency": {
+    "issue_count": 0,
+    "issues": [],
+    "passed": true
+  }
+}

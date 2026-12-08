@@ -10,10 +10,23 @@
   const auditStatus = document.getElementById("mid2-audit-status");
   const sampleSelect = document.getElementById("mid2-audit-sample");
 
+  const rootEl = document.getElementById("mid2-root");
+  const companySelect = document.getElementById("mid2-company-select");
+  const periodSelect = document.getElementById("mid2-period-select");
+  const generateBtn = document.getElementById("mid2-generate");
+  const viewBtn = document.getElementById("mid2-view");
+  const pickerStatus = document.getElementById("mid2-picker-status");
+
   let selectedFile = null;
   let toastTimer = null;
   let auditBusy = false;
   let demoBusy = false;
+  let generateBusy = false;
+  // The company-year currently shown, and a token that discards stale responses when the
+  // user switches company/year before an earlier request has finished.
+  let active = { company: "", period: "" };
+  let requestToken = 0;
+  let registry = { companies: [] };
 
   const TAB_IDS = ["dashboard", "report", "claims", "evidence", "verification", "audit"];
 
@@ -43,23 +56,24 @@
     toastTimer = setTimeout(() => toastEl.classList.remove("toast--show"), 3200);
   }
 
-  function showEmptyState(message) {
-    // No verification outputs: hide the (meaningless) workspace internals and
-    // show a styled explanation with the exact missing files instead.
+  function showEmptyState(message, missing, title) {
+    // No outputs for this company-year: hide the workspace internals (so nothing from a
+    // previously viewed company stays on screen) and explain what is missing.
     const empty = document.getElementById("mid2-empty");
     const filesHost = document.getElementById("mid2-empty-files");
     const body = document.getElementById("mid2-workspace-body");
+    const header = document.getElementById("mid2-header");
     if (body) body.hidden = true;
+    if (header) header.hidden = true;
     if (empty) empty.hidden = false;
-    if (filesHost && message) {
-      const names = String(message)
-        .replace(/^Mid-2 outputs missing:\s*/i, "")
-        .split(", ")
-        .map((part) => part.trim())
-        .filter(Boolean);
-      filesHost.innerHTML = names.length
-        ? names.map((name) => `<span class="mid2-empty__file">${escapeHtml(name)}</span>`).join("")
-        : `<span class="mid2-empty__file">${escapeHtml(message)}</span>`;
+    const titleEl = document.getElementById("mid2-empty-title");
+    if (titleEl) titleEl.textContent = title || "Report not generated yet";
+    const textEl = document.getElementById("mid2-empty-text");
+    if (textEl && message) textEl.textContent = message;
+    if (filesHost) {
+      const names = Array.isArray(missing) ? missing : [];
+      filesHost.innerHTML = names
+        .map((name) => `<span class="mid2-empty__file">${escapeHtml(name)}</span>`).join("");
     }
   }
 
@@ -76,16 +90,27 @@
     const ticker = co.ticker || "CO";
     const currency = co.currency || "";
     const basis = co.basis || "";
-    const periods = String(co.comparison || "").split(" vs ").map((p) => p.trim());
-    const p1 = periods[0] || "";
-    const p0 = periods[1] || "";
+    const p1 = co.period || "";
+    const p0 = co.prior_period || "";
 
     const eyebrow = document.getElementById("mid2-hero-eyebrow");
     if (eyebrow) {
-      eyebrow.textContent = [name, currency, basis].filter(Boolean).join(" · ") || "Phase 2 · company report";
+      eyebrow.textContent = [name, p1, currency, basis].filter(Boolean).join(" · ") || "Company report";
     }
     const title = document.getElementById("mid2-workspace-title");
-    if (title) title.textContent = `${name} — verification audit`;
+    if (title) title.textContent = `${name} (${ticker}) ${p1} — report & verification audit`;
+    const kicker = document.getElementById("mid2-workspace-kicker");
+    if (kicker) {
+      kicker.textContent = co.legacy_reference
+        ? "Curated reference report · retrieved from disk (read-only gold artefact)"
+        : `Generated company report · Tier ${co.tier ?? "—"} · Stage B corrected observations`;
+    }
+    const badge = document.getElementById("mid2-mode-badge");
+    if (badge) badge.textContent = co.legacy_reference ? "Reference report" : "Company report";
+    const dossier = document.getElementById("mid2-dossier-link");
+    if (dossier) dossier.href = `/dossier?company=${encodeURIComponent(ticker)}&period=${encodeURIComponent(p1)}`;
+    const demoCo = document.getElementById("mid2-demo-company");
+    if (demoCo) demoCo.textContent = `· ${ticker} ${p1}`;
     const tickerEl = document.getElementById("mid2-company-ticker");
     if (tickerEl) tickerEl.textContent = ticker;
     const nameEl = document.getElementById("mid2-company-name");
@@ -114,8 +139,218 @@
       headlineNote.textContent = `Computed in Python from ${name}'s annual statements (read-only verification outputs).`;
     }
     const dualTitle = document.getElementById("mid2-dual-title");
-    if (dualTitle) dualTitle.textContent = `${p0 || "Prior-year"} ratios — original vs restated`;
+    if (dualTitle) {
+      dualTitle.textContent = p0
+        ? `${p0} ratios — original vs restated`
+        : "Prior-year ratios — not available (single-year report)";
+    }
     return { name, ticker, p0, p1 };
+  }
+
+  const PROVENANCE = ["reported", "derived", "missing", "inconsistent"];
+
+  function provBadge(value) {
+    const key = PROVENANCE.includes(value) ? value : "missing";
+    return `<span class="mid2-prov mid2-prov--${key}">${escapeHtml(key)}</span>`;
+  }
+
+  function pdfLink(url, page) {
+    if (!url) return escapeHtml(page ?? "—");
+    return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">p.${escapeHtml(page ?? "?")}</a>`;
+  }
+
+  function renderHeader(data) {
+    const header = document.getElementById("mid2-header");
+    if (!header) return;
+    const co = data.company || {};
+    const h = data.header || {};
+    const cov = h.evidence_coverage || {};
+    const set = (id, text) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text ?? "—";
+    };
+    set("mid2-h-company", `${co.name || "—"} (${co.ticker || "—"})${co.sector ? ` · ${co.sector}` : ""}`);
+    set("mid2-h-period", co.period);
+    set("mid2-h-period-end", co.period_end ? `Year ended ${co.period_end} · ${co.basis || ""}`.trim() : co.basis);
+    set("mid2-h-comparison", co.prior_period ? co.comparison : `${co.period} only — no comparative year`);
+    set("mid2-h-source", co.data_source);
+    set("mid2-h-tier", describeDimensions(co, h.temporal_verification));
+    set("mid2-h-verification", h.verification_status);
+    set("mid2-h-genmode", (data.report || {}).generation_mode_label || "—");
+    set("mid2-h-coverage", cov.slots
+      ? `${cov.coverage_pct}% (${cov.available}/${cov.slots} required figures: ${cov.direct_coverage_pct ?? "—"}% reported directly, ${cov.derived_coverage_pct ?? 0}% derived${h.pdf_text_checked ? `; figure digits found on cited page for ${Math.round((h.pdf_text_match_rate ?? 0) * 100)}% of ${h.pdf_text_checked}` : ""})`
+      : "—");
+    set("mid2-h-derived", (h.derived_fields || []).length ? h.derived_fields.join(", ") : "None");
+    const gaps = [...(h.missing_fields || []), ...(h.inconsistent_fields || []).map((f) => `${f} (inconsistent)`)];
+    set("mid2-h-missing", gaps.length ? gaps.join(", ") : "None");
+    const notes = document.getElementById("mid2-h-notes");
+    if (notes) {
+      const skipped = (data.trust || {}).checks_not_performed || [];
+      notes.hidden = !skipped.length;
+      notes.className = "message message--warn";
+      notes.textContent = skipped.length ? `Checks not performed: ${skipped.join("; ")}.` : "";
+    }
+    header.hidden = false;
+  }
+
+  const LABEL = {
+    complete_reported: "complete (all reported)",
+    complete_with_derived: "complete (with derived figures)",
+    partial: "partial",
+    insufficient: "insufficient",
+    two_period: "two periods in report",
+    single_period: "single period (no comparative year)",
+  };
+
+  function describeDimensions(co, temporal) {
+    const parts = [co.legacy_reference ? `Reference (curated), Tier ${co.tier ?? "—"}` : `Tier ${co.tier ?? "—"}`];
+    if (co.completeness) parts.push(LABEL[co.completeness] || co.completeness);
+    if (co.history) parts.push(LABEL[co.history] || co.history);
+    if (temporal) {
+      parts.push(temporal.available
+        ? `temporal checks: yes${temporal.independent_prior_filing ? " (independent prior filing)" : " (comparative column only)"}`
+        : "temporal checks: not available");
+    }
+    if (co.eligible_report_years) parts.push(`${co.eligible_report_years} eligible report-year(s)`);
+    return parts.join(" · ");
+  }
+
+  function renderLevels(data) {
+    const box = document.getElementById("mid2-levels");
+    const lv = data.verification_levels;
+    if (!box || !lv) return;
+    const src = lv.source || {};
+    const calc = lv.calculation || {};
+    const claims = lv.claims || {};
+    const fmt = (obj) => Object.entries(obj || {}).map(([k, v]) => `${k} ${v}`).join(", ") || "—";
+    const modes = Object.entries(claims.modes || {}).map(([mode, c]) =>
+      `<li><strong>${escapeHtml(mode)}</strong>: ${c.supported}/${c.claims} supported — ${escapeHtml((claims.mode_descriptions || {})[mode] || "")}</li>`).join("");
+    const gen = claims.generation_closed_loop || {};
+    box.innerHTML = `
+      <div class="mid2-level"><h3>1. Source verification</h3>
+        <p>${src.figures ?? 0} reported input figures · page-match grades: ${escapeHtml(fmt(src.grades))} · unit stated on page and consistent: ${src.unit_declared_and_consistent ?? 0}, conflicts: ${src.unit_conflicts ?? 0}</p>
+        <p class="mid2-demo__note">${escapeHtml(src.note || "")}</p></div>
+      <div class="mid2-level"><h3>2. Calculation verification</h3>
+        <p>Ratios recomputed from the cleaned figures and compared with stored metrics: ${escapeHtml(fmt(calc.counts))}</p>
+        <p class="mid2-demo__note">Checks the arithmetic only; whether the inputs are right is source verification. "not_computable" means an input is missing, so no ratio was produced or checked.</p></div>
+      <div class="mid2-level"><h3>3. Claim verification</h3>
+        <ul>${modes}</ul>
+        <p class="mid2-demo__note">Generation closed loop: ${gen.supported ?? 0}/${gen.claims ?? 0} supported — ${escapeHtml(gen.description || "")}</p></div>`;
+  }
+
+  function renderTrust(data) {
+    renderLevels(data);
+    const t = data.trust || {};
+    const pct = (v) => (v == null ? "—" : `${v}%`);
+    const set = (id, text) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    };
+    set("mid2-trust-adjusted", pct(t.trust_score));
+    set("mid2-trust-support", pct(t.claim_support_pct));
+    set("mid2-trust-pdf", pct(t.independent_pdf_pct));
+    set("mid2-trust-limited", pct(t.limited_independence_pct));
+    set("mid2-trust-unverifiable", pct(t.unverifiable_pct));
+    set("mid2-trust-contradicted", pct(t.contradicted_pct));
+    const pv = data.pdf_verification;
+    const when = pv && pv.checked_at ? new Date(pv.checked_at).toLocaleString() : null;
+    set("mid2-pdf-check-note", !pv
+      ? "No independent PDF check is recorded for this report (generated before PDF verification existed). Regenerate it to run one."
+      : pv.check_mode === "live"
+        ? `Original PDF page(s) re-read live just now (${when}).`
+        : `Original PDF page(s) were re-read when this report was generated (${when}). These are stored results, not a live re-check.`);
+    set("mid2-trust-coverage", pct(t.evidence_coverage_pct));
+    set("mid2-trust-direct", pct(t.direct_evidence_coverage_pct));
+    set("mid2-trust-label", t.status_label || "—");
+    set("mid2-trust-independence", t.independence_label || "—");
+    set("mid2-trust-caveat", t.same_source_caveat || "");
+    set("mid2-trust-derived", String(t.derived_inputs ?? 0));
+    set("mid2-trust-method", t.methodology || "");
+    const list = document.getElementById("mid2-trust-skipped");
+    if (list) {
+      const missing = t.missing_or_withheld_figures
+        ? [`${t.missing_or_withheld_figures} required figure(s) missing or withheld (not verifiable)`] : [];
+      const unresolved = (t.unresolved_claims || []).map((c) =>
+        `Claim ${c.claim_id || ""} (${c.metric || ""} ${c.period || ""}): ${c.status}${c.reason ? ` — ${c.reason}` : ""}`);
+      list.innerHTML = [...(t.checks_not_performed || []).map((x) => `Check not performed: ${x}`), ...missing, ...unresolved]
+        .map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+    }
+  }
+
+  const GRADE_SHORT = {
+    strong: "Strong",
+    moderate: "Moderate",
+    weak: "Weak",
+    none: "Not found",
+    manually_curated: "Manually curated (not machine-audited)",
+    not_applicable: "Derived",
+    unchecked: "Not checked",
+  };
+
+  function evidenceCell(row) {
+    const grade = row.evidence_grade || "unchecked";
+    const label = GRADE_SHORT[grade] || grade;
+    let unit = "";
+    if (row.unit_confirmed === true) unit = `<br><small>Unit confirmed on page (${escapeHtml(row.declared_unit)})</small>`;
+    else if (row.unit_confirmed === false) unit = `<br><small>Unit conflict</small>`;
+    else if (row.unit_status === "absolute_no_scale_declared") unit = `<br><small>Unit not machine-confirmed: full rupees, no thousand/million scale declared on page</small>`;
+    else if (row.unit_status === "not_detected") unit = `<br><small>Unit not confirmed: no unit declaration detected on page</small>`;
+    return `<span class="mid2-grade mid2-grade--${escapeHtml(grade)}" title="${escapeHtml(row.evidence_grade_text || "")}">${escapeHtml(label)}</span>${unit}`;
+  }
+
+  const MODE_LABEL = {
+    independent_pdf: "Independently Verified (PDF)",
+    unverifiable: "Unverifiable",
+    independent: "Prior-year filing cross-check (Stage B data; PDF not re-read)",
+    limited_independence: "Limited independence (same-source check)",
+    generation: "Generation closed loop (circular)",
+  };
+  const modeText = (m) => MODE_LABEL[m] || m || "—";
+
+  function renderDataQuality(data) {
+    const body = document.getElementById("mid2-data-quality");
+    if (!body) return;
+    const rows = data.data_quality || [];
+    body.innerHTML = rows.map((row) => `
+      <tr>
+        <td>${escapeHtml(row.period)}</td>
+        <td>${escapeHtml(row.metric)}${row.required ? "" : " <small>(optional)</small>"}</td>
+        <td>${escapeHtml(row.value_display)}</td>
+        <td>${provBadge(row.provenance)}</td>
+        <td>${escapeHtml(row.reason || "—")}</td>
+        <td>${escapeHtml(row.label_in_source || "—")}</td>
+        <td>${pdfLink(row.pdf_url, row.pdf_page)}</td>
+        <td>${evidenceCell(row)}</td>
+        <td>${escapeHtml(row.observation_id || "—")}</td>
+      </tr>
+    `).join("") || `<tr><td colspan="9">No data-quality rows.</td></tr>`;
+    const title = document.getElementById("mid2-dq-title");
+    if (title) title.textContent = `Data quality & provenance (${rows.length} figures)`;
+  }
+
+  function renderExtended(data) {
+    const body = document.getElementById("mid2-extended");
+    if (!body) return;
+    const rows = (data.extended_metrics || []).map((row) => `
+      <tr>
+        <td>${escapeHtml(row.period)}</td>
+        <td>${escapeHtml(row.metric)}</td>
+        <td>${row.available ? escapeHtml(row.value_display) : "Unavailable"}</td>
+        <td>${escapeHtml(row.formula || "—")}</td>
+        <td>${escapeHtml(row.reason || (row.derived_inputs?.length ? `Uses derived ${row.derived_inputs.join(", ")}` : "—"))}</td>
+      </tr>`);
+    const shown = new Set((data.extended_metrics || []).map((row) => `${row.period}|${row.metric}`));
+    const unavailable = (data.metrics_unavailable || [])
+      .filter((row) => !shown.has(`${row.period}|${row.metric}`))
+      .map((row) => `
+      <tr>
+        <td>${escapeHtml(row.period || "—")}</td>
+        <td>${escapeHtml(row.metric || "—")}</td>
+        <td>Unavailable</td>
+        <td>—</td>
+        <td>${escapeHtml(row.reason || "Input missing")}</td>
+      </tr>`);
+    body.innerHTML = rows.concat(unavailable).join("") || `<tr><td colspan="5">No extended ratios.</td></tr>`;
   }
 
   function setTab(tab) {
@@ -167,10 +402,10 @@
       const formula =
         "Trust = supported ÷ total × 100 (claim support rate — not the POC weighted-deduction score).";
       const base = data.independent_verification_available
-        ? "Dashboard KPIs use independent verification. Generation closed-loop scores are shown separately."
-        : "Independent verification artifact missing — showing generation closed-loop results only.";
+        ? "Dashboard KPIs use the reference store: prior-year claims are checked against a different filing (independent), current-year claims against the same annual report (limited independence). Generation closed-loop scores (circular) are shown separately."
+        : "Reference verification artifact missing — showing generation closed-loop results only (circular, not independent).";
       regime.textContent = generatedAt
-        ? `${base} ${formula} Independent reference generated_at: ${generatedAt}.`
+        ? `${base} ${formula} Reference store generated_at: ${generatedAt}.`
         : `${base} ${formula}`;
     }
 
@@ -184,7 +419,7 @@
     ];
     document.getElementById("mid2-headline-grid").innerHTML = specs.map((spec) => {
       const raw = headline[spec.key];
-      const value = raw == null ? "—" : `${raw}${spec.suffix}`;
+      const value = raw == null ? "Unavailable" : `${raw}${spec.suffix}`;
       return `
         <article class="mid1-metric">
           <span class="mid1-metric__label">${escapeHtml(spec.label)}</span>
@@ -240,7 +475,8 @@
   function renderReport(data) {
     const report = data.report || {};
     document.getElementById("mid2-report-meta").textContent =
-      `Generated report · mode ${report.generation_mode || "template"} · ${report.filename || "report.txt"}`;
+      `${report.generation_mode_label || "Generation mode: unknown"} · internal mode ${report.generation_mode || "template"} · ${report.filename || "report.txt"}`
+      + (report.mode_note ? ` · ${report.mode_note}` : "");
     document.getElementById("mid2-report-html").innerHTML =
       report.html || "<p class='message'>No report loaded.</p>";
     document.getElementById("mid2-report-raw").textContent = report.text || "";
@@ -258,7 +494,7 @@
         <td>${escapeHtml(row.comparison_period)}</td>
         <td>${escapeHtml(row.evidence_id)}</td>
         <td class="verdict--${statusClass(row.status)}">${escapeHtml(row.status)}</td>
-        <td>${escapeHtml(row.verification_mode || "—")}</td>
+        <td>${escapeHtml(row.independence_label || modeText(row.verification_mode))}</td>
       </tr>
     `).join("");
   }
@@ -276,7 +512,8 @@
           <td>${escapeHtml(row.period)}</td>
           <td>${escapeHtml(row.value_display)}</td>
           <td>${escapeHtml(row.source)}</td>
-          <td>${escapeHtml(row.pdf_page ?? "—")}</td>
+          <td>${pdfLink(row.pdf_url, row.pdf_page)}</td>
+          <td>${row.kind === "source_fact" ? provBadge(row.provenance) : "—"}</td>
           <td>${escapeHtml(extra)}</td>
         </tr>
       `;
@@ -292,12 +529,15 @@
         <td>${escapeHtml(row.value_basis || "—")}</td>
         <td>${escapeHtml(row.claimed_display)}</td>
         <td>${escapeHtml(row.verified_display)}</td>
+        <td>${escapeHtml(row.pdf_value_display || "—")}</td>
         <td class="verdict--${statusClass(row.status)}">${escapeHtml(row.status)}</td>
-        <td>${escapeHtml(row.verification_mode || "—")}</td>
+        <td>${escapeHtml(row.independence_label || modeText(row.verification_mode))}</td>
+        <td>${(row.pdf_sources || []).length
+          ? row.pdf_sources.map((s) => `${escapeHtml(s.file)} ${pdfLink(s.url, s.page)}`).join("<br>")
+          : escapeHtml(row.source || "—")}</td>
         <td>${row.temporal_ok ? "Yes" : "No"}</td>
-        <td>${escapeHtml(row.source)}</td>
         <td>${escapeHtml((row.evidence_ids || []).join(", "))}</td>
-        <td>${escapeHtml(row.reason)}</td>
+        <td>${escapeHtml(row.pdf_explanation ? `PDF: ${row.pdf_explanation}` : row.reason)}${row.extraction_error_detected ? "<br><strong>Extraction error detected: Stage B value differs from the PDF.</strong>" : ""}</td>
       </tr>
     `;
   }
@@ -309,7 +549,7 @@
     if (genBody) {
       genBody.innerHTML =
         (data.generation_verification || []).map(verificationRowHtml).join("") ||
-        `<tr><td colspan="12">No generation verification rows.</td></tr>`;
+        `<tr><td colspan="13">No generation verification rows.</td></tr>`;
     }
     const unresolved = document.getElementById("mid2-unresolved");
     if (unresolved) {
@@ -320,7 +560,7 @@
           <td>${escapeHtml(row.period)}</td>
           <td>${escapeHtml(row.value_basis || "—")}</td>
           <td class="verdict--${statusClass(row.status)}">${escapeHtml(row.status)}</td>
-          <td>${escapeHtml(row.verification_mode || "—")}</td>
+          <td>${escapeHtml(modeText(row.verification_mode))}</td>
           <td>${escapeHtml(row.reason)}</td>
         </tr>
       `).join("") || `<tr><td colspan="7">None — no contradicted or unverifiable rows.</td></tr>`;
@@ -342,6 +582,10 @@
   function renderAll(data) {
     hideEmptyState();
     const ids = populateCompany(data);
+    renderHeader(data);
+    renderTrust(data);
+    renderDataQuality(data);
+    renderExtended(data);
     renderDashboard(data, ids);
     if (window.renderVisualReport) window.renderVisualReport(data);
     renderReport(data);
@@ -352,7 +596,7 @@
     const company = data.company || {};
     const demoTag = data.demo_action ? ` · demo:${data.demo_action}` : "";
     readyEl.textContent =
-      `Ready: ${company.name || "Company"} · ${company.currency || ""} · ${company.comparison || ""} · trust ${data.summary?.trust_score ?? "—"}%${demoTag}`.replace(/ · \s*·/g, " ·");
+      `Ready: ${company.name || "Company"} · ${company.period || ""} · ${company.currency || ""} · trust ${data.trust?.trust_score ?? "—"}% (claim support ${data.summary?.trust_score ?? "—"}%)${demoTag}`.replace(/ · \s*·/g, " ·");
   }
 
   function renderAudit(result) {
@@ -405,18 +649,164 @@
     }
   }
 
-  async function loadBundle() {
+  function syncUrl() {
+    const url = new URL(window.location.href);
+    url.searchParams.set("company", active.company);
+    url.searchParams.set("period", active.period);
+    window.history.replaceState(null, "", url);
+  }
+
+  function selectedYear() {
+    const company = registry.companies.find((c) => c.ticker === companySelect.value);
+    return company ? company.years.find((y) => y.period === periodSelect.value) : null;
+  }
+
+  function updatePickerButtons() {
+    const year = selectedYear();
+    const busy = generateBusy;
+    companySelect.disabled = busy;
+    periodSelect.disabled = busy || !companySelect.value;
+    generateBtn.disabled = busy || !year || year.legacy_reference;
+    viewBtn.disabled = busy || !year || !year.generated;
+    generateBtn.textContent = year && year.generated ? "Regenerate report" : "Generate report";
+  }
+
+  function describeYear(year) {
+    if (!year) return "";
+    const tier = describeDimensions({ ...year, tier: year.tier }, year.temporal_verification);
+    const state = year.generated ? "report saved" : "not generated yet";
+    const reasons = (year.reasons || []).length ? ` · ${year.reasons.join("; ")}` : "";
+    return `${tier} · ${year.basis || ""} · ${state}${reasons}`;
+  }
+
+  async function loadBundle(company = active.company, period = active.period) {
+    const token = ++requestToken;
+    active = { company, period };
+    syncUrl();
     setError("");
-    readyEl.textContent = "Loading verification outputs…";
+    readyEl.textContent = `Loading ${company} ${period}…`;
     try {
-      const response = await fetch("/api/mid2/bundle");
+      const qs = new URLSearchParams({ company, period });
+      const response = await fetch(`/api/mid2/bundle?${qs}`);
       const data = await response.json();
+      if (token !== requestToken) return; // a newer selection superseded this request
+      if (response.status === 404 && data.not_generated) {
+        showEmptyState(
+          `${company} ${period} is eligible, but its report has not been generated yet. Click Generate report to run the pipeline.`,
+          data.missing,
+          "Report not generated yet",
+        );
+        readyEl.textContent = `${company} ${period}: not generated yet.`;
+        return;
+      }
       if (!response.ok) throw new Error(data.error || `Request failed (${response.status}).`);
+      if (data.request && (data.request.company !== company || data.request.period !== period)) {
+        throw new Error(`Received ${data.request.company} ${data.request.period}, expected ${company} ${period}.`);
+      }
       renderAll(data);
     } catch (error) {
+      if (token !== requestToken) return;
       setError(error.message);
-      showEmptyState(error.message);
-      readyEl.textContent = "Verification outputs unavailable.";
+      showEmptyState(error.message, [], "Report unavailable");
+      readyEl.textContent = "Report unavailable.";
+    }
+  }
+
+  function fillPeriods(ticker, preferred) {
+    const company = registry.companies.find((c) => c.ticker === ticker);
+    const years = company ? company.years : [];
+    periodSelect.innerHTML = years.map((y) => {
+      const scope = y.history === "single_period" ? " · single period" : "";
+      const label = `${y.period} · ${y.legacy_reference ? "reference, " : ""}Tier ${y.tier}${scope}${y.generated ? "" : " · not generated"}`;
+      return `<option value="${escapeHtml(y.period)}">${escapeHtml(label)}</option>`;
+    }).join("");
+    const chosen = years.find((y) => y.period === preferred) || years[0];
+    if (chosen) periodSelect.value = chosen.period;
+    pickerStatus.className = "message";
+    pickerStatus.textContent = describeYear(selectedYear());
+    updatePickerButtons();
+  }
+
+  async function loadCompanies() {
+    const params = new URLSearchParams(window.location.search);
+    const initialCompany = (rootEl?.dataset.initialCompany || params.get("company") || "").toUpperCase();
+    const initialPeriod = (rootEl?.dataset.initialPeriod || params.get("period") || "").toUpperCase();
+    try {
+      const response = await fetch("/api/companies/eligible");
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || `Request failed (${response.status}).`);
+      registry = data;
+      companySelect.innerHTML = (data.companies || []).map((c) =>
+        `<option value="${escapeHtml(c.ticker)}">${escapeHtml(c.ticker)} — ${escapeHtml(c.name || "")}${c.sector ? ` (${escapeHtml(c.sector)})` : ""}</option>`
+      ).join("");
+      const counts = data.counts || {};
+      const fallback = data.default || { company: "SYS", period: "FY2025" };
+      const known = (data.companies || []).find((c) => c.ticker === initialCompany);
+      const company = known ? initialCompany : fallback.company;
+      companySelect.value = company;
+      fillPeriods(company, known ? initialPeriod : fallback.period);
+      const excluded = (data.excluded_companies || []).map((c) => c.ticker).join(", ");
+      companySelect.title = `${counts.eligible_companies ?? "?"} of ${counts.companies_total ?? "?"} companies eligible`
+        + (excluded ? ` · excluded: ${excluded}` : "");
+      if (initialCompany && !known) {
+        pickerStatus.className = "message message--warn";
+        pickerStatus.textContent = `${initialCompany} has no supported year in the eligibility registry; showing ${company}.`;
+      }
+      await loadBundle(companySelect.value, periodSelect.value);
+    } catch (error) {
+      pickerStatus.className = "message message--error";
+      pickerStatus.textContent = `Could not load companies: ${error.message}`;
+      await loadBundle("SYS", "FY2025");
+    }
+  }
+
+  async function generateReport() {
+    const year = selectedYear();
+    if (!year || generateBusy) return;
+    const company = companySelect.value;
+    const period = periodSelect.value;
+    generateBusy = true;
+    updatePickerButtons();
+    const token = ++requestToken;
+    pickerStatus.className = "message";
+    pickerStatus.textContent = `Generating ${company} ${period}: Stage B data → metrics → report → claims → verification…`;
+    readyEl.textContent = `Generating ${company} ${period}…`;
+    setError("");
+    let outcome = null;
+    try {
+      const response = await fetch("/api/reports/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ company, period }),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        const tail = (data.output_tail || []).join(" | ");
+        throw new Error(`${data.error || `Request failed (${response.status}).`}${tail ? ` — ${tail}` : ""}`);
+      }
+      year.generated = true;
+      if (token === requestToken) {
+        active = { company, period };
+        syncUrl();
+        renderAll(data.bundle);
+      }
+      outcome = {
+        cls: "message",
+        text: data.job?.legacy_reference
+          ? data.job.message
+          : `Generated ${company} ${period} in ${data.job?.elapsed_seconds ?? "?"}s · ${describeYear(year)}`,
+      };
+      showToast(`Report ready · ${company} ${period}`);
+    } catch (error) {
+      outcome = { cls: "message message--error", text: error.message };
+      if (token === requestToken) setError(error.message);
+    } finally {
+      generateBusy = false;
+      fillPeriods(companySelect.value, periodSelect.value);
+      if (outcome && companySelect.value === company && periodSelect.value === period) {
+        pickerStatus.className = outcome.cls;
+        pickerStatus.textContent = outcome.text;
+      }
     }
   }
 
@@ -443,10 +833,13 @@
       const response = await fetch("/api/mid2/demo-error", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action }),
+        body: JSON.stringify({ action, company: active.company, period: active.period }),
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || `Request failed (${response.status}).`);
+      if (data.request && (data.request.company !== active.company || data.request.period !== active.period)) {
+        return; // the user switched company while the demo ran
+      }
       renderAll(data);
       setTab("verification");
       showToast(action === "numeric" ? "Wrong number injected — check the verification table." : "Temporal error injected — check the verification table.");
@@ -567,6 +960,20 @@
   document.getElementById("mid2-audit-sample-run")?.addEventListener("click", () => runAudit({ useSample: true }));
   document.getElementById("mid2-audit-demo")?.addEventListener("click", () => runAudit({ useDemo: true }));
 
-  loadBundle();
+  companySelect?.addEventListener("change", () => {
+    fillPeriods(companySelect.value, "");
+    const year = selectedYear();
+    if (year) loadBundle(companySelect.value, year.period);
+  });
+  periodSelect?.addEventListener("change", () => {
+    pickerStatus.className = "message";
+    pickerStatus.textContent = describeYear(selectedYear());
+    updatePickerButtons();
+    loadBundle(companySelect.value, periodSelect.value);
+  });
+  generateBtn?.addEventListener("click", generateReport);
+  viewBtn?.addEventListener("click", () => loadBundle(companySelect.value, periodSelect.value));
+
+  loadCompanies();
   loadSamples();
 })();

@@ -1,20 +1,37 @@
 """Read-only Mid-2 (FinSight Final iteration) loaders for the Flask UI.
 
-Serves completed SYS pipeline JSON/TXT. Does not re-run Mid-2 processing.
-Exposes independent verification (primary), generation closed-loop verification,
-value_basis, and restatement differences.
+Serves completed pipeline JSON/TXT for one company-year at a time. It does not run the
+pipeline itself (see ``report_jobs.py``). It exposes reference verification (primary; each
+claim is either ``independent`` or ``limited_independence``), generation closed-loop
+verification, value_basis, restatement differences, and the
+data-quality and provenance view for Stage B companies.
+
+* SYS FY2025 is the curated reference bundle (legacy ``SYS_*`` files).
+* Any other company-year is read from ``FinSight Final iteration/data/companies/<T>/<P>/``.
+  The bundle is checked to belong to the requested ticker and period. A mismatch is an
+  error, never a silent fallback to SYS.
 """
 from __future__ import annotations
 
+import copy
 import html
 import json
 import re
+import sys
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent
-DATA = ROOT / "FinSight Final iteration" / "data"
+FFI = ROOT / "FinSight Final iteration"
+DATA = FFI / "data"
+COMPANIES = DATA / "companies"
+REGISTRY_JSON = COMPANIES / "eligibility_registry.json"
+DEFAULT_TICKER = "SYS"
+DEFAULT_PERIOD = "FY2025"
+_TICKER_RE = re.compile(r"^[A-Z0-9]{1,12}$")
+_PERIOD_RE = re.compile(r"^FY20\d{2}$")
 
 REPORT_TXT = DATA / "reports" / "generated" / "SYS_FY2025_report.txt"
 REPORT_JSON = DATA / "reports" / "generated" / "SYS_FY2025_report.json"
@@ -39,12 +56,171 @@ STATUS_BG = {
 }
 
 
-def available() -> bool:
-    return all(path.exists() for path in REQUIRED)
+class BundleRequestError(ValueError):
+    """Malformed or unsupported company/period request (HTTP 400/422)."""
 
 
-def missing_files() -> list[str]:
-    return [path.name for path in REQUIRED if not path.exists()]
+class BundleNotGenerated(FileNotFoundError):
+    """The company-year is eligible but its report has not been generated yet (HTTP 404)."""
+
+
+class BundleMismatch(RuntimeError):
+    """Files on disk describe a different company or period than requested."""
+
+
+def normalise_request(company: str | None, period: str | None) -> tuple[str, str]:
+    ticker = (company or DEFAULT_TICKER).strip().upper()
+    if not _TICKER_RE.match(ticker):
+        raise BundleRequestError(f"Invalid company ticker: {company!r}")
+    default_period = DEFAULT_PERIOD if ticker == DEFAULT_TICKER else ""
+    period_u = (period or default_period).strip().upper()
+    if not period_u:
+        raise BundleRequestError(f"A reporting period (e.g. FY2025) is required for {ticker}")
+    if not _PERIOD_RE.match(period_u):
+        raise BundleRequestError(f"Invalid period: {period!r} (expected e.g. FY2025)")
+    return ticker, period_u
+
+
+def is_legacy(ticker: str, period: str) -> bool:
+    return ticker == DEFAULT_TICKER and period == DEFAULT_PERIOD
+
+
+def bundle_paths(ticker: str = DEFAULT_TICKER, period: str = DEFAULT_PERIOD) -> dict[str, Path]:
+    if is_legacy(ticker, period):
+        return {
+            "report_txt": REPORT_TXT,
+            "report_json": REPORT_JSON,
+            "claims": CLAIMS_JSON,
+            "cleaned": CLEAN_JSON,
+            "metrics": METRICS_JSON,
+            "verification": VERIFY_JSON,
+            "independent_verification": INDEPENDENT_VERIFY_JSON,
+            "pdf_verification": DATA / "verification" / "SYS_FY2025_pdf_verification.json",
+            "reference": REFERENCE_JSON,
+            "raw": DATA / "raw" / "SYS" / "SYS_annual.json",
+            "validation": DATA / "clean" / "SYS_validation.json",
+            "manifest": DATA / "metrics" / "SYS_mid2_pipeline_summary.json",
+        }
+    base = COMPANIES / ticker / period
+    stem = f"{ticker}_{period}"
+    return {
+        "report_txt": base / f"{stem}_report.txt",
+        "report_json": base / f"{stem}_report.json",
+        "claims": base / f"{stem}_claims.json",
+        "cleaned": base / f"{stem}_cleaned.json",
+        "metrics": base / f"{stem}_metrics.json",
+        "verification": base / f"{stem}_verification.json",
+        "independent_verification": base / f"{stem}_independent_verification.json",
+        "pdf_verification": base / f"{stem}_pdf_verification.json",
+        "reference": base / f"{stem}_independent_reference.json",
+        "raw": base / f"{stem}_annual.json",
+        "validation": base / f"{stem}_validation.json",
+        "manifest": base / "run_manifest.json",
+    }
+
+
+def _required_paths(ticker: str, period: str) -> list[Path]:
+    paths = bundle_paths(ticker, period)
+    return [paths[k] for k in ("report_txt", "claims", "cleaned", "metrics", "verification")]
+
+
+def available(ticker: str = DEFAULT_TICKER, period: str = DEFAULT_PERIOD) -> bool:
+    return all(path.exists() for path in _required_paths(ticker, period))
+
+
+def missing_files(ticker: str = DEFAULT_TICKER, period: str = DEFAULT_PERIOD) -> list[str]:
+    return [path.name for path in _required_paths(ticker, period) if not path.exists()]
+
+
+def load_registry() -> dict[str, Any]:
+    if not REGISTRY_JSON.exists():
+        return {"entries": [], "companies": [], "missing": True}
+    return _load_registry_cached(REGISTRY_JSON.stat().st_mtime)
+
+
+@lru_cache(maxsize=2)
+def _load_registry_cached(_mtime: float) -> dict[str, Any]:
+    return json.loads(REGISTRY_JSON.read_text(encoding="utf-8"))
+
+
+def registry_entry(ticker: str, period: str) -> dict[str, Any] | None:
+    for entry in load_registry().get("entries") or []:
+        if entry.get("ticker") == ticker and entry.get("period") == period:
+            return entry
+    return None
+
+
+def eligible_companies() -> dict[str, Any]:
+    """Dropdown payload: eligible companies, their years, tiers and generation state."""
+    registry = load_registry()
+    companies = []
+    for company in registry.get("companies") or []:
+        years = []
+        for year in company.get("years") or []:
+            ticker, period = company["ticker"], year["period"]
+            years.append({
+                **year,
+                "generated": available(ticker, period),
+                "legacy_reference": is_legacy(ticker, period),
+            })
+        if not years:
+            continue
+        years.sort(key=lambda y: y["period"], reverse=True)
+        companies.append({
+            "ticker": company["ticker"],
+            "name": company.get("name"),
+            "sector": company.get("sector"),
+            "best_tier": company.get("best_tier"),
+            "eligible_report_years": len(years),
+            "years": years,
+            "excluded_years": company.get("excluded_years") or [],
+        })
+    excluded = [
+        {"ticker": c["ticker"], "name": c.get("name"), "excluded_years": c.get("excluded_years")}
+        for c in registry.get("companies") or [] if not c.get("years")
+    ]
+    return {
+        "companies": companies,
+        "excluded_companies": excluded,
+        "counts": registry.get("counts"),
+        "tier_definitions": registry.get("tier_definitions"),
+        "dimension_definitions": registry.get("dimension_definitions"),
+        "registry_generated_at": registry.get("generated_at"),
+        "default": {"company": DEFAULT_TICKER, "period": DEFAULT_PERIOD},
+    }
+
+
+def pdf_allowlist() -> set[str]:
+    """Every evidence PDF path cited by the registry (the only PDFs the UI may open)."""
+    allowed: set[str] = set()
+    for entry in load_registry().get("entries") or []:
+        for obs in entry.get("evidence_observations") or []:
+            if obs.get("pdf_path"):
+                allowed.add(str(obs["pdf_path"]).replace("\\", "/"))
+    return allowed | curated_pdf_paths()
+
+
+def curated_pdf_paths() -> set[str]:
+    """Annual reports cited by the curated SYS dataset (FinSight Final iteration/data/...)."""
+    try:
+        raw = json.loads((DATA / "raw" / "SYS" / "SYS_annual.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return set()
+    out = set()
+    for src in (raw.get("sources") or {}).values():
+        path = str((src or {}).get("file") or "").replace("\\", "/")
+        if path.startswith("data/") and path.lower().endswith(".pdf") and ".." not in path:
+            out.add(path)
+    return out
+
+
+def pdf_url(pdf_path: str | None, page: Any) -> str | None:
+    if not pdf_path:
+        return None
+    url = "/api/evidence/pdf?path=" + quote(str(pdf_path).replace("\\", "/"), safe="/")
+    if page:
+        url += f"#page={page}"
+    return url
 
 
 def fmt_claim_value(value: Any, unit: str) -> str:
@@ -126,12 +302,16 @@ def build_evidence_rows(cleaned: dict, metrics: dict) -> list[dict]:
                 "unit": record.get("unit"),
                 "source": record.get("source"),
                 "pdf_page": record.get("pdf_page"),
+                "pdf_url": pdf_url(record.get("pdf_path"), record.get("pdf_page")),
                 "value_basis": record.get("value_basis") or "—",
+                "provenance": record.get("provenance")
+                or ("missing" if record.get("value") is None else "reported"),
+                "observation_id": record.get("observation_id"),
                 "formula": None,
                 "inputs": [],
             }
         )
-    entity = metrics.get("entity") or cleaned.get("entity") or "SYS"
+    entity = metrics.get("entity") or cleaned.get("entity") or DEFAULT_TICKER
     for period, block in (metrics.get("metrics_by_period") or {}).items():
         for metric_name, payload in (block or {}).items():
             rows.append(
@@ -155,12 +335,13 @@ def build_evidence_rows(cleaned: dict, metrics: dict) -> list[dict]:
     dual = metrics.get("dual_basis_fy2024_ratios") or {}
     for basis, block in dual.items():
         for metric_name, payload in (block or {}).items():
+            dual_period = payload.get("period") or metrics.get("prior_period") or "FY2024"
             rows.append(
                 {
                     "kind": "dual_basis_ratio",
-                    "evidence_id": f"{entity}-FY2024-{metric_name}-{basis}",
+                    "evidence_id": f"{entity}-{dual_period}-{metric_name}-{basis}",
                     "metric": metric_name,
-                    "period": "FY2024",
+                    "period": dual_period,
                     "value_display": fmt_claim_value(
                         payload.get("rounded", payload.get("value")),
                         payload.get("unit") or "",
@@ -196,6 +377,10 @@ def _summary_from_verification(verification: dict[str, Any] | None) -> dict[str,
         "contradicted": summary.get("contradicted", 0),
         "unverifiable": summary.get("unverifiable", 0),
         "trust_score": trust,
+        "independent_pdf_supported": summary.get("independent_pdf_supported"),
+        "independent_pdf_contradicted": summary.get("independent_pdf_contradicted"),
+        "limited_independence_supported": summary.get("limited_independence_supported"),
+        "extraction_errors_detected": summary.get("extraction_errors_detected"),
     }
 
 
@@ -223,9 +408,46 @@ def _verify_rows(results: list[dict]) -> list[dict]:
                 "pdf_page": row.get("pdf_page"),
                 "evidence_ids": row.get("evidence_ids") or [],
                 "reason": row.get("reason"),
+                **_pdf_fields(row),
             }
         )
     return verify_rows
+
+
+INDEPENDENCE_LABELS = {
+    "independent_pdf": "Independently Verified (PDF)",
+    "limited_independence": "Limited Independence",
+    "unverifiable": "Unverifiable",
+}
+
+
+def _pdf_fields(row: dict[str, Any]) -> dict[str, Any]:
+    """PDF re-read details for one claim (empty values when no PDF check was recorded)."""
+    pdf = row.get("pdf_verification") or {}
+    independence = row.get("independence")
+    if row.get("status") == "Contradicted" and pdf.get("outcome") == "Contradicted":
+        label = "Contradicted (by PDF)"
+    elif row.get("status") == "Contradicted":
+        label = "Contradicted"
+    else:
+        label = INDEPENDENCE_LABELS.get(independence or "", "No PDF check recorded")
+    unit = row.get("unit") or ""
+    inputs = pdf.get("inputs") or []
+    pages = sorted({(i.get("pdf_path"), i.get("pdf_page")) for i in inputs
+                    if i.get("pdf_path") and i.get("pdf_page")}, key=lambda t: (t[0], t[1]))
+    return {
+        "independence": independence,
+        "independence_label": label,
+        "pdf_outcome": pdf.get("outcome"),
+        "pdf_value_display": fmt_claim_value(pdf.get("pdf_value"), unit) if pdf.get("pdf_value") is not None else "—",
+        "pdf_filename": pdf.get("pdf_filename"),
+        "pdf_check_page": pdf.get("pdf_page"),
+        "pdf_check_url": pdf_url(pdf.get("pdf_path"), pdf.get("pdf_page")),
+        "pdf_sources": [{"file": p.rsplit("/", 1)[-1], "page": pg, "url": pdf_url(p, pg)} for p, pg in pages],
+        "pdf_method": pdf.get("method"),
+        "pdf_explanation": pdf.get("explanation"),
+        "extraction_error_detected": bool(pdf.get("extraction_error_detected")),
+    }
 
 
 def unresolved_rows(results: list[dict]) -> list[dict]:
@@ -279,27 +501,540 @@ def _dual_basis_summary(metrics: dict) -> dict[str, Any]:
     return out
 
 
-@lru_cache(maxsize=1)
-def load_bundle() -> dict[str, Any]:
-    if not available():
-        raise FileNotFoundError("Mid-2 outputs missing: " + ", ".join(missing_files()))
+REQUIRED_FIELD_NAMES = (
+    "Revenue",
+    "CostOfRevenue",
+    "GrossProfit",
+    "NetIncome",
+    "CurrentAssets",
+    "CurrentLiabilities",
+    "TotalLiabilities",
+    "TotalEquity",
+)
 
-    cleaned = json.loads(CLEAN_JSON.read_text(encoding="utf-8"))
-    metrics = json.loads(METRICS_JSON.read_text(encoding="utf-8"))
-    claims_doc = json.loads(CLAIMS_JSON.read_text(encoding="utf-8"))
-    generation = json.loads(VERIFY_JSON.read_text(encoding="utf-8"))
+
+def _file_signature(paths: dict[str, Path]) -> tuple:
+    return tuple(
+        (name, path.stat().st_mtime_ns if path.exists() else None)
+        for name, path in sorted(paths.items())
+    )
+
+
+def load_bundle(company: str | None = None, period: str | None = None) -> dict[str, Any]:
+    """Load the UI bundle for one company-year (default: SYS FY2025 reference).
+
+    The cache key includes the ticker, the period and every input file's mtime, so a
+    regenerated report is never served stale and two companies never share an entry.
+    """
+    ticker, period_u = normalise_request(company, period)
+    if not is_legacy(ticker, period_u):
+        entry = registry_entry(ticker, period_u)
+        if entry is None:
+            raise BundleRequestError(f"{ticker} {period_u} is not in the eligibility registry")
+        if not entry.get("eligible"):
+            raise BundleRequestError(
+                f"{ticker} {period_u} is unsupported (Tier {entry.get('tier')}): "
+                + "; ".join(entry.get("reasons") or [])
+            )
+    if not available(ticker, period_u):
+        raise BundleNotGenerated(
+            f"Report for {ticker} {period_u} has not been generated yet "
+            f"(missing: {', '.join(missing_files(ticker, period_u))})"
+        )
+    paths = bundle_paths(ticker, period_u)
+    bundle = _load_bundle_cached(ticker, period_u, _file_signature(paths))
+    return copy.deepcopy(bundle)
+
+
+def _assert_entity(ticker: str, period: str, docs: dict[str, dict[str, Any]]) -> None:
+    for name, doc in docs.items():
+        entity = (doc or {}).get("entity")
+        if entity is not None and str(entity).upper() != ticker:
+            raise BundleMismatch(f"{name} belongs to {entity}, not {ticker} ({period})")
+    metrics = docs.get("metrics") or {}
+    current = metrics.get("current_period")
+    if current is not None and current != period:
+        raise BundleMismatch(f"metrics are for {current}, not {period} ({ticker})")
+    if current is None and period not in (metrics.get("metrics_by_period") or {}):
+        raise BundleMismatch(f"metrics have no {period} block ({ticker})")
+
+
+def _provenance(field: dict[str, Any]) -> str:
+    """reported | derived | missing | inconsistent.
+
+    A field is derived when the loader says so, or when the curated file records how it was
+    computed (``derivation`` / ``components``, e.g. SYS TotalLiabilities = non-current +
+    current liabilities). Without this, a computed figure would be counted as reported.
+    """
+    explicit = field.get("provenance")
+    if explicit in {"missing", "inconsistent", "derived"}:
+        return explicit
+    if field.get("value") is None:
+        return "missing"
+    if field.get("derived") or field.get("derivation") or field.get("components"):
+        return "derived"
+    return "reported"
+
+
+def _derivation_text(field: dict[str, Any]) -> str | None:
+    if field.get("formula"):
+        return field["formula"]
+    components = field.get("components")
+    if components:
+        return " + ".join(components)
+    return field.get("derivation")
+
+
+EVIDENCE_GRADE_TEXT = {
+    "strong": "Strong: figure, line-item label, statement title and year found together on the "
+              "cited page (label and figure on the same extracted line)",
+    "moderate": "Moderate: figure and line-item label found on the cited page, but PDF text "
+                "extraction split them across lines",
+    "weak": "Weak: only the digits were found on the cited page",
+    "none": "None: the figure was not found on the cited page",
+    "manually_curated": "Manually curated page reference (SYS reference dataset): not "
+                        "machine-audited by audit_pdf_evidence.py",
+    "not_applicable": "Derived figure: no single page; see its formula and inputs",
+    "unchecked": "No automated source check recorded for this figure",
+}
+
+
+def _evidence_grade(field: dict[str, Any], obs: dict[str, Any], provenance: str,
+                    legacy: bool) -> tuple[str, bool | None]:
+    """(grade, unit_confirmed). unit_confirmed is None when the page declares no detectable unit."""
+    if provenance == "derived":
+        return "not_applicable", None
+    if provenance != "reported":
+        return "unchecked", None
+    if legacy:
+        return "manually_curated", None
+    grade = (obs.get("source_check") or {}).get("grade") or "unchecked"
+    declared, used = obs.get("declared_unit"), obs.get("stage_b_unit")
+    if declared and used in {"thousand", "million"}:
+        unit_confirmed: bool | None = declared == used
+    else:
+        unit_confirmed = None
+    return grade, unit_confirmed
+
+
+def _data_quality_rows(cleaned: dict, entry: dict | None) -> list[dict[str, Any]]:
+    legacy = bool((entry or {}).get("legacy_reference"))
+    observations = {
+        obs.get("observation_id"): obs
+        for obs in (entry or {}).get("evidence_observations") or []
+    }
+    text_match = {oid: obs.get("text_match") for oid, obs in observations.items()}
+    rows = []
+    periods = cleaned.get("periods") or {}
+    for period in sorted(periods, reverse=True):
+        fields = (periods[period] or {}).get("fields") or {}
+        for metric in list(REQUIRED_FIELD_NAMES) + [m for m in fields if m not in REQUIRED_FIELD_NAMES]:
+            field = fields.get(metric)
+            if field is None:
+                continue
+            value = field.get("value")
+            provenance = _provenance(field)
+            obs = observations.get(field.get("observation_id")) or {}
+            grade, unit_confirmed = _evidence_grade(field, obs, provenance, legacy)
+            if unit_confirmed is True:
+                unit_status = "confirmed"
+            elif unit_confirmed is False:
+                unit_status = "conflict"
+            elif grade in {"strong", "moderate", "weak"} and obs.get("stage_b_unit") == "absolute":
+                # The detector only recognises thousand/million scale declarations.
+                unit_status = "absolute_no_scale_declared"
+            elif grade in {"strong", "moderate", "weak"}:
+                unit_status = "not_detected"
+            else:
+                unit_status = None
+            rows.append({
+                "period": period,
+                "metric": metric,
+                "required": metric in REQUIRED_FIELD_NAMES,
+                "value_display": fmt_cleaned_value(value, field.get("unit") or "PKR"),
+                "provenance": provenance,
+                "reason": field.get("missing_reason")
+                or (_derivation_text(field) if provenance == "derived" else None),
+                "evidence_id": field.get("evidence_id"),
+                "observation_id": field.get("observation_id"),
+                "source": field.get("source"),
+                "pdf_page": field.get("pdf_page"),
+                "pdf_url": pdf_url(field.get("pdf_path"), field.get("pdf_page")),
+                "label_in_source": field.get("label_in_source"),
+                "original_value_text": field.get("original_value_text"),
+                "original_unit": field.get("original_unit"),
+                "text_match": text_match.get(field.get("observation_id")),
+                "source_check": obs.get("source_check"),
+                "declared_unit": obs.get("declared_unit"),
+                "stage_b_unit": obs.get("stage_b_unit"),
+                "evidence_grade": grade,
+                "evidence_grade_text": EVIDENCE_GRADE_TEXT.get(grade, grade),
+                "unit_confirmed": unit_confirmed,
+                "unit_status": unit_status,
+                "validation_status": field.get("validation_status"),
+            })
+    return rows
+
+
+def _coverage(cleaned: dict, current: str, prior: str | None) -> dict[str, Any]:
+    periods = cleaned.get("periods") or {}
+    expected = [p for p in (current, prior) if p] if prior else [current]
+    slots = len(REQUIRED_FIELD_NAMES) * 2  # a full report covers two periods
+    counts = {"reported": 0, "derived": 0, "missing": 0, "inconsistent": 0}
+    for period in expected:
+        fields = (periods.get(period) or {}).get("fields") or {}
+        for metric in REQUIRED_FIELD_NAMES:
+            field = fields.get(metric) or {}
+            prov = _provenance(field)
+            counts[prov] = counts.get(prov, 0) + 1
+    # Gaps inside the periods that exist (before counting an absent comparative year).
+    counts["gaps_in_reported_periods"] = counts["missing"] + counts["inconsistent"]
+    if not prior:
+        counts["missing"] += len(REQUIRED_FIELD_NAMES)  # the absent comparative period
+    available_slots = counts["reported"] + counts["derived"]
+    return {
+        **counts,
+        "slots": slots,
+        "available": available_slots,
+        "coverage_pct": round(100.0 * available_slots / slots, 1),
+        # Shown separately so derived figures are visible, not hidden inside "available".
+        "direct_coverage_pct": round(100.0 * counts["reported"] / slots, 1),
+        "derived_coverage_pct": round(100.0 * counts["derived"] / slots, 1),
+    }
+
+
+def _trust(summary: dict[str, Any], coverage: dict[str, Any], *, prior: str | None,
+           independent_prior: bool, legacy: bool,
+           results: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+    """Independence-weighted, coverage-adjusted trust score.
+
+    Per numeric claim, credit is 1.0 when the original PDF confirms it (independent_pdf),
+    0.5 when only the same extracted data (Stage B / curated reference) agrees
+    (limited_independence), and 0 when it is contradicted or unverifiable.
+
+        trust = (pdf_supported + 0.5 x limited_supported) / total_claims x evidence_coverage
+
+    Evidence coverage is required figures available across both periods / 16, so skipped
+    checks never raise trust. Rates are reported separately so nothing is hidden in one number.
+    """
+    results = results or []
+    total = len(results) or int(summary.get("total_claims") or 0)
+    status_counts = {s: sum(1 for r in results if r.get("status") == s)
+                     for s in ("Supported", "Contradicted", "Unverifiable")}
+    if not results:
+        status_counts = {"Supported": int(summary.get("supported") or 0),
+                         "Contradicted": int(summary.get("contradicted") or 0),
+                         "Unverifiable": int(summary.get("unverifiable") or 0)}
+    pdf_supported = sum(1 for r in results if r.get("independence") == "independent_pdf"
+                        and r.get("status") == "Supported")
+    pdf_contradicted = sum(1 for r in results if r.get("status") == "Contradicted"
+                           and (r.get("pdf_verification") or {}).get("outcome") == "Contradicted")
+    limited_supported = status_counts["Supported"] - pdf_supported
+    pdf_checked = any(r.get("pdf_verification") for r in results)
+    pct = (lambda n: round(100.0 * n / total, 1) if total else None)  # noqa: E731
+    claim_support = pct(status_counts["Supported"])
+    coverage_pct = coverage["coverage_pct"]
+    weighted = (pdf_supported + 0.5 * limited_supported) / total if total else None
+    adjusted = round(100.0 * weighted * coverage_pct / 100.0, 1) if weighted is not None else None
+
+    not_performed = []
+    if not pdf_checked:
+        not_performed.append("Independent PDF re-read of claims (no PDF verification recorded for "
+                             "this report; regenerate it to run one)")
+    if not prior:
+        not_performed.append("Temporal / year-over-year checks (no comparative period)")
+        not_performed.append("Revenue growth verification (no comparative period)")
+    if prior and not independent_prior:
+        not_performed.append("Prior-year original-filing cross-check (no earlier filing in Stage B)")
+    gaps = coverage.get("gaps_in_reported_periods", coverage["missing"] + coverage["inconsistent"])
+    if gaps:
+        not_performed.append(
+            f"{gaps} required figure(s) missing or inconsistent in the reported period(s), "
+            "so the ratios that use them were not computed or checked"
+        )
+    unresolved = [
+        {"claim_id": r.get("claim_id"), "metric": r.get("metric"), "period": r.get("period"),
+         "status": r.get("status"), "reason": r.get("reason")}
+        for r in results if r.get("status") in {"Unverifiable", "Contradicted"}
+    ]
+    missing_figures = coverage["missing"] + coverage["inconsistent"]
+    contradicted = status_counts["Contradicted"]
+    if contradicted:
+        label = "Contradictions found"
+    elif unresolved or not_performed or missing_figures:
+        label = "Partially supported by available evidence"
+    elif coverage["derived"]:
+        label = "Fully supported by available evidence, with derived inputs"
+    else:
+        label = "Fully supported by available evidence"
+    if not pdf_checked:
+        independence = "No independent PDF check recorded: same-source (limited-independence) checks only"
+    elif total and pdf_supported == total:
+        independence = "Independently verified: every claim confirmed against the original annual-report PDF"
+    else:
+        independence = (
+            f"{pdf_supported}/{total} claim(s) independently verified against the original PDF"
+            + (f"; {pdf_contradicted} contradicted by the PDF" if pdf_contradicted else "")
+            + (f"; {limited_supported} supported only by the same extracted data (limited independence)"
+               if limited_supported else "")
+        )
+    return {
+        "claim_support_pct": claim_support,
+        "independent_pdf_pct": pct(pdf_supported),
+        "limited_independence_pct": pct(limited_supported),
+        "unverifiable_pct": pct(status_counts["Unverifiable"]),
+        "contradicted_pct": pct(contradicted),
+        "evidence_coverage_pct": coverage_pct,
+        "direct_evidence_coverage_pct": coverage.get("direct_coverage_pct"),
+        "derived_coverage_pct": coverage.get("derived_coverage_pct"),
+        "trust_score": adjusted,
+        "status_label": label,
+        "independence_label": independence,
+        "pdf_check_recorded": pdf_checked,
+        "independently_verified_claims": pdf_supported,
+        "pdf_contradicted_claims": pdf_contradicted,
+        "limited_independence_claims": limited_supported,
+        "same_source_caveat": (
+            "Limited-independence checks compare a claim with the same extracted figure (Stage B "
+            "observation or curated SYS value) the report was written from. They confirm the "
+            "report copies its data correctly, not that the data matches the annual report. "
+            "Only 'Independently Verified (PDF)' claims were re-read from the original PDF."
+        ),
+        "derived_inputs": coverage["derived"],
+        "missing_or_withheld_figures": missing_figures,
+        "unresolved_claims": unresolved,
+        "checks_not_performed": not_performed,
+        "methodology": (
+            "Trust = (claims confirmed by the original PDF x 1.0 + claims supported only by the "
+            "same extracted data x 0.5) / total numeric claims x evidence coverage (required "
+            "figures available across both periods / 16). Contradicted and unverifiable claims "
+            "earn no credit. Claim support, independent-PDF, unverifiable and contradicted rates "
+            "are shown separately."
+        ),
+        "legacy_reference": legacy,
+    }
+
+
+# Ratio formulas used for calculation verification (independent re-computation).
+_RATIO_FORMULAS = {
+    "GrossProfitMargin": (("GrossProfit", "Revenue"), lambda a, b: a / b * 100.0),
+    "NetProfitMargin": (("NetIncome", "Revenue"), lambda a, b: a / b * 100.0),
+    "CurrentRatio": (("CurrentAssets", "CurrentLiabilities"), lambda a, b: a / b),
+    "DebtToEquity": (("TotalLiabilities", "TotalEquity"), lambda a, b: a / b),
+    "OperatingMargin": (("OperatingProfit", "Revenue"), lambda a, b: a / b * 100.0),
+    "ReturnOnAssets": (("NetIncome", "TotalAssets"), lambda a, b: a / b * 100.0),
+    "ReturnOnEquity": (("NetIncome", "TotalEquity"), lambda a, b: a / b * 100.0),
+}
+
+
+def _calculation_verification(cleaned: dict, metrics: dict, current: str,
+                              prior: str | None) -> dict[str, Any]:
+    """Recompute every ratio from the cleaned figures and compare with the stored metric.
+
+    This is a separate implementation of the formulas, so it catches calculation errors in
+    the metrics step. It says nothing about whether the input figures are right; that is
+    source verification.
+    """
+    periods = cleaned.get("periods") or {}
+    rows = []
+    for period in [p for p in (current, prior) if p]:
+        fields = (periods.get(period) or {}).get("fields") or {}
+        stored = {**((metrics.get("metrics_by_period") or {}).get(period) or {}),
+                  **((metrics.get("extended_metrics_by_period") or {}).get(period) or {})}
+        for name, (inputs, fn) in _RATIO_FORMULAS.items():
+            values = [(fields.get(i) or {}).get("value") for i in inputs]
+            payload = stored.get(name) or {}
+            stored_value = payload.get("value") if payload.get("available", True) else None
+            if any(v is None for v in values) or not values[1]:
+                status = "not_computable" if stored_value is None else "mismatch"
+                recomputed = None
+            else:
+                recomputed = fn(float(values[0]), float(values[1]))
+                if stored_value is None:
+                    status = "missing_metric"
+                else:
+                    # Dual-basis periods may store the original-filing variant as primary.
+                    variants = [stored_value] + [
+                        v.get("value") for v in (payload.get("by_basis") or {}).values()
+                        if v.get("value") is not None
+                    ]
+                    status = "match" if any(abs(recomputed - float(v)) <= 1e-6 * max(1.0, abs(recomputed))
+                                            for v in variants) else "mismatch"
+            rows.append({"period": period, "metric": name, "inputs": list(inputs),
+                         "recomputed": recomputed, "stored": stored_value, "status": status})
+        if period == current and prior:
+            cur_rev = (fields.get("Revenue") or {}).get("value")
+            prev_rev = ((periods.get(prior) or {}).get("fields") or {}).get("Revenue", {}).get("value")
+            payload = ((metrics.get("metrics_by_period") or {}).get(period) or {}).get("RevenueGrowth") or {}
+            stored_value = payload.get("value")
+            if cur_rev is None or not prev_rev:
+                status, recomputed = "not_computable", None
+            else:
+                recomputed = (float(cur_rev) - float(prev_rev)) / abs(float(prev_rev)) * 100.0
+                variants = [stored_value] + [v.get("value") for v in (payload.get("by_basis") or {}).values()]
+                status = "match" if any(v is not None and abs(recomputed - float(v)) <= 1e-6 * max(1.0, abs(recomputed))
+                                        for v in variants) else "mismatch"
+            rows.append({"period": period, "metric": "RevenueGrowth", "inputs": ["Revenue", "Revenue (prior)"],
+                         "recomputed": recomputed, "stored": stored_value, "status": status})
+    counts: dict[str, int] = {}
+    for row in rows:
+        counts[row["status"]] = counts.get(row["status"], 0) + 1
+    return {"rows": rows, "counts": counts}
+
+
+def _source_verification(dq_rows: list[dict[str, Any]], legacy: bool) -> dict[str, Any]:
+    """Per-figure check of the reported inputs against their cited PDF page."""
+    reported = [r for r in dq_rows if r["provenance"] == "reported" and r["required"]]
+    grades: dict[str, int] = {}
+    unit_ok = unit_conflict = unit_unconfirmed = 0
+    for r in reported:
+        grade = r.get("evidence_grade") or "unchecked"
+        grades[grade] = grades.get(grade, 0) + 1
+        if r.get("unit_confirmed") is True:
+            unit_ok += 1
+        elif r.get("unit_confirmed") is False:
+            unit_conflict += 1
+        elif not legacy:
+            unit_unconfirmed += 1
+    return {
+        "figures": len(reported),
+        "grades": grades,
+        "machine_audited": not legacy,
+        "unit_declared_and_consistent": unit_ok,
+        "unit_conflicts": unit_conflict,
+        "unit_not_confirmed": unit_unconfirmed,
+        "note": (
+            "SYS FY2025 page references were curated manually for the reference dataset. They "
+            "are not machine-audited by audit_pdf_evidence.py and carry no automated strong/"
+            "moderate grade."
+            if legacy else
+            "strong = the figure appears as a whole number on the cited page, on the same line "
+            "as its line-item label, on a page titled with the right statement and year; "
+            "moderate = figure and label on the page but not on one extracted line (often a "
+            "table-layout effect); weak = only the digits occur. 'Unit not confirmed' means the "
+            "cited page has no detectable thousand/million declaration, so the unit could not be "
+            "independently confirmed (it is not a conflict). Figures that contradict their page "
+            "(unit conflict or value not present) are withheld before generation."
+        ),
+    }
+
+
+_MODE_TEXT = {
+    "independent_pdf": "Independently Verified (PDF): the figure(s) were re-read from the original "
+                       "annual-report PDF page and compared with the claim; ratios were recomputed "
+                       "from PDF-read inputs",
+    "unverifiable": "Unverifiable: neither the original PDF nor the reference store could confirm "
+                    "the claim",
+    "independent": "checked against a figure from a different filing (the prior year's original "
+                   "annual report): independent of the data used to write the report",
+    "limited_independence": "checked against the reference store, but the reference figure comes "
+                            "from the same annual report (same Stage B observation) the report was "
+                            "written from: confirms the claim states the reported figure correctly, "
+                            "not that the figure itself is right",
+    "generation": "checked against the same evidence store the writer used (circular by "
+                  "construction): confirms transcription and rounding only",
+}
+
+
+def _claim_verification(primary: list[dict[str, Any]], generation: list[dict[str, Any]],
+                        independent_available: bool) -> dict[str, Any]:
+    modes: dict[str, dict[str, int]] = {}
+    source = primary if independent_available else generation
+    for r in source:
+        mode = r.get("verification_mode") or "generation"
+        bucket = modes.setdefault(mode, {"claims": 0, "supported": 0})
+        bucket["claims"] += 1
+        bucket["supported"] += r.get("status") == "Supported"
+    return {
+        "modes": modes,
+        "mode_descriptions": {m: _MODE_TEXT.get(m, m) for m in modes},
+        "generation_closed_loop": {
+            "claims": len(generation),
+            "supported": sum(1 for r in generation if r.get("status") == "Supported"),
+            "description": _MODE_TEXT["generation"],
+        },
+        "independent_share_pct": round(
+            100.0 * (modes.get("independent_pdf") or {}).get("claims", 0) / len(source), 1
+        ) if source else None,
+    }
+
+
+def _extended_rows(metrics: dict) -> list[dict[str, Any]]:
+    rows = []
+    for period, block in sorted((metrics.get("extended_metrics_by_period") or {}).items(), reverse=True):
+        for name, payload in (block or {}).items():
+            rows.append({
+                "period": period,
+                "metric": name,
+                "value_display": fmt_claim_value(payload.get("rounded"), payload.get("unit") or ""),
+                "available": payload.get("available", payload.get("value") is not None),
+                "formula": payload.get("formula"),
+                "inputs": payload.get("inputs") or [],
+                "derived_inputs": payload.get("derived_inputs") or [],
+                "reason": payload.get("unavailable_reason"),
+            })
+    return rows
+
+
+def _figures(cleaned: dict, metrics: dict, periods: list[str]) -> dict[str, dict[str, Any]]:
+    """Every figure the visual report may plot, per period, with provenance.
+
+    Money is in billions of the reporting currency. Ratios come straight from the Python
+    metrics. ``None`` means unavailable: the UI must say so, never plot it as zero.
+    """
+    out: dict[str, dict[str, Any]] = {}
+    for period in periods:
+        fields = ((cleaned.get("periods") or {}).get(period) or {}).get("fields") or {}
+        block: dict[str, Any] = {}
+        for name in ("Revenue", "NetIncome", "GrossProfit", "TotalEquity", "TotalLiabilities"):
+            field = fields.get(name) or {}
+            value = field.get("value")
+            block[name] = {
+                "v": float(value) / 1e9 if value is not None else None,
+                "provenance": _provenance(field),
+                "page": field.get("pdf_page"),
+            }
+        ratios = (metrics.get("metrics_by_period") or {}).get(period) or {}
+        for name in ("RevenueGrowth", "GrossProfitMargin", "NetProfitMargin", "DebtToEquity", "CurrentRatio"):
+            payload = ratios.get(name) or {}
+            value = payload.get("value") if payload.get("available", True) else None
+            block[name] = {"v": float(value) if value is not None else None,
+                           "derived_inputs": payload.get("derived_inputs") or []}
+        out[period] = block
+    return out
+
+
+@lru_cache(maxsize=16)
+def _load_bundle_cached(ticker: str, period: str, _signature: tuple) -> dict[str, Any]:
+    paths = bundle_paths(ticker, period)
+    legacy = is_legacy(ticker, period)
+
+    cleaned = json.loads(paths["cleaned"].read_text(encoding="utf-8"))
+    metrics = json.loads(paths["metrics"].read_text(encoding="utf-8"))
+    claims_doc = json.loads(paths["claims"].read_text(encoding="utf-8"))
+    generation = json.loads(paths["verification"].read_text(encoding="utf-8"))
     independent = None
-    independent_available = INDEPENDENT_VERIFY_JSON.exists()
+    independent_available = paths["independent_verification"].exists()
     if independent_available:
-        independent = json.loads(INDEPENDENT_VERIFY_JSON.read_text(encoding="utf-8"))
+        independent = json.loads(paths["independent_verification"].read_text(encoding="utf-8"))
     reference = None
-    if REFERENCE_JSON.exists():
-        reference = json.loads(REFERENCE_JSON.read_text(encoding="utf-8"))
+    if paths["reference"].exists():
+        reference = json.loads(paths["reference"].read_text(encoding="utf-8"))
+    _assert_entity(ticker, period, {
+        "cleaned": cleaned, "metrics": metrics, "claims": claims_doc,
+        "verification": generation, "independent_verification": independent or {},
+        "reference": reference or {},
+    })
 
     report_meta = (
-        json.loads(REPORT_JSON.read_text(encoding="utf-8")) if REPORT_JSON.exists() else {}
+        json.loads(paths["report_json"].read_text(encoding="utf-8"))
+        if paths["report_json"].exists() else {}
     )
-    report_text = REPORT_TXT.read_text(encoding="utf-8")
+    report_text = paths["report_txt"].read_text(encoding="utf-8")
+    manifest = (
+        json.loads(paths["manifest"].read_text(encoding="utf-8"))
+        if paths["manifest"].exists() and not legacy else {}
+    )
 
     primary_results = (independent or generation).get("results") or []
     generation_results = generation.get("results") or []
@@ -325,6 +1060,8 @@ def load_bundle() -> dict[str, Any]:
                 "evidence_id": claim.get("evidence_id"),
                 "status": status_row.get("status", "—"),
                 "verification_mode": status_row.get("verification_mode") or "—",
+                "independence_label": _pdf_fields(status_row)["independence_label"]
+                if status_row else "—",
             }
         )
 
@@ -345,28 +1082,97 @@ def load_bundle() -> dict[str, Any]:
     # Dashboard KPIs: independent primary when available
     summary = independent_summary if independent_available else generation_summary
 
+    current = metrics.get("current_period") or period
+    prior = metrics.get("prior_period") if "prior_period" in metrics else "FY2024"
+    entry = registry_entry(ticker, period)
+    coverage = _coverage(cleaned, current, prior)
+    independent_prior = bool(
+        ((reference or {}).get("independence_summary") or {}).get("fields_from_ar2024_original")
+    )
+    trust = _trust(summary, coverage, prior=prior, independent_prior=independent_prior,
+                   legacy=legacy, results=primary_results)
+    dq_rows = _data_quality_rows(cleaned, entry)
+    company_listing = next((c for c in load_registry().get("companies") or []
+                            if c.get("ticker") == ticker), {})
+    verification_levels = {
+        "source": _source_verification(dq_rows, legacy),
+        "calculation": _calculation_verification(cleaned, metrics, current, prior),
+        "claims": _claim_verification(primary_results, generation_results, independent_available),
+    }
+    evidence_info = (entry or {}).get("evidence") or {}
+    if legacy:
+        data_source = "Curated SYS reference dataset (AR2025 + AR2024 originals)"
+    else:
+        data_source = "Stage B corrected observations (Phase 15) + annual-report PDFs"
+    current_block = (cleaned.get("periods") or {}).get(current) or {}
+
+    rel = lambda p: str(p.relative_to(ROOT)).replace("\\", "/")  # noqa: E731
     return {
         "available": True,
+        "request": {"company": ticker, "period": period},
         "snapshot": snapshot,
         "company": {
-            "ticker": metrics.get("entity") or "CO",
-            "name": metrics.get("name") or "Company",
+            "ticker": metrics.get("entity") or ticker,
+            "name": metrics.get("name") or cleaned.get("name") or ticker,
             "currency": metrics.get("currency") or cleaned.get("currency") or "PKR",
             "basis": metrics.get("basis") or cleaned.get("basis") or "consolidated",
             "period_kind": metrics.get("period_kind") or "annual",
-            "comparison": metrics.get("comparison") or "FY2025 vs FY2024",
+            "comparison": metrics.get("comparison") or f"{current} vs {prior}",
+            "period": current,
+            "prior_period": prior,
+            "period_end": current_block.get("period_end"),
+            "sector": cleaned.get("sector") or (entry or {}).get("sector"),
+            "data_source": data_source,
+            "tier": (entry or {}).get("tier", 2 if legacy else None),
+            "completeness": (entry or {}).get("completeness"),
+            "history": (entry or {}).get("history"),
+            "periods_in_report": (entry or {}).get("periods_in_report"),
+            "eligible_report_years": company_listing.get("eligible_report_years"),
+            "legacy_reference": legacy,
         },
+        "header": {
+            "verification_status": _status_line(summary, verification_levels["claims"],
+                                                independent_available),
+            "temporal_verification": (entry or {}).get("temporal_verification"),
+            "evidence_coverage": coverage,
+            "derived_fields": [f"{r['period']} {r['metric']}" for r in dq_rows if r["provenance"] == "derived"],
+            "missing_fields": [f"{r['period']} {r['metric']}" for r in dq_rows
+                               if r["required"] and r["provenance"] == "missing"],
+            "inconsistent_fields": [f"{r['period']} {r['metric']}" for r in dq_rows
+                                    if r["provenance"] == "inconsistent"],
+            "temporal_checks": bool(prior),
+            "independent_prior_filing": independent_prior,
+            "pdf_text_match_rate": evidence_info.get("text_match_rate"),
+            "pdf_text_checked": evidence_info.get("text_checked"),
+            "evidence_available": evidence_info.get("pdf_available"),
+        },
+        "trust": trust,
+        "verification_levels": verification_levels,
+        "figures": _figures(cleaned, metrics, [p for p in (prior, current) if p]),
+        "data_quality": dq_rows,
+        "extended_metrics": _extended_rows(metrics),
+        "metrics_unavailable": metrics.get("metrics_unavailable") or [],
+        "manifest": {
+            "generated_at": manifest.get("generated_at"),
+            "stage_b_sha256": manifest.get("stage_b_sha256"),
+            "observation_count": len(manifest.get("observation_ids") or []),
+        } if manifest else None,
         "headline": metrics.get("headline_fy2025") or {},
         "dual_basis_fy2024": _dual_basis_summary(metrics),
         "summary": summary,
         "independent_summary": independent_summary,
         "generation_summary": generation_summary,
         "independent_verification_available": independent_available,
+        "pdf_verification": (independent or {}).get("pdf_verification"),
         "report": {
             "text": report_text,
             "html": highlight_report(report_text, evidence_status),
             "generation_mode": report_meta.get("generation_mode", "template"),
-            "filename": REPORT_TXT.name,
+            "generation_mode_label": _generation_mode_label(report_meta),
+            "mode_note": report_meta.get("mode_note"),
+            "llm_used": _llm_used(report_meta),
+            "filename": paths["report_txt"].name,
+            "generated_at": report_meta.get("generated_at"),
         },
         "claims": claim_rows,
         "verification": _verify_rows(primary_results),
@@ -382,13 +1188,113 @@ def load_bundle() -> dict[str, Any]:
             "independence_summary": (reference or {}).get("independence_summary"),
         },
         "evidence": build_evidence_rows(cleaned, metrics),
-        "paths": {
-            "report": str(REPORT_TXT.relative_to(ROOT)),
-            "claims": str(CLAIMS_JSON.relative_to(ROOT)),
-            "cleaned": str(CLEAN_JSON.relative_to(ROOT)),
-            "metrics": str(METRICS_JSON.relative_to(ROOT)),
-            "verification": str(VERIFY_JSON.relative_to(ROOT)),
-            "independent_verification": str(INDEPENDENT_VERIFY_JSON.relative_to(ROOT)),
-            "reference": str(REFERENCE_JSON.relative_to(ROOT)),
-        },
+        "paths": {name: rel(path) for name, path in paths.items() if path.exists()},
     }
+
+
+def _llm_used(report_meta: dict[str, Any]) -> bool:
+    mode = str(report_meta.get("generation_mode") or "")
+    return "llm" in mode.lower() and "deterministic" not in mode.lower()
+
+
+def _generation_mode_label(report_meta: dict[str, Any]) -> str:
+    """Plain disclosure of how the report text was written (never implies an LLM when none ran)."""
+    if _llm_used(report_meta):
+        return "Generation mode: LLM writer"
+    reason = "LLM unavailable" if report_meta.get("llm_available") is False or not report_meta else \
+        "LLM not used"
+    return f"Generation mode: Deterministic template ({reason})"
+
+
+def _status_line(summary: dict[str, Any], claims_level: dict[str, Any],
+                 independent_available: bool) -> str:
+    """Header text that never calls a check independent when it is not."""
+    text = f"{summary.get('supported', 0)}/{summary.get('total_claims', 0)} claims supported"
+    if summary.get("contradicted"):
+        text += f", {summary['contradicted']} contradicted"
+    if summary.get("unverifiable"):
+        text += f", {summary['unverifiable']} unverifiable"
+    if not independent_available:
+        return text + " (generation closed loop only: circular, not independent)"
+    modes = claims_level.get("modes") or {}
+    parts = []
+    if modes.get("independent_pdf"):
+        parts.append(f"{modes['independent_pdf']['claims']} checked against the original annual-report "
+                     "PDF (independent)")
+    if modes.get("unverifiable"):
+        parts.append(f"{modes['unverifiable']['claims']} not confirmable from the PDF or reference store")
+    if modes.get("independent"):
+        parts.append(f"{modes['independent']['claims']} independently verified against a prior-year "
+                     "original filing")
+    if modes.get("limited_independence"):
+        parts.append(f"{modes['limited_independence']['claims']} checked against cited evidence "
+                     "(limited independence: same filing as the report data)")
+    return text + (" — " + "; ".join(parts) if parts else "")
+
+
+def apply_verification(bundle: dict[str, Any], claims_doc: dict[str, Any],
+                       verification: dict[str, Any], report_text: str) -> dict[str, Any]:
+    """Return a copy of ``bundle`` re-scored with a new verification document (demo errors)."""
+    out = copy.deepcopy(bundle)
+    results = verification.get("results") or []
+    status_by_claim = {row.get("claim_id"): row for row in results}
+    out["claims"] = [
+        {
+            **row,
+            "status": (status_by_claim.get(row["claim_id"]) or {}).get("status", row.get("status")),
+        }
+        for row in out.get("claims") or []
+    ]
+    for claim in claims_doc.get("claims") or []:
+        for row in out["claims"]:
+            if row["claim_id"] == claim.get("claim_id"):
+                row["claimed_display"] = fmt_claim_value(claim.get("claimed_value"), claim.get("unit") or "")
+                row["period"] = claim.get("period")
+    out["verification"] = _verify_rows(results)
+    out["independent_verification"] = []
+    out["unresolved"] = unresolved_rows(results)
+    out["summary"] = _summary_from_verification(verification)
+    out["independent_verification_available"] = False
+    out["report"]["text"] = report_text
+    out["report"]["html"] = highlight_report(report_text, status_by_evidence(results))
+    snapshot: dict[str, dict] = {}
+    for row in results:
+        key = row.get("metric_key") or row.get("metric")
+        snapshot.setdefault(key, {})[row.get("period")] = {
+            "v": row.get("verified_value"), "status": row.get("status"),
+            "id": (row.get("evidence_ids") or [None])[0], "page": row.get("pdf_page"),
+            "src": row.get("source"), "basis": row.get("value_basis"),
+        }
+    out["snapshot"] = snapshot
+    coverage = out["header"]["evidence_coverage"]
+    out["trust"] = _trust(out["summary"], coverage, prior=out["company"].get("prior_period"),
+                          independent_prior=out["header"].get("independent_prior_filing", False),
+                          legacy=out["company"].get("legacy_reference", False),
+                          results=results)
+    pdf_live = any(r.get("pdf_verification") for r in results)
+    out["verification_levels"]["claims"] = _claim_verification(results, results, pdf_live)
+    out["header"]["verification_status"] = _status_line(
+        out["summary"], out["verification_levels"]["claims"], pdf_live)
+    out["pdf_verification"] = verification.get("pdf_verification") or None
+    return out
+
+
+def read_evidence_pdf(path_arg: str) -> tuple[str | None, bytes | None]:
+    """Resolve an evidence-PDF request: (normalised relpath or None, bytes or None).
+
+    Only paths of the form ``data/raw/*.pdf`` that the registry cites are served. Bytes come
+    from data/raw on disk, or are read in memory from data.zip; the archive is never extracted.
+    """
+    ingestion = str(FFI / "data_ingestion")
+    if ingestion not in sys.path:
+        sys.path.insert(0, ingestion)
+    import pdf_evidence  # noqa: WPS433 - FFI module, path added above
+
+    requested = (path_arg or "").replace("\\", "/").lstrip("/")
+    if requested in curated_pdf_paths():
+        path = DATA.parent / requested
+        return requested, path.read_bytes() if path.is_file() else None
+    relpath = pdf_evidence.normalise_relpath(path_arg or "")
+    if relpath is None or relpath not in pdf_allowlist():
+        return relpath, None
+    return relpath, pdf_evidence.read_pdf_bytes(relpath)

@@ -1,0 +1,489 @@
+{
+  "entity": "FATIMA",
+  "source_claims": null,
+  "currency": "PKR",
+  "basis": "consolidated",
+  "period_kind": "annual",
+  "results": [
+    {
+      "claim_id": "C001",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 276.2,
+      "verified_value": 276.176566,
+      "unit": "PKR_billion",
+      "period": "FY2025",
+      "comparison_period": "FY2024",
+      "value_basis": null,
+      "source_filing": "AR2025",
+      "status": "Supported",
+      "reason": "Claimed 276.2 PKR_billion agrees with cleaned Revenue 276.177 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "FATIMA-FY2025-Revenue"
+      ],
+      "source": "AR2025",
+      "pdf_page": 272,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2025",
+        "evidence_period": "FY2025",
+        "comparison_period": "FY2024",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C002",
+      "metric": "Revenue growth",
+      "metric_key": "RevenueGrowth",
+      "claimed_value": 7.5,
+      "verified_value": 7.495061619046621,
+      "unit": "%",
+      "period": "FY2025",
+      "comparison_period": "FY2024",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 7.5 % agrees with computed RevenueGrowth 7.495061619 (rounded 7.5) within tolerance 0.005",
+      "evidence_ids": [
+        "FATIMA-FY2025-RevenueGrowth",
+        "FATIMA-FY2025-Revenue",
+        "FATIMA-FY2024-Revenue"
+      ],
+      "source": "computed:AR2025",
+      "pdf_page": 272,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2025",
+        "evidence_period": "FY2025",
+        "comparison_period": "FY2024",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C003",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 276.2,
+      "verified_value": 276.176566,
+      "unit": "PKR_billion",
+      "period": "FY2025",
+      "comparison_period": "FY2024",
+      "value_basis": null,
+      "source_filing": "AR2025",
+      "status": "Supported",
+      "reason": "Claimed 276.2 PKR_billion agrees with cleaned Revenue 276.177 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "FATIMA-FY2025-Revenue"
+      ],
+      "source": "AR2025",
+      "pdf_page": 272,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2025",
+        "evidence_period": "FY2025",
+        "comparison_period": "FY2024",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C004",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 256.9,
+      "verified_value": 256.920236,
+      "unit": "PKR_billion",
+      "period": "FY2024",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2025",
+      "status": "Supported",
+      "reason": "Claimed 256.9 PKR_billion agrees with cleaned Revenue [restated] 256.92 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "FATIMA-FY2024-Revenue"
+      ],
+      "source": "AR2025",
+      "pdf_page": 272,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C005",
+      "metric": "Net income",
+      "metric_key": "NetIncome",
+      "claimed_value": 42.1,
+      "verified_value": 42.059025,
+      "unit": "PKR_billion",
+      "period": "FY2025",
+      "comparison_period": "FY2024",
+      "value_basis": null,
+      "source_filing": "AR2025",
+      "status": "Supported",
+      "reason": "Claimed 42.1 PKR_billion agrees with cleaned NetIncome 42.059 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "FATIMA-FY2025-NetIncome"
+      ],
+      "source": "AR2025",
+      "pdf_page": 272,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2025",
+        "evidence_period": "FY2025",
+        "comparison_period": "FY2024",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C006",
+      "metric": "Net income",
+      "metric_key": "NetIncome",
+      "claimed_value": 36.4,
+      "verified_value": 36.394795,
+      "unit": "PKR_billion",
+      "period": "FY2024",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2025",
+      "status": "Supported",
+      "reason": "Claimed 36.4 PKR_billion agrees with cleaned NetIncome [restated] 36.3948 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "FATIMA-FY2024-NetIncome"
+      ],
+      "source": "AR2025",
+      "pdf_page": 272,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C007",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 34.19,
+      "verified_value": 34.18970710208628,
+      "unit": "%",
+      "period": "FY2025",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 34.19 % agrees with computed GrossProfitMargin 34.1897071 (rounded 34.19) within tolerance 0.005",
+      "evidence_ids": [
+        "FATIMA-FY2025-GrossProfitMargin",
+        "FATIMA-FY2025-GrossProfit",
+        "FATIMA-FY2025-Revenue"
+      ],
+      "source": "computed:AR2025",
+      "pdf_page": 272,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2025",
+        "evidence_period": "FY2025",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C008",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 15.23,
+      "verified_value": 15.229034674868105,
+      "unit": "%",
+      "period": "FY2025",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 15.23 % agrees with computed NetProfitMargin 15.22903467 (rounded 15.23) within tolerance 0.005",
+      "evidence_ids": [
+        "FATIMA-FY2025-NetProfitMargin",
+        "FATIMA-FY2025-NetIncome",
+        "FATIMA-FY2025-Revenue"
+      ],
+      "source": "computed:AR2025",
+      "pdf_page": 272,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2025",
+        "evidence_period": "FY2025",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C009",
+      "metric": "Debt-to-equity",
+      "metric_key": "DebtToEquity",
+      "claimed_value": 9.02,
+      "verified_value": 9.021654765413233,
+      "unit": "x",
+      "period": "FY2025",
+      "comparison_period": "FY2024",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 9.02 x agrees with computed DebtToEquity 9.021654765 (rounded 9.02) within tolerance 0.005",
+      "evidence_ids": [
+        "FATIMA-FY2025-DebtToEquity",
+        "FATIMA-FY2025-TotalLiabilities",
+        "FATIMA-FY2025-TotalEquity"
+      ],
+      "source": "computed:AR2025",
+      "pdf_page": 271,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2025",
+        "evidence_period": "FY2025",
+        "comparison_period": "FY2024",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C010",
+      "metric": "Debt-to-equity",
+      "metric_key": "DebtToEquity",
+      "claimed_value": 3.19,
+      "verified_value": 3.1885695863145824,
+      "unit": "x",
+      "period": "FY2024",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2025",
+      "status": "Supported",
+      "reason": "Claimed 3.19 x agrees with computed DebtToEquity [restated] 3.188569586 (rounded 3.19) within tolerance 0.005",
+      "evidence_ids": [
+        "FATIMA-FY2024-DebtToEquity",
+        "FATIMA-FY2024-TotalLiabilities",
+        "FATIMA-FY2024-TotalEquity"
+      ],
+      "source": "computed:AR2025",
+      "pdf_page": 271,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C011",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 34.19,
+      "verified_value": 34.18970710208628,
+      "unit": "%",
+      "period": "FY2025",
+      "comparison_period": "FY2024",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 34.19 % agrees with computed GrossProfitMargin 34.1897071 (rounded 34.19) within tolerance 0.005",
+      "evidence_ids": [
+        "FATIMA-FY2025-GrossProfitMargin",
+        "FATIMA-FY2025-GrossProfit",
+        "FATIMA-FY2025-Revenue"
+      ],
+      "source": "computed:AR2025",
+      "pdf_page": 272,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2025",
+        "evidence_period": "FY2025",
+        "comparison_period": "FY2024",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C012",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 35.74,
+      "verified_value": 35.73758938941657,
+      "unit": "%",
+      "period": "FY2024",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2025",
+      "status": "Supported",
+      "reason": "Claimed 35.74 % agrees with computed GrossProfitMargin [restated] 35.73758939 (rounded 35.74) within tolerance 0.005",
+      "evidence_ids": [
+        "FATIMA-FY2024-GrossProfitMargin",
+        "FATIMA-FY2024-GrossProfit",
+        "FATIMA-FY2024-Revenue"
+      ],
+      "source": "computed:AR2025",
+      "pdf_page": 272,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C013",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 15.23,
+      "verified_value": 15.229034674868105,
+      "unit": "%",
+      "period": "FY2025",
+      "comparison_period": "FY2024",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 15.23 % agrees with computed NetProfitMargin 15.22903467 (rounded 15.23) within tolerance 0.005",
+      "evidence_ids": [
+        "FATIMA-FY2025-NetProfitMargin",
+        "FATIMA-FY2025-NetIncome",
+        "FATIMA-FY2025-Revenue"
+      ],
+      "source": "computed:AR2025",
+      "pdf_page": 272,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2025",
+        "evidence_period": "FY2025",
+        "comparison_period": "FY2024",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C014",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 14.17,
+      "verified_value": 14.165795410525778,
+      "unit": "%",
+      "period": "FY2024",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2025",
+      "status": "Supported",
+      "reason": "Claimed 14.17 % agrees with computed NetProfitMargin [restated] 14.16579541 (rounded 14.17) within tolerance 0.005",
+      "evidence_ids": [
+        "FATIMA-FY2024-NetProfitMargin",
+        "FATIMA-FY2024-NetIncome",
+        "FATIMA-FY2024-Revenue"
+      ],
+      "source": "computed:AR2025",
+      "pdf_page": 272,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    }
+  ],
+  "summary": {
+    "total_claims": 14,
+    "supported": 14,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0
+  },
+  "note": "Initial verification compares extracted claims to cleaned source facts and independently computed metrics. No LLM was used for numerical checks.",
+  "logical_consistency": {
+    "issue_count": 0,
+    "issues": [],
+    "passed": true
+  }
+}

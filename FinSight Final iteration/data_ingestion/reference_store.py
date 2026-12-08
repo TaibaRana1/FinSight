@@ -14,21 +14,28 @@ from typing import Any
 
 from .pdf_statements import project_root, save_json
 
+import sys as _sys
+
+if str(project_root()) not in _sys.path:
+    _sys.path.insert(0, str(project_root()))
+
+from run_context import get_context  # noqa: E402
+
 
 def default_raw_path() -> Path:
-    return project_root() / "data" / "raw" / "SYS" / "SYS_annual.json"
+    return get_context().raw_path
 
 
 def default_reference_path() -> Path:
-    return project_root() / "data" / "reference" / "SYS_independent_reference.json"
+    return get_context().reference_path
 
 
 def default_cleaned_path() -> Path:
-    return project_root() / "data" / "clean" / "SYS_cleaned.json"
+    return get_context().clean_path
 
 
 def default_metrics_path() -> Path:
-    return project_root() / "data" / "metrics" / "SYS_metrics.json"
+    return get_context().metrics_path
 
 
 def _load(path: Path) -> dict[str, Any]:
@@ -46,7 +53,10 @@ def build_independent_reference(
     cleaned = _load(cleaned_path or default_cleaned_path())
     metrics = _load(metrics_path or default_metrics_path())
 
-    entity = raw.get("entity") or cleaned.get("entity") or "SYS"
+    ctx = get_context()
+    cur, prior = ctx.cur, ctx.prev
+    cur_doc, prev_doc = ctx.cur_doc, ctx.prev_doc
+    entity = raw.get("entity") or cleaned.get("entity") or ctx.ticker
     records: list[dict[str, Any]] = []
     periods_out: dict[str, Any] = {}
 
@@ -63,26 +73,31 @@ def build_independent_reference(
             # Prefer AR2024 original when available for independent reference.
             if metric in originals:
                 value = originals[metric]["ar2024_original"]
-                source = "AR2024_original"
+                source = f"{prev_doc}_original"
                 independence = "independent_original_filing"
                 note = originals[metric].get("status")
-                pdf_page = restatement.get("pl_pdf_page") or restatement.get("sofp_pdf_page")
+                # Per-metric page (Stage B loader) wins over the block-level SYS pages.
+                pdf_page = (
+                    originals[metric].get("original_pdf_page")
+                    or restatement.get("pl_pdf_page")
+                    or restatement.get("sofp_pdf_page")
+                )
             else:
                 # FY2025 (and unmatched FY2024 lines) — still usable, but not dual-source.
                 value = field.get("value")
                 source = field.get("source")
                 independence = (
                     "same_filing_as_generation"
-                    if period_key == "FY2025"
+                    if period_key == cur
                     else "no_original_override"
                 )
-                note = "No separate AR2024 original override for this metric."
+                note = f"No separate {prev_doc or 'prior-year'} original override for this metric."
                 pdf_page = field.get("pdf_page")
 
             evidence_id = f"{entity}-REF-{period_key}-{metric}"
             if independence == "independent_original_filing":
                 value_basis = "original"
-            elif period_key == "FY2024" and source == "AR2025":
+            elif period_key == prior and source == cur_doc:
                 value_basis = "restated"
             else:
                 value_basis = None
@@ -90,6 +105,8 @@ def build_independent_reference(
                 "metric": metric,
                 "value": value,
                 "unit": field.get("unit") or "PKR",
+                **({"provenance": field["provenance"]} if field.get("provenance") else {}),
+                **({"derived": True} if field.get("derived") else {}),
                 "evidence_id": evidence_id,
                 "source": source,
                 "pdf_page": pdf_page,
@@ -175,9 +192,10 @@ def build_independent_reference(
         te = _val(period, "TotalEquity")
         ca = _val(period, "CurrentAssets")
         cl = _val(period, "CurrentLiabilities")
-        # Primary basis: FY2024 reference fields are AR2024 originals; FY2025 is AR2025.
-        primary_basis = "original" if period == "FY2024" else None
-        primary_doc = "AR2024" if period == "FY2024" else "AR2025"
+        # Primary basis: prior-period reference fields are prior-filing originals;
+        # the current period comes from the current filing.
+        primary_basis = "original" if period == prior else None
+        primary_doc = prev_doc if period == prior else cur_doc
         block: dict[str, Any] = {}
         if rev and gp is not None:
             raw_m = (gp / rev) * 100.0
@@ -234,7 +252,7 @@ def build_independent_reference(
         metrics_by_period[period] = block
 
     # Dual-basis FY2024 ratios: original from reference values, restated from generation_value.
-    fy24_fields = ((periods_out.get("FY2024") or {}).get("fields") or {})
+    fy24_fields = ((periods_out.get(prior) or {}).get("fields") or {}) if prior else {}
     dual_specs = {
         "GrossProfitMargin": ("GrossProfit", "Revenue", "percent", "GrossProfit / Revenue * 100",
                               lambda a, b: (a / b) * 100.0),
@@ -252,15 +270,17 @@ def build_independent_reference(
             f1.get("generation_value") if f1.get("generation_value") is not None else f1.get("value"),
             f2.get("generation_value") if f2.get("generation_value") is not None else f2.get("value"),
         )
+        if not prior:
+            continue
         for basis_name, pair, doc in (
-            ("original", orig_pair, "AR2024"),
-            ("restated", rest_pair, "AR2025"),
+            ("original", orig_pair, prev_doc),
+            ("restated", rest_pair, cur_doc),
         ):
             a, b = pair
             if a is None or b is None or float(b) == 0:
                 dual_fy2024[basis_name][metric_name] = {
                     "metric": metric_name,
-                    "period": "FY2024",
+                    "period": prior,
                     "value": None,
                     "rounded": None,
                     "unit": unit,
@@ -275,18 +295,18 @@ def build_independent_reference(
             raw_m = float(fn(float(a), float(b)))
             dual_fy2024[basis_name][metric_name] = _ratio_payload(
                 name=metric_name,
-                period="FY2024",
+                period=prior,
                 value=raw_m,
                 unit=unit,
                 formula=formula,
                 value_basis=basis_name,
                 input_values={m1: float(a), m2: float(b)},
-                inputs=_inputs_for("FY2024", [m1, m2]),
+                inputs=_inputs_for(prior, [m1, m2]),
                 source_document=doc,
             )
 
     for metric_name in dual_specs:
-        primary = (metrics_by_period.get("FY2024") or {}).get(metric_name)
+        primary = (metrics_by_period.get(prior) or {}).get(metric_name) if prior else None
         by_basis = {
             "original": dual_fy2024["original"].get(metric_name),
             "restated": dual_fy2024["restated"].get(metric_name),
@@ -301,20 +321,77 @@ def build_independent_reference(
                 primary["value_basis"] = "original"
                 primary["input_values"] = orig.get("input_values")
 
-    rev_2025 = _val("FY2025", "Revenue")
-    rev_2024 = _val("FY2024", "Revenue")
-    if rev_2025 is not None and rev_2024:
-        raw_m = ((rev_2025 - rev_2024) / rev_2024) * 100.0
-        metrics_by_period.setdefault("FY2025", {})["RevenueGrowth"] = {
+    def _differs(field: dict[str, Any]) -> bool:
+        gen_v, ref_v = field.get("generation_value"), field.get("value")
+        return gen_v is not None and ref_v is not None and abs(float(gen_v) - float(ref_v)) > 0.5
+
+    # Net profit margin: dual-basis variants only when NetIncome or Revenue differ between
+    # the prior-year original filing and the current filing's comparative column.
+    # (Data-driven, so the SYS reference, where both lines match, is unchanged.)
+    if prior and (_differs(fy24_fields.get("NetIncome") or {}) or _differs(fy24_fields.get("Revenue") or {})):
+        ni_f, rev_f = fy24_fields.get("NetIncome") or {}, fy24_fields.get("Revenue") or {}
+        npm_by_basis: dict[str, Any] = {}
+        for basis_name, ni_v, rev_v, doc in (
+            ("original", ni_f.get("value"), rev_f.get("value"), prev_doc),
+            ("restated",
+             ni_f.get("generation_value") if ni_f.get("generation_value") is not None else ni_f.get("value"),
+             rev_f.get("generation_value") if rev_f.get("generation_value") is not None else rev_f.get("value"),
+             cur_doc),
+        ):
+            if ni_v is None or not rev_v:
+                continue
+            npm_by_basis[basis_name] = _ratio_payload(
+                name="NetProfitMargin",
+                period=prior,
+                value=(float(ni_v) / float(rev_v)) * 100.0,
+                unit="percent",
+                formula="NetIncome / Revenue * 100",
+                value_basis=basis_name,
+                input_values={"NetIncome": float(ni_v), "Revenue": float(rev_v)},
+                inputs=_inputs_for(prior, ["NetIncome", "Revenue"]),
+                source_document=doc,
+            )
+            dual_fy2024[basis_name]["NetProfitMargin"] = npm_by_basis[basis_name]
+        primary = (metrics_by_period.get(prior) or {}).get("NetProfitMargin")
+        if primary is not None and npm_by_basis:
+            primary["by_basis"] = npm_by_basis
+            if "original" in npm_by_basis:
+                primary["value"] = npm_by_basis["original"]["value"]
+                primary["rounded"] = npm_by_basis["original"]["rounded"]
+                primary["value_basis"] = "original"
+
+    rev_cur = _val(cur, "Revenue")
+    rev_prior = _val(prior, "Revenue") if prior else None
+    if rev_cur is not None and rev_prior:
+        raw_m = ((rev_cur - rev_prior) / rev_prior) * 100.0
+        metrics_by_period.setdefault(cur, {})["RevenueGrowth"] = {
             "metric": "RevenueGrowth",
-            "period": "FY2025",
+            "period": cur,
             "value": raw_m,
             "rounded": round(raw_m, 2),
             "unit": "percent",
-            "formula": "(FY2025 Revenue - FY2024 Revenue) / FY2024 Revenue * 100",
+            "formula": f"({cur} Revenue - {prior} Revenue) / {prior} Revenue * 100",
             "source": "computed_from_reference",
             "available": True,
         }
+        prior_rev_field = fy24_fields.get("Revenue") or {}
+        if _differs(prior_rev_field):
+            # Growth depends on which prior-year revenue is used: expose both bases so the
+            # verifier can refuse to guess (data-driven; absent for SYS).
+            restated_prior = float(prior_rev_field["generation_value"])
+            growth_restated = ((rev_cur - restated_prior) / restated_prior) * 100.0
+            growth = metrics_by_period[cur]["RevenueGrowth"]
+            growth["value_basis"] = "original"
+            growth["by_basis"] = {
+                "original": {**growth, "value_basis": "original", "source_document": prev_doc},
+                "restated": {
+                    **growth,
+                    "value": growth_restated,
+                    "rounded": round(growth_restated, 2),
+                    "value_basis": "restated",
+                    "source_document": cur_doc,
+                },
+            }
 
     # Cross-source diffs vs generation cleaned store
     cross_source: list[dict[str, Any]] = []
@@ -360,10 +437,13 @@ def build_independent_reference(
             "total_reference_fields": len(records),
             "limited_independence": independent_metric_count == 0,
             "note": (
-                "FY2024 metrics with AR2024 originals are independently sourced relative "
-                "to the AR2025-restated generation store. FY2025 still comes from AR2025; "
-                "verification against FY2025 is therefore limited-independence and must be "
+                f"{prior} metrics with {prev_doc} originals are independently sourced relative "
+                f"to the {cur_doc}-restated generation store. {cur} still comes from {cur_doc}; "
+                f"verification against {cur} is therefore limited-independence and must be "
                 "labeled as such."
+            ) if prior and independent_metric_count else (
+                f"No independent original filing is available for this run: every reference "
+                f"field comes from {cur_doc}, so verification is limited-independence only."
             ),
         },
         "periods": periods_out,

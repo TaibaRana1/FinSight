@@ -4,6 +4,7 @@ from __future__ import annotations
 from typing import Any
 
 from rules import STATUS_CONTRADICTED, STATUS_SUPPORTED, values_agree
+from run_context import get_context
 
 
 def _by_key(results: list[dict[str, Any]]) -> dict[tuple[str | None, str | None], dict[str, Any]]:
@@ -22,10 +23,12 @@ def check_logical_consistency(
     issues: list[dict[str, Any]] = []
     index = _by_key(results)
 
-    # If revenue growth is Supported as positive, FY2025 revenue should be >= FY2024
-    g = index.get(("FY2025", "RevenueGrowth"))
-    r25 = index.get(("FY2025", "Revenue"))
-    r24 = index.get(("FY2024", "Revenue"))
+    # If revenue growth is Supported as positive, current revenue should be >= prior revenue
+    ctx = get_context()
+    cur, prior = ctx.cur, ctx.prev
+    g = index.get((cur, "RevenueGrowth"))
+    r25 = index.get((cur, "Revenue"))
+    r24 = index.get((prior, "Revenue")) if prior else None
     if g and r25 and r24 and g.get("status") == STATUS_SUPPORTED:
         try:
             growth = float(g.get("claimed_value"))
@@ -37,8 +40,8 @@ def check_logical_consistency(
                         "code": "growth_vs_levels",
                         "severity": "high",
                         "message": (
-                            "Supported positive revenue growth conflicts with FY2025 revenue "
-                            "claimed below FY2024 revenue."
+                            f"Supported positive revenue growth conflicts with {cur} revenue "
+                            f"claimed below {prior} revenue."
                         ),
                         "claim_ids": [g.get("claim_id"), r25.get("claim_id"), r24.get("claim_id")],
                     }
@@ -49,8 +52,8 @@ def check_logical_consistency(
                         "code": "growth_vs_levels",
                         "severity": "high",
                         "message": (
-                            "Supported negative revenue growth conflicts with FY2025 revenue "
-                            "claimed above FY2024 revenue."
+                            f"Supported negative revenue growth conflicts with {cur} revenue "
+                            f"claimed above {prior} revenue."
                         ),
                         "claim_ids": [g.get("claim_id"), r25.get("claim_id"), r24.get("claim_id")],
                     }
@@ -60,14 +63,20 @@ def check_logical_consistency(
 
     # Margin and absolute profit direction soft check using cleaned facts if available
     if cleaned:
-        for period in ("FY2025", "FY2024"):
+        for period in tuple(reversed(ctx.periods)):
             fields = ((cleaned.get("periods") or {}).get(period) or {}).get("fields") or {}
             rev = (fields.get("Revenue") or {}).get("value")
             cogs = (fields.get("CostOfRevenue") or {}).get("value")
             gp = (fields.get("GrossProfit") or {}).get("value")
             if None not in (rev, cogs, gp):
                 expected = float(rev) - float(cogs)
-                if abs(expected - float(gp)) > 1.0:
+                # 1 PKR, or one unit of the printed scale (figures reported in thousands).
+                tolerance = max(
+                    1.0,
+                    *(float((fields.get(m) or {}).get("unit_scale_factor") or 1)
+                      for m in ("Revenue", "CostOfRevenue", "GrossProfit")),
+                )
+                if abs(expected - float(gp)) > tolerance:
                     issues.append(
                         {
                             "code": "gross_profit_identity",

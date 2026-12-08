@@ -1,0 +1,192 @@
+{
+  "ticker": "GATM",
+  "period": "FY2023",
+  "prior_period": null,
+  "report_type": "company_report",
+  "basis": "consolidated",
+  "tier": 3,
+  "generated_at": "2026-12-08T06:19:50.535911+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "GATM_FY2023_CONSOL_FP_current_assets_CUR_2023",
+    "GATM_FY2023_CONSOL_FP_current_liabilities_CUR_2023",
+    "GATM_FY2023_CONSOL_FP_equity_CUR_2023",
+    "GATM_FY2023_CONSOL_FP_total_assets_CUR_2023",
+    "GATM_FY2023_CONSOL_PL_cost_of_sales_CUR_2023",
+    "GATM_FY2023_CONSOL_PL_gross_profit_CUR_2023",
+    "GATM_FY2023_CONSOL_PL_operating_profit_CUR_2023",
+    "GATM_FY2023_CONSOL_PL_profit_after_tax_CUR_2023",
+    "GATM_FY2023_CONSOL_PL_revenue_CUR_2023"
+  ],
+  "excluded_rows": [
+    {
+      "observation_id": "GATM_FY2023_CONSOL_FP_current_assets_CMP_unknown",
+      "metric": "CurrentAssets",
+      "reason": "comparative_period_label=unknown"
+    },
+    {
+      "observation_id": "GATM_FY2023_CONSOL_FP_total_assets_CMP_unknown",
+      "metric": "TotalAssets",
+      "reason": "comparative_period_label=unknown"
+    },
+    {
+      "observation_id": "GATM_FY2023_CONSOL_FP_current_liabilities_CMP_unknown",
+      "metric": "CurrentLiabilities",
+      "reason": "comparative_period_label=unknown"
+    },
+    {
+      "observation_id": "GATM_FY2023_CONSOL_PL_revenue_CMP_unknown",
+      "metric": "Revenue",
+      "reason": "comparative_period_label=unknown"
+    },
+    {
+      "observation_id": "GATM_FY2023_CONSOL_PL_cost_of_sales_CMP_unknown",
+      "metric": "CostOfRevenue",
+      "reason": "comparative_period_label=unknown"
+    },
+    {
+      "observation_id": "GATM_FY2023_CONSOL_PL_gross_profit_CMP_unknown",
+      "metric": "GrossProfit",
+      "reason": "comparative_period_label=unknown"
+    },
+    {
+      "observation_id": "GATM_FY2023_CONSOL_PL_operating_profit_CMP_unknown",
+      "metric": "OperatingProfit",
+      "reason": "comparative_period_label=unknown"
+    },
+    {
+      "observation_id": "GATM_FY2023_CONSOL_PL_profit_after_tax_CMP_unknown",
+      "metric": "NetIncome",
+      "reason": "comparative_period_label=unknown"
+    }
+  ],
+  "loader_notes": [
+    "FY2023 TotalLiabilities derived as TotalAssets - TotalEquity"
+  ],
+  "registry_entry": {
+    "ticker": "GATM",
+    "name": "Gul Ahmed Textile Mills Limited",
+    "sector": "textile",
+    "period": "FY2023",
+    "prior_period": null,
+    "basis": "consolidated",
+    "fiscal_year_end": "2023-06-30",
+    "tier": 3,
+    "eligible": true,
+    "completeness": "complete_with_derived",
+    "periods_in_report": [
+      "FY2023"
+    ],
+    "history": "single_period",
+    "temporal_verification": {
+      "available": false,
+      "comparative_source": null,
+      "independent_prior_filing": false
+    },
+    "temporal_checks": false,
+    "independent_prior_filing": false,
+    "source_flags": [],
+    "reasons": [
+      "no usable prior-period comparative: single-year report, no temporal checks"
+    ],
+    "field_status": {
+      "FY2023": {
+        "reported": 7,
+        "derived": 1,
+        "missing": 0,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [
+      "FY2023 TotalLiabilities"
+    ],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 8,
+        "moderate": 1
+      },
+      "pdfs": {
+        "data/raw/psx/textile/GATM/annual/FY2023.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 9,
+      "text_matched": 9,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": [
+      "FY2023 TotalLiabilities derived as TotalAssets - TotalEquity"
+    ]
+  },
+  "verification_summary": {
+    "total_claims": 7,
+    "supported": 7,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 4,
+    "independent_pdf_contradicted": 0,
+    "limited_independence_supported": 3,
+    "unverifiable_claims": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/GATM/FY2023/GATM_FY2023_annual.json",
+      "sha256": "a9bf83744788a27c30b5ef25ea293001acfd17901c7e6cf2ade7dfb9f3366de0"
+    },
+    "clean_path": {
+      "path": "data/companies/GATM/FY2023/GATM_FY2023_cleaned.json",
+      "sha256": "69f5696a761ac3a4b6f903f103dc474527a152af0e62f21fe7b7b9f9d987c62e"
+    },
+    "validation_path": {
+      "path": "data/companies/GATM/FY2023/GATM_FY2023_validation.json",
+      "sha256": "b8cd4930575d9252336fd02d45b225de578d24aa84d78c30effdc37367e43aa9"
+    },
+    "metrics_path": {
+      "path": "data/companies/GATM/FY2023/GATM_FY2023_metrics.json",
+      "sha256": "335b1fe16a68d7f3e2bdf11d9a4cb0a9d071e9f191dc4e1a5c91cd08ad113b5c"
+    },
+    "reference_path": {
+      "path": "data/companies/GATM/FY2023/GATM_FY2023_independent_reference.json",
+      "sha256": "7ecb7a3b71b55a600cdc6faff15df3c098a2f556b75eada141bd2a57882e5eec"
+    },
+    "report_txt_path": {
+      "path": "data/companies/GATM/FY2023/GATM_FY2023_report.txt",
+      "sha256": "88cc1b4810bdff9c242c88c9a1ae31a9f23b3b62d5693ca4c659d0245899c55d"
+    },
+    "report_json_path": {
+      "path": "data/companies/GATM/FY2023/GATM_FY2023_report.json",
+      "sha256": "5c657d93579bc360b3cda29988727bb2978c148b2a222e4a1c69564c4dee1fb4"
+    },
+    "claims_path": {
+      "path": "data/companies/GATM/FY2023/GATM_FY2023_claims.json",
+      "sha256": "fc337c2f0dc78d26a5ef6a2f70de39c5238065be2da94e9a3f76c495d54f4714"
+    },
+    "verification_path": {
+      "path": "data/companies/GATM/FY2023/GATM_FY2023_verification.json",
+      "sha256": "c036301d0e7f738e4f48a7eceffe4e1f475df007c7de8b60c1dcd0012a362689"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/GATM/FY2023/GATM_FY2023_independent_verification.json",
+      "sha256": "adbd97ce15d2a1490306bac8ab70f734ff4585a83ad44f301fc5b4efb921bd57"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/GATM/FY2023/GATM_FY2023_pdf_verification.json",
+      "sha256": "47d5bfef9d4ee79cec80e6082c7c75df3bbb35c7c4981906fae62f69fe1c005f"
+    },
+    "refinement_path": {
+      "path": "data/companies/GATM/FY2023/GATM_FY2023_refinement.json",
+      "sha256": "9d15a4fda09603880bda02c3e79f9ae7947f52755a872a37f0eaecedffec2c70"
+    },
+    "summary_path": {
+      "path": "data/companies/GATM/FY2023/GATM_FY2023_mid2_pipeline_summary.json",
+      "sha256": "524483b54b0df71355ecfe4034bc1ebce9b7f9c9088d28f8857a711155a2fe3e"
+    }
+  }
+}

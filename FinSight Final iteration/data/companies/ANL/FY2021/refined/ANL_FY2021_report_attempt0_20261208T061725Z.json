@@ -1,0 +1,420 @@
+{
+  "label": "FINSIGHT FINANCIAL ANALYSIS REPORT",
+  "disclaimer": "FinSight evidence-grounded analysis report. Not an official filing; not personalized investment advice.",
+  "generation_mode": "multi_agent_deterministic",
+  "mode_note": "Fallback deterministic Writer Agent used (no ANTHROPIC_API_KEY / anthropic package). This is NOT an LLM-generated report.",
+  "generated_at": "2026-12-08T06:17:25.233568+00:00",
+  "company": {
+    "entity": "ANL",
+    "name": "Azgard Nine Limited",
+    "exchange": "PSX",
+    "basis": "separate"
+  },
+  "periods": [
+    "FY2020",
+    "FY2021"
+  ],
+  "comparison": "FY2021 vs FY2020",
+  "currency": "PKR",
+  "period_kind": "annual",
+  "inputs": {
+    "cleaned": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\ANL\\FY2021\\ANL_FY2021_cleaned.json",
+    "metrics": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\ANL\\FY2021\\ANL_FY2021_metrics.json",
+    "reference": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\ANL\\FY2021\\ANL_FY2021_independent_reference.json"
+  },
+  "agents": {
+    "retriever_evidence_ids": 24,
+    "reasoning_insight_count": 4,
+    "consistency": {
+      "issue_count": 0,
+      "unsupported_count": 1,
+      "high_severity": 0
+    },
+    "writer_mode": "multi_agent_deterministic"
+  },
+  "agent_traces": {
+    "reasoning": {
+      "agent": "reasoning",
+      "insights": [
+        {
+          "category": "performance",
+          "text": "Revenue increased by 30.52% in FY2021 versus FY2020 (Python-computed growth; formula=(FY2021 Revenue - FY2020 Revenue) / abs(FY2020 Revenue) * 100).",
+          "evidence_ids": [
+            "ANL-FY2021-RevenueGrowth",
+            "ANL-FY2021-Revenue",
+            "ANL-FY2020-Revenue"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "profitability",
+          "text": "Gross profit margin moved from 14.56% in FY2020 to 14.45% in FY2021 (change -0.11 percentage points).",
+          "evidence_ids": [
+            "ANL-FY2021-GrossProfitMargin",
+            "ANL-FY2020-GrossProfitMargin"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "profitability",
+          "text": "Net profit margin moved from -2.3% in FY2020 to 34.25% in FY2021 (change +36.55 percentage points).",
+          "evidence_ids": [
+            "ANL-FY2021-NetProfitMargin",
+            "ANL-FY2020-NetProfitMargin"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "liquidity",
+          "text": "Current ratio was 5.16x in FY2021 versus 1.07x in FY2020.",
+          "evidence_ids": [
+            "ANL-FY2021-CurrentRatio",
+            "ANL-FY2020-CurrentRatio"
+          ],
+          "claim_type": "interpretation"
+        }
+      ],
+      "anomalies": [],
+      "risk_factors": [
+        {
+          "level": "moderate_disclosure",
+          "text": "No formula-level anomalies detected in the available annual evidence. This does not eliminate operational, currency, concentration, or market risks that are outside the current evidence store.",
+          "evidence_ids": []
+        }
+      ],
+      "investment_stance": {
+        "allowed": true,
+        "stance": "neutral_to_constructive_on_historicals_only",
+        "rationale": "Historical annuals show positive revenue growth and current ratio above 1.0x, but this is not a buy/sell recommendation. Outlook is descriptive of verified historicals only.",
+        "evidence_ids": [
+          "ANL-FY2021-RevenueGrowth",
+          "ANL-FY2021-CurrentRatio"
+        ]
+      },
+      "key_figures": {
+        "revenue_fy2025": {
+          "kind": "source_fact",
+          "entity": "ANL",
+          "metric": "Revenue",
+          "period": "FY2021",
+          "value": 22070230674.0,
+          "unit": "PKR",
+          "evidence_id": "ANL-FY2021-Revenue",
+          "source": "AR2021",
+          "pdf_page": 50,
+          "provenance": "reported",
+          "unit_scale_factor": 1.0
+        },
+        "revenue_fy2024": {
+          "kind": "source_fact",
+          "entity": "ANL",
+          "metric": "Revenue",
+          "period": "FY2020",
+          "value": 16909299380.0,
+          "unit": "PKR",
+          "evidence_id": "ANL-FY2020-Revenue",
+          "source": "AR2021",
+          "pdf_page": 50,
+          "provenance": "reported",
+          "unit_scale_factor": 1.0
+        },
+        "net_income_fy2025": {
+          "kind": "source_fact",
+          "entity": "ANL",
+          "metric": "NetIncome",
+          "period": "FY2021",
+          "value": 7559400077.0,
+          "unit": "PKR",
+          "evidence_id": "ANL-FY2021-NetIncome",
+          "source": "AR2021",
+          "pdf_page": 50,
+          "provenance": "reported",
+          "unit_scale_factor": 1.0
+        },
+        "net_income_fy2024": {
+          "kind": "source_fact",
+          "entity": "ANL",
+          "metric": "NetIncome",
+          "period": "FY2020",
+          "value": -389449153.0,
+          "unit": "PKR",
+          "evidence_id": "ANL-FY2020-NetIncome",
+          "source": "AR2021",
+          "pdf_page": 50,
+          "provenance": "reported",
+          "unit_scale_factor": 1.0
+        },
+        "revenue_growth_fy2025": {
+          "kind": "computed_metric",
+          "metric": "RevenueGrowth",
+          "period": "FY2021",
+          "value": 30.521260390624178,
+          "rounded": 30.52,
+          "unit": "percent",
+          "formula": "(FY2021 Revenue - FY2020 Revenue) / abs(FY2020 Revenue) * 100",
+          "inputs": [
+            "ANL-FY2021-Revenue",
+            "ANL-FY2020-Revenue"
+          ],
+          "evidence_id": "ANL-FY2021-RevenueGrowth",
+          "source": "computed"
+        },
+        "gross_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "GrossProfitMargin",
+          "period": "FY2021",
+          "value": 14.447501061945628,
+          "rounded": 14.45,
+          "unit": "percent",
+          "formula": "GrossProfit / Revenue * 100",
+          "inputs": [
+            "ANL-FY2021-GrossProfit",
+            "ANL-FY2021-Revenue"
+          ],
+          "evidence_id": "ANL-FY2021-GrossProfitMargin",
+          "source": "computed"
+        },
+        "net_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "NetProfitMargin",
+          "period": "FY2021",
+          "value": 34.251568045029124,
+          "rounded": 34.25,
+          "unit": "percent",
+          "formula": "NetIncome / Revenue * 100",
+          "inputs": [
+            "ANL-FY2021-NetIncome",
+            "ANL-FY2021-Revenue"
+          ],
+          "evidence_id": "ANL-FY2021-NetProfitMargin",
+          "source": "computed"
+        },
+        "debt_to_equity_fy2025": null,
+        "current_ratio_fy2025": {
+          "kind": "computed_metric",
+          "metric": "CurrentRatio",
+          "period": "FY2021",
+          "value": 5.158506068378111,
+          "rounded": 5.16,
+          "unit": "ratio",
+          "formula": "CurrentAssets / CurrentLiabilities",
+          "inputs": [
+            "ANL-FY2021-CurrentAssets",
+            "ANL-FY2021-CurrentLiabilities"
+          ],
+          "evidence_id": "ANL-FY2021-CurrentRatio",
+          "source": "computed"
+        }
+      }
+    },
+    "consistency": {
+      "agent": "consistency",
+      "passed": false,
+      "issues": [],
+      "unsupported_conclusions": [
+        {
+          "code": "missing_required_evidence",
+          "period": "FY2021",
+          "metric": "DebtToEquity",
+          "message": "Missing metric evidence for FY2021 DebtToEquity."
+        }
+      ],
+      "cross_source_differences": [],
+      "independence_limited": true,
+      "summary": {
+        "issue_count": 0,
+        "unsupported_count": 1,
+        "high_severity": 0
+      }
+    }
+  },
+  "report_text": "FINSIGHT FINANCIAL ANALYSIS REPORT\nGeneration mode: multi_agent_deterministic\nThis report is produced by FinSight's evidence-grounded pipeline. It is not an official company filing and is not personalized investment advice.\nCompany: Azgard Nine Limited (ANL)\nBasis: separate\nCurrency: PKR\nPeriods covered: FY2021 compared with FY2020\n\n1. Executive Summary\nIn FY2021, Azgard Nine Limited reported separate revenue of PKR 22.1 billion [ANL-FY2021-Revenue] with revenue growth of 30.52% versus FY2020 [ANL-FY2021-RevenueGrowth]. Net profit margin was 34.25% [ANL-FY2021-NetProfitMargin] and the current ratio was 5.16x [ANL-FY2021-CurrentRatio].\n\n2. Company and Reporting Period Overview\nAzgard Nine Limited (ANL) is analysed on a separate annual basis in PKR. This report uses FinSight cleaned statement facts and Python-computed ratios only. Quarterly figures are not mixed into the annual comparison.\n\n3. Financial Performance Analysis\nRevenue was PKR 22.1 billion in FY2021 [ANL-FY2021-Revenue] compared with PKR 16.9 billion in FY2020 [ANL-FY2020-Revenue]. Profit for the year was PKR 7.6 billion in FY2021 [ANL-FY2021-NetIncome] compared with PKR -0.4 billion in FY2020 [ANL-FY2020-NetIncome]. Gross profit margin was 14.45% [ANL-FY2021-GrossProfitMargin] and net profit margin was 34.25% [ANL-FY2021-NetProfitMargin] in FY2021.\n\n4. Revenue and Profitability Analysis\nRevenue increased by 30.52% in FY2021 versus FY2020 (Python-computed growth; formula=(FY2021 Revenue - FY2020 Revenue) / abs(FY2020 Revenue) * 100). [ANL-FY2021-RevenueGrowth ANL-FY2021-Revenue ANL-FY2020-Revenue] Gross profit margin moved from 14.56% in FY2020 to 14.45% in FY2021 (change -0.11 percentage points). [ANL-FY2021-GrossProfitMargin ANL-FY2020-GrossProfitMargin] Net profit margin moved from -2.3% in FY2020 to 34.25% in FY2021 (change +36.55 percentage points). [ANL-FY2021-NetProfitMargin ANL-FY2020-NetProfitMargin]\n\n5. Financial Ratio Analysis\nCurrent ratio was 5.16x in FY2021 [ANL-FY2021-CurrentRatio], compared with 1.07x in FY2020 [ANL-FY2020-CurrentRatio].\n\n6. Year-over-Year Comparisons\nGross profit margin was 14.45% in FY2021 [ANL-FY2021-GrossProfitMargin], compared with 14.56% in FY2020 [ANL-FY2020-GrossProfitMargin]. Net profit margin was 34.25% in FY2021 [ANL-FY2021-NetProfitMargin], compared with -2.30% in FY2020 [ANL-FY2020-NetProfitMargin]. Revenue increased by 30.52% in FY2021 versus FY2020 (Python-computed growth; formula=(FY2021 Revenue - FY2020 Revenue) / abs(FY2020 Revenue) * 100). Gross profit margin moved from 14.56% in FY2020 to 14.45% in FY2021 (change -0.11 percentage points). Net profit margin moved from -2.3% in FY2020 to 34.25% in FY2021 (change +36.55 percentage points). Current ratio was 5.16x in FY2021 versus 1.07x in FY2020.\n\n7. Liquidity and Solvency Analysis\nCurrent ratio was 5.16x in FY2021 versus 1.07x in FY2020.\n\n8. Risk Assessment\n[moderate_disclosure] No formula-level anomalies detected in the available annual evidence. This does not eliminate operational, currency, concentration, or market risks that are outside the current evidence store.\n\n9. Market and Industry Insights\nNo supporting news, market, or industry evidence is available in the current packet. This section is omitted from decision support.\n\n10. Investment Outlook and Recommendations\nStance: neutral_to_constructive_on_historicals_only. Historical annuals show positive revenue growth and current ratio above 1.0x, but this is not a buy/sell recommendation. Outlook is descriptive of verified historicals only. Evidence: ANL-FY2021-RevenueGrowth, ANL-FY2021-CurrentRatio.\n\n11. Limitations and Uncertainty\nAll numerical claims are restricted to FinSight cleaned facts and Python-computed metrics. LLM components (when enabled) may only narrate provided evidence. Independent reference coverage is partial (FY2021 still tied to the same annual filing family). Figures not available from the source data and excluded from analysis (not treated as zero): FY2021 TotalLiabilities (missing); FY2020 TotalLiabilities (missing). Ratios not computed: FY2021 DebtToEquity. Unsupported/missing: Missing metric evidence for FY2021 DebtToEquity.\n\n12. References and Evidence Citations\nANL-FY2020-CostOfRevenue, ANL-FY2020-CurrentAssets, ANL-FY2020-CurrentLiabilities, ANL-FY2020-CurrentRatio, ANL-FY2020-DebtToEquity, ANL-FY2020-GrossProfit, ANL-FY2020-GrossProfitMargin, ANL-FY2020-NetIncome, ANL-FY2020-NetProfitMargin, ANL-FY2020-OperatingProfit, ANL-FY2020-Revenue, ANL-FY2020-TotalEquity, ANL-FY2021-CostOfRevenue, ANL-FY2021-CurrentAssets, ANL-FY2021-CurrentLiabilities, ANL-FY2021-CurrentRatio, ANL-FY2021-GrossProfit, ANL-FY2021-GrossProfitMargin, ANL-FY2021-NetIncome, ANL-FY2021-NetProfitMargin, ANL-FY2021-OperatingProfit, ANL-FY2021-Revenue, ANL-FY2021-RevenueGrowth, ANL-FY2021-TotalEquity\n",
+  "claims": [
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2021",
+      "value": 22070230674.0,
+      "display": "PKR 22.1 billion",
+      "unit": "PKR",
+      "evidence_id": "ANL-FY2021-Revenue",
+      "source": "AR2021",
+      "pdf_page": 50
+    },
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2020",
+      "value": 16909299380.0,
+      "display": "PKR 16.9 billion",
+      "unit": "PKR",
+      "evidence_id": "ANL-FY2020-Revenue",
+      "source": "AR2021",
+      "pdf_page": 50
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2021",
+      "value": 7559400077.0,
+      "display": "PKR 7.6 billion",
+      "unit": "PKR",
+      "evidence_id": "ANL-FY2021-NetIncome",
+      "source": "AR2021",
+      "pdf_page": 50
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2020",
+      "value": -389449153.0,
+      "display": "PKR -0.4 billion",
+      "unit": "PKR",
+      "evidence_id": "ANL-FY2020-NetIncome",
+      "source": "AR2021",
+      "pdf_page": 50
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "RevenueGrowth",
+      "period": "FY2021",
+      "value": 30.52,
+      "raw_value": 30.521260390624178,
+      "display": "30.52%",
+      "unit": "percent",
+      "evidence_id": "ANL-FY2021-RevenueGrowth",
+      "input_evidence_ids": [
+        "ANL-FY2021-Revenue",
+        "ANL-FY2020-Revenue"
+      ],
+      "formula": "(FY2021 Revenue - FY2020 Revenue) / abs(FY2020 Revenue) * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2021",
+      "value": 14.45,
+      "raw_value": 14.447501061945628,
+      "display": "14.45%",
+      "unit": "percent",
+      "evidence_id": "ANL-FY2021-GrossProfitMargin",
+      "input_evidence_ids": [
+        "ANL-FY2021-GrossProfit",
+        "ANL-FY2021-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2020",
+      "value": 14.56,
+      "raw_value": 14.561918886552943,
+      "display": "14.56%",
+      "unit": "percent",
+      "evidence_id": "ANL-FY2020-GrossProfitMargin",
+      "input_evidence_ids": [
+        "ANL-FY2020-GrossProfit",
+        "ANL-FY2020-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2021",
+      "value": 34.25,
+      "raw_value": 34.251568045029124,
+      "display": "34.25%",
+      "unit": "percent",
+      "evidence_id": "ANL-FY2021-NetProfitMargin",
+      "input_evidence_ids": [
+        "ANL-FY2021-NetIncome",
+        "ANL-FY2021-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2020",
+      "value": -2.3,
+      "raw_value": -2.3031655200370578,
+      "display": "-2.30%",
+      "unit": "percent",
+      "evidence_id": "ANL-FY2020-NetProfitMargin",
+      "input_evidence_ids": [
+        "ANL-FY2020-NetIncome",
+        "ANL-FY2020-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2021",
+      "value": 5.16,
+      "raw_value": 5.158506068378111,
+      "display": "5.16x",
+      "unit": "ratio",
+      "evidence_id": "ANL-FY2021-CurrentRatio",
+      "input_evidence_ids": [
+        "ANL-FY2021-CurrentAssets",
+        "ANL-FY2021-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2020",
+      "value": 1.07,
+      "raw_value": 1.0703410110457723,
+      "display": "1.07x",
+      "unit": "ratio",
+      "evidence_id": "ANL-FY2020-CurrentRatio",
+      "input_evidence_ids": [
+        "ANL-FY2020-CurrentAssets",
+        "ANL-FY2020-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    }
+  ],
+  "evidence_ids": [
+    "ANL-FY2021-Revenue",
+    "ANL-FY2020-Revenue",
+    "ANL-FY2021-NetIncome",
+    "ANL-FY2020-NetIncome",
+    "ANL-FY2021-RevenueGrowth",
+    "ANL-FY2021-GrossProfitMargin",
+    "ANL-FY2021-GrossProfit",
+    "ANL-FY2020-GrossProfitMargin",
+    "ANL-FY2020-GrossProfit",
+    "ANL-FY2021-NetProfitMargin",
+    "ANL-FY2020-NetProfitMargin",
+    "ANL-FY2021-CurrentRatio",
+    "ANL-FY2021-CurrentAssets",
+    "ANL-FY2021-CurrentLiabilities",
+    "ANL-FY2020-CurrentRatio",
+    "ANL-FY2020-CurrentAssets",
+    "ANL-FY2020-CurrentLiabilities"
+  ],
+  "headline_metrics_fy2025": {
+    "RevenueGrowth": 30.52,
+    "GrossProfitMargin": 14.45,
+    "NetProfitMargin": 34.25,
+    "DebtToEquity": null,
+    "CurrentRatio": 5.16
+  },
+  "current_period": "FY2021",
+  "prior_period": "FY2020",
+  "verification_feedback_applied": false,
+  "llm_available": false
+}

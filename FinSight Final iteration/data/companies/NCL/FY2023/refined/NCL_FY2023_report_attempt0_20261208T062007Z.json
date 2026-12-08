@@ -1,0 +1,490 @@
+{
+  "label": "FINSIGHT FINANCIAL ANALYSIS REPORT",
+  "disclaimer": "FinSight evidence-grounded analysis report. Not an official filing; not personalized investment advice.",
+  "generation_mode": "multi_agent_deterministic",
+  "mode_note": "Fallback deterministic Writer Agent used (no ANTHROPIC_API_KEY / anthropic package). This is NOT an LLM-generated report.",
+  "generated_at": "2026-12-08T06:20:07.559929+00:00",
+  "company": {
+    "entity": "NCL",
+    "name": "Nishat Chunian Limited",
+    "exchange": "PSX",
+    "basis": "consolidated"
+  },
+  "periods": [
+    "FY2022",
+    "FY2023"
+  ],
+  "comparison": "FY2023 vs FY2022",
+  "currency": "PKR",
+  "period_kind": "annual",
+  "inputs": {
+    "cleaned": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\NCL\\FY2023\\NCL_FY2023_cleaned.json",
+    "metrics": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\NCL\\FY2023\\NCL_FY2023_metrics.json",
+    "reference": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\NCL\\FY2023\\NCL_FY2023_independent_reference.json"
+  },
+  "agents": {
+    "retriever_evidence_ids": 29,
+    "reasoning_insight_count": 5,
+    "consistency": {
+      "issue_count": 1,
+      "unsupported_count": 0,
+      "high_severity": 1
+    },
+    "writer_mode": "multi_agent_deterministic"
+  },
+  "agent_traces": {
+    "reasoning": {
+      "agent": "reasoning",
+      "insights": [
+        {
+          "category": "performance",
+          "text": "Revenue decreased by 19.4% in FY2023 versus FY2022 (Python-computed growth; formula=(FY2023 Revenue - FY2022 Revenue) / abs(FY2022 Revenue) * 100).",
+          "evidence_ids": [
+            "NCL-FY2023-RevenueGrowth",
+            "NCL-FY2023-Revenue",
+            "NCL-FY2022-Revenue"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "profitability",
+          "text": "Gross profit margin moved from 19.05% in FY2022 to 10.06% in FY2023 (change -8.99 percentage points).",
+          "evidence_ids": [
+            "NCL-FY2023-GrossProfitMargin",
+            "NCL-FY2022-GrossProfitMargin"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "profitability",
+          "text": "Net profit margin moved from 11.19% in FY2022 to -1.06% in FY2023 (change -12.25 percentage points).",
+          "evidence_ids": [
+            "NCL-FY2023-NetProfitMargin",
+            "NCL-FY2022-NetProfitMargin"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "solvency",
+          "text": "Debt-to-equity (total liabilities/equity) was 2.39x in FY2023 versus 1.0x in FY2022.",
+          "evidence_ids": [
+            "NCL-FY2023-DebtToEquity",
+            "NCL-FY2022-DebtToEquity"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "liquidity",
+          "text": "Current ratio was 1.27x in FY2023 versus 1.88x in FY2022.",
+          "evidence_ids": [
+            "NCL-FY2023-CurrentRatio",
+            "NCL-FY2022-CurrentRatio"
+          ],
+          "claim_type": "interpretation"
+        }
+      ],
+      "anomalies": [
+        {
+          "code": "high_leverage",
+          "message": "Debt-to-equity above 2.0x may indicate elevated leverage risk.",
+          "evidence_ids": [
+            "NCL-FY2023-DebtToEquity"
+          ]
+        }
+      ],
+      "risk_factors": [
+        {
+          "level": "elevated",
+          "text": "Debt-to-equity above 2.0x may indicate elevated leverage risk.",
+          "evidence_ids": [
+            "NCL-FY2023-DebtToEquity"
+          ]
+        }
+      ],
+      "investment_stance": {
+        "allowed": false,
+        "stance": "no_recommendation",
+        "rationale": "Investment recommendations are withheld unless broader market, peer, and forward-looking evidence packs are available. Current packet is limited to historical annual statements and computed ratios.",
+        "evidence_ids": []
+      },
+      "key_figures": {
+        "revenue_fy2025": {
+          "kind": "source_fact",
+          "entity": "NCL",
+          "metric": "Revenue",
+          "period": "FY2023",
+          "value": 70949361113.0,
+          "unit": "PKR",
+          "evidence_id": "NCL-FY2023-Revenue",
+          "source": "AR2023",
+          "pdf_page": 124,
+          "provenance": "reported",
+          "unit_scale_factor": 1.0
+        },
+        "revenue_fy2024": {
+          "kind": "source_fact",
+          "entity": "NCL",
+          "metric": "Revenue",
+          "period": "FY2022",
+          "value": 88025787239.0,
+          "unit": "PKR",
+          "evidence_id": "NCL-FY2022-Revenue",
+          "source": "AR2023",
+          "pdf_page": 124,
+          "provenance": "reported",
+          "unit_scale_factor": 1.0
+        },
+        "net_income_fy2025": {
+          "kind": "source_fact",
+          "entity": "NCL",
+          "metric": "NetIncome",
+          "period": "FY2023",
+          "value": -752628221.0,
+          "unit": "PKR",
+          "evidence_id": "NCL-FY2023-NetIncome",
+          "source": "AR2023",
+          "pdf_page": 124,
+          "provenance": "reported",
+          "unit_scale_factor": 1.0
+        },
+        "net_income_fy2024": {
+          "kind": "source_fact",
+          "entity": "NCL",
+          "metric": "NetIncome",
+          "period": "FY2022",
+          "value": 9851352337.0,
+          "unit": "PKR",
+          "evidence_id": "NCL-FY2022-NetIncome",
+          "source": "AR2023",
+          "pdf_page": 124,
+          "provenance": "reported",
+          "unit_scale_factor": 1.0
+        },
+        "revenue_growth_fy2025": {
+          "kind": "computed_metric",
+          "metric": "RevenueGrowth",
+          "period": "FY2023",
+          "value": -19.399344966533004,
+          "rounded": -19.4,
+          "unit": "percent",
+          "formula": "(FY2023 Revenue - FY2022 Revenue) / abs(FY2022 Revenue) * 100",
+          "inputs": [
+            "NCL-FY2023-Revenue",
+            "NCL-FY2022-Revenue"
+          ],
+          "evidence_id": "NCL-FY2023-RevenueGrowth",
+          "source": "computed"
+        },
+        "gross_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "GrossProfitMargin",
+          "period": "FY2023",
+          "value": 10.056407629430602,
+          "rounded": 10.06,
+          "unit": "percent",
+          "formula": "GrossProfit / Revenue * 100",
+          "inputs": [
+            "NCL-FY2023-GrossProfit",
+            "NCL-FY2023-Revenue"
+          ],
+          "evidence_id": "NCL-FY2023-GrossProfitMargin",
+          "source": "computed"
+        },
+        "net_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "NetProfitMargin",
+          "period": "FY2023",
+          "value": -1.0607963330371644,
+          "rounded": -1.06,
+          "unit": "percent",
+          "formula": "NetIncome / Revenue * 100",
+          "inputs": [
+            "NCL-FY2023-NetIncome",
+            "NCL-FY2023-Revenue"
+          ],
+          "evidence_id": "NCL-FY2023-NetProfitMargin",
+          "source": "computed"
+        },
+        "debt_to_equity_fy2025": {
+          "kind": "computed_metric",
+          "metric": "DebtToEquity",
+          "period": "FY2023",
+          "value": 2.390169488147399,
+          "rounded": 2.39,
+          "unit": "ratio",
+          "formula": "TotalLiabilities / TotalEquity",
+          "inputs": [
+            "NCL-FY2023-TotalLiabilities",
+            "NCL-FY2023-TotalEquity"
+          ],
+          "evidence_id": "NCL-FY2023-DebtToEquity",
+          "source": "computed"
+        },
+        "current_ratio_fy2025": {
+          "kind": "computed_metric",
+          "metric": "CurrentRatio",
+          "period": "FY2023",
+          "value": 1.269525480265031,
+          "rounded": 1.27,
+          "unit": "ratio",
+          "formula": "CurrentAssets / CurrentLiabilities",
+          "inputs": [
+            "NCL-FY2023-CurrentAssets",
+            "NCL-FY2023-CurrentLiabilities"
+          ],
+          "evidence_id": "NCL-FY2023-CurrentRatio",
+          "source": "computed"
+        }
+      }
+    },
+    "consistency": {
+      "agent": "consistency",
+      "passed": false,
+      "issues": [
+        {
+          "code": "high_leverage",
+          "severity": "high",
+          "message": "Debt-to-equity above 2.0x may indicate elevated leverage risk.",
+          "evidence_ids": [
+            "NCL-FY2023-DebtToEquity"
+          ]
+        }
+      ],
+      "unsupported_conclusions": [],
+      "cross_source_differences": [],
+      "independence_limited": false,
+      "summary": {
+        "issue_count": 1,
+        "unsupported_count": 0,
+        "high_severity": 1
+      }
+    }
+  },
+  "report_text": "FINSIGHT FINANCIAL ANALYSIS REPORT\nGeneration mode: multi_agent_deterministic\nThis report is produced by FinSight's evidence-grounded pipeline. It is not an official company filing and is not personalized investment advice.\nCompany: Nishat Chunian Limited (NCL)\nBasis: consolidated\nCurrency: PKR\nPeriods covered: FY2023 compared with FY2022\n\n1. Executive Summary\nIn FY2023, Nishat Chunian Limited reported consolidated revenue of PKR 70.9 billion [NCL-FY2023-Revenue] with revenue growth of -19.40% versus FY2022 [NCL-FY2023-RevenueGrowth]. Net profit margin was -1.06% [NCL-FY2023-NetProfitMargin] and the current ratio was 1.27x [NCL-FY2023-CurrentRatio].\n\n2. Company and Reporting Period Overview\nNishat Chunian Limited (NCL) is analysed on a consolidated annual basis in PKR. This report uses FinSight cleaned statement facts and Python-computed ratios only. Quarterly figures are not mixed into the annual comparison.\n\n3. Financial Performance Analysis\nRevenue was PKR 70.9 billion in FY2023 [NCL-FY2023-Revenue] compared with PKR 88.0 billion in FY2022 [NCL-FY2022-Revenue]. Profit for the year was PKR -0.8 billion in FY2023 [NCL-FY2023-NetIncome] compared with PKR 9.9 billion in FY2022 [NCL-FY2022-NetIncome]. Gross profit margin was 10.06% [NCL-FY2023-GrossProfitMargin] and net profit margin was -1.06% [NCL-FY2023-NetProfitMargin] in FY2023.\n\n4. Revenue and Profitability Analysis\nRevenue decreased by 19.4% in FY2023 versus FY2022 (Python-computed growth; formula=(FY2023 Revenue - FY2022 Revenue) / abs(FY2022 Revenue) * 100). [NCL-FY2023-RevenueGrowth NCL-FY2023-Revenue NCL-FY2022-Revenue] Gross profit margin moved from 19.05% in FY2022 to 10.06% in FY2023 (change -8.99 percentage points). [NCL-FY2023-GrossProfitMargin NCL-FY2022-GrossProfitMargin] Net profit margin moved from 11.19% in FY2022 to -1.06% in FY2023 (change -12.25 percentage points). [NCL-FY2023-NetProfitMargin NCL-FY2022-NetProfitMargin]\n\n5. Financial Ratio Analysis\nDebt-to-equity (total liabilities / total equity) was 2.39x in FY2023 [NCL-FY2023-DebtToEquity], compared with 1.00x in FY2022 [NCL-FY2022-DebtToEquity]. Current ratio was 1.27x in FY2023 [NCL-FY2023-CurrentRatio], compared with 1.88x in FY2022 [NCL-FY2022-CurrentRatio].\n\n6. Year-over-Year Comparisons\nGross profit margin was 10.06% in FY2023 [NCL-FY2023-GrossProfitMargin], compared with 19.05% in FY2022 [NCL-FY2022-GrossProfitMargin]. Net profit margin was -1.06% in FY2023 [NCL-FY2023-NetProfitMargin], compared with 11.19% in FY2022 [NCL-FY2022-NetProfitMargin]. Revenue decreased by 19.4% in FY2023 versus FY2022 (Python-computed growth; formula=(FY2023 Revenue - FY2022 Revenue) / abs(FY2022 Revenue) * 100). Gross profit margin moved from 19.05% in FY2022 to 10.06% in FY2023 (change -8.99 percentage points). Net profit margin moved from 11.19% in FY2022 to -1.06% in FY2023 (change -12.25 percentage points). Debt-to-equity (total liabilities/equity) was 2.39x in FY2023 versus 1.0x in FY2022. Current ratio was 1.27x in FY2023 versus 1.88x in FY2022.\n\n7. Liquidity and Solvency Analysis\nDebt-to-equity (total liabilities/equity) was 2.39x in FY2023 versus 1.0x in FY2022. Current ratio was 1.27x in FY2023 versus 1.88x in FY2022.\n\n8. Risk Assessment\n[elevated] Debt-to-equity above 2.0x may indicate elevated leverage risk.\n\n9. Market and Industry Insights\nNo supporting news, market, or industry evidence is available in the current packet. This section is omitted from decision support.\n\n10. Investment Outlook and Recommendations\nNo investment recommendation is issued. Reason: Investment recommendations are withheld unless broader market, peer, and forward-looking evidence packs are available. Current packet is limited to historical annual statements and computed ratios.\n\n11. Limitations and Uncertainty\nAll numerical claims are restricted to FinSight cleaned facts and Python-computed metrics. LLM components (when enabled) may only narrate provided evidence. Consistency note: Debt-to-equity above 2.0x may indicate elevated leverage risk.\n\n12. References and Evidence Citations\nNCL-FY2022-CostOfRevenue, NCL-FY2022-CurrentAssets, NCL-FY2022-CurrentLiabilities, NCL-FY2022-CurrentRatio, NCL-FY2022-DebtToEquity, NCL-FY2022-GrossProfit, NCL-FY2022-GrossProfitMargin, NCL-FY2022-NetIncome, NCL-FY2022-NetProfitMargin, NCL-FY2022-OperatingProfit, NCL-FY2022-Revenue, NCL-FY2022-TotalAssets, NCL-FY2022-TotalEquity, NCL-FY2022-TotalLiabilities, NCL-FY2023-CostOfRevenue, NCL-FY2023-CurrentAssets, NCL-FY2023-CurrentLiabilities, NCL-FY2023-CurrentRatio, NCL-FY2023-DebtToEquity, NCL-FY2023-GrossProfit, NCL-FY2023-GrossProfitMargin, NCL-FY2023-NetIncome, NCL-FY2023-NetProfitMargin, NCL-FY2023-OperatingProfit, NCL-FY2023-Revenue, NCL-FY2023-RevenueGrowth, NCL-FY2023-TotalAssets, NCL-FY2023-TotalEquity, NCL-FY2023-TotalLiabilities\n",
+  "claims": [
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2023",
+      "value": 70949361113.0,
+      "display": "PKR 70.9 billion",
+      "unit": "PKR",
+      "evidence_id": "NCL-FY2023-Revenue",
+      "source": "AR2023",
+      "pdf_page": 124
+    },
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2022",
+      "value": 88025787239.0,
+      "display": "PKR 88.0 billion",
+      "unit": "PKR",
+      "evidence_id": "NCL-FY2022-Revenue",
+      "source": "AR2023",
+      "pdf_page": 124
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2023",
+      "value": -752628221.0,
+      "display": "PKR -0.8 billion",
+      "unit": "PKR",
+      "evidence_id": "NCL-FY2023-NetIncome",
+      "source": "AR2023",
+      "pdf_page": 124
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2022",
+      "value": 9851352337.0,
+      "display": "PKR 9.9 billion",
+      "unit": "PKR",
+      "evidence_id": "NCL-FY2022-NetIncome",
+      "source": "AR2023",
+      "pdf_page": 124
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "RevenueGrowth",
+      "period": "FY2023",
+      "value": -19.4,
+      "raw_value": -19.399344966533004,
+      "display": "-19.40%",
+      "unit": "percent",
+      "evidence_id": "NCL-FY2023-RevenueGrowth",
+      "input_evidence_ids": [
+        "NCL-FY2023-Revenue",
+        "NCL-FY2022-Revenue"
+      ],
+      "formula": "(FY2023 Revenue - FY2022 Revenue) / abs(FY2022 Revenue) * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2023",
+      "value": 10.06,
+      "raw_value": 10.056407629430602,
+      "display": "10.06%",
+      "unit": "percent",
+      "evidence_id": "NCL-FY2023-GrossProfitMargin",
+      "input_evidence_ids": [
+        "NCL-FY2023-GrossProfit",
+        "NCL-FY2023-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2022",
+      "value": 19.05,
+      "raw_value": 19.054523243807736,
+      "display": "19.05%",
+      "unit": "percent",
+      "evidence_id": "NCL-FY2022-GrossProfitMargin",
+      "input_evidence_ids": [
+        "NCL-FY2022-GrossProfit",
+        "NCL-FY2022-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2023",
+      "value": -1.06,
+      "raw_value": -1.0607963330371644,
+      "display": "-1.06%",
+      "unit": "percent",
+      "evidence_id": "NCL-FY2023-NetProfitMargin",
+      "input_evidence_ids": [
+        "NCL-FY2023-NetIncome",
+        "NCL-FY2023-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2022",
+      "value": 11.19,
+      "raw_value": 11.19143906120653,
+      "display": "11.19%",
+      "unit": "percent",
+      "evidence_id": "NCL-FY2022-NetProfitMargin",
+      "input_evidence_ids": [
+        "NCL-FY2022-NetIncome",
+        "NCL-FY2022-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "DebtToEquity",
+      "period": "FY2023",
+      "value": 2.39,
+      "raw_value": 2.390169488147399,
+      "display": "2.39x",
+      "unit": "ratio",
+      "evidence_id": "NCL-FY2023-DebtToEquity",
+      "input_evidence_ids": [
+        "NCL-FY2023-TotalLiabilities",
+        "NCL-FY2023-TotalEquity"
+      ],
+      "formula": "TotalLiabilities / TotalEquity",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "DebtToEquity",
+      "period": "FY2022",
+      "value": 1.0,
+      "raw_value": 1.0030710425336895,
+      "display": "1.00x",
+      "unit": "ratio",
+      "evidence_id": "NCL-FY2022-DebtToEquity",
+      "input_evidence_ids": [
+        "NCL-FY2022-TotalLiabilities",
+        "NCL-FY2022-TotalEquity"
+      ],
+      "formula": "TotalLiabilities / TotalEquity",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2023",
+      "value": 1.27,
+      "raw_value": 1.269525480265031,
+      "display": "1.27x",
+      "unit": "ratio",
+      "evidence_id": "NCL-FY2023-CurrentRatio",
+      "input_evidence_ids": [
+        "NCL-FY2023-CurrentAssets",
+        "NCL-FY2023-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2022",
+      "value": 1.88,
+      "raw_value": 1.8755431153635882,
+      "display": "1.88x",
+      "unit": "ratio",
+      "evidence_id": "NCL-FY2022-CurrentRatio",
+      "input_evidence_ids": [
+        "NCL-FY2022-CurrentAssets",
+        "NCL-FY2022-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    }
+  ],
+  "evidence_ids": [
+    "NCL-FY2023-Revenue",
+    "NCL-FY2022-Revenue",
+    "NCL-FY2023-NetIncome",
+    "NCL-FY2022-NetIncome",
+    "NCL-FY2023-RevenueGrowth",
+    "NCL-FY2023-GrossProfitMargin",
+    "NCL-FY2023-GrossProfit",
+    "NCL-FY2022-GrossProfitMargin",
+    "NCL-FY2022-GrossProfit",
+    "NCL-FY2023-NetProfitMargin",
+    "NCL-FY2022-NetProfitMargin",
+    "NCL-FY2023-DebtToEquity",
+    "NCL-FY2023-TotalLiabilities",
+    "NCL-FY2023-TotalEquity",
+    "NCL-FY2022-DebtToEquity",
+    "NCL-FY2022-TotalLiabilities",
+    "NCL-FY2022-TotalEquity",
+    "NCL-FY2023-CurrentRatio",
+    "NCL-FY2023-CurrentAssets",
+    "NCL-FY2023-CurrentLiabilities",
+    "NCL-FY2022-CurrentRatio",
+    "NCL-FY2022-CurrentAssets",
+    "NCL-FY2022-CurrentLiabilities"
+  ],
+  "headline_metrics_fy2025": {
+    "RevenueGrowth": -19.4,
+    "GrossProfitMargin": 10.06,
+    "NetProfitMargin": -1.06,
+    "DebtToEquity": 2.39,
+    "CurrentRatio": 1.27
+  },
+  "current_period": "FY2023",
+  "prior_period": "FY2022",
+  "verification_feedback_applied": false,
+  "llm_available": false
+}

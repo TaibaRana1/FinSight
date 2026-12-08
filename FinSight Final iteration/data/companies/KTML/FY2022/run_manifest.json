@@ -1,0 +1,164 @@
+{
+  "ticker": "KTML",
+  "period": "FY2022",
+  "prior_period": "FY2021",
+  "report_type": "company_report",
+  "basis": "consolidated",
+  "tier": 1,
+  "generated_at": "2026-12-08T06:20:00.311486+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "KTML_FY2022_CONSOL_FP_current_assets_CMP_2021",
+    "KTML_FY2022_CONSOL_FP_current_assets_CUR_2022",
+    "KTML_FY2022_CONSOL_FP_current_liabilities_CMP_2021",
+    "KTML_FY2022_CONSOL_FP_current_liabilities_CUR_2022",
+    "KTML_FY2022_CONSOL_FP_equity_CMP_2021",
+    "KTML_FY2022_CONSOL_FP_equity_CUR_2022",
+    "KTML_FY2022_CONSOL_FP_total_assets_CMP_2021",
+    "KTML_FY2022_CONSOL_FP_total_assets_CUR_2022",
+    "KTML_FY2022_CONSOL_FP_total_liabilities_CMP_2021",
+    "KTML_FY2022_CONSOL_FP_total_liabilities_CUR_2022",
+    "KTML_FY2022_CONSOL_PL_cost_of_sales_CMP_2021",
+    "KTML_FY2022_CONSOL_PL_cost_of_sales_CUR_2022",
+    "KTML_FY2022_CONSOL_PL_gross_profit_CMP_2021",
+    "KTML_FY2022_CONSOL_PL_gross_profit_CUR_2022",
+    "KTML_FY2022_CONSOL_PL_operating_profit_CMP_2021",
+    "KTML_FY2022_CONSOL_PL_operating_profit_CUR_2022",
+    "KTML_FY2022_CONSOL_PL_profit_after_tax_CMP_2021",
+    "KTML_FY2022_CONSOL_PL_profit_after_tax_CUR_2022",
+    "KTML_FY2022_CONSOL_PL_revenue_CMP_2021",
+    "KTML_FY2022_CONSOL_PL_revenue_CUR_2022"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [],
+  "registry_entry": {
+    "ticker": "KTML",
+    "name": "Kohinoor Textile Mills Limited",
+    "sector": "textile",
+    "period": "FY2022",
+    "prior_period": "FY2021",
+    "basis": "consolidated",
+    "fiscal_year_end": "2022-06-30",
+    "tier": 1,
+    "eligible": true,
+    "completeness": "complete_reported",
+    "periods_in_report": [
+      "FY2022",
+      "FY2021"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2022 annual report, comparative column",
+      "independent_prior_filing": true
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": true,
+    "source_flags": [],
+    "reasons": [
+      "complete: all required fields reported for both periods"
+    ],
+    "field_status": {
+      "FY2022": {
+        "reported": 8,
+        "derived": 0,
+        "missing": 0,
+        "inconsistent": 0
+      },
+      "FY2021": {
+        "reported": 8,
+        "derived": 0,
+        "missing": 0,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 20,
+        "moderate": 8
+      },
+      "pdfs": {
+        "data/raw/psx/textile/KTML/annual/FY2022.pdf": "archive",
+        "data/raw/psx/textile/KTML/annual/FY2021.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 28,
+      "text_matched": 28,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": []
+  },
+  "verification_summary": {
+    "total_claims": 17,
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 17,
+    "independent_pdf_contradicted": 0,
+    "limited_independence_supported": 0,
+    "unverifiable_claims": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/KTML/FY2022/KTML_FY2022_annual.json",
+      "sha256": "2ee01828bec6689c7c97c87cbb450465b4bfb425308b658a0fe49aceb8018763"
+    },
+    "clean_path": {
+      "path": "data/companies/KTML/FY2022/KTML_FY2022_cleaned.json",
+      "sha256": "aa4456862068b52605753529ee58e2df180cc30975ff3d7c4ffd224235545577"
+    },
+    "validation_path": {
+      "path": "data/companies/KTML/FY2022/KTML_FY2022_validation.json",
+      "sha256": "9de93fc3cfbd3f8b6adada98cd2f98154a8b8697d5391dfb08a292178d003094"
+    },
+    "metrics_path": {
+      "path": "data/companies/KTML/FY2022/KTML_FY2022_metrics.json",
+      "sha256": "c9e3361d523a822e573339b29c44d38235a15f8cf477f2c12071f480f73296ec"
+    },
+    "reference_path": {
+      "path": "data/companies/KTML/FY2022/KTML_FY2022_independent_reference.json",
+      "sha256": "34d1b9aefcba475f82fc5d6dbf110879a066e0ed72da9ff958f28a5ac10aea96"
+    },
+    "report_txt_path": {
+      "path": "data/companies/KTML/FY2022/KTML_FY2022_report.txt",
+      "sha256": "0695e84f65fc3d2be5de6ec680ecdbe1b0408f42ed26d7f1140ee265bd5065c2"
+    },
+    "report_json_path": {
+      "path": "data/companies/KTML/FY2022/KTML_FY2022_report.json",
+      "sha256": "dbb770e4401d42b319b527d556dd9c33344349d8780ef3e256646e98ad37f623"
+    },
+    "claims_path": {
+      "path": "data/companies/KTML/FY2022/KTML_FY2022_claims.json",
+      "sha256": "7e7f2340ceb2446ddc2dc09058d497f578bec2ae807dcb72144d3df15e6ea795"
+    },
+    "verification_path": {
+      "path": "data/companies/KTML/FY2022/KTML_FY2022_verification.json",
+      "sha256": "85556c3644754b052e55045822128f75b6916590125ed06744bf19abebcf97c4"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/KTML/FY2022/KTML_FY2022_independent_verification.json",
+      "sha256": "1bb0351c5d1a0fe584cd551bccab613124dbaa86483b6539492e7093ca80a125"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/KTML/FY2022/KTML_FY2022_pdf_verification.json",
+      "sha256": "89b702a50440e0d23b2498d2af187ece03a20eba4a454935b0b4bb3ff16e9e5e"
+    },
+    "refinement_path": {
+      "path": "data/companies/KTML/FY2022/KTML_FY2022_refinement.json",
+      "sha256": "e46e21d96287920459db9fbb7efa94b4221ebb7724417210e896283653aca101"
+    },
+    "summary_path": {
+      "path": "data/companies/KTML/FY2022/KTML_FY2022_mid2_pipeline_summary.json",
+      "sha256": "d8141060d7fecd74562d16efb4d48550c87c1749c0b705c0b2a35a669033d693"
+    }
+  }
+}
