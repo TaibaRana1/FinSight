@@ -682,7 +682,14 @@ def compare(fig: PrimaryFigure, provider_id: str, records: list[IndependentRecor
                             "record": None, "period_alignment": None, "basis_alignment": None}
 
     def verdict(status: str, code: str, why: str, **extra: Any) -> dict[str, Any]:
-        return dict(base, status=status, reason_code=code, explanation=why, **extra)
+        out = dict(base, status=status, reason_code=code, explanation=why, **extra)
+        if status in (UNAVAILABLE, INSUFFICIENT) or code == "basis_differ":
+            # not a like-for-like comparison (other basis, unconfirmed currency/basis, blank):
+            # the source record stays for provenance, but no difference is reported
+            out.update(difference=None, pct_difference=None, compared=False)
+        else:
+            out["compared"] = True
+        return out
 
     metric_recs = [r for r in records if r.metric == fig.metric]
     if not records:
@@ -1009,8 +1016,10 @@ def verify_report(ticker: str, period: str, cleaned: dict[str, Any], *,
                 comp["explanation"] = f"{PROVIDERS[pid]['name']}: {prov.get('reason') or 'unavailable'}."
             comps.append(comp)
         status, code, why = aggregate(comps)
-        best = next((c for c in comps if c["status"] == status and c.get("independent_value") is not None),
-                    next((c for c in comps if c.get("independent_value") is not None), {}))
+        # Only a like-for-like comparison supplies the row's independent value and difference;
+        # an Unavailable / Insufficient row never shows another basis' or unconfirmed value.
+        best = next((c for c in comps if c["status"] == status and c.get("compared")
+                     and c.get("independent_value") is not None), {})
         claim = claim_class_for(status)
         row = {
             "company": ticker, "fiscal_year": fig.period, "metric": fig.metric, "scope": fig.scope,

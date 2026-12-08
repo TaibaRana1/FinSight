@@ -39,6 +39,38 @@
     },
     {
       "claim_id": "C002",
+      "metric": "Net income",
+      "metric_key": "NetIncome",
+      "claimed_value": 4.5,
+      "verified_value": 4.454419,
+      "unit": "PKR_billion",
+      "period": "FY2025",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": "AR2025",
+      "status": "Supported",
+      "reason": "Claimed 4.5 PKR_billion agrees with cleaned NetIncome 4.45442 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "GATM-FY2025-NetIncome"
+      ],
+      "source": "AR2025",
+      "pdf_page": 119,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2025",
+        "evidence_period": "FY2025",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C003",
       "metric": "Net profit margin",
       "metric_key": "NetProfitMargin",
       "claimed_value": 2.4,
@@ -72,7 +104,7 @@
       }
     },
     {
-      "claim_id": "C003",
+      "claim_id": "C004",
       "metric": "Current ratio",
       "metric_key": "CurrentRatio",
       "claimed_value": 1.0,
@@ -91,38 +123,6 @@
       ],
       "source": "computed:AR2025",
       "pdf_page": 118,
-      "temporal_check": {
-        "passed": true,
-        "claim_period": "FY2025",
-        "evidence_period": "FY2025",
-        "comparison_period": null,
-        "issues": []
-      },
-      "provenance_check": {
-        "claim_value_basis": null,
-        "evidence_value_basis": null,
-        "passed": true,
-        "issues": []
-      }
-    },
-    {
-      "claim_id": "C004",
-      "metric": "Net income",
-      "metric_key": "NetIncome",
-      "claimed_value": 4.5,
-      "verified_value": 4.454419,
-      "unit": "PKR_billion",
-      "period": "FY2025",
-      "comparison_period": null,
-      "value_basis": null,
-      "source_filing": "AR2025",
-      "status": "Supported",
-      "reason": "Claimed 4.5 PKR_billion agrees with cleaned NetIncome 4.45442 PKR_billion within tolerance 0.05",
-      "evidence_ids": [
-        "GATM-FY2025-NetIncome"
-      ],
-      "source": "AR2025",
-      "pdf_page": 119,
       "temporal_check": {
         "passed": true,
         "claim_period": "FY2025",
@@ -170,45 +170,11 @@
         "passed": true,
         "issues": []
       }
-    },
-    {
-      "claim_id": "C006",
-      "metric": "Current ratio",
-      "metric_key": "CurrentRatio",
-      "claimed_value": 1.0,
-      "verified_value": 1.0,
-      "unit": "x",
-      "period": "FY2025",
-      "comparison_period": null,
-      "value_basis": null,
-      "source_filing": null,
-      "status": "Supported",
-      "reason": "Claimed 1.0 x agrees with computed CurrentRatio 1 (rounded 1.0) within tolerance 0.005",
-      "evidence_ids": [
-        "GATM-FY2025-CurrentRatio",
-        "GATM-FY2025-CurrentAssets",
-        "GATM-FY2025-CurrentLiabilities"
-      ],
-      "source": "computed:AR2025",
-      "pdf_page": 118,
-      "temporal_check": {
-        "passed": true,
-        "claim_period": "FY2025",
-        "evidence_period": "FY2025",
-        "comparison_period": null,
-        "issues": []
-      },
-      "provenance_check": {
-        "claim_value_basis": null,
-        "evidence_value_basis": null,
-        "passed": true,
-        "issues": []
-      }
     }
   ],
   "summary": {
-    "total_claims": 6,
-    "supported": 6,
+    "total_claims": 5,
+    "supported": 5,
     "contradicted": 0,
     "unverifiable": 0,
     "temporal_flags": 0,

@@ -695,6 +695,20 @@ class SourceIntegrityTests(unittest.TestCase):
                               ("independently_published", "third_party_republished"))
             self.assertNotIn("AR-copy", str(row.get("independent_evidence_id") or ""))
 
+    # 5. a consolidated figure never shows a standalone value or difference as a comparison
+    def test_other_basis_value_is_not_shown_as_a_difference(self):
+        sbp_root, psx_root = write_store(self.root, sbp_snaps=[sbp_snapshot()], psx_page=None)
+        doc = M.verify_report("FCCL", "FY2025", cleaned("consolidated", revenue=140_000_000.0),
+                              psx_root=psx_root, sbp_root=sbp_root, sbp_map=company_map())
+        row = next(r for r in doc["results"] if r["metric"] == "Revenue" and r["scope"] == "report")
+        self.assertNotEqual(row["status"], M.VERIFIED)
+        self.assertIsNone(row["independent_value"])
+        self.assertIsNone(row["difference"])
+        self.assertIsNone(row["pct_difference"])
+        sbp_comp = next(c for c in row["comparisons"] if c["provider_id"] == "sbp_fsa")
+        self.assertFalse(sbp_comp["compared"])
+        self.assertIsNone(sbp_comp["difference"])
+
     # 13. company matching by name: ambiguous, wrong year-end, uncorroborated alias
     def test_ambiguous_name_is_not_mapped(self):
         companies = {"100 - Alpha Mills Ltd.": {"year_end_month": "Jun"},
@@ -727,4 +741,3 @@ class SourceIntegrityTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            

@@ -451,10 +451,18 @@ def synthesize_relationships(
         key=lambda r: (priority.get(r.get("relationship_type"), 99), r.get("relationship_id") or "")
     )
 
+    # Phase 3 Step 3 — scenario reasoning (additive; preserves relationship records).
+    from platform_kernel.dossier.scenario_synthesis import build_financial_scenarios
+
+    scenario_block = build_financial_scenarios(scoped, company_id=cid)
+
     return {
         "company_id": cid,
         "relationship_count": len(relationships),
         "relationships": relationships,
+        "scenario_count": scenario_block.get("scenario_count") or 0,
+        "scenarios": scenario_block.get("scenarios") or [],
+        "scenario_methodology": scenario_block.get("methodology") or {},
         "methodology": {
             "engine": "platform_kernel.dossier.synthesis",
             "deterministic": True,
@@ -468,6 +476,7 @@ def synthesize_relationships(
                 "Relationships require same company and compatible period.",
                 "Related-family links are not exact metric equivalence.",
                 "Statistical overlap is not causation or fraud confirmation.",
+                "Scenarios add directional reasoning without replacing relationship records.",
             ],
         },
     }
@@ -529,6 +538,9 @@ def build_executive_summary(
         if f.get("finding_type") == "claim_verification" and f.get("status") in {
             "contradicted",
             "unverifiable",
+            "inconclusive",
+            "not_checked",
+            "unavailable",
         }:
             verified.append(
                 {
@@ -536,6 +548,7 @@ def build_executive_summary(
                     "title": f.get("title"),
                     "status": f.get("status"),
                     "kind": "verification_attention",
+                    "display_label": (f.get("extras") or {}).get("display_label"),
                 }
             )
 
@@ -626,11 +639,15 @@ def build_executive_summary(
         if f.get("finding_type") == "claim_verification" and f.get("status") in {
             "contradicted",
             "unverifiable",
+            "inconclusive",
+            "not_checked",
+            "unavailable",
         }:
+            label = (f.get("extras") or {}).get("display_label") or f.get("status")
             matters.append(
                 {
                     "finding_id": f.get("finding_id"),
-                    "reason": f"Trust claim status is {f.get('status')}.",
+                    "reason": f"Trust claim status is {f.get('status')} ({label}).",
                     "module": "mid2_trust",
                 }
             )
@@ -763,8 +780,12 @@ def select_attention_findings(
         if f.get("finding_type") == "claim_verification" and f.get("status") in {
             "contradicted",
             "unverifiable",
+            "inconclusive",
+            "not_checked",
+            "unavailable",
         }:
-            _add(f.get("finding_id"), f"Trust claim is {f.get('status')}.", 1)
+            label = (f.get("extras") or {}).get("display_label") or f.get("status")
+            _add(f.get("finding_id"), f"Trust claim is {f.get('status')} ({label}).", 1)
         if f.get("finding_type") == "temporal_anomaly" and (f.get("extras") or {}).get(
             "anomaly_classification"
         ) == "ANOMALOUS":

@@ -342,12 +342,23 @@ def evaluate_company_eligibility(
 def evaluate_tier_a(
     observations: Iterable[StageBObservation],
 ) -> list[CompanyEligibilityResult]:
+    return evaluate_company_tracks(observations, dict(DEFAULT_COMPANY_TRACKS))
+
+
+def evaluate_company_tracks(
+    observations: Iterable[StageBObservation],
+    company_tracks: dict[str, str],
+    *,
+    include_optional_scope: bool = True,
+) -> list[CompanyEligibilityResult]:
+    """Evaluate an explicit company→basis map (Wave 2 batches / Tier A)."""
     obs_list = list(observations)
     return [
         evaluate_company_eligibility(
             company_id=cid,
             reporting_basis=basis,
             observations=obs_list,
+            include_optional_scope=include_optional_scope,
         )
-        for cid, basis in DEFAULT_COMPANY_TRACKS.items()
+        for cid, basis in company_tracks.items()
     ]

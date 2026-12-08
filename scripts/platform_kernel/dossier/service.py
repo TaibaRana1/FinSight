@@ -191,6 +191,17 @@ def build_company_dossier(company_id: str) -> dict[str, Any]:
     )
 
 
+def _coverage_class(*, trust_ok: bool, causes_ok: bool, ccai_ok: bool) -> str:
+    """Honest dossier coverage label from integrated lane availability."""
+    if trust_ok and not causes_ok and not ccai_ok:
+        return "trust_only"
+    if trust_ok and causes_ok and ccai_ok:
+        return "complete"
+    if trust_ok or causes_ok or ccai_ok:
+        return "partial"
+    return "unsupported"
+
+
 def dossier_catalog() -> dict[str, Any]:
     companies = []
     for c in list_companies():
@@ -207,6 +218,9 @@ def dossier_catalog() -> dict[str, Any]:
                 "company_id": c.company_id,
                 "display_name": c.display_name,
                 "dossier_supported": trust_ok or causes_ok or ccai_ok or c.company_id == "SYS",
+                "coverage_class": _coverage_class(
+                    trust_ok=trust_ok, causes_ok=causes_ok, ccai_ok=ccai_ok
+                ),
                 "lanes": c.lanes,
                 "mid2_trust_available": trust_ok,
                 "mid2_trust_period": trust_period if trust_ok else None,

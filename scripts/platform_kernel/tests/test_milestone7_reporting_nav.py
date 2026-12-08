@@ -62,8 +62,10 @@ class Milestone7NavigationTests(unittest.TestCase):
         self.assertNotIn("generate_poc", html)
 
     def test_reporting_stylesheet_served(self) -> None:
-        res = self.client.get("/static/reporting.css")
-        self.assertEqual(res.status_code, 200)
+        with self.client.get("/static/reporting.css") as res:
+            self.assertEqual(res.status_code, 200)
+            body = res.get_data(as_text=True)
+            self.assertTrue(body)
 
     def test_research_and_fraud_pages(self) -> None:
         research = self.client.get("/research")

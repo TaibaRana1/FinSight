@@ -32,14 +32,18 @@
     </div>
   </header>
 
-  <main class="dossier-main">
+  <main class="dossier-main dossier-main--report">
     <section class="dossier-panel" id="dossier-nav-notice" hidden></section>
     <section class="dossier-panel" id="dossier-picker">
       <div class="dossier-controls">
         <div>
           <label for="dossier-company">Company</label>
-          <select id="dossier-company" aria-label="Select dossier company">
-            <option value="SYS">SYS — Systems Limited (Trust)</option>
+          <select id="dossier-company" aria-label="Select dossier company" data-catalog-source="server">
+            {% for c in (dossier_picker_companies or []) %}
+            <option value="{{ c.company_id }}">{{ c.label }}</option>
+            {% else %}
+            <option value="SYS">SYS — Systems Limited [Trust-only]</option>
+            {% endfor %}
           </select>
         </div>
         <div>
@@ -60,11 +64,16 @@
         </div>
       </div>
       <p class="dossier-meta" id="dossier-picker-meta">
-        Primary FinSight product. SYS = Trust-only (adapted from on-disk Mid-2 gold). Tier A = frozen Causes + precomputed CCAI.
-        Mid-1 (AAPL/MSFT/GOOGL) and Enterprise Fraud stay separate.
+        Consolidated Financial Intelligence Dossier. Evidence-grounded assembly of Trust, Causes, and CCAI —
+        without inventing explanations, combining scores, or treating missing modules as financial results.
       </p>
       <div class="dossier-links" id="dossier-report-links"></div>
     </section>
+
+    <aside class="dossier-panel dossier-toc" id="dossier-toc" hidden>
+      <h2>Contents</h2>
+      <nav aria-label="Dossier sections" id="dossier-toc-nav"></nav>
+    </aside>
 
     <section class="dossier-panel" id="dossier-status">
       <p>Loading dossier…</p>
@@ -75,11 +84,15 @@
     <section class="dossier-panel" id="dossier-trust" hidden></section>
     <section class="dossier-panel" id="dossier-verification" hidden></section>
     <section class="dossier-panel" id="dossier-metrics" hidden></section>
+    <section class="dossier-panel" id="dossier-interpretation" hidden></section>
     <section class="dossier-panel" id="dossier-temporal-consistency" hidden></section>
     <section class="dossier-panel" id="dossier-temporal-anomalies" hidden></section>
     <section class="dossier-panel" id="dossier-causes" hidden></section>
     <section class="dossier-panel" id="dossier-ccai" hidden></section>
     <section class="dossier-panel" id="dossier-relationships" hidden></section>
+    <section class="dossier-panel" id="dossier-compact-signals" hidden></section>
+    <section class="dossier-panel" id="dossier-evidence-limitations" hidden></section>
+    <section class="dossier-panel" id="dossier-findings-index" hidden></section>
     <section class="dossier-panel" id="dossier-attention" hidden></section>
     <section class="dossier-panel" id="dossier-methodology" hidden></section>
     <section class="dossier-panel" id="dossier-limitations" hidden></section>

@@ -35,6 +35,7 @@ COMMON_LIMITATIONS = (
     "Phase 6 impact categories are potential interpretations; causation_asserted remains false.",
     "Adapter copies frozen research outputs; it does not recompute anomaly scores or contributions.",
     "Cause Identification Tier A does not include SYS (Mid-2 Trust company).",
+    "Wave 2 Batch 1 companies (DGKC/BWCL/PIOC) are served from isolated wave2 artefacts overlaid onto the presentation index.",
 )
 
 
@@ -494,7 +495,10 @@ def causes_module_status_for_company(company_id: str) -> dict[str, Any]:
         "module_id": "cause_identification",
         "label": "Temporal Anomaly Intelligence (Cause Identification)",
         "state": "completed_with_findings" if count else "completed_no_findings",
-        "detail": "Adapted from Cause Identification frozen Phase 1–6 presentation outputs.",
+        "detail": (
+            "Adapted from Cause Identification Phase 1–6 presentation outputs "
+            "(Tier A freeze and/or validated Wave 2 Batch 1 overlay)."
+        ),
         "finding_count": count,
         "analysis_run_id": adapted["analysis_run_id"],
     }

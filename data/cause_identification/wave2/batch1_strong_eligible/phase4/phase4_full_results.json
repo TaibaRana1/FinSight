@@ -1,0 +1,2492 @@
+{
+  "generated_at_utc": "2026-12-08T14:11:40.805255+00:00",
+  "phase": "cause_identification_phase4",
+  "registry": {
+    "registry_version": "phase4_relationship_registry_v1",
+    "note": "Cross-statement relationships are not complete cash-flow reconciliations. Correlation/co-movement is never presented as proven causation.",
+    "relationships": [
+      {
+        "relationship_id": "REL_AR_OCF_V1",
+        "name": "Trade receivables and operating cash flow",
+        "metric_a": "trade_receivables",
+        "metric_b": "operating_cash_flow",
+        "family": "wc_cash",
+        "expected_pattern": "Receivables increase with OCF decrease (or reverse)",
+        "support_mode": "inverse_wc",
+        "acceptable_interpretation": "Trade receivables increased while operating cash flow declined. This pattern is consistent with possible collection pressure.",
+        "forbidden_interpretation": "Customers failed to pay their bills, causing the cash-flow decline.",
+        "notes": "Not a complete cash-flow reconciliation; no DIRECT_MATHEMATICAL claim."
+      },
+      {
+        "relationship_id": "REL_INV_OCF_V1",
+        "name": "Inventory and operating cash flow",
+        "metric_a": "inventory",
+        "metric_b": "operating_cash_flow",
+        "family": "wc_cash",
+        "expected_pattern": "Inventory increase with OCF decrease (or reverse)",
+        "support_mode": "inverse_wc",
+        "acceptable_interpretation": "Inventory increased while operating cash flow declined. This pattern is consistent with possible working-capital pressure.",
+        "forbidden_interpretation": "Inventory accumulation proves unsold stock caused the OCF decline.",
+        "notes": ""
+      },
+      {
+        "relationship_id": "REL_REV_AR_V1",
+        "name": "Revenue and trade receivables",
+        "metric_a": "revenue",
+        "metric_b": "trade_receivables",
+        "family": "revenue_ar",
+        "expected_pattern": "Receivables growth exceeds revenue growth when both increase",
+        "support_mode": "relative_growth",
+        "acceptable_interpretation": "Receivables grew faster than revenue. This may indicate collection lag relative to sales, but does not prove delayed customer payments.",
+        "forbidden_interpretation": "Customers delayed payments.",
+        "notes": ""
+      },
+      {
+        "relationship_id": "REL_STB_FINANCE_V1",
+        "name": "Short-term borrowings and finance costs",
+        "metric_a": "short_term_borrowings",
+        "metric_b": "finance_cost",
+        "family": "debt_finance",
+        "expected_pattern": "Borrowings and finance-cost burden move together",
+        "support_mode": "debt_finance",
+        "acceptable_interpretation": "Finance costs increased alongside short-term borrowings. The movements are directionally consistent with increased financing pressure.",
+        "forbidden_interpretation": "Short-term borrowing definitively caused higher finance costs.",
+        "notes": "No effective interest rate without average debt balances."
+      },
+      {
+        "relationship_id": "REL_LTB_FINANCE_V1",
+        "name": "Long-term borrowings and finance costs",
+        "metric_a": "long_term_borrowings",
+        "metric_b": "finance_cost",
+        "family": "debt_finance",
+        "expected_pattern": "Borrowings and finance-cost burden move together",
+        "support_mode": "debt_finance",
+        "acceptable_interpretation": "Finance costs moved alongside long-term borrowings in a directionally consistent way.",
+        "forbidden_interpretation": "Long-term debt definitively caused the finance-cost change.",
+        "notes": ""
+      },
+      {
+        "relationship_id": "REL_CA_CL_V1",
+        "name": "Current assets and current liabilities",
+        "metric_a": "current_assets",
+        "metric_b": "current_liabilities",
+        "family": "liquidity",
+        "expected_pattern": "Joint short-term position movement",
+        "support_mode": "joint_liquidity",
+        "acceptable_interpretation": "Current assets and current liabilities moved in a way that may affect short-term financial position; available totals alone do not establish liquidity problems.",
+        "forbidden_interpretation": "The company has a liquidity crisis.",
+        "notes": ""
+      },
+      {
+        "relationship_id": "REL_OP_OCF_V1",
+        "name": "Operating profit and operating cash flow",
+        "metric_a": "operating_profit",
+        "metric_b": "operating_cash_flow",
+        "family": "profit_cash",
+        "expected_pattern": "Directional divergence between profit and OCF",
+        "support_mode": "divergence",
+        "acceptable_interpretation": "Operating profit and operating cash flow moved in opposite directions. Divergence alone does not establish earnings manipulation.",
+        "forbidden_interpretation": "The company manipulated earnings.",
+        "notes": ""
+      },
+      {
+        "relationship_id": "REL_PAT_OCF_V1",
+        "name": "Profit after tax and operating cash flow",
+        "metric_a": "profit_after_tax",
+        "metric_b": "operating_cash_flow",
+        "family": "profit_cash",
+        "expected_pattern": "Directional divergence between PAT and OCF",
+        "support_mode": "divergence",
+        "acceptable_interpretation": "Profit after tax and operating cash flow diverged directionally. This is a relationship signal, not proof of fraud.",
+        "forbidden_interpretation": "Accounting fraud is proven by profit–cash divergence.",
+        "notes": ""
+      }
+    ]
+  },
+  "freeze": {
+    "phase1_ok": false,
+    "phase2_ok": false,
+    "phase3_ok": false
+  },
+  "relationships": [
+    {
+      "relationship_id": "REL_AR_OCF_V1",
+      "relationship_name": "Trade receivables and operating cash flow",
+      "company_id": "DGKC",
+      "ticker": "DGKC",
+      "reporting_basis": "unconsolidated",
+      "target_metric": "trade_receivables",
+      "related_metric": "operating_cash_flow",
+      "target_financial_year": 2024,
+      "related_financial_year": 2024,
+      "previous_financial_year": 2023,
+      "target_previous_value": 1193440000.0,
+      "target_current_value": 855742000.0,
+      "target_absolute_change": -337698000.0,
+      "target_percentage_change": -28.296185815793002,
+      "target_direction": "DECREASE",
+      "related_previous_value": 6504234000.0,
+      "related_current_value": 6029545000.0,
+      "related_absolute_change": -474689000.0,
+      "related_percentage_change": -7.298153787209993,
+      "related_direction": "DECREASE",
+      "directional_relationship": "same_direction",
+      "historical_observation_count": 1,
+      "historical_support_count": 0,
+      "persistence_indicator": 0,
+      "relationship_method": "directional_inverse_wc",
+      "classification": "UNSUPPORTED",
+      "evidence_strength": "contradicted",
+      "interpretation": "Observed pattern (same_direction) does not support the hypothesized relationship. Both metrics moved in the same direction",
+      "reason": "Current-year directions contradict the registered hypothesis.",
+      "forbidden_interpretation_note": "Customers failed to pay their bills, causing the cash-flow decline.",
+      "phase1_references": {
+        "target_previous_observation_id": "DGKC_FY2023_UNCONSOL_FP_trade_receivables_CUR_2023",
+        "target_current_observation_id": "DGKC_FY2024_UNCONSOL_FP_trade_receivables_CUR_2024",
+        "related_previous_observation_id": "DGKC_FY2023_UNCONSOL_CF_operating_cash_flow_CUR_2023",
+        "related_current_observation_id": "DGKC_FY2024_UNCONSOL_CF_operating_cash_flow_CUR_2024"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "WATCH",
+          "anomaly_score": 2.7421720452191463
+        },
+        "related": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "priority_year": true
+      },
+      "phase3_references": {
+        "target_contribution_classification": "ASSOCIATIVE_ONLY",
+        "related_contribution_classification": null
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_AR_OCF_V1",
+      "relationship_name": "Trade receivables and operating cash flow",
+      "company_id": "DGKC",
+      "ticker": "DGKC",
+      "reporting_basis": "unconsolidated",
+      "target_metric": "trade_receivables",
+      "related_metric": "operating_cash_flow",
+      "target_financial_year": 2025,
+      "related_financial_year": 2025,
+      "previous_financial_year": 2024,
+      "target_previous_value": 855742000.0,
+      "target_current_value": 1493080000.0,
+      "target_absolute_change": 637338000.0,
+      "target_percentage_change": 74.47782158641273,
+      "target_direction": "INCREASE",
+      "related_previous_value": 6029545000.0,
+      "related_current_value": 10034132000.0,
+      "related_absolute_change": 4004587000.0,
+      "related_percentage_change": 66.41607285458522,
+      "related_direction": "INCREASE",
+      "directional_relationship": "same_direction",
+      "historical_observation_count": 2,
+      "historical_support_count": 0,
+      "persistence_indicator": 0,
+      "relationship_method": "directional_inverse_wc",
+      "classification": "UNSUPPORTED",
+      "evidence_strength": "contradicted",
+      "interpretation": "Observed pattern (same_direction) does not support the hypothesized relationship. Both metrics moved in the same direction",
+      "reason": "Current-year directions contradict the registered hypothesis.",
+      "forbidden_interpretation_note": "Customers failed to pay their bills, causing the cash-flow decline.",
+      "phase1_references": {
+        "target_previous_observation_id": "DGKC_FY2024_UNCONSOL_FP_trade_receivables_CUR_2024",
+        "target_current_observation_id": "DGKC_FY2025_UNCONSOL_FP_trade_receivables_CUR_2025",
+        "related_previous_observation_id": "DGKC_FY2024_UNCONSOL_CF_operating_cash_flow_CUR_2024",
+        "related_current_observation_id": "DGKC_FY2025_UNCONSOL_CF_operating_cash_flow_CUR_2025"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "ANOMALOUS",
+          "anomaly_score": 10.033066850147335
+        },
+        "related": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "priority_year": true
+      },
+      "phase3_references": {
+        "target_contribution_classification": "ASSOCIATIVE_ONLY",
+        "related_contribution_classification": null
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_INV_OCF_V1",
+      "relationship_name": "Inventory and operating cash flow",
+      "company_id": "DGKC",
+      "ticker": "DGKC",
+      "reporting_basis": "unconsolidated",
+      "target_metric": "inventory",
+      "related_metric": "operating_cash_flow",
+      "target_financial_year": 2024,
+      "related_financial_year": 2024,
+      "previous_financial_year": 2023,
+      "target_previous_value": 8873170000.0,
+      "target_current_value": 7693067000.0,
+      "target_absolute_change": -1180103000.0,
+      "target_percentage_change": -13.299677567318104,
+      "target_direction": "DECREASE",
+      "related_previous_value": 6504234000.0,
+      "related_current_value": 6029545000.0,
+      "related_absolute_change": -474689000.0,
+      "related_percentage_change": -7.298153787209993,
+      "related_direction": "DECREASE",
+      "directional_relationship": "same_direction",
+      "historical_observation_count": 1,
+      "historical_support_count": 0,
+      "persistence_indicator": 0,
+      "relationship_method": "directional_inverse_wc",
+      "classification": "UNSUPPORTED",
+      "evidence_strength": "contradicted",
+      "interpretation": "Observed pattern (same_direction) does not support the hypothesized relationship. Both metrics moved in the same direction",
+      "reason": "Current-year directions contradict the registered hypothesis.",
+      "forbidden_interpretation_note": "Inventory accumulation proves unsold stock caused the OCF decline.",
+      "phase1_references": {
+        "target_previous_observation_id": "DGKC_FY2023_UNCONSOL_FP_inventory_CUR_2023",
+        "target_current_observation_id": "DGKC_FY2024_UNCONSOL_FP_inventory_CUR_2024",
+        "related_previous_observation_id": "DGKC_FY2023_UNCONSOL_CF_operating_cash_flow_CUR_2023",
+        "related_current_observation_id": "DGKC_FY2024_UNCONSOL_CF_operating_cash_flow_CUR_2024"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "NORMAL",
+          "anomaly_score": 1.847809397707886
+        },
+        "related": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "priority_year": false
+      },
+      "phase3_references": {
+        "target_contribution_classification": null,
+        "related_contribution_classification": null
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_INV_OCF_V1",
+      "relationship_name": "Inventory and operating cash flow",
+      "company_id": "DGKC",
+      "ticker": "DGKC",
+      "reporting_basis": "unconsolidated",
+      "target_metric": "inventory",
+      "related_metric": "operating_cash_flow",
+      "target_financial_year": 2025,
+      "related_financial_year": 2025,
+      "previous_financial_year": 2024,
+      "target_previous_value": 7693067000.0,
+      "target_current_value": 8188678000.0,
+      "target_absolute_change": 495611000.0,
+      "target_percentage_change": 6.442307079868146,
+      "target_direction": "INCREASE",
+      "related_previous_value": 6029545000.0,
+      "related_current_value": 10034132000.0,
+      "related_absolute_change": 4004587000.0,
+      "related_percentage_change": 66.41607285458522,
+      "related_direction": "INCREASE",
+      "directional_relationship": "same_direction",
+      "historical_observation_count": 2,
+      "historical_support_count": 0,
+      "persistence_indicator": 0,
+      "relationship_method": "directional_inverse_wc",
+      "classification": "UNSUPPORTED",
+      "evidence_strength": "contradicted",
+      "interpretation": "Observed pattern (same_direction) does not support the hypothesized relationship. Both metrics moved in the same direction",
+      "reason": "Current-year directions contradict the registered hypothesis.",
+      "forbidden_interpretation_note": "Inventory accumulation proves unsold stock caused the OCF decline.",
+      "phase1_references": {
+        "target_previous_observation_id": "DGKC_FY2024_UNCONSOL_FP_inventory_CUR_2024",
+        "target_current_observation_id": "DGKC_FY2025_UNCONSOL_FP_inventory_CUR_2025",
+        "related_previous_observation_id": "DGKC_FY2024_UNCONSOL_CF_operating_cash_flow_CUR_2024",
+        "related_current_observation_id": "DGKC_FY2025_UNCONSOL_CF_operating_cash_flow_CUR_2025"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "NORMAL",
+          "anomaly_score": 0.45848199576599535
+        },
+        "related": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "priority_year": false
+      },
+      "phase3_references": {
+        "target_contribution_classification": null,
+        "related_contribution_classification": null
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_REV_AR_V1",
+      "relationship_name": "Revenue and trade receivables",
+      "company_id": "DGKC",
+      "ticker": "DGKC",
+      "reporting_basis": "unconsolidated",
+      "target_metric": "revenue",
+      "related_metric": "trade_receivables",
+      "target_financial_year": 2022,
+      "related_financial_year": 2022,
+      "previous_financial_year": 2021,
+      "target_previous_value": 45107690000.0,
+      "target_current_value": 58043863000.0,
+      "target_absolute_change": 12936173000.0,
+      "target_percentage_change": 28.67842046444852,
+      "target_direction": "INCREASE",
+      "related_previous_value": 1676245000.0,
+      "related_current_value": 1467862000.0,
+      "related_absolute_change": -208383000.0,
+      "related_percentage_change": -12.431535962821664,
+      "related_direction": "DECREASE",
+      "directional_relationship": "not_both_increasing",
+      "historical_observation_count": 1,
+      "historical_support_count": 0,
+      "persistence_indicator": 0,
+      "relationship_method": "directional_relative_growth",
+      "classification": "UNSUPPORTED",
+      "evidence_strength": "contradicted",
+      "interpretation": "Observed pattern (not_both_increasing) does not support the hypothesized relationship. Both metrics did not increase together",
+      "reason": "Current-year directions contradict the registered hypothesis.",
+      "forbidden_interpretation_note": "Customers delayed payments.",
+      "phase1_references": {
+        "target_previous_observation_id": "DGKC_FY2021_UNCONSOL_PL_revenue_CUR_2021",
+        "target_current_observation_id": "DGKC_FY2022_UNCONSOL_PL_revenue_CUR_2022",
+        "related_previous_observation_id": "DGKC_FY2021_UNCONSOL_FP_trade_receivables_CUR_2021",
+        "related_current_observation_id": "DGKC_FY2022_UNCONSOL_FP_trade_receivables_CUR_2022"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "related": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "priority_year": false
+      },
+      "phase3_references": {
+        "target_contribution_classification": null,
+        "related_contribution_classification": null
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_REV_AR_V1",
+      "relationship_name": "Revenue and trade receivables",
+      "company_id": "DGKC",
+      "ticker": "DGKC",
+      "reporting_basis": "unconsolidated",
+      "target_metric": "revenue",
+      "related_metric": "trade_receivables",
+      "target_financial_year": 2023,
+      "related_financial_year": 2023,
+      "previous_financial_year": 2022,
+      "target_previous_value": 58043863000.0,
+      "target_current_value": 64983821000.0,
+      "target_absolute_change": 6939958000.0,
+      "target_percentage_change": 11.956402694975694,
+      "target_direction": "INCREASE",
+      "related_previous_value": 1467862000.0,
+      "related_current_value": 1193440000.0,
+      "related_absolute_change": -274422000.0,
+      "related_percentage_change": -18.69535419542164,
+      "related_direction": "DECREASE",
+      "directional_relationship": "not_both_increasing",
+      "historical_observation_count": 2,
+      "historical_support_count": 0,
+      "persistence_indicator": 0,
+      "relationship_method": "directional_relative_growth",
+      "classification": "UNSUPPORTED",
+      "evidence_strength": "contradicted",
+      "interpretation": "Observed pattern (not_both_increasing) does not support the hypothesized relationship. Both metrics did not increase together",
+      "reason": "Current-year directions contradict the registered hypothesis.",
+      "forbidden_interpretation_note": "Customers delayed payments.",
+      "phase1_references": {
+        "target_previous_observation_id": "DGKC_FY2022_UNCONSOL_PL_revenue_CUR_2022",
+        "target_current_observation_id": "DGKC_FY2023_UNCONSOL_PL_revenue_CUR_2023",
+        "related_previous_observation_id": "DGKC_FY2022_UNCONSOL_FP_trade_receivables_CUR_2022",
+        "related_current_observation_id": "DGKC_FY2023_UNCONSOL_FP_trade_receivables_CUR_2023"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "related": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "priority_year": false
+      },
+      "phase3_references": {
+        "target_contribution_classification": null,
+        "related_contribution_classification": null
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_REV_AR_V1",
+      "relationship_name": "Revenue and trade receivables",
+      "company_id": "DGKC",
+      "ticker": "DGKC",
+      "reporting_basis": "unconsolidated",
+      "target_metric": "revenue",
+      "related_metric": "trade_receivables",
+      "target_financial_year": 2024,
+      "related_financial_year": 2024,
+      "previous_financial_year": 2023,
+      "target_previous_value": 64983821000.0,
+      "target_current_value": 66038689000.0,
+      "target_absolute_change": 1054868000.0,
+      "target_percentage_change": 1.6232778925080442,
+      "target_direction": "INCREASE",
+      "related_previous_value": 1193440000.0,
+      "related_current_value": 855742000.0,
+      "related_absolute_change": -337698000.0,
+      "related_percentage_change": -28.296185815793002,
+      "related_direction": "DECREASE",
+      "directional_relationship": "not_both_increasing",
+      "historical_observation_count": 3,
+      "historical_support_count": 0,
+      "persistence_indicator": 0,
+      "relationship_method": "directional_relative_growth",
+      "classification": "UNSUPPORTED",
+      "evidence_strength": "contradicted",
+      "interpretation": "Observed pattern (not_both_increasing) does not support the hypothesized relationship. Both metrics did not increase together",
+      "reason": "Current-year directions contradict the registered hypothesis.",
+      "forbidden_interpretation_note": "Customers delayed payments.",
+      "phase1_references": {
+        "target_previous_observation_id": "DGKC_FY2023_UNCONSOL_PL_revenue_CUR_2023",
+        "target_current_observation_id": "DGKC_FY2024_UNCONSOL_PL_revenue_CUR_2024",
+        "related_previous_observation_id": "DGKC_FY2023_UNCONSOL_FP_trade_receivables_CUR_2023",
+        "related_current_observation_id": "DGKC_FY2024_UNCONSOL_FP_trade_receivables_CUR_2024"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "NORMAL",
+          "anomaly_score": 1.508094698360873
+        },
+        "related": {
+          "classification": "WATCH",
+          "anomaly_score": 2.7421720452191463
+        },
+        "priority_year": true
+      },
+      "phase3_references": {
+        "target_contribution_classification": null,
+        "related_contribution_classification": "ASSOCIATIVE_ONLY"
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_REV_AR_V1",
+      "relationship_name": "Revenue and trade receivables",
+      "company_id": "DGKC",
+      "ticker": "DGKC",
+      "reporting_basis": "unconsolidated",
+      "target_metric": "revenue",
+      "related_metric": "trade_receivables",
+      "target_financial_year": 2025,
+      "related_financial_year": 2025,
+      "previous_financial_year": 2024,
+      "target_previous_value": 66038689000.0,
+      "target_current_value": 71892837000.0,
+      "target_absolute_change": 5854148000.0,
+      "target_percentage_change": 8.864724737342984,
+      "target_direction": "INCREASE",
+      "related_previous_value": 855742000.0,
+      "related_current_value": 1493080000.0,
+      "related_absolute_change": 637338000.0,
+      "related_percentage_change": 74.47782158641273,
+      "related_direction": "INCREASE",
+      "directional_relationship": "receivables_outpace_revenue",
+      "historical_observation_count": 4,
+      "historical_support_count": 1,
+      "persistence_indicator": 1,
+      "relationship_method": "directional_relative_growth",
+      "classification": "TEMPORAL_ASSOCIATION",
+      "evidence_strength": "temporal_only",
+      "interpretation": "Receivables grew faster than revenue. This may indicate collection lag relative to sales, but does not prove delayed customer payments.",
+      "reason": "Current year is temporally consistent, but historical support is limited (1/4).",
+      "forbidden_interpretation_note": "Customers delayed payments.",
+      "phase1_references": {
+        "target_previous_observation_id": "DGKC_FY2024_UNCONSOL_PL_revenue_CUR_2024",
+        "target_current_observation_id": "DGKC_FY2025_UNCONSOL_PL_revenue_CUR_2025",
+        "related_previous_observation_id": "DGKC_FY2024_UNCONSOL_FP_trade_receivables_CUR_2024",
+        "related_current_observation_id": "DGKC_FY2025_UNCONSOL_FP_trade_receivables_CUR_2025"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "NORMAL",
+          "anomaly_score": 0.20181085802092166
+        },
+        "related": {
+          "classification": "ANOMALOUS",
+          "anomaly_score": 10.033066850147335
+        },
+        "priority_year": true
+      },
+      "phase3_references": {
+        "target_contribution_classification": null,
+        "related_contribution_classification": "ASSOCIATIVE_ONLY"
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_STB_FINANCE_V1",
+      "relationship_name": "Short-term borrowings and finance costs",
+      "company_id": "DGKC",
+      "ticker": "DGKC",
+      "reporting_basis": "unconsolidated",
+      "target_metric": "short_term_borrowings",
+      "related_metric": "finance_cost",
+      "target_financial_year": 2022,
+      "related_financial_year": 2022,
+      "previous_financial_year": 2021,
+      "target_previous_value": 18362050000.0,
+      "target_current_value": 25210506000.0,
+      "target_absolute_change": 6848456000.0,
+      "target_percentage_change": 37.29679420326162,
+      "target_direction": "INCREASE",
+      "related_previous_value": -2920875000.0,
+      "related_current_value": -3571187000.0,
+      "related_absolute_change": -650312000.0,
+      "related_percentage_change": 22.26428724269269,
+      "related_direction": "DECREASE",
+      "directional_relationship": "debt_up_burden_up",
+      "historical_observation_count": 1,
+      "historical_support_count": 1,
+      "persistence_indicator": 1,
+      "relationship_method": "directional_debt_finance",
+      "classification": "POSSIBLE_EXPLANATION",
+      "evidence_strength": "single_period",
+      "interpretation": "Finance costs increased alongside short-term borrowings. The movements are directionally consistent with increased financing pressure. Additional periods are needed to strengthen this reading.",
+      "reason": "Only one evaluable overlapping year supports a possible explanation.",
+      "forbidden_interpretation_note": "Short-term borrowing definitively caused higher finance costs.",
+      "phase1_references": {
+        "target_previous_observation_id": "DGKC_FY2021_UNCONSOL_FP_short_term_borrowings_CUR_2021",
+        "target_current_observation_id": "DGKC_FY2022_UNCONSOL_FP_short_term_borrowings_CUR_2022",
+        "related_previous_observation_id": "DGKC_FY2021_UNCONSOL_PL_finance_cost_CUR_2021",
+        "related_current_observation_id": "DGKC_FY2022_UNCONSOL_PL_finance_cost_CUR_2022"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "related": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "priority_year": false
+      },
+      "phase3_references": {
+        "target_contribution_classification": null,
+        "related_contribution_classification": null
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_STB_FINANCE_V1",
+      "relationship_name": "Short-term borrowings and finance costs",
+      "company_id": "DGKC",
+      "ticker": "DGKC",
+      "reporting_basis": "unconsolidated",
+      "target_metric": "short_term_borrowings",
+      "related_metric": "finance_cost",
+      "target_financial_year": 2023,
+      "related_financial_year": 2023,
+      "previous_financial_year": 2022,
+      "target_previous_value": 25210506000.0,
+      "target_current_value": 25494293000.0,
+      "target_absolute_change": 283787000.0,
+      "target_percentage_change": 1.1256695918757045,
+      "target_direction": "INCREASE",
+      "related_previous_value": -3571187000.0,
+      "related_current_value": -6742292000.0,
+      "related_absolute_change": -3171105000.0,
+      "related_percentage_change": 88.79694622544268,
+      "related_direction": "DECREASE",
+      "directional_relationship": "debt_up_burden_up",
+      "historical_observation_count": 2,
+      "historical_support_count": 2,
+      "persistence_indicator": 2,
+      "relationship_method": "directional_debt_finance",
+      "classification": "MODERATE_ASSOCIATION",
+      "evidence_strength": "moderate_historical",
+      "interpretation": "Finance costs increased alongside short-term borrowings. The movements are directionally consistent with increased financing pressure.",
+      "reason": "Current year supports hypothesis; 2/2 evaluable years support.",
+      "forbidden_interpretation_note": "Short-term borrowing definitively caused higher finance costs.",
+      "phase1_references": {
+        "target_previous_observation_id": "DGKC_FY2022_UNCONSOL_FP_short_term_borrowings_CUR_2022",
+        "target_current_observation_id": "DGKC_FY2023_UNCONSOL_FP_short_term_borrowings_CUR_2023",
+        "related_previous_observation_id": "DGKC_FY2022_UNCONSOL_PL_finance_cost_CUR_2022",
+        "related_current_observation_id": "DGKC_FY2023_UNCONSOL_PL_finance_cost_CUR_2023"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "related": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "priority_year": false
+      },
+      "phase3_references": {
+        "target_contribution_classification": null,
+        "related_contribution_classification": null
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_STB_FINANCE_V1",
+      "relationship_name": "Short-term borrowings and finance costs",
+      "company_id": "DGKC",
+      "ticker": "DGKC",
+      "reporting_basis": "unconsolidated",
+      "target_metric": "short_term_borrowings",
+      "related_metric": "finance_cost",
+      "target_financial_year": 2024,
+      "related_financial_year": 2024,
+      "previous_financial_year": 2023,
+      "target_previous_value": 25494293000.0,
+      "target_current_value": 13064718000.0,
+      "target_absolute_change": -12429575000.0,
+      "target_percentage_change": -48.75434278565795,
+      "target_direction": "DECREASE",
+      "related_previous_value": -6742292000.0,
+      "related_current_value": -8001105000.0,
+      "related_absolute_change": -1258813000.0,
+      "related_percentage_change": 18.670401697226996,
+      "related_direction": "DECREASE",
+      "directional_relationship": "inconsistent_debt_finance",
+      "historical_observation_count": 3,
+      "historical_support_count": 2,
+      "persistence_indicator": 0,
+      "relationship_method": "directional_debt_finance",
+      "classification": "UNSUPPORTED",
+      "evidence_strength": "contradicted",
+      "interpretation": "Observed pattern (inconsistent_debt_finance) does not support the hypothesized relationship. Debt and finance-cost burden directions diverge",
+      "reason": "Current-year directions contradict the registered hypothesis.",
+      "forbidden_interpretation_note": "Short-term borrowing definitively caused higher finance costs.",
+      "phase1_references": {
+        "target_previous_observation_id": "DGKC_FY2023_UNCONSOL_FP_short_term_borrowings_CUR_2023",
+        "target_current_observation_id": "DGKC_FY2024_UNCONSOL_FP_short_term_borrowings_CUR_2024",
+        "related_previous_observation_id": "DGKC_FY2023_UNCONSOL_PL_finance_cost_CUR_2023",
+        "related_current_observation_id": "DGKC_FY2024_UNCONSOL_PL_finance_cost_CUR_2024"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "WATCH",
+          "anomaly_score": 2.5347721762240147
+        },
+        "related": {
+          "classification": "NORMAL",
+          "anomaly_score": 0.3488612629041734
+        },
+        "priority_year": true
+      },
+      "phase3_references": {
+        "target_contribution_classification": "ASSOCIATIVE_ONLY",
+        "related_contribution_classification": null
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_STB_FINANCE_V1",
+      "relationship_name": "Short-term borrowings and finance costs",
+      "company_id": "DGKC",
+      "ticker": "DGKC",
+      "reporting_basis": "unconsolidated",
+      "target_metric": "short_term_borrowings",
+      "related_metric": "finance_cost",
+      "target_financial_year": 2025,
+      "related_financial_year": 2025,
+      "previous_financial_year": 2024,
+      "target_previous_value": 13064718000.0,
+      "target_current_value": 9878499000.0,
+      "target_absolute_change": -3186219000.0,
+      "target_percentage_change": -24.38796612372345,
+      "target_direction": "DECREASE",
+      "related_previous_value": -8001105000.0,
+      "related_current_value": -3870405000.0,
+      "related_absolute_change": 4130700000.0,
+      "related_percentage_change": -51.62661907324051,
+      "related_direction": "INCREASE",
+      "directional_relationship": "debt_down_burden_down",
+      "historical_observation_count": 4,
+      "historical_support_count": 3,
+      "persistence_indicator": 1,
+      "relationship_method": "directional_debt_finance",
+      "classification": "MODERATE_ASSOCIATION",
+      "evidence_strength": "moderate_historical",
+      "interpretation": "Finance costs increased alongside short-term borrowings. The movements are directionally consistent with increased financing pressure.",
+      "reason": "Current year supports hypothesis; 3/4 evaluable years support.",
+      "forbidden_interpretation_note": "Short-term borrowing definitively caused higher finance costs.",
+      "phase1_references": {
+        "target_previous_observation_id": "DGKC_FY2024_UNCONSOL_FP_short_term_borrowings_CUR_2024",
+        "target_current_observation_id": "DGKC_FY2025_UNCONSOL_FP_short_term_borrowings_CUR_2025",
+        "related_previous_observation_id": "DGKC_FY2024_UNCONSOL_PL_finance_cost_CUR_2024",
+        "related_current_observation_id": "DGKC_FY2025_UNCONSOL_PL_finance_cost_CUR_2025"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "NORMAL",
+          "anomaly_score": 0.4757647840663106
+        },
+        "related": {
+          "classification": "ANOMALOUS",
+          "anomaly_score": 5.974068273511465
+        },
+        "priority_year": true
+      },
+      "phase3_references": {
+        "target_contribution_classification": null,
+        "related_contribution_classification": "ASSOCIATIVE_ONLY"
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_LTB_FINANCE_V1",
+      "relationship_name": "Long-term borrowings and finance costs",
+      "company_id": "DGKC",
+      "ticker": "DGKC",
+      "reporting_basis": "unconsolidated",
+      "target_metric": "long_term_borrowings",
+      "related_metric": "finance_cost",
+      "target_financial_year": 2022,
+      "related_financial_year": 2022,
+      "previous_financial_year": 2021,
+      "target_previous_value": 19300064000.0,
+      "target_current_value": 14168229000.0,
+      "target_absolute_change": -5131835000.0,
+      "target_percentage_change": -26.589730479650225,
+      "target_direction": "DECREASE",
+      "related_previous_value": -2920875000.0,
+      "related_current_value": -3571187000.0,
+      "related_absolute_change": -650312000.0,
+      "related_percentage_change": 22.26428724269269,
+      "related_direction": "DECREASE",
+      "directional_relationship": "inconsistent_debt_finance",
+      "historical_observation_count": 1,
+      "historical_support_count": 0,
+      "persistence_indicator": 0,
+      "relationship_method": "directional_debt_finance",
+      "classification": "UNSUPPORTED",
+      "evidence_strength": "contradicted",
+      "interpretation": "Observed pattern (inconsistent_debt_finance) does not support the hypothesized relationship. Debt and finance-cost burden directions diverge",
+      "reason": "Current-year directions contradict the registered hypothesis.",
+      "forbidden_interpretation_note": "Long-term debt definitively caused the finance-cost change.",
+      "phase1_references": {
+        "target_previous_observation_id": "DGKC_FY2021_UNCONSOL_FP_long_term_borrowings_CUR_2021",
+        "target_current_observation_id": "DGKC_FY2022_UNCONSOL_FP_long_term_borrowings_CUR_2022",
+        "related_previous_observation_id": "DGKC_FY2021_UNCONSOL_PL_finance_cost_CUR_2021",
+        "related_current_observation_id": "DGKC_FY2022_UNCONSOL_PL_finance_cost_CUR_2022"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "related": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "priority_year": false
+      },
+      "phase3_references": {
+        "target_contribution_classification": null,
+        "related_contribution_classification": null
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_LTB_FINANCE_V1",
+      "relationship_name": "Long-term borrowings and finance costs",
+      "company_id": "DGKC",
+      "ticker": "DGKC",
+      "reporting_basis": "unconsolidated",
+      "target_metric": "long_term_borrowings",
+      "related_metric": "finance_cost",
+      "target_financial_year": 2023,
+      "related_financial_year": 2023,
+      "previous_financial_year": 2022,
+      "target_previous_value": 14168229000.0,
+      "target_current_value": 9663619000.0,
+      "target_absolute_change": -4504610000.0,
+      "target_percentage_change": -31.79374077028258,
+      "target_direction": "DECREASE",
+      "related_previous_value": -3571187000.0,
+      "related_current_value": -6742292000.0,
+      "related_absolute_change": -3171105000.0,
+      "related_percentage_change": 88.79694622544268,
+      "related_direction": "DECREASE",
+      "directional_relationship": "inconsistent_debt_finance",
+      "historical_observation_count": 2,
+      "historical_support_count": 0,
+      "persistence_indicator": 0,
+      "relationship_method": "directional_debt_finance",
+      "classification": "UNSUPPORTED",
+      "evidence_strength": "contradicted",
+      "interpretation": "Observed pattern (inconsistent_debt_finance) does not support the hypothesized relationship. Debt and finance-cost burden directions diverge",
+      "reason": "Current-year directions contradict the registered hypothesis.",
+      "forbidden_interpretation_note": "Long-term debt definitively caused the finance-cost change.",
+      "phase1_references": {
+        "target_previous_observation_id": "DGKC_FY2022_UNCONSOL_FP_long_term_borrowings_CUR_2022",
+        "target_current_observation_id": "DGKC_FY2023_UNCONSOL_FP_long_term_borrowings_CUR_2023",
+        "related_previous_observation_id": "DGKC_FY2022_UNCONSOL_PL_finance_cost_CUR_2022",
+        "related_current_observation_id": "DGKC_FY2023_UNCONSOL_PL_finance_cost_CUR_2023"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "related": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "priority_year": false
+      },
+      "phase3_references": {
+        "target_contribution_classification": null,
+        "related_contribution_classification": null
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_LTB_FINANCE_V1",
+      "relationship_name": "Long-term borrowings and finance costs",
+      "company_id": "DGKC",
+      "ticker": "DGKC",
+      "reporting_basis": "unconsolidated",
+      "target_metric": "long_term_borrowings",
+      "related_metric": "finance_cost",
+      "target_financial_year": 2024,
+      "related_financial_year": 2024,
+      "previous_financial_year": 2023,
+      "target_previous_value": 9663619000.0,
+      "target_current_value": 15965116000.0,
+      "target_absolute_change": 6301497000.0,
+      "target_percentage_change": 65.20845865301602,
+      "target_direction": "INCREASE",
+      "related_previous_value": -6742292000.0,
+      "related_current_value": -8001105000.0,
+      "related_absolute_change": -1258813000.0,
+      "related_percentage_change": 18.670401697226996,
+      "related_direction": "DECREASE",
+      "directional_relationship": "debt_up_burden_up",
+      "historical_observation_count": 3,
+      "historical_support_count": 1,
+      "persistence_indicator": 1,
+      "relationship_method": "directional_debt_finance",
+      "classification": "TEMPORAL_ASSOCIATION",
+      "evidence_strength": "temporal_only",
+      "interpretation": "Finance costs moved alongside long-term borrowings in a directionally consistent way.",
+      "reason": "Current year is temporally consistent, but historical support is limited (1/3).",
+      "forbidden_interpretation_note": "Long-term debt definitively caused the finance-cost change.",
+      "phase1_references": {
+        "target_previous_observation_id": "DGKC_FY2023_UNCONSOL_FP_long_term_borrowings_CUR_2023",
+        "target_current_observation_id": "DGKC_FY2024_UNCONSOL_FP_long_term_borrowings_CUR_2024",
+        "related_previous_observation_id": "DGKC_FY2023_UNCONSOL_PL_finance_cost_CUR_2023",
+        "related_current_observation_id": "DGKC_FY2024_UNCONSOL_PL_finance_cost_CUR_2024"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "WATCH",
+          "anomaly_score": 24.470716806657993
+        },
+        "related": {
+          "classification": "NORMAL",
+          "anomaly_score": 0.3488612629041734
+        },
+        "priority_year": true
+      },
+      "phase3_references": {
+        "target_contribution_classification": "ASSOCIATIVE_ONLY",
+        "related_contribution_classification": null
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_LTB_FINANCE_V1",
+      "relationship_name": "Long-term borrowings and finance costs",
+      "company_id": "DGKC",
+      "ticker": "DGKC",
+      "reporting_basis": "unconsolidated",
+      "target_metric": "long_term_borrowings",
+      "related_metric": "finance_cost",
+      "target_financial_year": 2025,
+      "related_financial_year": 2025,
+      "previous_financial_year": 2024,
+      "target_previous_value": 15965116000.0,
+      "target_current_value": 10093829000.0,
+      "target_absolute_change": -5871287000.0,
+      "target_percentage_change": -36.77572402229961,
+      "target_direction": "DECREASE",
+      "related_previous_value": -8001105000.0,
+      "related_current_value": -3870405000.0,
+      "related_absolute_change": 4130700000.0,
+      "related_percentage_change": -51.62661907324051,
+      "related_direction": "INCREASE",
+      "directional_relationship": "debt_down_burden_down",
+      "historical_observation_count": 4,
+      "historical_support_count": 2,
+      "persistence_indicator": 2,
+      "relationship_method": "directional_debt_finance",
+      "classification": "MODERATE_ASSOCIATION",
+      "evidence_strength": "moderate_historical",
+      "interpretation": "Finance costs moved alongside long-term borrowings in a directionally consistent way.",
+      "reason": "Current year supports hypothesis; 2/4 evaluable years support.",
+      "forbidden_interpretation_note": "Long-term debt definitively caused the finance-cost change.",
+      "phase1_references": {
+        "target_previous_observation_id": "DGKC_FY2024_UNCONSOL_FP_long_term_borrowings_CUR_2024",
+        "target_current_observation_id": "DGKC_FY2025_UNCONSOL_FP_long_term_borrowings_CUR_2025",
+        "related_previous_observation_id": "DGKC_FY2024_UNCONSOL_PL_finance_cost_CUR_2024",
+        "related_current_observation_id": "DGKC_FY2025_UNCONSOL_PL_finance_cost_CUR_2025"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "NORMAL",
+          "anomaly_score": 1.3202227245561737
+        },
+        "related": {
+          "classification": "ANOMALOUS",
+          "anomaly_score": 5.974068273511465
+        },
+        "priority_year": true
+      },
+      "phase3_references": {
+        "target_contribution_classification": null,
+        "related_contribution_classification": "ASSOCIATIVE_ONLY"
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_CA_CL_V1",
+      "relationship_name": "Current assets and current liabilities",
+      "company_id": "DGKC",
+      "ticker": "DGKC",
+      "reporting_basis": "unconsolidated",
+      "target_metric": "current_assets",
+      "related_metric": "current_liabilities",
+      "target_financial_year": 2022,
+      "related_financial_year": 2022,
+      "previous_financial_year": 2021,
+      "target_previous_value": 36851264000.0,
+      "target_current_value": 40813163000.0,
+      "target_absolute_change": 3961899000.0,
+      "target_percentage_change": 10.751053206750248,
+      "target_direction": "INCREASE",
+      "related_previous_value": 40295520000.0,
+      "related_current_value": 46089031000.0,
+      "related_absolute_change": 5793511000.0,
+      "related_percentage_change": 14.377556115419281,
+      "related_direction": "INCREASE",
+      "directional_relationship": "co_movement",
+      "historical_observation_count": 1,
+      "historical_support_count": 1,
+      "persistence_indicator": 1,
+      "relationship_method": "directional_joint_liquidity",
+      "classification": "POSSIBLE_EXPLANATION",
+      "evidence_strength": "single_period",
+      "interpretation": "Current assets and current liabilities moved in a way that may affect short-term financial position; available totals alone do not establish liquidity problems. Additional periods are needed to strengthen this reading.",
+      "reason": "Only one evaluable overlapping year supports a possible explanation.",
+      "forbidden_interpretation_note": "The company has a liquidity crisis.",
+      "phase1_references": {
+        "target_previous_observation_id": "DGKC_FY2021_UNCONSOL_FP_current_assets_CUR_2021",
+        "target_current_observation_id": "DGKC_FY2022_UNCONSOL_FP_current_assets_CUR_2022",
+        "related_previous_observation_id": "DGKC_FY2021_UNCONSOL_FP_current_liabilities_CUR_2021",
+        "related_current_observation_id": "DGKC_FY2022_UNCONSOL_FP_current_liabilities_CUR_2022"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "related": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "priority_year": false
+      },
+      "phase3_references": {
+        "target_contribution_classification": null,
+        "related_contribution_classification": null
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_CA_CL_V1",
+      "relationship_name": "Current assets and current liabilities",
+      "company_id": "DGKC",
+      "ticker": "DGKC",
+      "reporting_basis": "unconsolidated",
+      "target_metric": "current_assets",
+      "related_metric": "current_liabilities",
+      "target_financial_year": 2023,
+      "related_financial_year": 2023,
+      "previous_financial_year": 2022,
+      "target_previous_value": 40813163000.0,
+      "target_current_value": 39026666000.0,
+      "target_absolute_change": -1786497000.0,
+      "target_percentage_change": -4.37725691586315,
+      "target_direction": "DECREASE",
+      "related_previous_value": 46089031000.0,
+      "related_current_value": 48675790000.0,
+      "related_absolute_change": 2586759000.0,
+      "related_percentage_change": 5.6125263297464425,
+      "related_direction": "INCREASE",
+      "directional_relationship": "divergent_totals",
+      "historical_observation_count": 2,
+      "historical_support_count": 2,
+      "persistence_indicator": 2,
+      "relationship_method": "directional_joint_liquidity",
+      "classification": "MODERATE_ASSOCIATION",
+      "evidence_strength": "moderate_historical",
+      "interpretation": "Current assets and current liabilities moved in a way that may affect short-term financial position; available totals alone do not establish liquidity problems.",
+      "reason": "Current year supports hypothesis; 2/2 evaluable years support.",
+      "forbidden_interpretation_note": "The company has a liquidity crisis.",
+      "phase1_references": {
+        "target_previous_observation_id": "DGKC_FY2022_UNCONSOL_FP_current_assets_CUR_2022",
+        "target_current_observation_id": "DGKC_FY2023_UNCONSOL_FP_current_assets_CUR_2023",
+        "related_previous_observation_id": "DGKC_FY2022_UNCONSOL_FP_current_liabilities_CUR_2022",
+        "related_current_observation_id": "DGKC_FY2023_UNCONSOL_FP_current_liabilities_CUR_2023"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "related": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "priority_year": false
+      },
+      "phase3_references": {
+        "target_contribution_classification": null,
+        "related_contribution_classification": null
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_CA_CL_V1",
+      "relationship_name": "Current assets and current liabilities",
+      "company_id": "DGKC",
+      "ticker": "DGKC",
+      "reporting_basis": "unconsolidated",
+      "target_metric": "current_assets",
+      "related_metric": "current_liabilities",
+      "target_financial_year": 2024,
+      "related_financial_year": 2024,
+      "previous_financial_year": 2023,
+      "target_previous_value": 39026666000.0,
+      "target_current_value": 41770521000.0,
+      "target_absolute_change": 2743855000.0,
+      "target_percentage_change": 7.030718432366219,
+      "target_direction": "INCREASE",
+      "related_previous_value": 48675790000.0,
+      "related_current_value": 32225717000.0,
+      "related_absolute_change": -16450073000.0,
+      "related_percentage_change": -33.79518442330366,
+      "related_direction": "DECREASE",
+      "directional_relationship": "divergent_totals",
+      "historical_observation_count": 3,
+      "historical_support_count": 3,
+      "persistence_indicator": 3,
+      "relationship_method": "directional_joint_liquidity",
+      "classification": "STRONG_ASSOCIATION",
+      "evidence_strength": "strong_historical",
+      "interpretation": "Current assets and current liabilities moved in a way that may affect short-term financial position; available totals alone do not establish liquidity problems.",
+      "reason": "Current year supports hypothesis; 3/3 evaluable years support; persistence=3.",
+      "forbidden_interpretation_note": "The company has a liquidity crisis.",
+      "phase1_references": {
+        "target_previous_observation_id": "DGKC_FY2023_UNCONSOL_FP_current_assets_CUR_2023",
+        "target_current_observation_id": "DGKC_FY2024_UNCONSOL_FP_current_assets_CUR_2024",
+        "related_previous_observation_id": "DGKC_FY2023_UNCONSOL_FP_current_liabilities_CUR_2023",
+        "related_current_observation_id": "DGKC_FY2024_UNCONSOL_FP_current_liabilities_CUR_2024"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "NORMAL",
+          "anomaly_score": 0.34275563661983716
+        },
+        "related": {
+          "classification": "WATCH",
+          "anomaly_score": 6.739625060129358
+        },
+        "priority_year": true
+      },
+      "phase3_references": {
+        "target_contribution_classification": null,
+        "related_contribution_classification": "ASSOCIATIVE_ONLY"
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_CA_CL_V1",
+      "relationship_name": "Current assets and current liabilities",
+      "company_id": "DGKC",
+      "ticker": "DGKC",
+      "reporting_basis": "unconsolidated",
+      "target_metric": "current_assets",
+      "related_metric": "current_liabilities",
+      "target_financial_year": 2025,
+      "related_financial_year": 2025,
+      "previous_financial_year": 2024,
+      "target_previous_value": 41770521000.0,
+      "target_current_value": 47908042000.0,
+      "target_absolute_change": 6137521000.0,
+      "target_percentage_change": 14.693426974492372,
+      "target_direction": "INCREASE",
+      "related_previous_value": 32225717000.0,
+      "related_current_value": 25910920000.0,
+      "related_absolute_change": -6314797000.0,
+      "related_percentage_change": -19.595520558937448,
+      "related_direction": "DECREASE",
+      "directional_relationship": "divergent_totals",
+      "historical_observation_count": 4,
+      "historical_support_count": 4,
+      "persistence_indicator": 4,
+      "relationship_method": "directional_joint_liquidity",
+      "classification": "STRONG_ASSOCIATION",
+      "evidence_strength": "strong_historical",
+      "interpretation": "Current assets and current liabilities moved in a way that may affect short-term financial position; available totals alone do not establish liquidity problems.",
+      "reason": "Current year supports hypothesis; 4/4 evaluable years support; persistence=4.",
+      "forbidden_interpretation_note": "The company has a liquidity crisis.",
+      "phase1_references": {
+        "target_previous_observation_id": "DGKC_FY2024_UNCONSOL_FP_current_assets_CUR_2024",
+        "target_current_observation_id": "DGKC_FY2025_UNCONSOL_FP_current_assets_CUR_2025",
+        "related_previous_observation_id": "DGKC_FY2024_UNCONSOL_FP_current_liabilities_CUR_2024",
+        "related_current_observation_id": "DGKC_FY2025_UNCONSOL_FP_current_liabilities_CUR_2025"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "NORMAL",
+          "anomaly_score": 1.3892558667707078
+        },
+        "related": {
+          "classification": "NORMAL",
+          "anomaly_score": 1.9398482426391523
+        },
+        "priority_year": false
+      },
+      "phase3_references": {
+        "target_contribution_classification": null,
+        "related_contribution_classification": null
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_OP_OCF_V1",
+      "company_id": "DGKC",
+      "ticker": "DGKC",
+      "reporting_basis": "unconsolidated",
+      "target_metric": "operating_profit",
+      "related_metric": "operating_cash_flow",
+      "target_financial_year": null,
+      "related_financial_year": null,
+      "classification": "INSUFFICIENT_HISTORY",
+      "evidence_strength": "none",
+      "interpretation": "No overlapping YoY years for this relationship on this track.",
+      "historical_observation_count": 0,
+      "persistence_indicator": 0,
+      "relationship_method": "directional_divergence",
+      "phase1_references": {},
+      "phase2_references": {},
+      "phase3_references": {},
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "reason": "no_overlapping_years"
+    },
+    {
+      "relationship_id": "REL_PAT_OCF_V1",
+      "company_id": "DGKC",
+      "ticker": "DGKC",
+      "reporting_basis": "unconsolidated",
+      "target_metric": "profit_after_tax",
+      "related_metric": "operating_cash_flow",
+      "target_financial_year": null,
+      "related_financial_year": null,
+      "classification": "INSUFFICIENT_HISTORY",
+      "evidence_strength": "none",
+      "interpretation": "No overlapping YoY years for this relationship on this track.",
+      "historical_observation_count": 0,
+      "persistence_indicator": 0,
+      "relationship_method": "directional_divergence",
+      "phase1_references": {},
+      "phase2_references": {},
+      "phase3_references": {},
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "reason": "no_overlapping_years"
+    },
+    {
+      "relationship_id": "REL_AR_OCF_V1",
+      "company_id": "BWCL",
+      "ticker": "BWCL",
+      "reporting_basis": "separate",
+      "target_metric": "trade_receivables",
+      "related_metric": "operating_cash_flow",
+      "target_financial_year": null,
+      "related_financial_year": null,
+      "classification": "INSUFFICIENT_HISTORY",
+      "evidence_strength": "none",
+      "interpretation": "No overlapping YoY years for this relationship on this track.",
+      "historical_observation_count": 0,
+      "persistence_indicator": 0,
+      "relationship_method": "directional_inverse_wc",
+      "phase1_references": {},
+      "phase2_references": {},
+      "phase3_references": {},
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "reason": "no_overlapping_years"
+    },
+    {
+      "relationship_id": "REL_INV_OCF_V1",
+      "company_id": "BWCL",
+      "ticker": "BWCL",
+      "reporting_basis": "separate",
+      "target_metric": "inventory",
+      "related_metric": "operating_cash_flow",
+      "target_financial_year": null,
+      "related_financial_year": null,
+      "classification": "INSUFFICIENT_HISTORY",
+      "evidence_strength": "none",
+      "interpretation": "No overlapping YoY years for this relationship on this track.",
+      "historical_observation_count": 0,
+      "persistence_indicator": 0,
+      "relationship_method": "directional_inverse_wc",
+      "phase1_references": {},
+      "phase2_references": {},
+      "phase3_references": {},
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "reason": "no_overlapping_years"
+    },
+    {
+      "relationship_id": "REL_REV_AR_V1",
+      "company_id": "BWCL",
+      "ticker": "BWCL",
+      "reporting_basis": "separate",
+      "target_metric": "revenue",
+      "related_metric": "trade_receivables",
+      "target_financial_year": null,
+      "related_financial_year": null,
+      "classification": "INSUFFICIENT_HISTORY",
+      "evidence_strength": "none",
+      "interpretation": "No overlapping YoY years for this relationship on this track.",
+      "historical_observation_count": 0,
+      "persistence_indicator": 0,
+      "relationship_method": "directional_relative_growth",
+      "phase1_references": {},
+      "phase2_references": {},
+      "phase3_references": {},
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "reason": "no_overlapping_years"
+    },
+    {
+      "relationship_id": "REL_STB_FINANCE_V1",
+      "relationship_name": "Short-term borrowings and finance costs",
+      "company_id": "BWCL",
+      "ticker": "BWCL",
+      "reporting_basis": "separate",
+      "target_metric": "short_term_borrowings",
+      "related_metric": "finance_cost",
+      "target_financial_year": 2023,
+      "related_financial_year": 2023,
+      "previous_financial_year": 2022,
+      "target_previous_value": 11985105000.0,
+      "target_current_value": 23292867000.0,
+      "target_absolute_change": 11307762000.0,
+      "target_percentage_change": 94.34846002600729,
+      "target_direction": "INCREASE",
+      "related_previous_value": -1480398000.0,
+      "related_current_value": -6828004000.0,
+      "related_absolute_change": -5347606000.0,
+      "related_percentage_change": 361.22758879706674,
+      "related_direction": "DECREASE",
+      "directional_relationship": "debt_up_burden_up",
+      "historical_observation_count": 1,
+      "historical_support_count": 1,
+      "persistence_indicator": 1,
+      "relationship_method": "directional_debt_finance",
+      "classification": "POSSIBLE_EXPLANATION",
+      "evidence_strength": "single_period",
+      "interpretation": "Finance costs increased alongside short-term borrowings. The movements are directionally consistent with increased financing pressure. Additional periods are needed to strengthen this reading.",
+      "reason": "Only one evaluable overlapping year supports a possible explanation.",
+      "forbidden_interpretation_note": "Short-term borrowing definitively caused higher finance costs.",
+      "phase1_references": {
+        "target_previous_observation_id": "BWCL_FY2022_SEPARATE_FP_short_term_borrowings_CUR_2022",
+        "target_current_observation_id": "BWCL_FY2023_SEPARATE_FP_short_term_borrowings_CUR_2023",
+        "related_previous_observation_id": "BWCL_FY2022_SEPARATE_PL_finance_cost_CUR_2022",
+        "related_current_observation_id": "BWCL_FY2023_SEPARATE_PL_finance_cost_CUR_2023"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "related": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "priority_year": false
+      },
+      "phase3_references": {
+        "target_contribution_classification": null,
+        "related_contribution_classification": null
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_STB_FINANCE_V1",
+      "relationship_name": "Short-term borrowings and finance costs",
+      "company_id": "BWCL",
+      "ticker": "BWCL",
+      "reporting_basis": "separate",
+      "target_metric": "short_term_borrowings",
+      "related_metric": "finance_cost",
+      "target_financial_year": 2024,
+      "related_financial_year": 2024,
+      "previous_financial_year": 2023,
+      "target_previous_value": 23292867000.0,
+      "target_current_value": 12885088000.0,
+      "target_absolute_change": -10407779000.0,
+      "target_percentage_change": -44.68225830680268,
+      "target_direction": "DECREASE",
+      "related_previous_value": -6828004000.0,
+      "related_current_value": -11212392000.0,
+      "related_absolute_change": -4384388000.0,
+      "related_percentage_change": 64.2118545917665,
+      "related_direction": "DECREASE",
+      "directional_relationship": "inconsistent_debt_finance",
+      "historical_observation_count": 2,
+      "historical_support_count": 1,
+      "persistence_indicator": 0,
+      "relationship_method": "directional_debt_finance",
+      "classification": "UNSUPPORTED",
+      "evidence_strength": "contradicted",
+      "interpretation": "Observed pattern (inconsistent_debt_finance) does not support the hypothesized relationship. Debt and finance-cost burden directions diverge",
+      "reason": "Current-year directions contradict the registered hypothesis.",
+      "forbidden_interpretation_note": "Short-term borrowing definitively caused higher finance costs.",
+      "phase1_references": {
+        "target_previous_observation_id": "BWCL_FY2023_SEPARATE_FP_short_term_borrowings_CUR_2023",
+        "target_current_observation_id": "BWCL_FY2024_SEPARATE_FP_short_term_borrowings_CUR_2024",
+        "related_previous_observation_id": "BWCL_FY2023_SEPARATE_PL_finance_cost_CUR_2023",
+        "related_current_observation_id": "BWCL_FY2024_SEPARATE_PL_finance_cost_CUR_2024"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "related": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "priority_year": false
+      },
+      "phase3_references": {
+        "target_contribution_classification": null,
+        "related_contribution_classification": null
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_STB_FINANCE_V1",
+      "relationship_name": "Short-term borrowings and finance costs",
+      "company_id": "BWCL",
+      "ticker": "BWCL",
+      "reporting_basis": "separate",
+      "target_metric": "short_term_borrowings",
+      "related_metric": "finance_cost",
+      "target_financial_year": 2025,
+      "related_financial_year": 2025,
+      "previous_financial_year": 2024,
+      "target_previous_value": 12885088000.0,
+      "target_current_value": 19234966000.0,
+      "target_absolute_change": 6349878000.0,
+      "target_percentage_change": 49.2808275737038,
+      "target_direction": "INCREASE",
+      "related_previous_value": -11212392000.0,
+      "related_current_value": -7625366000.0,
+      "related_absolute_change": 3587026000.0,
+      "related_percentage_change": -31.991621413165007,
+      "related_direction": "INCREASE",
+      "directional_relationship": "inconsistent_debt_finance",
+      "historical_observation_count": 3,
+      "historical_support_count": 1,
+      "persistence_indicator": 0,
+      "relationship_method": "directional_debt_finance",
+      "classification": "UNSUPPORTED",
+      "evidence_strength": "contradicted",
+      "interpretation": "Observed pattern (inconsistent_debt_finance) does not support the hypothesized relationship. Debt and finance-cost burden directions diverge",
+      "reason": "Current-year directions contradict the registered hypothesis.",
+      "forbidden_interpretation_note": "Short-term borrowing definitively caused higher finance costs.",
+      "phase1_references": {
+        "target_previous_observation_id": "BWCL_FY2024_SEPARATE_FP_short_term_borrowings_CUR_2024",
+        "target_current_observation_id": "BWCL_FY2025_SEPARATE_FP_short_term_borrowings_CUR_2025",
+        "related_previous_observation_id": "BWCL_FY2024_SEPARATE_PL_finance_cost_CUR_2024",
+        "related_current_observation_id": "BWCL_FY2025_SEPARATE_PL_finance_cost_CUR_2025"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "NORMAL",
+          "anomaly_score": 0.23721364409824783
+        },
+        "related": {
+          "classification": "WATCH",
+          "anomaly_score": 11.83857447327604
+        },
+        "priority_year": true
+      },
+      "phase3_references": {
+        "target_contribution_classification": null,
+        "related_contribution_classification": "ASSOCIATIVE_ONLY"
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_LTB_FINANCE_V1",
+      "relationship_name": "Long-term borrowings and finance costs",
+      "company_id": "BWCL",
+      "ticker": "BWCL",
+      "reporting_basis": "separate",
+      "target_metric": "long_term_borrowings",
+      "related_metric": "finance_cost",
+      "target_financial_year": 2023,
+      "related_financial_year": 2023,
+      "previous_financial_year": 2022,
+      "target_previous_value": 21982181000.0,
+      "target_current_value": 46338481000.0,
+      "target_absolute_change": 24356300000.0,
+      "target_percentage_change": 110.80019766919398,
+      "target_direction": "INCREASE",
+      "related_previous_value": -1480398000.0,
+      "related_current_value": -6828004000.0,
+      "related_absolute_change": -5347606000.0,
+      "related_percentage_change": 361.22758879706674,
+      "related_direction": "DECREASE",
+      "directional_relationship": "debt_up_burden_up",
+      "historical_observation_count": 1,
+      "historical_support_count": 1,
+      "persistence_indicator": 1,
+      "relationship_method": "directional_debt_finance",
+      "classification": "POSSIBLE_EXPLANATION",
+      "evidence_strength": "single_period",
+      "interpretation": "Finance costs moved alongside long-term borrowings in a directionally consistent way. Additional periods are needed to strengthen this reading.",
+      "reason": "Only one evaluable overlapping year supports a possible explanation.",
+      "forbidden_interpretation_note": "Long-term debt definitively caused the finance-cost change.",
+      "phase1_references": {
+        "target_previous_observation_id": "BWCL_FY2022_SEPARATE_FP_long_term_borrowings_CUR_2022",
+        "target_current_observation_id": "BWCL_FY2023_SEPARATE_FP_long_term_borrowings_CUR_2023",
+        "related_previous_observation_id": "BWCL_FY2022_SEPARATE_PL_finance_cost_CUR_2022",
+        "related_current_observation_id": "BWCL_FY2023_SEPARATE_PL_finance_cost_CUR_2023"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "related": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "priority_year": false
+      },
+      "phase3_references": {
+        "target_contribution_classification": null,
+        "related_contribution_classification": null
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_LTB_FINANCE_V1",
+      "relationship_name": "Long-term borrowings and finance costs",
+      "company_id": "BWCL",
+      "ticker": "BWCL",
+      "reporting_basis": "separate",
+      "target_metric": "long_term_borrowings",
+      "related_metric": "finance_cost",
+      "target_financial_year": 2024,
+      "related_financial_year": 2024,
+      "previous_financial_year": 2023,
+      "target_previous_value": 46338481000.0,
+      "target_current_value": 40682768000.0,
+      "target_absolute_change": -5655713000.0,
+      "target_percentage_change": -12.205218811553188,
+      "target_direction": "DECREASE",
+      "related_previous_value": -6828004000.0,
+      "related_current_value": -11212392000.0,
+      "related_absolute_change": -4384388000.0,
+      "related_percentage_change": 64.2118545917665,
+      "related_direction": "DECREASE",
+      "directional_relationship": "inconsistent_debt_finance",
+      "historical_observation_count": 2,
+      "historical_support_count": 1,
+      "persistence_indicator": 0,
+      "relationship_method": "directional_debt_finance",
+      "classification": "UNSUPPORTED",
+      "evidence_strength": "contradicted",
+      "interpretation": "Observed pattern (inconsistent_debt_finance) does not support the hypothesized relationship. Debt and finance-cost burden directions diverge",
+      "reason": "Current-year directions contradict the registered hypothesis.",
+      "forbidden_interpretation_note": "Long-term debt definitively caused the finance-cost change.",
+      "phase1_references": {
+        "target_previous_observation_id": "BWCL_FY2023_SEPARATE_FP_long_term_borrowings_CUR_2023",
+        "target_current_observation_id": "BWCL_FY2024_SEPARATE_FP_long_term_borrowings_CUR_2024",
+        "related_previous_observation_id": "BWCL_FY2023_SEPARATE_PL_finance_cost_CUR_2023",
+        "related_current_observation_id": "BWCL_FY2024_SEPARATE_PL_finance_cost_CUR_2024"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "related": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "priority_year": false
+      },
+      "phase3_references": {
+        "target_contribution_classification": null,
+        "related_contribution_classification": null
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_LTB_FINANCE_V1",
+      "relationship_name": "Long-term borrowings and finance costs",
+      "company_id": "BWCL",
+      "ticker": "BWCL",
+      "reporting_basis": "separate",
+      "target_metric": "long_term_borrowings",
+      "related_metric": "finance_cost",
+      "target_financial_year": 2025,
+      "related_financial_year": 2025,
+      "previous_financial_year": 2024,
+      "target_previous_value": 40682768000.0,
+      "target_current_value": 29793869000.0,
+      "target_absolute_change": -10888899000.0,
+      "target_percentage_change": -26.7653838106591,
+      "target_direction": "DECREASE",
+      "related_previous_value": -11212392000.0,
+      "related_current_value": -7625366000.0,
+      "related_absolute_change": 3587026000.0,
+      "related_percentage_change": -31.991621413165007,
+      "related_direction": "INCREASE",
+      "directional_relationship": "debt_down_burden_down",
+      "historical_observation_count": 3,
+      "historical_support_count": 2,
+      "persistence_indicator": 1,
+      "relationship_method": "directional_debt_finance",
+      "classification": "MODERATE_ASSOCIATION",
+      "evidence_strength": "moderate_historical",
+      "interpretation": "Finance costs moved alongside long-term borrowings in a directionally consistent way.",
+      "reason": "Current year supports hypothesis; 2/3 evaluable years support.",
+      "forbidden_interpretation_note": "Long-term debt definitively caused the finance-cost change.",
+      "phase1_references": {
+        "target_previous_observation_id": "BWCL_FY2024_SEPARATE_FP_long_term_borrowings_CUR_2024",
+        "target_current_observation_id": "BWCL_FY2025_SEPARATE_FP_long_term_borrowings_CUR_2025",
+        "related_previous_observation_id": "BWCL_FY2024_SEPARATE_PL_finance_cost_CUR_2024",
+        "related_current_observation_id": "BWCL_FY2025_SEPARATE_PL_finance_cost_CUR_2025"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "NORMAL",
+          "anomaly_score": 0.8341812818959741
+        },
+        "related": {
+          "classification": "WATCH",
+          "anomaly_score": 11.83857447327604
+        },
+        "priority_year": true
+      },
+      "phase3_references": {
+        "target_contribution_classification": null,
+        "related_contribution_classification": "ASSOCIATIVE_ONLY"
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_CA_CL_V1",
+      "relationship_name": "Current assets and current liabilities",
+      "company_id": "BWCL",
+      "ticker": "BWCL",
+      "reporting_basis": "separate",
+      "target_metric": "current_assets",
+      "related_metric": "current_liabilities",
+      "target_financial_year": 2025,
+      "related_financial_year": 2025,
+      "previous_financial_year": 2024,
+      "target_previous_value": 30000.0,
+      "target_current_value": 28933822000.0,
+      "target_absolute_change": 28933792000.0,
+      "target_percentage_change": 96445973.33333333,
+      "target_direction": "INCREASE",
+      "related_previous_value": 38295972000.0,
+      "related_current_value": 55584381000.0,
+      "related_absolute_change": 17288409000.0,
+      "related_percentage_change": 45.144196888382936,
+      "related_direction": "INCREASE",
+      "directional_relationship": "co_movement",
+      "historical_observation_count": 1,
+      "historical_support_count": 1,
+      "persistence_indicator": 1,
+      "relationship_method": "directional_joint_liquidity",
+      "classification": "POSSIBLE_EXPLANATION",
+      "evidence_strength": "single_period",
+      "interpretation": "Current assets and current liabilities moved in a way that may affect short-term financial position; available totals alone do not establish liquidity problems. Additional periods are needed to strengthen this reading.",
+      "reason": "Only one evaluable overlapping year supports a possible explanation.",
+      "forbidden_interpretation_note": "The company has a liquidity crisis.",
+      "phase1_references": {
+        "target_previous_observation_id": "BWCL_FY2024_SEPARATE_FP_current_assets_CUR_2024",
+        "target_current_observation_id": "BWCL_FY2025_SEPARATE_FP_current_assets_CUR_2025",
+        "related_previous_observation_id": "BWCL_FY2024_SEPARATE_FP_current_liabilities_CUR_2024",
+        "related_current_observation_id": "BWCL_FY2025_SEPARATE_FP_current_liabilities_CUR_2025"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "related": {
+          "classification": "NORMAL",
+          "anomaly_score": 1.3413367412506776
+        },
+        "priority_year": false
+      },
+      "phase3_references": {
+        "target_contribution_classification": null,
+        "related_contribution_classification": null
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_OP_OCF_V1",
+      "company_id": "BWCL",
+      "ticker": "BWCL",
+      "reporting_basis": "separate",
+      "target_metric": "operating_profit",
+      "related_metric": "operating_cash_flow",
+      "target_financial_year": null,
+      "related_financial_year": null,
+      "classification": "INSUFFICIENT_HISTORY",
+      "evidence_strength": "none",
+      "interpretation": "No overlapping YoY years for this relationship on this track.",
+      "historical_observation_count": 0,
+      "persistence_indicator": 0,
+      "relationship_method": "directional_divergence",
+      "phase1_references": {},
+      "phase2_references": {},
+      "phase3_references": {},
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "reason": "no_overlapping_years"
+    },
+    {
+      "relationship_id": "REL_PAT_OCF_V1",
+      "company_id": "BWCL",
+      "ticker": "BWCL",
+      "reporting_basis": "separate",
+      "target_metric": "profit_after_tax",
+      "related_metric": "operating_cash_flow",
+      "target_financial_year": null,
+      "related_financial_year": null,
+      "classification": "INSUFFICIENT_HISTORY",
+      "evidence_strength": "none",
+      "interpretation": "No overlapping YoY years for this relationship on this track.",
+      "historical_observation_count": 0,
+      "persistence_indicator": 0,
+      "relationship_method": "directional_divergence",
+      "phase1_references": {},
+      "phase2_references": {},
+      "phase3_references": {},
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "reason": "no_overlapping_years"
+    },
+    {
+      "relationship_id": "REL_AR_OCF_V1",
+      "company_id": "PIOC",
+      "ticker": "PIOC",
+      "reporting_basis": "separate",
+      "target_metric": "trade_receivables",
+      "related_metric": "operating_cash_flow",
+      "target_financial_year": null,
+      "related_financial_year": null,
+      "classification": "INSUFFICIENT_HISTORY",
+      "evidence_strength": "none",
+      "interpretation": "No overlapping YoY years for this relationship on this track.",
+      "historical_observation_count": 0,
+      "persistence_indicator": 0,
+      "relationship_method": "directional_inverse_wc",
+      "phase1_references": {},
+      "phase2_references": {},
+      "phase3_references": {},
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "reason": "no_overlapping_years"
+    },
+    {
+      "relationship_id": "REL_INV_OCF_V1",
+      "company_id": "PIOC",
+      "ticker": "PIOC",
+      "reporting_basis": "separate",
+      "target_metric": "inventory",
+      "related_metric": "operating_cash_flow",
+      "target_financial_year": null,
+      "related_financial_year": null,
+      "classification": "INSUFFICIENT_HISTORY",
+      "evidence_strength": "none",
+      "interpretation": "No overlapping YoY years for this relationship on this track.",
+      "historical_observation_count": 0,
+      "persistence_indicator": 0,
+      "relationship_method": "directional_inverse_wc",
+      "phase1_references": {},
+      "phase2_references": {},
+      "phase3_references": {},
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "reason": "no_overlapping_years"
+    },
+    {
+      "relationship_id": "REL_REV_AR_V1",
+      "relationship_name": "Revenue and trade receivables",
+      "company_id": "PIOC",
+      "ticker": "PIOC",
+      "reporting_basis": "separate",
+      "target_metric": "revenue",
+      "related_metric": "trade_receivables",
+      "target_financial_year": 2023,
+      "related_financial_year": 2023,
+      "previous_financial_year": 2022,
+      "target_previous_value": 31879207000.0,
+      "target_current_value": 36165267000.0,
+      "target_absolute_change": 4286060000.0,
+      "target_percentage_change": 13.444688257145168,
+      "target_direction": "INCREASE",
+      "related_previous_value": 1708217000.0,
+      "related_current_value": 1825648000.0,
+      "related_absolute_change": 117431000.0,
+      "related_percentage_change": 6.874477891274937,
+      "related_direction": "INCREASE",
+      "directional_relationship": "receivables_not_outpacing",
+      "historical_observation_count": 1,
+      "historical_support_count": 0,
+      "persistence_indicator": 0,
+      "relationship_method": "directional_relative_growth",
+      "classification": "UNSUPPORTED",
+      "evidence_strength": "contradicted",
+      "interpretation": "Observed pattern (receivables_not_outpacing) does not support the hypothesized relationship. Receivables %Δ 6.874 does not exceed revenue %Δ 13.44",
+      "reason": "Current-year directions contradict the registered hypothesis.",
+      "forbidden_interpretation_note": "Customers delayed payments.",
+      "phase1_references": {
+        "target_previous_observation_id": "PIOC_FY2022_SEPARATE_PL_revenue_CUR_2022",
+        "target_current_observation_id": "PIOC_FY2023_SEPARATE_PL_revenue_CUR_2023",
+        "related_previous_observation_id": "PIOC_FY2022_SEPARATE_FP_trade_receivables_CUR_2022",
+        "related_current_observation_id": "PIOC_FY2023_SEPARATE_FP_trade_receivables_CUR_2023"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "related": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "priority_year": false
+      },
+      "phase3_references": {
+        "target_contribution_classification": null,
+        "related_contribution_classification": null
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_STB_FINANCE_V1",
+      "relationship_name": "Short-term borrowings and finance costs",
+      "company_id": "PIOC",
+      "ticker": "PIOC",
+      "reporting_basis": "separate",
+      "target_metric": "short_term_borrowings",
+      "related_metric": "finance_cost",
+      "target_financial_year": 2022,
+      "related_financial_year": 2022,
+      "previous_financial_year": 2021,
+      "target_previous_value": 5257251000.0,
+      "target_current_value": 4285143000.0,
+      "target_absolute_change": -972108000.0,
+      "target_percentage_change": -18.490804414702666,
+      "target_direction": "DECREASE",
+      "related_previous_value": -1817683000.0,
+      "related_current_value": -2656186000.0,
+      "related_absolute_change": -838503000.0,
+      "related_percentage_change": 46.130320853526165,
+      "related_direction": "DECREASE",
+      "directional_relationship": "inconsistent_debt_finance",
+      "historical_observation_count": 1,
+      "historical_support_count": 0,
+      "persistence_indicator": 0,
+      "relationship_method": "directional_debt_finance",
+      "classification": "UNSUPPORTED",
+      "evidence_strength": "contradicted",
+      "interpretation": "Observed pattern (inconsistent_debt_finance) does not support the hypothesized relationship. Debt and finance-cost burden directions diverge",
+      "reason": "Current-year directions contradict the registered hypothesis.",
+      "forbidden_interpretation_note": "Short-term borrowing definitively caused higher finance costs.",
+      "phase1_references": {
+        "target_previous_observation_id": "PIOC_FY2021_SEPARATE_FP_short_term_borrowings_CUR_2021",
+        "target_current_observation_id": "PIOC_FY2022_SEPARATE_FP_short_term_borrowings_CUR_2022",
+        "related_previous_observation_id": "PIOC_FY2021_SEPARATE_PL_finance_cost_CUR_2021",
+        "related_current_observation_id": "PIOC_FY2022_SEPARATE_PL_finance_cost_CUR_2022"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "related": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "priority_year": false
+      },
+      "phase3_references": {
+        "target_contribution_classification": null,
+        "related_contribution_classification": null
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_STB_FINANCE_V1",
+      "relationship_name": "Short-term borrowings and finance costs",
+      "company_id": "PIOC",
+      "ticker": "PIOC",
+      "reporting_basis": "separate",
+      "target_metric": "short_term_borrowings",
+      "related_metric": "finance_cost",
+      "target_financial_year": 2023,
+      "related_financial_year": 2023,
+      "previous_financial_year": 2022,
+      "target_previous_value": 4285143000.0,
+      "target_current_value": 3961845000.0,
+      "target_absolute_change": -323298000.0,
+      "target_percentage_change": -7.544625698605624,
+      "target_direction": "DECREASE",
+      "related_previous_value": -2656186000.0,
+      "related_current_value": -3197648000.0,
+      "related_absolute_change": -541462000.0,
+      "related_percentage_change": 20.38494292191887,
+      "related_direction": "DECREASE",
+      "directional_relationship": "inconsistent_debt_finance",
+      "historical_observation_count": 2,
+      "historical_support_count": 0,
+      "persistence_indicator": 0,
+      "relationship_method": "directional_debt_finance",
+      "classification": "UNSUPPORTED",
+      "evidence_strength": "contradicted",
+      "interpretation": "Observed pattern (inconsistent_debt_finance) does not support the hypothesized relationship. Debt and finance-cost burden directions diverge",
+      "reason": "Current-year directions contradict the registered hypothesis.",
+      "forbidden_interpretation_note": "Short-term borrowing definitively caused higher finance costs.",
+      "phase1_references": {
+        "target_previous_observation_id": "PIOC_FY2022_SEPARATE_FP_short_term_borrowings_CUR_2022",
+        "target_current_observation_id": "PIOC_FY2023_SEPARATE_FP_short_term_borrowings_CUR_2023",
+        "related_previous_observation_id": "PIOC_FY2022_SEPARATE_PL_finance_cost_CUR_2022",
+        "related_current_observation_id": "PIOC_FY2023_SEPARATE_PL_finance_cost_CUR_2023"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "related": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "priority_year": false
+      },
+      "phase3_references": {
+        "target_contribution_classification": null,
+        "related_contribution_classification": null
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_STB_FINANCE_V1",
+      "relationship_name": "Short-term borrowings and finance costs",
+      "company_id": "PIOC",
+      "ticker": "PIOC",
+      "reporting_basis": "separate",
+      "target_metric": "short_term_borrowings",
+      "related_metric": "finance_cost",
+      "target_financial_year": 2024,
+      "related_financial_year": 2024,
+      "previous_financial_year": 2023,
+      "target_previous_value": 3961845000.0,
+      "target_current_value": 2431737000.0,
+      "target_absolute_change": -1530108000.0,
+      "target_percentage_change": -38.6210969889029,
+      "target_direction": "DECREASE",
+      "related_previous_value": -3197648000.0,
+      "related_current_value": -2805956000.0,
+      "related_absolute_change": 391692000.0,
+      "related_percentage_change": -12.249378293045389,
+      "related_direction": "INCREASE",
+      "directional_relationship": "debt_down_burden_down",
+      "historical_observation_count": 3,
+      "historical_support_count": 1,
+      "persistence_indicator": 1,
+      "relationship_method": "directional_debt_finance",
+      "classification": "TEMPORAL_ASSOCIATION",
+      "evidence_strength": "temporal_only",
+      "interpretation": "Finance costs increased alongside short-term borrowings. The movements are directionally consistent with increased financing pressure.",
+      "reason": "Current year is temporally consistent, but historical support is limited (1/3).",
+      "forbidden_interpretation_note": "Short-term borrowing definitively caused higher finance costs.",
+      "phase1_references": {
+        "target_previous_observation_id": "PIOC_FY2023_SEPARATE_FP_short_term_borrowings_CUR_2023",
+        "target_current_observation_id": "PIOC_FY2024_SEPARATE_FP_short_term_borrowings_CUR_2024",
+        "related_previous_observation_id": "PIOC_FY2023_SEPARATE_PL_finance_cost_CUR_2023",
+        "related_current_observation_id": "PIOC_FY2024_SEPARATE_PL_finance_cost_CUR_2024"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "WATCH",
+          "anomaly_score": 3.155344264187087
+        },
+        "related": {
+          "classification": "WATCH",
+          "anomaly_score": 4.912382130749627
+        },
+        "priority_year": true
+      },
+      "phase3_references": {
+        "target_contribution_classification": "ASSOCIATIVE_ONLY",
+        "related_contribution_classification": "ASSOCIATIVE_ONLY"
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_LTB_FINANCE_V1",
+      "relationship_name": "Long-term borrowings and finance costs",
+      "company_id": "PIOC",
+      "ticker": "PIOC",
+      "reporting_basis": "separate",
+      "target_metric": "long_term_borrowings",
+      "related_metric": "finance_cost",
+      "target_financial_year": 2022,
+      "related_financial_year": 2022,
+      "previous_financial_year": 2021,
+      "target_previous_value": 16794355000.0,
+      "target_current_value": 13775111000.0,
+      "target_absolute_change": -3019244000.0,
+      "target_percentage_change": -17.977731207896937,
+      "target_direction": "DECREASE",
+      "related_previous_value": -1817683000.0,
+      "related_current_value": -2656186000.0,
+      "related_absolute_change": -838503000.0,
+      "related_percentage_change": 46.130320853526165,
+      "related_direction": "DECREASE",
+      "directional_relationship": "inconsistent_debt_finance",
+      "historical_observation_count": 1,
+      "historical_support_count": 0,
+      "persistence_indicator": 0,
+      "relationship_method": "directional_debt_finance",
+      "classification": "UNSUPPORTED",
+      "evidence_strength": "contradicted",
+      "interpretation": "Observed pattern (inconsistent_debt_finance) does not support the hypothesized relationship. Debt and finance-cost burden directions diverge",
+      "reason": "Current-year directions contradict the registered hypothesis.",
+      "forbidden_interpretation_note": "Long-term debt definitively caused the finance-cost change.",
+      "phase1_references": {
+        "target_previous_observation_id": "PIOC_FY2021_SEPARATE_FP_long_term_borrowings_CUR_2021",
+        "target_current_observation_id": "PIOC_FY2022_SEPARATE_FP_long_term_borrowings_CUR_2022",
+        "related_previous_observation_id": "PIOC_FY2021_SEPARATE_PL_finance_cost_CUR_2021",
+        "related_current_observation_id": "PIOC_FY2022_SEPARATE_PL_finance_cost_CUR_2022"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "related": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "priority_year": false
+      },
+      "phase3_references": {
+        "target_contribution_classification": null,
+        "related_contribution_classification": null
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_LTB_FINANCE_V1",
+      "relationship_name": "Long-term borrowings and finance costs",
+      "company_id": "PIOC",
+      "ticker": "PIOC",
+      "reporting_basis": "separate",
+      "target_metric": "long_term_borrowings",
+      "related_metric": "finance_cost",
+      "target_financial_year": 2023,
+      "related_financial_year": 2023,
+      "previous_financial_year": 2022,
+      "target_previous_value": 13775111000.0,
+      "target_current_value": 8033010000.0,
+      "target_absolute_change": -5742101000.0,
+      "target_percentage_change": -41.68460784090959,
+      "target_direction": "DECREASE",
+      "related_previous_value": -2656186000.0,
+      "related_current_value": -3197648000.0,
+      "related_absolute_change": -541462000.0,
+      "related_percentage_change": 20.38494292191887,
+      "related_direction": "DECREASE",
+      "directional_relationship": "inconsistent_debt_finance",
+      "historical_observation_count": 2,
+      "historical_support_count": 0,
+      "persistence_indicator": 0,
+      "relationship_method": "directional_debt_finance",
+      "classification": "UNSUPPORTED",
+      "evidence_strength": "contradicted",
+      "interpretation": "Observed pattern (inconsistent_debt_finance) does not support the hypothesized relationship. Debt and finance-cost burden directions diverge",
+      "reason": "Current-year directions contradict the registered hypothesis.",
+      "forbidden_interpretation_note": "Long-term debt definitively caused the finance-cost change.",
+      "phase1_references": {
+        "target_previous_observation_id": "PIOC_FY2022_SEPARATE_FP_long_term_borrowings_CUR_2022",
+        "target_current_observation_id": "PIOC_FY2023_SEPARATE_FP_long_term_borrowings_CUR_2023",
+        "related_previous_observation_id": "PIOC_FY2022_SEPARATE_PL_finance_cost_CUR_2022",
+        "related_current_observation_id": "PIOC_FY2023_SEPARATE_PL_finance_cost_CUR_2023"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "related": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "priority_year": false
+      },
+      "phase3_references": {
+        "target_contribution_classification": null,
+        "related_contribution_classification": null
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_LTB_FINANCE_V1",
+      "relationship_name": "Long-term borrowings and finance costs",
+      "company_id": "PIOC",
+      "ticker": "PIOC",
+      "reporting_basis": "separate",
+      "target_metric": "long_term_borrowings",
+      "related_metric": "finance_cost",
+      "target_financial_year": 2024,
+      "related_financial_year": 2024,
+      "previous_financial_year": 2023,
+      "target_previous_value": 8033010000.0,
+      "target_current_value": 3301167000.0,
+      "target_absolute_change": -4731843000.0,
+      "target_percentage_change": -58.904980822879594,
+      "target_direction": "DECREASE",
+      "related_previous_value": -3197648000.0,
+      "related_current_value": -2805956000.0,
+      "related_absolute_change": 391692000.0,
+      "related_percentage_change": -12.249378293045389,
+      "related_direction": "INCREASE",
+      "directional_relationship": "debt_down_burden_down",
+      "historical_observation_count": 3,
+      "historical_support_count": 1,
+      "persistence_indicator": 1,
+      "relationship_method": "directional_debt_finance",
+      "classification": "TEMPORAL_ASSOCIATION",
+      "evidence_strength": "temporal_only",
+      "interpretation": "Finance costs moved alongside long-term borrowings in a directionally consistent way.",
+      "reason": "Current year is temporally consistent, but historical support is limited (1/3).",
+      "forbidden_interpretation_note": "Long-term debt definitively caused the finance-cost change.",
+      "phase1_references": {
+        "target_previous_observation_id": "PIOC_FY2023_SEPARATE_FP_long_term_borrowings_CUR_2023",
+        "target_current_observation_id": "PIOC_FY2024_SEPARATE_FP_long_term_borrowings_CUR_2024",
+        "related_previous_observation_id": "PIOC_FY2023_SEPARATE_PL_finance_cost_CUR_2023",
+        "related_current_observation_id": "PIOC_FY2024_SEPARATE_PL_finance_cost_CUR_2024"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "NORMAL",
+          "anomaly_score": 1.654396403574672
+        },
+        "related": {
+          "classification": "WATCH",
+          "anomaly_score": 4.912382130749627
+        },
+        "priority_year": true
+      },
+      "phase3_references": {
+        "target_contribution_classification": null,
+        "related_contribution_classification": "ASSOCIATIVE_ONLY"
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_CA_CL_V1",
+      "relationship_name": "Current assets and current liabilities",
+      "company_id": "PIOC",
+      "ticker": "PIOC",
+      "reporting_basis": "separate",
+      "target_metric": "current_assets",
+      "related_metric": "current_liabilities",
+      "target_financial_year": 2023,
+      "related_financial_year": 2023,
+      "previous_financial_year": 2022,
+      "target_previous_value": 8575070000.0,
+      "target_current_value": 337437000.0,
+      "target_absolute_change": -8237633000.0,
+      "target_percentage_change": -96.06490675877865,
+      "target_direction": "DECREASE",
+      "related_previous_value": 17072823000.0,
+      "related_current_value": 36381609000.0,
+      "related_absolute_change": 19308786000.0,
+      "related_percentage_change": 113.09662145504585,
+      "related_direction": "INCREASE",
+      "directional_relationship": "divergent_totals",
+      "historical_observation_count": 1,
+      "historical_support_count": 1,
+      "persistence_indicator": 1,
+      "relationship_method": "directional_joint_liquidity",
+      "classification": "POSSIBLE_EXPLANATION",
+      "evidence_strength": "single_period",
+      "interpretation": "Current assets and current liabilities moved in a way that may affect short-term financial position; available totals alone do not establish liquidity problems. Additional periods are needed to strengthen this reading.",
+      "reason": "Only one evaluable overlapping year supports a possible explanation.",
+      "forbidden_interpretation_note": "The company has a liquidity crisis.",
+      "phase1_references": {
+        "target_previous_observation_id": "PIOC_FY2022_SEPARATE_FP_current_assets_CUR_2022",
+        "target_current_observation_id": "PIOC_FY2023_SEPARATE_FP_current_assets_CUR_2023",
+        "related_previous_observation_id": "PIOC_FY2022_SEPARATE_FP_current_liabilities_CUR_2022",
+        "related_current_observation_id": "PIOC_FY2023_SEPARATE_FP_current_liabilities_CUR_2023"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "related": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "priority_year": false
+      },
+      "phase3_references": {
+        "target_contribution_classification": null,
+        "related_contribution_classification": null
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_OP_OCF_V1",
+      "relationship_name": "Operating profit and operating cash flow",
+      "company_id": "PIOC",
+      "ticker": "PIOC",
+      "reporting_basis": "separate",
+      "target_metric": "operating_profit",
+      "related_metric": "operating_cash_flow",
+      "target_financial_year": 2024,
+      "related_financial_year": 2024,
+      "previous_financial_year": 2023,
+      "target_previous_value": 8889294000.0,
+      "target_current_value": 10755668000.0,
+      "target_absolute_change": 1866374000.0,
+      "target_percentage_change": 20.995750618665554,
+      "target_direction": "INCREASE",
+      "related_previous_value": 9199576000.0,
+      "related_current_value": 12627643000.0,
+      "related_absolute_change": 3428067000.0,
+      "related_percentage_change": 37.26331517887346,
+      "related_direction": "INCREASE",
+      "directional_relationship": "aligned",
+      "historical_observation_count": 1,
+      "historical_support_count": 0,
+      "persistence_indicator": 0,
+      "relationship_method": "directional_divergence",
+      "classification": "UNSUPPORTED",
+      "evidence_strength": "contradicted",
+      "interpretation": "Observed pattern (aligned) does not support the hypothesized relationship. Profit and OCF moved in the same direction",
+      "reason": "Current-year directions contradict the registered hypothesis.",
+      "forbidden_interpretation_note": "The company manipulated earnings.",
+      "phase1_references": {
+        "target_previous_observation_id": "PIOC_FY2023_SEPARATE_PL_operating_profit_CUR_2023",
+        "target_current_observation_id": "PIOC_FY2024_SEPARATE_PL_operating_profit_CUR_2024",
+        "related_previous_observation_id": "PIOC_FY2023_SEPARATE_CF_operating_cash_flow_CUR_2023",
+        "related_current_observation_id": "PIOC_FY2024_SEPARATE_CF_operating_cash_flow_CUR_2024"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "related": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "priority_year": false
+      },
+      "phase3_references": {
+        "target_contribution_classification": null,
+        "related_contribution_classification": null
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_OP_OCF_V1",
+      "relationship_name": "Operating profit and operating cash flow",
+      "company_id": "PIOC",
+      "ticker": "PIOC",
+      "reporting_basis": "separate",
+      "target_metric": "operating_profit",
+      "related_metric": "operating_cash_flow",
+      "target_financial_year": 2025,
+      "related_financial_year": 2025,
+      "previous_financial_year": 2024,
+      "target_previous_value": 10755668000.0,
+      "target_current_value": 9196253000.0,
+      "target_absolute_change": -1559415000.0,
+      "target_percentage_change": -14.498541606155936,
+      "target_direction": "DECREASE",
+      "related_previous_value": 12627643000.0,
+      "related_current_value": 10690883000.0,
+      "related_absolute_change": -1936760000.0,
+      "related_percentage_change": -15.33746242271816,
+      "related_direction": "DECREASE",
+      "directional_relationship": "aligned",
+      "historical_observation_count": 2,
+      "historical_support_count": 0,
+      "persistence_indicator": 0,
+      "relationship_method": "directional_divergence",
+      "classification": "UNSUPPORTED",
+      "evidence_strength": "contradicted",
+      "interpretation": "Observed pattern (aligned) does not support the hypothesized relationship. Profit and OCF moved in the same direction",
+      "reason": "Current-year directions contradict the registered hypothesis.",
+      "forbidden_interpretation_note": "The company manipulated earnings.",
+      "phase1_references": {
+        "target_previous_observation_id": "PIOC_FY2024_SEPARATE_PL_operating_profit_CUR_2024",
+        "target_current_observation_id": "PIOC_FY2025_SEPARATE_PL_operating_profit_CUR_2025",
+        "related_previous_observation_id": "PIOC_FY2024_SEPARATE_CF_operating_cash_flow_CUR_2024",
+        "related_current_observation_id": "PIOC_FY2025_SEPARATE_CF_operating_cash_flow_CUR_2025"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "WATCH",
+          "anomaly_score": 4.372655330550916
+        },
+        "related": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "priority_year": true
+      },
+      "phase3_references": {
+        "target_contribution_classification": "PARTIAL_MATHEMATICAL",
+        "related_contribution_classification": null
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_PAT_OCF_V1",
+      "relationship_name": "Profit after tax and operating cash flow",
+      "company_id": "PIOC",
+      "ticker": "PIOC",
+      "reporting_basis": "separate",
+      "target_metric": "profit_after_tax",
+      "related_metric": "operating_cash_flow",
+      "target_financial_year": 2024,
+      "related_financial_year": 2024,
+      "previous_financial_year": 2023,
+      "target_previous_value": 2611106000.0,
+      "target_current_value": 5176168000.0,
+      "target_absolute_change": 2565062000.0,
+      "target_percentage_change": 98.23660931421398,
+      "target_direction": "INCREASE",
+      "related_previous_value": 9199576000.0,
+      "related_current_value": 12627643000.0,
+      "related_absolute_change": 3428067000.0,
+      "related_percentage_change": 37.26331517887346,
+      "related_direction": "INCREASE",
+      "directional_relationship": "aligned",
+      "historical_observation_count": 1,
+      "historical_support_count": 0,
+      "persistence_indicator": 0,
+      "relationship_method": "directional_divergence",
+      "classification": "UNSUPPORTED",
+      "evidence_strength": "contradicted",
+      "interpretation": "Observed pattern (aligned) does not support the hypothesized relationship. Profit and OCF moved in the same direction",
+      "reason": "Current-year directions contradict the registered hypothesis.",
+      "forbidden_interpretation_note": "Accounting fraud is proven by profit–cash divergence.",
+      "phase1_references": {
+        "target_previous_observation_id": "PIOC_FY2023_SEPARATE_PL_profit_after_tax_CUR_2023",
+        "target_current_observation_id": "PIOC_FY2024_SEPARATE_PL_profit_after_tax_CUR_2024",
+        "related_previous_observation_id": "PIOC_FY2023_SEPARATE_CF_operating_cash_flow_CUR_2023",
+        "related_current_observation_id": "PIOC_FY2024_SEPARATE_CF_operating_cash_flow_CUR_2024"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "NORMAL",
+          "anomaly_score": 0.3267483088502755
+        },
+        "related": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "priority_year": false
+      },
+      "phase3_references": {
+        "target_contribution_classification": null,
+        "related_contribution_classification": null
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "relationship_id": "REL_PAT_OCF_V1",
+      "relationship_name": "Profit after tax and operating cash flow",
+      "company_id": "PIOC",
+      "ticker": "PIOC",
+      "reporting_basis": "separate",
+      "target_metric": "profit_after_tax",
+      "related_metric": "operating_cash_flow",
+      "target_financial_year": 2025,
+      "related_financial_year": 2025,
+      "previous_financial_year": 2024,
+      "target_previous_value": 5176168000.0,
+      "target_current_value": 4876097000.0,
+      "target_absolute_change": -300071000.0,
+      "target_percentage_change": -5.797165007009046,
+      "target_direction": "DECREASE",
+      "related_previous_value": 12627643000.0,
+      "related_current_value": 10690883000.0,
+      "related_absolute_change": -1936760000.0,
+      "related_percentage_change": -15.33746242271816,
+      "related_direction": "DECREASE",
+      "directional_relationship": "aligned",
+      "historical_observation_count": 2,
+      "historical_support_count": 0,
+      "persistence_indicator": 0,
+      "relationship_method": "directional_divergence",
+      "classification": "UNSUPPORTED",
+      "evidence_strength": "contradicted",
+      "interpretation": "Observed pattern (aligned) does not support the hypothesized relationship. Profit and OCF moved in the same direction",
+      "reason": "Current-year directions contradict the registered hypothesis.",
+      "forbidden_interpretation_note": "Accounting fraud is proven by profit–cash divergence.",
+      "phase1_references": {
+        "target_previous_observation_id": "PIOC_FY2024_SEPARATE_PL_profit_after_tax_CUR_2024",
+        "target_current_observation_id": "PIOC_FY2025_SEPARATE_PL_profit_after_tax_CUR_2025",
+        "related_previous_observation_id": "PIOC_FY2024_SEPARATE_CF_operating_cash_flow_CUR_2024",
+        "related_current_observation_id": "PIOC_FY2025_SEPARATE_CF_operating_cash_flow_CUR_2025"
+      },
+      "phase2_references": {
+        "target": {
+          "classification": "NORMAL",
+          "anomaly_score": 1.3929345194619063
+        },
+        "related": {
+          "classification": "INSUFFICIENT_HISTORY",
+          "anomaly_score": null
+        },
+        "priority_year": false
+      },
+      "phase3_references": {
+        "target_contribution_classification": null,
+        "related_contribution_classification": null
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    }
+  ],
+  "summary": {
+    "companies_evaluated": 3,
+    "company_tracks": {
+      "DGKC": "unconsolidated",
+      "BWCL": "separate",
+      "PIOC": "separate"
+    },
+    "candidate_relationships_registered": 8,
+    "relationship_year_evaluations": 48,
+    "evaluations_with_overlapping_years": 39,
+    "priority_phase2_linked_evaluations": 14,
+    "classification_counts": {
+      "UNSUPPORTED": 22,
+      "TEMPORAL_ASSOCIATION": 4,
+      "POSSIBLE_EXPLANATION": 6,
+      "MODERATE_ASSOCIATION": 5,
+      "STRONG_ASSOCIATION": 2,
+      "INSUFFICIENT_HISTORY": 9
+    },
+    "direct_mathematical": 0,
+    "strong_association": 2,
+    "moderate_association": 5,
+    "temporal_association": 4,
+    "possible_explanation": 6,
+    "unsupported": 22,
+    "insufficient_history": 9
+  },
+  "wave2": {
+    "batch": "batch1_strong_eligible",
+    "company_tracks": {
+      "DGKC": "unconsolidated",
+      "BWCL": "separate",
+      "PIOC": "separate"
+    },
+    "generated_at_utc": "2026-12-08T14:11:40.803241+00:00"
+  }
+}

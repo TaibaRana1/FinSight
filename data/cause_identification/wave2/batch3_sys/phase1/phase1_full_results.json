@@ -1,0 +1,1359 @@
+{
+  "generated_at_utc": "2026-12-08T14:17:40.882498+00:00",
+  "phase": "cause_identification_wave2_batch3_sys_phase1",
+  "stage_b_validation": {
+    "stage_b_path": "C:\\Users\\fatima.tariq\\Music\\FinSight\\data\\processed\\phase15_dataset_remediation\\stage_b\\corrected_observations.csv",
+    "row_count": 8154,
+    "current_period_rows": 4082,
+    "comparative_period_rows": 4072,
+    "usable_current_analysis_pkr_rows": 3347,
+    "standardized_metric_count": 28,
+    "expected_row_count": 8154,
+    "row_count_matches_expected": true,
+    "phase1_metrics_present": [
+      "administrative_expenses",
+      "cash_and_cash_equivalents",
+      "cost_of_sales",
+      "current_assets",
+      "current_liabilities",
+      "finance_cost",
+      "gross_profit",
+      "inventory",
+      "long_term_borrowings",
+      "operating_cash_flow",
+      "operating_profit",
+      "profit_after_tax",
+      "revenue",
+      "short_term_borrowings",
+      "trade_receivables"
+    ],
+    "phase1_metrics_missing_from_stage_b": []
+  },
+  "metric_dictionary": {
+    "phase1_supported": [
+      {
+        "canonical": "revenue",
+        "display_name": "Revenue",
+        "statement_family": "income_statement",
+        "aliases": [
+          "sales",
+          "turnover"
+        ],
+        "notes": ""
+      },
+      {
+        "canonical": "cost_of_sales",
+        "display_name": "Cost of sales",
+        "statement_family": "income_statement",
+        "aliases": [
+          "cogs",
+          "cost_of_goods_sold"
+        ],
+        "notes": ""
+      },
+      {
+        "canonical": "gross_profit",
+        "display_name": "Gross profit",
+        "statement_family": "income_statement",
+        "aliases": [],
+        "notes": ""
+      },
+      {
+        "canonical": "administrative_expenses",
+        "display_name": "Administrative expenses",
+        "statement_family": "income_statement",
+        "aliases": [
+          "admin_expenses",
+          "administrative_expense"
+        ],
+        "notes": ""
+      },
+      {
+        "canonical": "finance_cost",
+        "display_name": "Finance costs",
+        "statement_family": "income_statement",
+        "aliases": [
+          "finance_costs",
+          "interest_expense",
+          "finance_expense"
+        ],
+        "notes": ""
+      },
+      {
+        "canonical": "operating_profit",
+        "display_name": "Operating profit",
+        "statement_family": "income_statement",
+        "aliases": [
+          "ebit"
+        ],
+        "notes": ""
+      },
+      {
+        "canonical": "profit_after_tax",
+        "display_name": "Net profit",
+        "statement_family": "income_statement",
+        "aliases": [
+          "net_profit",
+          "profit_for_the_year",
+          "pat"
+        ],
+        "notes": "Alias for net profit; do not conflate with profit_before_tax."
+      },
+      {
+        "canonical": "trade_receivables",
+        "display_name": "Trade receivables",
+        "statement_family": "balance_sheet",
+        "aliases": [
+          "receivables",
+          "trade_debtors"
+        ],
+        "notes": ""
+      },
+      {
+        "canonical": "inventory",
+        "display_name": "Inventory",
+        "statement_family": "balance_sheet",
+        "aliases": [
+          "inventories",
+          "stock"
+        ],
+        "notes": ""
+      },
+      {
+        "canonical": "cash_and_cash_equivalents",
+        "display_name": "Cash and cash equivalents",
+        "statement_family": "balance_sheet",
+        "aliases": [
+          "cash",
+          "cash_equivalents"
+        ],
+        "notes": ""
+      },
+      {
+        "canonical": "current_assets",
+        "display_name": "Current assets",
+        "statement_family": "balance_sheet",
+        "aliases": [],
+        "notes": ""
+      },
+      {
+        "canonical": "current_liabilities",
+        "display_name": "Current liabilities",
+        "statement_family": "balance_sheet",
+        "aliases": [],
+        "notes": ""
+      },
+      {
+        "canonical": "short_term_borrowings",
+        "display_name": "Short-term borrowings",
+        "statement_family": "balance_sheet",
+        "aliases": [
+          "short_term_debt",
+          "current_borrowings"
+        ],
+        "notes": "Debt component; total_debt is not a Stage B metric."
+      },
+      {
+        "canonical": "long_term_borrowings",
+        "display_name": "Long-term borrowings",
+        "statement_family": "balance_sheet",
+        "aliases": [
+          "long_term_debt",
+          "non_current_borrowings",
+          "ltd"
+        ],
+        "notes": "Debt component; total_debt is not a Stage B metric."
+      },
+      {
+        "canonical": "operating_cash_flow",
+        "display_name": "Operating cash flow",
+        "statement_family": "cash_flow",
+        "aliases": [
+          "ocf",
+          "cash_from_operations",
+          "net_cash_from_operating_activities"
+        ],
+        "notes": ""
+      }
+    ],
+    "unsupported": [
+      {
+        "canonical": "trade_payables",
+        "display_name": "Trade payables",
+        "statement_family": "balance_sheet",
+        "aliases": [
+          "accounts_payable",
+          "payables"
+        ],
+        "notes": "Absent from Stage B standardized schema."
+      },
+      {
+        "canonical": "selling_expenses",
+        "display_name": "Selling expenses",
+        "statement_family": "income_statement",
+        "aliases": [
+          "selling_and_distribution"
+        ],
+        "notes": "No separate selling line; distribution_cost exists but is not in Phase 1 priority set."
+      },
+      {
+        "canonical": "total_debt",
+        "display_name": "Total debt",
+        "statement_family": "balance_sheet",
+        "aliases": [
+          "total_borrowings"
+        ],
+        "notes": "Not in Stage B. Use short_term_borrowings and long_term_borrowings separately; do not silently sum."
+      }
+    ]
+  },
+  "default_tracks": {
+    "SYS": "unconsolidated"
+  },
+  "company_eligibility": [
+    {
+      "company_id": "SYS",
+      "ticker": "SYS",
+      "reporting_basis": "unconsolidated",
+      "in_tier_a_scope": false,
+      "company_eligibility_status": "PARTIALLY_ELIGIBLE",
+      "reasons": [
+        "Outside Tier A default tracks.",
+        "0 metric(s) ELIGIBLE, 8 PARTIALLY_ELIGIBLE, 7 not comparable for YoY."
+      ],
+      "metrics_eligible": [],
+      "metrics_partial": [
+        "revenue",
+        "gross_profit",
+        "administrative_expenses",
+        "finance_cost",
+        "operating_profit",
+        "profit_after_tax",
+        "cash_and_cash_equivalents",
+        "current_assets"
+      ],
+      "metrics_ineligible": [
+        "cost_of_sales",
+        "trade_receivables",
+        "inventory",
+        "current_liabilities",
+        "short_term_borrowings",
+        "long_term_borrowings",
+        "operating_cash_flow"
+      ],
+      "metric_results": [
+        {
+          "company_id": "SYS",
+          "ticker": "SYS",
+          "reporting_basis": "unconsolidated",
+          "canonical_metric": "revenue",
+          "eligibility_status": "PARTIALLY_ELIGIBLE",
+          "reasons": [],
+          "usable_years": [
+            2023,
+            2024
+          ],
+          "consecutive_run_years": [
+            2023,
+            2024
+          ],
+          "consecutive_run_length": 2,
+          "evidence_status": "COMPLETE",
+          "comparability_status": "COMPARABLE_YOY",
+          "observation_ids_by_year": {
+            "2023": "SYS_FY2023_UNCONSOL_PL_revenue_CUR_2023",
+            "2024": "SYS_FY2024_UNCONSOL_PL_revenue_CUR_2024"
+          },
+          "duplicate_years": [],
+          "excluded": [
+            {
+              "reason_code": "INCOMPATIBLE_BASIS",
+              "detail": "Observation basis 'consolidated' != requested 'unconsolidated'.",
+              "observation_id": "SYS_FY2023_CONSOL_PL_revenue_CUR_2023",
+              "company_id": "SYS",
+              "metric": "revenue",
+              "financial_year": 2023,
+              "reporting_basis": "consolidated"
+            },
+            {
+              "reason_code": "non_current_period",
+              "detail": "Excluded from numerical series: non_current_period",
+              "observation_id": "SYS_FY2023_UNCONSOL_PL_revenue_CMP_2022",
+              "company_id": "SYS",
+              "metric": "revenue",
+              "financial_year": 2023,
+              "reporting_basis": "unconsolidated"
+            },
+            {
+              "reason_code": "INCOMPATIBLE_BASIS",
+              "detail": "Observation basis 'consolidated' != requested 'unconsolidated'.",
+              "observation_id": "SYS_FY2024_CONSOL_PL_revenue_CUR_2024",
+              "company_id": "SYS",
+              "metric": "revenue",
+              "financial_year": 2024,
+              "reporting_basis": "consolidated"
+            },
+            {
+              "reason_code": "non_current_period",
+              "detail": "Excluded from numerical series: non_current_period",
+              "observation_id": "SYS_FY2024_UNCONSOL_PL_revenue_CMP_2023",
+              "company_id": "SYS",
+              "metric": "revenue",
+              "financial_year": 2024,
+              "reporting_basis": "unconsolidated"
+            }
+          ]
+        },
+        {
+          "company_id": "SYS",
+          "ticker": "SYS",
+          "reporting_basis": "unconsolidated",
+          "canonical_metric": "cost_of_sales",
+          "eligibility_status": "INELIGIBLE",
+          "reasons": [
+            "No usable current-period observations for this company/basis/metric."
+          ],
+          "usable_years": [],
+          "consecutive_run_years": [],
+          "consecutive_run_length": 0,
+          "evidence_status": "MISSING",
+          "comparability_status": "NOT_COMPARABLE",
+          "observation_ids_by_year": {},
+          "duplicate_years": [],
+          "excluded": []
+        },
+        {
+          "company_id": "SYS",
+          "ticker": "SYS",
+          "reporting_basis": "unconsolidated",
+          "canonical_metric": "gross_profit",
+          "eligibility_status": "PARTIALLY_ELIGIBLE",
+          "reasons": [],
+          "usable_years": [
+            2023,
+            2024
+          ],
+          "consecutive_run_years": [
+            2023,
+            2024
+          ],
+          "consecutive_run_length": 2,
+          "evidence_status": "COMPLETE",
+          "comparability_status": "COMPARABLE_YOY",
+          "observation_ids_by_year": {
+            "2023": "SYS_FY2023_UNCONSOL_PL_gross_profit_CUR_2023",
+            "2024": "SYS_FY2024_UNCONSOL_PL_gross_profit_CUR_2024"
+          },
+          "duplicate_years": [],
+          "excluded": [
+            {
+              "reason_code": "INCOMPATIBLE_BASIS",
+              "detail": "Observation basis 'consolidated' != requested 'unconsolidated'.",
+              "observation_id": "SYS_FY2023_CONSOL_PL_gross_profit_CUR_2023",
+              "company_id": "SYS",
+              "metric": "gross_profit",
+              "financial_year": 2023,
+              "reporting_basis": "consolidated"
+            },
+            {
+              "reason_code": "non_current_period",
+              "detail": "Excluded from numerical series: non_current_period",
+              "observation_id": "SYS_FY2023_UNCONSOL_PL_gross_profit_CMP_2022",
+              "company_id": "SYS",
+              "metric": "gross_profit",
+              "financial_year": 2023,
+              "reporting_basis": "unconsolidated"
+            },
+            {
+              "reason_code": "INCOMPATIBLE_BASIS",
+              "detail": "Observation basis 'consolidated' != requested 'unconsolidated'.",
+              "observation_id": "SYS_FY2024_CONSOL_PL_gross_profit_CUR_2024",
+              "company_id": "SYS",
+              "metric": "gross_profit",
+              "financial_year": 2024,
+              "reporting_basis": "consolidated"
+            },
+            {
+              "reason_code": "non_current_period",
+              "detail": "Excluded from numerical series: non_current_period",
+              "observation_id": "SYS_FY2024_UNCONSOL_PL_gross_profit_CMP_2023",
+              "company_id": "SYS",
+              "metric": "gross_profit",
+              "financial_year": 2024,
+              "reporting_basis": "unconsolidated"
+            }
+          ]
+        },
+        {
+          "company_id": "SYS",
+          "ticker": "SYS",
+          "reporting_basis": "unconsolidated",
+          "canonical_metric": "administrative_expenses",
+          "eligibility_status": "PARTIALLY_ELIGIBLE",
+          "reasons": [],
+          "usable_years": [
+            2023,
+            2024
+          ],
+          "consecutive_run_years": [
+            2023,
+            2024
+          ],
+          "consecutive_run_length": 2,
+          "evidence_status": "COMPLETE",
+          "comparability_status": "COMPARABLE_YOY",
+          "observation_ids_by_year": {
+            "2023": "SYS_FY2023_UNCONSOL_PL_administrative_expenses_CUR_2023",
+            "2024": "SYS_FY2024_UNCONSOL_PL_administrative_expenses_CUR_2024"
+          },
+          "duplicate_years": [],
+          "excluded": [
+            {
+              "reason_code": "INCOMPATIBLE_BASIS",
+              "detail": "Observation basis 'consolidated' != requested 'unconsolidated'.",
+              "observation_id": "SYS_FY2023_CONSOL_PL_administrative_expenses_CUR_2023",
+              "company_id": "SYS",
+              "metric": "administrative_expenses",
+              "financial_year": 2023,
+              "reporting_basis": "consolidated"
+            },
+            {
+              "reason_code": "non_current_period",
+              "detail": "Excluded from numerical series: non_current_period",
+              "observation_id": "SYS_FY2023_UNCONSOL_PL_administrative_expenses_CMP_2022",
+              "company_id": "SYS",
+              "metric": "administrative_expenses",
+              "financial_year": 2023,
+              "reporting_basis": "unconsolidated"
+            },
+            {
+              "reason_code": "INCOMPATIBLE_BASIS",
+              "detail": "Observation basis 'consolidated' != requested 'unconsolidated'.",
+              "observation_id": "SYS_FY2024_CONSOL_PL_administrative_expenses_CUR_2024",
+              "company_id": "SYS",
+              "metric": "administrative_expenses",
+              "financial_year": 2024,
+              "reporting_basis": "consolidated"
+            },
+            {
+              "reason_code": "non_current_period",
+              "detail": "Excluded from numerical series: non_current_period",
+              "observation_id": "SYS_FY2024_UNCONSOL_PL_administrative_expenses_CMP_2023",
+              "company_id": "SYS",
+              "metric": "administrative_expenses",
+              "financial_year": 2024,
+              "reporting_basis": "unconsolidated"
+            }
+          ]
+        },
+        {
+          "company_id": "SYS",
+          "ticker": "SYS",
+          "reporting_basis": "unconsolidated",
+          "canonical_metric": "finance_cost",
+          "eligibility_status": "PARTIALLY_ELIGIBLE",
+          "reasons": [],
+          "usable_years": [
+            2023,
+            2024
+          ],
+          "consecutive_run_years": [
+            2023,
+            2024
+          ],
+          "consecutive_run_length": 2,
+          "evidence_status": "COMPLETE",
+          "comparability_status": "COMPARABLE_YOY",
+          "observation_ids_by_year": {
+            "2023": "SYS_FY2023_UNCONSOL_PL_finance_cost_CUR_2023",
+            "2024": "SYS_FY2024_UNCONSOL_PL_finance_cost_CUR_2024"
+          },
+          "duplicate_years": [],
+          "excluded": [
+            {
+              "reason_code": "INCOMPATIBLE_BASIS",
+              "detail": "Observation basis 'consolidated' != requested 'unconsolidated'.",
+              "observation_id": "SYS_FY2023_CONSOL_PL_finance_cost_CUR_2023",
+              "company_id": "SYS",
+              "metric": "finance_cost",
+              "financial_year": 2023,
+              "reporting_basis": "consolidated"
+            },
+            {
+              "reason_code": "non_current_period",
+              "detail": "Excluded from numerical series: non_current_period",
+              "observation_id": "SYS_FY2023_UNCONSOL_PL_finance_cost_CMP_2022",
+              "company_id": "SYS",
+              "metric": "finance_cost",
+              "financial_year": 2023,
+              "reporting_basis": "unconsolidated"
+            },
+            {
+              "reason_code": "INCOMPATIBLE_BASIS",
+              "detail": "Observation basis 'consolidated' != requested 'unconsolidated'.",
+              "observation_id": "SYS_FY2024_CONSOL_PL_finance_cost_CUR_2024",
+              "company_id": "SYS",
+              "metric": "finance_cost",
+              "financial_year": 2024,
+              "reporting_basis": "consolidated"
+            },
+            {
+              "reason_code": "non_current_period",
+              "detail": "Excluded from numerical series: non_current_period",
+              "observation_id": "SYS_FY2024_UNCONSOL_PL_finance_cost_CMP_2023",
+              "company_id": "SYS",
+              "metric": "finance_cost",
+              "financial_year": 2024,
+              "reporting_basis": "unconsolidated"
+            }
+          ]
+        },
+        {
+          "company_id": "SYS",
+          "ticker": "SYS",
+          "reporting_basis": "unconsolidated",
+          "canonical_metric": "operating_profit",
+          "eligibility_status": "PARTIALLY_ELIGIBLE",
+          "reasons": [],
+          "usable_years": [
+            2023,
+            2024
+          ],
+          "consecutive_run_years": [
+            2023,
+            2024
+          ],
+          "consecutive_run_length": 2,
+          "evidence_status": "COMPLETE",
+          "comparability_status": "COMPARABLE_YOY",
+          "observation_ids_by_year": {
+            "2023": "SYS_FY2023_UNCONSOL_PL_operating_profit_CUR_2023",
+            "2024": "SYS_FY2024_UNCONSOL_PL_operating_profit_CUR_2024"
+          },
+          "duplicate_years": [],
+          "excluded": [
+            {
+              "reason_code": "INCOMPATIBLE_BASIS",
+              "detail": "Observation basis 'consolidated' != requested 'unconsolidated'.",
+              "observation_id": "SYS_FY2023_CONSOL_PL_operating_profit_CUR_2023",
+              "company_id": "SYS",
+              "metric": "operating_profit",
+              "financial_year": 2023,
+              "reporting_basis": "consolidated"
+            },
+            {
+              "reason_code": "non_current_period",
+              "detail": "Excluded from numerical series: non_current_period",
+              "observation_id": "SYS_FY2023_UNCONSOL_PL_operating_profit_CMP_2022",
+              "company_id": "SYS",
+              "metric": "operating_profit",
+              "financial_year": 2023,
+              "reporting_basis": "unconsolidated"
+            },
+            {
+              "reason_code": "INCOMPATIBLE_BASIS",
+              "detail": "Observation basis 'consolidated' != requested 'unconsolidated'.",
+              "observation_id": "SYS_FY2024_CONSOL_PL_operating_profit_CUR_2024",
+              "company_id": "SYS",
+              "metric": "operating_profit",
+              "financial_year": 2024,
+              "reporting_basis": "consolidated"
+            },
+            {
+              "reason_code": "non_current_period",
+              "detail": "Excluded from numerical series: non_current_period",
+              "observation_id": "SYS_FY2024_UNCONSOL_PL_operating_profit_CMP_2023",
+              "company_id": "SYS",
+              "metric": "operating_profit",
+              "financial_year": 2024,
+              "reporting_basis": "unconsolidated"
+            }
+          ]
+        },
+        {
+          "company_id": "SYS",
+          "ticker": "SYS",
+          "reporting_basis": "unconsolidated",
+          "canonical_metric": "profit_after_tax",
+          "eligibility_status": "PARTIALLY_ELIGIBLE",
+          "reasons": [],
+          "usable_years": [
+            2023,
+            2024
+          ],
+          "consecutive_run_years": [
+            2023,
+            2024
+          ],
+          "consecutive_run_length": 2,
+          "evidence_status": "COMPLETE",
+          "comparability_status": "COMPARABLE_YOY",
+          "observation_ids_by_year": {
+            "2023": "SYS_FY2023_UNCONSOL_PL_profit_after_tax_CUR_2023",
+            "2024": "SYS_FY2024_UNCONSOL_PL_profit_after_tax_CUR_2024"
+          },
+          "duplicate_years": [],
+          "excluded": [
+            {
+              "reason_code": "INCOMPATIBLE_BASIS",
+              "detail": "Observation basis 'consolidated' != requested 'unconsolidated'.",
+              "observation_id": "SYS_FY2023_CONSOL_PL_profit_after_tax_CUR_2023",
+              "company_id": "SYS",
+              "metric": "profit_after_tax",
+              "financial_year": 2023,
+              "reporting_basis": "consolidated"
+            },
+            {
+              "reason_code": "non_current_period",
+              "detail": "Excluded from numerical series: non_current_period",
+              "observation_id": "SYS_FY2023_UNCONSOL_PL_profit_after_tax_CMP_2022",
+              "company_id": "SYS",
+              "metric": "profit_after_tax",
+              "financial_year": 2023,
+              "reporting_basis": "unconsolidated"
+            },
+            {
+              "reason_code": "INCOMPATIBLE_BASIS",
+              "detail": "Observation basis 'consolidated' != requested 'unconsolidated'.",
+              "observation_id": "SYS_FY2024_CONSOL_PL_profit_after_tax_CUR_2024",
+              "company_id": "SYS",
+              "metric": "profit_after_tax",
+              "financial_year": 2024,
+              "reporting_basis": "consolidated"
+            },
+            {
+              "reason_code": "non_current_period",
+              "detail": "Excluded from numerical series: non_current_period",
+              "observation_id": "SYS_FY2024_UNCONSOL_PL_profit_after_tax_CMP_2023",
+              "company_id": "SYS",
+              "metric": "profit_after_tax",
+              "financial_year": 2024,
+              "reporting_basis": "unconsolidated"
+            }
+          ]
+        },
+        {
+          "company_id": "SYS",
+          "ticker": "SYS",
+          "reporting_basis": "unconsolidated",
+          "canonical_metric": "trade_receivables",
+          "eligibility_status": "INSUFFICIENT_HISTORY",
+          "reasons": [
+            "Only one usable year; YoY change requires at least two consecutive years."
+          ],
+          "usable_years": [
+            2024
+          ],
+          "consecutive_run_years": [
+            2024
+          ],
+          "consecutive_run_length": 1,
+          "evidence_status": "COMPLETE",
+          "comparability_status": "NOT_COMPARABLE",
+          "observation_ids_by_year": {
+            "2024": "SYS_FY2024_UNCONSOL_FP_trade_receivables_CUR_2024"
+          },
+          "duplicate_years": [],
+          "excluded": [
+            {
+              "reason_code": "INCOMPATIBLE_BASIS",
+              "detail": "Observation basis 'consolidated' != requested 'unconsolidated'.",
+              "observation_id": "SYS_FY2024_CONSOL_FP_trade_receivables_CUR_2024",
+              "company_id": "SYS",
+              "metric": "trade_receivables",
+              "financial_year": 2024,
+              "reporting_basis": "consolidated"
+            },
+            {
+              "reason_code": "non_current_period",
+              "detail": "Excluded from numerical series: non_current_period",
+              "observation_id": "SYS_FY2024_UNCONSOL_FP_trade_receivables_CMP_2023",
+              "company_id": "SYS",
+              "metric": "trade_receivables",
+              "financial_year": 2024,
+              "reporting_basis": "unconsolidated"
+            }
+          ]
+        },
+        {
+          "company_id": "SYS",
+          "ticker": "SYS",
+          "reporting_basis": "unconsolidated",
+          "canonical_metric": "inventory",
+          "eligibility_status": "INELIGIBLE",
+          "reasons": [
+            "No usable current-period observations for this company/basis/metric."
+          ],
+          "usable_years": [],
+          "consecutive_run_years": [],
+          "consecutive_run_length": 0,
+          "evidence_status": "MISSING",
+          "comparability_status": "NOT_COMPARABLE",
+          "observation_ids_by_year": {},
+          "duplicate_years": [],
+          "excluded": []
+        },
+        {
+          "company_id": "SYS",
+          "ticker": "SYS",
+          "reporting_basis": "unconsolidated",
+          "canonical_metric": "cash_and_cash_equivalents",
+          "eligibility_status": "PARTIALLY_ELIGIBLE",
+          "reasons": [],
+          "usable_years": [
+            2023,
+            2024
+          ],
+          "consecutive_run_years": [
+            2023,
+            2024
+          ],
+          "consecutive_run_length": 2,
+          "evidence_status": "COMPLETE",
+          "comparability_status": "COMPARABLE_YOY",
+          "observation_ids_by_year": {
+            "2023": "SYS_FY2023_UNCONSOL_FP_cash_and_cash_equivalents_CUR_2023",
+            "2024": "SYS_FY2024_UNCONSOL_FP_cash_and_cash_equivalents_CUR_2024"
+          },
+          "duplicate_years": [],
+          "excluded": [
+            {
+              "reason_code": "INCOMPATIBLE_BASIS",
+              "detail": "Observation basis 'consolidated' != requested 'unconsolidated'.",
+              "observation_id": "SYS_FY2023_CONSOL_FP_cash_and_cash_equivalents_CUR_2023",
+              "company_id": "SYS",
+              "metric": "cash_and_cash_equivalents",
+              "financial_year": 2023,
+              "reporting_basis": "consolidated"
+            },
+            {
+              "reason_code": "non_current_period",
+              "detail": "Excluded from numerical series: non_current_period",
+              "observation_id": "SYS_FY2023_UNCONSOL_FP_cash_and_cash_equivalents_CMP_2022",
+              "company_id": "SYS",
+              "metric": "cash_and_cash_equivalents",
+              "financial_year": 2023,
+              "reporting_basis": "unconsolidated"
+            },
+            {
+              "reason_code": "INCOMPATIBLE_BASIS",
+              "detail": "Observation basis 'consolidated' != requested 'unconsolidated'.",
+              "observation_id": "SYS_FY2024_CONSOL_FP_cash_and_cash_equivalents_CUR_2024",
+              "company_id": "SYS",
+              "metric": "cash_and_cash_equivalents",
+              "financial_year": 2024,
+              "reporting_basis": "consolidated"
+            },
+            {
+              "reason_code": "non_current_period",
+              "detail": "Excluded from numerical series: non_current_period",
+              "observation_id": "SYS_FY2024_UNCONSOL_FP_cash_and_cash_equivalents_CMP_2023",
+              "company_id": "SYS",
+              "metric": "cash_and_cash_equivalents",
+              "financial_year": 2024,
+              "reporting_basis": "unconsolidated"
+            }
+          ]
+        },
+        {
+          "company_id": "SYS",
+          "ticker": "SYS",
+          "reporting_basis": "unconsolidated",
+          "canonical_metric": "current_assets",
+          "eligibility_status": "PARTIALLY_ELIGIBLE",
+          "reasons": [],
+          "usable_years": [
+            2023,
+            2024
+          ],
+          "consecutive_run_years": [
+            2023,
+            2024
+          ],
+          "consecutive_run_length": 2,
+          "evidence_status": "COMPLETE",
+          "comparability_status": "COMPARABLE_YOY",
+          "observation_ids_by_year": {
+            "2023": "SYS_FY2023_UNCONSOL_FP_current_assets_CUR_2023",
+            "2024": "SYS_FY2024_UNCONSOL_FP_current_assets_CUR_2024"
+          },
+          "duplicate_years": [],
+          "excluded": [
+            {
+              "reason_code": "INCOMPATIBLE_BASIS",
+              "detail": "Observation basis 'consolidated' != requested 'unconsolidated'.",
+              "observation_id": "SYS_FY2023_CONSOL_FP_current_assets_CUR_2023",
+              "company_id": "SYS",
+              "metric": "current_assets",
+              "financial_year": 2023,
+              "reporting_basis": "consolidated"
+            },
+            {
+              "reason_code": "non_current_period",
+              "detail": "Excluded from numerical series: non_current_period",
+              "observation_id": "SYS_FY2023_UNCONSOL_FP_current_assets_CMP_2022",
+              "company_id": "SYS",
+              "metric": "current_assets",
+              "financial_year": 2023,
+              "reporting_basis": "unconsolidated"
+            },
+            {
+              "reason_code": "INCOMPATIBLE_BASIS",
+              "detail": "Observation basis 'consolidated' != requested 'unconsolidated'.",
+              "observation_id": "SYS_FY2024_CONSOL_FP_current_assets_CUR_2024",
+              "company_id": "SYS",
+              "metric": "current_assets",
+              "financial_year": 2024,
+              "reporting_basis": "consolidated"
+            },
+            {
+              "reason_code": "non_current_period",
+              "detail": "Excluded from numerical series: non_current_period",
+              "observation_id": "SYS_FY2024_UNCONSOL_FP_current_assets_CMP_2023",
+              "company_id": "SYS",
+              "metric": "current_assets",
+              "financial_year": 2024,
+              "reporting_basis": "unconsolidated"
+            }
+          ]
+        },
+        {
+          "company_id": "SYS",
+          "ticker": "SYS",
+          "reporting_basis": "unconsolidated",
+          "canonical_metric": "current_liabilities",
+          "eligibility_status": "INSUFFICIENT_HISTORY",
+          "reasons": [
+            "Only one usable year; YoY change requires at least two consecutive years."
+          ],
+          "usable_years": [
+            2024
+          ],
+          "consecutive_run_years": [
+            2024
+          ],
+          "consecutive_run_length": 1,
+          "evidence_status": "COMPLETE",
+          "comparability_status": "NOT_COMPARABLE",
+          "observation_ids_by_year": {
+            "2024": "SYS_FY2024_UNCONSOL_FP_current_liabilities_CUR_2024"
+          },
+          "duplicate_years": [],
+          "excluded": [
+            {
+              "reason_code": "INCOMPATIBLE_BASIS",
+              "detail": "Observation basis 'consolidated' != requested 'unconsolidated'.",
+              "observation_id": "SYS_FY2023_CONSOL_FP_current_liabilities_CUR_2023",
+              "company_id": "SYS",
+              "metric": "current_liabilities",
+              "financial_year": 2023,
+              "reporting_basis": "consolidated"
+            },
+            {
+              "reason_code": "INCOMPATIBLE_BASIS",
+              "detail": "Observation basis 'consolidated' != requested 'unconsolidated'.",
+              "observation_id": "SYS_FY2024_CONSOL_FP_current_liabilities_CUR_2024",
+              "company_id": "SYS",
+              "metric": "current_liabilities",
+              "financial_year": 2024,
+              "reporting_basis": "consolidated"
+            },
+            {
+              "reason_code": "non_current_period",
+              "detail": "Excluded from numerical series: non_current_period",
+              "observation_id": "SYS_FY2024_UNCONSOL_FP_current_liabilities_CMP_2023",
+              "company_id": "SYS",
+              "metric": "current_liabilities",
+              "financial_year": 2024,
+              "reporting_basis": "unconsolidated"
+            }
+          ]
+        },
+        {
+          "company_id": "SYS",
+          "ticker": "SYS",
+          "reporting_basis": "unconsolidated",
+          "canonical_metric": "short_term_borrowings",
+          "eligibility_status": "INSUFFICIENT_HISTORY",
+          "reasons": [
+            "Only one usable year; YoY change requires at least two consecutive years."
+          ],
+          "usable_years": [
+            2024
+          ],
+          "consecutive_run_years": [
+            2024
+          ],
+          "consecutive_run_length": 1,
+          "evidence_status": "COMPLETE",
+          "comparability_status": "NOT_COMPARABLE",
+          "observation_ids_by_year": {
+            "2024": "SYS_FY2024_UNCONSOL_FP_short_term_borrowings_CUR_2024"
+          },
+          "duplicate_years": [],
+          "excluded": [
+            {
+              "reason_code": "INCOMPATIBLE_BASIS",
+              "detail": "Observation basis 'consolidated' != requested 'unconsolidated'.",
+              "observation_id": "SYS_FY2023_CONSOL_FP_short_term_borrowings_CUR_2023",
+              "company_id": "SYS",
+              "metric": "short_term_borrowings",
+              "financial_year": 2023,
+              "reporting_basis": "consolidated"
+            },
+            {
+              "reason_code": "INCOMPATIBLE_BASIS",
+              "detail": "Observation basis 'consolidated' != requested 'unconsolidated'.",
+              "observation_id": "SYS_FY2024_CONSOL_FP_short_term_borrowings_CUR_2024",
+              "company_id": "SYS",
+              "metric": "short_term_borrowings",
+              "financial_year": 2024,
+              "reporting_basis": "consolidated"
+            },
+            {
+              "reason_code": "non_current_period",
+              "detail": "Excluded from numerical series: non_current_period",
+              "observation_id": "SYS_FY2024_UNCONSOL_FP_short_term_borrowings_CMP_2023",
+              "company_id": "SYS",
+              "metric": "short_term_borrowings",
+              "financial_year": 2024,
+              "reporting_basis": "unconsolidated"
+            }
+          ]
+        },
+        {
+          "company_id": "SYS",
+          "ticker": "SYS",
+          "reporting_basis": "unconsolidated",
+          "canonical_metric": "long_term_borrowings",
+          "eligibility_status": "INELIGIBLE",
+          "reasons": [
+            "No usable current-period observations for this company/basis/metric."
+          ],
+          "usable_years": [],
+          "consecutive_run_years": [],
+          "consecutive_run_length": 0,
+          "evidence_status": "MISSING",
+          "comparability_status": "NOT_COMPARABLE",
+          "observation_ids_by_year": {},
+          "duplicate_years": [],
+          "excluded": []
+        },
+        {
+          "company_id": "SYS",
+          "ticker": "SYS",
+          "reporting_basis": "unconsolidated",
+          "canonical_metric": "operating_cash_flow",
+          "eligibility_status": "INELIGIBLE",
+          "reasons": [
+            "No usable current-period observations for this company/basis/metric."
+          ],
+          "usable_years": [],
+          "consecutive_run_years": [],
+          "consecutive_run_length": 0,
+          "evidence_status": "MISSING",
+          "comparability_status": "NOT_COMPARABLE",
+          "observation_ids_by_year": {},
+          "duplicate_years": [],
+          "excluded": []
+        }
+      ]
+    }
+  ],
+  "financial_changes": [
+    {
+      "company_id": "SYS",
+      "ticker": "SYS",
+      "financial_year": 2024,
+      "previous_financial_year": 2023,
+      "reporting_basis": "unconsolidated",
+      "metric_name": "revenue",
+      "canonical_metric": "revenue",
+      "previous_value": 32037995164.0,
+      "current_value": 38526983552.0,
+      "absolute_change": 6488988388.0,
+      "percentage_change": 20.254040100772144,
+      "change_direction": "INCREASE",
+      "unit": "analysis_value_pkr",
+      "currency": "PKR",
+      "eligibility_status": "PARTIALLY_ELIGIBLE",
+      "comparability_status": "COMPARABLE_YOY",
+      "evidence_status": "COMPLETE",
+      "source_reference": {
+        "previous_observation_id": "SYS_FY2023_UNCONSOL_PL_revenue_CUR_2023",
+        "current_observation_id": "SYS_FY2024_UNCONSOL_PL_revenue_CUR_2024",
+        "previous_source_pdf": "data/raw/company_expansion/technology/SYS/annual/FY2023.pdf",
+        "previous_source_page": 117,
+        "current_source_pdf": "data/raw/company_expansion/technology/SYS/annual/FY2024.pdf",
+        "current_source_page": 118,
+        "previous_evidence_ref_id": null,
+        "current_evidence_ref_id": null,
+        "previous_original_unit": "absolute",
+        "current_original_unit": "absolute",
+        "value_field": "analysis_value_pkr"
+      },
+      "calculation_status": "OK",
+      "previous_observation_id": "SYS_FY2023_UNCONSOL_PL_revenue_CUR_2023",
+      "current_observation_id": "SYS_FY2024_UNCONSOL_PL_revenue_CUR_2024",
+      "trend_window_years": [
+        2023,
+        2024
+      ],
+      "trend_values": [
+        32037995164.0,
+        38526983552.0
+      ],
+      "notes": []
+    },
+    {
+      "company_id": "SYS",
+      "ticker": "SYS",
+      "financial_year": 2024,
+      "previous_financial_year": 2023,
+      "reporting_basis": "unconsolidated",
+      "metric_name": "gross_profit",
+      "canonical_metric": "gross_profit",
+      "previous_value": 9616693532.0,
+      "current_value": 9561288554.0,
+      "absolute_change": -55404978.0,
+      "percentage_change": -0.5761333437073494,
+      "change_direction": "DECREASE",
+      "unit": "analysis_value_pkr",
+      "currency": "PKR",
+      "eligibility_status": "PARTIALLY_ELIGIBLE",
+      "comparability_status": "COMPARABLE_YOY",
+      "evidence_status": "COMPLETE",
+      "source_reference": {
+        "previous_observation_id": "SYS_FY2023_UNCONSOL_PL_gross_profit_CUR_2023",
+        "current_observation_id": "SYS_FY2024_UNCONSOL_PL_gross_profit_CUR_2024",
+        "previous_source_pdf": "data/raw/company_expansion/technology/SYS/annual/FY2023.pdf",
+        "previous_source_page": 117,
+        "current_source_pdf": "data/raw/company_expansion/technology/SYS/annual/FY2024.pdf",
+        "current_source_page": 118,
+        "previous_evidence_ref_id": null,
+        "current_evidence_ref_id": null,
+        "previous_original_unit": "absolute",
+        "current_original_unit": "absolute",
+        "value_field": "analysis_value_pkr"
+      },
+      "calculation_status": "OK",
+      "previous_observation_id": "SYS_FY2023_UNCONSOL_PL_gross_profit_CUR_2023",
+      "current_observation_id": "SYS_FY2024_UNCONSOL_PL_gross_profit_CUR_2024",
+      "trend_window_years": [
+        2023,
+        2024
+      ],
+      "trend_values": [
+        9616693532.0,
+        9561288554.0
+      ],
+      "notes": []
+    },
+    {
+      "company_id": "SYS",
+      "ticker": "SYS",
+      "financial_year": 2024,
+      "previous_financial_year": 2023,
+      "reporting_basis": "unconsolidated",
+      "metric_name": "administrative_expenses",
+      "canonical_metric": "administrative_expenses",
+      "previous_value": -2085697629.0,
+      "current_value": -2511514952.0,
+      "absolute_change": -425817323.0,
+      "percentage_change": 20.416062092574784,
+      "change_direction": "DECREASE",
+      "unit": "analysis_value_pkr",
+      "currency": "PKR",
+      "eligibility_status": "PARTIALLY_ELIGIBLE",
+      "comparability_status": "COMPARABLE_YOY",
+      "evidence_status": "COMPLETE",
+      "source_reference": {
+        "previous_observation_id": "SYS_FY2023_UNCONSOL_PL_administrative_expenses_CUR_2023",
+        "current_observation_id": "SYS_FY2024_UNCONSOL_PL_administrative_expenses_CUR_2024",
+        "previous_source_pdf": "data/raw/company_expansion/technology/SYS/annual/FY2023.pdf",
+        "previous_source_page": 117,
+        "current_source_pdf": "data/raw/company_expansion/technology/SYS/annual/FY2024.pdf",
+        "current_source_page": 118,
+        "previous_evidence_ref_id": null,
+        "current_evidence_ref_id": null,
+        "previous_original_unit": "absolute",
+        "current_original_unit": "absolute",
+        "value_field": "analysis_value_pkr"
+      },
+      "calculation_status": "OK_NEGATIVE_PRIOR",
+      "previous_observation_id": "SYS_FY2023_UNCONSOL_PL_administrative_expenses_CUR_2023",
+      "current_observation_id": "SYS_FY2024_UNCONSOL_PL_administrative_expenses_CUR_2024",
+      "trend_window_years": [
+        2023,
+        2024
+      ],
+      "trend_values": [
+        -2085697629.0,
+        -2511514952.0
+      ],
+      "notes": [
+        "Previous value is negative; percentage uses signed previous as denominator and may be counterintuitive — interpret with absolute change."
+      ]
+    },
+    {
+      "company_id": "SYS",
+      "ticker": "SYS",
+      "financial_year": 2024,
+      "previous_financial_year": 2023,
+      "reporting_basis": "unconsolidated",
+      "metric_name": "finance_cost",
+      "canonical_metric": "finance_cost",
+      "previous_value": -664179989.0,
+      "current_value": -235179969.0,
+      "absolute_change": 429000020.0,
+      "percentage_change": -64.59092822804091,
+      "change_direction": "INCREASE",
+      "unit": "analysis_value_pkr",
+      "currency": "PKR",
+      "eligibility_status": "PARTIALLY_ELIGIBLE",
+      "comparability_status": "COMPARABLE_YOY",
+      "evidence_status": "COMPLETE",
+      "source_reference": {
+        "previous_observation_id": "SYS_FY2023_UNCONSOL_PL_finance_cost_CUR_2023",
+        "current_observation_id": "SYS_FY2024_UNCONSOL_PL_finance_cost_CUR_2024",
+        "previous_source_pdf": "data/raw/company_expansion/technology/SYS/annual/FY2023.pdf",
+        "previous_source_page": 117,
+        "current_source_pdf": "data/raw/company_expansion/technology/SYS/annual/FY2024.pdf",
+        "current_source_page": 118,
+        "previous_evidence_ref_id": null,
+        "current_evidence_ref_id": null,
+        "previous_original_unit": "absolute",
+        "current_original_unit": "absolute",
+        "value_field": "analysis_value_pkr"
+      },
+      "calculation_status": "OK_NEGATIVE_PRIOR",
+      "previous_observation_id": "SYS_FY2023_UNCONSOL_PL_finance_cost_CUR_2023",
+      "current_observation_id": "SYS_FY2024_UNCONSOL_PL_finance_cost_CUR_2024",
+      "trend_window_years": [
+        2023,
+        2024
+      ],
+      "trend_values": [
+        -664179989.0,
+        -235179969.0
+      ],
+      "notes": [
+        "Previous value is negative; percentage uses signed previous as denominator and may be counterintuitive — interpret with absolute change."
+      ]
+    },
+    {
+      "company_id": "SYS",
+      "ticker": "SYS",
+      "financial_year": 2024,
+      "previous_financial_year": 2023,
+      "reporting_basis": "unconsolidated",
+      "metric_name": "operating_profit",
+      "canonical_metric": "operating_profit",
+      "previous_value": 7096705165.0,
+      "current_value": 5598355720.0,
+      "absolute_change": -1498349445.0,
+      "percentage_change": -21.11331117980861,
+      "change_direction": "DECREASE",
+      "unit": "analysis_value_pkr",
+      "currency": "PKR",
+      "eligibility_status": "PARTIALLY_ELIGIBLE",
+      "comparability_status": "COMPARABLE_YOY",
+      "evidence_status": "COMPLETE",
+      "source_reference": {
+        "previous_observation_id": "SYS_FY2023_UNCONSOL_PL_operating_profit_CUR_2023",
+        "current_observation_id": "SYS_FY2024_UNCONSOL_PL_operating_profit_CUR_2024",
+        "previous_source_pdf": "data/raw/company_expansion/technology/SYS/annual/FY2023.pdf",
+        "previous_source_page": 117,
+        "current_source_pdf": "data/raw/company_expansion/technology/SYS/annual/FY2024.pdf",
+        "current_source_page": 118,
+        "previous_evidence_ref_id": null,
+        "current_evidence_ref_id": null,
+        "previous_original_unit": "absolute",
+        "current_original_unit": "absolute",
+        "value_field": "analysis_value_pkr"
+      },
+      "calculation_status": "OK",
+      "previous_observation_id": "SYS_FY2023_UNCONSOL_PL_operating_profit_CUR_2023",
+      "current_observation_id": "SYS_FY2024_UNCONSOL_PL_operating_profit_CUR_2024",
+      "trend_window_years": [
+        2023,
+        2024
+      ],
+      "trend_values": [
+        7096705165.0,
+        5598355720.0
+      ],
+      "notes": []
+    },
+    {
+      "company_id": "SYS",
+      "ticker": "SYS",
+      "financial_year": 2024,
+      "previous_financial_year": 2023,
+      "reporting_basis": "unconsolidated",
+      "metric_name": "profit_after_tax",
+      "canonical_metric": "profit_after_tax",
+      "previous_value": 8559160491.0,
+      "current_value": 6115297176.0,
+      "absolute_change": -2443863315.0,
+      "percentage_change": -28.552605335181347,
+      "change_direction": "DECREASE",
+      "unit": "analysis_value_pkr",
+      "currency": "PKR",
+      "eligibility_status": "PARTIALLY_ELIGIBLE",
+      "comparability_status": "COMPARABLE_YOY",
+      "evidence_status": "COMPLETE",
+      "source_reference": {
+        "previous_observation_id": "SYS_FY2023_UNCONSOL_PL_profit_after_tax_CUR_2023",
+        "current_observation_id": "SYS_FY2024_UNCONSOL_PL_profit_after_tax_CUR_2024",
+        "previous_source_pdf": "data/raw/company_expansion/technology/SYS/annual/FY2023.pdf",
+        "previous_source_page": 117,
+        "current_source_pdf": "data/raw/company_expansion/technology/SYS/annual/FY2024.pdf",
+        "current_source_page": 118,
+        "previous_evidence_ref_id": null,
+        "current_evidence_ref_id": null,
+        "previous_original_unit": "absolute",
+        "current_original_unit": "absolute",
+        "value_field": "analysis_value_pkr"
+      },
+      "calculation_status": "OK",
+      "previous_observation_id": "SYS_FY2023_UNCONSOL_PL_profit_after_tax_CUR_2023",
+      "current_observation_id": "SYS_FY2024_UNCONSOL_PL_profit_after_tax_CUR_2024",
+      "trend_window_years": [
+        2023,
+        2024
+      ],
+      "trend_values": [
+        8559160491.0,
+        6115297176.0
+      ],
+      "notes": []
+    },
+    {
+      "company_id": "SYS",
+      "ticker": "SYS",
+      "financial_year": 2024,
+      "previous_financial_year": 2023,
+      "reporting_basis": "unconsolidated",
+      "metric_name": "cash_and_cash_equivalents",
+      "canonical_metric": "cash_and_cash_equivalents",
+      "previous_value": 1441973473.0,
+      "current_value": 1489699594.0,
+      "absolute_change": 47726121.0,
+      "percentage_change": 3.3097780155904437,
+      "change_direction": "INCREASE",
+      "unit": "analysis_value_pkr",
+      "currency": "PKR",
+      "eligibility_status": "PARTIALLY_ELIGIBLE",
+      "comparability_status": "COMPARABLE_YOY",
+      "evidence_status": "COMPLETE",
+      "source_reference": {
+        "previous_observation_id": "SYS_FY2023_UNCONSOL_FP_cash_and_cash_equivalents_CUR_2023",
+        "current_observation_id": "SYS_FY2024_UNCONSOL_FP_cash_and_cash_equivalents_CUR_2024",
+        "previous_source_pdf": "data/raw/company_expansion/technology/SYS/annual/FY2023.pdf",
+        "previous_source_page": 116,
+        "current_source_pdf": "data/raw/company_expansion/technology/SYS/annual/FY2024.pdf",
+        "current_source_page": 117,
+        "previous_evidence_ref_id": null,
+        "current_evidence_ref_id": null,
+        "previous_original_unit": "absolute",
+        "current_original_unit": "absolute",
+        "value_field": "analysis_value_pkr"
+      },
+      "calculation_status": "OK",
+      "previous_observation_id": "SYS_FY2023_UNCONSOL_FP_cash_and_cash_equivalents_CUR_2023",
+      "current_observation_id": "SYS_FY2024_UNCONSOL_FP_cash_and_cash_equivalents_CUR_2024",
+      "trend_window_years": [
+        2023,
+        2024
+      ],
+      "trend_values": [
+        1441973473.0,
+        1489699594.0
+      ],
+      "notes": []
+    },
+    {
+      "company_id": "SYS",
+      "ticker": "SYS",
+      "financial_year": 2024,
+      "previous_financial_year": 2023,
+      "reporting_basis": "unconsolidated",
+      "metric_name": "current_assets",
+      "canonical_metric": "current_assets",
+      "previous_value": 23362885786.0,
+      "current_value": 30356375277.0,
+      "absolute_change": 6993489491.0,
+      "percentage_change": 29.934185164705916,
+      "change_direction": "INCREASE",
+      "unit": "analysis_value_pkr",
+      "currency": "PKR",
+      "eligibility_status": "PARTIALLY_ELIGIBLE",
+      "comparability_status": "COMPARABLE_YOY",
+      "evidence_status": "COMPLETE",
+      "source_reference": {
+        "previous_observation_id": "SYS_FY2023_UNCONSOL_FP_current_assets_CUR_2023",
+        "current_observation_id": "SYS_FY2024_UNCONSOL_FP_current_assets_CUR_2024",
+        "previous_source_pdf": "data/raw/company_expansion/technology/SYS/annual/FY2023.pdf",
+        "previous_source_page": 116,
+        "current_source_pdf": "data/raw/company_expansion/technology/SYS/annual/FY2024.pdf",
+        "current_source_page": 117,
+        "previous_evidence_ref_id": null,
+        "current_evidence_ref_id": null,
+        "previous_original_unit": "absolute",
+        "current_original_unit": "absolute",
+        "value_field": "analysis_value_pkr"
+      },
+      "calculation_status": "OK",
+      "previous_observation_id": "SYS_FY2023_UNCONSOL_FP_current_assets_CUR_2023",
+      "current_observation_id": "SYS_FY2024_UNCONSOL_FP_current_assets_CUR_2024",
+      "trend_window_years": [
+        2023,
+        2024
+      ],
+      "trend_values": [
+        23362885786.0,
+        30356375277.0
+      ],
+      "notes": []
+    }
+  ],
+  "summary": {
+    "companies_evaluated": 1,
+    "companies_with_any_eligible_metric": 1,
+    "companies_fully_eligible_status": [],
+    "companies_partially_eligible_status": [
+      "SYS"
+    ],
+    "supported_metrics": [
+      "revenue",
+      "cost_of_sales",
+      "gross_profit",
+      "administrative_expenses",
+      "finance_cost",
+      "operating_profit",
+      "profit_after_tax",
+      "trade_receivables",
+      "inventory",
+      "cash_and_cash_equivalents",
+      "current_assets",
+      "current_liabilities",
+      "short_term_borrowings",
+      "long_term_borrowings",
+      "operating_cash_flow"
+    ],
+    "comparable_change_records": 8,
+    "change_records_by_calculation_status": {
+      "OK": 6,
+      "OK_NEGATIVE_PRIOR": 2
+    },
+    "exclusion_reason_counts": {
+      "INCOMPATIBLE_BASIS": 21,
+      "non_current_period": 19
+    },
+    "tier_a_phase1_metric_non_current_rows_seen": 19,
+    "company_tracks": {
+      "SYS": "unconsolidated"
+    }
+  }
+}

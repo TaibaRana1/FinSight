@@ -51,6 +51,7 @@ from ccai.api import create_ccai_blueprint  # noqa: E402
 from cause_identification.api import create_causes_blueprint  # noqa: E402
 from platform_kernel.api import create_dossier_blueprint  # noqa: E402
 from fraud.api import create_fraud_blueprint  # noqa: E402
+from platform_kernel.dossier.service import dossier_catalog  # noqa: E402
 from platform_kernel.reporting_nav import (  # noqa: E402
     MID1_SAMPLE_COMPANIES,
     MODULE_LABELS,
@@ -255,10 +256,46 @@ def dossier_index():
     """Primary Financial Intelligence Dossier (Milestone 4–7)."""
     requested_company = request.args.get("company") or request.args.get("ticker")
     requested_period = request.args.get("period")
+    catalog = dossier_catalog()
+    # Server-render eligible options from the canonical catalog so the picker
+    # is not solely dependent on a later client fetch (and matches API eligibility).
+    picker_companies = []
+    for c in catalog.get("companies") or []:
+        if c.get("dossier_supported") is False:
+            continue
+        lanes = []
+        if c.get("mid2_trust_available") or (c.get("lanes") or {}).get("mid2_trust"):
+            lanes.append("Trust")
+        if c.get("cause_identification_available") or (c.get("lanes") or {}).get(
+            "cause_identification"
+        ):
+            lanes.append("Causes")
+        if c.get("ccai_available") or (c.get("lanes") or {}).get("ccai"):
+            lanes.append("CCAI")
+        trust_only = c.get("coverage_class") == "trust_only" or (
+            not c.get("coverage_class")
+            and "Trust" in lanes
+            and "Causes" not in lanes
+            and "CCAI" not in lanes
+        )
+        label = f"{c['company_id']} — {c.get('display_name') or c['company_id']}"
+        if trust_only:
+            label += " [Trust-only]"
+        elif lanes:
+            label += f" ({', '.join(lanes)})"
+        picker_companies.append(
+            {
+                "company_id": c["company_id"],
+                "label": label,
+                "coverage_class": c.get("coverage_class"),
+            }
+        )
     return render_template(
         "dossier/app.html",
         enterprise_origin=_enterprise_origin(),
         nav_context=build_context(requested_company, requested_period),
+        dossier_catalog=catalog,
+        dossier_picker_companies=picker_companies,
     )
 
 
@@ -492,6 +529,27 @@ def api_mid2_bundle():
         return jsonify({"error": f"Bundle integrity check failed: {error}"}), 409
     except (OSError, json.JSONDecodeError) as error:
         return jsonify({"error": str(error)}), 500
+
+
+@app.route("/api/mid2/report-view")
+def api_mid2_report_view():
+    """Structured analyst report (sections A–I) for one company-year; read-only, no network."""
+    import report_view  # noqa: WPS433 - local module, imported lazily
+
+    company, period = _mid2_request_args()
+    try:
+        bundle = mid2_web.load_bundle(company, period)
+    except mid2_web.BundleRequestError as error:
+        return jsonify({"error": str(error)}), _request_error_status(error)
+    except mid2_web.BundleNotGenerated as error:
+        return jsonify({"error": str(error), "not_generated": True}), 404
+    except mid2_web.BundleMismatch as error:
+        return jsonify({"error": f"Bundle integrity check failed: {error}"}), 409
+    except (OSError, json.JSONDecodeError) as error:
+        return jsonify({"error": str(error)}), 500
+    company_id = (bundle.get("company") or {}).get("ticker")
+    period_id = (bundle.get("company") or {}).get("period")
+    return jsonify(report_view.build(bundle, report_view.causes_for(company_id, period_id)))
 
 
 @app.route("/api/mid2/independent-coverage")

@@ -1,0 +1,838 @@
+{
+  "audit_title": "Causes Wave 2 readiness audit",
+  "tier_a_integrated": [
+    "FCCL",
+    "KML",
+    "KOHC",
+    "KTML",
+    "MLCF",
+    "NCL",
+    "NML",
+    "SFL"
+  ],
+  "optional_companies_constant": [
+    "ATRL",
+    "FATIMA",
+    "SEARL"
+  ],
+  "mid2_eligible_count": 27,
+  "priority_trust_only": [
+    "SYS",
+    "HCAR",
+    "HUBC",
+    "ILP",
+    "INDU",
+    "KAPCO",
+    "LUCK",
+    "PRL",
+    "SEARL"
+  ],
+  "batch_summary": {
+    "already_integrated": [
+      "FCCL",
+      "KML",
+      "KOHC",
+      "KTML",
+      "MLCF",
+      "NCL",
+      "NML",
+      "SFL"
+    ],
+    "needs_stage_b_or_mid2_ingest": [
+      "ILP",
+      "LUCK"
+    ],
+    "wave2_needs_metric_repair": [
+      "ACPL",
+      "GATM",
+      "HUBC",
+      "INDU"
+    ],
+    "wave2_research_ready": [
+      "ATRL",
+      "BWCL",
+      "DGKC",
+      "FATIMA",
+      "KAPCO",
+      "PIOC",
+      "POWER",
+      "SEARL"
+    ],
+    "wave2_thin_history": [
+      "ANL",
+      "FML",
+      "HCAR",
+      "PRL",
+      "SYS"
+    ]
+  },
+  "companies": [
+    {
+      "company_id": "ACPL",
+      "in_tier_a_causes": false,
+      "in_mid2_eligible": true,
+      "in_dossier_trust_only_priority": false,
+      "optional_listed": false,
+      "best_basis": "unconsolidated",
+      "years": [
+        2023
+      ],
+      "n_years": 1,
+      "metrics_in_latest_year": 11,
+      "eligibility_status": "INSUFFICIENT_HISTORY",
+      "n_eligible_metrics": 0,
+      "n_partial_metrics": 0,
+      "eligible_metrics": [],
+      "research_batch_hint": "wave2_needs_metric_repair",
+      "notes": [
+        "fewer_than_3_years_on_best_track"
+      ]
+    },
+    {
+      "company_id": "ANL",
+      "in_tier_a_causes": false,
+      "in_mid2_eligible": true,
+      "in_dossier_trust_only_priority": false,
+      "optional_listed": false,
+      "best_basis": "separate",
+      "years": [
+        2021,
+        2022
+      ],
+      "n_years": 2,
+      "metrics_in_latest_year": 14,
+      "eligibility_status": "PARTIALLY_ELIGIBLE",
+      "n_eligible_metrics": 0,
+      "n_partial_metrics": 14,
+      "eligible_metrics": [],
+      "research_batch_hint": "wave2_thin_history",
+      "notes": [
+        "fewer_than_3_years_on_best_track",
+        "stage_b_research_ready_candidate"
+      ]
+    },
+    {
+      "company_id": "ATRL",
+      "in_tier_a_causes": false,
+      "in_mid2_eligible": true,
+      "in_dossier_trust_only_priority": false,
+      "optional_listed": true,
+      "best_basis": "separate",
+      "years": [
+        2022,
+        2023,
+        2024
+      ],
+      "n_years": 3,
+      "metrics_in_latest_year": 11,
+      "eligibility_status": "PARTIALLY_ELIGIBLE",
+      "n_eligible_metrics": 0,
+      "n_partial_metrics": 12,
+      "eligible_metrics": [],
+      "research_batch_hint": "wave2_research_ready",
+      "notes": [
+        "listed_as_OPTIONAL_COMPANIES in metric_dictionary",
+        "stage_b_research_ready_candidate"
+      ]
+    },
+    {
+      "company_id": "BWCL",
+      "in_tier_a_causes": false,
+      "in_mid2_eligible": true,
+      "in_dossier_trust_only_priority": false,
+      "optional_listed": false,
+      "best_basis": "separate",
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "n_years": 5,
+      "metrics_in_latest_year": 14,
+      "eligibility_status": "ELIGIBLE",
+      "n_eligible_metrics": 2,
+      "n_partial_metrics": 10,
+      "eligible_metrics": [
+        "revenue",
+        "profit_after_tax"
+      ],
+      "research_batch_hint": "wave2_research_ready",
+      "notes": [
+        "stage_b_research_ready_candidate"
+      ]
+    },
+    {
+      "company_id": "DGKC",
+      "in_tier_a_causes": false,
+      "in_mid2_eligible": true,
+      "in_dossier_trust_only_priority": false,
+      "optional_listed": false,
+      "best_basis": "unconsolidated",
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "n_years": 5,
+      "metrics_in_latest_year": 14,
+      "eligibility_status": "ELIGIBLE",
+      "n_eligible_metrics": 12,
+      "n_partial_metrics": 2,
+      "eligible_metrics": [
+        "revenue",
+        "cost_of_sales",
+        "gross_profit",
+        "administrative_expenses",
+        "finance_cost",
+        "trade_receivables",
+        "inventory",
+        "cash_and_cash_equivalents",
+        "current_assets",
+        "current_liabilities",
+        "short_term_borrowings",
+        "long_term_borrowings"
+      ],
+      "research_batch_hint": "wave2_research_ready",
+      "notes": [
+        "stage_b_research_ready_candidate"
+      ]
+    },
+    {
+      "company_id": "FATIMA",
+      "in_tier_a_causes": false,
+      "in_mid2_eligible": true,
+      "in_dossier_trust_only_priority": false,
+      "optional_listed": true,
+      "best_basis": "separate",
+      "years": [
+        2023,
+        2024,
+        2025
+      ],
+      "n_years": 3,
+      "metrics_in_latest_year": 12,
+      "eligibility_status": "PARTIALLY_ELIGIBLE",
+      "n_eligible_metrics": 0,
+      "n_partial_metrics": 12,
+      "eligible_metrics": [],
+      "research_batch_hint": "wave2_research_ready",
+      "notes": [
+        "listed_as_OPTIONAL_COMPANIES in metric_dictionary",
+        "stage_b_research_ready_candidate"
+      ]
+    },
+    {
+      "company_id": "FCCL",
+      "in_tier_a_causes": true,
+      "in_mid2_eligible": true,
+      "in_dossier_trust_only_priority": false,
+      "optional_listed": false,
+      "best_basis": "separate",
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "n_years": 5,
+      "metrics_in_latest_year": 14,
+      "eligibility_status": "ELIGIBLE",
+      "n_eligible_metrics": 12,
+      "n_partial_metrics": 2,
+      "eligible_metrics": [
+        "revenue",
+        "cost_of_sales",
+        "gross_profit",
+        "administrative_expenses",
+        "finance_cost",
+        "operating_profit",
+        "inventory",
+        "cash_and_cash_equivalents",
+        "current_assets",
+        "current_liabilities",
+        "short_term_borrowings",
+        "operating_cash_flow"
+      ],
+      "research_batch_hint": "already_integrated",
+      "notes": [
+        "-"
+      ]
+    },
+    {
+      "company_id": "FML",
+      "in_tier_a_causes": false,
+      "in_mid2_eligible": true,
+      "in_dossier_trust_only_priority": false,
+      "optional_listed": false,
+      "best_basis": "separate",
+      "years": [
+        2024,
+        2025
+      ],
+      "n_years": 2,
+      "metrics_in_latest_year": 15,
+      "eligibility_status": "PARTIALLY_ELIGIBLE",
+      "n_eligible_metrics": 0,
+      "n_partial_metrics": 14,
+      "eligible_metrics": [],
+      "research_batch_hint": "wave2_thin_history",
+      "notes": [
+        "fewer_than_3_years_on_best_track",
+        "stage_b_research_ready_candidate"
+      ]
+    },
+    {
+      "company_id": "GATM",
+      "in_tier_a_causes": false,
+      "in_mid2_eligible": true,
+      "in_dossier_trust_only_priority": false,
+      "optional_listed": false,
+      "best_basis": "unconsolidated",
+      "years": [
+        2023,
+        2025
+      ],
+      "n_years": 2,
+      "metrics_in_latest_year": 14,
+      "eligibility_status": "INSUFFICIENT_HISTORY",
+      "n_eligible_metrics": 0,
+      "n_partial_metrics": 0,
+      "eligible_metrics": [],
+      "research_batch_hint": "wave2_needs_metric_repair",
+      "notes": [
+        "fewer_than_3_years_on_best_track"
+      ]
+    },
+    {
+      "company_id": "HCAR",
+      "in_tier_a_causes": false,
+      "in_mid2_eligible": true,
+      "in_dossier_trust_only_priority": true,
+      "optional_listed": false,
+      "best_basis": "separate",
+      "years": [
+        2023,
+        2024
+      ],
+      "n_years": 2,
+      "metrics_in_latest_year": 14,
+      "eligibility_status": "PARTIALLY_ELIGIBLE",
+      "n_eligible_metrics": 0,
+      "n_partial_metrics": 12,
+      "eligible_metrics": [],
+      "research_batch_hint": "wave2_thin_history",
+      "notes": [
+        "fewer_than_3_years_on_best_track",
+        "stage_b_research_ready_candidate"
+      ]
+    },
+    {
+      "company_id": "HUBC",
+      "in_tier_a_causes": false,
+      "in_mid2_eligible": true,
+      "in_dossier_trust_only_priority": true,
+      "optional_listed": false,
+      "best_basis": "consolidated",
+      "years": [
+        2024
+      ],
+      "n_years": 1,
+      "metrics_in_latest_year": 12,
+      "eligibility_status": "INSUFFICIENT_HISTORY",
+      "n_eligible_metrics": 0,
+      "n_partial_metrics": 0,
+      "eligible_metrics": [],
+      "research_batch_hint": "wave2_needs_metric_repair",
+      "notes": [
+        "fewer_than_3_years_on_best_track"
+      ]
+    },
+    {
+      "company_id": "ILP",
+      "in_tier_a_causes": false,
+      "in_mid2_eligible": true,
+      "in_dossier_trust_only_priority": true,
+      "optional_listed": false,
+      "best_basis": null,
+      "years": [],
+      "n_years": 0,
+      "metrics_in_latest_year": 0,
+      "eligibility_status": "NO_STAGE_B",
+      "n_eligible_metrics": 0,
+      "n_partial_metrics": 0,
+      "research_batch_hint": "needs_stage_b_or_mid2_ingest",
+      "notes": [
+        "no Stage B current observations for Causes metrics"
+      ]
+    },
+    {
+      "company_id": "INDU",
+      "in_tier_a_causes": false,
+      "in_mid2_eligible": true,
+      "in_dossier_trust_only_priority": true,
+      "optional_listed": false,
+      "best_basis": "separate",
+      "years": [
+        2024
+      ],
+      "n_years": 1,
+      "metrics_in_latest_year": 11,
+      "eligibility_status": "INSUFFICIENT_HISTORY",
+      "n_eligible_metrics": 0,
+      "n_partial_metrics": 0,
+      "eligible_metrics": [],
+      "research_batch_hint": "wave2_needs_metric_repair",
+      "notes": [
+        "fewer_than_3_years_on_best_track"
+      ]
+    },
+    {
+      "company_id": "KAPCO",
+      "in_tier_a_causes": false,
+      "in_mid2_eligible": true,
+      "in_dossier_trust_only_priority": true,
+      "optional_listed": false,
+      "best_basis": "separate",
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "n_years": 4,
+      "metrics_in_latest_year": 9,
+      "eligibility_status": "PARTIALLY_ELIGIBLE",
+      "n_eligible_metrics": 0,
+      "n_partial_metrics": 13,
+      "eligible_metrics": [],
+      "research_batch_hint": "wave2_research_ready",
+      "notes": [
+        "stage_b_research_ready_candidate"
+      ]
+    },
+    {
+      "company_id": "KML",
+      "in_tier_a_causes": true,
+      "in_mid2_eligible": true,
+      "in_dossier_trust_only_priority": false,
+      "optional_listed": false,
+      "best_basis": "separate",
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "n_years": 5,
+      "metrics_in_latest_year": 13,
+      "eligibility_status": "ELIGIBLE",
+      "n_eligible_metrics": 13,
+      "n_partial_metrics": 1,
+      "eligible_metrics": [
+        "revenue",
+        "gross_profit",
+        "administrative_expenses",
+        "finance_cost",
+        "operating_profit",
+        "profit_after_tax",
+        "trade_receivables",
+        "inventory",
+        "cash_and_cash_equivalents",
+        "current_assets",
+        "current_liabilities",
+        "short_term_borrowings",
+        "long_term_borrowings"
+      ],
+      "research_batch_hint": "already_integrated",
+      "notes": [
+        "-"
+      ]
+    },
+    {
+      "company_id": "KOHC",
+      "in_tier_a_causes": true,
+      "in_mid2_eligible": true,
+      "in_dossier_trust_only_priority": false,
+      "optional_listed": false,
+      "best_basis": "separate",
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "n_years": 5,
+      "metrics_in_latest_year": 13,
+      "eligibility_status": "ELIGIBLE",
+      "n_eligible_metrics": 11,
+      "n_partial_metrics": 1,
+      "eligible_metrics": [
+        "revenue",
+        "cost_of_sales",
+        "gross_profit",
+        "finance_cost",
+        "profit_after_tax",
+        "inventory",
+        "cash_and_cash_equivalents",
+        "current_assets",
+        "current_liabilities",
+        "long_term_borrowings",
+        "operating_cash_flow"
+      ],
+      "research_batch_hint": "already_integrated",
+      "notes": [
+        "-"
+      ]
+    },
+    {
+      "company_id": "KTML",
+      "in_tier_a_causes": true,
+      "in_mid2_eligible": true,
+      "in_dossier_trust_only_priority": false,
+      "optional_listed": false,
+      "best_basis": "separate",
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "n_years": 5,
+      "metrics_in_latest_year": 15,
+      "eligibility_status": "ELIGIBLE",
+      "n_eligible_metrics": 15,
+      "n_partial_metrics": 0,
+      "eligible_metrics": [
+        "revenue",
+        "cost_of_sales",
+        "gross_profit",
+        "administrative_expenses",
+        "finance_cost",
+        "operating_profit",
+        "profit_after_tax",
+        "trade_receivables",
+        "inventory",
+        "cash_and_cash_equivalents",
+        "current_assets",
+        "current_liabilities",
+        "short_term_borrowings",
+        "long_term_borrowings",
+        "operating_cash_flow"
+      ],
+      "research_batch_hint": "already_integrated",
+      "notes": [
+        "-"
+      ]
+    },
+    {
+      "company_id": "LUCK",
+      "in_tier_a_causes": false,
+      "in_mid2_eligible": true,
+      "in_dossier_trust_only_priority": true,
+      "optional_listed": false,
+      "best_basis": null,
+      "years": [],
+      "n_years": 0,
+      "metrics_in_latest_year": 0,
+      "eligibility_status": "NO_STAGE_B",
+      "n_eligible_metrics": 0,
+      "n_partial_metrics": 0,
+      "research_batch_hint": "needs_stage_b_or_mid2_ingest",
+      "notes": [
+        "no Stage B current observations for Causes metrics"
+      ]
+    },
+    {
+      "company_id": "MLCF",
+      "in_tier_a_causes": true,
+      "in_mid2_eligible": true,
+      "in_dossier_trust_only_priority": false,
+      "optional_listed": false,
+      "best_basis": "unconsolidated",
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "n_years": 5,
+      "metrics_in_latest_year": 14,
+      "eligibility_status": "ELIGIBLE",
+      "n_eligible_metrics": 12,
+      "n_partial_metrics": 2,
+      "eligible_metrics": [
+        "revenue",
+        "cost_of_sales",
+        "gross_profit",
+        "administrative_expenses",
+        "finance_cost",
+        "profit_after_tax",
+        "trade_receivables",
+        "inventory",
+        "cash_and_cash_equivalents",
+        "current_assets",
+        "current_liabilities",
+        "operating_cash_flow"
+      ],
+      "research_batch_hint": "already_integrated",
+      "notes": [
+        "-"
+      ]
+    },
+    {
+      "company_id": "NCL",
+      "in_tier_a_causes": true,
+      "in_mid2_eligible": true,
+      "in_dossier_trust_only_priority": false,
+      "optional_listed": false,
+      "best_basis": "separate",
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "n_years": 5,
+      "metrics_in_latest_year": 15,
+      "eligibility_status": "ELIGIBLE",
+      "n_eligible_metrics": 15,
+      "n_partial_metrics": 0,
+      "eligible_metrics": [
+        "revenue",
+        "cost_of_sales",
+        "gross_profit",
+        "administrative_expenses",
+        "finance_cost",
+        "operating_profit",
+        "profit_after_tax",
+        "trade_receivables",
+        "inventory",
+        "cash_and_cash_equivalents",
+        "current_assets",
+        "current_liabilities",
+        "short_term_borrowings",
+        "long_term_borrowings",
+        "operating_cash_flow"
+      ],
+      "research_batch_hint": "already_integrated",
+      "notes": [
+        "-"
+      ]
+    },
+    {
+      "company_id": "NML",
+      "in_tier_a_causes": true,
+      "in_mid2_eligible": true,
+      "in_dossier_trust_only_priority": false,
+      "optional_listed": false,
+      "best_basis": "separate",
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "n_years": 5,
+      "metrics_in_latest_year": 15,
+      "eligibility_status": "ELIGIBLE",
+      "n_eligible_metrics": 15,
+      "n_partial_metrics": 0,
+      "eligible_metrics": [
+        "revenue",
+        "cost_of_sales",
+        "gross_profit",
+        "administrative_expenses",
+        "finance_cost",
+        "operating_profit",
+        "profit_after_tax",
+        "trade_receivables",
+        "inventory",
+        "cash_and_cash_equivalents",
+        "current_assets",
+        "current_liabilities",
+        "short_term_borrowings",
+        "long_term_borrowings",
+        "operating_cash_flow"
+      ],
+      "research_batch_hint": "already_integrated",
+      "notes": [
+        "-"
+      ]
+    },
+    {
+      "company_id": "PIOC",
+      "in_tier_a_causes": false,
+      "in_mid2_eligible": true,
+      "in_dossier_trust_only_priority": false,
+      "optional_listed": false,
+      "best_basis": "separate",
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "n_years": 5,
+      "metrics_in_latest_year": 12,
+      "eligibility_status": "ELIGIBLE",
+      "n_eligible_metrics": 4,
+      "n_partial_metrics": 11,
+      "eligible_metrics": [
+        "gross_profit",
+        "administrative_expenses",
+        "finance_cost",
+        "profit_after_tax"
+      ],
+      "research_batch_hint": "wave2_research_ready",
+      "notes": [
+        "stage_b_research_ready_candidate"
+      ]
+    },
+    {
+      "company_id": "POWER",
+      "in_tier_a_causes": false,
+      "in_mid2_eligible": true,
+      "in_dossier_trust_only_priority": false,
+      "optional_listed": false,
+      "best_basis": "separate",
+      "years": [
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "n_years": 4,
+      "metrics_in_latest_year": 9,
+      "eligibility_status": "PARTIALLY_ELIGIBLE",
+      "n_eligible_metrics": 0,
+      "n_partial_metrics": 10,
+      "eligible_metrics": [],
+      "research_batch_hint": "wave2_research_ready",
+      "notes": [
+        "stage_b_research_ready_candidate"
+      ]
+    },
+    {
+      "company_id": "PRL",
+      "in_tier_a_causes": false,
+      "in_mid2_eligible": true,
+      "in_dossier_trust_only_priority": true,
+      "optional_listed": false,
+      "best_basis": "separate",
+      "years": [
+        2023,
+        2024
+      ],
+      "n_years": 2,
+      "metrics_in_latest_year": 11,
+      "eligibility_status": "PARTIALLY_ELIGIBLE",
+      "n_eligible_metrics": 0,
+      "n_partial_metrics": 10,
+      "eligible_metrics": [],
+      "research_batch_hint": "wave2_thin_history",
+      "notes": [
+        "fewer_than_3_years_on_best_track",
+        "stage_b_research_ready_candidate"
+      ]
+    },
+    {
+      "company_id": "SEARL",
+      "in_tier_a_causes": false,
+      "in_mid2_eligible": true,
+      "in_dossier_trust_only_priority": true,
+      "optional_listed": true,
+      "best_basis": "unconsolidated",
+      "years": [
+        2023,
+        2024,
+        2025
+      ],
+      "n_years": 3,
+      "metrics_in_latest_year": 12,
+      "eligibility_status": "PARTIALLY_ELIGIBLE",
+      "n_eligible_metrics": 0,
+      "n_partial_metrics": 13,
+      "eligible_metrics": [],
+      "research_batch_hint": "wave2_research_ready",
+      "notes": [
+        "listed_as_OPTIONAL_COMPANIES in metric_dictionary",
+        "stage_b_research_ready_candidate"
+      ]
+    },
+    {
+      "company_id": "SFL",
+      "in_tier_a_causes": true,
+      "in_mid2_eligible": true,
+      "in_dossier_trust_only_priority": false,
+      "optional_listed": false,
+      "best_basis": "unconsolidated",
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "n_years": 5,
+      "metrics_in_latest_year": 14,
+      "eligibility_status": "ELIGIBLE",
+      "n_eligible_metrics": 14,
+      "n_partial_metrics": 0,
+      "eligible_metrics": [
+        "revenue",
+        "cost_of_sales",
+        "gross_profit",
+        "administrative_expenses",
+        "finance_cost",
+        "operating_profit",
+        "profit_after_tax",
+        "trade_receivables",
+        "inventory",
+        "cash_and_cash_equivalents",
+        "current_assets",
+        "current_liabilities",
+        "short_term_borrowings",
+        "operating_cash_flow"
+      ],
+      "research_batch_hint": "already_integrated",
+      "notes": [
+        "-"
+      ]
+    },
+    {
+      "company_id": "SYS",
+      "in_tier_a_causes": false,
+      "in_mid2_eligible": true,
+      "in_dossier_trust_only_priority": true,
+      "optional_listed": false,
+      "best_basis": "unconsolidated",
+      "years": [
+        2023,
+        2024
+      ],
+      "n_years": 2,
+      "metrics_in_latest_year": 11,
+      "eligibility_status": "PARTIALLY_ELIGIBLE",
+      "n_eligible_metrics": 0,
+      "n_partial_metrics": 8,
+      "eligible_metrics": [],
+      "research_batch_hint": "wave2_thin_history",
+      "notes": [
+        "fewer_than_3_years_on_best_track",
+        "stage_b_research_ready_candidate"
+      ]
+    }
+  ]
+}

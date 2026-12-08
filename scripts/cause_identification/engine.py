@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from .change_detection import changes_for_metric, collect_exclusions_summary
-from .eligibility import evaluate_tier_a
+from .eligibility import evaluate_company_tracks, evaluate_tier_a
 from .metric_dictionary import DEFAULT_COMPANY_TRACKS, metric_dictionary_payload, phase1_canonical_names
 from .paths import DERIVED_ROOT
 from .stage_b_loader import load_all_rows, validate_stage_b_stats
@@ -19,20 +19,26 @@ def run_phase1_pipeline(
     *,
     write_outputs: bool = True,
     output_dir: Path | None = None,
+    company_tracks: dict[str, str] | None = None,
+    phase_label: str = "cause_identification_phase1",
 ) -> dict[str, Any]:
     rows = load_all_rows()
     stats = validate_stage_b_stats(rows)
 
-    company_results = evaluate_tier_a(rows)
+    tracks = dict(company_tracks) if company_tracks is not None else dict(DEFAULT_COMPANY_TRACKS)
+    if company_tracks is None:
+        company_results = evaluate_tier_a(rows)
+    else:
+        company_results = evaluate_company_tracks(rows, tracks, include_optional_scope=True)
     change_records = []
     for cre in company_results:
         for mr in cre.metric_results:
             change_records.extend(changes_for_metric(metric_eligibility=mr, observations=rows))
 
     exclusions = collect_exclusions_summary(company_results)
-    # Also count comparative / out-of-scope rows for Tier A companies as context.
-    tier_companies = set(DEFAULT_COMPANY_TRACKS)
-    tier_bases = DEFAULT_COMPANY_TRACKS
+    # Also count comparative / out-of-scope rows for the evaluated tracks as context.
+    tier_companies = set(tracks)
+    tier_bases = tracks
     non_current_tier = sum(
         1
         for r in rows
@@ -44,10 +50,10 @@ def run_phase1_pipeline(
 
     payload: dict[str, Any] = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
-        "phase": "cause_identification_phase1",
+        "phase": phase_label,
         "stage_b_validation": stats,
         "metric_dictionary": metric_dictionary_payload(),
-        "default_tracks": dict(DEFAULT_COMPANY_TRACKS),
+        "default_tracks": tracks,
         "company_eligibility": [c.to_dict() for c in company_results],
         "financial_changes": [c.to_dict() for c in change_records],
         "summary": {
@@ -74,6 +80,7 @@ def run_phase1_pipeline(
             ),
             "exclusion_reason_counts": exclusions,
             "tier_a_phase1_metric_non_current_rows_seen": non_current_tier,
+            "company_tracks": tracks,
         },
     }
 

@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='mid1.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='mid2.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='mid2_report.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='mid2_analyst_report.css') }}">
 </head>
 <body>
 
@@ -197,7 +198,9 @@
 
         <section class="panel mid2-trust" aria-label="Coverage-adjusted trust">
           <h2 class="panel__title">Report trust (coverage-adjusted): <span id="mid2-trust-label">—</span></h2>
+          <p id="mid2-trust-headline" class="message"></p>
           <p class="message"><strong>Independence:</strong> <span id="mid2-trust-independence">—</span></p>
+          <p id="mid2-trust-calc" class="mid2-demo__note"></p>
           <p id="mid2-trust-caveat" class="mid2-demo__note"></p>
           <section class="kpi-grid mid1-kpi">
             <article class="kpi-card">
@@ -464,7 +467,7 @@
             Cross-company coverage:
             <button type="button" class="btn btn--ghost" id="mid2-ext-coverage-btn">Load coverage summary</button>
           </p>
-          <pre id="mid2-ext-coverage-out" class="mid2-ext-coverage-out" hidden></pre>
+          <div id="mid2-ext-coverage-out" class="mid2-ext-coverage-out" hidden></div>
         </section>
 
         <section class="panel">
@@ -599,6 +602,7 @@
 <div id="mid2-toast" class="toast" role="status" aria-live="polite"></div>
 
 <script src="{{ url_for('static', filename='mid2_report.js') }}"></script>
+<script src="{{ url_for('static', filename='mid2_analyst_report.js') }}"></script>
 <script src="{{ url_for('static', filename='mid2.js') }}"></script>
 </body>
 </html>

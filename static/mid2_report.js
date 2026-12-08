@@ -119,13 +119,22 @@
     const de0 = v("DebtToEquity", P0), de1 = v("DebtToEquity", P1), cr1 = v("CurrentRatio", P1);
     const growth = v("RevenueGrowth", P1) ?? change(rev0, rev1)?.pct ?? null;
 
-    const pct = trust.trust_score ?? sum.trust_score ?? 0, bad = sum.contradicted || 0;
+    // Only the report Trust Score is shown here; the claim support rate is a different measure,
+    // so it is never used as a fallback. No score is shown as "—", never as 0%.
+    const pct = trust.trust_score ?? null, bad = sum.contradicted || 0;
     const skipped = trust.checks_not_performed || [];
-    const verdict = bad
-      ? "Some numbers don't match the cited evidence"
-      : sum.unverifiable ? "Mostly supported by the cited evidence, a few need a look"
-        : skipped.length ? "Every claim matches the cited evidence, but some checks could not be run"
-          : "Every figure matches the cited evidence";
+    const ind = trust.external_source || {};
+    const dims = trust.dimensions?.primary_source || {};
+    // The server's headline is built from the verification records; the fallback for older
+    // bundles never claims more than the counts show.
+    const verdict = trust.headline || (bad
+      ? "Some claims are contradicted by the cited evidence"
+      : sum.unverifiable ? "Some claims could not be confirmed"
+        : (ind.mismatched_unexplained || 0) > 0 ? "Independent sources disagree on some figures"
+          : (dims.same_source_only || trust.limited_independence_claims || 0) > 0
+            ? "Some claims are supported only by the same extracted data, not the annual-report PDF"
+            : skipped.length ? "No claim is contradicted, but some checks could not be run"
+              : "No claim is contradicted by the cited evidence");
 
     // Take-aways: one sentence per fact that is actually available.
     const take = [];
@@ -164,19 +173,42 @@
     const derivedNote = (data.header?.derived_fields || []).length
       ? `<p class="vr-say">Derived (not reported) inputs: ${data.header.derived_fields.map(esc).join(", ")}.</p>` : "";
 
+    const kpiCell = (label, val, unit, priorVal, upIsGood = true) => {
+      if (!has(val)) return "";
+      const d = change(priorVal, val);
+      let deltaHtml = "";
+      if (d && !d.flat) {
+        deltaHtml = `<span class="vr-kpi__delta ${d.up === upIsGood ? "vr-delta--good" : "vr-delta--watch"}">${d.up ? "▲" : "▼"} ${f(Math.abs(d.pct))}%</span>`;
+      }
+      const prefix = unit === "B" ? `${esc(cur)} ` : "";
+      const decimals = unit === "x" ? 2 : 1;
+      const suffix = unit === "B" ? "B" : (unit || "");
+      return `<div class="vr-kpi"><span class="vr-kpi__label">${label}</span><b class="vr-kpi__val">${prefix}${f(val, decimals)}${suffix}</b>${deltaHtml}</div>`;
+    };
+
     host.innerHTML = `
-    <section class="vr-hero ${bad ? "vr-hero--warn" : ""}">
-      <div class="vr-ring" style="--p:${pct}"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="vr-ring__bg"/><circle cx="60" cy="60" r="52" class="vr-ring__fg"/></svg><span><b>${pct}</b>%<small>trust</small></span></div>
+    <section class="vr-hero ${bad || (ind.mismatched_unexplained || 0) > 0 ? "vr-hero--warn" : ""}">
+      <div class="vr-ring" style="--p:${pct ?? 0}"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="vr-ring__bg"/><circle cx="60" cy="60" r="52" class="vr-ring__fg"/></svg><span><b>${pct ?? "—"}</b>${pct == null ? "" : "%"}<small>trust</small></span></div>
       <div class="vr-hero__txt">
         <h3>${esc(co.name || "The company")}: ${esc(P1)} in one minute</h3>
-        <p class="vr-hero__verdict">${verdict}</p>
-        <p>${sum.supported || 0} of ${sum.total_claims || 0} figures in this generated report were matched to the company's own annual report.
+        <p class="vr-hero__verdict">${esc(verdict)}</p>
+        <p>${dims.pdf_confirmed ?? trust.pdf_confirmed_claims ?? 0} of ${sum.total_claims || 0} claims in this generated report were confirmed by re-reading the company's own annual-report PDF${(dims.same_source_only ?? trust.limited_independence_claims ?? 0) ? `; ${dims.same_source_only ?? trust.limited_independence_claims} agree only with the same extracted data` : ""}.
           Trust also reflects evidence coverage (${trust.evidence_coverage_pct ?? "—"}% of required figures available), so missing data lowers it.</p>
+        ${trust.calculation ? `<p class="vr-say">How the score is computed: ${esc(trust.calculation)}</p>` : ""}
         <p class="vr-say">${esc(trust.independence_label || "")}. Same-source checks confirm consistency with the cited annual report, not that the original figure is correct.</p>
         <p class="vr-say">${esc(data.report?.generation_mode_label || "")}</p>
         <div class="vr-pills"><span class="vr-pill vr-pill--ok">✔ ${sum.supported || 0} supported</span><span class="vr-pill ${bad ? "vr-pill--bad" : ""}">✖ ${bad} wrong</span><span class="vr-pill ${sum.unverifiable ? "vr-pill--warn" : ""}">? ${sum.unverifiable || 0} unclear</span></div>
       </div>
     </section>
+
+    <div class="vr-kpi-strip">
+      ${kpiCell("Revenue", rev1, "B", rev0, true)}
+      ${kpiCell(has(ni1) && ni1 < 0 ? "Net loss" : "Net income", ni1, "B", ni0, true)}
+      ${kpiCell("Gross margin", gm1, "%", gm0, true)}
+      ${kpiCell("Net margin", nm1, "%", nm0, true)}
+      ${kpiCell("Current ratio", cr1, "x", v("CurrentRatio", P0), true)}
+      ${kpiCell("Debt / equity", de1, "x", de0, false)}
+    </div>
 
     <h3 class="vr-h">How much did the company earn?</h3>
     <div class="vr-grid vr-grid--2">
@@ -201,8 +233,8 @@
     </div>
     ${derivedNote}
 
-    <h3 class="vr-h">What to remember</h3>
-    <ul class="vr-take">${take.join("")}</ul>
+    <h3 class="vr-h">Key findings</h3>
+    <ul class="vr-take vr-findings">${take.join("")}</ul>
 
     <details class="vr-jargon"><summary>Jargon buster: what do these terms mean?</summary>
       <dl><dt>Margin</dt><dd>The share of each ${esc(cur)} of sales that is left after costs. Higher is better.</dd>

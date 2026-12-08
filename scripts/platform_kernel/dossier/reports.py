@@ -211,6 +211,7 @@ def build_report(dossier: dict[str, Any], report_id: str) -> dict[str, Any]:
             "executive_summary": sections.get("executive_summary"),
             "company_and_reporting_context": sections.get("company_and_reporting_context"),
             "financial_data_reliability": sections.get("financial_trust_assessment"),
+            "financial_interpretation": sections.get("financial_interpretation"),
             "financial_performance_and_historical_behaviour": {
                 "temporal_anomaly_findings": sections.get("temporal_anomaly_findings"),
                 "cause_identification_findings": sections.get(

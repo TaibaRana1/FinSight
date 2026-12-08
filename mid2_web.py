@@ -272,21 +272,86 @@ def status_by_evidence(results: list[dict]) -> dict[str, str]:
 
 
 def highlight_report(report_text: str, evidence_status: dict[str, str]) -> str:
+    """Render analyst report text as HTML: bold figures, tables, expandable evidence chips."""
     escaped = html.escape(report_text)
 
-    def repl(match: re.Match) -> str:
+    def eid_repl(match: re.Match) -> str:
         eid = match.group(1)
         status = evidence_status.get(eid, "Unverifiable")
         color = STATUS_COLORS.get(status, "#444")
         bg = STATUS_BG.get(status, "#f5f5f5")
+        short = eid if len(eid) <= 18 else eid[:8] + "…" + eid[-6:]
+        # Use a focusable span (not <details>) so chips stay valid inside <strong> figure markup.
         return (
-            f'<span class="mid2-eid mid2-eid--{status.lower()}" '
-            f'style="background:{bg};color:{color};padding:1px 5px;'
-            f'border-radius:4px;font-weight:600;border:1px solid {color}33;">'
-            f"[{html.escape(eid)}]</span>"
+            f'<span class="mid2-eid mid2-eid--{status.lower()}" tabindex="0" '
+            f'style="background:{bg};color:{color};border-color:{color}55;">'
+            f'<span class="mid2-eid__short" title="{html.escape(eid)} · {html.escape(status)}">'
+            f'<span class="mid2-eid__mark" aria-hidden="true">▣</span>'
+            f"{html.escape(short)}</span>"
+            f'<span class="mid2-eid__body" role="tooltip">'
+            f"<span><b>Evidence ID</b> {html.escape(eid)}</span>"
+            f"<span><b>Status</b> {html.escape(status)}</span>"
+            f'<span class="mid2-eid__hint">Cited source figure for this claim.</span>'
+            f"</span></span>"
         )
 
-    return re.sub(r"\[([A-Z0-9-]+)\]", repl, escaped).replace("\n", "<br>")
+    # Preserve already-escaped <details> blocks from the writer (methodology / catalogue).
+    # They were escaped above; restore a narrow allow-list of tags after markdown transform.
+    text = escaped
+    text = re.sub(r"\*\*(.+?)\*\*", r"<strong class='mid2-num'>\1</strong>", text)
+    text = re.sub(
+        r"^### (.+)$",
+        r"<h4 class='mid2-finding__title'>\1</h4>",
+        text,
+        flags=re.MULTILINE,
+    )
+    text = re.sub(
+        r"^## (.+)$",
+        r"<h3 class='mid2-section__title'>\1</h3>",
+        text,
+        flags=re.MULTILINE,
+    )
+    # Evidence IDs are mixed-case (e.g. SYS-FY2025-Revenue).
+    text = re.sub(r"\[([A-Za-z0-9_-]+)\]", eid_repl, text)
+
+    # Markdown tables → HTML tables (KPI block).
+    lines = text.split("\n")
+    out: list[str] = []
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        if (
+            "|" in line
+            and i + 1 < len(lines)
+            and re.match(r"^[\s|:-]+$", lines[i + 1].replace("&gt;", ">").replace("&lt;", "<"))
+        ):
+            header = [c.strip() for c in line.split("|") if c.strip()]
+            i += 2  # skip separator
+            rows: list[list[str]] = []
+            while i < len(lines) and "|" in lines[i]:
+                rows.append([c.strip() for c in lines[i].split("|") if c.strip()])
+                i += 1
+            thead = "".join(f"<th>{h}</th>" for h in header)
+            tbody = "".join(
+                "<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in rows
+            )
+            out.append(
+                f'<div class="mid2-kpi-wrap"><table class="mid2-kpi"><thead><tr>{thead}</tr></thead>'
+                f"<tbody>{tbody}</tbody></table></div>"
+            )
+            continue
+        out.append(line)
+        i += 1
+
+    html_body = "<br>\n".join(out)
+    # Unescape writer-authored <details>/<summary> so methodology stays expandable.
+    html_body = (
+        html_body.replace("&lt;details&gt;", "<details class='mid2-expand'>")
+        .replace("&lt;/details&gt;", "</details>")
+        .replace("&lt;summary&gt;", "<summary>")
+        .replace("&lt;/summary&gt;", "</summary>")
+    )
+    return html_body
 
 
 def build_evidence_rows(cleaned: dict, metrics: dict) -> list[dict]:
@@ -368,8 +433,10 @@ def _summary_from_verification(verification: dict[str, Any] | None) -> dict[str,
         }
     results = verification.get("results") or []
     summary = verification.get("summary") or {}
-    total = int(summary.get("total_claims") or len(results) or 0) or 1
+    total = int(summary.get("total_claims") or len(results) or 0)
     supported = int(summary.get("supported") or 0)
+    # Claim support rate (supported / claims). Kept under "trust_score" for backward
+    # compatibility; it is NOT the report Trust Score, which is bundle["trust"]["trust_score"].
     trust = round(100.0 * supported / total, 1) if total else None
     return {
         "total_claims": summary.get("total_claims", len(results)),
@@ -377,6 +444,8 @@ def _summary_from_verification(verification: dict[str, Any] | None) -> dict[str,
         "contradicted": summary.get("contradicted", 0),
         "unverifiable": summary.get("unverifiable", 0),
         "trust_score": trust,
+        "claim_support_pct": trust,
+        "score_kind": "claim_support_rate",
         "independent_pdf_supported": summary.get("independent_pdf_supported"),
         "independent_pdf_contradicted": summary.get("independent_pdf_contradicted"),
         "mixed_evidence_contradicted": summary.get("mixed_evidence_contradicted"),
@@ -863,6 +932,58 @@ def _external_effect(external: dict[str, Any] | None) -> dict[str, Any]:
     }
 
 
+def _plural(n: int, word: str) -> str:
+    return f"{n} {word}{'' if n == 1 else 's'}"
+
+
+def _trust_headline(*, total: int, pdf: int, limited: int, contradicted: int, unverifiable: int,
+                    effect: dict[str, Any], gaps: bool) -> str:
+    """One sentence the verification records support; claims are never called 'figures'."""
+    if not total:
+        return "No numeric claims could be checked"
+    if contradicted:
+        text = (f"{contradicted} of {_plural(total, 'claim')} contradicted by the evidence; "
+                f"{pdf} confirmed by re-reading the annual-report PDF")
+        if limited:
+            text += f"; {limited} supported only by the same extracted data"
+    elif pdf == total:
+        text = f"All {_plural(total, 'claim')} confirmed by re-reading the annual-report PDF"
+    elif pdf == 0 and limited == total:
+        text = (f"All {_plural(total, 'claim')} are supported only by the same extracted data; "
+                "none was confirmed by re-reading the annual-report PDF")
+    else:
+        text = f"{pdf} of {_plural(total, 'claim')} confirmed by re-reading the annual-report PDF"
+        if limited:
+            text += f"; {limited} supported only by the same extracted data"
+    if unverifiable:
+        text += f"; {unverifiable} could not be confirmed"
+    if effect["compared"]:
+        text += (f". Independent sources: {effect['verified']} of {effect['compared']} comparable "
+                 "report figure(s) agree")
+        if effect["mismatched_unexplained"]:
+            text += f", {effect['mismatched_unexplained']} disagree without an explanation"
+    elif effect["figures"]:
+        text += (". No report figure could be compared with an independent source (not covered, "
+                 "or not on the same basis or period)")
+    if gaps:
+        text += ". Some checks could not be run or required figures are missing"
+    return text
+
+
+def _trust_calculation(total: int, pdf: int, limited: int, coverage: dict[str, Any],
+                       coverage_fraction: float, effect: dict[str, Any], factor: float,
+                       score: float | None) -> str:
+    """The score's arithmetic, written out so a reader can recompute it."""
+    if score is None:
+        return "Not computed: no numeric claims."
+    cov = (f"{coverage['available']}/{coverage['slots']}" if coverage.get("slots")
+           else f"{coverage_fraction:.4f}")
+    ext = (f"(1 - 0.5 x {effect['mismatched_unexplained']}/{effect['compared']})"
+           if effect["compared"] else "1 (no independent comparison)")
+    return (f"({pdf} x 1.0 + {limited} x 0.5) / {total} claims x {cov} required figures x "
+            f"{ext} x 100 = {score}")
+
+
 def _trust(summary: dict[str, Any], coverage: dict[str, Any], *, prior: str | None,
            independent_prior: bool, legacy: bool,
            results: list[dict[str, Any]] | None = None,
@@ -902,10 +1023,16 @@ def _trust(summary: dict[str, Any], coverage: dict[str, Any], *, prior: str | No
     pct = (lambda n: round(100.0 * n / total, 1) if total else None)  # noqa: E731
     claim_support = pct(status_counts["Supported"])
     coverage_pct = coverage["coverage_pct"]
-    weighted = (pdf_supported + 0.5 * limited_supported) / total if total else None
-    before_external = (100.0 * weighted * coverage_pct / 100.0) if weighted is not None else None
+    # Exact fractions: the displayed coverage is rounded, the score must not inherit that rounding.
+    coverage_fraction = (coverage["available"] / coverage["slots"]) if coverage.get("slots") else \
+        coverage_pct / 100.0
+    credit = pdf_supported + 0.5 * limited_supported
+    weighted = credit / total if total else None
+    before_external = (100.0 * weighted * coverage_fraction) if weighted is not None else None
     effect = _external_effect(external)
-    adjusted = round(before_external * effect["factor"], 1) if before_external is not None else None
+    factor_exact = (1.0 - 0.5 * effect["mismatched_unexplained"] / effect["compared"]
+                    if effect["compared"] else 1.0)
+    adjusted = round(before_external * factor_exact, 1) if before_external is not None else None
 
     not_performed = []
     if not pdf_checked:
@@ -929,14 +1056,28 @@ def _trust(summary: dict[str, Any], coverage: dict[str, Any], *, prior: str | No
     ]
     missing_figures = coverage["missing"] + coverage["inconsistent"]
     contradicted = status_counts["Contradicted"]
-    if contradicted:
+    unverifiable = status_counts["Unverifiable"]
+    disagree = effect["mismatched_unexplained"]
+    # The label only claims what the records show: "Fully supported" needs every claim confirmed
+    # by the original PDF, every check run, every required figure present and no unexplained
+    # disagreement with an independent publisher.
+    if not total:
+        label = "No numeric claims to check"
+    elif contradicted:
         label = "Contradictions found"
-    elif unresolved or not_performed or missing_figures:
+    elif disagree:
+        label = "Independent sources disagree on some figures"
+    elif pdf_supported == 0 and limited_supported:
+        label = "Supported by the same extracted data only (not confirmed by the PDF)"
+    elif unresolved or not_performed or missing_figures or limited_supported:
         label = "Partially supported by available evidence"
     elif coverage["derived"]:
         label = "Fully supported by available evidence, with derived inputs"
     else:
         label = "Fully supported by available evidence"
+    headline = _trust_headline(total=total, pdf=pdf_supported, limited=limited_supported,
+                               contradicted=contradicted, unverifiable=unverifiable,
+                               effect=effect, gaps=bool(not_performed or missing_figures))
     if not pdf_checked:
         independence = "No independent PDF check recorded: same-source (limited-independence) checks only"
     elif total and pdf_supported == total:
@@ -979,6 +1120,46 @@ def _trust(summary: dict[str, Any], coverage: dict[str, Any], *, prior: str | No
         "trust_score_before_external": round(before_external, 1) if before_external is not None else None,
         "external_source": effect,
         "status_label": label,
+        "headline": headline,
+        # Every input of the score, so the displayed number can be recomputed from the records.
+        "components": {
+            "total_claims": total,
+            "pdf_confirmed_claims": pdf_supported,
+            "limited_independence_claims": limited_supported,
+            "contradicted_claims": contradicted,
+            "unverifiable_claims": unverifiable,
+            "claim_credit": credit,
+            "required_figure_slots": coverage.get("slots"),
+            "available_figure_slots": coverage.get("available"),
+            "evidence_coverage_fraction": round(coverage_fraction, 6),
+            "independent_compared": effect["compared"],
+            "independent_unexplained_mismatches": disagree,
+            "independent_factor": round(factor_exact, 6),
+        },
+        "calculation": _trust_calculation(total, pdf_supported, limited_supported, coverage,
+                                          coverage_fraction, effect, factor_exact, adjusted),
+        # Three separate questions, never merged into one claim.
+        "dimensions": {
+            "evidence_coverage": {
+                "pct": coverage_pct, "available": coverage.get("available"),
+                "required": coverage.get("slots"), "derived": coverage["derived"],
+                "missing_or_inconsistent": missing_figures},
+            "primary_source": {
+                "description": "Claims re-read in the issuer's own annual-report PDF (primary "
+                               "source, not an independent publisher).",
+                "checked": pdf_checked, "total_claims": total, "pdf_confirmed": pdf_supported,
+                "same_source_only": limited_supported, "contradicted": contradicted,
+                "pdf_contradicted": pdf_contradicted, "mixed_evidence_contradicted": mixed_contradicted,
+                "unverifiable": unverifiable},
+            "independent_source": {
+                "description": "Report figures compared with separately published data (SBP FSA, "
+                               "PSX Data Portal).",
+                "providers": effect["providers"], "figures": effect["figures"],
+                "compared": effect["compared"], "verified": effect["verified"],
+                "mismatched": effect["mismatched"], "unexplained_mismatches": disagree,
+                "not_comparable": effect["basis_mismatch"] + effect["period_mismatch"]
+                + effect["insufficient"], "unavailable": effect["unavailable"]},
+        },
         "independence_label": independence,
         "pdf_check_recorded": pdf_checked,
         # PDF re-read matches the issuer's own annual report — not an independent publisher.
@@ -992,7 +1173,8 @@ def _trust(summary: dict[str, Any], coverage: dict[str, Any], *, prior: str | No
         "same_source_caveat": (
             "Distinguish three checks: (1) PDF re-read confirms the claim against the issuer's "
             "own annual-report PDF (primary source, not an independent publisher); (2) limited-"
-            "independence Stage B checks confirm the report copies the extracted figure; "
+            "independence Stage B checks confirm the report copies the extracted figure, not "
+            "that the data matches the annual report; "
             "(3) independent-publisher verification compares FinSight's figure with SBP and/or "
             "PSX. SBP and PSX still originate from issuer accounts, so publisher agreement is "
             "not a certification of the company's accounting. Standalone never confirms "
@@ -1021,7 +1203,13 @@ def _trust(summary: dict[str, Any], coverage: dict[str, Any], *, prior: str | No
             "disagreeing with each other, Restated figures, Basis Mismatch (including "
             "standalone vs consolidated), Period Mismatch, Insufficient Evidence (including "
             "metrics that are not directly comparable), and Unavailable leave the factor "
-            "unchanged. Missing external data is never treated as poor reliability."
+            "unchanged. Missing external data is never treated as poor reliability. "
+            "The score is computed from exact counts (available / required figure slots, "
+            "unexplained mismatches / compared) and rounded once; 'calculation' shows the "
+            "arithmetic. The same rule applies to every company, period and generation mode "
+            "(deterministic or LLM): only the verification records are used. The label says "
+            "'Fully supported' only when every claim is confirmed by the original PDF, every "
+            "check ran, every required figure is present and no independent source disagrees."
         ),
         "legacy_reference": legacy,
     }

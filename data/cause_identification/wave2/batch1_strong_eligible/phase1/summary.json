@@ -1,0 +1,42 @@
+{
+  "companies_evaluated": 3,
+  "companies_with_any_eligible_metric": 3,
+  "companies_fully_eligible_status": [
+    "DGKC",
+    "BWCL",
+    "PIOC"
+  ],
+  "companies_partially_eligible_status": [],
+  "supported_metrics": [
+    "revenue",
+    "cost_of_sales",
+    "gross_profit",
+    "administrative_expenses",
+    "finance_cost",
+    "operating_profit",
+    "profit_after_tax",
+    "trade_receivables",
+    "inventory",
+    "cash_and_cash_equivalents",
+    "current_assets",
+    "current_liabilities",
+    "short_term_borrowings",
+    "long_term_borrowings",
+    "operating_cash_flow"
+  ],
+  "comparable_change_records": 127,
+  "change_records_by_calculation_status": {
+    "OK": 95,
+    "OK_NEGATIVE_PRIOR": 32
+  },
+  "exclusion_reason_counts": {
+    "INCOMPATIBLE_BASIS": 67,
+    "non_current_period": 175
+  },
+  "tier_a_phase1_metric_non_current_rows_seen": 175,
+  "company_tracks": {
+    "DGKC": "unconsolidated",
+    "BWCL": "separate",
+    "PIOC": "separate"
+  }
+}

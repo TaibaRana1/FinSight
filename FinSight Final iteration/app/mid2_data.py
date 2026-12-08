@@ -180,7 +180,7 @@ def highlight_report(report_text: str, evidence_status: dict[str, str]) -> str:
             f"[{html.escape(eid)}]</span>"
         )
 
-    return re.sub(r"\[([A-Z0-9-]+)\]", repl, escaped).replace("\n", "<br>")
+    return re.sub(r"\[([A-Za-z0-9_-]+)\]", repl, escaped).replace("\n", "<br>")
 
 
 def claims_dataframe(claims: list[dict], status_by_claim: dict[str, dict]) -> pd.DataFrame:

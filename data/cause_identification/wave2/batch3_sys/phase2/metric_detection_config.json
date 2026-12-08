@@ -1,0 +1,159 @@
+{
+  "methodology_refs": [
+    "Iglewicz & Hoaglin (1993) modified Z-score; outlier guideline |M|>3.5",
+    "Company-specific historical baseline only (no peer pooling in Phase 2)",
+    "No absolute |percentage_change| cutoff as anomaly rule"
+  ],
+  "metrics": {
+    "revenue": {
+      "primary_feature": "pct_change",
+      "fallback_feature": "abs_change",
+      "watch_modified_z": 2.0,
+      "anomaly_modified_z": 3.5,
+      "min_prior_for_eval": 2,
+      "min_prior_for_anomalous": 3,
+      "naturally_volatile": false,
+      "interpretation_note": "Revenue moves may be favorable or unfavorable depending on context; stats ≠ judgment."
+    },
+    "cost_of_sales": {
+      "primary_feature": "pct_change",
+      "fallback_feature": "abs_change",
+      "watch_modified_z": 2.0,
+      "anomaly_modified_z": 3.5,
+      "min_prior_for_eval": 2,
+      "min_prior_for_anomalous": 3,
+      "naturally_volatile": false,
+      "interpretation_note": "Cost rises often track revenue; unusual only relative to own history."
+    },
+    "gross_profit": {
+      "primary_feature": "pct_change",
+      "fallback_feature": "abs_change",
+      "watch_modified_z": 2.0,
+      "anomaly_modified_z": 3.5,
+      "min_prior_for_eval": 2,
+      "min_prior_for_anomalous": 3,
+      "naturally_volatile": false,
+      "interpretation_note": ""
+    },
+    "administrative_expenses": {
+      "primary_feature": "pct_change",
+      "fallback_feature": "abs_change",
+      "watch_modified_z": 2.0,
+      "anomaly_modified_z": 3.5,
+      "min_prior_for_eval": 2,
+      "min_prior_for_anomalous": 3,
+      "naturally_volatile": false,
+      "interpretation_note": ""
+    },
+    "finance_cost": {
+      "primary_feature": "pct_change",
+      "fallback_feature": "abs_change",
+      "watch_modified_z": 1.8,
+      "anomaly_modified_z": 3.0,
+      "min_prior_for_eval": 2,
+      "min_prior_for_anomalous": 3,
+      "naturally_volatile": false,
+      "interpretation_note": "Unusual finance-cost moves may indicate financing pressure — statistical flag only."
+    },
+    "operating_profit": {
+      "primary_feature": "pct_change",
+      "fallback_feature": "abs_change",
+      "watch_modified_z": 2.0,
+      "anomaly_modified_z": 3.5,
+      "min_prior_for_eval": 2,
+      "min_prior_for_anomalous": 3,
+      "naturally_volatile": false,
+      "interpretation_note": "Negative levels are common; prefer abs_change when prior is negative."
+    },
+    "profit_after_tax": {
+      "primary_feature": "pct_change",
+      "fallback_feature": "abs_change",
+      "watch_modified_z": 2.0,
+      "anomaly_modified_z": 3.5,
+      "min_prior_for_eval": 2,
+      "min_prior_for_anomalous": 3,
+      "naturally_volatile": false,
+      "interpretation_note": "Signed earnings can flip; negative-prior % not treated as ordinary positive-base %."
+    },
+    "trade_receivables": {
+      "primary_feature": "pct_change",
+      "fallback_feature": "abs_change",
+      "watch_modified_z": 2.5,
+      "anomaly_modified_z": 4.0,
+      "min_prior_for_eval": 2,
+      "min_prior_for_anomalous": 3,
+      "naturally_volatile": true,
+      "interpretation_note": "Receivables growth may suggest collection pressure; does not prove unpaid bills."
+    },
+    "inventory": {
+      "primary_feature": "pct_change",
+      "fallback_feature": "abs_change",
+      "watch_modified_z": 2.5,
+      "anomaly_modified_z": 4.0,
+      "min_prior_for_eval": 2,
+      "min_prior_for_anomalous": 3,
+      "naturally_volatile": true,
+      "interpretation_note": "Inventory growth may suggest accumulation; does not prove unsold stock."
+    },
+    "cash_and_cash_equivalents": {
+      "primary_feature": "pct_change",
+      "fallback_feature": "abs_change",
+      "watch_modified_z": 2.5,
+      "anomaly_modified_z": 4.0,
+      "min_prior_for_eval": 2,
+      "min_prior_for_anomalous": 3,
+      "naturally_volatile": true,
+      "interpretation_note": ""
+    },
+    "current_assets": {
+      "primary_feature": "pct_change",
+      "fallback_feature": "abs_change",
+      "watch_modified_z": 2.5,
+      "anomaly_modified_z": 4.0,
+      "min_prior_for_eval": 2,
+      "min_prior_for_anomalous": 3,
+      "naturally_volatile": true,
+      "interpretation_note": ""
+    },
+    "current_liabilities": {
+      "primary_feature": "pct_change",
+      "fallback_feature": "abs_change",
+      "watch_modified_z": 2.5,
+      "anomaly_modified_z": 4.0,
+      "min_prior_for_eval": 2,
+      "min_prior_for_anomalous": 3,
+      "naturally_volatile": true,
+      "interpretation_note": ""
+    },
+    "short_term_borrowings": {
+      "primary_feature": "pct_change",
+      "fallback_feature": "abs_change",
+      "watch_modified_z": 2.5,
+      "anomaly_modified_z": 4.0,
+      "min_prior_for_eval": 2,
+      "min_prior_for_anomalous": 3,
+      "naturally_volatile": true,
+      "interpretation_note": "Debt increases indicate greater obligations — not automatically adverse fraud."
+    },
+    "long_term_borrowings": {
+      "primary_feature": "pct_change",
+      "fallback_feature": "abs_change",
+      "watch_modified_z": 2.5,
+      "anomaly_modified_z": 4.0,
+      "min_prior_for_eval": 2,
+      "min_prior_for_anomalous": 3,
+      "naturally_volatile": true,
+      "interpretation_note": ""
+    },
+    "operating_cash_flow": {
+      "primary_feature": "pct_change",
+      "fallback_feature": "abs_change",
+      "watch_modified_z": 2.2,
+      "anomaly_modified_z": 3.5,
+      "min_prior_for_eval": 2,
+      "min_prior_for_anomalous": 3,
+      "naturally_volatile": false,
+      "interpretation_note": "OCF declines may indicate liquidity pressure; signed series often need abs_change."
+    }
+  }
+}

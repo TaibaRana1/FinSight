@@ -108,6 +108,7 @@ Never label a ratio independently verified if an input is not independently veri
 - Consolidated report figures are **not** Verified against SBP standalone values (`Unavailable` / `Basis Mismatch` as appropriate).
 - Supplementary rows still show the annual report's other-basis figure when Stage B has it.
 - If SBP's labelled standalone value equals only the consolidated AR figure, status is **Basis Mismatch** (stated basis contradicted).
+- A `basis_differ` row (consolidated figure, standalone source), an **Unavailable** row and an **Insufficient Evidence** row never show an independent value, difference or percentage: the source record stays in the provider evidence for traceability, but the figures were not compared like for like (`compared: false`). Only Verified, Mismatch, Restated, Period Mismatch and `source_basis_contradicted` rows show a value.
 - PSX basis/currency/period are **Insufficient Evidence** unless established through SBP agreement for that company-year.
 - **FFC** is mapped with a reviewed year-end override (SBP December retained; Stage B June labels unchanged). Period alignment uses SBP period ends only.
 
@@ -179,7 +180,9 @@ Verification Results → **Independent source verification** shows:
 - Metric table with basis, per-provider chips, dual evidence trails
 - Ratios (independent only when inputs are)
 - Metric classification table
-- Optional cross-company coverage via `GET /api/mid2/independent-coverage`
+- Cross-company coverage via `GET /api/mid2/independent-coverage` ("Load coverage summary"): totals and status tables by company, year, metric, basis and provider, plus a historical-coverage table of the years each provider publishes per company (Unavailable with the reason when a provider has nothing)
+- Trust line naming the figures that lowered the score and the mismatches that were explained and not penalised
+- A ratio is shown as Verified only when classified "Calculated from independently verified figures"; "Partially independent" ratios are never shown as Verified
 
 Unavailable values render as "—", never as zero.
 
@@ -187,10 +190,10 @@ Unavailable values render as "—", never as zero.
 
 | Suite | Result |
 |---|---|
-| `tests.test_multi_source_verification` | 22 tests — mocked SBP/PSX snapshots only |
+| `tests.test_multi_source_verification` | 41 tests — mocked SBP/PSX snapshots only |
 | `tests.test_external_verification` | 36 tests — PSX regression + trust integration |
 
-Covered: multiple providers, republication signal, metrics, consolidated vs standalone, currency/units, historical years, restatements, missing data, provenance, trust effect, wrong ticker, tampered/unavailable sources, no network at verify time, PSX parser regression.
+Covered: multiple providers, duplicate sources (two editions of one provider count once; other annual-report copies are never independent evidence), republication signal, all metrics, consolidated vs standalone (no cross-basis difference shown), currency (foreign or unstated currency is never converted or verified), units, historical years, restatements, missing data, provenance, trust effect, incorrect company matching (wrong ticker, ambiguous name, year-end conflict, uncorroborated alias, snapshot for another organisation), tampered/unavailable sources, no network at verify time, PSX parser regression.
 
 ## 12. Files
 
@@ -207,14 +210,14 @@ Covered: multiple providers, republication signal, metrics, consolidated vs stan
 | `app.py` | `/api/mid2/independent-coverage` |
 | `templates/mid2.html`, `static/mid2.js`, `static/mid2.css` | Multi-provider panel |
 
-Not changed: generated report values, Stage B numbers, PDF pipeline, unrelated modules. No commit/push.
+Not changed: generated report values, Stage B numbers, PDF pipeline, unrelated modules.
 
 ## 13. Remaining limitations
 
 - SBP covers **un-consolidated** accounts only; most FinSight reports are consolidated → those report figures stay unverified against SBP.
-- Some SBP line items (EBIT, cash & bank, equity with revaluation) can differ by definition from annual-report labels → Mismatch with an explanation, not auto-cleared.
+- Some SBP line items differ by definition from annual-report labels: Operating profit vs SBP EBIT is Insufficient Evidence (`definitions_not_aligned`), and cash & bank or equity with revaluation surplus give Mismatch with a definition note (listed, not penalised).
 - A few companies show systematic standalone discrepancies (e.g. FCCL) that remain flagged for review.
-- FFC is unmapped pending year-end reconciliation; Stage B is not altered.
+- FFC is mapped with a reviewed year-end override (SBP December), but its Stage B period ends say June, so its figures do not verify against SBP until the dataset's year-end is reconciled; Stage B is not altered.
 - PSX remains a corroborating republisher, not a fully stated-basis source on its own.
 - Agreement with SBP/PSX confirms FinSight's extraction against a separate publisher; it does not audit the issuer's accounting.
 

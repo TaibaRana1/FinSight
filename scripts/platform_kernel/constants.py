@@ -26,6 +26,10 @@ FINDING_STATUSES = frozenset(
         "supported",
         "contradicted",
         "unverifiable",
+        # Trust honesty (Phase 3): PDF/coverage states distinct from reference agreement.
+        "inconclusive",
+        "not_checked",
+        "unavailable",
         "watch",
         "resolved",
         "unresolved",

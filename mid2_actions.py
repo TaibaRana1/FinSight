@@ -46,8 +46,9 @@ def _ui_rows_from_verification(
 ) -> dict[str, Any]:
     results = verification.get("results") or []
     summary = verification.get("summary") or {}
-    total = int(summary.get("total_claims") or len(results) or 1)
+    total = int(summary.get("total_claims") or len(results) or 0)
     supported = int(summary.get("supported") or 0)
+    # Claim support rate (supported / claims), not the coverage-adjusted report Trust Score.
     trust = round(100.0 * supported / total, 1) if total else None
     evidence_status = mid2_web.status_by_evidence(results)
     status_by_claim = {row.get("claim_id"): row for row in results}

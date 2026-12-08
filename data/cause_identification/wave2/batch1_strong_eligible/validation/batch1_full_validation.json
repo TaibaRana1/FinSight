@@ -1,0 +1,98 @@
+{
+  "status": "PASS",
+  "batch": "batch1_strong_eligible",
+  "companies": {
+    "DGKC": "unconsolidated",
+    "BWCL": "separate",
+    "PIOC": "separate"
+  },
+  "presence_missing": {
+    "phase1": [],
+    "phase2": [],
+    "phase3": [],
+    "phase4": [],
+    "phase5": [],
+    "phase6": []
+  },
+  "company_checks": {
+    "DGKC": {
+      "reporting_basis": "unconsolidated",
+      "phase1_change_rows": 51,
+      "phase2_rows": 51,
+      "phase2_classification_counts": {
+        "INSUFFICIENT_HISTORY": 27,
+        "NORMAL": 14,
+        "WATCH": 8,
+        "ANOMALOUS": 2
+      },
+      "insufficient_history_count": 27,
+      "phase3_analyses": 10,
+      "phase5_explanations": 10,
+      "phase6_interpretations": 10,
+      "years": [
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "has_priority_findings": true
+    },
+    "BWCL": {
+      "reporting_basis": "separate",
+      "phase1_change_rows": 36,
+      "phase2_rows": 36,
+      "phase2_classification_counts": {
+        "INSUFFICIENT_HISTORY": 23,
+        "NORMAL": 9,
+        "ANOMALOUS": 2,
+        "WATCH": 2
+      },
+      "insufficient_history_count": 23,
+      "phase3_analyses": 4,
+      "phase5_explanations": 4,
+      "phase6_interpretations": 4,
+      "years": [
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "has_priority_findings": true
+    },
+    "PIOC": {
+      "reporting_basis": "separate",
+      "phase1_change_rows": 40,
+      "phase2_rows": 40,
+      "phase2_classification_counts": {
+        "INSUFFICIENT_HISTORY": 26,
+        "NORMAL": 7,
+        "ANOMALOUS": 2,
+        "WATCH": 5
+      },
+      "insufficient_history_count": 26,
+      "phase3_analyses": 7,
+      "phase5_explanations": 7,
+      "phase6_interpretations": 7,
+      "years": [
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "has_priority_findings": true
+    }
+  },
+  "frozen_tier_a_fingerprints_match_baseline": true,
+  "frozen_fingerprints_now": {
+    "phase1/summary.json": "80443b3718af686a7cb50550db64e4fed3d7bc91eaba9f817615c662cceb4b20",
+    "phase1/financial_change_results.json": "55d447b7863c41c93785da09c038b7bd1f08bfb29bc6b2f5a4831b5a87dca71d",
+    "phase1/phase1_full_results.json": "df65a1ad8677c81b6d17e9d622d90c10723dc4237cd241edcd3a7c69bcd92028",
+    "phase2/summary.json": "9ba8863a07247fc01909a1d870e1de5c227e481146963e6bcad4e6bd5f1fd0c3",
+    "phase2/anomaly_results.json": "c524f1dde3ba57efd9d7be210f3af47802d623d25461630afe7011527e787dc8",
+    "phase2/phase2_full_results.json": "6311255e801eab67f3514c7417dd5fa1c76ab6825e12ec6a143f6814a99b4db0"
+  },
+  "failures": [],
+  "warnings": [],
+  "dossier_lane_enablement_allowed": true,
+  "artefact_root": "C:\\Users\\fatima.tariq\\Music\\FinSight\\data\\cause_identification\\wave2\\batch1_strong_eligible"
+}

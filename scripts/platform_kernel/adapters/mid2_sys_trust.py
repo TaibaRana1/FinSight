@@ -169,14 +169,163 @@ def _rel(path: Path) -> str:
 
 
 def _status_from_mid2(status: str | None) -> str:
+    """Map a Mid-2 *label* to a FindingEnvelope status (legacy / single-field)."""
     mapping = {
         "Supported": "supported",
         "Contradicted": "contradicted",
         "Unverifiable": "unverifiable",
+        "Inconclusive": "inconclusive",
     }
     if not status:
         return "informational"
     return mapping.get(status, "informational")
+
+
+# UI / analyst-facing labels for claim verification honesty (dossier).
+CLAIM_VERIFICATION_DISPLAY: dict[str, str] = {
+    "supported": "Supported by available evidence",
+    "contradicted": "Contradicted",
+    "inconclusive": "PDF verification inconclusive",
+    "unverifiable": "Not verified",
+    "not_checked": "Verification unavailable",
+    "unavailable": "Verification unavailable",
+    "informational": "Informational",
+}
+
+
+def _norm_mid2_label(value: Any) -> str | None:
+    if value is None or value == "":
+        return None
+    text = str(value).strip()
+    if not text:
+        return None
+    return text
+
+
+def claim_verification_honesty(row: dict[str, Any]) -> dict[str, Any]:
+    """Separate Mid-2 claim agreement from PDF coverage / outcome.
+
+    Reads only fields present on Mid-2 independent/generation verification rows.
+    Does not invent PDF results or change Mid-2 artefact JSON.
+
+    Envelope ``status`` is the *honest interpretation for the dossier*:
+    - ``supported`` only when PDF outcome is Supported (evidence-backed).
+    - ``contradicted`` when Mid-2 or PDF reports Contradicted.
+    - ``inconclusive`` when PDF outcome is Unverifiable / inconclusive text
+      (even if the reference store still says Supported).
+    - ``unverifiable`` when Mid-2 status is Unverifiable without a clearer PDF signal.
+    - ``not_checked`` / ``unavailable`` when PDF verification is absent or empty.
+    """
+    mid2_status = _norm_mid2_label(row.get("status"))
+    ref_status = _norm_mid2_label(row.get("reference_store_status")) or mid2_status
+    mode = _norm_mid2_label(row.get("verification_mode"))
+    reason = str(row.get("reason") or "")
+
+    pdf = row.get("pdf_verification")
+    pdf_present = isinstance(pdf, dict) and bool(pdf)
+    pdf_outcome = _norm_mid2_label(pdf.get("outcome")) if pdf_present else None
+    pdf_method = _norm_mid2_label(pdf.get("method")) if pdf_present else None
+    pdf_independence = _norm_mid2_label(pdf.get("independence")) if pdf_present else None
+    evidence_basis = _norm_mid2_label(pdf.get("evidence_basis")) if pdf_present else None
+    pdf_explanation = (
+        str(pdf.get("explanation") or "").strip() if pdf_present else ""
+    )
+
+    # Agreement = Mid-2 / reference-store claim comparison (may be limited_independence).
+    agreement_status = _status_from_mid2(ref_status or mid2_status)
+
+    # Evidence coverage from existing Mid-2 fields only.
+    if not pdf_present:
+        evidence_coverage = "pdf_not_checked"
+    elif evidence_basis in {None, "", "none"}:
+        evidence_coverage = "missing_pdf_evidence"
+    elif evidence_basis == "pdf_only":
+        evidence_coverage = "pdf_only"
+    elif evidence_basis == "mixed":
+        evidence_coverage = "partial_pdf_evidence"
+    else:
+        evidence_coverage = str(evidence_basis)
+
+    pdf_outcome_status = (
+        _status_from_mid2(pdf_outcome) if pdf_outcome else "not_checked"
+    )
+    # Mid-2 uses Unverifiable for inconclusive PDF ratio reads — map to inconclusive
+    # when the reason/explanation indicates an inconclusive check.
+    inconclusive_hint = (
+        "inconclusive" in reason.lower()
+        or "inconclusive" in pdf_explanation.lower()
+        or (pdf_outcome == "Unverifiable" and evidence_basis in {None, "", "none"})
+    )
+    if pdf_outcome == "Unverifiable" and inconclusive_hint:
+        pdf_outcome_status = "inconclusive"
+
+    # Honest envelope status (must not treat reference agreement alone as fully verified).
+    if mid2_status == "Contradicted" or pdf_outcome == "Contradicted":
+        envelope_status = "contradicted"
+    elif pdf_outcome == "Supported":
+        envelope_status = "supported"
+    elif not pdf_present:
+        # No nested PDF block — do not upgrade reference agreement to full support.
+        if mid2_status == "Contradicted":
+            envelope_status = "contradicted"
+        elif mid2_status == "Unverifiable":
+            envelope_status = "unverifiable"
+        elif mid2_status == "Supported":
+            envelope_status = "not_checked"
+        else:
+            envelope_status = "unavailable"
+    elif pdf_outcome_status == "inconclusive" or pdf_outcome == "Unverifiable":
+        envelope_status = "inconclusive"
+    elif mid2_status == "Unverifiable":
+        envelope_status = "unverifiable"
+    else:
+        envelope_status = "unavailable"
+
+    limitations: list[str] = []
+    if envelope_status == "inconclusive":
+        limitations.append(
+            "PDF verification is inconclusive or could not fully re-read required inputs; "
+            "reference-store agreement alone is not treated as full verification."
+        )
+    if mode == "limited_independence":
+        limitations.append(
+            "verification_mode=limited_independence — reference evidence is not fully separate "
+            "from the generation filing family for this claim."
+        )
+    if evidence_coverage == "missing_pdf_evidence":
+        limitations.append(
+            "PDF evidence_basis is none — no independent PDF figure was established for this claim."
+        )
+    if not pdf_present:
+        limitations.append(
+            "Nested pdf_verification block missing on this Mid-2 row; PDF outcome was not checked "
+            "in the dossier adapter."
+        )
+
+    display_label = CLAIM_VERIFICATION_DISPLAY.get(
+        envelope_status, envelope_status
+    )
+    # When reference agrees but PDF is inconclusive, surface "partially verified" as nuance.
+    if envelope_status == "inconclusive" and agreement_status == "supported":
+        display_label = "Partially verified — PDF verification inconclusive"
+
+    return {
+        "envelope_status": envelope_status,
+        "display_label": display_label,
+        "agreement_status": agreement_status,
+        "mid2_status": mid2_status,
+        "reference_store_status": ref_status,
+        "pdf_outcome": pdf_outcome,
+        "pdf_outcome_status": pdf_outcome_status,
+        "pdf_method": pdf_method,
+        "pdf_independence": pdf_independence,
+        "evidence_basis": evidence_basis,
+        "evidence_coverage": evidence_coverage,
+        "verification_mode": mode,
+        "pdf_explanation": pdf_explanation or None,
+        "limitations": limitations,
+        "fully_verified": envelope_status == "supported",
+    }
 
 
 def _summary_trust(verification: dict[str, Any] | None) -> dict[str, Any]:
@@ -363,6 +512,15 @@ def adapt_mid2_trust(
     ]
 
     if independent is not None and ind_summary["claim_support_rate"] is not None:
+        pdf_ok = ind_summary.get("independent_pdf_supported")
+        lim_ok = ind_summary.get("limited_independence_supported")
+        coverage_note = ""
+        if pdf_ok is not None or lim_ok is not None:
+            coverage_note = (
+                f" Mid-2 coverage diagnostics: independent_pdf_supported={pdf_ok}, "
+                f"limited_independence_supported={lim_ok} "
+                "(coverage ≠ full PDF verification of every claim)."
+            )
         findings.append(
             validate_finding(
                 FindingEnvelope(
@@ -376,9 +534,11 @@ def adapt_mid2_trust(
                     description=(
                         f"Mid-2 reference verification for {ticker} {period_id}: "
                         f"{ind_summary['supported']}/{ind_summary['total_claims']} claims Supported "
-                        f"({ind_summary['claim_support_rate']}%). "
+                        f"({ind_summary['claim_support_rate']}%) by Mid-2's aggregate status field. "
                         "This is claim support against cited evidence / PDF re-read rules, "
                         "not fraud risk and not publisher certification of accounting."
+                        + coverage_note
+                        + " Per-claim dossier status separates PDF outcome from reference agreement."
                     ),
                     status="informational",
                     observed_value=ind_summary["claim_support_rate"],
@@ -392,6 +552,8 @@ def adapt_mid2_trust(
                         "Some claims may use limited_independence verification_mode.",
                         "Coverage fields (e.g. independent_pdf_supported) measure check coverage, "
                         "not automatic agreement with every publisher source.",
+                        "Aggregate Mid-2 Supported counts may include claims whose PDF check "
+                        "was inconclusive; see per-claim verification honesty fields.",
                     ],
                     evidence_references=[
                         EvidenceReference(
@@ -455,6 +617,7 @@ def adapt_mid2_trust(
 
     primary = independent if independent is not None else generation
     primary_results = (primary or {}).get("results") or []
+    honesty_counts: dict[str, int] = {}
     for row in primary_results:
         claim_id = row.get("claim_id") or "UNKNOWN"
         metric_key = row.get("metric_key") or row.get("metric")
@@ -463,6 +626,10 @@ def adapt_mid2_trust(
         evidence_ids = row.get("evidence_ids") or []
         claim_period = row.get("period") or period_id
         claim_basis = row.get("value_basis") or basis
+        honesty = claim_verification_honesty(row if isinstance(row, dict) else {})
+        honesty_counts[honesty["envelope_status"]] = (
+            honesty_counts.get(honesty["envelope_status"], 0) + 1
+        )
         refs = [
             EvidenceReference(
                 evidence_id=str(eid),
@@ -476,11 +643,9 @@ def adapt_mid2_trust(
             if eid
         ]
         limitations = list(common_limitations)
-        if row.get("verification_mode") == "limited_independence":
-            limitations.append(
-                "verification_mode=limited_independence — reference evidence is not fully separate "
-                "from the generation filing family for this claim."
-            )
+        for lim in honesty.get("limitations") or []:
+            if lim not in limitations:
+                limitations.append(lim)
         if temporal and temporal.get("passed") is False:
             limitations.append("Temporal consistency check did not pass for this claim.")
 
@@ -496,7 +661,7 @@ def adapt_mid2_trust(
                     metric_id=metric_def.metric_id if metric_def else None,
                     title=f"Claim {claim_id}: {row.get('metric') or metric_key}",
                     description=str(row.get("reason") or "Mid-2 claim verification result."),
-                    status=_status_from_mid2(row.get("status")),
+                    status=str(honesty["envelope_status"]),
                     observed_value=row.get("claimed_value")
                     if isinstance(row.get("claimed_value"), (int, float))
                     else None,
@@ -506,8 +671,10 @@ def adapt_mid2_trust(
                     unit=row.get("unit"),
                     evidence_references=refs,
                     methodology=(
-                        f"Mid-2 verification_mode={row.get('verification_mode') or 'unknown'}; "
-                        "values copied from Mid-2 verification JSON (not recomputed)."
+                        f"Mid-2 verification_mode={honesty.get('verification_mode') or 'unknown'}; "
+                        f"PDF outcome={honesty.get('pdf_outcome') or 'not_checked'}; "
+                        "values copied from Mid-2 verification JSON (not recomputed). "
+                        "Dossier envelope status separates PDF verification from reference agreement."
                     ),
                     limitations=limitations,
                     created_at=stamp,
@@ -517,9 +684,20 @@ def adapt_mid2_trust(
                         "claim_id": claim_id,
                         "metric_key": metric_key,
                         "value_basis": claim_basis,
-                        "verification_mode": row.get("verification_mode"),
+                        "verification_mode": honesty.get("verification_mode"),
                         "temporal_check": temporal or None,
-                        "mid2_status": row.get("status"),
+                        "mid2_status": honesty.get("mid2_status"),
+                        "reference_store_status": honesty.get("reference_store_status"),
+                        "agreement_status": honesty.get("agreement_status"),
+                        "pdf_outcome": honesty.get("pdf_outcome"),
+                        "pdf_outcome_status": honesty.get("pdf_outcome_status"),
+                        "pdf_method": honesty.get("pdf_method"),
+                        "pdf_independence": honesty.get("pdf_independence"),
+                        "evidence_basis": honesty.get("evidence_basis"),
+                        "evidence_coverage": honesty.get("evidence_coverage"),
+                        "display_label": honesty.get("display_label"),
+                        "fully_verified": honesty.get("fully_verified"),
+                        "pdf_explanation": honesty.get("pdf_explanation"),
                     },
                 )
             )
@@ -712,6 +890,8 @@ def adapt_mid2_trust(
             "basis": basis,
             "comparison": metrics.get("comparison") or f"{period_id} vs prior year",
             "available_periods": list_available_trust_periods(ticker),
+            # Adapter-derived honesty counts (not Mid-2 rates; do not replace claim_support_rate).
+            "verification_honesty_counts": dict(sorted(honesty_counts.items())),
         },
         "findings": [f.to_dict() for f in findings],
         "report_excerpt": (bundle["report_text"] or "")[:2000],

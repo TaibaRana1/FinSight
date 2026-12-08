@@ -1,0 +1,43 @@
+{
+  "generated_at_utc": "2026-12-08T14:12:20.022504+00:00",
+  "phase": "cause_identification_phase6_financial_impact",
+  "brief_label": "Financial Impact Interpretation (CCAI-titled brief; Cause ID Phase 6)",
+  "companies_processed": [
+    "BWCL",
+    "DGKC",
+    "PIOC"
+  ],
+  "companies_count": 3,
+  "company_tracks": {
+    "DGKC": "unconsolidated",
+    "BWCL": "separate",
+    "PIOC": "separate"
+  },
+  "periods_evaluated": 5,
+  "eligible_anomalies": 21,
+  "interpretations_generated": 21,
+  "anomalies_with_applicable_impact": 21,
+  "insufficient_evidence_cases": 0,
+  "no_rule_cases": 0,
+  "impact_category_counts": {
+    "LEVERAGE_DEBT_EXPOSURE": 5,
+    "LEVERAGE_EXPOSURE_RELIEF": 2,
+    "LIQUIDITY_POSITION_RELIEF": 1,
+    "OPERATING_COST_PRESSURE": 2,
+    "PROFITABILITY_MARGIN_PRESSURE": 2,
+    "PROFITABILITY_POSITION_RELIEF": 7,
+    "RECEIVABLES_COLLECTION_RISK": 1,
+    "WORKING_CAPITAL_PRESSURE": 1
+  },
+  "severity_counts": {
+    "ELEVATED": 2,
+    "LIMITED": 15,
+    "MODERATE": 4
+  },
+  "exclusions_count": 0,
+  "evidence_traceability_pass": true,
+  "no_causation_asserted": true,
+  "validation_pass": true,
+  "validation_checks": 10,
+  "phase5_explanations_expected": 21
+}

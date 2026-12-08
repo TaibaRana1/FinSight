@@ -69,14 +69,19 @@ def test_multi_agent_report_has_required_sections(cleaned_and_metrics):
     text = bundle["report_text"]
     assert bundle["generation_mode"] == "multi_agent_deterministic"
     for section in (
-        "1. Executive Summary",
-        "8. Risk Assessment",
-        "10. Investment Outlook",
-        "11. Limitations",
-        "12. References",
+        "## Executive Summary",
+        "## Key Financial Indicators",
+        "## Financial Performance",
+        "## Important Findings",
+        "## Verification and Trust Assessment",
+        "## Limitations and Methodology",
+        "## Evidence and References",
+        "## Outlook (Historicals Only)",
     ):
         assert section in text
     assert "[" in text and "SYS-FY2025-Revenue" in text
+    # Numbers stay claim-extractable: figure then [evidence_id] inside bold markers.
+    assert "**" in text and "billion [" in text
 
 
 def test_claim_extraction_cited_and_qualitative(cleaned_and_metrics):

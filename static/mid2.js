@@ -263,6 +263,8 @@
     set("mid2-trust-coverage", pct(t.evidence_coverage_pct));
     set("mid2-trust-direct", pct(t.direct_evidence_coverage_pct));
     set("mid2-trust-label", t.status_label || "—");
+    set("mid2-trust-headline", t.headline || "");
+    set("mid2-trust-calc", t.calculation ? `Trust Score = ${t.calculation}` : "");
     set("mid2-trust-independence", t.independence_label || "—");
     set("mid2-trust-caveat", t.same_source_caveat || "");
     set("mid2-trust-derived", String(t.derived_inputs ?? 0));
@@ -672,7 +674,8 @@
     const counts = ((ext.coverage || {}).report || {}).counts || (ext.summary || {}).counts || {};
     const eff = (trust || {}).external_source || {};
     const cards = [
-      ["Comparable figures", fmtMissing(eff.figures ?? (ext.summary || {}).figures_checked)],
+      ["Report figures", fmtMissing(eff.figures ?? (ext.summary || {}).figures_checked)],
+      ["Compared (verified + mismatch + restated)", fmtMissing(eff.compared)],
       ["Verified", fmtMissing(counts.Verified ?? eff.verified)],
       ["Mismatch", fmtMissing(counts.Mismatch ?? eff.mismatched)],
       ["Restated", fmtMissing(counts.Restated ?? eff.restated)],
@@ -713,7 +716,13 @@
         `Trust ${t.trust_score_before_external ?? "—"}% before this layer → ${t.trust_score ?? "—"}% after ` +
         `(factor ${eff.factor ?? 1}` +
         (eff.mismatched_unexplained ? `; ${eff.mismatched_unexplained} unexplained mismatch(es)` : "") +
-        `).`;
+        `).` +
+        ((eff.affecting_score || []).length
+          ? ` Lowered by: ${(eff.affecting_score || []).map((r) => `${r.metric} ${r.fiscal_year} (${r.basis})`).join(", ")}.`
+          : " No figure lowered the score.") +
+        ((eff.explained_mismatches || []).length
+          ? ` Explained, not penalised: ${(eff.explained_mismatches || []).map((r) => `${r.metric} ${r.fiscal_year} (${r.why})`).join("; ")}.`
+          : "");
     }
     set("mid2-external-meta", escapeHtml(meta));
     renderProviderCards(providers);
@@ -760,7 +769,7 @@
           `${escapeHtml(typeof name === "string" ? name : (name.metric || ""))}` +
           (statuses[i] ? `: ${externalChip(statuses[i])}` : "")
         ).join("<br>") || "—";
-        const independentlyVerified = (r.classification || "").includes("independently verified");
+        const independentlyVerified = (r.classification || "").startsWith("Calculated from independently verified");
         const statusLabel = r.status || (independentlyVerified ? "Verified" : null);
         const statusHtml = statusLabel && EXTERNAL_CLASS[statusLabel]
           ? externalChip(statusLabel)
@@ -793,14 +802,51 @@
 
     const missing = ((ext.summary || {}).metrics_without_external_source || []).join(", ");
     const republication = (ext.republication || [])
-      .filter((r) => r.shared_underlying_source || r.flag)
-      .map((r) => r.summary || r.explanation || JSON.stringify(r))
+      .map((r) => `${(r.providers || []).join(" vs ")}: ${r.assessment || ""}` +
+        ` (${r.overlapping_figures ?? 0} overlapping figure(s), ${r.agree_while_both_differ_from_annual_report ?? 0} shared departure(s) from the annual report)` +
+        (r.possible_common_source ? " — NOT counted as separate corroboration." : "."))
       .join(" ");
     set("mid2-external-note", escapeHtml(
       (ext.independence_note || "") +
       (missing ? ` No independent source is available for: ${missing}.` : "") +
       (republication ? ` Republication check: ${republication}` : "") +
       (src.disclaimer ? ` Source disclaimer: ${src.disclaimer}` : "")));
+  }
+
+  function statusCountCells(counts, statuses) {
+    return statuses.map((s) => {
+      const n = (counts || {})[s];
+      return `<td>${n ? escapeHtml(String(n)) : '<span class="mid2-ext-zero">·</span>'}</td>`;
+    }).join("");
+  }
+
+  function coverageTable(title, rows, statuses) {
+    const keys = Object.keys(rows || {});
+    if (!keys.length) return "";
+    const head = statuses.map((s) => `<th>${externalChip(s)}</th>`).join("");
+    const body = keys.map((k) => {
+      const total = Object.values(rows[k] || {}).reduce((a, b) => a + b, 0);
+      return `<tr><td>${escapeHtml(k)}</td><td>${escapeHtml(String(total))}</td>${statusCountCells(rows[k], statuses)}</tr>`;
+    }).join("");
+    return `<h4 class="mid2-ext-subtitle">${escapeHtml(title)}</h4><div class="mid1__table-wrap"><table>` +
+      `<thead><tr><th></th><th>Figures</th>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+  }
+
+  function historyTable(history) {
+    const tickers = Object.keys(history || {});
+    if (!tickers.length) return "";
+    const providers = [...new Set(tickers.flatMap((t) => Object.keys(history[t] || {})))].sort();
+    const head = providers.map((p) => `<th>${escapeHtml(p)}</th>`).join("");
+    const body = tickers.map((t) => `<tr><td>${escapeHtml(t)}</td>` + providers.map((p) => {
+      const h = (history[t] || {})[p];
+      if (!h || !h.available) {
+        return `<td><span class="mid2-ext mid2-ext--unavailable">Unavailable</span>` +
+          (h && h.reason ? `<br><small>${escapeHtml(h.reason)}</small>` : "") + "</td>";
+      }
+      return `<td>${escapeHtml((h.years || []).join(", ") || "—")}<br><small>${escapeHtml(String(h.metrics))} metric(s); basis ${escapeHtml((h.basis || []).join(", "))}</small></td>`;
+    }).join("") + "</tr>").join("");
+    return `<h4 class="mid2-ext-subtitle">Historical coverage per company (years each provider publishes)</h4>` +
+      `<div class="mid1__table-wrap"><table><thead><tr><th>Company</th>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
   }
 
   async function loadIndependentCoverage() {
@@ -815,18 +861,20 @@
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || res.statusText);
       const report = data.report_figures || {};
-      const lines = [
-        `Reports: ${data.reports ?? "—"}`,
-        `Report figures: ${report.total ?? "—"}`,
-        `Counts: ${JSON.stringify(report.counts || {})}`,
-        `By company: ${JSON.stringify(report.by_company || {}, null, 2)}`,
-        `By year: ${JSON.stringify(report.by_year || {}, null, 2)}`,
-        `By metric: ${JSON.stringify(report.by_metric || {}, null, 2)}`,
-        `By provider: ${JSON.stringify(report.by_provider || {}, null, 2)}`,
-        `By basis: ${JSON.stringify(report.by_basis || {}, null, 2)}`,
-        data.note || "",
-      ];
-      out.textContent = lines.join("\n\n");
+      const all = data.all_figures || {};
+      const statuses = Object.keys(EXTERNAL_CLASS);
+      const counts = report.counts || {};
+      out.innerHTML =
+        `<p>${escapeHtml(String(data.reports ?? "—"))} generated reports; ${escapeHtml(String(report.total ?? "—"))} report figures ` +
+        `(${escapeHtml(String(all.total ?? "—"))} including other-basis and comparative figures). ` +
+        statuses.map((s) => `${externalChip(s)} ${escapeHtml(String(counts[s] || 0))}`).join(" ") + `</p>` +
+        `<p class="mid2-demo__note">${escapeHtml(data.note || "")} A "·" cell means no figure has that status.</p>` +
+        coverageTable("Report figures by company", report.by_company, statuses) +
+        coverageTable("Report figures by year", report.by_year, statuses) +
+        coverageTable("Report figures by metric", report.by_metric, statuses) +
+        coverageTable("Report figures by basis", report.by_basis, statuses) +
+        coverageTable("Provider comparisons (each provider's own verdict, before aggregation)", report.by_provider, statuses) +
+        historyTable(data.provider_history);
     } catch (err) {
       out.textContent = `Coverage failed: ${err.message || err}`;
     } finally {
@@ -895,7 +943,7 @@
 
     auditStatus.className = "message";
     auditStatus.textContent =
-      `Audited ${result.source_name || "report"} · ${summary.total_claims ?? 0} claims · trust ${result.trust_score ?? "—"}%`;
+      `Audited ${result.source_name || "report"} · ${summary.total_claims ?? 0} claims · claim support ${result.trust_score ?? "—"}%`;
 
     if (result.output_path) {
       saved.hidden = false;

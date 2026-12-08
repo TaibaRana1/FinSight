@@ -15,6 +15,9 @@ from .paths import (
     PHASE2_DERIVED,
     PHASE5_DERIVED,
     PHASE6_DERIVED,
+    WAVE2_BATCH1_ROOT,
+    active_presentation_tracks,
+    wave2_batch1_artefacts_available,
 )
 
 
@@ -42,6 +45,7 @@ class PresentationDataService:
         self.phase1_by_key: dict[tuple, dict[str, Any]] = {}
         self.phase5_summary: dict[str, Any] = {}
         self.phase6_summary: dict[str, Any] = {}
+        self.wave2_batch1_loaded: bool = False
 
     def ensure_loaded(self) -> None:
         with self._lock:
@@ -49,6 +53,28 @@ class PresentationDataService:
                 return
             self._load()
             self._loaded = True
+
+    def _index_phase2(self, records: list[dict[str, Any]]) -> None:
+        for r in records:
+            metric = r.get("canonical_metric") or r.get("metric")
+            key = (
+                r["company_id"],
+                r["reporting_basis"],
+                int(r["financial_year"]),
+                metric,
+            )
+            self.phase2_by_key[key] = r
+
+    def _index_phase1(self, records: list[dict[str, Any]]) -> None:
+        for r in records:
+            metric = r.get("canonical_metric") or r.get("metric_name")
+            key = (
+                r["company_id"],
+                r["reporting_basis"],
+                int(r["financial_year"]),
+                metric,
+            )
+            self.phase1_by_key[key] = r
 
     def _load(self) -> None:
         self.explanations = _load_json(PHASE5_DERIVED / "explanations.json")["explanations"]
@@ -61,32 +87,40 @@ class PresentationDataService:
         self.phase5_summary = _load_json(PHASE5_DERIVED / "summary.json")
         self.phase6_summary = _load_json(PHASE6_DERIVED / "summary.json")
 
-        p2 = _load_json(PHASE2_DERIVED / "anomaly_results.json")["records"]
-        for r in p2:
-            metric = r.get("canonical_metric") or r.get("metric")
-            key = (
-                r["company_id"],
-                r["reporting_basis"],
-                int(r["financial_year"]),
-                metric,
-            )
-            self.phase2_by_key[key] = r
+        self._index_phase2(_load_json(PHASE2_DERIVED / "anomaly_results.json")["records"])
+        self._index_phase1(
+            _load_json(PHASE1_DERIVED / "financial_change_results.json")["changes"]
+        )
 
-        p1 = _load_json(PHASE1_DERIVED / "financial_change_results.json")["changes"]
-        for r in p1:
-            metric = r.get("canonical_metric") or r.get("metric_name")
-            key = (
-                r["company_id"],
-                r["reporting_basis"],
-                int(r["financial_year"]),
-                metric,
+        # Additive Wave 2 Batch 1 overlay — never overwrites Tier A rows for same key.
+        if wave2_batch1_artefacts_available():
+            w2_p5 = WAVE2_BATCH1_ROOT / "phase5"
+            w2_p6 = WAVE2_BATCH1_ROOT / "phase6"
+            w2_p2 = WAVE2_BATCH1_ROOT / "phase2"
+            w2_p1 = WAVE2_BATCH1_ROOT / "phase1"
+            self.explanations.extend(_load_json(w2_p5 / "explanations.json")["explanations"])
+            self.interpretations.extend(
+                _load_json(w2_p6 / "interpretations.json")["interpretations"]
             )
-            self.phase1_by_key[key] = r
+            self.contributions.extend(
+                _load_csv(w2_p5 / "explanation_contributions.csv")
+            )
+            self.relationships.extend(
+                _load_csv(w2_p5 / "explanation_relationships.csv")
+            )
+            self.evidence.extend(_load_csv(w2_p5 / "explanation_evidence.csv"))
+            self._index_phase2(_load_json(w2_p2 / "anomaly_results.json")["records"])
+            self._index_phase1(
+                _load_json(w2_p1 / "financial_change_results.json")["changes"]
+            )
+            self.wave2_batch1_loaded = True
+        else:
+            self.wave2_batch1_loaded = False
 
     def list_companies(self) -> list[dict[str, Any]]:
         self.ensure_loaded()
         out = []
-        for ticker, basis in sorted(APPROVED_TRACKS.items()):
+        for ticker, basis in sorted(active_presentation_tracks().items()):
             rows = [e for e in self.explanations if e["ticker"] == ticker]
             imps = [i for i in self.interpretations if i["ticker"] == ticker]
             periods = sorted({int(e["financial_year"]) for e in rows})
@@ -439,13 +473,16 @@ class PresentationDataService:
 
     def health(self) -> dict[str, Any]:
         self.ensure_loaded()
+        tracks = active_presentation_tracks()
         return {
             "ok": True,
             "phase": "cause_identification_phase7",
             "feature": "Automatic Identification of Anomaly Causes",
             "lane": "cause_identification",
             "distinct_from_ccai": True,
-            "companies": len(APPROVED_TRACKS),
+            "companies": len(tracks),
+            "tier_a_companies": len(APPROVED_TRACKS),
+            "wave2_batch1_loaded": bool(getattr(self, "wave2_batch1_loaded", False)),
             "explanations": len(self.explanations),
             "interpretations": len(self.interpretations),
             "read_only": True,
@@ -469,3 +506,9 @@ def get_service() -> PresentationDataService:
     if _SERVICE is None:
         _SERVICE = PresentationDataService()
     return _SERVICE
+
+
+def reset_service() -> None:
+    """Drop cached presentation index (tests / Wave 2 reload)."""
+    global _SERVICE
+    _SERVICE = None

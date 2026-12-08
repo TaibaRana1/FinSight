@@ -28,6 +28,16 @@ APPROVED_TRACKS = {
     "SFL": "unconsolidated",
 }
 
+# Wave 2 Batch 1 — isolated research tree; presentation overlays these after validation.
+WAVE2_BATCH1_ROOT = (
+    REPO_ROOT / "data" / "cause_identification" / "wave2" / "batch1_strong_eligible"
+).resolve()
+WAVE2_BATCH1_TRACKS = {
+    "DGKC": "unconsolidated",
+    "BWCL": "separate",
+    "PIOC": "separate",
+}
+
 COMPANY_NAMES = {
     "FCCL": "Fauji Cement Company Limited",
     "KML": "KML",
@@ -37,4 +47,27 @@ COMPANY_NAMES = {
     "NCL": "Nishat (Chunian) Limited",
     "NML": "Nishat Mills Limited",
     "SFL": "Sapphire Fibres Limited",
+    "DGKC": "D.G. Khan Cement Company Limited",
+    "BWCL": "Bestway Cement Limited",
+    "PIOC": "Pioneer Cement Limited",
 }
+
+
+def wave2_batch1_artefacts_available() -> bool:
+    required = (
+        WAVE2_BATCH1_ROOT / "phase1" / "financial_change_results.json",
+        WAVE2_BATCH1_ROOT / "phase2" / "anomaly_results.json",
+        WAVE2_BATCH1_ROOT / "phase5" / "explanations.json",
+        WAVE2_BATCH1_ROOT / "phase6" / "interpretations.json",
+        WAVE2_BATCH1_ROOT / "phase5" / "explanation_contributions.csv",
+        WAVE2_BATCH1_ROOT / "phase5" / "explanation_relationships.csv",
+        WAVE2_BATCH1_ROOT / "phase5" / "explanation_evidence.csv",
+    )
+    return all(p.is_file() for p in required)
+
+
+def active_presentation_tracks() -> dict[str, str]:
+    tracks = dict(APPROVED_TRACKS)
+    if wave2_batch1_artefacts_available():
+        tracks.update(WAVE2_BATCH1_TRACKS)
+    return tracks

@@ -1,0 +1,176 @@
+{
+  "batch": "batch1_strong_eligible",
+  "phases": "3-6",
+  "companies": {
+    "DGKC": "unconsolidated",
+    "BWCL": "separate",
+    "PIOC": "separate"
+  },
+  "priority_expected": 21,
+  "phase3_summary": {
+    "companies_processed": 3,
+    "phase2_priority_considered": 21,
+    "identities_registered": 5,
+    "contribution_classification_counts": {
+      "ASSOCIATIVE_ONLY": 17,
+      "DIRECT_MATHEMATICAL": 2,
+      "PARTIAL_MATHEMATICAL": 2
+    },
+    "component_rows": 8,
+    "reconciliation_counts": {
+      "RECONCILED": 2,
+      "NOT_RECONCILED": 2,
+      "OTHER": 0
+    },
+    "direct_mathematical_analyses": 2,
+    "partial_mathematical_analyses": 2,
+    "associative_only_analyses": 17,
+    "unsupported_analyses": 0,
+    "insufficient_data_analyses": 0
+  },
+  "phase4_summary": {
+    "companies_evaluated": 3,
+    "company_tracks": {
+      "DGKC": "unconsolidated",
+      "BWCL": "separate",
+      "PIOC": "separate"
+    },
+    "candidate_relationships_registered": 8,
+    "relationship_year_evaluations": 48,
+    "evaluations_with_overlapping_years": 39,
+    "priority_phase2_linked_evaluations": 14,
+    "classification_counts": {
+      "UNSUPPORTED": 22,
+      "TEMPORAL_ASSOCIATION": 4,
+      "POSSIBLE_EXPLANATION": 6,
+      "MODERATE_ASSOCIATION": 5,
+      "STRONG_ASSOCIATION": 2,
+      "INSUFFICIENT_HISTORY": 9
+    },
+    "direct_mathematical": 0,
+    "strong_association": 2,
+    "moderate_association": 5,
+    "temporal_association": 4,
+    "possible_explanation": 6,
+    "unsupported": 22,
+    "insufficient_history": 9
+  },
+  "phase5_summary": {
+    "phase": "cause_identification_phase5",
+    "companies_processed": [
+      "BWCL",
+      "DGKC",
+      "PIOC"
+    ],
+    "companies_count": 3,
+    "company_tracks": {
+      "DGKC": "unconsolidated",
+      "BWCL": "separate",
+      "PIOC": "separate"
+    },
+    "anomalous_considered": 6,
+    "watch_considered": 15,
+    "explanations_assembled": 21,
+    "classification_counts": {
+      "MATHEMATICALLY_SUPPORTED": 2,
+      "PARTIALLY_SUPPORTED": 3,
+      "ASSOCIATION_SUPPORTED": 2,
+      "POSSIBLE_EXPLANATION": 14,
+      "UNRESOLVED": 0,
+      "INSUFFICIENT_EVIDENCE": 0
+    },
+    "claims_generated": 94,
+    "claims_with_evidence_references": 94,
+    "contradictory_evidence_cases": 8,
+    "exclusions_count": 106,
+    "evidence_rows": 128,
+    "contribution_rows": 8,
+    "relationship_rows": 15,
+    "validation_pass": true,
+    "validation_checks": 13
+  },
+  "phase6_summary": {
+    "phase": "cause_identification_phase6_financial_impact",
+    "brief_label": "Financial Impact Interpretation (CCAI-titled brief; Cause ID Phase 6)",
+    "companies_processed": [
+      "BWCL",
+      "DGKC",
+      "PIOC"
+    ],
+    "companies_count": 3,
+    "company_tracks": {
+      "DGKC": "unconsolidated",
+      "BWCL": "separate",
+      "PIOC": "separate"
+    },
+    "periods_evaluated": 5,
+    "eligible_anomalies": 21,
+    "interpretations_generated": 21,
+    "anomalies_with_applicable_impact": 21,
+    "insufficient_evidence_cases": 0,
+    "no_rule_cases": 0,
+    "impact_category_counts": {
+      "LEVERAGE_DEBT_EXPOSURE": 5,
+      "LEVERAGE_EXPOSURE_RELIEF": 2,
+      "LIQUIDITY_POSITION_RELIEF": 1,
+      "OPERATING_COST_PRESSURE": 2,
+      "PROFITABILITY_MARGIN_PRESSURE": 2,
+      "PROFITABILITY_POSITION_RELIEF": 7,
+      "RECEIVABLES_COLLECTION_RISK": 1,
+      "WORKING_CAPITAL_PRESSURE": 1
+    },
+    "severity_counts": {
+      "ELEVATED": 2,
+      "LIMITED": 15,
+      "MODERATE": 4
+    },
+    "exclusions_count": 0,
+    "evidence_traceability_pass": true,
+    "no_causation_asserted": true,
+    "validation_pass": true,
+    "validation_checks": 10,
+    "phase5_explanations_expected": 21
+  },
+  "phase5_validation_pass": true,
+  "phase6_validation_pass": true,
+  "frozen_tier_a_untouched": true,
+  "frozen_fingerprints_before": {
+    "phase1/summary.json": "80443b3718af686a7cb50550db64e4fed3d7bc91eaba9f817615c662cceb4b20",
+    "phase1/financial_change_results.json": "55d447b7863c41c93785da09c038b7bd1f08bfb29bc6b2f5a4831b5a87dca71d",
+    "phase1/phase1_full_results.json": "df65a1ad8677c81b6d17e9d622d90c10723dc4237cd241edcd3a7c69bcd92028",
+    "phase2/summary.json": "9ba8863a07247fc01909a1d870e1de5c227e481146963e6bcad4e6bd5f1fd0c3",
+    "phase2/anomaly_results.json": "c524f1dde3ba57efd9d7be210f3af47802d623d25461630afe7011527e787dc8",
+    "phase2/phase2_full_results.json": "6311255e801eab67f3514c7417dd5fa1c76ab6825e12ec6a143f6814a99b4db0",
+    "phase3/summary.json": "9767788734be9381e4caf2c7027bb8655f9be08193ee1cc800353b89a395bf76",
+    "phase3/contribution_analyses.json": "8e570f5defcd27db652a6da2cd7948673b04017c2562f3fdbfa39bb35c87650c",
+    "phase4/summary.json": "9ef1421d6165da880d8c71cf925ef7e91343cdcb19e60d8964ddc84660666153",
+    "phase4/relationship_results.json": "b31fad6d0c73b77e566cba4793c39e57bec14ac58aa848d2e5d97c5b0091c56c",
+    "phase5/summary.json": "e21810fa4e87e3516267763f3c314d53fe39db5e20ce144c4965c1f933dbdd33",
+    "phase5/explanations.json": "d5712aa0fa7df5b32eebc56fb5f2474d4d8044b583a6bce8cd2f1c6e2158b5ea",
+    "phase6/summary.json": "06bded9b11b1db2562b169dc2480515f331fc60ffc87d04e033cbf07c2d54241",
+    "phase6/interpretations.json": "d719a2e489381061833abd267b9a872e942d1d998fe3c778f0a238fe2c12b91b"
+  },
+  "frozen_fingerprints_after": {
+    "phase1/summary.json": "80443b3718af686a7cb50550db64e4fed3d7bc91eaba9f817615c662cceb4b20",
+    "phase1/financial_change_results.json": "55d447b7863c41c93785da09c038b7bd1f08bfb29bc6b2f5a4831b5a87dca71d",
+    "phase1/phase1_full_results.json": "df65a1ad8677c81b6d17e9d622d90c10723dc4237cd241edcd3a7c69bcd92028",
+    "phase2/summary.json": "9ba8863a07247fc01909a1d870e1de5c227e481146963e6bcad4e6bd5f1fd0c3",
+    "phase2/anomaly_results.json": "c524f1dde3ba57efd9d7be210f3af47802d623d25461630afe7011527e787dc8",
+    "phase2/phase2_full_results.json": "6311255e801eab67f3514c7417dd5fa1c76ab6825e12ec6a143f6814a99b4db0",
+    "phase3/summary.json": "9767788734be9381e4caf2c7027bb8655f9be08193ee1cc800353b89a395bf76",
+    "phase3/contribution_analyses.json": "8e570f5defcd27db652a6da2cd7948673b04017c2562f3fdbfa39bb35c87650c",
+    "phase4/summary.json": "9ef1421d6165da880d8c71cf925ef7e91343cdcb19e60d8964ddc84660666153",
+    "phase4/relationship_results.json": "b31fad6d0c73b77e566cba4793c39e57bec14ac58aa848d2e5d97c5b0091c56c",
+    "phase5/summary.json": "e21810fa4e87e3516267763f3c314d53fe39db5e20ce144c4965c1f933dbdd33",
+    "phase5/explanations.json": "d5712aa0fa7df5b32eebc56fb5f2474d4d8044b583a6bce8cd2f1c6e2158b5ea",
+    "phase6/summary.json": "06bded9b11b1db2562b169dc2480515f331fc60ffc87d04e033cbf07c2d54241",
+    "phase6/interpretations.json": "d719a2e489381061833abd267b9a872e942d1d998fe3c778f0a238fe2c12b91b"
+  },
+  "artefact_roots": {
+    "phase3": "C:\\Users\\fatima.tariq\\Music\\FinSight\\data\\cause_identification\\wave2\\batch1_strong_eligible\\phase3",
+    "phase4": "C:\\Users\\fatima.tariq\\Music\\FinSight\\data\\cause_identification\\wave2\\batch1_strong_eligible\\phase4",
+    "phase5": "C:\\Users\\fatima.tariq\\Music\\FinSight\\data\\cause_identification\\wave2\\batch1_strong_eligible\\phase5",
+    "phase6": "C:\\Users\\fatima.tariq\\Music\\FinSight\\data\\cause_identification\\wave2\\batch1_strong_eligible\\phase6"
+  },
+  "generated_at_utc": "2026-12-08T14:12:32.183664+00:00"
+}

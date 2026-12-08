@@ -432,13 +432,24 @@ def _row(
     }
 
 
-def run_phase6_interpretation(*, verify_freeze: bool = True) -> dict[str, Any]:
+def run_phase6_interpretation(
+    *,
+    verify_freeze: bool = True,
+    company_tracks: dict[str, str] | None = None,
+    phase5_dir: Path | None = None,
+) -> dict[str, Any]:
     freeze_info = verify_prior_phases() if verify_freeze else {}
+    tracks = company_tracks or APPROVED_TRACKS
+    p5 = Path(phase5_dir) if phase5_dir else None
+    explanations_path = (p5 / "explanations.json") if p5 else PHASE5_EXPLANATIONS_JSON
+    contrib_path = (p5 / "explanation_contributions.csv") if p5 else PHASE5_CONTRIBUTIONS_CSV
+    rel_path = (p5 / "explanation_relationships.csv") if p5 else PHASE5_RELATIONSHIPS_CSV
+    summary_path = (p5 / "summary.json") if p5 else PHASE5_SUMMARY_JSON
 
-    explanations = _load_json(PHASE5_EXPLANATIONS_JSON)["explanations"]
-    contrib_rows = _load_csv(PHASE5_CONTRIBUTIONS_CSV)
-    rel_rows = _load_csv(PHASE5_RELATIONSHIPS_CSV)
-    phase5_summary = _load_json(PHASE5_SUMMARY_JSON)
+    explanations = _load_json(explanations_path)["explanations"]
+    contrib_rows = _load_csv(contrib_path)
+    rel_rows = _load_csv(rel_path)
+    phase5_summary = _load_json(summary_path)
 
     contributions_by_exp: dict[str, list[dict[str, Any]]] = {}
     for c in contrib_rows:
@@ -452,7 +463,7 @@ def run_phase6_interpretation(*, verify_freeze: bool = True) -> dict[str, Any]:
     eligible: list[dict[str, Any]] = []
     exclusions: list[dict[str, Any]] = []
     for e in explanations:
-        expected = APPROVED_TRACKS.get(e["ticker"])
+        expected = tracks.get(e["ticker"])
         if expected is None:
             exclusions.append(
                 {
@@ -526,13 +537,15 @@ def run_phase6_interpretation(*, verify_freeze: bool = True) -> dict[str, Any]:
         phase5_summary=phase5_summary,
         evidence_trace_ok=evidence_trace_ok,
         causation_ok=causation_ok,
+        approved_tracks=tracks,
     )
 
     summary = {
         "phase": "cause_identification_phase6_financial_impact",
         "brief_label": "Financial Impact Interpretation (CCAI-titled brief; Cause ID Phase 6)",
-        "companies_processed": sorted(APPROVED_TRACKS.keys()),
-        "companies_count": len(APPROVED_TRACKS),
+        "companies_processed": sorted(tracks.keys()),
+        "companies_count": len(tracks),
+        "company_tracks": dict(tracks),
         "periods_evaluated": len(periods),
         "eligible_anomalies": len(eligible),
         "interpretations_generated": len(interpretations),
@@ -550,7 +563,7 @@ def run_phase6_interpretation(*, verify_freeze: bool = True) -> dict[str, Any]:
     }
 
     coverage = {
-        "companies_evaluated": sorted(APPROVED_TRACKS.keys()),
+        "companies_evaluated": sorted(tracks.keys()),
         "periods_evaluated": [
             {"ticker": t, "financial_year": fy, "reporting_basis": b}
             for t, fy, b in periods
@@ -585,8 +598,10 @@ def _validation_checks(
     phase5_summary: dict[str, Any],
     evidence_trace_ok: bool,
     causation_ok: bool,
+    approved_tracks: dict[str, str] | None = None,
 ) -> list[dict[str, Any]]:
     checks: list[dict[str, Any]] = []
+    tracks = approved_tracks or APPROVED_TRACKS
 
     def add(name: str, ok: bool, detail: str) -> None:
         checks.append(
@@ -656,7 +671,7 @@ def _validation_checks(
     basis_bad = [
         i
         for i in interpretations
-        if APPROVED_TRACKS.get(i["ticker"]) != i["reporting_basis"]
+        if tracks.get(i["ticker"]) != i["reporting_basis"]
     ]
     add("reporting_basis_ok", len(basis_bad) == 0, f"bad={len(basis_bad)}")
 

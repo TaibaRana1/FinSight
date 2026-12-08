@@ -192,6 +192,7 @@ def reason_over_evidence(packet: dict[str, Any]) -> dict[str, Any]:
         "risk_factors": risk_factors,
         "investment_stance": investment_stance,
         "key_figures": {
+            # Legacy SYS-era aliases (kept for older consumers / tests).
             "revenue_fy2025": rev25,
             "revenue_fy2024": rev24,
             "net_income_fy2025": ni25,
@@ -201,5 +202,15 @@ def reason_over_evidence(packet: dict[str, Any]) -> dict[str, Any]:
             "net_margin_fy2025": npm25,
             "debt_to_equity_fy2025": de25,
             "current_ratio_fy2025": cr25,
+            # Period-agnostic aliases for multi-company reports.
+            "revenue_current": rev25,
+            "revenue_prior": rev24,
+            "net_income_current": ni25,
+            "net_income_prior": ni24,
+            "revenue_growth_current": growth,
+            "gross_margin_current": gpm25,
+            "net_margin_current": npm25,
+            "debt_to_equity_current": de25,
+            "current_ratio_current": cr25,
         },
     }

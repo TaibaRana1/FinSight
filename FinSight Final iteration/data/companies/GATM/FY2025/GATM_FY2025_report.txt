@@ -1,43 +1,59 @@
-FINSIGHT FINANCIAL ANALYSIS REPORT
-Generation mode: multi_agent_deterministic
-This report is produced by FinSight's evidence-grounded pipeline. It is not an official company filing and is not personalized investment advice.
+FINSIGHT FINANCIAL INTELLIGENCE REPORT
 Company: Gul Ahmed Textile Mills Limited (GATM)
-Basis: consolidated
+Period: FY2025 (no comparative period)
+Reporting basis: consolidated
 Currency: PKR
-Period covered: FY2025 only (no comparative period available)
+Generated: 2026-12-08 14:29 UTC
+Generation mode: multi_agent_deterministic
+Not an official company filing. Not investment advice.
 
-1. Executive Summary
-In FY2025, Gul Ahmed Textile Mills Limited reported consolidated revenue of PKR 185.5 billion [GATM-FY2025-Revenue]. Revenue growth is not reported because a comparable prior-period revenue figure is unavailable. Net profit margin was 2.40% [GATM-FY2025-NetProfitMargin] and the current ratio was 1.00x [GATM-FY2025-CurrentRatio].
+## Executive Summary
+Gul Ahmed Textile Mills Limited reported revenue of **PKR 185.5 billion [GATM-FY2025-Revenue]** in FY2025. Net income was **PKR 4.5 billion [GATM-FY2025-NetIncome]**. Net profit margin stood at **2.40% [GATM-FY2025-NetProfitMargin]** with a current ratio of **1.00x [GATM-FY2025-CurrentRatio]**.
 
-2. Company and Reporting Period Overview
-Gul Ahmed Textile Mills Limited (GATM) is analysed on a consolidated annual basis in PKR. This report uses FinSight cleaned statement facts and Python-computed ratios only. Quarterly figures are not mixed into the annual comparison.
+## Key Financial Indicators
+Metric | FY2025 | Prior | Change
+---|---|---|---
+Revenue | **PKR 185.5 billion [GATM-FY2025-Revenue]** | — | —
+Net Income | **PKR 4.5 billion [GATM-FY2025-NetIncome]** | — | —
+Gross Profit Margin | **17.29% [GATM-FY2025-GrossProfitMargin]** | — | —
+Net Profit Margin | **2.40% [GATM-FY2025-NetProfitMargin]** | — | —
+Current Ratio | **1.00x [GATM-FY2025-CurrentRatio]** | — | —
 
-3. Financial Performance Analysis
-Profit for the year was PKR 4.5 billion in FY2025 [GATM-FY2025-NetIncome]. Gross profit margin was 17.29% [GATM-FY2025-GrossProfitMargin] and net profit margin was 2.40% [GATM-FY2025-NetProfitMargin] in FY2025.
+## Financial Performance
+**Revenue.** **PKR 185.5 billion [GATM-FY2025-Revenue]** in FY2025; no usable prior-period comparison.
 
-4. Revenue and Profitability Analysis
+**Profitability.** Net profit margin was **2.40% [GATM-FY2025-NetProfitMargin]** in FY2025.
 
+**Liquidity.** Current ratio of **1.00x [GATM-FY2025-CurrentRatio]** is adequate.
 
-5. Financial Ratio Analysis
-Current ratio was 1.00x in FY2025 [GATM-FY2025-CurrentRatio].
+## Important Findings
+### Finding — No Elevated Signals
+No formula-level anomalies or unused insight categories beyond the KPI and performance sections. Operational and market risks outside this evidence store are not assessed here.
 
-6. Year-over-Year Comparisons
-No comparative period is available for FY2025, so year-over-year comparisons and temporal verification are not performed.
+## Verification and Trust Assessment
+Statuses below are from prior verification feedback and consistency checks bundled into this generation packet.
+- Unsupported / missing: No comparative period for FY2025: growth and temporal checks unavailable.
+- Unsupported / missing: Missing metric evidence for FY2025 DebtToEquity.
 
-7. Liquidity and Solvency Analysis
+## Temporal Anomalies and Causes
+Not integrated for this report packet. Absence of this section is a coverage gap, not evidence of zero anomalies or verified financial health.
 
+## Limitations and Methodology
+- Figures are restricted to FinSight cleaned facts and Python-computed metrics.
+- LLM components (when enabled) may only narrate provided evidence.
+- No buy/sell recommendation is issued from this packet alone.
+- Independent reference coverage is partial (FY2025 may share the same filing family).
+- Unavailable inputs (not treated as zero): FY2025 TotalLiabilities; FY2025 TotalEquity.
+- Ratios not computed: FY2025 DebtToEquity; FY2025 RevenueGrowth.
 
-8. Risk Assessment
-[moderate_disclosure] No formula-level anomalies detected in the available annual evidence. This does not eliminate operational, currency, concentration, or market risks that are outside the current evidence store.
+<details><summary>Technical methodology</summary>
+Pipeline: cleaned statement facts → Python metrics → Retriever/Reasoning/Consistency packets → Writer. Evidence IDs preserve claim-to-source traceability for verification. Cross-source differences are disclosed, not silently reconciled.
+</details>
 
-9. Market and Industry Insights
-No supporting news, market, or industry evidence is available in the current packet. This section is omitted from decision support.
-
-10. Investment Outlook and Recommendations
-No investment recommendation is issued. Reason: Investment recommendations are withheld unless broader market, peer, and forward-looking evidence packs are available. Current packet is limited to historical annual statements and computed ratios.
-
-11. Limitations and Uncertainty
-All numerical claims are restricted to FinSight cleaned facts and Python-computed metrics. LLM components (when enabled) may only narrate provided evidence. Independent reference coverage is partial (FY2025 still tied to the same annual filing family). Figures not available from the source data and excluded from analysis (not treated as zero): FY2025 TotalLiabilities (missing); FY2025 TotalEquity (missing). Ratios not computed: FY2025 DebtToEquity; FY2025 RevenueGrowth. Unsupported/missing: No comparative period for FY2025: growth and temporal checks unavailable. Unsupported/missing: Missing metric evidence for FY2025 DebtToEquity.
-
-12. References and Evidence Citations
+## Evidence and References
+<details><summary>Expand evidence ID catalogue (10 ids)</summary>
 GATM-FY2025-CostOfRevenue, GATM-FY2025-CurrentAssets, GATM-FY2025-CurrentLiabilities, GATM-FY2025-CurrentRatio, GATM-FY2025-GrossProfit, GATM-FY2025-GrossProfitMargin, GATM-FY2025-NetIncome, GATM-FY2025-NetProfitMargin, GATM-FY2025-OperatingProfit, GATM-FY2025-Revenue
+</details>
+
+## Outlook (Historicals Only)
+No investment recommendation. Investment recommendations are withheld unless broader market, peer, and forward-looking evidence packs are available. Current packet is limited to historical annual statements and computed ratios.

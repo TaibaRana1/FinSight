@@ -1,0 +1,104 @@
+{
+  "batch": "batch3_sys",
+  "companies": {
+    "SYS": "unconsolidated"
+  },
+  "phase1_summary": {
+    "companies_evaluated": 1,
+    "companies_with_any_eligible_metric": 1,
+    "companies_fully_eligible_status": [],
+    "companies_partially_eligible_status": [
+      "SYS"
+    ],
+    "supported_metrics": [
+      "revenue",
+      "cost_of_sales",
+      "gross_profit",
+      "administrative_expenses",
+      "finance_cost",
+      "operating_profit",
+      "profit_after_tax",
+      "trade_receivables",
+      "inventory",
+      "cash_and_cash_equivalents",
+      "current_assets",
+      "current_liabilities",
+      "short_term_borrowings",
+      "long_term_borrowings",
+      "operating_cash_flow"
+    ],
+    "comparable_change_records": 8,
+    "change_records_by_calculation_status": {
+      "OK": 6,
+      "OK_NEGATIVE_PRIOR": 2
+    },
+    "exclusion_reason_counts": {
+      "INCOMPATIBLE_BASIS": 21,
+      "non_current_period": 19
+    },
+    "tier_a_phase1_metric_non_current_rows_seen": 19,
+    "company_tracks": {
+      "SYS": "unconsolidated"
+    }
+  },
+  "phase2_classification_counts": {
+    "INSUFFICIENT_HISTORY": 8
+  },
+  "research_status": {
+    "company_id": "SYS",
+    "dossier_cause_lane_enabled": false,
+    "stage_b_phase1_2_status": "completed_with_honest_insufficient_history",
+    "stage_b_years": [
+      2024
+    ],
+    "stage_b_classification_counts": {
+      "INSUFFICIENT_HISTORY": 8
+    },
+    "stage_b_priority_anomalies": 0,
+    "stage_b_insufficient_history": 8,
+    "mid2_observed_changes": 9,
+    "mid2_insufficient_data_rows": 1,
+    "sbp_external_series_change_rows": 25,
+    "documentary_findings": {
+      "with_snippets": 3,
+      "insufficient_documentary_evidence": 1
+    },
+    "remaining_gaps": [
+      "Stage B corrected_observations only cover SYS FY2023\u2013FY2024 (both bases).",
+      "Robust Phase-2 modified-z baselines generally need \u22653 comparable years on-track.",
+      "SBP FSA FY19\u2013FY25 improves temporal coverage but is an external series (scale/basis) and is not Stage B observation-linked.",
+      "Mid-2 cleaned SYS currently exposes consolidated FY2022 comparative + FY2023/FY2024 (and metrics headline FY2025) \u2014 not a drop-in Causes Phase 1\u20136 freeze without Stage B ingest.",
+      "Local SYS annual PDFs were not found in-repo at research time; Mid-2 artefacts reference expansion PDF paths that may be external to this checkout."
+    ],
+    "honesty_rules_applied": [
+      "Never mark unresearched as completed.",
+      "Distinguish insufficient historical data from completed-with-no-findings.",
+      "Do not fabricate causes; documentary snippets are contextual only.",
+      "Do not enable SYS Causes dossier lane until Stage B coverage + Phases 3\u20136 are genuinely complete."
+    ]
+  },
+  "frozen_tier_a_untouched": true,
+  "frozen_fingerprints_before": {
+    "phase1/summary.json": "80443b3718af686a7cb50550db64e4fed3d7bc91eaba9f817615c662cceb4b20",
+    "phase1/financial_change_results.json": "55d447b7863c41c93785da09c038b7bd1f08bfb29bc6b2f5a4831b5a87dca71d",
+    "phase1/phase1_full_results.json": "df65a1ad8677c81b6d17e9d622d90c10723dc4237cd241edcd3a7c69bcd92028",
+    "phase2/summary.json": "9ba8863a07247fc01909a1d870e1de5c227e481146963e6bcad4e6bd5f1fd0c3",
+    "phase2/anomaly_results.json": "c524f1dde3ba57efd9d7be210f3af47802d623d25461630afe7011527e787dc8",
+    "phase2/phase2_full_results.json": "6311255e801eab67f3514c7417dd5fa1c76ab6825e12ec6a143f6814a99b4db0"
+  },
+  "frozen_fingerprints_after": {
+    "phase1/summary.json": "80443b3718af686a7cb50550db64e4fed3d7bc91eaba9f817615c662cceb4b20",
+    "phase1/financial_change_results.json": "55d447b7863c41c93785da09c038b7bd1f08bfb29bc6b2f5a4831b5a87dca71d",
+    "phase1/phase1_full_results.json": "df65a1ad8677c81b6d17e9d622d90c10723dc4237cd241edcd3a7c69bcd92028",
+    "phase2/summary.json": "9ba8863a07247fc01909a1d870e1de5c227e481146963e6bcad4e6bd5f1fd0c3",
+    "phase2/anomaly_results.json": "c524f1dde3ba57efd9d7be210f3af47802d623d25461630afe7011527e787dc8",
+    "phase2/phase2_full_results.json": "6311255e801eab67f3514c7417dd5fa1c76ab6825e12ec6a143f6814a99b4db0"
+  },
+  "artefact_roots": {
+    "phase1": "C:\\Users\\fatima.tariq\\Music\\FinSight\\data\\cause_identification\\wave2\\batch3_sys\\phase1",
+    "phase2": "C:\\Users\\fatima.tariq\\Music\\FinSight\\data\\cause_identification\\wave2\\batch3_sys\\phase2",
+    "research": "C:\\Users\\fatima.tariq\\Music\\FinSight\\data\\cause_identification\\wave2\\batch3_sys\\research"
+  },
+  "generated_at_utc": "2026-12-08T14:17:59.184257+00:00",
+  "dossier_integration": "not_integrated \u2014 SYS Causes lane remains false"
+}
