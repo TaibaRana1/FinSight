@@ -54,7 +54,7 @@ No API keys are required for Mid-1 template mode or Mid-2 bundle viewing.
 AES-256-GCM demo cipher. Without it the tab shows an honest "unavailable" state —
 no fake ciphertext is ever displayed.
 
-### Fraud Detection data modes
+### Fraud Detection demo
 
 - **Demo corpus (planted patterns)** — FY2025 disbursement ledger, invoice/email
   corpus and relationship graph with planted fraud scenarios. Engines never read

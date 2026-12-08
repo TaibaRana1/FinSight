@@ -1,6 +1,6 @@
 /* ==========================================================================
    FinSight Fraud Detection — app core.
-   State, controls, run-analysis flow, ledger upload parsing, SVG builders.
+   State, controls, analysis flows, SVG builders.
    Tab renderers live in fraud-tabs.js.
    ========================================================================== */
 (function () {
@@ -80,8 +80,6 @@
     llmLoading: false,
     error: null,
     activeTab: "overview",
-    ledgerUpload: null, // {fileName, byteSize, totalRows, valid, rejected, duplicateIds, parseMs}
-    ledgerTxs: [],
     auditCache: null, // security snapshot cache
   };
 
@@ -213,11 +211,10 @@
     // client mirror of the server RBAC matrix
     const matrix = {
       run_analysis: ["admin", "analyst"],
+      view_ledger: ["admin", "analyst"],
       view_risk_score: ["admin", "analyst", "auditor"],
       view_alerts: ["admin", "analyst", "auditor"],
       view_penalties: ["admin", "auditor"],
-      view_ledger: ["admin", "analyst"],
-      manage_ledger_uploads: ["admin", "analyst"],
       view_audit_trail: ["admin", "auditor"],
       view_analysis_history: ["admin", "analyst", "auditor"],
       manage_roles: ["admin"],
@@ -230,17 +227,6 @@
     if (s.running) return;
     if (!App.hasPermission(s.role, "run_analysis")) {
       window.FS.toast(`Read-only role — the ${s.role} role cannot trigger analyses. Switch to Admin or Analyst.`, "error");
-      return;
-    }
-    if (s.graphSource === "ledger" && s.ledgerTxs.length === 0) {
-      s.analysis = null;
-      s.error = null;
-      App.setStatus(
-        "Ledger mode needs data first. Upload a CSV payment ledger above, then run the analysis. The demo corpus is not used as a fallback — your ledger stays your ledger.",
-        "warn"
-      );
-      App.renderChrome();
-      App.render();
       return;
     }
 
@@ -262,9 +248,8 @@
       const payload = {
         reportType: s.reportType,
         role: s.role,
-        graphSource: s.graphSource,
+        graphSource: "planted",
       };
-      if (s.graphSource === "ledger") payload.transactions = s.ledgerTxs;
       const json = await Api.analyze(payload);
       // let the stage animation finish for a coherent feel
       const elapsed = Date.now() - started;
@@ -295,191 +280,6 @@
       App.renderChrome();
       App.render();
     }
-  };
-
-  /* ------------------------ ledger CSV parsing --------------------------- */
-
-  const LEDGER_LIMIT_BYTES = 8 * 1024 * 1024;
-  const LEDGER_LIMIT_ROWS = 25000;
-
-  const LEDGER_CSV_TEMPLATE =
-    "id,vendorId,vendorName,amount,date,category,department,approver,hourOfDay,isWeekend\n" +
-    "TX-2001,V-9001,Example Vendor LLC,1250.50,2025-01-15,Services,Operations,j.doe,10,false\n" +
-    "TX-2002,V-9002,Second Vendor Inc,860,2025-01-18,Supplies,Procurement,a.smith,14,false\n";
-
-  function parseLedgerText(text) {
-    const started = performance.now();
-    const lines = text.split(/\r?\n/).filter((l) => l.trim().length > 0);
-    if (!lines.length) return { ok: false, message: "The file is empty." };
-    if (lines.length - 1 > LEDGER_LIMIT_ROWS) {
-      return { ok: false, message: `File exceeds the ${LEDGER_LIMIT_ROWS.toLocaleString()} row limit (${(lines.length - 1).toLocaleString()} rows). Refused entirely — never truncated.` };
-    }
-    const header = lines[0].split(",").map((h) => h.trim().toLowerCase());
-    const idx = (name) => header.indexOf(name);
-    const idCol = idx("id");
-    const vendorCol = idx("vendorid");
-    const amountCol = idx("amount");
-    if (idCol < 0 || vendorCol < 0 || amountCol < 0) {
-      return { ok: false, message: "Missing required columns. The header must contain at least: id, vendorId, amount." };
-    }
-    const nameCol = idx("vendorname");
-    const dateCol = idx("date");
-    const catCol = idx("category");
-    const deptCol = idx("department");
-    const apprCol = idx("approver");
-    const hourCol = idx("hourofday");
-    const wkndCol = idx("isweekend");
-
-    const valid = [];
-    const rejected = [];
-    const seenIds = new Set();
-    const duplicateIds = [];
-
-    for (let r = 1; r < lines.length; r++) {
-      const cells = lines[r].split(",").map((c) => c.trim());
-      const rowNumber = r + 1;
-      const id = cells[idCol] || "";
-      const vendorId = cells[vendorCol] || "";
-      const amountRaw = cells[amountCol] || "";
-      const amount = Number(amountRaw);
-
-      if (!id && !vendorId && !amountRaw) { rejected.push({ rowNumber, reason: "empty_row", message: "Row is empty." }); continue; }
-      if (!id) { rejected.push({ rowNumber, reason: "missing_id", message: "Missing transaction id." }); continue; }
-      if (seenIds.has(id)) { duplicateIds.push(id); rejected.push({ rowNumber, reason: "duplicate_id", message: `Duplicate transaction id ${id}.` }); continue; }
-      if (!vendorId) { rejected.push({ rowNumber, reason: "missing_vendor_id", message: "Missing vendorId." }); continue; }
-      if (!amountRaw || !Number.isFinite(amount)) { rejected.push({ rowNumber, reason: "invalid_amount", message: `Amount "${amountRaw}" is not a number.` }); continue; }
-
-      seenIds.add(id);
-      let hourOfDay = hourCol >= 0 ? parseInt(cells[hourCol], 10) : NaN;
-      if (!Number.isFinite(hourOfDay) || hourOfDay < 0 || hourOfDay > 23) hourOfDay = 12;
-      let isWeekend = false;
-      if (wkndCol >= 0) {
-        const w = (cells[wkndCol] || "").toLowerCase();
-        isWeekend = w === "true" || w === "1" || w === "yes";
-      }
-      valid.push({
-        id,
-        vendorId,
-        vendorName: nameCol >= 0 && cells[nameCol] ? cells[nameCol] : vendorId,
-        amount,
-        date: dateCol >= 0 && cells[dateCol] ? cells[dateCol] : "",
-        category: catCol >= 0 && cells[catCol] ? cells[catCol] : "",
-        department: deptCol >= 0 && cells[deptCol] ? cells[deptCol] : "",
-        approver: apprCol >= 0 && cells[apprCol] ? cells[apprCol] : "",
-        hourOfDay,
-        isWeekend,
-      });
-    }
-
-    return {
-      ok: valid.length > 0,
-      totalRows: lines.length - 1,
-      valid,
-      rejected,
-      duplicateIds: [...new Set(duplicateIds)],
-      parseMs: Math.round(performance.now() - started),
-    };
-  }
-
-  App.handleLedgerFile = async function (file) {
-    if (!file) return;
-    if (!App.hasPermission(App.state.role, "manage_ledger_uploads")) {
-      window.FS.toast("The auditor role cannot upload ledgers. Switch to Admin or Analyst.", "error");
-      return;
-    }
-    if (file.size > LEDGER_LIMIT_BYTES) {
-      App.renderLedgerError(`File is ${(file.size / 1048576).toFixed(1)} MB — the limit is 8 MB. Refused entirely.`);
-      return;
-    }
-    const progress = $("#fraud-ledger-progress");
-    const bar = $("#fraud-ledger-bar");
-    const phase = $("#fraud-ledger-phase");
-    progress.hidden = false;
-    bar.style.width = "20%";
-    phase.textContent = "Reading file…";
-    App.renderLedgerError("");
-
-    const text = await file.text();
-    bar.style.width = "65%";
-    phase.textContent = "Validating rows…";
-    await new Promise((r) => setTimeout(r, 60));
-
-    const result = parseLedgerText(text);
-    bar.style.width = "100%";
-    setTimeout(() => { progress.hidden = true; bar.style.width = "0%"; }, 500);
-
-    if (!result.ok && (!result.valid || result.valid.length === 0)) {
-      App.renderLedgerError(result.message || "No valid rows found in the file.");
-      App.state.ledgerUpload = null;
-      App.state.ledgerTxs = [];
-      App.renderLedgerPanel();
-      return;
-    }
-
-    App.state.ledgerUpload = {
-      fileName: file.name,
-      byteSize: file.size,
-      totalRows: result.totalRows,
-      validCount: result.valid.length,
-      rejectedCount: result.rejected.length,
-      duplicateIds: result.duplicateIds,
-      parseMs: result.parseMs,
-      rejectedSample: result.rejected.slice(0, 40),
-    };
-    App.state.ledgerTxs = result.valid;
-    window.FS.toast(`${result.valid.length} valid rows parsed from ${file.name}.`, "ok");
-    App.renderLedgerPanel();
-    App.renderLedgerPreview(result.valid);
-    $("#fraud-ledger-analyze").disabled = false;
-  };
-
-  App.renderLedgerError = function (message) {
-    const box = $("#fraud-ledger-error");
-    if (!message) { box.hidden = true; box.innerHTML = ""; return; }
-    box.hidden = false;
-    box.innerHTML = esc(message);
-  };
-
-  App.renderLedgerPanel = function () {
-    const s = App.state;
-    const panel = $("#fraud-ledger-panel");
-    panel.hidden = s.graphSource !== "ledger";
-    const summary = $("#fraud-ledger-summary");
-    if (!s.ledgerUpload) {
-      summary.hidden = true;
-      summary.innerHTML = "";
-      $("#fraud-ledger-analyze").disabled = true;
-      $("#fraud-ledger-preview").hidden = true;
-      return;
-    }
-    const u = s.ledgerUpload;
-    summary.hidden = false;
-    summary.innerHTML = [
-      App.chip("primary", esc(u.fileName), true),
-      App.chip("", `${(u.byteSize / 1024).toFixed(1)} KB`, true),
-      App.chip("", `${u.totalRows.toLocaleString()} rows`, true),
-      App.chip(u.validCount ? "ok" : "alert", `${u.validCount.toLocaleString()} valid`, true),
-      App.chip(u.rejectedCount ? "warn" : "", `${u.rejectedCount.toLocaleString()} rejected`, true),
-      u.duplicateIds.length ? App.chip("warn", `${u.duplicateIds.length} duplicate ids`, true) : "",
-      App.chip("", `${u.parseMs} ms`, true),
-      App.hasPermission(s.role, "view_ledger") ? App.chip("", "analyzed statelessly · rows are not persisted server-side", false) : "",
-    ].join(" ");
-    $("#fraud-ledger-analyze").disabled = s.ledgerTxs.length === 0 || s.running;
-  };
-
-  App.renderLedgerPreview = function (rows) {
-    if (!App.hasPermission(App.state.role, "view_ledger")) return;
-    const wrap = $("#fraud-ledger-preview");
-    const sample = rows.slice(0, 8);
-    wrap.hidden = false;
-    wrap.innerHTML = `
-      <p class="fs-label" style="margin-top:14px">Preview (first ${sample.length} of ${rows.length.toLocaleString()} valid rows)</p>
-      <div class="fs-table-wrap fs-scroll" style="max-height:240px"><table>
-        <thead><tr><th>id</th><th>vendorId</th><th>vendor</th><th>amount</th><th>date</th><th>approver</th></tr></thead>
-        <tbody>${sample.map((t) => `<tr><td class="fs-mono">${esc(t.id)}</td><td class="fs-mono">${esc(t.vendorId)}</td><td>${esc(t.vendorName)}</td><td class="fs-num">${money(t.amount)}</td><td class="fs-mono">${esc(t.date || "—")}</td><td class="fs-mono">${esc(t.approver || "—")}</td></tr>`).join("")}</tbody>
-      </table></div>
-      ${rows.length > 8 ? `<p class="fs-message" style="margin-top:6px">… and ${(rows.length - 8).toLocaleString()} more rows.</p>` : ""}
-    `;
   };
 
   /* ------------------------------ tab shell ------------------------------ */
@@ -769,21 +569,6 @@
       try {
         await Api.recordAuditEvent({ action: "ROLE_SWITCH", target: App.state.role, role: App.state.role, actor: "web.session" });
       } catch (err) { /* trail recording is best-effort */ }
-      App.renderLedgerPanel();
-      App.render();
-    });
-    $("#fraud-graph-source").addEventListener("change", (e) => {
-      const next = e.target.value === "ledger" ? "ledger" : "planted";
-      App.state.graphSource = next;
-      App.state.analysis = null;
-      App.state.error = null;
-      App.setStatus("");
-      if (next === "ledger") {
-        window.FS.toast("Ledger mode: upload a CSV payment ledger to analyze your own data.", "ok");
-      } else if (App.canRun()) {
-        App.runAnalysis(false);
-      }
-      App.renderLedgerPanel();
       App.renderChrome();
       App.render();
     });
@@ -793,40 +578,11 @@
     });
     $("#fraud-run").addEventListener("click", () => App.runAnalysis(true));
 
-    // ledger upload wiring
-    $("#fraud-ledger-choose").addEventListener("click", () => $("#fraud-ledger-file").click());
-    $("#fraud-ledger-file").addEventListener("change", (e) => {
-      if (e.target.files && e.target.files[0]) App.handleLedgerFile(e.target.files[0]);
-      e.target.value = "";
-    });
-    $("#fraud-ledger-template").addEventListener("click", () => {
-      const blob = new Blob([LEDGER_CSV_TEMPLATE], { type: "text/csv" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "finsight-ledger-template.csv";
-      a.click();
-      URL.revokeObjectURL(a.href);
-    });
-    $("#fraud-ledger-clear").addEventListener("click", () => {
-      App.state.ledgerUpload = null;
-      App.state.ledgerTxs = [];
-      App.state.analysis = null;
-      App.renderLedgerError("");
-      App.renderLedgerPanel();
-      App.renderChrome();
-      App.render();
-      window.FS.toast("Ledger cleared. Findings from previous uploads are discarded.", "ok");
-    });
-    $("#fraud-ledger-analyze").addEventListener("click", () => {
-      if (App.state.ledgerTxs.length) App.runAnalysis(true);
-    });
-
     // deep link (/fraud/<tab>)
     const path = window.location.pathname.replace(/\/+$/, "");
     const m = path.match(/\/fraud\/([a-z-]+)$/);
     if (m) App.state.activeTab = m[1];
 
-    App.renderLedgerPanel();
     App.renderChrome();
     App.setTab(App.state.activeTab, false);
 

@@ -459,7 +459,6 @@ PERMISSIONS = [
     {"id": "view_alerts", "label": "View categorized alerts & evidence", "roles": ["admin", "analyst", "auditor"], "note": "Demo UI gate — evidence still comes from the analysis result payload."},
     {"id": "view_penalties", "label": "View regulatory penalty exposure", "roles": ["admin", "auditor"], "note": "UI hides penalty figures for the simulated analyst role."},
     {"id": "view_ledger", "label": "View raw payment ledger", "roles": ["admin", "analyst"], "note": "UI hides raw ledger for the simulated auditor role."},
-    {"id": "manage_ledger_uploads", "label": "Persist / delete company ledger uploads", "roles": ["admin", "analyst"], "note": "Upload parsing stays client-side; server analysis is stateless per request."},
     {"id": "view_audit_trail", "label": "View in-memory audit trail", "roles": ["admin", "auditor"], "note": "Simulated: the audit API returns the trail only for admin/auditor claims."},
     {"id": "view_analysis_history", "label": "View Smart Audit analysis history", "roles": ["admin", "analyst", "auditor"], "note": "Simulated: history API checks the claimed role — not authenticated identity."},
     {"id": "manage_roles", "label": "Manage roles & encryption keys", "roles": ["admin"], "note": "Demonstration label only — there is no real key-management console."},
