@@ -1,14 +1,16 @@
-{# Shared FinSight product navigation (Milestone 7). #}
+{# Shared FinSight product navigation. Existing routes only. #}
 {% set active = active_nav|default('') %}
 {% set on_dark = nav_on_dark|default(false) %}
 {% set link_class = 'nav-link nav-link--on-dark' if on_dark else 'nav-link' %}
 <nav class="site-nav finsight-product-nav" aria-label="FinSight product navigation">
   <a class="{{ link_class }}{% if active == 'dashboard' %} nav-link--active{% endif %}" href="/">Dashboard</a>
   <a class="{{ link_class }}{% if active == 'dossier' %} nav-link--active{% endif %}" href="/dossier">Financial Dossier</a>
-  <a class="{{ link_class }}{% if active == 'research' %} nav-link--active{% endif %}" href="/research">Research Reports</a>
+  <a class="{{ link_class }}{% if active == 'research' %} nav-link--active{% endif %}" href="/research">Reports</a>
+  <a class="{{ link_class }}{% if active == 'ccai' %} nav-link--active{% endif %}" href="/ccai">Cross-Company</a>
+  <a class="{{ link_class }}{% if active == 'causes' %} nav-link--active{% endif %}" href="/causes">Anomaly Causes</a>
   {% if enterprise_origin %}
-  <a class="btn btn--enterprise{% if not on_dark %} btn--enterprise-light{% endif %}" href="{{ enterprise_origin.rstrip('/') }}/" target="_blank" rel="noopener noreferrer">Fraud Investigation</a>
+  <a class="btn btn--enterprise{% if not on_dark %} btn--enterprise-light{% endif %}" href="{{ enterprise_origin.rstrip('/') }}/" target="_blank" rel="noopener noreferrer">Risk Analysis</a>
   {% else %}
-  <a class="{{ link_class }}{% if active == 'fraud' %} nav-link--active{% endif %}" href="/fraud">Fraud Investigation</a>
+  <a class="{{ link_class }}{% if active == 'fraud' %} nav-link--active{% endif %}" href="/fraud">Risk Analysis</a>
   {% endif %}
 </nav>

@@ -33,8 +33,8 @@
   function renderOverview(root) {
     const a = App.state.analysis;
     if (!a) {
-      root.appendChild(App.el(`<div class="fs-empty"><span class="fs-empty__icon">🛡</span><span class="fs-empty__title">Pipeline idle</span>
-        <p>Run the analysis from the header to inspect the built-in demo corpus and calculate its dual-pipeline fraud assessment.</p></div>`));
+      root.appendChild(App.el(`<div class="fs-empty"><span class="fs-empty__icon">🛡</span><span class="fs-empty__title">Ready to analyse</span>
+        <p>Run the analysis from the header to inspect the demo corpus and review risk findings with evidence.</p></div>`));
       return;
     }
     const s = App.state;
@@ -61,7 +61,7 @@
       <div style="display:flex;justify-content:center;margin:8px 0 4px">${chip(bandTone, `${risk.band} risk`, false)}</div>
       ${plainBox(risk.plain, bandTone === "ok" || bandTone === "warn" ? "emerald" : "rose")}
       <div class="fs-message fs-mono" style="margin-top:10px;font-size:.72rem;background:rgba(255,255,255,.03);border:1px solid var(--fs-border);border-radius:8px;padding:8px 10px">${esc(risk.formula)}</div>
-      <div class="fs-plain fs-plain--teal plain-explain" style="margin-top:10px"><p class="fs-plain__tag">ⓘ How to read this</p><p>The score blends what rule-based agents found (70%), broken regulation checks (20%), and unusual financial ratios (10%). It summarises evidence intensity — it is not proof of fraud by itself.</p></div>
+      <div class="fs-plain fs-plain--teal plain-explain" style="margin-top:10px"><p class="fs-plain__tag">ⓘ How to read this</p><p>The score blends detector findings (70%), regulation checks (20%), and unusual financial ratios (10%). It summarises evidence intensity. It is not proof of fraud by itself.</p></div>
     </div>`);
 
     // Card B — score composition
@@ -118,7 +118,7 @@
         <p class="fs-pipecard__name">${esc(p.name)}</p>
         <p class="fs-pipecard__summary">${esc(p.summary)}</p>
       </div>`).join("");
-    frags.appendChild(App.el(`<div><div class="fs-section-title"><h2>Dual-pipeline execution</h2></div><div class="fraud-grid-4" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">${pipes}</div></div>`));
+    frags.appendChild(App.el(`<div><div class="fs-section-title"><h2>Analysis streams</h2></div><div class="fraud-grid-4" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">${pipes}</div></div>`));
 
     // row 3 — top alerts
     const alerts = (a.crossValidation.alerts || []).slice(0, 4);
@@ -214,7 +214,7 @@
         ${cv.contradicted ? chip("alert", `${cv.contradicted} contradicted`) : ""}
         ${cv.unverifiable ? chip("warn", `${cv.unverifiable} unverifiable`) : ""}
       </div>
-      ${plainBox("17 of 17 demo claims match the cited annual-report evidence store (consistency with cited pages). That is reference-store agreement — not an independent audit, and not proof that the accounting is correct.", "emerald", "What does 100% mean?")}
+      ${plainBox("17 of 17 demo claims match the cited annual-report evidence store (consistency with cited pages). That is reference-store agreement, not an independent audit, and not proof that the accounting is correct.", "emerald", "What does 100% mean?")}
     </div>`));
 
     row.appendChild(App.el(`<div class="fs-card">
@@ -269,7 +269,7 @@
   function renderUnstructured(root) {
     const a = App.state.analysis;
     if (!a) {
-      root.appendChild(App.el(`<div class="fs-empty"><span class="fs-empty__icon">✉</span><span class="fs-empty__title">No analysis yet</span><p>The unstructured pipeline renders after a run.</p></div>`));
+      root.appendChild(App.el(`<div class="fs-empty"><span class="fs-empty__icon">✉</span><span class="fs-empty__title">No analysis yet</span><p>Document review results appear after you run analysis.</p></div>`));
       return;
     }
     const s = App.state;
@@ -293,13 +293,13 @@
     const scanCard = App.el(`<div class="fs-card" style="margin-bottom:14px">
       <div class="fs-card__head">
         <div><h3 class="fs-card__title">Optional document contextual scan</h3>
-          <p class="fs-card__note">Scans invoice/email/contract text for fraud cues. Deterministic rule-based detector — clearly labelled, never presented as AI output.</p></div>
+          <p class="fs-card__note">Scans invoice/email/contract text for fraud cues. Deterministic rule-based detector, clearly labelled, never presented as AI output.</p></div>
         <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center">${scanChips.join(" ")}
           <button type="button" id="unstr-run-scan" class="fs-btn fs-btn--sm fs-btn--primary" ${s.llmLoading || !docCount ? "disabled" : ""}>${s.llmLoading ? "Scanning…" : scan ? "Re-run document scan" : "Run document scan"}</button>
         </div>
       </div>
-      ${plainBox("This scan is a separate, optional lens. Its results never change the risk score — the agents read the documents directly with their own rules.", "amber", "Does this affect the score?")}
-      <div id="unstr-scan-results">${scan ? App.docScanResultsHTML(scan, docKindMap) : (s.llmLoading ? scanSkeleton() : `<p class="fs-message">No scan has been run yet. The risk pipeline already reads these documents; this separate scan adds cue-level highlights.</p>`)}</div>
+      ${plainBox("This scan is a separate, optional lens. Its results never change the risk score. Detectors read the documents directly with their own rules.", "amber", "Does this affect the score?")}
+      <div id="unstr-scan-results">${scan ? App.docScanResultsHTML(scan, docKindMap) : (s.llmLoading ? scanSkeleton() : `<p class="fs-message">No scan has been run yet. Risk analysis already reads these documents; this separate scan adds cue-level highlights.</p>`)}</div>
     </div>`);
 
     scanCard.querySelector("#unstr-run-scan").addEventListener("click", async () => {
@@ -431,7 +431,7 @@
   function renderStructured(root) {
     const a = App.state.analysis;
     if (!a) {
-      root.appendChild(App.el(`<div class="fs-empty"><span class="fs-empty__icon">▦</span><span class="fs-empty__title">No analysis yet</span><p>DBSCAN clustering renders after a run.</p></div>`));
+      root.appendChild(App.el(`<div class="fs-empty"><span class="fs-empty__icon">▦</span><span class="fs-empty__title">No analysis yet</span><p>Pattern clusters appear after a run.</p></div>`));
       return;
     }
     const s = App.state;
@@ -451,7 +451,7 @@
           <p class="fs-card__note">Each dot is one payment: horizontal = amount scale, vertical = timing risk. Red dashes mark the off-hours zone.</p></div>
           ${chip("primary", esc(a.graphSourceLabel))}</div>
         <div class="fraud-viz-card">${App.scatterSVG(dbs)}</div>
-        ${plainBox("DBSCAN groups payments that sit close together in amount/timing space. Points with too few neighbours are labelled noise — statistically unusual, which deserves a look, but not proof of fraud.", "teal", "What is DBSCAN?")}
+        ${plainBox("Cluster analysis groups payments that sit close together in amount and timing. Points with too few neighbours are labelled noise: statistically unusual and worth review, but not proof of fraud.", "teal", "How clustering works")}
       </div>
       <div class="fs-card" style="border-color:rgba(244,63,94,.3)">
         <div class="fs-card__head"><h3 class="fs-card__title">Noise register — flagged payments</h3>${chip("alert", `${dbs.noiseCount} flagged`, true)}</div>

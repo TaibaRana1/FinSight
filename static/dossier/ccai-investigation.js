@@ -736,7 +736,7 @@
     }
     if (opt && !/CCAI/.test(opt.textContent)) {
       return '<p class="dossier-meta ccai-relation">The consolidated dossier lists ' + esc(ticker) + " as " + esc(opt.textContent.replace(/^[^(\[]*/, "").trim()) +
-        ", without CCAI: its CCAI section integrates a narrower peer lane. This workspace reads the frozen Phase 14 peer-relative results directly, which do include " + esc(ticker) + ".</p>";
+        ", without Cross-Company Intelligence: its dossier section integrates a narrower peer lane. This workspace reads stored peer-relative results directly, which do include " + esc(ticker) + ".</p>";
     }
     return "";
   }
@@ -1043,7 +1043,7 @@
     } else {
       html += '<table class="dossier-table ccai-findings-table"><thead><tr><th>Metric</th><th>Period</th><th>' + esc(ticker) + "</th><th>Peer benchmark (median)</th><th>Why it was flagged</th><th>Severity</th><th>Evidence</th><th></th></tr></thead><tbody>" +
         pr.anomalies.map(function (a) {
-          return "<tr><td>" + esc(a.metric_label) + '<div class="dossier-meta">' + esc(a.basis) + (a.corpus === "phase13_unified" ? " · Phase 13 only" : "") + "</div></td><td>" + esc(a.period) + "</td><td>" + esc(fmt(a.company_value)) + "</td><td>" + esc(fmt(a.peer_benchmark)) +
+          return "<tr><td>" + esc(a.metric_label) + '<div class="dossier-meta">' + esc(a.basis) + (a.corpus === "phase13_unified" ? " · Multi-detector only" : "") + "</div></td><td>" + esc(a.period) + "</td><td>" + esc(fmt(a.company_value)) + "</td><td>" + esc(fmt(a.peer_benchmark)) +
             '<div class="dossier-meta">Q1–Q3 ' + esc(fmt(a.peer_q1)) + "–" + esc(fmt(a.peer_q3)) + " · n=" + esc(a.peer_group_size) + (a.small_peer_group ? " · small group" : "") + "</div>" +
             "</td><td>" + esc((a.direction || "unusual") + " than the peer median; flagged by " + (a.methods_flagged.length || 0) + " of 3 methods (" + (a.methods_flagged.join(", ") || "—") + ")") +
             '<div class="dossier-meta">z ' + esc(fmt(a.z_score)) + " · modified z " + esc(fmt(a.modified_z_score)) + "</div>" +

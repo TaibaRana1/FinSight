@@ -16,9 +16,9 @@
   App.TABS = [
     { id: "overview", label: "Overview", icon: "🛡" },
     { id: "claims", label: "Claim Verification", icon: "🔍" },
-    { id: "unstructured", label: "Unstructured Pipeline", icon: "✉" },
-    { id: "structured", label: "Structured Pipeline", icon: "▦" },
-    { id: "agents", label: "Agents & Validation", icon: "👥" },
+    { id: "unstructured", label: "Document Review", icon: "✉" },
+    { id: "structured", label: "Ledger Analysis", icon: "▦" },
+    { id: "agents", label: "Findings Review", icon: "👥" },
     { id: "compliance", label: "Compliance", icon: "🏛" },
     { id: "ratios", label: "Ratio Monitor", icon: "📈" },
     { id: "audit", label: "Smart Audit", icon: "🧠" },
@@ -27,9 +27,9 @@
 
   App.STAGES = [
     "Ingest evidence",
-    "DBSCAN clustering",
-    "Graph mapping",
-    "Agent fleet",
+    "Pattern clustering",
+    "Relationship mapping",
+    "Finding agents",
     "Cross-validation",
     "Risk score",
   ];

@@ -169,7 +169,7 @@
     viewEl.innerHTML =
       '<div class="causes-panel">' +
       "<h2>Company overview</h2>" +
-      '<p class="causes-muted">Tier A tracks only. Counts come from frozen Phase 2 / 5 / 6 outputs.</p>' +
+      '<p class="causes-muted">Core tracked metrics only. Counts reflect stored analysis outputs.</p>' +
       '<div class="causes-company-cards">' +
       (cards || '<div class="causes-empty">No companies available.</div>') +
       "</div></div>";
@@ -399,7 +399,7 @@
 
     viewEl.innerHTML =
       '<div class="causes-panel"><h2>Anomaly explorer</h2>' +
-      '<p class="causes-muted">Classifications are from Phase 2 — not recalculated in the UI.</p>' +
+      '<p class="causes-muted">Classifications come from stored analysis and are not recalculated in the UI.</p>' +
       '<div class="causes-filters" id="causes-filters">' +
       filterSelect("ticker", "Company", [""].concat(state.companies.map(function (c) { return c.ticker; })), state.filters.ticker) +
       filterSelect("financial_year", "Year", [""].concat(years.map(String)), state.filters.financial_year) +
@@ -519,10 +519,10 @@
       .map(function (i) {
         var isInsuff = !!i.is_insufficient_evidence;
         var panelNote = phase5Weak
-          ? '<p class="causes-section-note"><strong>Not a confirmed cause.</strong> Phase 5 explanation is ' +
+          ? '<p class="causes-section-note"><strong>Not a confirmed cause.</strong> Explanation status is ' +
             esc(ex.classification) +
-            ". The panel below is a directional <em>potential financial implication</em> only — it does not identify or prove why the anomaly occurred.</p>"
-          : '<p class="causes-section-note">Potential financial implication of the observed movement. Separate from the Phase 5 explanation above. Not proof of causation.</p>';
+            ". The panel below is a directional <em>potential financial implication</em> only. It does not identify or prove why the anomaly occurred.</p>"
+          : '<p class="causes-section-note">Potential financial implication of the observed movement. Separate from the explanation above. Not proof of causation.</p>';
         var implicationLabel = isInsuff
           ? "Insufficient-evidence outcome"
           : "Potential implication (not a confirmed cause)";
@@ -630,13 +630,13 @@
       stat("Absolute Δ", fmtPkr(a.absolute_change)) +
       stat("% change", fmtPct(a.percentage_change, a.percentage_change_valid)) +
       "</div></div>" +
-      '<div class="causes-panel"><h3>Evidence-grounded explanation (Phase 5)</h3>' +
+      '<div class="causes-panel"><h3>Evidence-grounded explanation</h3>' +
       '<p class="causes-section-note">This is the anomaly-explanation layer. Accounting contributions and cross-statement associations below support or limit this explanation. Potential financial impact is a separate panel and is not itself a cause finding.</p>' +
-      '<p class="causes-muted">Phase 5 classification: ' +
+      '<p class="causes-muted">Classification: ' +
       esc(ex.classification) +
       " · strength " +
       esc(ex.evidence_strength) +
-      " · Phase 3 " +
+      " · pattern " +
       esc(ex.phase3_classification) +
       "</p>" +
       '<div class="causes-callout">' +
@@ -656,11 +656,11 @@
       (contribHtml || '<tr><td colspan="6">No component contributions for this anomaly.</td></tr>') +
       "</tbody></table></div></div>" +
       '<div class="causes-panel"><h3>Cross-statement relationships</h3>' +
-      '<p class="causes-section-note">Associations are contextual only — not causation.</p>' +
+      '<p class="causes-section-note">Associations are contextual only, not causation.</p>' +
       '<div class="causes-table-wrap"><table class="causes-table"><thead><tr>' +
       "<th>Relationship</th><th>Metrics</th><th>Class</th><th>Interpretation</th><th>Ref</th>" +
       "</tr></thead><tbody>" +
-      (relHtml || '<tr><td colspan="5">No linked Phase 4 relationships.</td></tr>') +
+      (relHtml || '<tr><td colspan="5">No linked cross-statement relationships.</td></tr>') +
       "</tbody></table></div></div>" +
       impactHtml +
       '<div class="causes-panel"><h3>Evidence ledger</h3>' +
@@ -670,7 +670,7 @@
       (evidenceHtml || '<tr><td colspan="6">No evidence rows.</td></tr>') +
       "</tbody></table></div></div>" +
       '<div class="causes-panel"><h3>Source documents</h3>' +
-      '<p class="causes-section-note">Paths and pages are shown only when present on frozen Phase 1/2 records. Missing paths are not fabricated.</p>' +
+      '<p class="causes-section-note">Paths and pages appear only when present on stored analysis records. Missing paths are not fabricated.</p>' +
       '<div class="causes-table-wrap"><table class="causes-table"><thead><tr>' +
       "<th>Role</th><th>Observation ID</th><th>Document</th><th>Page</th><th>Period</th><th>Metric</th>" +
       "</tr></thead><tbody>" +
@@ -710,16 +710,16 @@
     viewEl.innerHTML =
       '<div class="causes-panel"><h2>Limitations</h2>' +
       '<ul class="causes-list">' +
-      "<li>Presentation only — Phases 1–6 analytical outputs are frozen and not recalculated.</li>" +
-      "<li>No LLM rewriting of explanations or impact text.</li>" +
+      "<li>Presentation only: analytical outputs are stored and not recalculated in the UI.</li>" +
+      "<li>Explanations and impact text are not rewritten by generative models.</li>" +
       "<li>Cross-statement associations are not causation.</li>" +
       "<li>Partial mathematical bridges remain explicitly partial.</li>" +
-      "<li>Potential financial impact is not a confirmed anomaly cause — especially when Phase 5 is UNRESOLVED or INSUFFICIENT_EVIDENCE.</li>" +
-      "<li>Impact severity uses Phase 6 documented rules; the UI does not invent rankings.</li>" +
-      "<li>Source PDF paths appear only when stored on frozen records.</li>" +
-      "<li>Access control is simulated (request role claim). This is not production authentication or multi-user RBAC.</li>" +
-      "<li>Tier A universe only (8 companies / 15 metrics).</li>" +
-      "<li>This lane is separate from CCAI.</li>" +
+      "<li>Potential financial impact is not a confirmed anomaly cause, especially when explanation status is UNRESOLVED or INSUFFICIENT_EVIDENCE.</li>" +
+      "<li>Impact severity follows documented rules; the UI does not invent rankings.</li>" +
+      "<li>Source PDF paths appear only when stored on analysis records.</li>" +
+      "<li>Access control is simulated for demonstration and is not production authentication.</li>" +
+      "<li>Core tracked universe only (8 companies / 15 metrics).</li>" +
+      "<li>This view is separate from Cross-Company Intelligence.</li>" +
       "</ul></div>";
   }
 

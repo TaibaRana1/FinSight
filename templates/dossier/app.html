@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FinSight — Financial Intelligence Dossier</title>
+  <title>FinSight: Financial Intelligence Dossier</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -19,16 +19,14 @@
 <body class="dossier-body">
   <header class="dossier-page-header">
     <div class="dossier-page-header__inner">
-      <p class="dossier-eyebrow">Primary product · Financial Intelligence Dossier</p>
+      <p class="dossier-eyebrow">Primary workspace</p>
       <h1>Financial Intelligence Dossier</h1>
       <p class="dossier-lead">
-        Primary consolidated FinSight output built through the platform kernel.
-        Synthesises Trust, Causes, and CCAI adapters into structured findings, relationships,
-        and an executive summary — without merging incompatible scores or inventing evidence.
-        Individual report views are projections of these findings, not independent report-writing engines.
+        Consolidated company intelligence: evidence verification, temporal anomaly causes, and
+        cross-company findings in one structured view. Scores stay separate when methods differ.
       </p>
     {% set active_nav = 'dossier' %}
-    {% set nav_on_dark = false %}
+    {% set nav_on_dark = true %}
     {% include 'partials/finsight_nav.html' %}
     </div>
   </header>
@@ -65,8 +63,7 @@
         </div>
       </div>
       <p class="dossier-meta" id="dossier-picker-meta">
-        Consolidated Financial Intelligence Dossier. Evidence-grounded assembly of Trust, Causes, and CCAI —
-        without inventing explanations, combining scores, or treating missing modules as financial results.
+        Evidence-grounded company dossier. Missing modules stay unavailable. Explanations are not invented.
       </p>
       <div class="dossier-links" id="dossier-report-links"></div>
     </section>

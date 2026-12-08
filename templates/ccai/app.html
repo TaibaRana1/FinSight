@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FinSight — Cross-Company Intelligence</title>
+<title>FinSight: Cross-Company Intelligence</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
@@ -20,11 +20,11 @@
     <div class="ccai-brand">
       <span class="ccai-brand__mark" aria-hidden="true">◈</span>
       <div>
-        <p class="ccai-brand__eyebrow">Individual report · CCAI research browser</p>
+        <p class="ccai-brand__eyebrow">Anomaly intelligence</p>
         <h1 class="ccai-brand__title">Cross-Company Intelligence</h1>
       </div>
     </div>
-    {% set active_nav = 'research' %}
+    {% set active_nav = 'ccai' %}
     {% set nav_on_dark = false %}
     {% include 'partials/finsight_nav.html' %}
     <div class="ccai-role">
@@ -34,14 +34,14 @@
         <option value="admin">Admin</option>
         <option value="auditor">Auditor</option>
       </select>
-      <p id="ccai-role-hint" class="ccai-role__hint">Demo RBAC claim — not a verified login.</p>
+      <p id="ccai-role-hint" class="ccai-role__hint">Demo role only. Not a verified login.</p>
     </div>
   </div>
 </header>
 <a class="hidden" id="ccai-enterprise-link" href="#" hidden target="_blank" rel="noopener noreferrer" aria-hidden="true"></a>
 
 <div class="ccai-shell">
-  <aside class="ccai-sidebar" aria-label="CCAI sections">
+  <aside class="ccai-sidebar" aria-label="Cross-company sections">
     <p class="ccai-sidebar__label">Explore</p>
     <a class="ccai-nav" data-nav="dashboard" href="/ccai">Dashboard</a>
     <a class="ccai-nav" data-nav="companies" href="/ccai/companies">Companies</a>
@@ -51,8 +51,8 @@
     <a class="ccai-nav" data-nav="coverage" href="/ccai/coverage">Coverage</a>
     <a class="ccai-nav" data-nav="limitations" href="/ccai/limitations">Limitations</a>
     <div class="ccai-sidebar__note">
-      <strong>Lane isolation</strong>
-      <p>CCAI reads frozen research artefacts. It does not use transaction fraud scores or Report Trust verdicts.</p>
+      <strong>Workspace scope</strong>
+      <p>Uses published cross-company findings only. Transaction risk scores and report trust verdicts stay separate.</p>
     </div>
   </aside>
 

@@ -8,9 +8,9 @@
   var statusEl = document.getElementById("ccai-status");
   var roleSelect = document.getElementById("ccai-role-select");
   var CORPUS_LABELS = {
-    phase13_unified: "Phase 13 — Multi-Detector",
-    phase14_peer: "Phase 14 — Peer Anomaly",
-    phase17_experimental: "Phase 17 — Experimental",
+    phase13_unified: "Multi-detector findings",
+    phase14_peer: "Peer anomaly findings",
+    phase17_experimental: "Experimental overlays",
   };
 
   function esc(value) {
@@ -78,7 +78,7 @@
     if (f.corpus === "phase14_peer" && !link.linked && !f.evidence_available) {
       return (
         '<span class="ccai-pill ccai-pill--warn" title="' +
-        esc(link.note || link.limitation || "Standalone Phase 14 rows lack source_observation_ids") +
+        esc(link.note || link.limitation || "Standalone peer findings lack source observation IDs") +
         '">OIDs absent (historical)</span>'
       );
     }
@@ -242,14 +242,14 @@
     viewEl.innerHTML =
       pageHead(
         "Research dashboard",
-        "Read-only overview of frozen Phase 13–19 cross-company anomaly research (not a live re-computation). Corpora are listed separately and must not be summed as unique anomalies."
+        "Cross-company anomaly overview from the research corpus. Corpora are listed separately and should not be summed as unique anomalies."
       ) +
       '<div class="ccai-kpis">' +
-      kpi("CCAI-selectable companies", d.ccai_selectable_count, "of " + d.research_universe_count + " research universe") +
-      kpi("Phase 13 findings", counts.phase13_unified, "Multi-detector corpus") +
-      kpi("Phase 14 peer findings", counts.phase14_peer, "Expanded peer corpus") +
-      kpi("Phase 17 experimental", counts.phase17_experimental, "Overlay only") +
-      kpi("Observations", d.observation_count, "Stage B corrected") +
+      kpi("Selectable companies", d.ccai_selectable_count, "of " + d.research_universe_count + " research universe") +
+      kpi("Multi-detector findings", counts.phase13_unified, "Primary corpus") +
+      kpi("Peer findings", counts.phase14_peer, "Peer comparison corpus") +
+      kpi("Experimental overlays", counts.phase17_experimental, "Overlay only") +
+      kpi("Observations", d.observation_count, "Corrected observations") +
       kpi("Quarantined records", d.quarantine_count, "Not promoted") +
       kpi("API health", healthOk ? "OK" : "Degraded", "Derived indexes + sources") +
       "</div>" +
@@ -258,9 +258,9 @@
       '<p class="ccai-card__meta">Separate research corpora — not a unique total.</p>' +
       barChart(
         [
-          { label: "Phase 13", value: counts.phase13_unified || 0 },
-          { label: "Phase 14 peer", value: counts.phase14_peer || 0 },
-          { label: "Phase 17 exp.", value: counts.phase17_experimental || 0 },
+          { label: "Multi-detector", value: counts.phase13_unified || 0 },
+          { label: "Peer", value: counts.phase14_peer || 0 },
+          { label: "Experimental", value: counts.phase17_experimental || 0 },
         ],
         null,
         ""
@@ -271,14 +271,14 @@
       barChart(industryItems) +
       "</section>" +
       "</div>" +
-      '<section class="ccai-card"><h3>Notable Phase 13 findings</h3>' +
+      '<section class="ccai-card"><h3>Notable multi-detector findings</h3>' +
       '<p class="ccai-card__meta">Sample from the multi-detector corpus (newest years first).</p>' +
       findingsTable(findingsPreview.data.findings || [], false) +
       '<p style="margin:10px 0 0"><a class="ccai-btn" href="/ccai/findings">Open findings explorer</a></p>' +
       "</section>" +
       '<section class="ccai-card" style="margin-top:14px"><h3>Experimental research indicators</h3>' +
       "<ul class='ccai-list'>" +
-      "<li>Phase 17 findings are experimental overlays and do not rewrite canonical gates.</li>" +
+      "<li>Experimental overlays do not change primary eligibility or scoring rules.</li>" +
       "<li>Evidence page checks are not a visual PDF audit.</li>" +
       "<li>Severity is a heuristic label, not fraud probability.</li>" +
       "</ul>" +
@@ -381,7 +381,7 @@
     }
 
     viewEl.innerHTML =
-      pageHead("Companies explorer", "CCAI-selectable research issuers from the Phase 2 registry facade.") +
+      pageHead("Companies explorer", "Selectable research issuers available for cross-company analysis.") +
       '<form class="ccai-filters" id="companies-filter">' +
       filterField("q", "Search", qs.get("q") || "", "text") +
       filterSelect("industry", "Industry", industries, params.industry) +
@@ -592,9 +592,9 @@
       '<div class="ccai-grid-2">' +
       '<section class="ccai-card"><h3>Findings by corpus</h3>' +
       barChart([
-        { label: "Phase 13", value: counts.phase13_unified || 0 },
-        { label: "Phase 14", value: counts.phase14_peer || 0 },
-        { label: "Phase 17", value: counts.phase17_experimental || 0 },
+        { label: "Multi-detector", value: counts.phase13_unified || 0 },
+        { label: "Peer", value: counts.phase14_peer || 0 },
+        { label: "Experimental", value: counts.phase17_experimental || 0 },
       ]) +
       "</section>" +
       '<section class="ccai-card"><h3>Observation coverage</h3>' +
@@ -659,7 +659,7 @@
     var p14meta = meta.phase14_observation_linkage;
     var p14banner =
       params.corpus === "phase14_peer" && p14meta
-        ? '<div class="ccai-banner" role="note" style="margin-bottom:12px">Phase 14 observation linkage: <strong>' +
+        ? '<div class="ccai-banner" role="note" style="margin-bottom:12px">Peer observation linkage: <strong>' +
           esc(p14meta.observation_ids_linked) +
           "</strong> of <strong>" +
           esc(p14meta.total) +
@@ -670,7 +670,7 @@
     viewEl.innerHTML =
       pageHead(
         "Financial findings explorer",
-        "Browse Phase 13, Phase 14, and Phase 17 corpora separately. Experimental rows are labelled."
+        "Browse multi-detector, peer, and experimental corpora separately. Experimental rows are labelled."
       ) +
       p14banner +
       '<form class="ccai-filters" id="findings-filter">' +
@@ -683,9 +683,9 @@
         "Corpus",
         [
           { value: "", label: "All (tagged)" },
-          { value: "phase13_unified", label: "Phase 13 multi-detector" },
-          { value: "phase14_peer", label: "Phase 14 peer" },
-          { value: "phase17_experimental", label: "Phase 17 experimental" },
+          { value: "phase13_unified", label: "Multi-detector" },
+          { value: "phase14_peer", label: "Peer comparison" },
+          { value: "phase17_experimental", label: "Experimental" },
         ],
         params.corpus,
         true
@@ -863,7 +863,7 @@
             return (
               '<tr><td class="ccai-mono" colspan="6">' +
               esc(o.observation_id) +
-              ' — <span class="ccai-null">unavailable in Stage B store</span></td></tr>'
+              ' · <span class="ccai-null">unavailable in observation store</span></td></tr>'
             );
           }
           return (
@@ -942,7 +942,7 @@
     viewEl.innerHTML =
       pageHead(
         "Financial observations",
-        "Authoritative Phase 15 Stage B corrected observations. Missing values stay missing — never shown as zero."
+        "Corrected financial observations. Missing values stay missing and are never shown as zero."
       ) +
       '<form class="ccai-filters" id="obs-filter">' +
       filterField("ticker", "Ticker", params.ticker) +
@@ -1297,24 +1297,24 @@
     var d = res.data;
     var counts = d.finding_counts_by_corpus || {};
     viewEl.innerHTML =
-      pageHead("Research coverage", "Coverage from Stage B observations and frozen findings, exclusions, and quarantines (read-only research corpus).") +
+      pageHead("Research coverage", "Coverage from corrected observations, findings, exclusions, and quarantines (read-only research corpus).") +
       '<div class="ccai-kpis">' +
       kpi("Research universe", d.research_universe_count) +
-      kpi("CCAI-selectable", d.ccai_selectable_count) +
+      kpi("Selectable companies", d.ccai_selectable_count) +
       kpi("Metadata catalogue", d.metadata_catalogue_count) +
       kpi("Observations", d.observation_count) +
-      kpi("Phase 13", counts.phase13_unified) +
-      kpi("Phase 14", counts.phase14_peer) +
-      kpi("Phase 17 exp.", counts.phase17_experimental) +
+      kpi("Multi-detector", counts.phase13_unified) +
+      kpi("Peer findings", counts.phase14_peer) +
+      kpi("Experimental", counts.phase17_experimental) +
       kpi("Quarantines", d.quarantine_count) +
       "</div>" +
       (d.phase14_observation_linkage
-        ? '<section class="ccai-card"><h3>Phase 14 observation linkage</h3>' +
+        ? '<section class="ccai-card"><h3>Peer observation linkage</h3>' +
           "<p><strong>" +
           esc(d.phase14_observation_linkage.observation_ids_linked) +
           "</strong> of <strong>" +
           esc(d.phase14_observation_linkage.total) +
-          "</strong> Phase 14 findings have source observation IDs. " +
+          "</strong> peer findings have source observation IDs. " +
           esc(d.phase14_observation_linkage.conclusion || "") +
           "</p><p class=\"ccai-muted\">" +
           esc(d.phase14_observation_linkage.standalone_absent_pattern || "") +
@@ -1381,7 +1381,7 @@
         ["R5 CapEx proxy", "Cross-statement R5 is CapEx vs total assets — not a PPE roll-forward."],
         ["Severity ≠ fraud probability", "Heuristic labels are not calibrated risk scores."],
         ["Evidence ≠ visual PDF audit", "Page references come from observation records, not re-OCR."],
-        ["Phase 17 is experimental", "Experimental overlays do not rewrite canonical eligibility gates."],
+        ["Experimental overlays", "Experimental overlays do not change primary eligibility rules."],
       ]
         .map(function (pair) {
           return (

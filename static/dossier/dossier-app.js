@@ -16,6 +16,18 @@
       .replace(/"/g, "&quot;");
   }
 
+  /** Product-facing copy for API/nav strings without changing backend payloads. */
+  function productizeCopy(text) {
+    return String(text == null ? "" : text)
+      .replace(/\bMid-2\b/g, "Financial Reports")
+      .replace(/\bMid-1\b/g, "Sample Reports")
+      .replace(/\beligibility registry\b/gi, "company coverage")
+      .replace(/\bStage B\b/g, "corrected")
+      .replace(/\bPhase\s*\d+\s*[–-]\s*\d+\b/g, "research")
+      .replace(/\bPhase\s*\d+\b/g, "research")
+      .replace(/\bfrozen\b/gi, "stored");
+  }
+
   function pill(text, ok) {
     return (
       '<span class="dossier-pill ' +
@@ -429,10 +441,10 @@
     var cov = ((presentation || {}).content || {}).research_coverage || {};
     var rowsFromPresentation = cov.modules || [];
     var sourceKind = {
-      mid2_trust: "On-disk Mid-2 gold (adapted)",
-      cause_identification: "Frozen Phases 1–6 (precomputed)",
-      ccai: "Frozen Phase 14 (precomputed)",
-      enterprise_fraud: "Independent Enterprise app",
+      mid2_trust: "Verified financial report (on disk)",
+      cause_identification: "Anomaly investigation (precomputed)",
+      ccai: "Cross-company intelligence (precomputed)",
+      enterprise_fraud: "Transaction risk analysis",
     };
     var rows;
     if (rowsFromPresentation.length) {
@@ -445,13 +457,13 @@
             "</td><td>" +
             pill(m.coverage || m.state || "", stateOk) +
             "</td><td>" +
-            esc(sourceKind[m.module_id] || "Kernel adapter") +
+            esc(sourceKind[m.module_id] || "Integrated analysis") +
             "</td><td>" +
-            esc(m.detail || "") +
+            esc(productizeCopy(m.detail || "")) +
             "</td><td>" +
             (stateOk
               ? esc(m.finding_count != null ? m.finding_count : 0)
-              : "Not a zero-finding result — " + esc(m.state || "not_integrated")) +
+              : "Not a zero-finding result: " + esc(m.state || "not_integrated")) +
             "</td></tr>"
           );
         })
@@ -471,9 +483,9 @@
             "</td><td>" +
             pill(m.state || "", stateOk) +
             "</td><td>" +
-            esc(sourceKind[key] || "Kernel adapter") +
+            esc(sourceKind[key] || "Integrated analysis") +
             "</td><td>" +
-            esc(m.detail || "") +
+            esc(productizeCopy(m.detail || "")) +
             "</td><td>" +
             findingsDisplay +
             "</td></tr>"
@@ -484,7 +496,7 @@
     return (
       "<h2>Research Coverage and Module Status</h2>" +
       '<p class="dossier-meta">' +
-      esc(cov.note || "Unavailable modules are coverage gaps — never labelled as zero findings or financial deterioration.") +
+      esc(productizeCopy(cov.note || "Unavailable modules are coverage gaps, never labelled as zero findings or financial deterioration.")) +
       (cov.trust_only
         ? " This company currently has Trust-only coverage in the dossier integration."
         : "") +
@@ -712,9 +724,9 @@
       '<p class="dossier-meta">' +
       esc(section.content && section.content.note) +
       "</p>" +
-      '<p class="dossier-meta">Aggregate Mid-2 Supported rate is not the same as PDF-backed verification. ' +
+      '<p class="dossier-meta">Aggregate supported rate is not the same as PDF-backed verification. ' +
       "See Verification Findings for per-claim PDF outcome vs reference agreement.</p>" +
-      "<p><strong>FY2025 headline metrics (from Mid-2, not recomputed):</strong> " +
+      "<p><strong>FY2025 headline metrics (from verified report, not recomputed):</strong> " +
       esc(JSON.stringify(headline)) +
       "</p>" +
       '<p class="dossier-meta">Dossier ID: ' +
@@ -789,7 +801,7 @@
     }
     var findings = filterFindings((section && section.content && section.content.findings) || []);
     if (!findings.length) {
-      return "<h2>Available Financial Metrics</h2><p class=\"dossier-meta\">No Mid-2 metric findings for this filter.</p>";
+      return "<h2>Available Financial Metrics</h2><p class=\"dossier-meta\">No metric findings for this filter.</p>";
     }
     var body = findings
       .map(function (f) {
@@ -852,7 +864,7 @@
             })
             .join("") +
           "</ul>"
-        : "<p>No failed Mid-2 temporal consistency checks for this filter.</p>")
+        : "<p>No failed temporal consistency checks for this filter.</p>")
     );
   }
 
@@ -1016,7 +1028,7 @@
           "</p>" +
           '<p class="dossier-meta">Finding: ' +
           findingAnchor(f.finding_id) +
-          ". Precomputed frozen Phase 14 — not live recomputation; not fraud. " +
+          ". Precomputed peer comparison (not live recomputation); not fraud. " +
           (attenuated
             ? "Attenuated evidence is not fully supported and must not be treated as industry-normal confirmation."
             : "") +
@@ -1366,7 +1378,7 @@
     var cls = kind === "error" ? "reporting-notice--error" : "reporting-notice--warn";
     el.hidden = false;
     el.innerHTML =
-      '<div class="reporting-notice ' + cls + '" role="alert">' + esc(message) + "</div>";
+      '<div class="reporting-notice ' + cls + '" role="alert">' + esc(productizeCopy(message)) + "</div>";
   }
 
   function renderReportLinks(reports, nav) {
@@ -1392,7 +1404,7 @@
       if (r.report_id === "fraud") {
         linkItems.push(
           '<span class="reporting-pill-link reporting-pill-link--disabled" title="Separate Enterprise lane">' +
-            esc(r.title) +
+            esc(productizeCopy(r.title)) +
             " · separate Enterprise lane</span>"
         );
         return;
@@ -1427,27 +1439,27 @@
               esc(mid2Href) +
               '">' +
               (companyId === "SYS"
-                ? "Mid-2 Reference Report (pre-generated on disk)"
-                : "Mid-2 Company Report") +
+                ? "Reference Financial Report"
+                : "Company Financial Report") +
               "</a>"
           );
         } else if (mod && mod.supported) {
           // Trust (the SYS-only adapter) is unavailable, but Mid-2 covers this company-year.
           linkItems.push(
-            '<span class="reporting-pill-link reporting-pill-link--disabled" title="Trust adapter covers SYS only">' +
+            '<span class="reporting-pill-link reporting-pill-link--disabled" title="Reference trust view covers SYS only">' +
               "Trust · SYS only</span>"
           );
           linkItems.push(
             '<a class="reporting-pill-link" href="' +
               esc(mod.href || "/mid2?company=" + encodeURIComponent(companyId) + periodSuffix) +
-              '">Mid-2 Company Report</a>'
+              '">Company Financial Report</a>'
           );
         } else {
           linkItems.push(
             '<span class="reporting-pill-link reporting-pill-link--disabled" title="' +
               esc((mod && mod.message) || "SYS only") +
-              '">Trust / Mid-2 Reference · unavailable (' +
-              esc((mod && mod.message) || "not in the Mid-2 eligibility registry") +
+              '">Financial report · unavailable (' +
+              esc((mod && mod.message) || "not in company coverage") +
               ")</span>"
           );
         }
@@ -1458,18 +1470,18 @@
           '<a class="reporting-pill-link" href="' +
             esc(mod.href) +
             '">' +
-            esc(r.title) +
+            esc(productizeCopy(r.title)) +
             " → " +
             esc(mod.href) +
             "</a>"
         );
       } else {
-        var reason = (mod && mod.message) || "not integrated for " + companyId;
+        var reason = productizeCopy((mod && mod.message) || "not integrated for " + companyId);
         linkItems.push(
           '<span class="reporting-pill-link reporting-pill-link--disabled" title="' +
             esc(reason) +
             '">' +
-            esc(r.title) +
+            esc(productizeCopy(r.title)) +
             " · unavailable (" +
             esc(reason) +
             ")</span>"
@@ -1480,8 +1492,8 @@
     if (mods.mid1) {
       linkItems.push(
         '<span class="reporting-pill-link reporting-pill-link--disabled" title="' +
-          esc(mods.mid1.notes || "") +
-          '">Mid-1 Experimental: AAPL, MSFT, GOOGL only (separate US sample dataset)</span>'
+          esc(productizeCopy(mods.mid1.notes || "")) +
+          '">Sample US reports: AAPL, MSFT, GOOGL only</span>'
       );
     }
 

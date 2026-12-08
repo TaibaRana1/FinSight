@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FinSight — Anomaly Causes</title>
+<title>FinSight: Anomaly Causes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
@@ -20,11 +20,11 @@
     <div class="causes-brand">
       <span class="causes-brand__mark" aria-hidden="true">◇</span>
       <div>
-        <p class="causes-brand__eyebrow">Individual report · Cause Identification research browser</p>
+        <p class="causes-brand__eyebrow">Anomaly investigation</p>
         <h1 class="causes-brand__title">Anomaly Causes</h1>
       </div>
     </div>
-    {% set active_nav = 'research' %}
+    {% set active_nav = 'causes' %}
     {% set nav_on_dark = false %}
     {% include 'partials/finsight_nav.html' %}
     <div class="causes-role">
@@ -34,7 +34,7 @@
         <option value="admin">Admin</option>
         <option value="auditor">Auditor</option>
       </select>
-      <p id="causes-role-hint" class="causes-role__hint">Simulated role claim for demo only — not real authentication or production RBAC.</p>
+      <p id="causes-role-hint" class="causes-role__hint">Demo role only. Not real authentication.</p>
     </div>
   </div>
 </header>
@@ -48,8 +48,8 @@
     <a class="causes-nav" data-nav="coverage" href="/causes/coverage">Coverage</a>
     <a class="causes-nav" data-nav="limitations" href="/causes/limitations">Limitations</a>
     <div class="causes-sidebar__note">
-      <strong>Independent lane</strong>
-      <p>Reads frozen Cause Identification artefacts only. Separate from CCAI. No LLM rewrites. Associations are not causation.</p>
+      <strong>Investigation scope</strong>
+      <p>Uses stored anomaly investigation outputs only. Separate from Cross-Company Intelligence. Explanations are not rewritten by generative models. Associations are not causation.</p>
     </div>
   </aside>
 

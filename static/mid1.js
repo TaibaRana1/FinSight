@@ -136,10 +136,10 @@ function renderCompanies(filter = "") {
       : ` Open <a href="/dossier">Company Intelligence (/dossier)</a> for PSX registry companies.`;
     companyGrid.innerHTML = `
       <div class="reporting-notice reporting-notice--warn" role="status">
-        <strong>${escapeHtml(rawQuery || "Requested company")} is not supported by Mid-1.</strong>
-        Mid-1 is an experimental report generator using prepared US-company sample datasets for
-        <strong>AAPL, MSFT, GOOGL</strong> only. It is not a general PSX financial report generator,
-        and results are based on its available prepared dataset.${psxHint}
+        <strong>${escapeHtml(rawQuery || "Requested company")} is not in the sample US report set.</strong>
+        Sample financial reports are available for
+        <strong>AAPL, MSFT, GOOGL</strong> only. For PSX company intelligence, use Company Intelligence.
+        Results are based on the prepared sample dataset.${psxHint}
       </div>
     `;
     return;

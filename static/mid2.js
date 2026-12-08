@@ -103,7 +103,7 @@
     if (kicker) {
       kicker.textContent = co.legacy_reference
         ? "Curated reference report · retrieved from disk (read-only gold artefact)"
-        : `Generated company report · Tier ${co.tier ?? "—"} · Stage B corrected observations`;
+        : `Generated company report · Coverage tier ${co.tier ?? "—"} · Curated financial observations`;
     }
     const badge = document.getElementById("mid2-mode-badge");
     if (badge) badge.textContent = co.legacy_reference ? "Reference report" : "Company report";
@@ -304,8 +304,8 @@
   const MODE_LABEL = {
     independent_pdf: "Confirmed by PDF re-read (primary source)",
     unverifiable: "Unverifiable",
-    mixed_evidence: "Contradicted using mixed evidence (PDF + Stage B)",
-    independent: "Prior-year filing cross-check (Stage B data; PDF not re-read)",
+    mixed_evidence: "Contradicted using mixed evidence (PDF + curated financials)",
+    independent: "Prior-year filing cross-check (curated financials; PDF not re-read)",
     limited_independence: "Limited independence (same-source check)",
     generation: "Generation closed loop (circular)",
   };
@@ -540,7 +540,7 @@
         <td>${escapeHtml(row.value_basis || "—")}</td>
         <td>${escapeHtml(row.claimed_display)}</td>
         <td>${escapeHtml(row.verified_display)}</td>
-        <td>${escapeHtml(row.pdf_value_display || "—")}${row.mixed_value_display ? `<br><small>mixed (PDF + Stage B): ${escapeHtml(row.mixed_value_display)}</small>` : ""}</td>
+        <td>${escapeHtml(row.pdf_value_display || "—")}${row.mixed_value_display ? `<br><small>mixed (PDF + curated financials): ${escapeHtml(row.mixed_value_display)}</small>` : ""}</td>
         <td class="verdict--${statusClass(row.status)}">${escapeHtml(row.status)}</td>
         <td>${escapeHtml(row.independence_label || modeText(row.verification_mode))}</td>
         <td>${(row.pdf_sources || []).length
@@ -548,7 +548,7 @@
           : escapeHtml(row.source || "—")}</td>
         <td>${row.temporal_ok ? "Yes" : "No"}</td>
         <td>${escapeHtml((row.evidence_ids || []).join(", "))}</td>
-        <td>${escapeHtml(row.pdf_explanation ? `PDF: ${row.pdf_explanation}` : row.reason)}${row.extraction_error_detected ? "<br><strong>Extraction error detected: Stage B value differs from the PDF.</strong>" : ""}${inputSourcesHtml(row)}</td>
+        <td>${escapeHtml(row.pdf_explanation ? `PDF: ${row.pdf_explanation}` : row.reason)}${row.extraction_error_detected ? "<br><strong>Extraction error detected: curated value differs from the PDF.</strong>" : ""}${inputSourcesHtml(row)}</td>
       </tr>
     `;
   }
@@ -996,7 +996,7 @@
       if (token !== requestToken) return; // a newer selection superseded this request
       if (response.status === 404 && data.not_generated) {
         showEmptyState(
-          `${company} ${period} is eligible, but its report has not been generated yet. Click Generate report to run the pipeline.`,
+          `${company} ${period} is eligible, but its report has not been generated yet. Click Generate report to build it.`,
           data.missing,
           "Report not generated yet",
         );
@@ -1054,7 +1054,7 @@
         + (excluded ? ` · excluded: ${excluded}` : "");
       if (initialCompany && !known) {
         pickerStatus.className = "message message--warn";
-        pickerStatus.textContent = `${initialCompany} has no supported year in the eligibility registry; showing ${company}.`;
+        pickerStatus.textContent = `${initialCompany} has no supported year in coverage; showing ${company}.`;
       }
       await loadBundle(companySelect.value, periodSelect.value);
     } catch (error) {

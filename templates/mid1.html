@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FinSight — Report Generation</title>
+<title>FinSight: Sample Reports</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
@@ -18,58 +18,57 @@
   <header class="hero">
     <div class="hero__top">
       <div>
-        <p class="hero__eyebrow">Experimental report · Prepared US-company datasets</p>
+        <p class="hero__eyebrow">Sample report generation · Prepared US company datasets</p>
         <h1 class="hero__mark">FinSight</h1>
       </div>
       {% set active_nav = 'research' %}
-      {% set nav_on_dark = false %}
+      {% set nav_on_dark = true %}
       {% include 'partials/finsight_nav.html' %}
     </div>
     <p class="hero__pitch">
-      FYP-1 Mid Evaluation experimental report generator: generate an evidence-linked report, edit claims,
-      and verify every number against prepared US-company sample, FinQA, or cached EDGAR data
-      (AAPL, MSFT, GOOGL only — not a general PSX financial report generator).
+      Generate an evidence-linked sample report, edit claims, and verify figures against prepared
+      US company datasets (AAPL, MSFT, GOOGL). This is not a general PSX report generator.
     </p>
     <div class="reporting-sublinks" aria-label="Related research surfaces">
-      <span>Research lane:</span>
-      <a href="/dossier">Company Intelligence (Dossier)</a>
-      <a href="/mid2">SYS Reference Report (Mid-2)</a>
+      <span>Related:</span>
+      <a href="/dossier">Financial Dossier</a>
+      <a href="/mid2">Financial Reports</a>
       <a href="/ccai">Cross-Company Intelligence</a>
       <a href="/causes">Anomaly Causes</a>
       {% if enterprise_origin %}
-      <a href="{{ enterprise_origin.rstrip('/') }}/" target="_blank" rel="noopener noreferrer">Open Enterprise</a>
+      <a href="{{ enterprise_origin.rstrip('/') }}/" target="_blank" rel="noopener noreferrer">Risk Analysis</a>
       {% endif %}
     </div>
-    <ol class="pipeline mid1-pipeline" aria-label="Mid1 verification pipeline">
+    <ol class="pipeline mid1-pipeline" aria-label="Sample report steps">
       <li><span>01</span>Data source</li>
-      <li><span>02</span>Clean &amp; align</li>
-      <li><span>03</span>Python metrics</li>
+      <li><span>02</span>Clean and align</li>
+      <li><span>03</span>Metrics</li>
       <li><span>04</span>Report writer</li>
       <li><span>05</span>Claim verification</li>
     </ol>
   </header>
 
   <div class="workspace-shell">
-    <section class="workspace-card" aria-label="Mid1 report settings">
-      <div class="reporting-notice reporting-notice--warn" role="note" aria-label="Mid-1 coverage and classification">
+    <section class="workspace-card" aria-label="Sample report settings">
+      <div class="reporting-notice reporting-notice--warn" role="note" aria-label="Sample generator coverage">
         <span class="reporting-badge reporting-badge--experimental">Experimental report</span>
-        <strong>Prepared US-company sample-data generator (FYP-1 Mid Evaluation).</strong>
+        <strong>Prepared US company sample generator.</strong>
         Supported companies: <strong>AAPL, MSFT, GOOGL</strong> only.
-        <strong>Not a general PSX financial report generator</strong> — results are based on its available prepared dataset.
-        For PSX registry companies (SYS, KOHC, Tier A), open <a href="/dossier">Company Intelligence (/dossier)</a>.
+        <strong>Not a general PSX financial report generator.</strong>
+        For PSX registry companies, open the <a href="/dossier">Financial Dossier</a>.
       </div>
       {% if mid1_context and not mid1_context.supported %}
       <div id="mid1-coverage-notice" class="reporting-notice reporting-notice--error" role="alert">
         <strong>Coverage limitation:</strong> {{ mid1_context.message }}
         {% if mid1_context.dossier_href %}
-        <a href="{{ mid1_context.dossier_href }}">Open in Company Intelligence</a>
+        <a href="{{ mid1_context.dossier_href }}">Open Financial Dossier</a>
         {% endif %}
       </div>
       {% endif %}
       <div class="workspace-card__head">
         <div>
-          <p class="workspace-card__kicker">Experimental report · FYP-1 mid evaluation</p>
-          <h2 class="workspace-card__title">Configure &amp; generate (US sample dataset)</h2>
+          <p class="workspace-card__kicker">Sample report · US datasets</p>
+          <h2 class="workspace-card__title">Configure and generate</h2>
         </div>
         <input id="mid1-search" class="search-input" type="search" placeholder="Search AAPL, MSFT, GOOGL..." autocomplete="off">
       </div>
@@ -100,7 +99,7 @@
       <p id="mid1-status" class="message">Loading data sources…</p>
 
       <details class="mid1-pipeline-report panel">
-        <summary class="mid1-pipeline-report__summary">Pipeline report — what happens at each stage</summary>
+        <summary class="mid1-pipeline-report__summary">Technical details: what happens at each stage</summary>
         <ol class="mid1-pipeline-report__list">
           <li>
             <strong>1. Data collection</strong>
@@ -190,21 +189,21 @@
       <button id="mid1-back" class="btn btn--ghost" type="button">&lt;- Back</button>
       <div>
         <h1>Report Generation</h1>
-        <p>Phase 1 · evidence-linked verification</p>
+        <p>Evidence-linked verification</p>
       </div>
     </div>
     <div class="results__top-right">
       {% set active_nav = 'research' %}
       {% set nav_on_dark = false %}
       {% include 'partials/finsight_nav.html' %}
-      <span class="pill-badge">Experimental · US Sample</span>
+      <span class="pill-badge">Sample · US dataset</span>
     </div>
   </header>
 
-  <ol class="pipeline pipeline--light pipeline--done mid1-pipeline results__pipeline" aria-label="Completed report generation pipeline">
+  <ol class="pipeline pipeline--light pipeline--done mid1-pipeline results__pipeline" aria-label="Completed report generation steps">
     <li>Data source</li>
-    <li>Clean &amp; align</li>
-    <li>Python metrics</li>
+    <li>Clean and align</li>
+    <li>Metrics</li>
     <li>Report writer</li>
     <li>Claim verification</li>
   </ol>
@@ -212,7 +211,7 @@
   <div class="results__meta">
     <div>
       <h2 id="mid1-result-company">-</h2>
-      <p id="mid1-result-meta">Phase 1 report generation and verification</p>
+      <p id="mid1-result-meta">Sample report generation and verification</p>
     </div>
     <div class="results__meta-actions">
       <span id="mid1-result-mode" class="mode-badge"></span>
@@ -269,9 +268,9 @@
   </section>
 
   <p class="mid1__score-note">
-    Claim support rate = Supported / all claims checked × 100 (transparent rule-based heuristic, not a
-    validated trust score). Contradicted and Unverifiable claims stay visible in the counts.
-    Temporal / unit / calculation issues are listed per claim. Overall verdict is rule-based in Python.
+    Claim support rate = Supported / all claims checked × 100. This is a transparent heuristic, not a
+    validated trust score. Contradicted and unverifiable claims stay visible. Temporal, unit, and
+    calculation issues are listed per claim.
   </p>
 
   <div class="mid1__actions">

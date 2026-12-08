@@ -7,8 +7,8 @@
 .dossier-body {
   margin: 0;
   min-height: 100vh;
-  background: #f4f5fb;
-  color: #17212b;
+  background: #e7edf6;
+  color: #0f172a;
   font-family: "IBM Plex Sans", sans-serif;
 }
 
@@ -16,8 +16,9 @@
 
 .dossier-page-header {
   padding: 2rem 2.5rem 1.5rem;
-  background: #f4f5fb;
-  border-bottom: 1px solid #e4e7f0;
+  background: linear-gradient(135deg, #0b1220 0%, #123047 58%, #0f766e 140%);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  color: #e8eef7;
 }
 
 .dossier-page-header__inner {
@@ -27,7 +28,7 @@
 
 .dossier-eyebrow {
   margin: 0 0 0.55rem;
-  color: #64818a;
+  color: #5eead4;
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -36,8 +37,8 @@
 
 .dossier-page-header h1 {
   margin: 0;
-  color: #172b38;
-  font-family: "Source Serif 4", serif;
+  color: #f8fafc;
+  font-family: "Fraunces", "Source Serif 4", serif;
   font-size: clamp(1.8rem, 3vw, 2.5rem);
   font-weight: 600;
 }
@@ -45,9 +46,20 @@
 .dossier-lead {
   max-width: 850px;
   margin: 0.75rem 0 0;
-  color: #687784;
+  color: rgba(226, 232, 240, 0.84);
   font-size: 0.94rem;
   line-height: 1.7;
+}
+
+.dossier-page-header .nav-link {
+  color: rgba(226, 232, 240, 0.82);
+}
+
+.dossier-page-header .nav-link:hover,
+.dossier-page-header .nav-link--active {
+  color: #f8fafc;
+  border-color: rgba(148, 163, 184, 0.28);
+  background: rgba(148, 163, 184, 0.14);
 }
 
 /* Main layout */

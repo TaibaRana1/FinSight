@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FinSight — Report Verification</title>
+<title>FinSight: Financial Reports</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
@@ -21,32 +21,30 @@
   <header class="hero mid2-hero">
     <div class="hero__top">
       <div>
-        <p class="hero__eyebrow" id="mid2-hero-eyebrow">Company report · generation &amp; verification</p>
+        <p class="hero__eyebrow" id="mid2-hero-eyebrow">Financial reports · generation and verification</p>
         <h1 class="hero__mark">FinSight</h1>
       </div>
       {% set active_nav = 'research' %}
-      {% set nav_on_dark = false %}
+      {% set nav_on_dark = true %}
       {% include 'partials/finsight_nav.html' %}
     </div>
     <p class="hero__pitch">
-      Evidence-grounded company reports (Mid-2): pick a company and financial year, generate its
-      report from Stage B corrected observations, then inspect extracted claims, source,
-      calculation and claim verification against the annual-report PDF pages, data quality, live error demos and
-      external PDF verification.
+      Select a company and financial year, generate an evidence-linked report, then review claims,
+      source pages, calculations, and verification results.
     </p>
     <div class="reporting-sublinks" aria-label="Related dossier and research surfaces">
-      <span>Context links:</span>
-      <a id="mid2-dossier-link" href="/dossier?company={{ (mid2_context.requested_company if mid2_context and mid2_context.requested_company else 'SYS') }}{% if mid2_context and mid2_context.period %}&period={{ mid2_context.period }}{% endif %}">Company Intelligence (Dossier)</a>
-      <a href="/research">Research Reports</a>
+      <span>Related:</span>
+      <a id="mid2-dossier-link" href="/dossier?company={{ (mid2_context.requested_company if mid2_context and mid2_context.requested_company else 'SYS') }}{% if mid2_context and mid2_context.period %}&period={{ mid2_context.period }}{% endif %}">Financial Dossier</a>
+      <a href="/research">Report Directory</a>
       <a href="/ccai">Cross-Company Intelligence</a>
       <a href="/causes">Anomaly Causes</a>
       {% if enterprise_origin %}
-      <a href="{{ enterprise_origin.rstrip('/') }}/" target="_blank" rel="noopener noreferrer">Open Enterprise</a>
+      <a href="{{ enterprise_origin.rstrip('/') }}/" target="_blank" rel="noopener noreferrer">Risk Analysis</a>
       {% endif %}
     </div>
-    <ol class="pipeline mid2-pipeline" aria-label="Mid2 auditing pipeline">
-      <li><span>01</span>Stage B data</li>
-      <li><span>02</span>Python metrics</li>
+    <ol class="pipeline mid2-pipeline" aria-label="Report verification steps">
+      <li><span>01</span>Financial data</li>
+      <li><span>02</span>Metrics</li>
       <li><span>03</span>Generated report</li>
       <li><span>04</span>Claim extraction</li>
       <li><span>05</span>Verification</li>
@@ -54,16 +52,15 @@
   </header>
 
   <div class="workspace-shell">
-    <section class="workspace-card" aria-label="Mid2 company report and audit"
+    <section class="workspace-card" aria-label="Company report and audit"
       id="mid2-root"
       data-initial-company="{{ mid2_context.requested_company if mid2_context and mid2_context.requested_company else '' }}"
       data-initial-period="{{ mid2_context.requested_period if mid2_context and mid2_context.requested_period else '' }}">
-      <div class="reporting-notice reporting-notice--info" role="note" aria-label="Mid-2 coverage and generation status">
+      <div class="reporting-notice reporting-notice--info" role="note" aria-label="Report coverage and generation status">
         <span class="reporting-badge reporting-badge--reference" id="mid2-mode-badge">Company report</span>
         <span id="mid2-mode-text">
-          Reports are generated from <strong>Stage B corrected observations</strong> for every company-year
-          the eligibility registry supports, and each figure is traced to its annual-report PDF page.
-          <strong>SYS FY2025</strong> remains the curated reference report, retrieved from disk.
+          Reports use curated financial observations for eligible company-years. Each figure is traced to its
+          annual-report source page. <strong>SYS FY2025</strong> remains the curated reference report on disk.
         </span>
       </div>
       {% if mid2_context and not mid2_context.supported and mid2_context.message %}
@@ -95,7 +92,7 @@
           </div>
         </div>
         <progress id="mid2-generate-progress" class="mid2-generate-progress" max="6" value="0" hidden aria-label="Report generation progress"></progress>
-        <p id="mid2-picker-status" class="message" role="status" aria-live="polite">Loading the eligibility registry…</p>
+        <p id="mid2-picker-status" class="message" role="status" aria-live="polite">Loading company coverage…</p>
       </section>
 
       <div class="workspace-card__head">
@@ -127,12 +124,11 @@
         <div class="mid2-empty__icon" aria-hidden="true">&#9679;</div>
         <h3 class="mid2-empty__title" id="mid2-empty-title">Report not generated yet</h3>
         <p class="mid2-empty__text" id="mid2-empty-text">
-          No pipeline outputs exist for this company-year yet. Use <strong>Generate report</strong>
-          above to run the pipeline (Stage B data, metrics, report, claim extraction and
-          verification). Every number, claim and chart below is then populated automatically.
+          No report outputs exist for this company-year yet. Use <strong>Generate report</strong>
+          to build metrics, the narrative, claims, and verification. Results appear here automatically.
         </p>
         <div id="mid2-empty-files" class="mid2-empty__files"></div>
-        <p class="mid2-empty__hint">Generation writes only to this company-year's own folder; the Stage B dataset and PDFs are never modified.</p>
+        <p class="mid2-empty__hint">Generation writes only to this company-year folder. Source financials and PDFs stay unchanged.</p>
       </div>
 
       <div id="mid2-workspace-body">
@@ -216,7 +212,7 @@
               <strong id="mid2-trust-pdf" class="kpi-card__value">—</strong>
             </article>
             <article class="kpi-card">
-              <span class="kpi-card__label">Supported only by Stage B</span>
+              <span class="kpi-card__label">Supported by curated financials only</span>
               <strong id="mid2-trust-limited" class="kpi-card__value">—</strong>
             </article>
             <article class="kpi-card">
@@ -263,7 +259,7 @@
 
         <section class="mid1-metrics" aria-label="Dual-basis ratios">
           <div class="mid1-metrics__head">
-            <h3 class="mid1-metrics__title" id="mid2-dual-title">Prior-year ratios — original vs restated</h3>
+            <h3 class="mid1-metrics__title" id="mid2-dual-title">Prior-year ratios: original vs restated</h3>
             <p class="mid1-metrics__note">Original from the prior annual report; restated from the latest comparative column.</p>
           </div>
           <div id="mid2-dual-basis-grid" class="mid1-metrics__grid"></div>
@@ -297,7 +293,7 @@
 
         <section class="panel" aria-label="Data quality and provenance">
           <h2 class="panel__title" id="mid2-dq-title">Data quality &amp; provenance</h2>
-          <p class="mid2-demo__note">Every input figure with its provenance: <b>reported</b> (Stage B observation),
+          <p class="mid2-demo__note">Every input figure with its provenance: <b>reported</b> (curated observation),
             <b>derived</b> (computed from reported figures, formula shown), <b>missing</b> (not reported) or
             <b>inconsistent</b> (withheld because it failed an accounting identity or contradicted its cited page). Missing figures are never treated as zero.<br>
             <b>Source evidence</b> grades each reported figure against its cited PDF page:

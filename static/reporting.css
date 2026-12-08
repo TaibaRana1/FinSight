@@ -219,6 +219,33 @@
   color: var(--muted, #6B7280);
 }
 
+.hero .reporting-sublinks {
+  color: rgba(226, 232, 240, 0.78);
+}
+
+.hero .reporting-sublinks a {
+  color: #99f6e4;
+}
+
+.reporting-header--navy {
+  background: linear-gradient(135deg, #0b1220 0%, #123047 70%);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.reporting-header--navy .reporting-eyebrow {
+  color: #5eead4;
+}
+
+.reporting-header--navy h1,
+.reporting-header--navy .reporting-lead,
+.reporting-header--navy .reporting-lead a {
+  color: #e8eef7;
+}
+
+.reporting-header--navy .reporting-lead a {
+  color: #99f6e4;
+}
+
 .reporting-sublinks--on-dark {
   color: rgba(255, 255, 255, 0.72);
 }

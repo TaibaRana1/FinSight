@@ -6,17 +6,17 @@
    ========================================================================== */
 
 :root {
-  /* surfaces (indigo navy) */
-  --ink: #16233b;
+  /* surfaces (navy ledger) */
+  --ink: #0f172a;
   --hero-ink: #ffffff;
-  --page: #e6ecf5;
+  --page: #e7edf6;
   --card: #ffffff;
   --card-soft: #ffffff;
-  --hairline: rgba(100, 116, 139, 0.11);
-  --hairline-strong: rgba(100, 116, 139, 0.22);
-  --text: #16233b;
-  --muted: #55637d;
-  --muted-2: #8291a9;
+  --hairline: rgba(100, 116, 139, 0.14);
+  --hairline-strong: rgba(100, 116, 139, 0.24);
+  --text: #0f172a;
+  --muted: #475569;
+  --muted-2: #64748b;
 
   /* semantic */
   --verified: #059669;
@@ -27,18 +27,18 @@
   --temporal-bg: rgba(217, 119, 6, 0.13);
   --neutral: #0369a1;
   --neutral-bg: rgba(2, 132, 199, 0.12);
-  --accent: #0d9488;
-  --accent-soft: rgba(13, 148, 136, 0.13);
+  --accent: #0f766e;
+  --accent-soft: rgba(15, 118, 110, 0.13);
   --pipeline-done: rgba(5, 150, 105, 0.13);
 
-  /* aurora accents */
-  --violet: #7c3aed;
-  --violet-strong: #8b5cf6;
-  --sky: #0284c7;
-  --fuchsia: #c026d3;
+  /* restrained accents */
+  --violet: #0f766e;
+  --violet-strong: #0d9488;
+  --sky: #0369a1;
+  --fuchsia: #0e7490;
   --orange: #ea580c;
-  --grad-brand: linear-gradient(120deg, #7c3aed 0%, #0d9488 100%);
-  --grad-primary: linear-gradient(135deg, #0d9488 0%, #14b8a6 45%, #0ea5e9 100%);
+  --grad-brand: linear-gradient(120deg, #0b1220 0%, #0f766e 100%);
+  --grad-primary: linear-gradient(135deg, #0f766e 0%, #0e7490 55%, #0369a1 100%);
 
   /* type + shape */
   --serif: var(--fs-display, "Fraunces", Georgia, serif);
@@ -81,6 +81,17 @@
   color: var(--text);
   border-color: var(--hairline-strong);
   background: var(--card-soft);
+}
+
+.nav-link--on-dark {
+  color: rgba(226, 232, 240, 0.82);
+}
+
+.nav-link--on-dark:hover,
+.nav-link--on-dark.nav-link--active {
+  color: #f8fafc;
+  border-color: rgba(148, 163, 184, 0.28);
+  background: rgba(148, 163, 184, 0.14);
 }
 
 .field-label {
@@ -252,13 +263,12 @@
 .hero {
   position: relative;
   overflow: hidden;
-  color: #fff;
+  color: #e8eef7;
   background:
-    radial-gradient(920px 420px at 10% -35%, rgba(124, 58, 237, 0.3), transparent 58%),
-    radial-gradient(1050px 460px at 88% -25%, rgba(13, 148, 136, 0.2), transparent 60%),
-    radial-gradient(760px 340px at 62% 135%, rgba(2, 132, 199, 0.12), transparent 66%),
-    linear-gradient(180deg, #dbe4f1 0%, var(--page) 100%);
-  border-bottom: 1px solid rgba(100, 116, 139, 0.14);
+    radial-gradient(920px 420px at 10% -35%, rgba(8, 145, 178, 0.28), transparent 58%),
+    radial-gradient(1050px 460px at 88% -25%, rgba(15, 118, 110, 0.22), transparent 60%),
+    linear-gradient(135deg, #0b1220 0%, #123047 55%, #0f766e 140%);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
   padding: 42px 40px 100px;
 }
 
@@ -267,8 +277,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(100, 116, 139, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(100, 116, 139, 0.08) 1px, transparent 1px);
+    linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
   background-size: 28px 28px;
   mask-image: linear-gradient(180deg, #ffffff, transparent 90%);
   pointer-events: none;
@@ -293,7 +303,7 @@
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--violet);
+  color: #5eead4;
 }
 
 .hero__eyebrow::before {
@@ -311,10 +321,7 @@
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.04;
-  background: linear-gradient(105deg, #16233b 0%, #4338ca 45%, #0d9488 95%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #f8fafc;
 }
 
 .hero__pitch {
@@ -322,7 +329,7 @@
   margin: 14px 0 0;
   font-size: 0.98rem;
   line-height: 1.65;
-  color: var(--muted);
+  color: rgba(226, 232, 240, 0.86);
 }
 
 /* pipeline steps — vivid numbered chips, one hue per stage */
@@ -372,13 +379,13 @@
   color: var(--stage-num, var(--violet));
 }
 
-/* one distinct aurora hue per stage */
-.pipeline li:nth-child(6n + 1) { --stage-hue: linear-gradient(180deg, #8b5cf6, #6d28d9); --stage-num: #6d28d9; }
-.pipeline li:nth-child(6n + 2) { --stage-hue: linear-gradient(180deg, #14b8a6, #0f766e); --stage-num: #5eead4; }
+/* restrained stage hues (navy / teal / sky) */
+.pipeline li:nth-child(6n + 1) { --stage-hue: linear-gradient(180deg, #1e3a5f, #0b1220); --stage-num: #1e3a5f; }
+.pipeline li:nth-child(6n + 2) { --stage-hue: linear-gradient(180deg, #14b8a6, #0f766e); --stage-num: #0f766e; }
 .pipeline li:nth-child(6n + 3) { --stage-hue: linear-gradient(180deg, #0ea5e9, #0369a1); --stage-num: #0369a1; }
-.pipeline li:nth-child(6n + 4) { --stage-hue: linear-gradient(180deg, #f59e0b, #b45309); --stage-num: #fcd34d; }
-.pipeline li:nth-child(6n + 5) { --stage-hue: linear-gradient(180deg, #ec4899, #be185d); --stage-num: #f9a8d4; }
-.pipeline li:nth-child(6n + 6) { --stage-hue: linear-gradient(180deg, #8b5cf6, #0ea5e9); --stage-num: #6d28d9; }
+.pipeline li:nth-child(6n + 4) { --stage-hue: linear-gradient(180deg, #64748b, #334155); --stage-num: #334155; }
+.pipeline li:nth-child(6n + 5) { --stage-hue: linear-gradient(180deg, #0e7490, #155e75); --stage-num: #0e7490; }
+.pipeline li:nth-child(6n + 6) { --stage-hue: linear-gradient(180deg, #0f766e, #0369a1); --stage-num: #0f766e; }
 
 .pipeline--light {
   grid-template-columns: repeat(6, minmax(0, 1fr));
