@@ -5,7 +5,7 @@
   "report_type": "company_report",
   "basis": "consolidated",
   "tier": 1,
-  "generated_at": "2026-12-08T06:45:52.663556+00:00",
+  "generated_at": "2026-12-08T07:00:28.104657+00:00",
   "data_source": "stage_b_corrected_observations",
   "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
   "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
@@ -103,8 +103,10 @@
     "logical_issues": 0,
     "independent_pdf_supported": 17,
     "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
     "limited_independence_supported": 0,
     "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
     "extraction_errors_detected": 0
   },
   "outputs": {
@@ -126,7 +128,7 @@
     },
     "reference_path": {
       "path": "data/companies/NCL/FY2025/NCL_FY2025_independent_reference.json",
-      "sha256": "ceb3e531ba102a22a3f5f768353b6471405fad193777b0461dd431c28107ba85"
+      "sha256": "d61c0596ce459ddf82717e6893fbcf26a76e0c4cee5a584fa67faf22b1236d31"
     },
     "report_txt_path": {
       "path": "data/companies/NCL/FY2025/NCL_FY2025_report.txt",
@@ -134,11 +136,11 @@
     },
     "report_json_path": {
       "path": "data/companies/NCL/FY2025/NCL_FY2025_report.json",
-      "sha256": "6a4ceaee65084cd498eb7ff007db7b1821cb2126a95e02a373cd91ddc7cb80a9"
+      "sha256": "a9f5355e629f0edcb630ac5ed3396189247ad5f37908f8e3564b237297679b7d"
     },
     "claims_path": {
       "path": "data/companies/NCL/FY2025/NCL_FY2025_claims.json",
-      "sha256": "5554007dd85e3875997325ed2a00464acf23f3add87ba10aa9245bf8d8a04ac3"
+      "sha256": "c673b3f2ea0e921ad4376d2ad6f676a811bce0e77349bd0faedd02464533856b"
     },
     "verification_path": {
       "path": "data/companies/NCL/FY2025/NCL_FY2025_verification.json",
@@ -146,19 +148,19 @@
     },
     "independent_verification_path": {
       "path": "data/companies/NCL/FY2025/NCL_FY2025_independent_verification.json",
-      "sha256": "0e6931b63a5b36a7fe0565f0f31d3344440d32b2f883ef150f156ab0f5a53211"
+      "sha256": "81561c5e28e8366c8e222e890425cfad6b09e6157283f932b69278f7fe12ef5f"
     },
     "pdf_verification_path": {
       "path": "data/companies/NCL/FY2025/NCL_FY2025_pdf_verification.json",
-      "sha256": "d7dea30beda912f53d13cdb575aefe2a225bee53457b1a9f0895ce1785e9a236"
+      "sha256": "ddaf52c6914d2059fdbe91808ab1a8964a4b79c18ed27f9ba0b807ac01dbdba7"
     },
     "refinement_path": {
       "path": "data/companies/NCL/FY2025/NCL_FY2025_refinement.json",
-      "sha256": "56986313329e297b5c923e559268b1e73e51daf1f94341e50002136f91eed3e0"
+      "sha256": "ed71215ca762c4c5f4827b4501c9c00cc33e51b15ef4db7ae04c49804516543f"
     },
     "summary_path": {
       "path": "data/companies/NCL/FY2025/NCL_FY2025_mid2_pipeline_summary.json",
-      "sha256": "2fab79921cabe50a8c0eb9f7720cb2758d7c89e04bb1d77dd07612a41839ca7b"
+      "sha256": "327510396e60bc870f53b3bc87346cc0a1ddb352a736821e3f836d0327c13f4d"
     }
   }
 }

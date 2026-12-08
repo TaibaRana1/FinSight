@@ -48,6 +48,8 @@
         "claimed_value": 80.4,
         "unit": "PKR_billion",
         "pdf_value": 80.391884594,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": 80391884594.0,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -62,6 +64,21 @@
         "independence": "independent_pdf",
         "explanation": "PDF p.199 line 'Revenue from contracts with customers - net 32 80,391,884,594 67,473,021,160' gives 80,391,884,594 (absolute) = 80.3919 PKR_billion; claim 80.4 PKR_billion; tolerance \u00b10.05",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "Revenue",
+            "period": "FY2025",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 80391884594.0,
+            "pdf_value_pkr": 80391884594.0,
+            "stage_b_value_pkr": 80391884594.0,
+            "pdf_page": 199,
+            "line": "Revenue from contracts with customers - net 32 80,391,884,594 67,473,021,160",
+            "reason": "read from column 2025 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -132,6 +149,8 @@
         "claimed_value": 19.15,
         "unit": "%",
         "pdf_value": 19.14670962096875,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": null,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -146,6 +165,33 @@
         "independence": "independent_pdf",
         "explanation": "recomputed RevenueGrowth = (FY2025 - FY2024) / |FY2024| x 100 from PDF-read inputs = 19.1467; claim 19.15 %; tolerance \u00b10.005",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "Revenue",
+            "period": "FY2025",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 80391884594.0,
+            "pdf_value_pkr": 80391884594.0,
+            "stage_b_value_pkr": 80391884594.0,
+            "pdf_page": 199,
+            "line": "Revenue from contracts with customers - net 32 80,391,884,594 67,473,021,160",
+            "reason": "read from column 2025 (page declares amounts in Rupees (no thousand/million scale))"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 67473021160.0,
+            "pdf_value_pkr": 67473021160.0,
+            "stage_b_value_pkr": 67473021160.0,
+            "pdf_page": 199,
+            "line": "Revenue from contracts with customers - net 32 80,391,884,594 67,473,021,160",
+            "reason": "read from column 2024 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -237,6 +283,8 @@
         "claimed_value": 13.73,
         "unit": "%",
         "pdf_value": 13.733455795641353,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": null,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -251,6 +299,33 @@
         "independence": "independent_pdf",
         "explanation": "recomputed NetProfitMargin = NetIncome / Revenue x 100 from PDF-read inputs = 13.7335; claim 13.73 %; tolerance \u00b10.005",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "NetIncome",
+            "period": "FY2025",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 11040583934.0,
+            "pdf_value_pkr": 11040583934.0,
+            "stage_b_value_pkr": 11040583934.0,
+            "pdf_page": 199,
+            "line": "Profit for the year 11,040,583,934 7,460,012,773",
+            "reason": "read from column 2025 (page declares amounts in Rupees (no thousand/million scale))"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2025",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 80391884594.0,
+            "pdf_value_pkr": 80391884594.0,
+            "stage_b_value_pkr": 80391884594.0,
+            "pdf_page": 199,
+            "line": "Revenue from contracts with customers - net 32 80,391,884,594 67,473,021,160",
+            "reason": "read from column 2025 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -342,6 +417,8 @@
         "claimed_value": 2.68,
         "unit": "x",
         "pdf_value": 2.679790308000369,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": null,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -356,6 +433,33 @@
         "independence": "independent_pdf",
         "explanation": "recomputed CurrentRatio = CurrentAssets / CurrentLiabilities from PDF-read inputs = 2.6798; claim 2.68 x; tolerance \u00b10.005",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "CurrentAssets",
+            "period": "FY2025",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 56255252387.0,
+            "pdf_value_pkr": 56255252387.0,
+            "stage_b_value_pkr": 56255252387.0,
+            "pdf_page": 198,
+            "line": "56,255,252,387 41,456,141,503",
+            "reason": "read from column 2025 (page declares amounts in Rupees (no thousand/million scale))"
+          },
+          {
+            "metric": "CurrentLiabilities",
+            "period": "FY2025",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 20992408331.0,
+            "pdf_value_pkr": 20992408331.0,
+            "stage_b_value_pkr": 20992408331.0,
+            "pdf_page": 198,
+            "line": "20,992,408,331 16,513,413,806",
+            "reason": "read from column 2025 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -446,6 +550,8 @@
         "claimed_value": 80.4,
         "unit": "PKR_billion",
         "pdf_value": 80.391884594,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": 80391884594.0,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -460,6 +566,21 @@
         "independence": "independent_pdf",
         "explanation": "PDF p.199 line 'Revenue from contracts with customers - net 32 80,391,884,594 67,473,021,160' gives 80,391,884,594 (absolute) = 80.3919 PKR_billion; claim 80.4 PKR_billion; tolerance \u00b10.05",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "Revenue",
+            "period": "FY2025",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 80391884594.0,
+            "pdf_value_pkr": 80391884594.0,
+            "stage_b_value_pkr": 80391884594.0,
+            "pdf_page": 199,
+            "line": "Revenue from contracts with customers - net 32 80,391,884,594 67,473,021,160",
+            "reason": "read from column 2025 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -529,6 +650,8 @@
         "claimed_value": 67.5,
         "unit": "PKR_billion",
         "pdf_value": 67.47302116,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": 67473021160.0,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -543,6 +666,21 @@
         "independence": "independent_pdf",
         "explanation": "PDF p.199 line 'Revenue from contracts with customers - net 32 80,391,884,594 67,473,021,160' gives 67,473,021,160 (absolute) = 67.4730 PKR_billion; claim 67.5 PKR_billion; tolerance \u00b10.05",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "Revenue",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 67473021160.0,
+            "pdf_value_pkr": 67473021160.0,
+            "stage_b_value_pkr": 67473021160.0,
+            "pdf_page": 199,
+            "line": "Revenue from contracts with customers - net 32 80,391,884,594 67,473,021,160",
+            "reason": "read from column 2024 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -612,6 +750,8 @@
         "claimed_value": 11.0,
         "unit": "PKR_billion",
         "pdf_value": 11.040583934,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": 11040583934.0,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -626,6 +766,21 @@
         "independence": "independent_pdf",
         "explanation": "PDF p.199 line 'Profit for the year 11,040,583,934 7,460,012,773' gives 11,040,583,934 (absolute) = 11.0406 PKR_billion; claim 11.0 PKR_billion; tolerance \u00b10.05",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "NetIncome",
+            "period": "FY2025",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 11040583934.0,
+            "pdf_value_pkr": 11040583934.0,
+            "stage_b_value_pkr": 11040583934.0,
+            "pdf_page": 199,
+            "line": "Profit for the year 11,040,583,934 7,460,012,773",
+            "reason": "read from column 2025 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -695,6 +850,8 @@
         "claimed_value": 7.5,
         "unit": "PKR_billion",
         "pdf_value": 7.460012773,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": 7460012773.0,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -709,6 +866,21 @@
         "independence": "independent_pdf",
         "explanation": "PDF p.199 line 'Profit for the year 11,040,583,934 7,460,012,773' gives 7,460,012,773 (absolute) = 7.4600 PKR_billion; claim 7.5 PKR_billion; tolerance \u00b10.05",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "NetIncome",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 7460012773.0,
+            "pdf_value_pkr": 7460012773.0,
+            "stage_b_value_pkr": 7460012773.0,
+            "pdf_page": 199,
+            "line": "Profit for the year 11,040,583,934 7,460,012,773",
+            "reason": "read from column 2024 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -779,6 +951,8 @@
         "claimed_value": 27.88,
         "unit": "%",
         "pdf_value": 27.875033658151736,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": null,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -793,6 +967,33 @@
         "independence": "independent_pdf",
         "explanation": "recomputed GrossProfitMargin = GrossProfit / Revenue x 100 from PDF-read inputs = 27.8750; claim 27.88 %; tolerance \u00b10.005",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "GrossProfit",
+            "period": "FY2025",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 22409264889.0,
+            "pdf_value_pkr": 22409264889.0,
+            "stage_b_value_pkr": 22409264889.0,
+            "pdf_page": 199,
+            "line": "Gross profit 22,409,264,889 16,157,701,305",
+            "reason": "read from column 2025 (page declares amounts in Rupees (no thousand/million scale))"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2025",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 80391884594.0,
+            "pdf_value_pkr": 80391884594.0,
+            "stage_b_value_pkr": 80391884594.0,
+            "pdf_page": 199,
+            "line": "Revenue from contracts with customers - net 32 80,391,884,594 67,473,021,160",
+            "reason": "read from column 2025 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -884,6 +1085,8 @@
         "claimed_value": 0.55,
         "unit": "x",
         "pdf_value": null,
+        "mixed_value": null,
+        "evidence_basis": "none",
         "pdf_value_pkr": null,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -898,6 +1101,59 @@
         "independence": "unverifiable",
         "explanation": "ratio inputs not all read from PDF: FY2025 TotalEquity: line item 'Total equity (including non-controlling interest)' not found on page",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "TotalLiabilities",
+            "period": "FY2025",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 26909749751.0,
+            "pdf_value_pkr": 26909749751.0,
+            "stage_b_value_pkr": 26909749751.0,
+            "pdf_page": 198,
+            "line": null,
+            "reason": "derived from PDF-read inputs as NonCurrentLiabilities + CurrentLiabilities",
+            "components": [
+              {
+                "metric": "NonCurrentLiabilities",
+                "period": "FY2025",
+                "source": "pdf",
+                "status": "pdf_read",
+                "value_used_pkr": 5917341420.0,
+                "pdf_value_pkr": 5917341420.0,
+                "stage_b_value_pkr": null,
+                "pdf_page": 198,
+                "line": "5,917,341,420 2,303,264,930",
+                "reason": "read from column 2025 (page declares amounts in Rupees (no thousand/million scale))"
+              },
+              {
+                "metric": "CurrentLiabilities",
+                "period": "FY2025",
+                "source": "pdf",
+                "status": "pdf_matches_stage_b",
+                "value_used_pkr": 20992408331.0,
+                "pdf_value_pkr": 20992408331.0,
+                "stage_b_value_pkr": 20992408331.0,
+                "pdf_page": 198,
+                "line": "20,992,408,331 16,513,413,806",
+                "reason": "read from column 2025 (page declares amounts in Rupees (no thousand/million scale))"
+              }
+            ]
+          },
+          {
+            "metric": "TotalEquity",
+            "period": "FY2025",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 48578822517.0,
+            "pdf_page": 198,
+            "line": null,
+            "reason": "line item 'Total equity (including non-controlling interest)' not found on page"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -957,6 +1213,7 @@
             ],
             "pdf_sha256": "408c201ad0421cebaad3e75b9486fcedd87252defc169b510e06e41c6339d60f",
             "rejected_evidence": false,
+            "derived_op": "sum",
             "pdf_filename": "Systems Limited-Annual Report 2025.pdf"
           },
           {
@@ -1019,6 +1276,8 @@
         "claimed_value": 0.49,
         "unit": "x",
         "pdf_value": null,
+        "mixed_value": null,
+        "evidence_basis": "none",
         "pdf_value_pkr": null,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -1033,6 +1292,59 @@
         "independence": "unverifiable",
         "explanation": "ratio inputs not all read from PDF: FY2024 TotalEquity: line item 'Total equity (including non-controlling interest)' not found on page",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "TotalLiabilities",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 18816678736.0,
+            "pdf_value_pkr": 18816678736.0,
+            "stage_b_value_pkr": 18816678736.0,
+            "pdf_page": 198,
+            "line": null,
+            "reason": "derived from PDF-read inputs as NonCurrentLiabilities + CurrentLiabilities",
+            "components": [
+              {
+                "metric": "NonCurrentLiabilities",
+                "period": "FY2024",
+                "source": "pdf",
+                "status": "pdf_read",
+                "value_used_pkr": 2303264930.0,
+                "pdf_value_pkr": 2303264930.0,
+                "stage_b_value_pkr": null,
+                "pdf_page": 198,
+                "line": "5,917,341,420 2,303,264,930",
+                "reason": "read from column 2024 (page declares amounts in Rupees (no thousand/million scale))"
+              },
+              {
+                "metric": "CurrentLiabilities",
+                "period": "FY2024",
+                "source": "pdf",
+                "status": "pdf_matches_stage_b",
+                "value_used_pkr": 16513413806.0,
+                "pdf_value_pkr": 16513413806.0,
+                "stage_b_value_pkr": 16513413806.0,
+                "pdf_page": 198,
+                "line": "20,992,408,331 16,513,413,806",
+                "reason": "read from column 2024 (page declares amounts in Rupees (no thousand/million scale))"
+              }
+            ]
+          },
+          {
+            "metric": "TotalEquity",
+            "period": "FY2024",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 38730665656.0,
+            "pdf_page": 198,
+            "line": null,
+            "reason": "line item 'Total equity (including non-controlling interest)' not found on page"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -1092,6 +1404,7 @@
             ],
             "pdf_sha256": "408c201ad0421cebaad3e75b9486fcedd87252defc169b510e06e41c6339d60f",
             "rejected_evidence": false,
+            "derived_op": "sum",
             "pdf_filename": "Systems Limited-Annual Report 2025.pdf"
           },
           {
@@ -1154,6 +1467,8 @@
         "claimed_value": 2.68,
         "unit": "x",
         "pdf_value": 2.679790308000369,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": null,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -1168,6 +1483,33 @@
         "independence": "independent_pdf",
         "explanation": "recomputed CurrentRatio = CurrentAssets / CurrentLiabilities from PDF-read inputs = 2.6798; claim 2.68 x; tolerance \u00b10.005",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "CurrentAssets",
+            "period": "FY2025",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 56255252387.0,
+            "pdf_value_pkr": 56255252387.0,
+            "stage_b_value_pkr": 56255252387.0,
+            "pdf_page": 198,
+            "line": "56,255,252,387 41,456,141,503",
+            "reason": "read from column 2025 (page declares amounts in Rupees (no thousand/million scale))"
+          },
+          {
+            "metric": "CurrentLiabilities",
+            "period": "FY2025",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 20992408331.0,
+            "pdf_value_pkr": 20992408331.0,
+            "stage_b_value_pkr": 20992408331.0,
+            "pdf_page": 198,
+            "line": "20,992,408,331 16,513,413,806",
+            "reason": "read from column 2025 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -1259,6 +1601,8 @@
         "claimed_value": 2.51,
         "unit": "x",
         "pdf_value": 2.5104525321067945,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": null,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -1273,6 +1617,33 @@
         "independence": "independent_pdf",
         "explanation": "recomputed CurrentRatio = CurrentAssets / CurrentLiabilities from PDF-read inputs = 2.5105; claim 2.51 x; tolerance \u00b10.005",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "CurrentAssets",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 41456141503.0,
+            "pdf_value_pkr": 41456141503.0,
+            "stage_b_value_pkr": 41456141503.0,
+            "pdf_page": 198,
+            "line": "56,255,252,387 41,456,141,503",
+            "reason": "read from column 2024 (page declares amounts in Rupees (no thousand/million scale))"
+          },
+          {
+            "metric": "CurrentLiabilities",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 16513413806.0,
+            "pdf_value_pkr": 16513413806.0,
+            "stage_b_value_pkr": 16513413806.0,
+            "pdf_page": 198,
+            "line": "20,992,408,331 16,513,413,806",
+            "reason": "read from column 2024 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -1364,6 +1735,8 @@
         "claimed_value": 27.88,
         "unit": "%",
         "pdf_value": 27.875033658151736,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": null,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -1378,6 +1751,33 @@
         "independence": "independent_pdf",
         "explanation": "recomputed GrossProfitMargin = GrossProfit / Revenue x 100 from PDF-read inputs = 27.8750; claim 27.88 %; tolerance \u00b10.005",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "GrossProfit",
+            "period": "FY2025",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 22409264889.0,
+            "pdf_value_pkr": 22409264889.0,
+            "stage_b_value_pkr": 22409264889.0,
+            "pdf_page": 199,
+            "line": "Gross profit 22,409,264,889 16,157,701,305",
+            "reason": "read from column 2025 (page declares amounts in Rupees (no thousand/million scale))"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2025",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 80391884594.0,
+            "pdf_value_pkr": 80391884594.0,
+            "stage_b_value_pkr": 80391884594.0,
+            "pdf_page": 199,
+            "line": "Revenue from contracts with customers - net 32 80,391,884,594 67,473,021,160",
+            "reason": "read from column 2025 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -1469,6 +1869,8 @@
         "claimed_value": 23.95,
         "unit": "%",
         "pdf_value": 23.94690652236388,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": null,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -1483,6 +1885,33 @@
         "independence": "independent_pdf",
         "explanation": "recomputed GrossProfitMargin = GrossProfit / Revenue x 100 from PDF-read inputs = 23.9469; claim 23.95 %; tolerance \u00b10.005",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "GrossProfit",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 16157701305.0,
+            "pdf_value_pkr": 16157701305.0,
+            "stage_b_value_pkr": 16157701305.0,
+            "pdf_page": 199,
+            "line": "Gross profit 22,409,264,889 16,157,701,305",
+            "reason": "read from column 2024 (page declares amounts in Rupees (no thousand/million scale))"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 67473021160.0,
+            "pdf_value_pkr": 67473021160.0,
+            "stage_b_value_pkr": 67473021160.0,
+            "pdf_page": 199,
+            "line": "Revenue from contracts with customers - net 32 80,391,884,594 67,473,021,160",
+            "reason": "read from column 2024 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -1574,6 +2003,8 @@
         "claimed_value": 13.73,
         "unit": "%",
         "pdf_value": 13.733455795641353,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": null,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -1588,6 +2019,33 @@
         "independence": "independent_pdf",
         "explanation": "recomputed NetProfitMargin = NetIncome / Revenue x 100 from PDF-read inputs = 13.7335; claim 13.73 %; tolerance \u00b10.005",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "NetIncome",
+            "period": "FY2025",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 11040583934.0,
+            "pdf_value_pkr": 11040583934.0,
+            "stage_b_value_pkr": 11040583934.0,
+            "pdf_page": 199,
+            "line": "Profit for the year 11,040,583,934 7,460,012,773",
+            "reason": "read from column 2025 (page declares amounts in Rupees (no thousand/million scale))"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2025",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 80391884594.0,
+            "pdf_value_pkr": 80391884594.0,
+            "stage_b_value_pkr": 80391884594.0,
+            "pdf_page": 199,
+            "line": "Revenue from contracts with customers - net 32 80,391,884,594 67,473,021,160",
+            "reason": "read from column 2025 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -1679,6 +2137,8 @@
         "claimed_value": 11.06,
         "unit": "%",
         "pdf_value": 11.056289824802622,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": null,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -1693,6 +2153,33 @@
         "independence": "independent_pdf",
         "explanation": "recomputed NetProfitMargin = NetIncome / Revenue x 100 from PDF-read inputs = 11.0563; claim 11.06 %; tolerance \u00b10.005",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "NetIncome",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 7460012773.0,
+            "pdf_value_pkr": 7460012773.0,
+            "stage_b_value_pkr": 7460012773.0,
+            "pdf_page": 199,
+            "line": "Profit for the year 11,040,583,934 7,460,012,773",
+            "reason": "read from column 2024 (page declares amounts in Rupees (no thousand/million scale))"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 67473021160.0,
+            "pdf_value_pkr": 67473021160.0,
+            "stage_b_value_pkr": 67473021160.0,
+            "pdf_page": 199,
+            "line": "Revenue from contracts with customers - net 32 80,391,884,594 67,473,021,160",
+            "reason": "read from column 2024 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -1750,8 +2237,10 @@
     "logical_issues": 0,
     "independent_pdf_supported": 15,
     "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
     "limited_independence_supported": 2,
     "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
     "extraction_errors_detected": 0
   },
   "note": "Verification used the independent/reference evidence store. Claims marked limited_independence are not fully dual-sourced.",
@@ -1827,10 +2316,10 @@
     "passed": true
   },
   "pdf_verification": {
-    "method": "pdf_line_item_v1",
-    "checked_at": "2026-12-08T06:46:04.410136+00:00",
+    "method": "pdf_line_item_v2",
+    "checked_at": "2026-12-08T07:01:04.096467+00:00",
     "check_mode": "pipeline_run",
-    "description": "Each numeric claim is compared with the figure read from the original annual-report PDF page (pypdf text), using Stage B / curated facts only to locate the PDF, page and line label. Ratios are recomputed from PDF-read inputs. No LLM.",
+    "description": "Each numeric claim is compared with the figure read from the original annual-report PDF page (pypdf text), using Stage B / curated facts only to locate the PDF, page and line label. Ratios are recomputed from PDF-read inputs. When the PDF disproves an input but cannot supply another, the claim is re-evaluated with mixed evidence (mixed_value, independence 'mixed_evidence'), never counted as independent PDF evidence and never Supported. No LLM.",
     "pdfs": [
       {
         "path": "data/reports/Systems Limited-Annual Report 2025.pdf",
@@ -1842,6 +2331,9 @@
       "supported": 15,
       "contradicted": 0,
       "unverifiable": 2,
+      "contradicted_independent_pdf": 0,
+      "contradicted_mixed_evidence": 0,
+      "input_contradicted_unconfirmed": 0,
       "extraction_errors_detected": 0,
       "evidence_rejected": 0
     }

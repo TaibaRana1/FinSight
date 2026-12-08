@@ -1,10 +1,10 @@
 {
   "entity": "LUCK",
   "period": "FY2021",
-  "method": "pdf_line_item_v1",
-  "checked_at": "2026-12-08T06:45:46.439138+00:00",
+  "method": "pdf_line_item_v2",
+  "checked_at": "2026-12-08T07:00:05.918093+00:00",
   "check_mode": "pipeline_run",
-  "description": "Each numeric claim is compared with the figure read from the original annual-report PDF page (pypdf text), using Stage B / curated facts only to locate the PDF, page and line label. Ratios are recomputed from PDF-read inputs. No LLM.",
+  "description": "Each numeric claim is compared with the figure read from the original annual-report PDF page (pypdf text), using Stage B / curated facts only to locate the PDF, page and line label. Ratios are recomputed from PDF-read inputs. When the PDF disproves an input but cannot supply another, the claim is re-evaluated with mixed evidence (mixed_value, independence 'mixed_evidence'), never counted as independent PDF evidence and never Supported. No LLM.",
   "pdfs": [
     {
       "path": "data/raw/psx/cement/LUCK/annual/FY2021.pdf",
@@ -16,6 +16,9 @@
     "supported": 6,
     "contradicted": 2,
     "unverifiable": 0,
+    "contradicted_independent_pdf": 2,
+    "contradicted_mixed_evidence": 0,
+    "input_contradicted_unconfirmed": 0,
     "extraction_errors_detected": 2,
     "evidence_rejected": 0
   },
@@ -28,6 +31,8 @@
       "claimed_value": 267.7,
       "unit": "PKR_billion",
       "pdf_value": 267.725109,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": 267725109000.0,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -42,6 +47,21 @@
       "independence": "independent_pdf",
       "explanation": "PDF p.237 line 'Revenue 31.1 267,725,109 162,868,206' gives 267,725,109 (thousand) = 267.7251 PKR_billion; claim 267.7 PKR_billion; tolerance \u00b10.05",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "Revenue",
+          "period": "FY2021",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 267725109000.0,
+          "pdf_value_pkr": 267725109000.0,
+          "stage_b_value_pkr": 267725109000.0,
+          "pdf_page": 237,
+          "line": "Revenue 31.1 267,725,109 162,868,206",
+          "reason": "read from column 2021 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -74,6 +94,8 @@
       "claimed_value": 10.54,
       "unit": "%",
       "pdf_value": 10.543995707178889,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": null,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -88,6 +110,33 @@
       "independence": "independent_pdf",
       "explanation": "recomputed NetProfitMargin = NetIncome / Revenue x 100 from PDF-read inputs = 10.5440; claim 10.54 %; tolerance \u00b10.005",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "NetIncome",
+          "period": "FY2021",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 28228924000.0,
+          "pdf_value_pkr": 28228924000.0,
+          "stage_b_value_pkr": 28228924000.0,
+          "pdf_page": 237,
+          "line": "Profit after taxation 28,228,924 7,317,207",
+          "reason": "read from column 2021 (page declares amounts in thousands)"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2021",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 267725109000.0,
+          "pdf_value_pkr": 267725109000.0,
+          "stage_b_value_pkr": 267725109000.0,
+          "pdf_page": 237,
+          "line": "Revenue 31.1 267,725,109 162,868,206",
+          "reason": "read from column 2021 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -141,6 +190,8 @@
       "claimed_value": 0.69,
       "unit": "x",
       "pdf_value": 1.2181385607929434,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": null,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -155,6 +206,33 @@
       "independence": "independent_pdf",
       "explanation": "recomputed CurrentRatio = CurrentAssets / CurrentLiabilities from PDF-read inputs = 1.2181; claim 0.69 x; tolerance \u00b10.005; extraction disagreement in FY2021 CurrentLiabilities (Stage B 160,399,596,000 vs PDF 90,847,748,000)",
       "extraction_error_detected": true,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "CurrentAssets",
+          "period": "FY2021",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 110665145000.0,
+          "pdf_value_pkr": 110665145000.0,
+          "stage_b_value_pkr": 110665145000.0,
+          "pdf_page": 236,
+          "line": "110,665,145 68,710,187",
+          "reason": "read from column 2021 (page declares amounts in thousands)"
+        },
+        {
+          "metric": "CurrentLiabilities",
+          "period": "FY2021",
+          "source": "pdf",
+          "status": "pdf_contradicts_stage_b",
+          "value_used_pkr": 90847748000.0,
+          "pdf_value_pkr": 90847748000.0,
+          "stage_b_value_pkr": 160399596000.0,
+          "pdf_page": 236,
+          "line": "90,847,748 60,798,706",
+          "reason": "read from column 2021 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -208,6 +286,8 @@
       "claimed_value": 28.2,
       "unit": "PKR_billion",
       "pdf_value": 28.228924,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": 28228924000.0,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -222,6 +302,21 @@
       "independence": "independent_pdf",
       "explanation": "PDF p.237 line 'Profit after taxation 28,228,924 7,317,207' gives 28,228,924 (thousand) = 28.2289 PKR_billion; claim 28.2 PKR_billion; tolerance \u00b10.05",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "NetIncome",
+          "period": "FY2021",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 28228924000.0,
+          "pdf_value_pkr": 28228924000.0,
+          "stage_b_value_pkr": 28228924000.0,
+          "pdf_page": 237,
+          "line": "Profit after taxation 28,228,924 7,317,207",
+          "reason": "read from column 2021 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -254,6 +349,8 @@
       "claimed_value": 7.3,
       "unit": "PKR_billion",
       "pdf_value": 7.317207,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": 7317207000.0,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -268,6 +365,21 @@
       "independence": "independent_pdf",
       "explanation": "PDF p.237 line 'Profit after taxation 28,228,924 7,317,207' gives 7,317,207 (thousand) = 7.3172 PKR_billion; claim 7.3 PKR_billion; tolerance \u00b10.05",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "NetIncome",
+          "period": "FY2020",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 7317207000.0,
+          "pdf_value_pkr": 7317207000.0,
+          "stage_b_value_pkr": 7317207000.0,
+          "pdf_page": 237,
+          "line": "Profit after taxation 28,228,924 7,317,207",
+          "reason": "read from column 2020 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -300,6 +412,8 @@
       "claimed_value": 1.3,
       "unit": "x",
       "pdf_value": 1.3015102464496837,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": null,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -314,6 +428,59 @@
       "independence": "independent_pdf",
       "explanation": "recomputed DebtToEquity = TotalLiabilities / TotalEquity from PDF-read inputs = 1.3015; claim 1.3 x; tolerance \u00b10.005",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "TotalLiabilities",
+          "period": "FY2021",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 204371328000.0,
+          "pdf_value_pkr": 204371328000.0,
+          "stage_b_value_pkr": 204371328000.0,
+          "pdf_page": 236,
+          "line": null,
+          "reason": "derived from PDF-read inputs as TotalAssets - TotalEquity",
+          "components": [
+            {
+              "metric": "TotalAssets",
+              "period": "FY2021",
+              "source": "pdf",
+              "status": "pdf_matches_stage_b",
+              "value_used_pkr": 361397620000.0,
+              "pdf_value_pkr": 361397620000.0,
+              "stage_b_value_pkr": 361397620000.0,
+              "pdf_page": 236,
+              "line": "TOTAL ASSETS 361,397,620 291,886,647",
+              "reason": "read from column 2021 (page declares amounts in thousands)"
+            },
+            {
+              "metric": "TotalEquity",
+              "period": "FY2021",
+              "source": "pdf",
+              "status": "pdf_matches_stage_b",
+              "value_used_pkr": 157026292000.0,
+              "pdf_value_pkr": 157026292000.0,
+              "stage_b_value_pkr": 157026292000.0,
+              "pdf_page": 236,
+              "line": "Total equity 157,026,292 131,487,051",
+              "reason": "read from column 2021 (page declares amounts in thousands)"
+            }
+          ]
+        },
+        {
+          "metric": "TotalEquity",
+          "period": "FY2021",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 157026292000.0,
+          "pdf_value_pkr": 157026292000.0,
+          "stage_b_value_pkr": 157026292000.0,
+          "pdf_page": 236,
+          "line": "Total equity 157,026,292 131,487,051",
+          "reason": "read from column 2021 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -374,6 +541,7 @@
           ],
           "pdf_sha256": "0bc0eeb9587e0ebacd9422a23a8e7c4899d9e0864e6f9a260719515e02b1ceb2",
           "rejected_evidence": false,
+          "derived_op": "subtract",
           "pdf_filename": "FY2021.pdf"
         },
         {
@@ -407,6 +575,8 @@
       "claimed_value": 1.22,
       "unit": "x",
       "pdf_value": 1.21988891514496,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": null,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -421,6 +591,59 @@
       "independence": "independent_pdf",
       "explanation": "recomputed DebtToEquity = TotalLiabilities / TotalEquity from PDF-read inputs = 1.2199; claim 1.22 x; tolerance \u00b10.005",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "TotalLiabilities",
+          "period": "FY2020",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 160399596000.0,
+          "pdf_value_pkr": 160399596000.0,
+          "stage_b_value_pkr": 160399596000.0,
+          "pdf_page": 236,
+          "line": null,
+          "reason": "derived from PDF-read inputs as TotalAssets - TotalEquity",
+          "components": [
+            {
+              "metric": "TotalAssets",
+              "period": "FY2020",
+              "source": "pdf",
+              "status": "pdf_matches_stage_b",
+              "value_used_pkr": 291886647000.0,
+              "pdf_value_pkr": 291886647000.0,
+              "stage_b_value_pkr": 291886647000.0,
+              "pdf_page": 236,
+              "line": "TOTAL ASSETS 361,397,620 291,886,647",
+              "reason": "read from column 2020 (page declares amounts in thousands)"
+            },
+            {
+              "metric": "TotalEquity",
+              "period": "FY2020",
+              "source": "pdf",
+              "status": "pdf_matches_stage_b",
+              "value_used_pkr": 131487051000.0,
+              "pdf_value_pkr": 131487051000.0,
+              "stage_b_value_pkr": 131487051000.0,
+              "pdf_page": 236,
+              "line": "Total equity 157,026,292 131,487,051",
+              "reason": "read from column 2020 (page declares amounts in thousands)"
+            }
+          ]
+        },
+        {
+          "metric": "TotalEquity",
+          "period": "FY2020",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 131487051000.0,
+          "pdf_value_pkr": 131487051000.0,
+          "stage_b_value_pkr": 131487051000.0,
+          "pdf_page": 236,
+          "line": "Total equity 157,026,292 131,487,051",
+          "reason": "read from column 2020 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -481,6 +704,7 @@
           ],
           "pdf_sha256": "0bc0eeb9587e0ebacd9422a23a8e7c4899d9e0864e6f9a260719515e02b1ceb2",
           "rejected_evidence": false,
+          "derived_op": "subtract",
           "pdf_filename": "FY2021.pdf"
         },
         {
@@ -514,6 +738,8 @@
       "claimed_value": 0.69,
       "unit": "x",
       "pdf_value": 1.2181385607929434,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": null,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -528,6 +754,33 @@
       "independence": "independent_pdf",
       "explanation": "recomputed CurrentRatio = CurrentAssets / CurrentLiabilities from PDF-read inputs = 1.2181; claim 0.69 x; tolerance \u00b10.005; extraction disagreement in FY2021 CurrentLiabilities (Stage B 160,399,596,000 vs PDF 90,847,748,000)",
       "extraction_error_detected": true,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "CurrentAssets",
+          "period": "FY2021",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 110665145000.0,
+          "pdf_value_pkr": 110665145000.0,
+          "stage_b_value_pkr": 110665145000.0,
+          "pdf_page": 236,
+          "line": "110,665,145 68,710,187",
+          "reason": "read from column 2021 (page declares amounts in thousands)"
+        },
+        {
+          "metric": "CurrentLiabilities",
+          "period": "FY2021",
+          "source": "pdf",
+          "status": "pdf_contradicts_stage_b",
+          "value_used_pkr": 90847748000.0,
+          "pdf_value_pkr": 90847748000.0,
+          "stage_b_value_pkr": 160399596000.0,
+          "pdf_page": 236,
+          "line": "90,847,748 60,798,706",
+          "reason": "read from column 2021 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": true,

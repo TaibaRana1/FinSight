@@ -1,10 +1,10 @@
 {
   "entity": "INDU",
   "period": "FY2024",
-  "method": "pdf_line_item_v1",
-  "checked_at": "2026-12-08T06:45:37.260963+00:00",
+  "method": "pdf_line_item_v2",
+  "checked_at": "2026-12-08T06:59:43.057252+00:00",
   "check_mode": "pipeline_run",
-  "description": "Each numeric claim is compared with the figure read from the original annual-report PDF page (pypdf text), using Stage B / curated facts only to locate the PDF, page and line label. Ratios are recomputed from PDF-read inputs. No LLM.",
+  "description": "Each numeric claim is compared with the figure read from the original annual-report PDF page (pypdf text), using Stage B / curated facts only to locate the PDF, page and line label. Ratios are recomputed from PDF-read inputs. When the PDF disproves an input but cannot supply another, the claim is re-evaluated with mixed evidence (mixed_value, independence 'mixed_evidence'), never counted as independent PDF evidence and never Supported. No LLM.",
   "pdfs": [
     {
       "path": "data/raw/company_expansion/automobile/INDU/annual/FY2024.pdf",
@@ -16,6 +16,9 @@
     "supported": 0,
     "contradicted": 1,
     "unverifiable": 14,
+    "contradicted_independent_pdf": 0,
+    "contradicted_mixed_evidence": 1,
+    "input_contradicted_unconfirmed": 2,
     "extraction_errors_detected": 1,
     "evidence_rejected": 0
   },
@@ -28,6 +31,8 @@
       "claimed_value": 152.5,
       "unit": "PKR_billion",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -42,6 +47,21 @@
       "independence": "unverifiable",
       "explanation": "PDF figure not established: line item 'Revenue from contracts with customers' not found on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "Revenue",
+          "period": "FY2024",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 152481025000.0,
+          "pdf_page": 97,
+          "line": null,
+          "reason": "line item 'Revenue from contracts with customers' not found on page"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -65,6 +85,8 @@
       "claimed_value": -14.2,
       "unit": "%",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -79,6 +101,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2024 Revenue: line item 'Revenue from contracts with customers' not found on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "Revenue",
+          "period": "FY2024",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 152481025000.0,
+          "pdf_page": 97,
+          "line": null,
+          "reason": "line item 'Revenue from contracts with customers' not found on page"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2023",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 177710637000.0,
+          "pdf_page": 97,
+          "line": null,
+          "reason": "line item 'Revenue from contracts with customers' not found on page"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -114,6 +163,8 @@
       "claimed_value": 9.88,
       "unit": "%",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -128,6 +179,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2024 NetIncome: line item 'Profit after taxation' not found on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "NetIncome",
+          "period": "FY2024",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 15072426000.0,
+          "pdf_page": 97,
+          "line": null,
+          "reason": "line item 'Profit after taxation' not found on page"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2024",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 152481025000.0,
+          "pdf_page": 97,
+          "line": null,
+          "reason": "line item 'Revenue from contracts with customers' not found on page"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -163,6 +241,8 @@
       "claimed_value": 1.52,
       "unit": "x",
       "pdf_value": null,
+      "mixed_value": 1.5235927367244415,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -175,8 +255,35 @@
       "outcome": "Unverifiable",
       "method": "pdf_partial_recompute",
       "independence": "unverifiable",
-      "explanation": "ratio inputs not all read from PDF: FY2024 CurrentAssets: line item 'Total current assets' not found on page. A PDF-read input contradicts the Stage B figure the claim was built on (FY2024 CurrentLiabilities: Stage B 78,593,208,000 vs PDF 78,380,394,000 PKR). Partial recompute CurrentRatio = CurrentAssets / CurrentLiabilities = 1.5236 (FY2024 CurrentAssets from Stage B (not read from PDF), FY2024 CurrentLiabilities from PDF); claim 1.52 x; tolerance \u00b10.005: still within tolerance, but not confirmed because an input was not read",
+      "explanation": "ratio inputs not all read from PDF: FY2024 CurrentAssets: line item 'Total current assets' not found on page. The PDF disproves an input the claim was built on (FY2024 CurrentLiabilities: Stage B 78,593,208,000 vs PDF 78,380,394,000 PKR). Mixed-evidence recompute CurrentRatio = CurrentAssets / CurrentLiabilities = 1.5236 using FY2024 CurrentAssets 119,419,799,000 from Stage B (not read from PDF), FY2024 CurrentLiabilities 78,380,394,000 from PDF; claim 1.52 x; tolerance \u00b10.005: within tolerance, but an essential input is contradicted by the PDF and another was not read, so the claim is not confirmed",
       "extraction_error_detected": false,
+      "input_contradicted": true,
+      "input_sources": [
+        {
+          "metric": "CurrentAssets",
+          "period": "FY2024",
+          "source": "stage_b",
+          "status": "stage_b_used_not_read_from_pdf",
+          "value_used_pkr": 119419799000.0,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 119419799000.0,
+          "pdf_page": 97,
+          "line": null,
+          "reason": "line item 'Total current assets' not found on page"
+        },
+        {
+          "metric": "CurrentLiabilities",
+          "period": "FY2024",
+          "source": "pdf",
+          "status": "pdf_contradicts_stage_b",
+          "value_used_pkr": 78380394000.0,
+          "pdf_value_pkr": 78380394000.0,
+          "stage_b_value_pkr": 78593208000.0,
+          "pdf_page": 97,
+          "line": "78,380,394 62,140,701",
+          "reason": "read from column 2024 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -220,6 +327,8 @@
       "claimed_value": 152.5,
       "unit": "PKR_billion",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -234,6 +343,21 @@
       "independence": "unverifiable",
       "explanation": "PDF figure not established: line item 'Revenue from contracts with customers' not found on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "Revenue",
+          "period": "FY2024",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 152481025000.0,
+          "pdf_page": 97,
+          "line": null,
+          "reason": "line item 'Revenue from contracts with customers' not found on page"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -257,6 +381,8 @@
       "claimed_value": 177.7,
       "unit": "PKR_billion",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -271,6 +397,21 @@
       "independence": "unverifiable",
       "explanation": "PDF figure not established: line item 'Revenue from contracts with customers' not found on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "Revenue",
+          "period": "FY2023",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 177710637000.0,
+          "pdf_page": 97,
+          "line": null,
+          "reason": "line item 'Revenue from contracts with customers' not found on page"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -294,6 +435,8 @@
       "claimed_value": 15.1,
       "unit": "PKR_billion",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -308,6 +451,21 @@
       "independence": "unverifiable",
       "explanation": "PDF figure not established: line item 'Profit after taxation' not found on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "NetIncome",
+          "period": "FY2024",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 15072426000.0,
+          "pdf_page": 97,
+          "line": null,
+          "reason": "line item 'Profit after taxation' not found on page"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -331,6 +489,8 @@
       "claimed_value": 9.7,
       "unit": "PKR_billion",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -345,6 +505,21 @@
       "independence": "unverifiable",
       "explanation": "PDF figure not established: line item 'Profit after taxation' not found on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "NetIncome",
+          "period": "FY2023",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 9664429000.0,
+          "pdf_page": 97,
+          "line": null,
+          "reason": "line item 'Profit after taxation' not found on page"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -368,6 +543,8 @@
       "claimed_value": 12.71,
       "unit": "%",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -382,6 +559,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2024 GrossProfit: line item 'Gross profit' not found on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "GrossProfit",
+          "period": "FY2024",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 19382302000.0,
+          "pdf_page": 97,
+          "line": null,
+          "reason": "line item 'Gross profit' not found on page"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2024",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 152481025000.0,
+          "pdf_page": 97,
+          "line": null,
+          "reason": "line item 'Revenue from contracts with customers' not found on page"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -417,6 +621,8 @@
       "claimed_value": 1.52,
       "unit": "x",
       "pdf_value": null,
+      "mixed_value": 1.5235927367244415,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -429,8 +635,35 @@
       "outcome": "Unverifiable",
       "method": "pdf_partial_recompute",
       "independence": "unverifiable",
-      "explanation": "ratio inputs not all read from PDF: FY2024 CurrentAssets: line item 'Total current assets' not found on page. A PDF-read input contradicts the Stage B figure the claim was built on (FY2024 CurrentLiabilities: Stage B 78,593,208,000 vs PDF 78,380,394,000 PKR). Partial recompute CurrentRatio = CurrentAssets / CurrentLiabilities = 1.5236 (FY2024 CurrentAssets from Stage B (not read from PDF), FY2024 CurrentLiabilities from PDF); claim 1.52 x; tolerance \u00b10.005: still within tolerance, but not confirmed because an input was not read",
+      "explanation": "ratio inputs not all read from PDF: FY2024 CurrentAssets: line item 'Total current assets' not found on page. The PDF disproves an input the claim was built on (FY2024 CurrentLiabilities: Stage B 78,593,208,000 vs PDF 78,380,394,000 PKR). Mixed-evidence recompute CurrentRatio = CurrentAssets / CurrentLiabilities = 1.5236 using FY2024 CurrentAssets 119,419,799,000 from Stage B (not read from PDF), FY2024 CurrentLiabilities 78,380,394,000 from PDF; claim 1.52 x; tolerance \u00b10.005: within tolerance, but an essential input is contradicted by the PDF and another was not read, so the claim is not confirmed",
       "extraction_error_detected": false,
+      "input_contradicted": true,
+      "input_sources": [
+        {
+          "metric": "CurrentAssets",
+          "period": "FY2024",
+          "source": "stage_b",
+          "status": "stage_b_used_not_read_from_pdf",
+          "value_used_pkr": 119419799000.0,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 119419799000.0,
+          "pdf_page": 97,
+          "line": null,
+          "reason": "line item 'Total current assets' not found on page"
+        },
+        {
+          "metric": "CurrentLiabilities",
+          "period": "FY2024",
+          "source": "pdf",
+          "status": "pdf_contradicts_stage_b",
+          "value_used_pkr": 78380394000.0,
+          "pdf_value_pkr": 78380394000.0,
+          "stage_b_value_pkr": 78593208000.0,
+          "pdf_page": 97,
+          "line": "78,380,394 62,140,701",
+          "reason": "read from column 2024 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -473,7 +706,9 @@
       "metric": "CurrentRatio",
       "claimed_value": 1.57,
       "unit": "x",
-      "pdf_value": 1.5799652630246317,
+      "pdf_value": null,
+      "mixed_value": 1.5799652630246317,
+      "evidence_basis": "mixed",
       "pdf_value_pkr": null,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -485,9 +720,36 @@
       "value_basis": "restated",
       "outcome": "Contradicted",
       "method": "pdf_partial_recompute",
-      "independence": "independent_pdf",
-      "explanation": "ratio inputs not all read from PDF: FY2023 CurrentAssets: line item 'Total current assets' not found on page. A PDF-read input contradicts the Stage B figure the claim was built on (FY2023 CurrentLiabilities: Stage B 62,694,399,000 vs PDF 62,140,701,000 PKR). Partial recompute CurrentRatio = CurrentAssets / CurrentLiabilities = 1.5800 (FY2023 CurrentAssets from Stage B (not read from PDF), FY2023 CurrentLiabilities from PDF); claim 1.57 x; tolerance \u00b10.005",
+      "independence": "mixed_evidence",
+      "explanation": "ratio inputs not all read from PDF: FY2023 CurrentAssets: line item 'Total current assets' not found on page. The PDF disproves an input the claim was built on (FY2023 CurrentLiabilities: Stage B 62,694,399,000 vs PDF 62,140,701,000 PKR). Mixed-evidence recompute CurrentRatio = CurrentAssets / CurrentLiabilities = 1.5800 using FY2023 CurrentAssets 98,180,149,000 from Stage B (not read from PDF), FY2023 CurrentLiabilities 62,140,701,000 from PDF; claim 1.57 x; tolerance \u00b10.005",
       "extraction_error_detected": true,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "CurrentAssets",
+          "period": "FY2023",
+          "source": "stage_b",
+          "status": "stage_b_used_not_read_from_pdf",
+          "value_used_pkr": 98180149000.0,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 98180149000.0,
+          "pdf_page": 97,
+          "line": null,
+          "reason": "line item 'Total current assets' not found on page"
+        },
+        {
+          "metric": "CurrentLiabilities",
+          "period": "FY2023",
+          "source": "pdf",
+          "status": "pdf_contradicts_stage_b",
+          "value_used_pkr": 62140701000.0,
+          "pdf_value_pkr": 62140701000.0,
+          "stage_b_value_pkr": 62694399000.0,
+          "pdf_page": 97,
+          "line": "78,380,394 62,140,701",
+          "reason": "read from column 2023 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -531,6 +793,8 @@
       "claimed_value": 12.71,
       "unit": "%",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -545,6 +809,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2024 GrossProfit: line item 'Gross profit' not found on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "GrossProfit",
+          "period": "FY2024",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 19382302000.0,
+          "pdf_page": 97,
+          "line": null,
+          "reason": "line item 'Gross profit' not found on page"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2024",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 152481025000.0,
+          "pdf_page": 97,
+          "line": null,
+          "reason": "line item 'Revenue from contracts with customers' not found on page"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -580,6 +871,8 @@
       "claimed_value": 4.46,
       "unit": "%",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -594,6 +887,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2023 GrossProfit: line item 'Gross profit' not found on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "GrossProfit",
+          "period": "FY2023",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 7931170000.0,
+          "pdf_page": 97,
+          "line": null,
+          "reason": "line item 'Gross profit' not found on page"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2023",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 177710637000.0,
+          "pdf_page": 97,
+          "line": null,
+          "reason": "line item 'Revenue from contracts with customers' not found on page"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -629,6 +949,8 @@
       "claimed_value": 9.88,
       "unit": "%",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -643,6 +965,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2024 NetIncome: line item 'Profit after taxation' not found on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "NetIncome",
+          "period": "FY2024",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 15072426000.0,
+          "pdf_page": 97,
+          "line": null,
+          "reason": "line item 'Profit after taxation' not found on page"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2024",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 152481025000.0,
+          "pdf_page": 97,
+          "line": null,
+          "reason": "line item 'Revenue from contracts with customers' not found on page"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -678,6 +1027,8 @@
       "claimed_value": 5.44,
       "unit": "%",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -692,6 +1043,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2023 NetIncome: line item 'Profit after taxation' not found on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "NetIncome",
+          "period": "FY2023",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 9664429000.0,
+          "pdf_page": 97,
+          "line": null,
+          "reason": "line item 'Profit after taxation' not found on page"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2023",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 177710637000.0,
+          "pdf_page": 97,
+          "line": null,
+          "reason": "line item 'Revenue from contracts with customers' not found on page"
+        }
+      ],
       "inputs": [
         {
           "ok": false,

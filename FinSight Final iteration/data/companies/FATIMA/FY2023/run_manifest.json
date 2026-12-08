@@ -5,7 +5,7 @@
   "report_type": "company_report",
   "basis": "consolidated",
   "tier": 3,
-  "generated_at": "2026-12-08T06:45:29.198242+00:00",
+  "generated_at": "2026-12-08T06:59:16.498152+00:00",
   "data_source": "stage_b_corrected_observations",
   "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
   "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
@@ -105,8 +105,10 @@
     "logical_issues": 0,
     "independent_pdf_supported": 12,
     "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
     "limited_independence_supported": 2,
     "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
     "extraction_errors_detected": 0
   },
   "outputs": {
@@ -128,7 +130,7 @@
     },
     "reference_path": {
       "path": "data/companies/FATIMA/FY2023/FATIMA_FY2023_independent_reference.json",
-      "sha256": "a060ff0d20639892c85f2771acdf4332f0ed90154fb1ea598909d96336601759"
+      "sha256": "44edc40751063a2710a3b84bfe87989b2c10d05d5ded3f86d2671dc4be98a111"
     },
     "report_txt_path": {
       "path": "data/companies/FATIMA/FY2023/FATIMA_FY2023_report.txt",
@@ -136,11 +138,11 @@
     },
     "report_json_path": {
       "path": "data/companies/FATIMA/FY2023/FATIMA_FY2023_report.json",
-      "sha256": "7e5ec9bcaf5a2d7de208d9c9b6e0bd5fdcc1976b4e60fcddf362bc4fc288a5cf"
+      "sha256": "1bbf9f1c2369efc015aaf131caf83fbd2b41e603948c2e9a20d67279273cbfbc"
     },
     "claims_path": {
       "path": "data/companies/FATIMA/FY2023/FATIMA_FY2023_claims.json",
-      "sha256": "a3ecf33cd3393c7f2e1e4c3a6fd1fa4a101f654ba635a4c801c2a08bde209ef5"
+      "sha256": "51fb7d6b894c1311907a383343255317121510756a1f99cc792b6c0695413366"
     },
     "verification_path": {
       "path": "data/companies/FATIMA/FY2023/FATIMA_FY2023_verification.json",
@@ -148,19 +150,19 @@
     },
     "independent_verification_path": {
       "path": "data/companies/FATIMA/FY2023/FATIMA_FY2023_independent_verification.json",
-      "sha256": "a338bf17db8aada2cc3633dbf225b9d56d9eae68d5ed504a5725411446f01570"
+      "sha256": "2a8c9bb4db711250ff9c029d647b70145cc6e973b95b0f501d2c60db64fc64d8"
     },
     "pdf_verification_path": {
       "path": "data/companies/FATIMA/FY2023/FATIMA_FY2023_pdf_verification.json",
-      "sha256": "cba7da17e2c98d6d1c0e9eae5853cf6c3b2ea3cef05c66a79c3204de55ebc071"
+      "sha256": "53e8af53106cd99f1cb7775dd14ff7bedcec23ad30b6871993621fdc570c5128"
     },
     "refinement_path": {
       "path": "data/companies/FATIMA/FY2023/FATIMA_FY2023_refinement.json",
-      "sha256": "2a2b75d83891d5d996b7c7293288ef9818d934cc286d2e331e6542b01be74d97"
+      "sha256": "a88aca415cb163659019ce8fe6e826e804d88c1a9252a8dc7090c76ffb6905f1"
     },
     "summary_path": {
       "path": "data/companies/FATIMA/FY2023/FATIMA_FY2023_mid2_pipeline_summary.json",
-      "sha256": "b5cbb37b5e86a2c3fc8324c9f47b59ea1ead554a2a015781ef5fb063ffc4a4da"
+      "sha256": "a9b79dfb774309bed374908088601da800bdc0779c56643c9213155c6ff6a21a"
     }
   }
 }

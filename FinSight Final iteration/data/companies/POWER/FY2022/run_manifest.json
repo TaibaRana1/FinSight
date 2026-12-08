@@ -5,7 +5,7 @@
   "report_type": "company_report",
   "basis": "separate",
   "tier": 3,
-  "generated_at": "2026-12-08T06:45:56.921016+00:00",
+  "generated_at": "2026-12-08T07:00:39.987054+00:00",
   "data_source": "stage_b_corrected_observations",
   "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
   "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
@@ -100,8 +100,10 @@
     "logical_issues": 0,
     "independent_pdf_supported": 12,
     "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
     "limited_independence_supported": 3,
     "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
     "extraction_errors_detected": 0
   },
   "outputs": {
@@ -123,7 +125,7 @@
     },
     "reference_path": {
       "path": "data/companies/POWER/FY2022/POWER_FY2022_independent_reference.json",
-      "sha256": "4f8d0c1ea5c57605eeef59f4f19bfd478444d71f2cf81b739da137cd80462a36"
+      "sha256": "eb078dc7144b395c0e09276bfd04d33cef188006db0e8db43b316b67c9612f0e"
     },
     "report_txt_path": {
       "path": "data/companies/POWER/FY2022/POWER_FY2022_report.txt",
@@ -131,11 +133,11 @@
     },
     "report_json_path": {
       "path": "data/companies/POWER/FY2022/POWER_FY2022_report.json",
-      "sha256": "869983bdca0d8e425ff19191f4c3bd649c82625f9771fde336986d1ed4703a03"
+      "sha256": "485abd792a73dbe2d25f518609f3539db98cab2934c459f05cd3ee6f3e31c6ec"
     },
     "claims_path": {
       "path": "data/companies/POWER/FY2022/POWER_FY2022_claims.json",
-      "sha256": "71efa701dfac6d2a8866228349b9664bf0eea1e1fe2ef5376270c61ed555c108"
+      "sha256": "1fa473f1dca3d72ff58bf2b1fae625a3b2dcf8437ba0d4439c86adadb9371d0e"
     },
     "verification_path": {
       "path": "data/companies/POWER/FY2022/POWER_FY2022_verification.json",
@@ -143,19 +145,19 @@
     },
     "independent_verification_path": {
       "path": "data/companies/POWER/FY2022/POWER_FY2022_independent_verification.json",
-      "sha256": "4b44d4edb0f5861ad531b6cbacc88312bcd0f16d41b3de4a7e6aefb4d23d8adb"
+      "sha256": "a869e09e9646959ee0da2049896dc5d2d2b38f16d26bb012b9b4a4a6f4a448cc"
     },
     "pdf_verification_path": {
       "path": "data/companies/POWER/FY2022/POWER_FY2022_pdf_verification.json",
-      "sha256": "d12bfae972c42f3f41566f647d5f1fb747c421444de3ce33a6ced6273e2d6325"
+      "sha256": "35fe0eacb1e3b596d01a9f056fd3b1b8502c6a1eb541a1d3c61f6b1fa563621f"
     },
     "refinement_path": {
       "path": "data/companies/POWER/FY2022/POWER_FY2022_refinement.json",
-      "sha256": "fe7843a6cea5df2f50feb331fe306c75bcadd771ecbb609db9901d6614360688"
+      "sha256": "4c06e3b161e056c6b9af6dd97b7f7ca90e38daf3521c437ef16986217c936b7e"
     },
     "summary_path": {
       "path": "data/companies/POWER/FY2022/POWER_FY2022_mid2_pipeline_summary.json",
-      "sha256": "ae38886bd75bb52606b08d68e8cc64accde1b0f007b518afff2fab95944b284a"
+      "sha256": "e9e2bf6fbf63e9790842d67af73ac5d177fb34457713798f060a8941fbe2e82e"
     }
   }
 }

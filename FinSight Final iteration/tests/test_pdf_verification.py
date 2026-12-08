@@ -365,38 +365,180 @@ def _unreadable_liabilities_store(equity_stage_b):
     return cleaned
 
 
+def _merge(r, prior_status="Supported"):
+    """Merge one PDF result into a reference-store row that (wrongly) supports the claim."""
+    doc = {"results": [{"claim_id": r["claim_id"], "status": prior_status,
+                        "verification_mode": "limited_independence"}], "summary": {}}
+    return pv.apply_pdf_verification(doc, {"results": [r], "summary": {}})
+
+
+def _sources(r):
+    return {(s["period"], s["metric"]): s for s in r["input_sources"]}
+
+
 def test_pdf_disproved_input_blocks_stage_b_support():
-    """Regression (MLCF FY2025): one ratio input unreadable, another disproved by the PDF.
+    """Regression (MLCF FY2025 pattern): one ratio input unreadable, another disproved by the PDF.
 
     Stage B equity -496 thousand gave a debt-to-equity claim of -262,158x. The PDF prints equity
-    170,238,313 thousand, so the claim must be Contradicted, never Supported via Stage B.
+    170,238,313 thousand, so the claim is Contradicted, but only with mixed evidence (total
+    liabilities could not be read), so it must never be labelled independently PDF-verified.
     """
     wrong = -496_000.0
     claimed = round(130_030_564_000.0 / wrong, 2)
     r = one(run([claim("C1", "DebtToEquity", claimed, "x")],
                 cleaned=_unreadable_liabilities_store(wrong)))
     assert r["outcome"] == "Contradicted", r["explanation"]
+    assert r["independence"] == "mixed_evidence" and r["evidence_basis"] == "mixed"
     assert r["method"] == "pdf_partial_recompute" and r["extraction_error_detected"]
-    assert "Stage B (not read from PDF)" in r["explanation"]
-    assert abs(r["pdf_value"] - 130_030_564 / 170_238_313) < 1e-6
-    merged = pv.apply_pdf_verification(
-        {"results": [{"claim_id": "C1", "status": "Supported", "verification_mode": "limited_independence"}],
-         "summary": {}}, {"results": [r], "summary": {}})
-    assert merged["results"][0]["status"] == "Contradicted"
+    assert r["pdf_value"] is None  # never a PDF value when Stage B supplied an input
+    assert abs(r["mixed_value"] - 130_030_564 / 170_238_313) < 1e-6
+    src = _sources(r)
+    assert src[("FY2025", "TotalLiabilities")]["source"] == "stage_b"
+    assert src[("FY2025", "TotalLiabilities")]["status"] == "stage_b_used_not_read_from_pdf"
+    assert src[("FY2025", "TotalEquity")]["source"] == "pdf"
+    assert src[("FY2025", "TotalEquity")]["status"] == "pdf_contradicts_stage_b"
+    row = _merge(r)["results"][0]
+    assert row["status"] == "Contradicted" and row["independence"] == "mixed_evidence"
+    counts = pv.independence_counts([row])
+    assert counts["mixed_evidence_contradicted"] == 1 and counts["independent_pdf_contradicted"] == 0
 
 
-def test_small_input_disagreement_within_tolerance_stays_unverifiable():
-    """A PDF-read input slightly off in Stage B, claim still right: not Contradicted, not Supported."""
+def _derived_liabilities_store(equity_stage_b):
+    """TotalLiabilities derived as TotalAssets - TotalEquity; total assets is not on the page."""
+    cleaned = cleaned_store()
+    fields = cleaned["periods"]["FY2025"]["fields"]
+    total_assets = 300_268_877_000.0  # true TL + true TE
+    fields["TotalAssets"] = _field("TotalAssets", total_assets, 2, "Total assets")
+    fields["TotalEquity"]["value"] = equity_stage_b
+    fields["TotalLiabilities"].update({
+        "value": total_assets - equity_stage_b, "label_in_source": "Derived: Total assets - Total equity",
+        "derived": True, "formula": "TotalAssets - TotalEquity",
+        "components": {"TotalAssets": total_assets, "TotalEquity": equity_stage_b}})
+    return cleaned
+
+
+def test_derived_fallback_is_rebuilt_from_pdf_components():
+    """A derived input the PDF cannot read is rebuilt with every PDF-read component, so the wrong
+    Stage B equity never leaks into the fallback total liabilities (MLCF FY2025 pattern)."""
+    wrong = -496_000.0
+    cleaned = _derived_liabilities_store(wrong)
+    tl_stage_b = cleaned["periods"]["FY2025"]["fields"]["TotalLiabilities"]["value"]
+    r = one(run([claim("C1", "DebtToEquity", round(tl_stage_b / wrong, 2), "x")], cleaned=cleaned))
+    assert r["outcome"] == "Contradicted" and r["independence"] == "mixed_evidence", r["explanation"]
+    tl = _sources(r)[("FY2025", "TotalLiabilities")]
+    assert tl["source"] == "mixed" and tl["status"] == "rebuilt_from_pdf_and_stage_b_components"
+    assert tl["value_used_pkr"] == 300_268_877_000.0 - 170_238_313_000.0  # TA (Stage B) - TE (PDF)
+    comps = {c["metric"]: c for c in tl["components"]}
+    assert comps["TotalAssets"]["source"] == "not_read"
+    assert comps["TotalEquity"]["status"] == "pdf_contradicts_stage_b"
+    assert abs(r["mixed_value"] - 130_030_564 / 170_238_313) < 1e-6 and r["pdf_value"] is None
+
+
+def test_input_contradicted_claim_is_never_supported():
+    """Regression (INDU FY2024 C004/C010): the PDF disproves an essential input, the mixed
+    recompute still matches the claim, and Stage B agrees: Unverifiable, never Supported."""
     off = 170_000_000_000.0  # Stage B equity 0.14 % below the PDF figure
     claimed = round(130_030_564_000.0 / off, 2)  # 0.76; with the PDF equity also 0.76
     r = one(run([claim("C1", "DebtToEquity", claimed, "x")], cleaned=_unreadable_liabilities_store(off)))
     assert r["outcome"] == "Unverifiable", r["explanation"]
-    assert r["pdf_value"] is None and "within tolerance" in r["explanation"]
-    # Inputs that agree with Stage B: unchanged plain "not all read" result.
+    assert r["input_contradicted"] and r["pdf_value"] is None and r["mixed_value"] is not None
+    assert "within tolerance" in r["explanation"]
+    row = _merge(r)["results"][0]
+    assert row["status"] == "Unverifiable" and row["independence"] == "unverifiable"
+    counts = pv.independence_counts([row])
+    assert counts["input_contradicted_unverifiable"] == 1 and counts["limited_independence_supported"] == 0
+    # Inputs that agree with Stage B: unchanged plain "not all read" result, Stage B support kept.
     good = 170_238_313_000.0
     r = one(run([claim("C1", "DebtToEquity", round(130_030_564_000.0 / good, 2), "x")],
                 cleaned=_unreadable_liabilities_store(good)))
     assert r["outcome"] == "Unverifiable" and r["method"] == "pdf_ratio_recompute"
+    assert not r["input_contradicted"]
+    assert _merge(r)["results"][0]["independence"] == "limited_independence"
+
+
+_GRAND_PAGE = """                                   2025          2024
+                         Note        (Rupees in thousand)
+ASSETS
+NON - CURRENT ASSETS
+Property, plant and equipment   19   72,403,474    72,786,438
+Long term deposits              23    9,673,143       182,673
+                                     82,076,617    72,969,111
+CURRENT ASSETS
+Stock-in-trade                  25   30,000,000    20,000,000
+Cash and bank balances          32    6,654,982     7,374,875
+                                     36,654,982    27,374,875
+{extra}                                     {grand}    100,343,986
+"""
+
+
+def test_grand_total_assets_read_only_through_balance_sheet_identity():
+    """MLCF-style unlabelled total assets: read only if it equals the NCA + CA subtotals."""
+    page = _GRAND_PAGE.format(extra="", grand="118,731,599")
+    ok = pv.read_line_item(page, "Total assets", "2025")
+    assert ok.ok and ok.value == 118_731_599 and "unlabelled grand total" in ok.reason, ok
+    prior = pv.read_line_item(page, "Total assets", "2024")
+    assert prior.ok and prior.value == 100_343_986
+    bad_sum = pv.read_line_item(_GRAND_PAGE.format(extra="", grand="118,731,700"), "Total assets", "2025")
+    assert not bad_sum.ok
+    held = _GRAND_PAGE.format(extra="Non-current assets held for sale   1,000   1,000\n",
+                              grand="118,732,599")
+    assert not pv.read_line_item(held, "Total assets", "2025").ok  # identity not checkable: no guess
+
+
+_MLCF_DIR = FFI / "data" / "companies" / "MLCF" / "FY2025"
+
+
+@pytest.mark.skipif(not (FFI.parent / "data.zip").exists()
+                    or not (_MLCF_DIR / "MLCF_FY2025_cleaned.json").exists(),
+                    reason="needs data.zip and the generated MLCF FY2025 bundle")
+def test_real_mlcf_fy2025_debt_to_equity_from_pdf():
+    """Real MLCF FY2025: Stage B equity is the non-controlling-interest line (-496 / 28,713
+    thousand). From the PDF alone: TA 118,731,599 / 100,343,986 (grand total = NCA + CA) and
+    equity 70,959,286 / 57,643,643 -> D/E 0.67x (FY2025) and 0.74x (FY2024)."""
+    cleaned = json.loads((_MLCF_DIR / "MLCF_FY2025_cleaned.json").read_text(encoding="utf-8"))
+    claims = [claim("C010", "DebtToEquity", -239379.22, "x", eid="MLCF-FY2025-DebtToEquity"),
+              claim("C011", "DebtToEquity", 3493.72, "x", "FY2024", eid="MLCF-FY2024-DebtToEquity")]
+    ctx = company_context("MLCF", "FY2025", name="Maple Leaf Cement Factory Limited",
+                          prior_period="FY2024", basis=cleaned.get("basis") or "consolidated")
+    with using_context(ctx):
+        doc = pv.verify_claims_against_pdf({"entity": "MLCF", "claims": claims}, cleaned)
+    fy25, fy24 = doc["results"]
+    for r, expect in ((fy25, 0.67), (fy24, 0.74)):
+        assert r["outcome"] == "Contradicted" and r["independence"] == "independent_pdf", r["explanation"]
+        assert round(r["pdf_value"], 2) == expect and r["mixed_value"] is None
+        assert all(s["source"] == "pdf" for s in r["input_sources"])
+        assert r["extraction_error_detected"]
+    tl = _sources(fy25)[("FY2025", "TotalLiabilities")]
+    assert tl["value_used_pkr"] == 118_731_599_000.0 - 70_959_286_000.0
+
+
+def test_ui_labels_separate_mixed_from_pdf_contradictions():
+    sys.path.insert(0, str(FFI.parent))
+    import mid2_web  # noqa: WPS433
+
+    mixed = {"status": "Contradicted", "independence": "mixed_evidence", "unit": "x",
+             "pdf_verification": {"outcome": "Contradicted", "independence": "mixed_evidence",
+                                  "mixed_value": 0.7638, "pdf_value": None, "evidence_basis": "mixed",
+                                  "input_sources": [{"metric": "TotalEquity", "period": "FY2025",
+                                                     "source": "pdf"}]}}
+    pdf = {"status": "Contradicted", "independence": "independent_pdf", "unit": "x",
+           "pdf_verification": {"outcome": "Contradicted", "pdf_value": 1.49}}
+    blocked = {"status": "Unverifiable", "independence": "unverifiable", "unit": "x",
+               "pdf_verification": {"outcome": "Unverifiable", "input_contradicted": True}}
+    fm, fp, fb = (mid2_web._pdf_fields(x) for x in (mixed, pdf, blocked))
+    assert fm["independence_label"] == "Contradicted using mixed evidence"
+    assert "Independently" not in fm["independence_label"] and fm["pdf_value_display"] == "—"
+    assert fm["mixed_value_display"] and fm["input_sources"][0]["source_label"] == "PDF"
+    assert fp["independence_label"] == "Contradicted (by PDF)"
+    assert fb["independence_label"] == "Unverifiable (PDF disproves an input)"
+    cov = {"coverage_pct": 100.0, "missing": 0, "inconsistent": 0, "derived": 0}
+    supported = {"status": "Supported", "independence": "independent_pdf",
+                 "pdf_verification": {"outcome": "Supported"}}
+    t = mid2_web._trust({}, cov, prior="FY2024", independent_prior=True, legacy=False,
+                        results=[mixed, pdf, blocked, supported])
+    assert t["pdf_contradicted_claims"] == 1 and t["mixed_contradicted_claims"] == 1
+    assert t["input_contradicted_claims"] == 1 and t["independently_verified_claims"] == 1
+    assert t["trust_score"] == 25.0 and t["limited_independence_claims"] == 0
 
 
 def test_scale_only_input_difference_is_unit_ambiguity_not_contradiction():

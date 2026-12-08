@@ -5,7 +5,7 @@
   "report_type": "company_report",
   "basis": "separate",
   "tier": 3,
-  "generated_at": "2026-12-08T06:45:34.001182+00:00",
+  "generated_at": "2026-12-08T06:59:34.347726+00:00",
   "data_source": "stage_b_corrected_observations",
   "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
   "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
@@ -130,8 +130,10 @@
     "logical_issues": 0,
     "independent_pdf_supported": 4,
     "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
     "limited_independence_supported": 3,
     "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
     "extraction_errors_detected": 0
   },
   "outputs": {
@@ -153,7 +155,7 @@
     },
     "reference_path": {
       "path": "data/companies/HCAR/FY2023/HCAR_FY2023_independent_reference.json",
-      "sha256": "9d75e3d2116ea1dfc8fd38c77b79a3513fb550c577270c70f91bcc865c7c595c"
+      "sha256": "e155cba1df362f29dd28d71a0b0e43419c0f9a8be218c143a0561c4e513d4905"
     },
     "report_txt_path": {
       "path": "data/companies/HCAR/FY2023/HCAR_FY2023_report.txt",
@@ -161,11 +163,11 @@
     },
     "report_json_path": {
       "path": "data/companies/HCAR/FY2023/HCAR_FY2023_report.json",
-      "sha256": "c32f238482e11d13a14f9e31dfaac6e340aece7bd9a066fdcde51b6b20ba343b"
+      "sha256": "55acd4c8fafc2e7a19d1a1006b16530b2ab4711be121641dd8ea374054336313"
     },
     "claims_path": {
       "path": "data/companies/HCAR/FY2023/HCAR_FY2023_claims.json",
-      "sha256": "c6cbabed2b4288ca7b2199be4c28ccfbe8db21984289c7c9b8e9f29b86469618"
+      "sha256": "5ca371bdd02180ba598838b6f7c12a01238085816b0573e1f2393863c6a5175a"
     },
     "verification_path": {
       "path": "data/companies/HCAR/FY2023/HCAR_FY2023_verification.json",
@@ -173,19 +175,19 @@
     },
     "independent_verification_path": {
       "path": "data/companies/HCAR/FY2023/HCAR_FY2023_independent_verification.json",
-      "sha256": "0c1eb48325d01b4ced4f466777e0419f4d8077f27a0c9b143fcab2fb3dbd8c6d"
+      "sha256": "b5fdf2acd6fe2c6ea835af65f88b9bf95a244eaaa3ce9cae74206994e6bced87"
     },
     "pdf_verification_path": {
       "path": "data/companies/HCAR/FY2023/HCAR_FY2023_pdf_verification.json",
-      "sha256": "66216eac262d42f8124c2e7a9be59780aee92f0fa35c91f8677e5f9c6a8986a2"
+      "sha256": "70275910539edf6345e9347c8282bb4cd6ed706a55e370ee8a5043b399d495df"
     },
     "refinement_path": {
       "path": "data/companies/HCAR/FY2023/HCAR_FY2023_refinement.json",
-      "sha256": "fa51ea33c622745ce9094ee2fdf1bb8bf38acd2848267fad967b7e363516f312"
+      "sha256": "cd91853bed0309eeeba471d11fe4a368217e00a7efe2b28db4d651af6a70ed96"
     },
     "summary_path": {
       "path": "data/companies/HCAR/FY2023/HCAR_FY2023_mid2_pipeline_summary.json",
-      "sha256": "6ce9a94a3ded3f81083d1b365220bcd3ab01b3de0a8f9f31adddc5e3b203daae"
+      "sha256": "0366a5afd3a3c5ec9d828a11caab14b83f42069479bdf8e68440011825931d67"
     }
   }
 }

@@ -48,6 +48,8 @@
         "claimed_value": 103.9,
         "unit": "PKR_billion",
         "pdf_value": 0.103922263,
+        "mixed_value": null,
+        "evidence_basis": "none",
         "pdf_value_pkr": 103922263.0,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -62,6 +64,21 @@
         "independence": "unverifiable",
         "explanation": "claim matches the PDF figure only at a different scale (PDF 103,922,263, page unit absolute): unit ambiguous",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "Revenue",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_unit_ambiguous_vs_stage_b",
+            "value_used_pkr": 103922263.0,
+            "pdf_value_pkr": 103922263.0,
+            "stage_b_value_pkr": 103922263000.0,
+            "pdf_page": 35,
+            "line": "Net turnover 103,922,263 87,741,812",
+            "reason": "read from column 2024 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -131,6 +148,8 @@
         "claimed_value": 18.44,
         "unit": "%",
         "pdf_value": null,
+        "mixed_value": null,
+        "evidence_basis": "none",
         "pdf_value_pkr": null,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -145,6 +164,33 @@
         "independence": "unverifiable",
         "explanation": "PDF input matches Stage B only at a different scale (FY2024 Revenue: PDF 103,922,263 (page unit absolute) vs Stage B 103,922,263,000 PKR; FY2023 Revenue: PDF 87,741,812 (page unit absolute) vs Stage B 87,741,812,000 PKR): page unit ambiguous, so the ratio is not recomputed",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "Revenue",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_unit_ambiguous_vs_stage_b",
+            "value_used_pkr": 103922263.0,
+            "pdf_value_pkr": 103922263.0,
+            "stage_b_value_pkr": 103922263000.0,
+            "pdf_page": 35,
+            "line": "Net turnover 103,922,263 87,741,812",
+            "reason": "read from column 2024 (page declares amounts in Rupees (no thousand/million scale))"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2023",
+            "source": "pdf",
+            "status": "pdf_unit_ambiguous_vs_stage_b",
+            "value_used_pkr": 87741812.0,
+            "pdf_value_pkr": 87741812.0,
+            "stage_b_value_pkr": 87741812000.0,
+            "pdf_page": 35,
+            "line": "Net turnover 103,922,263 87,741,812",
+            "reason": "read from column 2023 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -234,6 +280,8 @@
         "claimed_value": 13.25,
         "unit": "%",
         "pdf_value": null,
+        "mixed_value": null,
+        "evidence_basis": "none",
         "pdf_value_pkr": null,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -248,6 +296,33 @@
         "independence": "unverifiable",
         "explanation": "PDF input matches Stage B only at a different scale (FY2024 Revenue: PDF 103,922,263 (page unit absolute) vs Stage B 103,922,263,000 PKR): page unit ambiguous, so the ratio is not recomputed",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "NetIncome",
+            "period": "FY2024",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 13768575000.0,
+            "pdf_page": 35,
+            "line": null,
+            "reason": "line item 'Profit for the year' not found on page"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_unit_ambiguous_vs_stage_b",
+            "value_used_pkr": 103922263.0,
+            "pdf_value_pkr": 103922263.0,
+            "stage_b_value_pkr": 103922263000.0,
+            "pdf_page": 35,
+            "line": "Net turnover 103,922,263 87,741,812",
+            "reason": "read from column 2024 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": false,
@@ -329,6 +404,8 @@
         "claimed_value": 0.0,
         "unit": "x",
         "pdf_value": null,
+        "mixed_value": null,
+        "evidence_basis": "none",
         "pdf_value_pkr": null,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -343,6 +420,33 @@
         "independence": "unverifiable",
         "explanation": "PDF input matches Stage B only at a different scale (FY2024 CurrentLiabilities: PDF 38,295,972 (page unit absolute) vs Stage B 38,295,972,000 PKR): page unit ambiguous, so the ratio is not recomputed",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "CurrentAssets",
+            "period": "FY2024",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 30000.0,
+            "pdf_page": 34,
+            "line": null,
+            "reason": "'current assets' subtotal: item lines do not parse into 2 columns: ambiguous"
+          },
+          {
+            "metric": "CurrentLiabilities",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_unit_ambiguous_vs_stage_b",
+            "value_used_pkr": 38295972.0,
+            "pdf_value_pkr": 38295972.0,
+            "stage_b_value_pkr": 38295972000.0,
+            "pdf_page": 33,
+            "line": "38,295,972 44,573,069",
+            "reason": "read from column 2024 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": false,
@@ -423,6 +527,8 @@
         "claimed_value": 103.9,
         "unit": "PKR_billion",
         "pdf_value": 0.103922263,
+        "mixed_value": null,
+        "evidence_basis": "none",
         "pdf_value_pkr": 103922263.0,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -437,6 +543,21 @@
         "independence": "unverifiable",
         "explanation": "claim matches the PDF figure only at a different scale (PDF 103,922,263, page unit absolute): unit ambiguous",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "Revenue",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_unit_ambiguous_vs_stage_b",
+            "value_used_pkr": 103922263.0,
+            "pdf_value_pkr": 103922263.0,
+            "stage_b_value_pkr": 103922263000.0,
+            "pdf_page": 35,
+            "line": "Net turnover 103,922,263 87,741,812",
+            "reason": "read from column 2024 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -505,6 +626,8 @@
         "claimed_value": 87.7,
         "unit": "PKR_billion",
         "pdf_value": 0.087741812,
+        "mixed_value": null,
+        "evidence_basis": "none",
         "pdf_value_pkr": 87741812.0,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -519,6 +642,21 @@
         "independence": "unverifiable",
         "explanation": "claim matches the PDF figure only at a different scale (PDF 87,741,812, page unit absolute): unit ambiguous",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "Revenue",
+            "period": "FY2023",
+            "source": "pdf",
+            "status": "pdf_unit_ambiguous_vs_stage_b",
+            "value_used_pkr": 87741812.0,
+            "pdf_value_pkr": 87741812.0,
+            "stage_b_value_pkr": 87741812000.0,
+            "pdf_page": 35,
+            "line": "Net turnover 103,922,263 87,741,812",
+            "reason": "read from column 2023 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -587,6 +725,8 @@
         "claimed_value": 13.8,
         "unit": "PKR_billion",
         "pdf_value": null,
+        "mixed_value": null,
+        "evidence_basis": "none",
         "pdf_value_pkr": null,
         "page_unit": null,
         "page_scale": null,
@@ -601,6 +741,21 @@
         "independence": "unverifiable",
         "explanation": "PDF figure not established: line item 'Profit for the year' not found on page",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "NetIncome",
+            "period": "FY2024",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 13768575000.0,
+            "pdf_page": 35,
+            "line": null,
+            "reason": "line item 'Profit for the year' not found on page"
+          }
+        ],
         "inputs": [
           {
             "ok": false,
@@ -661,6 +816,8 @@
         "claimed_value": 11.9,
         "unit": "PKR_billion",
         "pdf_value": null,
+        "mixed_value": null,
+        "evidence_basis": "none",
         "pdf_value_pkr": null,
         "page_unit": null,
         "page_scale": null,
@@ -675,6 +832,21 @@
         "independence": "unverifiable",
         "explanation": "PDF figure not established: line item 'Profit for the year' not found on page",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "NetIncome",
+            "period": "FY2023",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 11891698000.0,
+            "pdf_page": 35,
+            "line": null,
+            "reason": "line item 'Profit for the year' not found on page"
+          }
+        ],
         "inputs": [
           {
             "ok": false,
@@ -736,6 +908,8 @@
         "claimed_value": 31.01,
         "unit": "%",
         "pdf_value": null,
+        "mixed_value": null,
+        "evidence_basis": "none",
         "pdf_value_pkr": null,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -750,6 +924,33 @@
         "independence": "unverifiable",
         "explanation": "PDF input matches Stage B only at a different scale (FY2024 Revenue: PDF 103,922,263 (page unit absolute) vs Stage B 103,922,263,000 PKR): page unit ambiguous, so the ratio is not recomputed",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "GrossProfit",
+            "period": "FY2024",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 32227226000.0,
+            "pdf_page": 35,
+            "line": null,
+            "reason": "line item 'Gross profit' not found on page"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_unit_ambiguous_vs_stage_b",
+            "value_used_pkr": 103922263.0,
+            "pdf_value_pkr": 103922263.0,
+            "stage_b_value_pkr": 103922263000.0,
+            "pdf_page": 35,
+            "line": "Net turnover 103,922,263 87,741,812",
+            "reason": "read from column 2024 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": false,
@@ -831,6 +1032,8 @@
         "claimed_value": 1.66,
         "unit": "x",
         "pdf_value": null,
+        "mixed_value": null,
+        "evidence_basis": "none",
         "pdf_value_pkr": null,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -845,6 +1048,33 @@
         "independence": "unverifiable",
         "explanation": "PDF input matches Stage B only at a different scale (FY2024 TotalLiabilities: PDF 104,849,470 (page unit absolute) vs Stage B 104,849,470,000 PKR): page unit ambiguous, so the ratio is not recomputed",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "TotalLiabilities",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_unit_ambiguous_vs_stage_b",
+            "value_used_pkr": 104849470.0,
+            "pdf_value_pkr": 104849470.0,
+            "stage_b_value_pkr": 104849470000.0,
+            "pdf_page": 33,
+            "line": "Total liabilities 104,849,470 113,294,060",
+            "reason": "read from column 2024 (page declares amounts in Rupees (no thousand/million scale))"
+          },
+          {
+            "metric": "TotalEquity",
+            "period": "FY2024",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 63059978000.0,
+            "pdf_page": 33,
+            "line": null,
+            "reason": "line item 'Total equity' not found on page"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -926,6 +1156,8 @@
         "claimed_value": 1.83,
         "unit": "x",
         "pdf_value": null,
+        "mixed_value": null,
+        "evidence_basis": "none",
         "pdf_value_pkr": null,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -940,6 +1172,33 @@
         "independence": "unverifiable",
         "explanation": "PDF input matches Stage B only at a different scale (FY2023 TotalLiabilities: PDF 113,294,060 (page unit absolute) vs Stage B 113,294,060,000 PKR): page unit ambiguous, so the ratio is not recomputed",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "TotalLiabilities",
+            "period": "FY2023",
+            "source": "pdf",
+            "status": "pdf_unit_ambiguous_vs_stage_b",
+            "value_used_pkr": 113294060.0,
+            "pdf_value_pkr": 113294060.0,
+            "stage_b_value_pkr": 113294060000.0,
+            "pdf_page": 33,
+            "line": "Total liabilities 104,849,470 113,294,060",
+            "reason": "read from column 2023 (page declares amounts in Rupees (no thousand/million scale))"
+          },
+          {
+            "metric": "TotalEquity",
+            "period": "FY2023",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 61845616000.0,
+            "pdf_page": 33,
+            "line": null,
+            "reason": "line item 'Total equity' not found on page"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -1021,6 +1280,8 @@
         "claimed_value": 0.0,
         "unit": "x",
         "pdf_value": null,
+        "mixed_value": null,
+        "evidence_basis": "none",
         "pdf_value_pkr": null,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -1035,6 +1296,33 @@
         "independence": "unverifiable",
         "explanation": "PDF input matches Stage B only at a different scale (FY2024 CurrentLiabilities: PDF 38,295,972 (page unit absolute) vs Stage B 38,295,972,000 PKR): page unit ambiguous, so the ratio is not recomputed",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "CurrentAssets",
+            "period": "FY2024",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 30000.0,
+            "pdf_page": 34,
+            "line": null,
+            "reason": "'current assets' subtotal: item lines do not parse into 2 columns: ambiguous"
+          },
+          {
+            "metric": "CurrentLiabilities",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_unit_ambiguous_vs_stage_b",
+            "value_used_pkr": 38295972.0,
+            "pdf_value_pkr": 38295972.0,
+            "stage_b_value_pkr": 38295972000.0,
+            "pdf_page": 33,
+            "line": "38,295,972 44,573,069",
+            "reason": "read from column 2024 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": false,
@@ -1116,6 +1404,8 @@
         "claimed_value": 31.01,
         "unit": "%",
         "pdf_value": null,
+        "mixed_value": null,
+        "evidence_basis": "none",
         "pdf_value_pkr": null,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -1130,6 +1420,33 @@
         "independence": "unverifiable",
         "explanation": "PDF input matches Stage B only at a different scale (FY2024 Revenue: PDF 103,922,263 (page unit absolute) vs Stage B 103,922,263,000 PKR): page unit ambiguous, so the ratio is not recomputed",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "GrossProfit",
+            "period": "FY2024",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 32227226000.0,
+            "pdf_page": 35,
+            "line": null,
+            "reason": "line item 'Gross profit' not found on page"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_unit_ambiguous_vs_stage_b",
+            "value_used_pkr": 103922263.0,
+            "pdf_value_pkr": 103922263.0,
+            "stage_b_value_pkr": 103922263000.0,
+            "pdf_page": 35,
+            "line": "Net turnover 103,922,263 87,741,812",
+            "reason": "read from column 2024 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": false,
@@ -1211,6 +1528,8 @@
         "claimed_value": 31.13,
         "unit": "%",
         "pdf_value": null,
+        "mixed_value": null,
+        "evidence_basis": "none",
         "pdf_value_pkr": null,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -1225,6 +1544,33 @@
         "independence": "unverifiable",
         "explanation": "PDF input matches Stage B only at a different scale (FY2023 Revenue: PDF 87,741,812 (page unit absolute) vs Stage B 87,741,812,000 PKR): page unit ambiguous, so the ratio is not recomputed",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "GrossProfit",
+            "period": "FY2023",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 27316137000.0,
+            "pdf_page": 35,
+            "line": null,
+            "reason": "line item 'Gross profit' not found on page"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2023",
+            "source": "pdf",
+            "status": "pdf_unit_ambiguous_vs_stage_b",
+            "value_used_pkr": 87741812.0,
+            "pdf_value_pkr": 87741812.0,
+            "stage_b_value_pkr": 87741812000.0,
+            "pdf_page": 35,
+            "line": "Net turnover 103,922,263 87,741,812",
+            "reason": "read from column 2023 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": false,
@@ -1306,6 +1652,8 @@
         "claimed_value": 13.25,
         "unit": "%",
         "pdf_value": null,
+        "mixed_value": null,
+        "evidence_basis": "none",
         "pdf_value_pkr": null,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -1320,6 +1668,33 @@
         "independence": "unverifiable",
         "explanation": "PDF input matches Stage B only at a different scale (FY2024 Revenue: PDF 103,922,263 (page unit absolute) vs Stage B 103,922,263,000 PKR): page unit ambiguous, so the ratio is not recomputed",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "NetIncome",
+            "period": "FY2024",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 13768575000.0,
+            "pdf_page": 35,
+            "line": null,
+            "reason": "line item 'Profit for the year' not found on page"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_unit_ambiguous_vs_stage_b",
+            "value_used_pkr": 103922263.0,
+            "pdf_value_pkr": 103922263.0,
+            "stage_b_value_pkr": 103922263000.0,
+            "pdf_page": 35,
+            "line": "Net turnover 103,922,263 87,741,812",
+            "reason": "read from column 2024 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": false,
@@ -1401,6 +1776,8 @@
         "claimed_value": 13.55,
         "unit": "%",
         "pdf_value": null,
+        "mixed_value": null,
+        "evidence_basis": "none",
         "pdf_value_pkr": null,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -1415,6 +1792,33 @@
         "independence": "unverifiable",
         "explanation": "PDF input matches Stage B only at a different scale (FY2023 Revenue: PDF 87,741,812 (page unit absolute) vs Stage B 87,741,812,000 PKR): page unit ambiguous, so the ratio is not recomputed",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "NetIncome",
+            "period": "FY2023",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 11891698000.0,
+            "pdf_page": 35,
+            "line": null,
+            "reason": "line item 'Profit for the year' not found on page"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2023",
+            "source": "pdf",
+            "status": "pdf_unit_ambiguous_vs_stage_b",
+            "value_used_pkr": 87741812.0,
+            "pdf_value_pkr": 87741812.0,
+            "stage_b_value_pkr": 87741812000.0,
+            "pdf_page": 35,
+            "line": "Net turnover 103,922,263 87,741,812",
+            "reason": "read from column 2023 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": false,
@@ -1462,8 +1866,10 @@
     "logical_issues": 0,
     "independent_pdf_supported": 0,
     "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
     "limited_independence_supported": 16,
     "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
     "extraction_errors_detected": 0
   },
   "note": "Verification used the independent/reference evidence store. Claims marked limited_independence are not fully dual-sourced.",
@@ -1493,10 +1899,10 @@
     "passed": true
   },
   "pdf_verification": {
-    "method": "pdf_line_item_v1",
-    "checked_at": "2026-12-08T06:45:27.363284+00:00",
+    "method": "pdf_line_item_v2",
+    "checked_at": "2026-12-08T06:59:11.296166+00:00",
     "check_mode": "pipeline_run",
-    "description": "Each numeric claim is compared with the figure read from the original annual-report PDF page (pypdf text), using Stage B / curated facts only to locate the PDF, page and line label. Ratios are recomputed from PDF-read inputs. No LLM.",
+    "description": "Each numeric claim is compared with the figure read from the original annual-report PDF page (pypdf text), using Stage B / curated facts only to locate the PDF, page and line label. Ratios are recomputed from PDF-read inputs. When the PDF disproves an input but cannot supply another, the claim is re-evaluated with mixed evidence (mixed_value, independence 'mixed_evidence'), never counted as independent PDF evidence and never Supported. No LLM.",
     "pdfs": [
       {
         "path": "data/raw/psx/cement/BWCL/annual/FY2024.pdf",
@@ -1508,6 +1914,9 @@
       "supported": 0,
       "contradicted": 0,
       "unverifiable": 16,
+      "contradicted_independent_pdf": 0,
+      "contradicted_mixed_evidence": 0,
+      "input_contradicted_unconfirmed": 0,
       "extraction_errors_detected": 0,
       "evidence_rejected": 0
     }

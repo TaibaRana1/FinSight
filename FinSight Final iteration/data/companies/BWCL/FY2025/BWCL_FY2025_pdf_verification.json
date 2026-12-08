@@ -1,10 +1,10 @@
 {
   "entity": "BWCL",
   "period": "FY2025",
-  "method": "pdf_line_item_v1",
-  "checked_at": "2026-12-08T06:45:27.394876+00:00",
+  "method": "pdf_line_item_v2",
+  "checked_at": "2026-12-08T06:59:11.377029+00:00",
   "check_mode": "pipeline_run",
-  "description": "Each numeric claim is compared with the figure read from the original annual-report PDF page (pypdf text), using Stage B / curated facts only to locate the PDF, page and line label. Ratios are recomputed from PDF-read inputs. No LLM.",
+  "description": "Each numeric claim is compared with the figure read from the original annual-report PDF page (pypdf text), using Stage B / curated facts only to locate the PDF, page and line label. Ratios are recomputed from PDF-read inputs. When the PDF disproves an input but cannot supply another, the claim is re-evaluated with mixed evidence (mixed_value, independence 'mixed_evidence'), never counted as independent PDF evidence and never Supported. No LLM.",
   "pdfs": [
     {
       "path": "data/raw/psx/cement/BWCL/annual/FY2025.pdf",
@@ -16,6 +16,9 @@
     "supported": 6,
     "contradicted": 0,
     "unverifiable": 10,
+    "contradicted_independent_pdf": 0,
+    "contradicted_mixed_evidence": 0,
+    "input_contradicted_unconfirmed": 0,
     "extraction_errors_detected": 0,
     "evidence_rejected": 0
   },
@@ -28,6 +31,8 @@
       "claimed_value": 107.8,
       "unit": "PKR_billion",
       "pdf_value": 107.758553,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": 107758553000.0,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -42,6 +47,21 @@
       "independence": "independent_pdf",
       "explanation": "PDF p.35 line 'Net turnover 107,758,553 103,922,263' gives 107,758,553 (thousand) = 107.7586 PKR_billion; claim 107.8 PKR_billion; tolerance \u00b10.05",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "Revenue",
+          "period": "FY2025",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 107758553000.0,
+          "pdf_value_pkr": 107758553000.0,
+          "stage_b_value_pkr": 107758553000.0,
+          "pdf_page": 35,
+          "line": "Net turnover 107,758,553 103,922,263",
+          "reason": "read from column 2025 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -73,6 +93,8 @@
       "claimed_value": 3.69,
       "unit": "%",
       "pdf_value": 3.691499674136234,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": null,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -87,6 +109,33 @@
       "independence": "independent_pdf",
       "explanation": "recomputed RevenueGrowth = (FY2025 - FY2024) / |FY2024| x 100 from PDF-read inputs = 3.6915; claim 3.69 %; tolerance \u00b10.005",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "Revenue",
+          "period": "FY2025",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 107758553000.0,
+          "pdf_value_pkr": 107758553000.0,
+          "stage_b_value_pkr": 107758553000.0,
+          "pdf_page": 35,
+          "line": "Net turnover 107,758,553 103,922,263",
+          "reason": "read from column 2025 (page declares amounts in thousands)"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2024",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 103922263000.0,
+          "pdf_value_pkr": 103922263000.0,
+          "stage_b_value_pkr": 103922263000.0,
+          "pdf_page": 35,
+          "line": "Net turnover 107,758,553 103,922,263",
+          "reason": "read from column 2024 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -138,6 +187,8 @@
       "claimed_value": 22.15,
       "unit": "%",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -152,6 +203,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2025 NetIncome: line item 'Profit for the year' not found on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "NetIncome",
+          "period": "FY2025",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 23864368000.0,
+          "pdf_page": 35,
+          "line": null,
+          "reason": "line item 'Profit for the year' not found on page"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2025",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 107758553000.0,
+          "pdf_value_pkr": 107758553000.0,
+          "stage_b_value_pkr": 107758553000.0,
+          "pdf_page": 35,
+          "line": "Net turnover 107,758,553 103,922,263",
+          "reason": "read from column 2025 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -195,6 +273,8 @@
       "claimed_value": 0.52,
       "unit": "x",
       "pdf_value": 0.5205387103258378,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": null,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -209,6 +289,33 @@
       "independence": "independent_pdf",
       "explanation": "recomputed CurrentRatio = CurrentAssets / CurrentLiabilities from PDF-read inputs = 0.5205; claim 0.52 x; tolerance \u00b10.005",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "CurrentAssets",
+          "period": "FY2025",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 28933822000.0,
+          "pdf_value_pkr": 28933822000.0,
+          "stage_b_value_pkr": 28933822000.0,
+          "pdf_page": 34,
+          "line": "28,933,822 26,827,335",
+          "reason": "read from column 2025 (page declares amounts in thousands)"
+        },
+        {
+          "metric": "CurrentLiabilities",
+          "period": "FY2025",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 55584381000.0,
+          "pdf_value_pkr": 55584381000.0,
+          "stage_b_value_pkr": 55584381000.0,
+          "pdf_page": 33,
+          "line": "55,584,381 38,295,972",
+          "reason": "read from column 2025 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -260,6 +367,8 @@
       "claimed_value": 107.8,
       "unit": "PKR_billion",
       "pdf_value": 107.758553,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": 107758553000.0,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -274,6 +383,21 @@
       "independence": "independent_pdf",
       "explanation": "PDF p.35 line 'Net turnover 107,758,553 103,922,263' gives 107,758,553 (thousand) = 107.7586 PKR_billion; claim 107.8 PKR_billion; tolerance \u00b10.05",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "Revenue",
+          "period": "FY2025",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 107758553000.0,
+          "pdf_value_pkr": 107758553000.0,
+          "stage_b_value_pkr": 107758553000.0,
+          "pdf_page": 35,
+          "line": "Net turnover 107,758,553 103,922,263",
+          "reason": "read from column 2025 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -305,6 +429,8 @@
       "claimed_value": 103.9,
       "unit": "PKR_billion",
       "pdf_value": 103.922263,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": 103922263000.0,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -319,6 +445,21 @@
       "independence": "independent_pdf",
       "explanation": "PDF p.35 line 'Net turnover 107,758,553 103,922,263' gives 103,922,263 (thousand) = 103.9223 PKR_billion; claim 103.9 PKR_billion; tolerance \u00b10.05",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "Revenue",
+          "period": "FY2024",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 103922263000.0,
+          "pdf_value_pkr": 103922263000.0,
+          "stage_b_value_pkr": 103922263000.0,
+          "pdf_page": 35,
+          "line": "Net turnover 107,758,553 103,922,263",
+          "reason": "read from column 2024 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -350,6 +491,8 @@
       "claimed_value": 23.9,
       "unit": "PKR_billion",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -364,6 +507,21 @@
       "independence": "unverifiable",
       "explanation": "PDF figure not established: line item 'Profit for the year' not found on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "NetIncome",
+          "period": "FY2025",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 23864368000.0,
+          "pdf_page": 35,
+          "line": null,
+          "reason": "line item 'Profit for the year' not found on page"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -387,6 +545,8 @@
       "claimed_value": 13.8,
       "unit": "PKR_billion",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -401,6 +561,21 @@
       "independence": "unverifiable",
       "explanation": "PDF figure not established: line item 'Profit for the year' not found on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "NetIncome",
+          "period": "FY2024",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 13768575000.0,
+          "pdf_page": 35,
+          "line": null,
+          "reason": "line item 'Profit for the year' not found on page"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -424,6 +599,8 @@
       "claimed_value": 34.59,
       "unit": "%",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -438,6 +615,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2025 GrossProfit: line item 'Gross profit' not found on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "GrossProfit",
+          "period": "FY2025",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 37278262000.0,
+          "pdf_page": 35,
+          "line": null,
+          "reason": "line item 'Gross profit' not found on page"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2025",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 107758553000.0,
+          "pdf_value_pkr": 107758553000.0,
+          "stage_b_value_pkr": 107758553000.0,
+          "pdf_page": 35,
+          "line": "Net turnover 107,758,553 103,922,263",
+          "reason": "read from column 2025 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -481,6 +685,8 @@
       "claimed_value": 1.15,
       "unit": "x",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -495,6 +701,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2025 TotalEquity: line item 'Total equity' not found on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "TotalLiabilities",
+          "period": "FY2025",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 147256965000.0,
+          "pdf_value_pkr": 147256965000.0,
+          "stage_b_value_pkr": 147256965000.0,
+          "pdf_page": 33,
+          "line": "Total liabilities 147,256,965 104,849,470",
+          "reason": "read from column 2025 (page declares amounts in thousands)"
+        },
+        {
+          "metric": "TotalEquity",
+          "period": "FY2025",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 128233733000.0,
+          "pdf_page": 33,
+          "line": null,
+          "reason": "line item 'Total equity' not found on page"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -538,6 +771,8 @@
       "claimed_value": 1.66,
       "unit": "x",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -552,6 +787,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2024 TotalEquity: line item 'Total equity' not found on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "TotalLiabilities",
+          "period": "FY2024",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 104849470000.0,
+          "pdf_value_pkr": 104849470000.0,
+          "stage_b_value_pkr": 104849470000.0,
+          "pdf_page": 33,
+          "line": "Total liabilities 147,256,965 104,849,470",
+          "reason": "read from column 2024 (page declares amounts in thousands)"
+        },
+        {
+          "metric": "TotalEquity",
+          "period": "FY2024",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 63059978000.0,
+          "pdf_page": 33,
+          "line": null,
+          "reason": "line item 'Total equity' not found on page"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -595,6 +857,8 @@
       "claimed_value": 0.52,
       "unit": "x",
       "pdf_value": 0.5205387103258378,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": null,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -609,6 +873,33 @@
       "independence": "independent_pdf",
       "explanation": "recomputed CurrentRatio = CurrentAssets / CurrentLiabilities from PDF-read inputs = 0.5205; claim 0.52 x; tolerance \u00b10.005",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "CurrentAssets",
+          "period": "FY2025",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 28933822000.0,
+          "pdf_value_pkr": 28933822000.0,
+          "stage_b_value_pkr": 28933822000.0,
+          "pdf_page": 34,
+          "line": "28,933,822 26,827,335",
+          "reason": "read from column 2025 (page declares amounts in thousands)"
+        },
+        {
+          "metric": "CurrentLiabilities",
+          "period": "FY2025",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 55584381000.0,
+          "pdf_value_pkr": 55584381000.0,
+          "stage_b_value_pkr": 55584381000.0,
+          "pdf_page": 33,
+          "line": "55,584,381 38,295,972",
+          "reason": "read from column 2025 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -660,6 +951,8 @@
       "claimed_value": 34.59,
       "unit": "%",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -674,6 +967,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2025 GrossProfit: line item 'Gross profit' not found on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "GrossProfit",
+          "period": "FY2025",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 37278262000.0,
+          "pdf_page": 35,
+          "line": null,
+          "reason": "line item 'Gross profit' not found on page"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2025",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 107758553000.0,
+          "pdf_value_pkr": 107758553000.0,
+          "stage_b_value_pkr": 107758553000.0,
+          "pdf_page": 35,
+          "line": "Net turnover 107,758,553 103,922,263",
+          "reason": "read from column 2025 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -717,6 +1037,8 @@
       "claimed_value": 31.01,
       "unit": "%",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -731,6 +1053,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2024 GrossProfit: line item 'Gross profit' not found on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "GrossProfit",
+          "period": "FY2024",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 32227226000.0,
+          "pdf_page": 35,
+          "line": null,
+          "reason": "line item 'Gross profit' not found on page"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2024",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 103922263000.0,
+          "pdf_value_pkr": 103922263000.0,
+          "stage_b_value_pkr": 103922263000.0,
+          "pdf_page": 35,
+          "line": "Net turnover 107,758,553 103,922,263",
+          "reason": "read from column 2024 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -774,6 +1123,8 @@
       "claimed_value": 22.15,
       "unit": "%",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -788,6 +1139,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2025 NetIncome: line item 'Profit for the year' not found on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "NetIncome",
+          "period": "FY2025",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 23864368000.0,
+          "pdf_page": 35,
+          "line": null,
+          "reason": "line item 'Profit for the year' not found on page"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2025",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 107758553000.0,
+          "pdf_value_pkr": 107758553000.0,
+          "stage_b_value_pkr": 107758553000.0,
+          "pdf_page": 35,
+          "line": "Net turnover 107,758,553 103,922,263",
+          "reason": "read from column 2025 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -831,6 +1209,8 @@
       "claimed_value": 13.25,
       "unit": "%",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -845,6 +1225,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2024 NetIncome: line item 'Profit for the year' not found on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "NetIncome",
+          "period": "FY2024",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 13768575000.0,
+          "pdf_page": 35,
+          "line": null,
+          "reason": "line item 'Profit for the year' not found on page"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2024",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 103922263000.0,
+          "pdf_value_pkr": 103922263000.0,
+          "stage_b_value_pkr": 103922263000.0,
+          "pdf_page": 35,
+          "line": "Net turnover 107,758,553 103,922,263",
+          "reason": "read from column 2024 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": false,

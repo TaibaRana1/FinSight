@@ -5,7 +5,7 @@
   "report_type": "company_report",
   "basis": "separate",
   "tier": 3,
-  "generated_at": "2026-12-08T06:45:37.494223+00:00",
+  "generated_at": "2026-12-08T06:59:44.880213+00:00",
   "data_source": "stage_b_corrected_observations",
   "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
   "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
@@ -115,8 +115,10 @@
     "logical_issues": 0,
     "independent_pdf_supported": 10,
     "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
     "limited_independence_supported": 5,
     "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
     "extraction_errors_detected": 0
   },
   "outputs": {
@@ -138,7 +140,7 @@
     },
     "reference_path": {
       "path": "data/companies/KAPCO/FY2022/KAPCO_FY2022_independent_reference.json",
-      "sha256": "81244f5ac47beaf3bd8c7e7ada81d3a92d80c84c5b3f9cc389cebb6079d89f40"
+      "sha256": "3242c73458e4239963c0637219c07a12db4f43823cfc07ea412e32fe9aa797ba"
     },
     "report_txt_path": {
       "path": "data/companies/KAPCO/FY2022/KAPCO_FY2022_report.txt",
@@ -146,11 +148,11 @@
     },
     "report_json_path": {
       "path": "data/companies/KAPCO/FY2022/KAPCO_FY2022_report.json",
-      "sha256": "174650b7fccf7e6c6190d9b71416c7e944fbc766e2b71d1fb21a269e8d101682"
+      "sha256": "69e498297777cb7bae6b9040761b179f8e3de24f34694105990b7f7b1e2b5de8"
     },
     "claims_path": {
       "path": "data/companies/KAPCO/FY2022/KAPCO_FY2022_claims.json",
-      "sha256": "3eb556a404265c20f17102bf69337a66c2640cb8edb8169fb99013f143a43dee"
+      "sha256": "6258570004da3e0ea7204b7716e70ee5d0a65287b38e73a7d3d47b1b3affb68b"
     },
     "verification_path": {
       "path": "data/companies/KAPCO/FY2022/KAPCO_FY2022_verification.json",
@@ -158,19 +160,19 @@
     },
     "independent_verification_path": {
       "path": "data/companies/KAPCO/FY2022/KAPCO_FY2022_independent_verification.json",
-      "sha256": "c4bd0b2b1cfc1474e9753997d63e1828cd86ad6bbd360959eb9c3220bf8ff60f"
+      "sha256": "db3fed702ff9dbb41b03cf995712be12cfdc78774be47db18a8392154801e4a4"
     },
     "pdf_verification_path": {
       "path": "data/companies/KAPCO/FY2022/KAPCO_FY2022_pdf_verification.json",
-      "sha256": "ce231fa47c611a5ff5d2fddc13c365a06baf23202c703225e72799b45cb12fb8"
+      "sha256": "db537a807ae8e88db045582070bb36d2b5c3b062446db879c754fc076fd4a272"
     },
     "refinement_path": {
       "path": "data/companies/KAPCO/FY2022/KAPCO_FY2022_refinement.json",
-      "sha256": "640f382f4df6b05b9afed29fb285eb0452b456463cd520f00f5a15080cdd6606"
+      "sha256": "e498550a0a89615f869d31a176357c7d59d38740d7bb61cb88e61cd24bb255b3"
     },
     "summary_path": {
       "path": "data/companies/KAPCO/FY2022/KAPCO_FY2022_mid2_pipeline_summary.json",
-      "sha256": "a0db904407024f4c46bbd9a4d93a4a1d4612186603893910752f54463391f621"
+      "sha256": "17036ff02188c919932cac9ace97ecbec4387e15737aebc0c61493233692ca35"
     }
   }
 }

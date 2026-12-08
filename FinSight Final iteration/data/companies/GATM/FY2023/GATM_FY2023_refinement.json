@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-08T06:45:33.406701+00:00",
+  "generated_at": "2026-12-08T06:59:28.759342+00:00",
   "max_retries": 1,
   "attempts": [
     {
       "attempt": 0,
-      "txt_path": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\GATM\\FY2023\\refined\\GATM_FY2023_report_attempt0_20261208T064532Z.txt",
-      "json_path": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\GATM\\FY2023\\refined\\GATM_FY2023_report_attempt0_20261208T064532Z.json",
+      "txt_path": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\GATM\\FY2023\\refined\\GATM_FY2023_report_attempt0_20261208T065925Z.txt",
+      "json_path": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\GATM\\FY2023\\refined\\GATM_FY2023_report_attempt0_20261208T065925Z.json",
       "generation_mode": "multi_agent_deterministic",
       "summary": {
         "total_claims": 7,
@@ -16,8 +16,10 @@
         "logical_issues": 0,
         "independent_pdf_supported": 4,
         "independent_pdf_contradicted": 0,
+        "mixed_evidence_contradicted": 0,
         "limited_independence_supported": 3,
         "unverifiable_claims": 0,
+        "input_contradicted_unverifiable": 0,
         "extraction_errors_detected": 0
       },
       "feedback_in": null,
@@ -34,8 +36,10 @@
     "logical_issues": 0,
     "independent_pdf_supported": 4,
     "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
     "limited_independence_supported": 3,
     "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
     "extraction_errors_detected": 0
   },
   "pdf_verification_summary": {
@@ -43,6 +47,9 @@
     "supported": 4,
     "contradicted": 0,
     "unverifiable": 3,
+    "contradicted_independent_pdf": 0,
+    "contradicted_mixed_evidence": 0,
+    "input_contradicted_unconfirmed": 0,
     "extraction_errors_detected": 0,
     "evidence_rejected": 0
   },

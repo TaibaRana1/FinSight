@@ -5,7 +5,7 @@
   "report_type": "company_report",
   "basis": "consolidated",
   "tier": 1,
-  "generated_at": "2026-12-08T06:45:59.458524+00:00",
+  "generated_at": "2026-12-08T07:00:47.365522+00:00",
   "data_source": "stage_b_corrected_observations",
   "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
   "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
@@ -102,8 +102,10 @@
     "logical_issues": 0,
     "independent_pdf_supported": 17,
     "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
     "limited_independence_supported": 0,
     "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
     "extraction_errors_detected": 0
   },
   "outputs": {
@@ -125,7 +127,7 @@
     },
     "reference_path": {
       "path": "data/companies/SFL/FY2021/SFL_FY2021_independent_reference.json",
-      "sha256": "5e050588fa199bb446769a21888d717eb59e8378b0e220a58cd810c38d46abb3"
+      "sha256": "d3141dc8a2b9c9a779e7f9dff451f41c8efcd812959d1a0303ca994b91fd5900"
     },
     "report_txt_path": {
       "path": "data/companies/SFL/FY2021/SFL_FY2021_report.txt",
@@ -133,11 +135,11 @@
     },
     "report_json_path": {
       "path": "data/companies/SFL/FY2021/SFL_FY2021_report.json",
-      "sha256": "008a5d037f11f1d722af1a01d32c524d34be2ed650f99b1a144115f2073d4194"
+      "sha256": "12126daada98c4d4fc11add9cac6114e5dc3853a63768a073ed6d934b1c26543"
     },
     "claims_path": {
       "path": "data/companies/SFL/FY2021/SFL_FY2021_claims.json",
-      "sha256": "1cf1f2439c385bdb3a536af9b97c92d8e8c9cdeda9d6dc56ff6fc47d4d9bf026"
+      "sha256": "a8b622aedf7e8496bac9dd29761f839a50918047c2dbe4709bae071db42c45f0"
     },
     "verification_path": {
       "path": "data/companies/SFL/FY2021/SFL_FY2021_verification.json",
@@ -145,19 +147,19 @@
     },
     "independent_verification_path": {
       "path": "data/companies/SFL/FY2021/SFL_FY2021_independent_verification.json",
-      "sha256": "78c190d9650ee51d436f0cae151f23cb8947fa6fc4e0d70507723c78d46ee188"
+      "sha256": "211cea48295e449e29deec9d6032b414a20e746ee0a8b878cfc6d848c6479065"
     },
     "pdf_verification_path": {
       "path": "data/companies/SFL/FY2021/SFL_FY2021_pdf_verification.json",
-      "sha256": "083bfee731476e4c8db82bf1f2f4cdcc49ec63d5b3b6a92ce32830c676b6a26d"
+      "sha256": "742e4299c4ce5cc1c803463f7c71751e5cc65bffe4a7dc1c5ae4ea3b610a3987"
     },
     "refinement_path": {
       "path": "data/companies/SFL/FY2021/SFL_FY2021_refinement.json",
-      "sha256": "402742f420e52efb11935ef61ffd0aec4b1006de857b90f60d56a9edeba6b281"
+      "sha256": "1fcd5e80adb52ddef7108deeb2c4c01af3a2afc221e8f81c2d3cb8ab3d0e53bc"
     },
     "summary_path": {
       "path": "data/companies/SFL/FY2021/SFL_FY2021_mid2_pipeline_summary.json",
-      "sha256": "0190b3b2da4f39b3468b265db2715d2255a88879eb1cda82e26fe3e8318b49df"
+      "sha256": "cd7506db1592999b347afc69466022eed887a79e3bb3b6ca17afa872366a6a8b"
     }
   }
 }

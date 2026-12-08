@@ -64,11 +64,14 @@ from rules import (  # noqa: E402
 )
 from run_context import get_context  # noqa: E402
 
-METHOD_VERSION = "pdf_line_item_v1"
+METHOD_VERSION = "pdf_line_item_v2"
 
 INDEPENDENT_PDF = "independent_pdf"
 LIMITED = "limited_independence"
 UNVERIFIABLE = "unverifiable"
+# A verdict that needed a Stage B figure for an input the PDF could not supply. Never counted
+# as independent PDF evidence.
+MIXED = "mixed_evidence"
 
 PL_METRICS = {"Revenue", "CostOfRevenue", "GrossProfit", "NetIncome", "OperatingProfit"}
 FP_METRICS = {"CurrentAssets", "CurrentLiabilities", "TotalLiabilities", "TotalEquity",
@@ -320,6 +323,44 @@ def _column_value(values: list[str], columns: list[str], year: str) -> tuple[boo
     return True, amount or 0.0
 
 
+def _grand_total_assets(page_text: str, year: str, columns: list[str],
+                        lines: list[tuple[str, str, list[str]]]) -> LineRead | None:
+    """Unlabelled total-assets line, accepted only through the balance-sheet identity.
+
+    Many statements print total assets as a bare figure line after the current-assets subtotal.
+    It is read only when the non-current and current assets subtotals are both read (each must
+    equal the sum of its items) and the FIRST figure line after the current-assets subtotal is
+    unlabelled and equals their sum. Any labelled line in between (e.g. assets held for sale)
+    means the identity cannot be checked, so nothing is read.
+    """
+    nca = read_line_item(page_text, "Total non current assets", year)
+    ca = read_line_item(page_text, "Total current assets", year)
+    if not (nca.ok and ca.ok) or nca.value is None or ca.value is None:
+        return None
+    want = nca.value + ca.value
+    ca_line, seen_ca = " ".join((ca.line or "").split()), False
+    for line, text_label, values in lines:
+        if not seen_ca:
+            seen_ca = bool(values) and " ".join(line.split()) == ca_line
+            continue
+        if not values:
+            continue
+        if normalise_label(text_label):
+            return None
+        if len(values) == len(columns) + 1 and _is_note_ref(values[0]):
+            values = values[1:]
+        if len(values) != len(columns):
+            return None
+        text = values[columns.index(year)]
+        value = parse_amount(text)
+        if value is None or abs(value - want) > 1.0:
+            return None
+        return LineRead(True, f"unlabelled grand total = non-current assets subtotal "
+                              f"{nca.value_text} + current assets subtotal {ca.value_text}",
+                        value=value, value_text=text, line=" ".join(line.split()), columns=columns)
+    return None
+
+
 def read_line_item(page_text: str, label: str, year: str) -> LineRead:
     """Find the line labelled ``label`` and return the figure in the ``year`` column.
 
@@ -375,6 +416,10 @@ def read_line_item(page_text: str, label: str, year: str) -> LineRead:
                 break
             elif not values and norm and items:
                 break  # next section started without an unlabelled subtotal
+    if not candidates and target == "total assets":
+        grand = _grand_total_assets(page_text, year, columns, lines)
+        if grand is not None:
+            return grand
     if not candidates:
         return LineRead(False, f"line item '{label}' not found on page", columns=columns)
     reads: list[tuple[str, str]] = []
@@ -495,6 +540,7 @@ class FactRead:
     components: list[dict[str, Any]] | None = None
     pdf_sha256: str | None = None
     rejected_evidence: bool = False
+    derived_op: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         out = {k: v for k, v in self.__dict__.items() if v is not None}
@@ -588,7 +634,10 @@ class PdfFactReader:
                           if any(k in ln.lower() for k in keywords)), None)
             if title_page != int(loc.page):
                 title = f"{title} (title on p.{title_page}; two-page statement)"
-            return FactRead(True, loc.metric, loc.period, f"read from column {year} ({unit_note})",
+            how = f"read from column {year} ({unit_note})"
+            if read.reason != "located":
+                how += f"; {read.reason}"
+            return FactRead(True, loc.metric, loc.period, how,
                             value_pkr=value, unit=unit, scale=SCALES[unit], pdf_path=relpath,
                             pdf_page=int(loc.page), statement=title, page_basis=page_basis,
                             line=read.line, value_text=read.value_text, extraction_mode=mode,
@@ -614,7 +663,7 @@ class PdfFactReader:
         if bad:
             return self._fail(loc, f"derived as {loc.derived['formula']}; input "
                                    f"{bad[0].metric} not read from PDF: {bad[0].reason}",
-                              components=comps)
+                              components=comps, derived_op=loc.derived["op"])
         if loc.derived["op"] == "subtract" and len(reads) == 2:
             value = reads[0].value_pkr - reads[1].value_pkr
         else:
@@ -625,7 +674,7 @@ class PdfFactReader:
                         pdf_path=reads[0].pdf_path, pdf_page=reads[0].pdf_page,
                         statement=reads[0].statement, value_basis=loc.value_basis,
                         stage_b_value=loc.stage_b_value, components=comps,
-                        pdf_sha256=reads[0].pdf_sha256)
+                        pdf_sha256=reads[0].pdf_sha256, derived_op=loc.derived["op"])
 
 
 # --------------------------------------------------------------------------- claim checks
@@ -638,8 +687,16 @@ def _evidence_identity(evidence_id: str | None) -> tuple[str | None, str | None]
 
 def _result(claim: dict[str, Any], outcome: str, explanation: str, *, ctx, method: str,
             pdf_value: float | None = None, reads: list[FactRead] | None = None,
-            extraction_error: bool = False) -> dict[str, Any]:
+            extraction_error: bool = False, mixed_value: float | None = None,
+            independence: str | None = None, input_sources: list[dict[str, Any]] | None = None,
+            input_contradicted: bool = False) -> dict[str, Any]:
     reads = reads or []
+    if input_sources is None:
+        input_sources = [_input_record(r) for r in reads]
+    if independence is None:
+        independence = INDEPENDENT_PDF if outcome in {STATUS_SUPPORTED, STATUS_CONTRADICTED}             else UNVERIFIABLE
+    basis = ("mixed" if independence == MIXED else
+             "pdf_only" if independence == INDEPENDENT_PDF else "none")
     primary = next((r for r in reads if r.ok), reads[0] if reads else None)
     return {
         "claim_id": claim.get("claim_id"),
@@ -649,6 +706,8 @@ def _result(claim: dict[str, Any], outcome: str, explanation: str, *, ctx, metho
         "claimed_value": claim.get("claimed_value"),
         "unit": claim.get("unit"),
         "pdf_value": pdf_value,
+        "mixed_value": mixed_value,
+        "evidence_basis": basis,
         "pdf_value_pkr": primary.value_pkr if primary and method == "pdf_line_item" else None,
         "page_unit": primary.unit if primary else None,
         "page_scale": primary.scale if primary else None,
@@ -660,10 +719,11 @@ def _result(claim: dict[str, Any], outcome: str, explanation: str, *, ctx, metho
         "value_basis": primary.value_basis if primary else None,
         "outcome": outcome,
         "method": method,
-        "independence": INDEPENDENT_PDF if outcome in {STATUS_SUPPORTED, STATUS_CONTRADICTED}
-        else UNVERIFIABLE,
+        "independence": independence,
         "explanation": explanation,
         "extraction_error_detected": extraction_error,
+        "input_contradicted": input_contradicted,
+        "input_sources": input_sources,
         "inputs": [r.to_dict() for r in reads],
     }
 
@@ -710,45 +770,126 @@ def _ratio_value(metric: str, a: float, b: float) -> float:
     return a / b * (100.0 if metric in PERCENT_RATIOS else 1.0)
 
 
+_SCALE_FACTORS = (1e3, 1e6, 1e-3, 1e-6)
+
+
+def _dict_disagrees(d: dict[str, Any]) -> bool:
+    """A PDF read (as a dict) that disproves its Stage B value; a pure scale difference is a
+    page-unit ambiguity, not a disproof."""
+    if not d.get("ok") or d.get("stage_b_value") is None or d.get("value_pkr") is None:
+        return False
+    a, b = float(d["stage_b_value"]), float(d["value_pkr"])
+    if d.get("metric") == "CostOfRevenue":
+        a, b = abs(a), abs(b)
+    if abs(a - b) <= max(1.0, (d.get("scale") or 1.0) / 2.0 + 1.0):
+        return False
+    q = abs(a / b) if b else 0.0
+    return not any(abs(q - f) <= 1e-4 * f for f in _SCALE_FACTORS)
+
+
+def _input_record(read: FactRead | dict[str, Any], *, used: float | None = None,
+                  source: str | None = None, status: str | None = None,
+                  note: str | None = None) -> dict[str, Any]:
+    """Provenance of one calculation input: where the value used came from and how it was checked.
+
+    source: 'pdf' (read from the original PDF), 'stage_b' (Stage B value, not read from the PDF),
+    'mixed' (derived input rebuilt from PDF-read and Stage B components) or 'not_read'.
+    """
+    d = read.to_dict() if isinstance(read, FactRead) else read
+    if source is None:
+        if d.get("ok"):
+            source, used = "pdf", d.get("value_pkr")
+            sb, pv = d.get("stage_b_value"), d.get("value_pkr")
+            scale_only = bool(sb and pv) and any(
+                abs(abs(sb / pv) - f) <= 1e-4 * f for f in _SCALE_FACTORS)
+            status = ("pdf_unit_ambiguous_vs_stage_b" if scale_only else
+                      "pdf_contradicts_stage_b" if _dict_disagrees(d) else
+                      "pdf_matches_stage_b" if sb is not None else "pdf_read")
+        else:
+            source, status = "not_read", "not_read_from_pdf"
+    rec = {"metric": d.get("metric"), "period": d.get("period"), "source": source,
+           "status": status, "value_used_pkr": used,
+           "pdf_value_pkr": d.get("value_pkr") if d.get("ok") else None,
+           "stage_b_value_pkr": d.get("stage_b_value"), "pdf_page": d.get("pdf_page"),
+           "line": d.get("line"), "reason": d.get("reason")}
+    if d.get("components"):
+        rec["components"] = [_input_record(c) for c in d["components"]]
+    if note:
+        rec["note"] = note
+    return rec
+
+
+def _fallback_input(read: FactRead) -> dict[str, Any]:
+    """Value used for an input the PDF could not supply.
+
+    A derived input (e.g. TotalLiabilities = TotalAssets - TotalEquity) is rebuilt from its
+    components, using every component that WAS read from the PDF, so a Stage B component the PDF
+    disproves never leaks into the fallback. Otherwise the Stage B value is used.
+    """
+    comps = read.components or []
+    if comps and any(c.get("ok") for c in comps):
+        vals = [c.get("value_pkr") if c.get("ok") else c.get("stage_b_value") for c in comps]
+        if None not in vals:
+            value = (vals[0] - vals[1] if read.derived_op == "subtract" and len(vals) == 2
+                     else sum(vals))
+            parts = ", ".join(f"{c.get('metric')} from {'PDF' if c.get('ok') else 'Stage B'}"
+                              for c in comps)
+            return _input_record(read, used=value, source="mixed",
+                                 status="rebuilt_from_pdf_and_stage_b_components",
+                                 note=f"derived input rebuilt with {parts}")
+    return _input_record(read, used=read.stage_b_value, source="stage_b",
+                         status="stage_b_used_not_read_from_pdf")
+
+
 def _partial_input_result(claim: dict[str, Any], metric: str, reads: list[FactRead],
                           bad: list[FactRead], formula: str, tol: float, *, ctx) -> dict[str, Any]:
     """Ratio/growth claim where only some inputs could be read from the PDF.
 
-    The claim cannot be confirmed from the PDF alone, so it is never Supported here. But when an
-    input that WAS read from the PDF disagrees with the Stage B value the claim was built from,
-    the claim is re-evaluated with the PDF figure in place of the wrong Stage B figure (unread
-    inputs keep their Stage B value). If that partial recompute still contradicts the claim, the
-    claim rests on a figure the original PDF disproves, so it is Contradicted: a Stage B fallback
-    must never mark it Supported.
+    The PDF alone cannot confirm the claim, so it is never Supported here. When an input that WAS
+    read from the PDF (or a component of one) disproves the Stage B figure behind the claim, the
+    claim is re-evaluated with every PDF figure available and Stage B only for what the PDF could
+    not supply (``mixed_value``, never ``pdf_value``):
+      * still fails -> Contradicted, independence ``mixed_evidence`` (not independent PDF);
+      * still within tolerance -> Unverifiable with ``input_contradicted``: an essential input is
+        wrong, so a Stage B fallback must not mark the claim Supported.
     """
     claimed = float(claim.get("claimed_value"))
     unit = claim.get("unit") or ""
     reason = (f"ratio inputs not all read from PDF: {bad[0].period} {bad[0].metric}: "
               f"{bad[0].reason}")
-    disproved = [r for r in reads if _stage_b_disagrees(r)]
+    leaves = [r.to_dict() for r in reads] + [c for r in reads for c in (r.components or [])]
+    disproved = [d for d in leaves if _dict_disagrees(d)]
     if not disproved:
         return _result(claim, STATUS_UNVERIFIABLE, reason, ctx=ctx,
                        method="pdf_ratio_recompute", reads=reads)
-    values = [r.value_pkr if r.ok else r.stage_b_value for r in reads]
-    detail = "; ".join(f"{r.period} {r.metric}: Stage B {r.stage_b_value:,.0f} vs PDF "
-                       f"{r.value_pkr:,.0f} PKR" for r in disproved)
+    records = [_input_record(r) if r.ok else _fallback_input(r) for r in reads]
+    values = [rec["value_used_pkr"] for rec in records]
+    unique = {(d["metric"], d["period"]): d for d in disproved}.values()
+    detail = "; ".join(f"{d['period']} {d['metric']}: Stage B {d['stage_b_value']:,.0f} vs PDF "
+                       f"{d['value_pkr']:,.0f} PKR" for d in unique)
     if any(v is None for v in values) or values[1] == 0:
         return _result(claim, STATUS_UNVERIFIABLE,
-                       f"{reason}. Extraction disagreement in a PDF-read input ({detail}); the "
-                       "claim could not be re-evaluated without the unread input",
-                       ctx=ctx, method="pdf_partial_recompute", reads=reads)
+                       f"{reason}. The PDF disproves an input ({detail}); the claim could not be "
+                       "re-evaluated without the unread input, so it is not confirmed",
+                       ctx=ctx, method="pdf_partial_recompute", reads=reads,
+                       input_sources=records, input_contradicted=True)
     value = _ratio_value(metric, float(values[0]), float(values[1]))
-    sources = ", ".join(f"{r.period} {r.metric} from {'PDF' if r.ok else 'Stage B (not read from PDF)'}"
-                        for r in reads)
-    expl = (f"{reason}. A PDF-read input contradicts the Stage B figure the claim was built on "
-            f"({detail}). Partial recompute {metric} = {formula} = {value:.4f} ({sources}); "
-            f"claim {claimed} {unit}; tolerance ±{tol:.4g}")
+    origin = {"pdf": "PDF", "stage_b": "Stage B (not read from PDF)",
+              "mixed": "PDF + Stage B components"}
+    used = ", ".join(f"{rec['period']} {rec['metric']} {rec['value_used_pkr']:,.0f} from "
+                     f"{origin[rec['source']]}" for rec in records)
+    expl = (f"{reason}. The PDF disproves an input the claim was built on ({detail}). Mixed-evidence "
+            f"recompute {metric} = {formula} = {value:.4f} using {used}; claim {claimed} {unit}; "
+            f"tolerance ±{tol:.4g}")
     if _compare(claimed, value, tol) == STATUS_CONTRADICTED:
         return _result(claim, STATUS_CONTRADICTED, expl, ctx=ctx, method="pdf_partial_recompute",
-                       pdf_value=value, reads=reads, extraction_error=True)
+                       reads=reads, extraction_error=True, mixed_value=value, independence=MIXED,
+                       input_sources=records)
     return _result(claim, STATUS_UNVERIFIABLE,
-                   expl + ": still within tolerance, but not confirmed because an input was not read",
-                   ctx=ctx, method="pdf_partial_recompute", reads=reads)
+                   expl + ": within tolerance, but an essential input is contradicted by the PDF "
+                          "and another was not read, so the claim is not confirmed",
+                   ctx=ctx, method="pdf_partial_recompute", reads=reads, mixed_value=value,
+                   input_sources=records, input_contradicted=True)
 
 
 def verify_claim_against_pdf(claim: dict[str, Any], cleaned: dict[str, Any],
@@ -872,6 +1013,12 @@ def verify_claims_against_pdf(claims_doc: dict[str, Any], cleaned: dict[str, Any
         "supported": sum(r["outcome"] == STATUS_SUPPORTED for r in results),
         "contradicted": sum(r["outcome"] == STATUS_CONTRADICTED for r in results),
         "unverifiable": sum(r["outcome"] == STATUS_UNVERIFIABLE for r in results),
+        "contradicted_independent_pdf": sum(r["outcome"] == STATUS_CONTRADICTED
+                                            and r["independence"] == INDEPENDENT_PDF for r in results),
+        "contradicted_mixed_evidence": sum(r["outcome"] == STATUS_CONTRADICTED
+                                           and r["independence"] == MIXED for r in results),
+        "input_contradicted_unconfirmed": sum(r["outcome"] == STATUS_UNVERIFIABLE
+                                              and bool(r.get("input_contradicted")) for r in results),
         "extraction_errors_detected": sum(bool(r["extraction_error_detected"]) for r in results),
         "evidence_rejected": sum(any(i.get("rejected_evidence") for i in r["inputs"]) for r in results),
     }
@@ -885,7 +1032,10 @@ def verify_claims_against_pdf(claims_doc: dict[str, Any], cleaned: dict[str, Any
         "description": (
             "Each numeric claim is compared with the figure read from the original annual-report "
             "PDF page (pypdf text), using Stage B / curated facts only to locate the PDF, page and "
-            "line label. Ratios are recomputed from PDF-read inputs. No LLM."
+            "line label. Ratios are recomputed from PDF-read inputs. When the PDF disproves an "
+            "input but cannot supply another, the claim is re-evaluated with mixed evidence "
+            "(mixed_value, independence 'mixed_evidence'), never counted as independent PDF "
+            "evidence and never Supported. No LLM."
         ),
         "pdfs": [{"path": p, "sha256": reader.source.sha256(p)} for p in pdfs],
         "summary": summary,
@@ -898,8 +1048,11 @@ def apply_pdf_verification(document: dict[str, Any], pdf_doc: dict[str, Any]) ->
     """Merge PDF results into a reference-store verification document (in place, returned).
 
     Final status: Contradicted if either check contradicts; Supported if the PDF confirms;
-    otherwise the reference-store status. ``verification_mode`` becomes the independence class;
-    the previous reference-store mode is kept as ``reference_store_mode``.
+    Unverifiable if the PDF disproves an essential input (``input_contradicted``), so a Stage B
+    agreement can never make such a claim Supported; otherwise the reference-store status.
+    ``verification_mode`` becomes the independence class (independent_pdf, mixed_evidence,
+    limited_independence or unverifiable); the reference-store mode is kept as
+    ``reference_store_mode``.
     """
     by_claim = {r["claim_id"]: r for r in pdf_doc.get("results") or []}
     for row in document.get("results") or []:
@@ -915,9 +1068,13 @@ def apply_pdf_verification(document: dict[str, Any], pdf_doc: dict[str, Any]) ->
             row["status"] = STATUS_CONTRADICTED
         elif outcome == STATUS_SUPPORTED:
             row["status"] = STATUS_SUPPORTED
-        if outcome in {STATUS_SUPPORTED, STATUS_CONTRADICTED}:
+        elif pdf.get("input_contradicted"):
+            row["status"] = STATUS_UNVERIFIABLE
+        if pdf.get("independence") == MIXED and outcome == STATUS_CONTRADICTED:
+            independence = MIXED
+        elif outcome in {STATUS_SUPPORTED, STATUS_CONTRADICTED}:
             independence = INDEPENDENT_PDF
-        elif prior_status == STATUS_SUPPORTED:
+        elif row["status"] == STATUS_SUPPORTED:
             independence = LIMITED
         else:
             independence = UNVERIFIABLE
@@ -926,6 +1083,12 @@ def apply_pdf_verification(document: dict[str, Any], pdf_doc: dict[str, Any]) ->
         prefix = {STATUS_SUPPORTED: "Original PDF confirms the claim",
                   STATUS_CONTRADICTED: "Original PDF contradicts the claim",
                   STATUS_UNVERIFIABLE: "Original PDF check inconclusive"}[outcome]
+        if independence == MIXED:
+            prefix = ("Contradicted using mixed evidence (a PDF figure disproves a Stage B input; "
+                      "another input is not read from the PDF)")
+        elif pdf.get("input_contradicted") and row["status"] == STATUS_UNVERIFIABLE:
+            prefix = ("Not confirmed: the original PDF disproves an essential input, so the Stage B "
+                      "agreement does not count as support")
         row["reason"] = f"{prefix}: {pdf['explanation']} | Reference store: {row.get('reason') or '—'}"
     results = document.get("results") or []
     summary = dict(document.get("summary") or {})
@@ -945,13 +1108,19 @@ def apply_pdf_verification(document: dict[str, Any], pdf_doc: dict[str, Any]) ->
 
 def independence_counts(results: list[dict[str, Any]]) -> dict[str, int]:
     out = {"independent_pdf_supported": 0, "independent_pdf_contradicted": 0,
-           "limited_independence_supported": 0, "unverifiable_claims": 0}
+           "mixed_evidence_contradicted": 0, "limited_independence_supported": 0,
+           "unverifiable_claims": 0, "input_contradicted_unverifiable": 0}
     for r in results:
         ind = r.get("independence")
+        if r.get("status") == STATUS_UNVERIFIABLE and (r.get("pdf_verification") or {}).get(
+                "input_contradicted"):
+            out["input_contradicted_unverifiable"] += 1
         if ind == INDEPENDENT_PDF and r.get("status") == STATUS_SUPPORTED:
             out["independent_pdf_supported"] += 1
         elif ind == INDEPENDENT_PDF and r.get("status") == STATUS_CONTRADICTED:
             out["independent_pdf_contradicted"] += 1
+        elif ind == MIXED and r.get("status") == STATUS_CONTRADICTED:
+            out["mixed_evidence_contradicted"] += 1
         elif r.get("status") == STATUS_SUPPORTED:
             out["limited_independence_supported"] += 1
         elif r.get("status") == STATUS_UNVERIFIABLE:

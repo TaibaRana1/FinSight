@@ -5,7 +5,7 @@
   "report_type": "company_report",
   "basis": "unconsolidated",
   "tier": 3,
-  "generated_at": "2026-12-08T06:45:23.751539+00:00",
+  "generated_at": "2026-12-08T06:59:01.362773+00:00",
   "data_source": "stage_b_corrected_observations",
   "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
   "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
@@ -98,8 +98,10 @@
     "logical_issues": 0,
     "independent_pdf_supported": 12,
     "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
     "limited_independence_supported": 0,
     "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
     "extraction_errors_detected": 0
   },
   "outputs": {
@@ -121,7 +123,7 @@
     },
     "reference_path": {
       "path": "data/companies/ACPL/FY2023/ACPL_FY2023_independent_reference.json",
-      "sha256": "4ad348df0df19cb19002e03b055bf75cb3684eff9ddfce814a5b6c241b5a2096"
+      "sha256": "153d00a4c5d0a5c19fc30e96a1ad3a3cb5de8a1e31d439c75ff452a2066b7297"
     },
     "report_txt_path": {
       "path": "data/companies/ACPL/FY2023/ACPL_FY2023_report.txt",
@@ -129,11 +131,11 @@
     },
     "report_json_path": {
       "path": "data/companies/ACPL/FY2023/ACPL_FY2023_report.json",
-      "sha256": "aa781e861a4d4439abc10fc25eca89b2a228826e183b4e21a2832e150b83290e"
+      "sha256": "abc8ee9467e894f0b4b2bebc2a1f8517601c6b4b96fd2ea91e924682259e32fd"
     },
     "claims_path": {
       "path": "data/companies/ACPL/FY2023/ACPL_FY2023_claims.json",
-      "sha256": "52f6cf2504baf8cca142c7c0f4e5ad3e1e0e71c45462dcc44fac2b7f052abfb0"
+      "sha256": "6a2cdcf52941f77b0bc259588df3c76c3a1213d86757f3bcea0bbd8321a9747b"
     },
     "verification_path": {
       "path": "data/companies/ACPL/FY2023/ACPL_FY2023_verification.json",
@@ -141,19 +143,19 @@
     },
     "independent_verification_path": {
       "path": "data/companies/ACPL/FY2023/ACPL_FY2023_independent_verification.json",
-      "sha256": "7a2aa505500ee2d14a1bc2952e6a8202a98f6ab3cb3982ed0a05caf2b74ca82e"
+      "sha256": "99999a34bfdce208acc1fba9ca1a207d6eca6939a617a9fcb1ad128506a398a2"
     },
     "pdf_verification_path": {
       "path": "data/companies/ACPL/FY2023/ACPL_FY2023_pdf_verification.json",
-      "sha256": "e6a39867d399d3d395e0111577cde36bbd752534b4da5823c96965934c27bf01"
+      "sha256": "e384f3a7263d05502939ad76b6f12da75d0f957fc5c1687c382812f1b16a9462"
     },
     "refinement_path": {
       "path": "data/companies/ACPL/FY2023/ACPL_FY2023_refinement.json",
-      "sha256": "f863237c5c20880956760dcff2361e3d2eb0c2d4bd26a25766c9b0a6e8c1b598"
+      "sha256": "1e79d1b9aabe0820bd438f18ff8993e818f342c5bf03382517cd3df988aac508"
     },
     "summary_path": {
       "path": "data/companies/ACPL/FY2023/ACPL_FY2023_mid2_pipeline_summary.json",
-      "sha256": "a96dd84480f8be1796291ec60f9277cfc710e8ece424610dd9be3932ee9410c1"
+      "sha256": "625ff9cba84697c8199955f0921cd9ac18a79df982a4f609e9321730d6b46eb4"
     }
   }
 }

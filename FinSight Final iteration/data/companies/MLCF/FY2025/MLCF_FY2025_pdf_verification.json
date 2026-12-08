@@ -1,10 +1,10 @@
 {
   "entity": "MLCF",
   "period": "FY2025",
-  "method": "pdf_line_item_v1",
-  "checked_at": "2026-12-08T06:45:50.731728+00:00",
+  "method": "pdf_line_item_v2",
+  "checked_at": "2026-12-08T07:00:20.793456+00:00",
   "check_mode": "pipeline_run",
-  "description": "Each numeric claim is compared with the figure read from the original annual-report PDF page (pypdf text), using Stage B / curated facts only to locate the PDF, page and line label. Ratios are recomputed from PDF-read inputs. No LLM.",
+  "description": "Each numeric claim is compared with the figure read from the original annual-report PDF page (pypdf text), using Stage B / curated facts only to locate the PDF, page and line label. Ratios are recomputed from PDF-read inputs. When the PDF disproves an input but cannot supply another, the claim is re-evaluated with mixed evidence (mixed_value, independence 'mixed_evidence'), never counted as independent PDF evidence and never Supported. No LLM.",
   "pdfs": [
     {
       "path": "data/raw/psx/cement/MLCF/annual/FY2025.pdf",
@@ -16,6 +16,9 @@
     "supported": 15,
     "contradicted": 2,
     "unverifiable": 0,
+    "contradicted_independent_pdf": 2,
+    "contradicted_mixed_evidence": 0,
+    "input_contradicted_unconfirmed": 0,
     "extraction_errors_detected": 2,
     "evidence_rejected": 0
   },
@@ -28,6 +31,8 @@
       "claimed_value": 68.7,
       "unit": "PKR_billion",
       "pdf_value": 68.653999,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": 68653999000.0,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -42,6 +47,21 @@
       "independence": "independent_pdf",
       "explanation": "PDF p.293 line 'Revenue from contracts with customers - net 33 68,653,999 66,452,348' gives 68,653,999 (thousand) = 68.6540 PKR_billion; claim 68.7 PKR_billion; tolerance \u00b10.05",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "Revenue",
+          "period": "FY2025",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 68653999000.0,
+          "pdf_value_pkr": 68653999000.0,
+          "stage_b_value_pkr": 68653999000.0,
+          "pdf_page": 293,
+          "line": "Revenue from contracts with customers - net 33 68,653,999 66,452,348",
+          "reason": "read from column 2025 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -74,6 +94,8 @@
       "claimed_value": 3.31,
       "unit": "%",
       "pdf_value": 3.313127475947125,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": null,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -88,6 +110,33 @@
       "independence": "independent_pdf",
       "explanation": "recomputed RevenueGrowth = (FY2025 - FY2024) / |FY2024| x 100 from PDF-read inputs = 3.3131; claim 3.31 %; tolerance \u00b10.005",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "Revenue",
+          "period": "FY2025",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 68653999000.0,
+          "pdf_value_pkr": 68653999000.0,
+          "stage_b_value_pkr": 68653999000.0,
+          "pdf_page": 293,
+          "line": "Revenue from contracts with customers - net 33 68,653,999 66,452,348",
+          "reason": "read from column 2025 (page declares amounts in thousands)"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2024",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 66452348000.0,
+          "pdf_value_pkr": 66452348000.0,
+          "stage_b_value_pkr": 66452348000.0,
+          "pdf_page": 293,
+          "line": "Revenue from contracts with customers - net 33 68,653,999 66,452,348",
+          "reason": "read from column 2024 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -141,6 +190,8 @@
       "claimed_value": 16.76,
       "unit": "%",
       "pdf_value": 16.75543765484076,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": null,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -155,6 +206,33 @@
       "independence": "independent_pdf",
       "explanation": "recomputed NetProfitMargin = NetIncome / Revenue x 100 from PDF-read inputs = 16.7554; claim 16.76 %; tolerance \u00b10.005",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "NetIncome",
+          "period": "FY2025",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 11503278000.0,
+          "pdf_value_pkr": 11503278000.0,
+          "stage_b_value_pkr": 11503278000.0,
+          "pdf_page": 293,
+          "line": "Profit for the year 11,503,278 6,919,777",
+          "reason": "read from column 2025 (page declares amounts in thousands)"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2025",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 68653999000.0,
+          "pdf_value_pkr": 68653999000.0,
+          "stage_b_value_pkr": 68653999000.0,
+          "pdf_page": 293,
+          "line": "Revenue from contracts with customers - net 33 68,653,999 66,452,348",
+          "reason": "read from column 2025 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -208,6 +286,8 @@
       "claimed_value": 1.57,
       "unit": "x",
       "pdf_value": 1.5651693184816888,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": null,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -222,6 +302,33 @@
       "independence": "independent_pdf",
       "explanation": "recomputed CurrentRatio = CurrentAssets / CurrentLiabilities from PDF-read inputs = 1.5652; claim 1.57 x; tolerance \u00b10.005",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "CurrentAssets",
+          "period": "FY2025",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 36654982000.0,
+          "pdf_value_pkr": 36654982000.0,
+          "stage_b_value_pkr": 36654982000.0,
+          "pdf_page": 292,
+          "line": "36,654,982 27,374,875",
+          "reason": "read from column 2025 (page declares amounts in thousands)"
+        },
+        {
+          "metric": "CurrentLiabilities",
+          "period": "FY2025",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 23419180000.0,
+          "pdf_value_pkr": 23419180000.0,
+          "stage_b_value_pkr": 23419180000.0,
+          "pdf_page": 291,
+          "line": "23,419,180 19,028,186",
+          "reason": "read from column 2025 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -275,6 +382,8 @@
       "claimed_value": 68.7,
       "unit": "PKR_billion",
       "pdf_value": 68.653999,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": 68653999000.0,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -289,6 +398,21 @@
       "independence": "independent_pdf",
       "explanation": "PDF p.293 line 'Revenue from contracts with customers - net 33 68,653,999 66,452,348' gives 68,653,999 (thousand) = 68.6540 PKR_billion; claim 68.7 PKR_billion; tolerance \u00b10.05",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "Revenue",
+          "period": "FY2025",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 68653999000.0,
+          "pdf_value_pkr": 68653999000.0,
+          "stage_b_value_pkr": 68653999000.0,
+          "pdf_page": 293,
+          "line": "Revenue from contracts with customers - net 33 68,653,999 66,452,348",
+          "reason": "read from column 2025 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -321,6 +445,8 @@
       "claimed_value": 66.5,
       "unit": "PKR_billion",
       "pdf_value": 66.452348,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": 66452348000.0,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -335,6 +461,21 @@
       "independence": "independent_pdf",
       "explanation": "PDF p.293 line 'Revenue from contracts with customers - net 33 68,653,999 66,452,348' gives 66,452,348 (thousand) = 66.4523 PKR_billion; claim 66.5 PKR_billion; tolerance \u00b10.05",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "Revenue",
+          "period": "FY2024",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 66452348000.0,
+          "pdf_value_pkr": 66452348000.0,
+          "stage_b_value_pkr": 66452348000.0,
+          "pdf_page": 293,
+          "line": "Revenue from contracts with customers - net 33 68,653,999 66,452,348",
+          "reason": "read from column 2024 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -367,6 +508,8 @@
       "claimed_value": 11.5,
       "unit": "PKR_billion",
       "pdf_value": 11.503278,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": 11503278000.0,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -381,6 +524,21 @@
       "independence": "independent_pdf",
       "explanation": "PDF p.293 line 'Profit for the year 11,503,278 6,919,777' gives 11,503,278 (thousand) = 11.5033 PKR_billion; claim 11.5 PKR_billion; tolerance \u00b10.05",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "NetIncome",
+          "period": "FY2025",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 11503278000.0,
+          "pdf_value_pkr": 11503278000.0,
+          "stage_b_value_pkr": 11503278000.0,
+          "pdf_page": 293,
+          "line": "Profit for the year 11,503,278 6,919,777",
+          "reason": "read from column 2025 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -413,6 +571,8 @@
       "claimed_value": 6.9,
       "unit": "PKR_billion",
       "pdf_value": 6.919777,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": 6919777000.0,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -427,6 +587,21 @@
       "independence": "independent_pdf",
       "explanation": "PDF p.293 line 'Profit for the year 11,503,278 6,919,777' gives 6,919,777 (thousand) = 6.9198 PKR_billion; claim 6.9 PKR_billion; tolerance \u00b10.05",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "NetIncome",
+          "period": "FY2024",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 6919777000.0,
+          "pdf_value_pkr": 6919777000.0,
+          "stage_b_value_pkr": 6919777000.0,
+          "pdf_page": 293,
+          "line": "Profit for the year 11,503,278 6,919,777",
+          "reason": "read from column 2024 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -459,6 +634,8 @@
       "claimed_value": 37.06,
       "unit": "%",
       "pdf_value": 37.05817049346244,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": null,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -473,6 +650,33 @@
       "independence": "independent_pdf",
       "explanation": "recomputed GrossProfitMargin = GrossProfit / Revenue x 100 from PDF-read inputs = 37.0582; claim 37.06 %; tolerance \u00b10.005",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "GrossProfit",
+          "period": "FY2025",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 25441916000.0,
+          "pdf_value_pkr": 25441916000.0,
+          "stage_b_value_pkr": 25441916000.0,
+          "pdf_page": 293,
+          "line": "Gross profit 25,441,916 22,430,465",
+          "reason": "read from column 2025 (page declares amounts in thousands)"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2025",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 68653999000.0,
+          "pdf_value_pkr": 68653999000.0,
+          "stage_b_value_pkr": 68653999000.0,
+          "pdf_page": 293,
+          "line": "Revenue from contracts with customers - net 33 68,653,999 66,452,348",
+          "reason": "read from column 2025 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -525,41 +729,109 @@
       "metric": "DebtToEquity",
       "claimed_value": -239379.22,
       "unit": "x",
-      "pdf_value": 1.6732425267074982,
+      "pdf_value": 0.6732355367837269,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": null,
       "page_unit": "thousand",
       "page_scale": 1000.0,
       "pdf_path": "data/raw/psx/cement/MLCF/annual/FY2025.pdf",
       "pdf_filename": "FY2025.pdf",
-      "pdf_page": 291,
-      "statement": "FINANCIAL POSITION",
+      "pdf_page": 292,
+      "statement": "FINANCIAL POSITION (title on p.291; two-page statement)",
       "evidence_id": "MLCF-FY2025-DebtToEquity",
       "value_basis": "current",
       "outcome": "Contradicted",
-      "method": "pdf_partial_recompute",
+      "method": "pdf_ratio_recompute",
       "independence": "independent_pdf",
-      "explanation": "ratio inputs not all read from PDF: FY2025 TotalLiabilities: derived as TotalAssets - TotalEquity; input TotalAssets not read from PDF: line item 'Total assets' not found on page. A PDF-read input contradicts the Stage B figure the claim was built on (FY2025 TotalEquity: Stage B -496,000 vs PDF 70,959,286,000 PKR). Partial recompute DebtToEquity = TotalLiabilities / TotalEquity = 1.6732 (FY2025 TotalLiabilities from Stage B (not read from PDF), FY2025 TotalEquity from PDF); claim -239379.22 x; tolerance \u00b10.5",
+      "explanation": "recomputed DebtToEquity = TotalLiabilities / TotalEquity from PDF-read inputs = 0.6732; claim -239379.22 x; tolerance \u00b10.5; extraction disagreement in FY2025 TotalLiabilities (Stage B 118,732,095,000 vs PDF 47,772,313,000), FY2025 TotalEquity (Stage B -496,000 vs PDF 70,959,286,000)",
       "extraction_error_detected": true,
-      "inputs": [
+      "input_contradicted": false,
+      "input_sources": [
         {
-          "ok": false,
           "metric": "TotalLiabilities",
           "period": "FY2025",
-          "reason": "derived as TotalAssets - TotalEquity; input TotalAssets not read from PDF: line item 'Total assets' not found on page",
+          "source": "pdf",
+          "status": "pdf_contradicts_stage_b",
+          "value_used_pkr": 47772313000.0,
+          "pdf_value_pkr": 47772313000.0,
+          "stage_b_value_pkr": 118732095000.0,
+          "pdf_page": 292,
+          "line": null,
+          "reason": "derived from PDF-read inputs as TotalAssets - TotalEquity",
+          "components": [
+            {
+              "metric": "TotalAssets",
+              "period": "FY2025",
+              "source": "pdf",
+              "status": "pdf_matches_stage_b",
+              "value_used_pkr": 118731599000.0,
+              "pdf_value_pkr": 118731599000.0,
+              "stage_b_value_pkr": 118731599000.0,
+              "pdf_page": 292,
+              "line": "118,731,599 100,343,986",
+              "reason": "read from column 2025 (page declares amounts in thousands); unlabelled grand total = non-current assets subtotal 82,076,617 + current assets subtotal 36,654,982"
+            },
+            {
+              "metric": "TotalEquity",
+              "period": "FY2025",
+              "source": "pdf",
+              "status": "pdf_contradicts_stage_b",
+              "value_used_pkr": 70959286000.0,
+              "pdf_value_pkr": 70959286000.0,
+              "stage_b_value_pkr": -496000.0,
+              "pdf_page": 291,
+              "line": "Total equity 70,959,286 57,643,643",
+              "reason": "read from column 2025 (page declares amounts in thousands)"
+            }
+          ]
+        },
+        {
+          "metric": "TotalEquity",
+          "period": "FY2025",
+          "source": "pdf",
+          "status": "pdf_contradicts_stage_b",
+          "value_used_pkr": 70959286000.0,
+          "pdf_value_pkr": 70959286000.0,
+          "stage_b_value_pkr": -496000.0,
+          "pdf_page": 291,
+          "line": "Total equity 70,959,286 57,643,643",
+          "reason": "read from column 2025 (page declares amounts in thousands)"
+        }
+      ],
+      "inputs": [
+        {
+          "ok": true,
+          "metric": "TotalLiabilities",
+          "period": "FY2025",
+          "reason": "derived from PDF-read inputs as TotalAssets - TotalEquity",
+          "value_pkr": 47772313000.0,
+          "unit": "thousand",
+          "scale": 1000.0,
           "pdf_path": "data/raw/psx/cement/MLCF/annual/FY2025.pdf",
           "pdf_page": 292,
+          "statement": "FINANCIAL POSITION (title on p.291; two-page statement)",
           "value_basis": "current",
           "stage_b_value": 118732095000.0,
           "components": [
             {
-              "ok": false,
+              "ok": true,
               "metric": "TotalAssets",
               "period": "FY2025",
-              "reason": "line item 'Total assets' not found on page",
+              "reason": "read from column 2025 (page declares amounts in thousands); unlabelled grand total = non-current assets subtotal 82,076,617 + current assets subtotal 36,654,982",
+              "value_pkr": 118731599000.0,
+              "unit": "thousand",
+              "scale": 1000.0,
               "pdf_path": "data/raw/psx/cement/MLCF/annual/FY2025.pdf",
               "pdf_page": 292,
+              "statement": "FINANCIAL POSITION (title on p.291; two-page statement)",
+              "page_basis": "consolidated",
+              "line": "118,731,599 100,343,986",
+              "value_text": "118,731,599",
+              "extraction_mode": "layout",
               "value_basis": "current",
               "stage_b_value": 118731599000.0,
+              "pdf_sha256": "8c5c202db38db1268d281dc54078851ed90d7d2792ba2be0db6027ee2bdb7c1c",
               "rejected_evidence": false,
               "pdf_filename": "FY2025.pdf"
             },
@@ -585,7 +857,9 @@
               "pdf_filename": "FY2025.pdf"
             }
           ],
+          "pdf_sha256": "8c5c202db38db1268d281dc54078851ed90d7d2792ba2be0db6027ee2bdb7c1c",
           "rejected_evidence": false,
+          "derived_op": "subtract",
           "pdf_filename": "FY2025.pdf"
         },
         {
@@ -618,41 +892,109 @@
       "metric": "DebtToEquity",
       "claimed_value": 3493.72,
       "unit": "x",
-      "pdf_value": 1.7402660168442166,
+      "pdf_value": 0.7407641290124568,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": null,
       "page_unit": "thousand",
       "page_scale": 1000.0,
       "pdf_path": "data/raw/psx/cement/MLCF/annual/FY2025.pdf",
       "pdf_filename": "FY2025.pdf",
-      "pdf_page": 291,
-      "statement": "FINANCIAL POSITION",
+      "pdf_page": 292,
+      "statement": "FINANCIAL POSITION (title on p.291; two-page statement)",
       "evidence_id": "MLCF-FY2024-DebtToEquity",
       "value_basis": "restated",
       "outcome": "Contradicted",
-      "method": "pdf_partial_recompute",
+      "method": "pdf_ratio_recompute",
       "independence": "independent_pdf",
-      "explanation": "ratio inputs not all read from PDF: FY2024 TotalLiabilities: derived as TotalAssets - TotalEquity; input TotalAssets not read from PDF: line item 'Total assets' not found on page. A PDF-read input contradicts the Stage B figure the claim was built on (FY2024 TotalEquity: Stage B 28,713,000 vs PDF 57,643,643,000 PKR). Partial recompute DebtToEquity = TotalLiabilities / TotalEquity = 1.7403 (FY2024 TotalLiabilities from Stage B (not read from PDF), FY2024 TotalEquity from PDF); claim 3493.72 x; tolerance \u00b10.5",
+      "explanation": "recomputed DebtToEquity = TotalLiabilities / TotalEquity from PDF-read inputs = 0.7408; claim 3493.72 x; tolerance \u00b10.5; extraction disagreement in FY2024 TotalLiabilities (Stage B 100,315,273,000 vs PDF 42,700,343,000), FY2024 TotalEquity (Stage B 28,713,000 vs PDF 57,643,643,000)",
       "extraction_error_detected": true,
-      "inputs": [
+      "input_contradicted": false,
+      "input_sources": [
         {
-          "ok": false,
           "metric": "TotalLiabilities",
           "period": "FY2024",
-          "reason": "derived as TotalAssets - TotalEquity; input TotalAssets not read from PDF: line item 'Total assets' not found on page",
+          "source": "pdf",
+          "status": "pdf_contradicts_stage_b",
+          "value_used_pkr": 42700343000.0,
+          "pdf_value_pkr": 42700343000.0,
+          "stage_b_value_pkr": 100315273000.0,
+          "pdf_page": 292,
+          "line": null,
+          "reason": "derived from PDF-read inputs as TotalAssets - TotalEquity",
+          "components": [
+            {
+              "metric": "TotalAssets",
+              "period": "FY2024",
+              "source": "pdf",
+              "status": "pdf_matches_stage_b",
+              "value_used_pkr": 100343986000.0,
+              "pdf_value_pkr": 100343986000.0,
+              "stage_b_value_pkr": 100343986000.0,
+              "pdf_page": 292,
+              "line": "118,731,599 100,343,986",
+              "reason": "read from column 2024 (page declares amounts in thousands); unlabelled grand total = non-current assets subtotal 72,969,111 + current assets subtotal 27,374,875"
+            },
+            {
+              "metric": "TotalEquity",
+              "period": "FY2024",
+              "source": "pdf",
+              "status": "pdf_contradicts_stage_b",
+              "value_used_pkr": 57643643000.0,
+              "pdf_value_pkr": 57643643000.0,
+              "stage_b_value_pkr": 28713000.0,
+              "pdf_page": 291,
+              "line": "Total equity 70,959,286 57,643,643",
+              "reason": "read from column 2024 (page declares amounts in thousands)"
+            }
+          ]
+        },
+        {
+          "metric": "TotalEquity",
+          "period": "FY2024",
+          "source": "pdf",
+          "status": "pdf_contradicts_stage_b",
+          "value_used_pkr": 57643643000.0,
+          "pdf_value_pkr": 57643643000.0,
+          "stage_b_value_pkr": 28713000.0,
+          "pdf_page": 291,
+          "line": "Total equity 70,959,286 57,643,643",
+          "reason": "read from column 2024 (page declares amounts in thousands)"
+        }
+      ],
+      "inputs": [
+        {
+          "ok": true,
+          "metric": "TotalLiabilities",
+          "period": "FY2024",
+          "reason": "derived from PDF-read inputs as TotalAssets - TotalEquity",
+          "value_pkr": 42700343000.0,
+          "unit": "thousand",
+          "scale": 1000.0,
           "pdf_path": "data/raw/psx/cement/MLCF/annual/FY2025.pdf",
           "pdf_page": 292,
+          "statement": "FINANCIAL POSITION (title on p.291; two-page statement)",
           "value_basis": "restated",
           "stage_b_value": 100315273000.0,
           "components": [
             {
-              "ok": false,
+              "ok": true,
               "metric": "TotalAssets",
               "period": "FY2024",
-              "reason": "line item 'Total assets' not found on page",
+              "reason": "read from column 2024 (page declares amounts in thousands); unlabelled grand total = non-current assets subtotal 72,969,111 + current assets subtotal 27,374,875",
+              "value_pkr": 100343986000.0,
+              "unit": "thousand",
+              "scale": 1000.0,
               "pdf_path": "data/raw/psx/cement/MLCF/annual/FY2025.pdf",
               "pdf_page": 292,
+              "statement": "FINANCIAL POSITION (title on p.291; two-page statement)",
+              "page_basis": "consolidated",
+              "line": "118,731,599 100,343,986",
+              "value_text": "100,343,986",
+              "extraction_mode": "layout",
               "value_basis": "restated",
               "stage_b_value": 100343986000.0,
+              "pdf_sha256": "8c5c202db38db1268d281dc54078851ed90d7d2792ba2be0db6027ee2bdb7c1c",
               "rejected_evidence": false,
               "pdf_filename": "FY2025.pdf"
             },
@@ -678,7 +1020,9 @@
               "pdf_filename": "FY2025.pdf"
             }
           ],
+          "pdf_sha256": "8c5c202db38db1268d281dc54078851ed90d7d2792ba2be0db6027ee2bdb7c1c",
           "rejected_evidence": false,
+          "derived_op": "subtract",
           "pdf_filename": "FY2025.pdf"
         },
         {
@@ -712,6 +1056,8 @@
       "claimed_value": 1.57,
       "unit": "x",
       "pdf_value": 1.5651693184816888,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": null,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -726,6 +1072,33 @@
       "independence": "independent_pdf",
       "explanation": "recomputed CurrentRatio = CurrentAssets / CurrentLiabilities from PDF-read inputs = 1.5652; claim 1.57 x; tolerance \u00b10.005",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "CurrentAssets",
+          "period": "FY2025",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 36654982000.0,
+          "pdf_value_pkr": 36654982000.0,
+          "stage_b_value_pkr": 36654982000.0,
+          "pdf_page": 292,
+          "line": "36,654,982 27,374,875",
+          "reason": "read from column 2025 (page declares amounts in thousands)"
+        },
+        {
+          "metric": "CurrentLiabilities",
+          "period": "FY2025",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 23419180000.0,
+          "pdf_value_pkr": 23419180000.0,
+          "stage_b_value_pkr": 23419180000.0,
+          "pdf_page": 291,
+          "line": "23,419,180 19,028,186",
+          "reason": "read from column 2025 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -779,6 +1152,8 @@
       "claimed_value": 1.44,
       "unit": "x",
       "pdf_value": 1.4386486972536425,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": null,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -793,6 +1168,33 @@
       "independence": "independent_pdf",
       "explanation": "recomputed CurrentRatio = CurrentAssets / CurrentLiabilities from PDF-read inputs = 1.4386; claim 1.44 x; tolerance \u00b10.005",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "CurrentAssets",
+          "period": "FY2024",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 27374875000.0,
+          "pdf_value_pkr": 27374875000.0,
+          "stage_b_value_pkr": 27374875000.0,
+          "pdf_page": 292,
+          "line": "36,654,982 27,374,875",
+          "reason": "read from column 2024 (page declares amounts in thousands)"
+        },
+        {
+          "metric": "CurrentLiabilities",
+          "period": "FY2024",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 19028186000.0,
+          "pdf_value_pkr": 19028186000.0,
+          "stage_b_value_pkr": 19028186000.0,
+          "pdf_page": 291,
+          "line": "23,419,180 19,028,186",
+          "reason": "read from column 2024 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -846,6 +1248,8 @@
       "claimed_value": 37.06,
       "unit": "%",
       "pdf_value": 37.05817049346244,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": null,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -860,6 +1264,33 @@
       "independence": "independent_pdf",
       "explanation": "recomputed GrossProfitMargin = GrossProfit / Revenue x 100 from PDF-read inputs = 37.0582; claim 37.06 %; tolerance \u00b10.005",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "GrossProfit",
+          "period": "FY2025",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 25441916000.0,
+          "pdf_value_pkr": 25441916000.0,
+          "stage_b_value_pkr": 25441916000.0,
+          "pdf_page": 293,
+          "line": "Gross profit 25,441,916 22,430,465",
+          "reason": "read from column 2025 (page declares amounts in thousands)"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2025",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 68653999000.0,
+          "pdf_value_pkr": 68653999000.0,
+          "stage_b_value_pkr": 68653999000.0,
+          "pdf_page": 293,
+          "line": "Revenue from contracts with customers - net 33 68,653,999 66,452,348",
+          "reason": "read from column 2025 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -913,6 +1344,8 @@
       "claimed_value": 33.75,
       "unit": "%",
       "pdf_value": 33.75420985876978,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": null,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -927,6 +1360,33 @@
       "independence": "independent_pdf",
       "explanation": "recomputed GrossProfitMargin = GrossProfit / Revenue x 100 from PDF-read inputs = 33.7542; claim 33.75 %; tolerance \u00b10.005",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "GrossProfit",
+          "period": "FY2024",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 22430465000.0,
+          "pdf_value_pkr": 22430465000.0,
+          "stage_b_value_pkr": 22430465000.0,
+          "pdf_page": 293,
+          "line": "Gross profit 25,441,916 22,430,465",
+          "reason": "read from column 2024 (page declares amounts in thousands)"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2024",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 66452348000.0,
+          "pdf_value_pkr": 66452348000.0,
+          "stage_b_value_pkr": 66452348000.0,
+          "pdf_page": 293,
+          "line": "Revenue from contracts with customers - net 33 68,653,999 66,452,348",
+          "reason": "read from column 2024 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -980,6 +1440,8 @@
       "claimed_value": 16.76,
       "unit": "%",
       "pdf_value": 16.75543765484076,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": null,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -994,6 +1456,33 @@
       "independence": "independent_pdf",
       "explanation": "recomputed NetProfitMargin = NetIncome / Revenue x 100 from PDF-read inputs = 16.7554; claim 16.76 %; tolerance \u00b10.005",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "NetIncome",
+          "period": "FY2025",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 11503278000.0,
+          "pdf_value_pkr": 11503278000.0,
+          "stage_b_value_pkr": 11503278000.0,
+          "pdf_page": 293,
+          "line": "Profit for the year 11,503,278 6,919,777",
+          "reason": "read from column 2025 (page declares amounts in thousands)"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2025",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 68653999000.0,
+          "pdf_value_pkr": 68653999000.0,
+          "stage_b_value_pkr": 68653999000.0,
+          "pdf_page": 293,
+          "line": "Revenue from contracts with customers - net 33 68,653,999 66,452,348",
+          "reason": "read from column 2025 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -1047,6 +1536,8 @@
       "claimed_value": 10.41,
       "unit": "%",
       "pdf_value": 10.41314145889924,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": null,
       "page_unit": "thousand",
       "page_scale": 1000.0,
@@ -1061,6 +1552,33 @@
       "independence": "independent_pdf",
       "explanation": "recomputed NetProfitMargin = NetIncome / Revenue x 100 from PDF-read inputs = 10.4131; claim 10.41 %; tolerance \u00b10.005",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "NetIncome",
+          "period": "FY2024",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 6919777000.0,
+          "pdf_value_pkr": 6919777000.0,
+          "stage_b_value_pkr": 6919777000.0,
+          "pdf_page": 293,
+          "line": "Profit for the year 11,503,278 6,919,777",
+          "reason": "read from column 2024 (page declares amounts in thousands)"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2024",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 66452348000.0,
+          "pdf_value_pkr": 66452348000.0,
+          "stage_b_value_pkr": 66452348000.0,
+          "pdf_page": 293,
+          "line": "Revenue from contracts with customers - net 33 68,653,999 66,452,348",
+          "reason": "read from column 2024 (page declares amounts in thousands)"
+        }
+      ],
       "inputs": [
         {
           "ok": true,

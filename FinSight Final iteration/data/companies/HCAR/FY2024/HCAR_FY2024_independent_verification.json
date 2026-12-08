@@ -48,6 +48,8 @@
         "claimed_value": 55.1,
         "unit": "PKR_billion",
         "pdf_value": 55.071323,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": 55071323000.0,
         "page_unit": "thousand",
         "page_scale": 1000.0,
@@ -62,6 +64,21 @@
         "independence": "independent_pdf",
         "explanation": "PDF p.40 line 'Sales 28 55,071,323 95,087,251' gives 55,071,323 (thousand) = 55.0713 PKR_billion; claim 55.1 PKR_billion; tolerance \u00b10.05",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "Revenue",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 55071323000.0,
+            "pdf_value_pkr": 55071323000.0,
+            "stage_b_value_pkr": 55071323000.0,
+            "pdf_page": 40,
+            "line": "Sales 28 55,071,323 95,087,251",
+            "reason": "read from column 2024 (page declares amounts in thousands)"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -131,6 +148,8 @@
         "claimed_value": -42.08,
         "unit": "%",
         "pdf_value": -42.08337876967334,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": null,
         "page_unit": "thousand",
         "page_scale": 1000.0,
@@ -145,6 +164,33 @@
         "independence": "independent_pdf",
         "explanation": "recomputed RevenueGrowth = (FY2024 - FY2023) / |FY2023| x 100 from PDF-read inputs = -42.0834; claim -42.08 %; tolerance \u00b10.005",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "Revenue",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 55071323000.0,
+            "pdf_value_pkr": 55071323000.0,
+            "stage_b_value_pkr": 55071323000.0,
+            "pdf_page": 40,
+            "line": "Sales 28 55,071,323 95,087,251",
+            "reason": "read from column 2024 (page declares amounts in thousands)"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2023",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 95087251000.0,
+            "pdf_value_pkr": 95087251000.0,
+            "stage_b_value_pkr": 95087251000.0,
+            "pdf_page": 40,
+            "line": "Sales 28 55,071,323 95,087,251",
+            "reason": "read from column 2023 (page declares amounts in thousands)"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -234,6 +280,8 @@
         "claimed_value": 4.24,
         "unit": "%",
         "pdf_value": 4.237949758352455,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": null,
         "page_unit": "thousand",
         "page_scale": 1000.0,
@@ -248,6 +296,33 @@
         "independence": "independent_pdf",
         "explanation": "recomputed NetProfitMargin = NetIncome / Revenue x 100 from PDF-read inputs = 4.2379; claim 4.24 %; tolerance \u00b10.005",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "NetIncome",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 2333895000.0,
+            "pdf_value_pkr": 2333895000.0,
+            "stage_b_value_pkr": 2333895000.0,
+            "pdf_page": 40,
+            "line": "Profit for the year 2,333,895 260,141",
+            "reason": "read from column 2024 (page declares amounts in thousands)"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 55071323000.0,
+            "pdf_value_pkr": 55071323000.0,
+            "stage_b_value_pkr": 55071323000.0,
+            "pdf_page": 40,
+            "line": "Sales 28 55,071,323 95,087,251",
+            "reason": "read from column 2024 (page declares amounts in thousands)"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -337,6 +412,8 @@
         "claimed_value": 1.67,
         "unit": "x",
         "pdf_value": null,
+        "mixed_value": null,
+        "evidence_basis": "none",
         "pdf_value_pkr": null,
         "page_unit": "thousand",
         "page_scale": 1000.0,
@@ -351,6 +428,33 @@
         "independence": "unverifiable",
         "explanation": "ratio inputs not all read from PDF: FY2024 CurrentAssets: column years not identified on page",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "CurrentAssets",
+            "period": "FY2024",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 40298500000.0,
+            "pdf_page": 39,
+            "line": null,
+            "reason": "column years not identified on page"
+          },
+          {
+            "metric": "CurrentLiabilities",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 24196255000.0,
+            "pdf_value_pkr": 24196255000.0,
+            "stage_b_value_pkr": 24196255000.0,
+            "pdf_page": 39,
+            "line": "24,196,255 38,820,433",
+            "reason": "read from column 2024 (page declares amounts in thousands)"
+          }
+        ],
         "inputs": [
           {
             "ok": false,
@@ -431,6 +535,8 @@
         "claimed_value": 55.1,
         "unit": "PKR_billion",
         "pdf_value": 55.071323,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": 55071323000.0,
         "page_unit": "thousand",
         "page_scale": 1000.0,
@@ -445,6 +551,21 @@
         "independence": "independent_pdf",
         "explanation": "PDF p.40 line 'Sales 28 55,071,323 95,087,251' gives 55,071,323 (thousand) = 55.0713 PKR_billion; claim 55.1 PKR_billion; tolerance \u00b10.05",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "Revenue",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 55071323000.0,
+            "pdf_value_pkr": 55071323000.0,
+            "stage_b_value_pkr": 55071323000.0,
+            "pdf_page": 40,
+            "line": "Sales 28 55,071,323 95,087,251",
+            "reason": "read from column 2024 (page declares amounts in thousands)"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -513,6 +634,8 @@
         "claimed_value": 95.1,
         "unit": "PKR_billion",
         "pdf_value": 95.087251,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": 95087251000.0,
         "page_unit": "thousand",
         "page_scale": 1000.0,
@@ -527,6 +650,21 @@
         "independence": "independent_pdf",
         "explanation": "PDF p.40 line 'Sales 28 55,071,323 95,087,251' gives 95,087,251 (thousand) = 95.0873 PKR_billion; claim 95.1 PKR_billion; tolerance \u00b10.05",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "Revenue",
+            "period": "FY2023",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 95087251000.0,
+            "pdf_value_pkr": 95087251000.0,
+            "stage_b_value_pkr": 95087251000.0,
+            "pdf_page": 40,
+            "line": "Sales 28 55,071,323 95,087,251",
+            "reason": "read from column 2023 (page declares amounts in thousands)"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -595,6 +733,8 @@
         "claimed_value": 2.3,
         "unit": "PKR_billion",
         "pdf_value": 2.333895,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": 2333895000.0,
         "page_unit": "thousand",
         "page_scale": 1000.0,
@@ -609,6 +749,21 @@
         "independence": "independent_pdf",
         "explanation": "PDF p.40 line 'Profit for the year 2,333,895 260,141' gives 2,333,895 (thousand) = 2.3339 PKR_billion; claim 2.3 PKR_billion; tolerance \u00b10.05",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "NetIncome",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 2333895000.0,
+            "pdf_value_pkr": 2333895000.0,
+            "stage_b_value_pkr": 2333895000.0,
+            "pdf_page": 40,
+            "line": "Profit for the year 2,333,895 260,141",
+            "reason": "read from column 2024 (page declares amounts in thousands)"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -677,6 +832,8 @@
         "claimed_value": 0.3,
         "unit": "PKR_billion",
         "pdf_value": 0.260141,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": 260141000.0,
         "page_unit": "thousand",
         "page_scale": 1000.0,
@@ -691,6 +848,21 @@
         "independence": "independent_pdf",
         "explanation": "PDF p.40 line 'Profit for the year 2,333,895 260,141' gives 260,141 (thousand) = 0.2601 PKR_billion; claim 0.3 PKR_billion; tolerance \u00b10.05",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "NetIncome",
+            "period": "FY2023",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 260141000.0,
+            "pdf_value_pkr": 260141000.0,
+            "stage_b_value_pkr": 260141000.0,
+            "pdf_page": 40,
+            "line": "Profit for the year 2,333,895 260,141",
+            "reason": "read from column 2023 (page declares amounts in thousands)"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -760,6 +932,8 @@
         "claimed_value": 8.19,
         "unit": "%",
         "pdf_value": 8.1859191942783,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": null,
         "page_unit": "thousand",
         "page_scale": 1000.0,
@@ -774,6 +948,33 @@
         "independence": "independent_pdf",
         "explanation": "recomputed GrossProfitMargin = GrossProfit / Revenue x 100 from PDF-read inputs = 8.1859; claim 8.19 %; tolerance \u00b10.005",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "GrossProfit",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 4508094000.0,
+            "pdf_value_pkr": 4508094000.0,
+            "stage_b_value_pkr": 4508094000.0,
+            "pdf_page": 40,
+            "line": "Gross profit 4,508,094 7,161,036",
+            "reason": "read from column 2024 (page declares amounts in thousands)"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 55071323000.0,
+            "pdf_value_pkr": 55071323000.0,
+            "stage_b_value_pkr": 55071323000.0,
+            "pdf_page": 40,
+            "line": "Sales 28 55,071,323 95,087,251",
+            "reason": "read from column 2024 (page declares amounts in thousands)"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -863,6 +1064,8 @@
         "claimed_value": 1.3,
         "unit": "x",
         "pdf_value": null,
+        "mixed_value": null,
+        "evidence_basis": "none",
         "pdf_value_pkr": null,
         "page_unit": null,
         "page_scale": null,
@@ -877,6 +1080,59 @@
         "independence": "unverifiable",
         "explanation": "ratio inputs not all read from PDF: FY2024 TotalLiabilities: derived as TotalAssets - TotalEquity; input TotalAssets not read from PDF: column years not identified on page",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "TotalLiabilities",
+            "period": "FY2024",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 28175247000.0,
+            "pdf_page": 39,
+            "line": null,
+            "reason": "derived as TotalAssets - TotalEquity; input TotalAssets not read from PDF: column years not identified on page",
+            "components": [
+              {
+                "metric": "TotalAssets",
+                "period": "FY2024",
+                "source": "not_read",
+                "status": "not_read_from_pdf",
+                "value_used_pkr": null,
+                "pdf_value_pkr": null,
+                "stage_b_value_pkr": 49830265000.0,
+                "pdf_page": 39,
+                "line": null,
+                "reason": "column years not identified on page"
+              },
+              {
+                "metric": "TotalEquity",
+                "period": "FY2024",
+                "source": "not_read",
+                "status": "not_read_from_pdf",
+                "value_used_pkr": null,
+                "pdf_value_pkr": null,
+                "stage_b_value_pkr": 21655018000.0,
+                "pdf_page": 39,
+                "line": null,
+                "reason": "column years not identified on page"
+              }
+            ]
+          },
+          {
+            "metric": "TotalEquity",
+            "period": "FY2024",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 21655018000.0,
+            "pdf_page": 39,
+            "line": null,
+            "reason": "column years not identified on page"
+          }
+        ],
         "inputs": [
           {
             "ok": false,
@@ -914,6 +1170,7 @@
               }
             ],
             "rejected_evidence": false,
+            "derived_op": "subtract",
             "pdf_filename": "FY2024.pdf"
           },
           {
@@ -976,6 +1233,8 @@
         "claimed_value": 2.25,
         "unit": "x",
         "pdf_value": null,
+        "mixed_value": null,
+        "evidence_basis": "none",
         "pdf_value_pkr": null,
         "page_unit": null,
         "page_scale": null,
@@ -990,6 +1249,59 @@
         "independence": "unverifiable",
         "explanation": "ratio inputs not all read from PDF: FY2023 TotalLiabilities: derived as TotalAssets - TotalEquity; input TotalAssets not read from PDF: column years not identified on page",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "TotalLiabilities",
+            "period": "FY2023",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 43423759000.0,
+            "pdf_page": 39,
+            "line": null,
+            "reason": "derived as TotalAssets - TotalEquity; input TotalAssets not read from PDF: column years not identified on page",
+            "components": [
+              {
+                "metric": "TotalAssets",
+                "period": "FY2023",
+                "source": "not_read",
+                "status": "not_read_from_pdf",
+                "value_used_pkr": null,
+                "pdf_value_pkr": null,
+                "stage_b_value_pkr": 62688084000.0,
+                "pdf_page": 39,
+                "line": null,
+                "reason": "column years not identified on page"
+              },
+              {
+                "metric": "TotalEquity",
+                "period": "FY2023",
+                "source": "not_read",
+                "status": "not_read_from_pdf",
+                "value_used_pkr": null,
+                "pdf_value_pkr": null,
+                "stage_b_value_pkr": 19264325000.0,
+                "pdf_page": 39,
+                "line": null,
+                "reason": "column years not identified on page"
+              }
+            ]
+          },
+          {
+            "metric": "TotalEquity",
+            "period": "FY2023",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 19264325000.0,
+            "pdf_page": 39,
+            "line": null,
+            "reason": "column years not identified on page"
+          }
+        ],
         "inputs": [
           {
             "ok": false,
@@ -1027,6 +1339,7 @@
               }
             ],
             "rejected_evidence": false,
+            "derived_op": "subtract",
             "pdf_filename": "FY2024.pdf"
           },
           {
@@ -1089,6 +1402,8 @@
         "claimed_value": 1.67,
         "unit": "x",
         "pdf_value": null,
+        "mixed_value": null,
+        "evidence_basis": "none",
         "pdf_value_pkr": null,
         "page_unit": "thousand",
         "page_scale": 1000.0,
@@ -1103,6 +1418,33 @@
         "independence": "unverifiable",
         "explanation": "ratio inputs not all read from PDF: FY2024 CurrentAssets: column years not identified on page",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "CurrentAssets",
+            "period": "FY2024",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 40298500000.0,
+            "pdf_page": 39,
+            "line": null,
+            "reason": "column years not identified on page"
+          },
+          {
+            "metric": "CurrentLiabilities",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 24196255000.0,
+            "pdf_value_pkr": 24196255000.0,
+            "stage_b_value_pkr": 24196255000.0,
+            "pdf_page": 39,
+            "line": "24,196,255 38,820,433",
+            "reason": "read from column 2024 (page declares amounts in thousands)"
+          }
+        ],
         "inputs": [
           {
             "ok": false,
@@ -1184,6 +1526,8 @@
         "claimed_value": 1.32,
         "unit": "x",
         "pdf_value": null,
+        "mixed_value": null,
+        "evidence_basis": "none",
         "pdf_value_pkr": null,
         "page_unit": "thousand",
         "page_scale": 1000.0,
@@ -1198,6 +1542,33 @@
         "independence": "unverifiable",
         "explanation": "ratio inputs not all read from PDF: FY2023 CurrentAssets: column years not identified on page",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "CurrentAssets",
+            "period": "FY2023",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 51398063000.0,
+            "pdf_page": 39,
+            "line": null,
+            "reason": "column years not identified on page"
+          },
+          {
+            "metric": "CurrentLiabilities",
+            "period": "FY2023",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 38820433000.0,
+            "pdf_value_pkr": 38820433000.0,
+            "stage_b_value_pkr": 38820433000.0,
+            "pdf_page": 39,
+            "line": "24,196,255 38,820,433",
+            "reason": "read from column 2023 (page declares amounts in thousands)"
+          }
+        ],
         "inputs": [
           {
             "ok": false,
@@ -1279,6 +1650,8 @@
         "claimed_value": 8.19,
         "unit": "%",
         "pdf_value": 8.1859191942783,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": null,
         "page_unit": "thousand",
         "page_scale": 1000.0,
@@ -1293,6 +1666,33 @@
         "independence": "independent_pdf",
         "explanation": "recomputed GrossProfitMargin = GrossProfit / Revenue x 100 from PDF-read inputs = 8.1859; claim 8.19 %; tolerance \u00b10.005",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "GrossProfit",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 4508094000.0,
+            "pdf_value_pkr": 4508094000.0,
+            "stage_b_value_pkr": 4508094000.0,
+            "pdf_page": 40,
+            "line": "Gross profit 4,508,094 7,161,036",
+            "reason": "read from column 2024 (page declares amounts in thousands)"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 55071323000.0,
+            "pdf_value_pkr": 55071323000.0,
+            "stage_b_value_pkr": 55071323000.0,
+            "pdf_page": 40,
+            "line": "Sales 28 55,071,323 95,087,251",
+            "reason": "read from column 2024 (page declares amounts in thousands)"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -1382,6 +1782,8 @@
         "claimed_value": 7.53,
         "unit": "%",
         "pdf_value": 7.5310159087468,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": null,
         "page_unit": "thousand",
         "page_scale": 1000.0,
@@ -1396,6 +1798,33 @@
         "independence": "independent_pdf",
         "explanation": "recomputed GrossProfitMargin = GrossProfit / Revenue x 100 from PDF-read inputs = 7.5310; claim 7.53 %; tolerance \u00b10.005",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "GrossProfit",
+            "period": "FY2023",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 7161036000.0,
+            "pdf_value_pkr": 7161036000.0,
+            "stage_b_value_pkr": 7161036000.0,
+            "pdf_page": 40,
+            "line": "Gross profit 4,508,094 7,161,036",
+            "reason": "read from column 2023 (page declares amounts in thousands)"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2023",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 95087251000.0,
+            "pdf_value_pkr": 95087251000.0,
+            "stage_b_value_pkr": 95087251000.0,
+            "pdf_page": 40,
+            "line": "Sales 28 55,071,323 95,087,251",
+            "reason": "read from column 2023 (page declares amounts in thousands)"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -1485,6 +1914,8 @@
         "claimed_value": 4.24,
         "unit": "%",
         "pdf_value": 4.237949758352455,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": null,
         "page_unit": "thousand",
         "page_scale": 1000.0,
@@ -1499,6 +1930,33 @@
         "independence": "independent_pdf",
         "explanation": "recomputed NetProfitMargin = NetIncome / Revenue x 100 from PDF-read inputs = 4.2379; claim 4.24 %; tolerance \u00b10.005",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "NetIncome",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 2333895000.0,
+            "pdf_value_pkr": 2333895000.0,
+            "stage_b_value_pkr": 2333895000.0,
+            "pdf_page": 40,
+            "line": "Profit for the year 2,333,895 260,141",
+            "reason": "read from column 2024 (page declares amounts in thousands)"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 55071323000.0,
+            "pdf_value_pkr": 55071323000.0,
+            "stage_b_value_pkr": 55071323000.0,
+            "pdf_page": 40,
+            "line": "Sales 28 55,071,323 95,087,251",
+            "reason": "read from column 2024 (page declares amounts in thousands)"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -1588,6 +2046,8 @@
         "claimed_value": 0.27,
         "unit": "%",
         "pdf_value": 0.273581365813173,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": null,
         "page_unit": "thousand",
         "page_scale": 1000.0,
@@ -1602,6 +2062,33 @@
         "independence": "independent_pdf",
         "explanation": "recomputed NetProfitMargin = NetIncome / Revenue x 100 from PDF-read inputs = 0.2736; claim 0.27 %; tolerance \u00b10.005",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "NetIncome",
+            "period": "FY2023",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 260141000.0,
+            "pdf_value_pkr": 260141000.0,
+            "stage_b_value_pkr": 260141000.0,
+            "pdf_page": 40,
+            "line": "Profit for the year 2,333,895 260,141",
+            "reason": "read from column 2023 (page declares amounts in thousands)"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2023",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 95087251000.0,
+            "pdf_value_pkr": 95087251000.0,
+            "stage_b_value_pkr": 95087251000.0,
+            "pdf_page": 40,
+            "line": "Sales 28 55,071,323 95,087,251",
+            "reason": "read from column 2023 (page declares amounts in thousands)"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -1657,8 +2144,10 @@
     "logical_issues": 0,
     "independent_pdf_supported": 12,
     "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
     "limited_independence_supported": 5,
     "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
     "extraction_errors_detected": 0
   },
   "note": "Verification used the independent/reference evidence store. Claims marked limited_independence are not fully dual-sourced.",
@@ -1688,10 +2177,10 @@
     "passed": true
   },
   "pdf_verification": {
-    "method": "pdf_line_item_v1",
-    "checked_at": "2026-12-08T06:45:34.664067+00:00",
+    "method": "pdf_line_item_v2",
+    "checked_at": "2026-12-08T06:59:32.531212+00:00",
     "check_mode": "pipeline_run",
-    "description": "Each numeric claim is compared with the figure read from the original annual-report PDF page (pypdf text), using Stage B / curated facts only to locate the PDF, page and line label. Ratios are recomputed from PDF-read inputs. No LLM.",
+    "description": "Each numeric claim is compared with the figure read from the original annual-report PDF page (pypdf text), using Stage B / curated facts only to locate the PDF, page and line label. Ratios are recomputed from PDF-read inputs. When the PDF disproves an input but cannot supply another, the claim is re-evaluated with mixed evidence (mixed_value, independence 'mixed_evidence'), never counted as independent PDF evidence and never Supported. No LLM.",
     "pdfs": [
       {
         "path": "data/raw/company_expansion/automobile/HCAR/annual/FY2024.pdf",
@@ -1703,6 +2192,9 @@
       "supported": 12,
       "contradicted": 0,
       "unverifiable": 5,
+      "contradicted_independent_pdf": 0,
+      "contradicted_mixed_evidence": 0,
+      "input_contradicted_unconfirmed": 0,
       "extraction_errors_detected": 0,
       "evidence_rejected": 0
     }

@@ -5,7 +5,7 @@
   "report_type": "company_report",
   "basis": "consolidated",
   "tier": 2,
-  "generated_at": "2026-12-08T06:45:50.898886+00:00",
+  "generated_at": "2026-12-08T07:00:21.316408+00:00",
   "data_source": "stage_b_corrected_observations",
   "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
   "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
@@ -110,8 +110,10 @@
     "logical_issues": 0,
     "independent_pdf_supported": 15,
     "independent_pdf_contradicted": 2,
+    "mixed_evidence_contradicted": 0,
     "limited_independence_supported": 0,
     "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
     "extraction_errors_detected": 2
   },
   "outputs": {
@@ -133,7 +135,7 @@
     },
     "reference_path": {
       "path": "data/companies/MLCF/FY2025/MLCF_FY2025_independent_reference.json",
-      "sha256": "cded6792a3878e8e7bf5e7cf993a0c136623b07164ea32b7a7be2dba37d3ab73"
+      "sha256": "a372b557389fdb259aaa484d5969b4c5d2c6f653807fbc5db5cb9a3a9602de80"
     },
     "report_txt_path": {
       "path": "data/companies/MLCF/FY2025/MLCF_FY2025_report.txt",
@@ -141,11 +143,11 @@
     },
     "report_json_path": {
       "path": "data/companies/MLCF/FY2025/MLCF_FY2025_report.json",
-      "sha256": "706ff04762658310bc7f1ccf6b2ebcf29ccaa2e4ea6aa26c35416caea87f2724"
+      "sha256": "6cf8d52019af4ac4007d58070c86dacc14d6fa1e0bb64e3b7906466eefc03eb7"
     },
     "claims_path": {
       "path": "data/companies/MLCF/FY2025/MLCF_FY2025_claims.json",
-      "sha256": "fecef35447f1beeb28297b5407a1f6b0d71451d962392091c829a2b411589e80"
+      "sha256": "e2d2e9b3dbc51da744da3324b58d14b21b0d6c69e5617136d1f1b86517ef4f89"
     },
     "verification_path": {
       "path": "data/companies/MLCF/FY2025/MLCF_FY2025_verification.json",
@@ -153,19 +155,19 @@
     },
     "independent_verification_path": {
       "path": "data/companies/MLCF/FY2025/MLCF_FY2025_independent_verification.json",
-      "sha256": "2ab96c56331f262b1ed62eb410e8733a9efc1d1b40be1413f039620a689dc37c"
+      "sha256": "91c3ab7b8a182a3836b55f88fcb6adc820c5a3028935968dffb6ec6e78db2537"
     },
     "pdf_verification_path": {
       "path": "data/companies/MLCF/FY2025/MLCF_FY2025_pdf_verification.json",
-      "sha256": "8d7655900f9cca7ac85408c1afeca8a0c87bef14996fe777027463d2beedb02e"
+      "sha256": "c7385ea567051a832669c8b593b3bbf37e1f080a72b4617475a0293c0a10ce81"
     },
     "refinement_path": {
       "path": "data/companies/MLCF/FY2025/MLCF_FY2025_refinement.json",
-      "sha256": "7910d00f1549b35e269833acd6fa10b979af8757e2697370830a7cc35cbda54a"
+      "sha256": "dd9ee32ca00695c29e21613b31a13f04fda331249fe0bc9ed5e84cd18252135f"
     },
     "summary_path": {
       "path": "data/companies/MLCF/FY2025/MLCF_FY2025_mid2_pipeline_summary.json",
-      "sha256": "6e4108fda44a7349446548e8947789786dcab58b186362814a93bfc325b46232"
+      "sha256": "235c835013aab2cab2e7ca5a883b1814687fa817c5a78e56a0b125caa671cd53"
     }
   }
 }

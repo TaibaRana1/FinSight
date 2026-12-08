@@ -5,7 +5,7 @@
   "report_type": "company_report",
   "basis": "consolidated",
   "tier": 1,
-  "generated_at": "2026-12-08T06:45:54.125941+00:00",
+  "generated_at": "2026-12-08T07:00:32.599934+00:00",
   "data_source": "stage_b_corrected_observations",
   "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
   "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
@@ -103,8 +103,10 @@
     "logical_issues": 0,
     "independent_pdf_supported": 17,
     "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
     "limited_independence_supported": 0,
     "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
     "extraction_errors_detected": 0
   },
   "outputs": {
@@ -126,7 +128,7 @@
     },
     "reference_path": {
       "path": "data/companies/NML/FY2024/NML_FY2024_independent_reference.json",
-      "sha256": "1c60826d72ead8c429f7392f9387f37602f9070c0fb09a3e2378b29d70fad9fb"
+      "sha256": "0f249f804ce2fbe5bfbb0673b4f1515a1a51b86fe427c6915ab4426dc2ba610f"
     },
     "report_txt_path": {
       "path": "data/companies/NML/FY2024/NML_FY2024_report.txt",
@@ -134,11 +136,11 @@
     },
     "report_json_path": {
       "path": "data/companies/NML/FY2024/NML_FY2024_report.json",
-      "sha256": "fc32f1c1f71832abb5948a4387290619d424a83fe4c79a222922b46f33b1d0a6"
+      "sha256": "7fb9910df4e3cf1b49063152c210625ff47c6537db88c7771567b23aef54f1b7"
     },
     "claims_path": {
       "path": "data/companies/NML/FY2024/NML_FY2024_claims.json",
-      "sha256": "d7716e7888cda89fe912fac98a683e855a615e135aa79ca309be2174a05cc560"
+      "sha256": "62eb50d49374680860e8c3c7af506ccb10226b941284bea7ff08209786a2dc27"
     },
     "verification_path": {
       "path": "data/companies/NML/FY2024/NML_FY2024_verification.json",
@@ -146,19 +148,19 @@
     },
     "independent_verification_path": {
       "path": "data/companies/NML/FY2024/NML_FY2024_independent_verification.json",
-      "sha256": "57de40cc6d472ef42a753903dfbe75db1fbb0c3091a8b88ec0a04bbc2036163b"
+      "sha256": "7b14d8c8fea4d7e96f1bab2567a49228874c0665e150b5b37a23457d1547829e"
     },
     "pdf_verification_path": {
       "path": "data/companies/NML/FY2024/NML_FY2024_pdf_verification.json",
-      "sha256": "eb1b495383ae50e093ca87edcd0cbeecf4fcf78c18ef06aa421d9aab3eb99b69"
+      "sha256": "cceae5a47f0e9e4c0fb4e5fa660a6c679fd12c11487ae8575aa02abe79067634"
     },
     "refinement_path": {
       "path": "data/companies/NML/FY2024/NML_FY2024_refinement.json",
-      "sha256": "1bc69073177a471cae4cf00a63cb0a1f99b9c02a8f184bdc57057a361d3239b2"
+      "sha256": "7f38b6ca0619b2104fd94b012831612ef3e6b8e6a09e358850c96280d04a81b1"
     },
     "summary_path": {
       "path": "data/companies/NML/FY2024/NML_FY2024_mid2_pipeline_summary.json",
-      "sha256": "f8e28a48fbbf845cb757c4f4fe68717c97a553ecdd5495d8c5b55fb0f851f548"
+      "sha256": "215c6f54efcf6aeb6d2bef07294da6d87cfccb6c7af004d3502ec485bbf00def"
     }
   }
 }

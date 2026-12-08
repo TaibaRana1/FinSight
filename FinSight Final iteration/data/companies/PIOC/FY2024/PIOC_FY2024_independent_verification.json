@@ -48,6 +48,8 @@
         "claimed_value": 35.5,
         "unit": "PKR_billion",
         "pdf_value": 35.519271,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": 35519271000.0,
         "page_unit": "thousand",
         "page_scale": 1000.0,
@@ -62,6 +64,21 @@
         "independence": "independent_pdf",
         "explanation": "PDF p.124 line 'Revenue from contracts with customers - net 28 35,519,271 36,165,267' gives 35,519,271 (thousand) = 35.5193 PKR_billion; claim 35.5 PKR_billion; tolerance \u00b10.05",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "Revenue",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 35519271000.0,
+            "pdf_value_pkr": 35519271000.0,
+            "stage_b_value_pkr": 35519271000.0,
+            "pdf_page": 124,
+            "line": "Revenue from contracts with customers - net 28 35,519,271 36,165,267",
+            "reason": "read from column 2024 (page declares amounts in thousands)"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -131,6 +148,8 @@
         "claimed_value": -1.79,
         "unit": "%",
         "pdf_value": -1.7862331833468839,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": null,
         "page_unit": "thousand",
         "page_scale": 1000.0,
@@ -145,6 +164,33 @@
         "independence": "independent_pdf",
         "explanation": "recomputed RevenueGrowth = (FY2024 - FY2023) / |FY2023| x 100 from PDF-read inputs = -1.7862; claim -1.79 %; tolerance \u00b10.005",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "Revenue",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 35519271000.0,
+            "pdf_value_pkr": 35519271000.0,
+            "stage_b_value_pkr": 35519271000.0,
+            "pdf_page": 124,
+            "line": "Revenue from contracts with customers - net 28 35,519,271 36,165,267",
+            "reason": "read from column 2024 (page declares amounts in thousands)"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2023",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 36165267000.0,
+            "pdf_value_pkr": 36165267000.0,
+            "stage_b_value_pkr": 36165267000.0,
+            "pdf_page": 124,
+            "line": "Revenue from contracts with customers - net 28 35,519,271 36,165,267",
+            "reason": "read from column 2023 (page declares amounts in thousands)"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -233,6 +279,8 @@
         "claimed_value": 35.5,
         "unit": "PKR_billion",
         "pdf_value": 35.519271,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": 35519271000.0,
         "page_unit": "thousand",
         "page_scale": 1000.0,
@@ -247,6 +295,21 @@
         "independence": "independent_pdf",
         "explanation": "PDF p.124 line 'Revenue from contracts with customers - net 28 35,519,271 36,165,267' gives 35,519,271 (thousand) = 35.5193 PKR_billion; claim 35.5 PKR_billion; tolerance \u00b10.05",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "Revenue",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 35519271000.0,
+            "pdf_value_pkr": 35519271000.0,
+            "stage_b_value_pkr": 35519271000.0,
+            "pdf_page": 124,
+            "line": "Revenue from contracts with customers - net 28 35,519,271 36,165,267",
+            "reason": "read from column 2024 (page declares amounts in thousands)"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -315,6 +378,8 @@
         "claimed_value": 36.2,
         "unit": "PKR_billion",
         "pdf_value": 36.165267,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": 36165267000.0,
         "page_unit": "thousand",
         "page_scale": 1000.0,
@@ -329,6 +394,21 @@
         "independence": "independent_pdf",
         "explanation": "PDF p.124 line 'Revenue from contracts with customers - net 28 35,519,271 36,165,267' gives 36,165,267 (thousand) = 36.1653 PKR_billion; claim 36.2 PKR_billion; tolerance \u00b10.05",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "Revenue",
+            "period": "FY2023",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 36165267000.0,
+            "pdf_value_pkr": 36165267000.0,
+            "stage_b_value_pkr": 36165267000.0,
+            "pdf_page": 124,
+            "line": "Revenue from contracts with customers - net 28 35,519,271 36,165,267",
+            "reason": "read from column 2023 (page declares amounts in thousands)"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -397,6 +477,8 @@
         "claimed_value": 5.2,
         "unit": "PKR_billion",
         "pdf_value": 5.176168,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": 5176168000.0,
         "page_unit": "thousand",
         "page_scale": 1000.0,
@@ -411,6 +493,21 @@
         "independence": "independent_pdf",
         "explanation": "PDF p.124 line 'Profit after taxation 5,176,168 2,611,106' gives 5,176,168 (thousand) = 5.1762 PKR_billion; claim 5.2 PKR_billion; tolerance \u00b10.05",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "NetIncome",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 5176168000.0,
+            "pdf_value_pkr": 5176168000.0,
+            "stage_b_value_pkr": 5176168000.0,
+            "pdf_page": 124,
+            "line": "Profit after taxation 5,176,168 2,611,106",
+            "reason": "read from column 2024 (page declares amounts in thousands)"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -479,6 +576,8 @@
         "claimed_value": 2.6,
         "unit": "PKR_billion",
         "pdf_value": 2.611106,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": 2611106000.0,
         "page_unit": "thousand",
         "page_scale": 1000.0,
@@ -493,6 +592,21 @@
         "independence": "independent_pdf",
         "explanation": "PDF p.124 line 'Profit after taxation 5,176,168 2,611,106' gives 2,611,106 (thousand) = 2.6111 PKR_billion; claim 2.6 PKR_billion; tolerance \u00b10.05",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "NetIncome",
+            "period": "FY2023",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 2611106000.0,
+            "pdf_value_pkr": 2611106000.0,
+            "stage_b_value_pkr": 2611106000.0,
+            "pdf_page": 124,
+            "line": "Profit after taxation 5,176,168 2,611,106",
+            "reason": "read from column 2023 (page declares amounts in thousands)"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -562,6 +676,8 @@
         "claimed_value": 33.12,
         "unit": "%",
         "pdf_value": 33.1179572914095,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": null,
         "page_unit": "thousand",
         "page_scale": 1000.0,
@@ -576,6 +692,33 @@
         "independence": "independent_pdf",
         "explanation": "recomputed GrossProfitMargin = GrossProfit / Revenue x 100 from PDF-read inputs = 33.1180; claim 33.12 %; tolerance \u00b10.005",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "GrossProfit",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 11763257000.0,
+            "pdf_value_pkr": 11763257000.0,
+            "stage_b_value_pkr": 11763257000.0,
+            "pdf_page": 124,
+            "line": "Gross profit 11,763,257 9,409,384",
+            "reason": "read from column 2024 (page declares amounts in thousands)"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 35519271000.0,
+            "pdf_value_pkr": 35519271000.0,
+            "stage_b_value_pkr": 35519271000.0,
+            "pdf_page": 124,
+            "line": "Revenue from contracts with customers - net 28 35,519,271 36,165,267",
+            "reason": "read from column 2024 (page declares amounts in thousands)"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -665,6 +808,8 @@
         "claimed_value": 14.57,
         "unit": "%",
         "pdf_value": 14.572844132977842,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": null,
         "page_unit": "thousand",
         "page_scale": 1000.0,
@@ -679,6 +824,33 @@
         "independence": "independent_pdf",
         "explanation": "recomputed NetProfitMargin = NetIncome / Revenue x 100 from PDF-read inputs = 14.5728; claim 14.57 %; tolerance \u00b10.005",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "NetIncome",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 5176168000.0,
+            "pdf_value_pkr": 5176168000.0,
+            "stage_b_value_pkr": 5176168000.0,
+            "pdf_page": 124,
+            "line": "Profit after taxation 5,176,168 2,611,106",
+            "reason": "read from column 2024 (page declares amounts in thousands)"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 35519271000.0,
+            "pdf_value_pkr": 35519271000.0,
+            "stage_b_value_pkr": 35519271000.0,
+            "pdf_page": 124,
+            "line": "Revenue from contracts with customers - net 28 35,519,271 36,165,267",
+            "reason": "read from column 2024 (page declares amounts in thousands)"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -768,6 +940,8 @@
         "claimed_value": 33.12,
         "unit": "%",
         "pdf_value": 33.1179572914095,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": null,
         "page_unit": "thousand",
         "page_scale": 1000.0,
@@ -782,6 +956,33 @@
         "independence": "independent_pdf",
         "explanation": "recomputed GrossProfitMargin = GrossProfit / Revenue x 100 from PDF-read inputs = 33.1180; claim 33.12 %; tolerance \u00b10.005",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "GrossProfit",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 11763257000.0,
+            "pdf_value_pkr": 11763257000.0,
+            "stage_b_value_pkr": 11763257000.0,
+            "pdf_page": 124,
+            "line": "Gross profit 11,763,257 9,409,384",
+            "reason": "read from column 2024 (page declares amounts in thousands)"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 35519271000.0,
+            "pdf_value_pkr": 35519271000.0,
+            "stage_b_value_pkr": 35519271000.0,
+            "pdf_page": 124,
+            "line": "Revenue from contracts with customers - net 28 35,519,271 36,165,267",
+            "reason": "read from column 2024 (page declares amounts in thousands)"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -871,6 +1072,8 @@
         "claimed_value": 26.02,
         "unit": "%",
         "pdf_value": 26.017736852322976,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": null,
         "page_unit": "thousand",
         "page_scale": 1000.0,
@@ -885,6 +1088,33 @@
         "independence": "independent_pdf",
         "explanation": "recomputed GrossProfitMargin = GrossProfit / Revenue x 100 from PDF-read inputs = 26.0177; claim 26.02 %; tolerance \u00b10.005",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "GrossProfit",
+            "period": "FY2023",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 9409384000.0,
+            "pdf_value_pkr": 9409384000.0,
+            "stage_b_value_pkr": 9409384000.0,
+            "pdf_page": 124,
+            "line": "Gross profit 11,763,257 9,409,384",
+            "reason": "read from column 2023 (page declares amounts in thousands)"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2023",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 36165267000.0,
+            "pdf_value_pkr": 36165267000.0,
+            "stage_b_value_pkr": 36165267000.0,
+            "pdf_page": 124,
+            "line": "Revenue from contracts with customers - net 28 35,519,271 36,165,267",
+            "reason": "read from column 2023 (page declares amounts in thousands)"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -974,6 +1204,8 @@
         "claimed_value": 14.57,
         "unit": "%",
         "pdf_value": 14.572844132977842,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": null,
         "page_unit": "thousand",
         "page_scale": 1000.0,
@@ -988,6 +1220,33 @@
         "independence": "independent_pdf",
         "explanation": "recomputed NetProfitMargin = NetIncome / Revenue x 100 from PDF-read inputs = 14.5728; claim 14.57 %; tolerance \u00b10.005",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "NetIncome",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 5176168000.0,
+            "pdf_value_pkr": 5176168000.0,
+            "stage_b_value_pkr": 5176168000.0,
+            "pdf_page": 124,
+            "line": "Profit after taxation 5,176,168 2,611,106",
+            "reason": "read from column 2024 (page declares amounts in thousands)"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2024",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 35519271000.0,
+            "pdf_value_pkr": 35519271000.0,
+            "stage_b_value_pkr": 35519271000.0,
+            "pdf_page": 124,
+            "line": "Revenue from contracts with customers - net 28 35,519,271 36,165,267",
+            "reason": "read from column 2024 (page declares amounts in thousands)"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -1077,6 +1336,8 @@
         "claimed_value": 7.22,
         "unit": "%",
         "pdf_value": 7.219927340782525,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": null,
         "page_unit": "thousand",
         "page_scale": 1000.0,
@@ -1091,6 +1352,33 @@
         "independence": "independent_pdf",
         "explanation": "recomputed NetProfitMargin = NetIncome / Revenue x 100 from PDF-read inputs = 7.2199; claim 7.22 %; tolerance \u00b10.005",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "NetIncome",
+            "period": "FY2023",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 2611106000.0,
+            "pdf_value_pkr": 2611106000.0,
+            "stage_b_value_pkr": 2611106000.0,
+            "pdf_page": 124,
+            "line": "Profit after taxation 5,176,168 2,611,106",
+            "reason": "read from column 2023 (page declares amounts in thousands)"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2023",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 36165267000.0,
+            "pdf_value_pkr": 36165267000.0,
+            "stage_b_value_pkr": 36165267000.0,
+            "pdf_page": 124,
+            "line": "Revenue from contracts with customers - net 28 35,519,271 36,165,267",
+            "reason": "read from column 2023 (page declares amounts in thousands)"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -1146,8 +1434,10 @@
     "logical_issues": 0,
     "independent_pdf_supported": 12,
     "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
     "limited_independence_supported": 0,
     "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
     "extraction_errors_detected": 0
   },
   "note": "Verification used the independent/reference evidence store. Claims marked limited_independence are not fully dual-sourced.",
@@ -1196,10 +1486,10 @@
     "passed": true
   },
   "pdf_verification": {
-    "method": "pdf_line_item_v1",
-    "checked_at": "2026-12-08T06:45:55.295714+00:00",
+    "method": "pdf_line_item_v2",
+    "checked_at": "2026-12-08T07:00:36.350335+00:00",
     "check_mode": "pipeline_run",
-    "description": "Each numeric claim is compared with the figure read from the original annual-report PDF page (pypdf text), using Stage B / curated facts only to locate the PDF, page and line label. Ratios are recomputed from PDF-read inputs. No LLM.",
+    "description": "Each numeric claim is compared with the figure read from the original annual-report PDF page (pypdf text), using Stage B / curated facts only to locate the PDF, page and line label. Ratios are recomputed from PDF-read inputs. When the PDF disproves an input but cannot supply another, the claim is re-evaluated with mixed evidence (mixed_value, independence 'mixed_evidence'), never counted as independent PDF evidence and never Supported. No LLM.",
     "pdfs": [
       {
         "path": "data/raw/psx/cement/PIOC/annual/FY2024.pdf",
@@ -1211,6 +1501,9 @@
       "supported": 12,
       "contradicted": 0,
       "unverifiable": 0,
+      "contradicted_independent_pdf": 0,
+      "contradicted_mixed_evidence": 0,
+      "input_contradicted_unconfirmed": 0,
       "extraction_errors_detected": 0,
       "evidence_rejected": 0
     }

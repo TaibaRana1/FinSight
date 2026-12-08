@@ -1,10 +1,10 @@
 {
   "entity": "BWCL",
   "period": "FY2023",
-  "method": "pdf_line_item_v1",
-  "checked_at": "2026-12-08T06:45:25.515805+00:00",
+  "method": "pdf_line_item_v2",
+  "checked_at": "2026-12-08T06:59:05.967885+00:00",
   "check_mode": "pipeline_run",
-  "description": "Each numeric claim is compared with the figure read from the original annual-report PDF page (pypdf text), using Stage B / curated facts only to locate the PDF, page and line label. Ratios are recomputed from PDF-read inputs. No LLM.",
+  "description": "Each numeric claim is compared with the figure read from the original annual-report PDF page (pypdf text), using Stage B / curated facts only to locate the PDF, page and line label. Ratios are recomputed from PDF-read inputs. When the PDF disproves an input but cannot supply another, the claim is re-evaluated with mixed evidence (mixed_value, independence 'mixed_evidence'), never counted as independent PDF evidence and never Supported. No LLM.",
   "pdfs": [
     {
       "path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
@@ -16,6 +16,9 @@
     "supported": 0,
     "contradicted": 0,
     "unverifiable": 14,
+    "contradicted_independent_pdf": 0,
+    "contradicted_mixed_evidence": 0,
+    "input_contradicted_unconfirmed": 0,
     "extraction_errors_detected": 0,
     "evidence_rejected": 0
   },
@@ -28,6 +31,8 @@
       "claimed_value": 87.7,
       "unit": "PKR_billion",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -42,6 +47,21 @@
       "independence": "unverifiable",
       "explanation": "PDF figure not established: page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "Revenue",
+          "period": "FY2023",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 87741812000.0,
+          "pdf_page": 43,
+          "line": null,
+          "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -65,6 +85,8 @@
       "claimed_value": 21.24,
       "unit": "%",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -79,6 +101,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2023 Revenue: page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "Revenue",
+          "period": "FY2023",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 87741812000.0,
+          "pdf_page": 43,
+          "line": null,
+          "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2022",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 72370531000.0,
+          "pdf_page": 43,
+          "line": null,
+          "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -114,6 +163,8 @@
       "claimed_value": 87.7,
       "unit": "PKR_billion",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -128,6 +179,21 @@
       "independence": "unverifiable",
       "explanation": "PDF figure not established: page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "Revenue",
+          "period": "FY2023",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 87741812000.0,
+          "pdf_page": 43,
+          "line": null,
+          "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -151,6 +217,8 @@
       "claimed_value": 72.4,
       "unit": "PKR_billion",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -165,6 +233,21 @@
       "independence": "unverifiable",
       "explanation": "PDF figure not established: page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "Revenue",
+          "period": "FY2022",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 72370531000.0,
+          "pdf_page": 43,
+          "line": null,
+          "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -188,6 +271,8 @@
       "claimed_value": 11.9,
       "unit": "PKR_billion",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -202,6 +287,21 @@
       "independence": "unverifiable",
       "explanation": "PDF figure not established: page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "NetIncome",
+          "period": "FY2023",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 11891698000.0,
+          "pdf_page": 43,
+          "line": null,
+          "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -225,6 +325,8 @@
       "claimed_value": 10.2,
       "unit": "PKR_billion",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -239,6 +341,21 @@
       "independence": "unverifiable",
       "explanation": "PDF figure not established: page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "NetIncome",
+          "period": "FY2022",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 10239086000.0,
+          "pdf_page": 43,
+          "line": null,
+          "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -262,6 +379,8 @@
       "claimed_value": 31.13,
       "unit": "%",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -276,6 +395,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2023 GrossProfit: page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "GrossProfit",
+          "period": "FY2023",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 27316137000.0,
+          "pdf_page": 43,
+          "line": null,
+          "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2023",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 87741812000.0,
+          "pdf_page": 43,
+          "line": null,
+          "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -311,6 +457,8 @@
       "claimed_value": 13.55,
       "unit": "%",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -325,6 +473,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2023 NetIncome: page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "NetIncome",
+          "period": "FY2023",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 11891698000.0,
+          "pdf_page": 43,
+          "line": null,
+          "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2023",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 87741812000.0,
+          "pdf_page": 43,
+          "line": null,
+          "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -360,6 +535,8 @@
       "claimed_value": 1.83,
       "unit": "x",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -374,6 +551,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2023 TotalLiabilities: page 41 does not carry a financial position statement title (nor does an adjacent page with the same columns)",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "TotalLiabilities",
+          "period": "FY2023",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 113294060000.0,
+          "pdf_page": 41,
+          "line": null,
+          "reason": "page 41 does not carry a financial position statement title (nor does an adjacent page with the same columns)"
+        },
+        {
+          "metric": "TotalEquity",
+          "period": "FY2023",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 61845616000.0,
+          "pdf_page": 41,
+          "line": null,
+          "reason": "page 41 does not carry a financial position statement title (nor does an adjacent page with the same columns)"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -409,6 +613,8 @@
       "claimed_value": 1.2,
       "unit": "x",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -423,6 +629,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2022 TotalLiabilities: page 41 does not carry a financial position statement title (nor does an adjacent page with the same columns)",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "TotalLiabilities",
+          "period": "FY2022",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 72686187000.0,
+          "pdf_page": 41,
+          "line": null,
+          "reason": "page 41 does not carry a financial position statement title (nor does an adjacent page with the same columns)"
+        },
+        {
+          "metric": "TotalEquity",
+          "period": "FY2022",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 60757906000.0,
+          "pdf_page": 41,
+          "line": null,
+          "reason": "page 41 does not carry a financial position statement title (nor does an adjacent page with the same columns)"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -458,6 +691,8 @@
       "claimed_value": 31.13,
       "unit": "%",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -472,6 +707,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2023 GrossProfit: page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "GrossProfit",
+          "period": "FY2023",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 27316137000.0,
+          "pdf_page": 43,
+          "line": null,
+          "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2023",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 87741812000.0,
+          "pdf_page": 43,
+          "line": null,
+          "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -507,6 +769,8 @@
       "claimed_value": 31.77,
       "unit": "%",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -521,6 +785,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2022 GrossProfit: page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "GrossProfit",
+          "period": "FY2022",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 22993080000.0,
+          "pdf_page": 43,
+          "line": null,
+          "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2022",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 72370531000.0,
+          "pdf_page": 43,
+          "line": null,
+          "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -556,6 +847,8 @@
       "claimed_value": 13.55,
       "unit": "%",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -570,6 +863,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2023 NetIncome: page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "NetIncome",
+          "period": "FY2023",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 11891698000.0,
+          "pdf_page": 43,
+          "line": null,
+          "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2023",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 87741812000.0,
+          "pdf_page": 43,
+          "line": null,
+          "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -605,6 +925,8 @@
       "claimed_value": 14.15,
       "unit": "%",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -619,6 +941,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2022 NetIncome: page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "NetIncome",
+          "period": "FY2022",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 10239086000.0,
+          "pdf_page": 43,
+          "line": null,
+          "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2022",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 72370531000.0,
+          "pdf_page": 43,
+          "line": null,
+          "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+        }
+      ],
       "inputs": [
         {
           "ok": false,

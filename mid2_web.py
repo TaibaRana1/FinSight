@@ -379,6 +379,8 @@ def _summary_from_verification(verification: dict[str, Any] | None) -> dict[str,
         "trust_score": trust,
         "independent_pdf_supported": summary.get("independent_pdf_supported"),
         "independent_pdf_contradicted": summary.get("independent_pdf_contradicted"),
+        "mixed_evidence_contradicted": summary.get("mixed_evidence_contradicted"),
+        "input_contradicted_unverifiable": summary.get("input_contradicted_unverifiable"),
         "limited_independence_supported": summary.get("limited_independence_supported"),
         "extraction_errors_detected": summary.get("extraction_errors_detected"),
     }
@@ -416,19 +418,27 @@ def _verify_rows(results: list[dict]) -> list[dict]:
 
 INDEPENDENCE_LABELS = {
     "independent_pdf": "Independently Verified (PDF)",
-    "limited_independence": "Limited Independence",
+    "limited_independence": "Supported only by Stage B (limited independence)",
+    "mixed_evidence": "Contradicted using mixed evidence",
     "unverifiable": "Unverifiable",
 }
+
+SOURCE_LABELS = {"pdf": "PDF", "stage_b": "Stage B (not read from PDF)",
+                 "mixed": "PDF + Stage B components", "not_read": "not read"}
 
 
 def _pdf_fields(row: dict[str, Any]) -> dict[str, Any]:
     """PDF re-read details for one claim (empty values when no PDF check was recorded)."""
     pdf = row.get("pdf_verification") or {}
     independence = row.get("independence")
-    if row.get("status") == "Contradicted" and pdf.get("outcome") == "Contradicted":
+    if row.get("status") == "Contradicted" and independence == "mixed_evidence":
+        label = INDEPENDENCE_LABELS["mixed_evidence"]
+    elif row.get("status") == "Contradicted" and pdf.get("outcome") == "Contradicted":
         label = "Contradicted (by PDF)"
     elif row.get("status") == "Contradicted":
         label = "Contradicted"
+    elif row.get("status") == "Unverifiable" and pdf.get("input_contradicted"):
+        label = "Unverifiable (PDF disproves an input)"
     else:
         label = INDEPENDENCE_LABELS.get(independence or "", "No PDF check recorded")
     unit = row.get("unit") or ""
@@ -440,6 +450,16 @@ def _pdf_fields(row: dict[str, Any]) -> dict[str, Any]:
         "independence_label": label,
         "pdf_outcome": pdf.get("outcome"),
         "pdf_value_display": fmt_claim_value(pdf.get("pdf_value"), unit) if pdf.get("pdf_value") is not None else "—",
+        "mixed_value_display": fmt_claim_value(pdf.get("mixed_value"), unit) if pdf.get("mixed_value") is not None else None,
+        "evidence_basis": pdf.get("evidence_basis"),
+        "input_contradicted": bool(pdf.get("input_contradicted")),
+        "input_sources": [
+            {"metric": s.get("metric"), "period": s.get("period"), "source": s.get("source"),
+             "source_label": SOURCE_LABELS.get(s.get("source"), s.get("source")),
+             "status": s.get("status"), "value_used_pkr": s.get("value_used_pkr"),
+             "pdf_value_pkr": s.get("pdf_value_pkr"), "stage_b_value_pkr": s.get("stage_b_value_pkr"),
+             "pdf_page": s.get("pdf_page")}
+            for s in pdf.get("input_sources") or []],
         "pdf_filename": pdf.get("pdf_filename"),
         "pdf_check_page": pdf.get("pdf_page"),
         "pdf_check_url": pdf_url(pdf.get("pdf_path"), pdf.get("pdf_page")),
@@ -710,7 +730,9 @@ def _trust(summary: dict[str, Any], coverage: dict[str, Any], *, prior: str | No
 
     Per numeric claim, credit is 1.0 when the original PDF confirms it (independent_pdf),
     0.5 when only the same extracted data (Stage B / curated reference) agrees
-    (limited_independence), and 0 when it is contradicted or unverifiable.
+    (limited_independence), and 0 when it is contradicted (by the PDF alone or using mixed
+    evidence) or unverifiable. Mixed-evidence contradictions are counted separately from
+    contradictions decided by the PDF alone.
 
         trust = (pdf_supported + 0.5 x limited_supported) / total_claims x evidence_coverage
 
@@ -728,7 +750,12 @@ def _trust(summary: dict[str, Any], coverage: dict[str, Any], *, prior: str | No
     pdf_supported = sum(1 for r in results if r.get("independence") == "independent_pdf"
                         and r.get("status") == "Supported")
     pdf_contradicted = sum(1 for r in results if r.get("status") == "Contradicted"
+                           and r.get("independence") == "independent_pdf"
                            and (r.get("pdf_verification") or {}).get("outcome") == "Contradicted")
+    mixed_contradicted = sum(1 for r in results if r.get("status") == "Contradicted"
+                             and r.get("independence") == "mixed_evidence")
+    input_contradicted = sum(1 for r in results if r.get("status") == "Unverifiable"
+                             and (r.get("pdf_verification") or {}).get("input_contradicted"))
     limited_supported = status_counts["Supported"] - pdf_supported
     pdf_checked = any(r.get("pdf_verification") for r in results)
     pct = (lambda n: round(100.0 * n / total, 1) if total else None)  # noqa: E731
@@ -775,6 +802,10 @@ def _trust(summary: dict[str, Any], coverage: dict[str, Any], *, prior: str | No
         independence = (
             f"{pdf_supported}/{total} claim(s) independently verified against the original PDF"
             + (f"; {pdf_contradicted} contradicted by the PDF" if pdf_contradicted else "")
+            + (f"; {mixed_contradicted} contradicted using mixed evidence (PDF + Stage B)"
+               if mixed_contradicted else "")
+            + (f"; {input_contradicted} not confirmed because the PDF disproves an input"
+               if input_contradicted else "")
             + (f"; {limited_supported} supported only by the same extracted data (limited independence)"
                if limited_supported else "")
         )
@@ -784,6 +815,8 @@ def _trust(summary: dict[str, Any], coverage: dict[str, Any], *, prior: str | No
         "limited_independence_pct": pct(limited_supported),
         "unverifiable_pct": pct(status_counts["Unverifiable"]),
         "contradicted_pct": pct(contradicted),
+        "pdf_contradicted_pct": pct(pdf_contradicted),
+        "mixed_contradicted_pct": pct(mixed_contradicted),
         "evidence_coverage_pct": coverage_pct,
         "direct_evidence_coverage_pct": coverage.get("direct_coverage_pct"),
         "derived_coverage_pct": coverage.get("derived_coverage_pct"),
@@ -793,6 +826,8 @@ def _trust(summary: dict[str, Any], coverage: dict[str, Any], *, prior: str | No
         "pdf_check_recorded": pdf_checked,
         "independently_verified_claims": pdf_supported,
         "pdf_contradicted_claims": pdf_contradicted,
+        "mixed_contradicted_claims": mixed_contradicted,
+        "input_contradicted_claims": input_contradicted,
         "limited_independence_claims": limited_supported,
         "same_source_caveat": (
             "Limited-independence checks compare a claim with the same extracted figure (Stage B "
@@ -807,9 +842,11 @@ def _trust(summary: dict[str, Any], coverage: dict[str, Any], *, prior: str | No
         "methodology": (
             "Trust = (claims confirmed by the original PDF x 1.0 + claims supported only by the "
             "same extracted data x 0.5) / total numeric claims x evidence coverage (required "
-            "figures available across both periods / 16). Contradicted and unverifiable claims "
-            "earn no credit. Claim support, independent-PDF, unverifiable and contradicted rates "
-            "are shown separately."
+            "figures available across both periods / 16). Contradicted claims (by the PDF alone "
+            "or using mixed PDF + Stage B evidence) and unverifiable claims earn no credit; a "
+            "claim whose input the PDF disproves is unverifiable even if Stage B agrees. Claim "
+            "support, independent-PDF, limited, unverifiable, PDF-contradicted and "
+            "mixed-evidence-contradicted rates are shown separately."
         ),
         "legacy_reference": legacy,
     }
@@ -924,7 +961,11 @@ _MODE_TEXT = {
                        "annual-report PDF page and compared with the claim; ratios were recomputed "
                        "from PDF-read inputs",
     "unverifiable": "Unverifiable: neither the original PDF nor the reference store could confirm "
-                    "the claim",
+                    "the claim (or the PDF disproves an input, so Stage B agreement does not count)",
+    "mixed_evidence": "Contradicted using mixed evidence: a figure read from the original PDF "
+                      "disproves a Stage B input, and the claim still fails when recomputed with "
+                      "that PDF figure; another input could not be read from the PDF, so Stage B "
+                      "supplied it. Not counted as independent PDF evidence",
     "independent": "checked against a figure from a different filing (the prior year's original "
                    "annual report): independent of the data used to write the report",
     "limited_independence": "checked against the reference store, but the reference figure comes "
@@ -1221,6 +1262,9 @@ def _status_line(summary: dict[str, Any], claims_level: dict[str, Any],
     if modes.get("independent_pdf"):
         parts.append(f"{modes['independent_pdf']['claims']} checked against the original annual-report "
                      "PDF (independent)")
+    if modes.get("mixed_evidence"):
+        parts.append(f"{modes['mixed_evidence']['claims']} contradicted using mixed evidence "
+                     "(PDF + Stage B, not independent)")
     if modes.get("unverifiable"):
         parts.append(f"{modes['unverifiable']['claims']} not confirmable from the PDF or reference store")
     if modes.get("independent"):

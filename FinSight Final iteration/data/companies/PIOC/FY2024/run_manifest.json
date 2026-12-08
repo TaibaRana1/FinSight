@@ -5,7 +5,7 @@
   "report_type": "company_report",
   "basis": "separate",
   "tier": 3,
-  "generated_at": "2026-12-08T06:45:55.563669+00:00",
+  "generated_at": "2026-12-08T07:00:36.707145+00:00",
   "data_source": "stage_b_corrected_observations",
   "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
   "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
@@ -97,8 +97,10 @@
     "logical_issues": 0,
     "independent_pdf_supported": 12,
     "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
     "limited_independence_supported": 0,
     "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
     "extraction_errors_detected": 0
   },
   "outputs": {
@@ -120,7 +122,7 @@
     },
     "reference_path": {
       "path": "data/companies/PIOC/FY2024/PIOC_FY2024_independent_reference.json",
-      "sha256": "450ef790ded2d66cbe16a72206ae2c363b110004ec1a957d7eedeb83d4062df1"
+      "sha256": "25b4246a972bf08b75a1ceb2d2335906d207f2dec48db969ec967bdc747b8061"
     },
     "report_txt_path": {
       "path": "data/companies/PIOC/FY2024/PIOC_FY2024_report.txt",
@@ -128,11 +130,11 @@
     },
     "report_json_path": {
       "path": "data/companies/PIOC/FY2024/PIOC_FY2024_report.json",
-      "sha256": "7c0c60a038c083730387605964b27d057e3ea288aee4e334dc75efae35b1037b"
+      "sha256": "f86abb50a34ec86d2734eb52e81e1dd02ecfee3f557da3a5a53a838b6a02c9d1"
     },
     "claims_path": {
       "path": "data/companies/PIOC/FY2024/PIOC_FY2024_claims.json",
-      "sha256": "8389868d91ef7ea46f679e0e19fd3cca5c7ead1224be1c9697bfa9ceeb0badd5"
+      "sha256": "df4cec96a3348941fdd8d6cec244b09d116d82d8b6cd5283c9a7f05cfd9adefc"
     },
     "verification_path": {
       "path": "data/companies/PIOC/FY2024/PIOC_FY2024_verification.json",
@@ -140,19 +142,19 @@
     },
     "independent_verification_path": {
       "path": "data/companies/PIOC/FY2024/PIOC_FY2024_independent_verification.json",
-      "sha256": "abea64a03cf94e5aa41b3460eb72eb24e9de7b22d2d71f532ba57e365ee22706"
+      "sha256": "079170ec242f2edfd6afdf2d2b0321389cd24b3e5425ef9dc182298a06f86834"
     },
     "pdf_verification_path": {
       "path": "data/companies/PIOC/FY2024/PIOC_FY2024_pdf_verification.json",
-      "sha256": "db52614cddf86e89ec066a0dc4d8adf52e8eb00ae596501c9ed65e67e7b8041a"
+      "sha256": "dcaf5adccd50e00d9e4c8c96f61f00513f0ac03a17cc090c9b4b20092a4b03b3"
     },
     "refinement_path": {
       "path": "data/companies/PIOC/FY2024/PIOC_FY2024_refinement.json",
-      "sha256": "fa9901ccdf2ba2accae0463450f632fbd68983a7ed145fe176f42e79a69fc2b8"
+      "sha256": "bb759656000d2a8afeeb3c79b6f3442e9b9f22e1de660361f9108ed2a2e0e5cc"
     },
     "summary_path": {
       "path": "data/companies/PIOC/FY2024/PIOC_FY2024_mid2_pipeline_summary.json",
-      "sha256": "9d38a6780d3dd68e654842da356b5fce34ca8cfe623b27e9d93aa9a016dd8145"
+      "sha256": "a8553f0c50e0b3ed2b0c21de955a7fbd3a2b1dff5b5d365154d0dfc5cdfa6592"
     }
   }
 }

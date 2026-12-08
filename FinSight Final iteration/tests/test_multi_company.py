@@ -353,7 +353,7 @@ class WebApiTests(unittest.TestCase):
                 self.assertLessEqual(trust["trust_score"], 50.0)
                 self.assertTrue(trust["checks_not_performed"])
         sys_trust = self.mid2_web.load_bundle("SYS", "FY2025")["trust"]
-        self.assertEqual(sys_trust["trust_score"], 100.0)
+        self.assertEqual(sys_trust["trust_score"], 94.1)  # 2 of 17 claims supported only by Stage B
 
     def test_header_and_data_quality_contract(self):
         data = self.client.get("/api/mid2/bundle?company=FCCL&period=FY2025").get_json()
@@ -382,7 +382,7 @@ class WebApiTests(unittest.TestCase):
         self.assertEqual(r.status_code, 200)
         data = r.get_json()
         self.assertEqual(data["request"], {"company": "GATM", "period": "FY2025"})
-        self.assertEqual(data["summary"]["contradicted"], 1)
+        self.assertEqual(data["summary"]["contradicted"], 3)  # 2 contradicted by the PDF + 1 injected
         self.assertEqual(_tree_hashes(base), before)
 
     def test_live_generation_touches_only_its_own_folder(self):
@@ -524,8 +524,8 @@ class FinalReviewTests(unittest.TestCase):
             ind = trust["independence_label"]
             if trust["limited_independence_claims"]:
                 self.assertNotIn("Independently verified (every claim", ind)
-                self.assertIn("limited-independence", ind)
-            self.assertIn("do not independently establish", trust["same_source_caveat"])
+                self.assertIn("limited independence", ind)
+            self.assertIn("not that the data matches the annual report", trust["same_source_caveat"])
 
     def test_evidence_grades_and_unit_confirmation(self):
         for e in ELIGIBLE[:20]:

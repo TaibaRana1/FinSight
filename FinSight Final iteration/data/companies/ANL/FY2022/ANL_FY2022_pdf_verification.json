@@ -1,10 +1,10 @@
 {
   "entity": "ANL",
   "period": "FY2022",
-  "method": "pdf_line_item_v1",
-  "checked_at": "2026-12-08T06:45:23.645527+00:00",
+  "method": "pdf_line_item_v2",
+  "checked_at": "2026-12-08T06:59:01.173863+00:00",
   "check_mode": "pipeline_run",
-  "description": "Each numeric claim is compared with the figure read from the original annual-report PDF page (pypdf text), using Stage B / curated facts only to locate the PDF, page and line label. Ratios are recomputed from PDF-read inputs. No LLM.",
+  "description": "Each numeric claim is compared with the figure read from the original annual-report PDF page (pypdf text), using Stage B / curated facts only to locate the PDF, page and line label. Ratios are recomputed from PDF-read inputs. When the PDF disproves an input but cannot supply another, the claim is re-evaluated with mixed evidence (mixed_value, independence 'mixed_evidence'), never counted as independent PDF evidence and never Supported. No LLM.",
   "pdfs": [
     {
       "path": "data/raw/psx/textile/ANL/annual/FY2022.pdf",
@@ -16,6 +16,9 @@
     "supported": 12,
     "contradicted": 0,
     "unverifiable": 3,
+    "contradicted_independent_pdf": 0,
+    "contradicted_mixed_evidence": 0,
+    "input_contradicted_unconfirmed": 0,
     "extraction_errors_detected": 0,
     "evidence_rejected": 0
   },
@@ -28,6 +31,8 @@
       "claimed_value": 33.8,
       "unit": "PKR_billion",
       "pdf_value": 33.768785938,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": 33768785938.0,
       "page_unit": "absolute",
       "page_scale": 1.0,
@@ -42,6 +47,21 @@
       "independence": "independent_pdf",
       "explanation": "PDF p.57 line 'Sales - net 31 33,768,785,938 22,070,230,674' gives 33,768,785,938 (absolute) = 33.7688 PKR_billion; claim 33.8 PKR_billion; tolerance \u00b10.05",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "Revenue",
+          "period": "FY2022",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 33768785938.0,
+          "pdf_value_pkr": 33768785938.0,
+          "stage_b_value_pkr": 33768785938.0,
+          "pdf_page": 57,
+          "line": "Sales - net 31 33,768,785,938 22,070,230,674",
+          "reason": "read from column 2022 (page declares amounts in Rupees (no thousand/million scale))"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -73,6 +93,8 @@
       "claimed_value": 53.01,
       "unit": "%",
       "pdf_value": 53.00603984072342,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": null,
       "page_unit": "absolute",
       "page_scale": 1.0,
@@ -87,6 +109,33 @@
       "independence": "independent_pdf",
       "explanation": "recomputed RevenueGrowth = (FY2022 - FY2021) / |FY2021| x 100 from PDF-read inputs = 53.0060; claim 53.01 %; tolerance \u00b10.005",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "Revenue",
+          "period": "FY2022",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 33768785938.0,
+          "pdf_value_pkr": 33768785938.0,
+          "stage_b_value_pkr": 33768785938.0,
+          "pdf_page": 57,
+          "line": "Sales - net 31 33,768,785,938 22,070,230,674",
+          "reason": "read from column 2022 (page declares amounts in Rupees (no thousand/million scale))"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2021",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 22070230674.0,
+          "pdf_value_pkr": 22070230674.0,
+          "stage_b_value_pkr": 22070230674.0,
+          "pdf_page": 57,
+          "line": "Sales - net 31 33,768,785,938 22,070,230,674",
+          "reason": "read from column 2021 (page declares amounts in Rupees (no thousand/million scale))"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -138,6 +187,8 @@
       "claimed_value": 3.13,
       "unit": "%",
       "pdf_value": 3.1336107550411754,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": null,
       "page_unit": "absolute",
       "page_scale": 1.0,
@@ -152,6 +203,33 @@
       "independence": "independent_pdf",
       "explanation": "recomputed NetProfitMargin = NetIncome / Revenue x 100 from PDF-read inputs = 3.1336; claim 3.13 %; tolerance \u00b10.005",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "NetIncome",
+          "period": "FY2022",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 1058182308.0,
+          "pdf_value_pkr": 1058182308.0,
+          "stage_b_value_pkr": 1058182308.0,
+          "pdf_page": 57,
+          "line": "Profit after taxation 1,058,182,308 7,559,400,077",
+          "reason": "read from column 2022 (page declares amounts in Rupees (no thousand/million scale))"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2022",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 33768785938.0,
+          "pdf_value_pkr": 33768785938.0,
+          "stage_b_value_pkr": 33768785938.0,
+          "pdf_page": 57,
+          "line": "Sales - net 31 33,768,785,938 22,070,230,674",
+          "reason": "read from column 2022 (page declares amounts in Rupees (no thousand/million scale))"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -203,6 +281,8 @@
       "claimed_value": 3.06,
       "unit": "x",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": "absolute",
       "page_scale": 1.0,
@@ -217,6 +297,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2022 CurrentAssets: column years not identified on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "CurrentAssets",
+          "period": "FY2022",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 25730268648.0,
+          "pdf_page": 56,
+          "line": null,
+          "reason": "column years not identified on page"
+        },
+        {
+          "metric": "CurrentLiabilities",
+          "period": "FY2022",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 8421971199.0,
+          "pdf_value_pkr": 8421971199.0,
+          "stage_b_value_pkr": 8421971199.0,
+          "pdf_page": 56,
+          "line": "8,421,971,199 4,386,560,793",
+          "reason": "read from column 2022 (page declares amounts in Rupees (no thousand/million scale))"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -260,6 +367,8 @@
       "claimed_value": 33.8,
       "unit": "PKR_billion",
       "pdf_value": 33.768785938,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": 33768785938.0,
       "page_unit": "absolute",
       "page_scale": 1.0,
@@ -274,6 +383,21 @@
       "independence": "independent_pdf",
       "explanation": "PDF p.57 line 'Sales - net 31 33,768,785,938 22,070,230,674' gives 33,768,785,938 (absolute) = 33.7688 PKR_billion; claim 33.8 PKR_billion; tolerance \u00b10.05",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "Revenue",
+          "period": "FY2022",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 33768785938.0,
+          "pdf_value_pkr": 33768785938.0,
+          "stage_b_value_pkr": 33768785938.0,
+          "pdf_page": 57,
+          "line": "Sales - net 31 33,768,785,938 22,070,230,674",
+          "reason": "read from column 2022 (page declares amounts in Rupees (no thousand/million scale))"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -305,6 +429,8 @@
       "claimed_value": 22.1,
       "unit": "PKR_billion",
       "pdf_value": 22.070230674,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": 22070230674.0,
       "page_unit": "absolute",
       "page_scale": 1.0,
@@ -319,6 +445,21 @@
       "independence": "independent_pdf",
       "explanation": "PDF p.57 line 'Sales - net 31 33,768,785,938 22,070,230,674' gives 22,070,230,674 (absolute) = 22.0702 PKR_billion; claim 22.1 PKR_billion; tolerance \u00b10.05",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "Revenue",
+          "period": "FY2021",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 22070230674.0,
+          "pdf_value_pkr": 22070230674.0,
+          "stage_b_value_pkr": 22070230674.0,
+          "pdf_page": 57,
+          "line": "Sales - net 31 33,768,785,938 22,070,230,674",
+          "reason": "read from column 2021 (page declares amounts in Rupees (no thousand/million scale))"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -350,6 +491,8 @@
       "claimed_value": 1.1,
       "unit": "PKR_billion",
       "pdf_value": 1.058182308,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": 1058182308.0,
       "page_unit": "absolute",
       "page_scale": 1.0,
@@ -364,6 +507,21 @@
       "independence": "independent_pdf",
       "explanation": "PDF p.57 line 'Profit after taxation 1,058,182,308 7,559,400,077' gives 1,058,182,308 (absolute) = 1.0582 PKR_billion; claim 1.1 PKR_billion; tolerance \u00b10.05",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "NetIncome",
+          "period": "FY2022",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 1058182308.0,
+          "pdf_value_pkr": 1058182308.0,
+          "stage_b_value_pkr": 1058182308.0,
+          "pdf_page": 57,
+          "line": "Profit after taxation 1,058,182,308 7,559,400,077",
+          "reason": "read from column 2022 (page declares amounts in Rupees (no thousand/million scale))"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -395,6 +553,8 @@
       "claimed_value": 7.6,
       "unit": "PKR_billion",
       "pdf_value": 7.559400077,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": 7559400077.0,
       "page_unit": "absolute",
       "page_scale": 1.0,
@@ -409,6 +569,21 @@
       "independence": "independent_pdf",
       "explanation": "PDF p.57 line 'Profit after taxation 1,058,182,308 7,559,400,077' gives 7,559,400,077 (absolute) = 7.5594 PKR_billion; claim 7.6 PKR_billion; tolerance \u00b10.05",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "NetIncome",
+          "period": "FY2021",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 7559400077.0,
+          "pdf_value_pkr": 7559400077.0,
+          "stage_b_value_pkr": 7559400077.0,
+          "pdf_page": 57,
+          "line": "Profit after taxation 1,058,182,308 7,559,400,077",
+          "reason": "read from column 2021 (page declares amounts in Rupees (no thousand/million scale))"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -440,6 +615,8 @@
       "claimed_value": 13.79,
       "unit": "%",
       "pdf_value": 13.794318873507851,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": null,
       "page_unit": "absolute",
       "page_scale": 1.0,
@@ -454,6 +631,33 @@
       "independence": "independent_pdf",
       "explanation": "recomputed GrossProfitMargin = GrossProfit / Revenue x 100 from PDF-read inputs = 13.7943; claim 13.79 %; tolerance \u00b10.005",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "GrossProfit",
+          "period": "FY2022",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 4658174012.0,
+          "pdf_value_pkr": 4658174012.0,
+          "stage_b_value_pkr": 4658174012.0,
+          "pdf_page": 57,
+          "line": "Gross profit 4,658,174,012 3,188,596,811",
+          "reason": "read from column 2022 (page declares amounts in Rupees (no thousand/million scale))"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2022",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 33768785938.0,
+          "pdf_value_pkr": 33768785938.0,
+          "stage_b_value_pkr": 33768785938.0,
+          "pdf_page": 57,
+          "line": "Sales - net 31 33,768,785,938 22,070,230,674",
+          "reason": "read from column 2022 (page declares amounts in Rupees (no thousand/million scale))"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -505,6 +709,8 @@
       "claimed_value": 3.06,
       "unit": "x",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": "absolute",
       "page_scale": 1.0,
@@ -519,6 +725,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2022 CurrentAssets: column years not identified on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "CurrentAssets",
+          "period": "FY2022",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 25730268648.0,
+          "pdf_page": 56,
+          "line": null,
+          "reason": "column years not identified on page"
+        },
+        {
+          "metric": "CurrentLiabilities",
+          "period": "FY2022",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 8421971199.0,
+          "pdf_value_pkr": 8421971199.0,
+          "stage_b_value_pkr": 8421971199.0,
+          "pdf_page": 56,
+          "line": "8,421,971,199 4,386,560,793",
+          "reason": "read from column 2022 (page declares amounts in Rupees (no thousand/million scale))"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -562,6 +795,8 @@
       "claimed_value": 5.16,
       "unit": "x",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": "absolute",
       "page_scale": 1.0,
@@ -576,6 +811,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2021 CurrentAssets: column years not identified on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "CurrentAssets",
+          "period": "FY2021",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 22628100470.0,
+          "pdf_page": 56,
+          "line": null,
+          "reason": "column years not identified on page"
+        },
+        {
+          "metric": "CurrentLiabilities",
+          "period": "FY2021",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 4386560793.0,
+          "pdf_value_pkr": 4386560793.0,
+          "stage_b_value_pkr": 4386560793.0,
+          "pdf_page": 56,
+          "line": "8,421,971,199 4,386,560,793",
+          "reason": "read from column 2021 (page declares amounts in Rupees (no thousand/million scale))"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -619,6 +881,8 @@
       "claimed_value": 13.79,
       "unit": "%",
       "pdf_value": 13.794318873507851,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": null,
       "page_unit": "absolute",
       "page_scale": 1.0,
@@ -633,6 +897,33 @@
       "independence": "independent_pdf",
       "explanation": "recomputed GrossProfitMargin = GrossProfit / Revenue x 100 from PDF-read inputs = 13.7943; claim 13.79 %; tolerance \u00b10.005",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "GrossProfit",
+          "period": "FY2022",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 4658174012.0,
+          "pdf_value_pkr": 4658174012.0,
+          "stage_b_value_pkr": 4658174012.0,
+          "pdf_page": 57,
+          "line": "Gross profit 4,658,174,012 3,188,596,811",
+          "reason": "read from column 2022 (page declares amounts in Rupees (no thousand/million scale))"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2022",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 33768785938.0,
+          "pdf_value_pkr": 33768785938.0,
+          "stage_b_value_pkr": 33768785938.0,
+          "pdf_page": 57,
+          "line": "Sales - net 31 33,768,785,938 22,070,230,674",
+          "reason": "read from column 2022 (page declares amounts in Rupees (no thousand/million scale))"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -684,6 +975,8 @@
       "claimed_value": 14.45,
       "unit": "%",
       "pdf_value": 14.447501061945628,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": null,
       "page_unit": "absolute",
       "page_scale": 1.0,
@@ -698,6 +991,33 @@
       "independence": "independent_pdf",
       "explanation": "recomputed GrossProfitMargin = GrossProfit / Revenue x 100 from PDF-read inputs = 14.4475; claim 14.45 %; tolerance \u00b10.005",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "GrossProfit",
+          "period": "FY2021",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 3188596811.0,
+          "pdf_value_pkr": 3188596811.0,
+          "stage_b_value_pkr": 3188596811.0,
+          "pdf_page": 57,
+          "line": "Gross profit 4,658,174,012 3,188,596,811",
+          "reason": "read from column 2021 (page declares amounts in Rupees (no thousand/million scale))"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2021",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 22070230674.0,
+          "pdf_value_pkr": 22070230674.0,
+          "stage_b_value_pkr": 22070230674.0,
+          "pdf_page": 57,
+          "line": "Sales - net 31 33,768,785,938 22,070,230,674",
+          "reason": "read from column 2021 (page declares amounts in Rupees (no thousand/million scale))"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -749,6 +1069,8 @@
       "claimed_value": 3.13,
       "unit": "%",
       "pdf_value": 3.1336107550411754,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": null,
       "page_unit": "absolute",
       "page_scale": 1.0,
@@ -763,6 +1085,33 @@
       "independence": "independent_pdf",
       "explanation": "recomputed NetProfitMargin = NetIncome / Revenue x 100 from PDF-read inputs = 3.1336; claim 3.13 %; tolerance \u00b10.005",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "NetIncome",
+          "period": "FY2022",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 1058182308.0,
+          "pdf_value_pkr": 1058182308.0,
+          "stage_b_value_pkr": 1058182308.0,
+          "pdf_page": 57,
+          "line": "Profit after taxation 1,058,182,308 7,559,400,077",
+          "reason": "read from column 2022 (page declares amounts in Rupees (no thousand/million scale))"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2022",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 33768785938.0,
+          "pdf_value_pkr": 33768785938.0,
+          "stage_b_value_pkr": 33768785938.0,
+          "pdf_page": 57,
+          "line": "Sales - net 31 33,768,785,938 22,070,230,674",
+          "reason": "read from column 2022 (page declares amounts in Rupees (no thousand/million scale))"
+        }
+      ],
       "inputs": [
         {
           "ok": true,
@@ -814,6 +1163,8 @@
       "claimed_value": 34.25,
       "unit": "%",
       "pdf_value": 34.251568045029124,
+      "mixed_value": null,
+      "evidence_basis": "pdf_only",
       "pdf_value_pkr": null,
       "page_unit": "absolute",
       "page_scale": 1.0,
@@ -828,6 +1179,33 @@
       "independence": "independent_pdf",
       "explanation": "recomputed NetProfitMargin = NetIncome / Revenue x 100 from PDF-read inputs = 34.2516; claim 34.25 %; tolerance \u00b10.005",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "NetIncome",
+          "period": "FY2021",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 7559400077.0,
+          "pdf_value_pkr": 7559400077.0,
+          "stage_b_value_pkr": 7559400077.0,
+          "pdf_page": 57,
+          "line": "Profit after taxation 1,058,182,308 7,559,400,077",
+          "reason": "read from column 2021 (page declares amounts in Rupees (no thousand/million scale))"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2021",
+          "source": "pdf",
+          "status": "pdf_matches_stage_b",
+          "value_used_pkr": 22070230674.0,
+          "pdf_value_pkr": 22070230674.0,
+          "stage_b_value_pkr": 22070230674.0,
+          "pdf_page": 57,
+          "line": "Sales - net 31 33,768,785,938 22,070,230,674",
+          "reason": "read from column 2021 (page declares amounts in Rupees (no thousand/million scale))"
+        }
+      ],
       "inputs": [
         {
           "ok": true,

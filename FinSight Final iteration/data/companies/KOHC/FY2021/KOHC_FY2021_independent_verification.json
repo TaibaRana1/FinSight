@@ -48,6 +48,8 @@
         "claimed_value": 24.1,
         "unit": "PKR_billion",
         "pdf_value": 24.057375992,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": 24057375992.0,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -62,6 +64,21 @@
         "independence": "independent_pdf",
         "explanation": "PDF p.46 line 'Sales-net 25 24,057,375,992 11,300,240,540' gives 24,057,375,992 (absolute) = 24.0574 PKR_billion; claim 24.1 PKR_billion; tolerance \u00b10.05",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "Revenue",
+            "period": "FY2021",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 24057375992.0,
+            "pdf_value_pkr": 24057375992.0,
+            "stage_b_value_pkr": 24057375992.0,
+            "pdf_page": 46,
+            "line": "Sales-net 25 24,057,375,992 11,300,240,540",
+            "reason": "read from column 2021 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -131,6 +148,8 @@
         "claimed_value": 112.89,
         "unit": "%",
         "pdf_value": 112.89260088617547,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": null,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -145,6 +164,33 @@
         "independence": "independent_pdf",
         "explanation": "recomputed RevenueGrowth = (FY2021 - FY2020) / |FY2020| x 100 from PDF-read inputs = 112.8926; claim 112.89 %; tolerance \u00b10.005",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "Revenue",
+            "period": "FY2021",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 24057375992.0,
+            "pdf_value_pkr": 24057375992.0,
+            "stage_b_value_pkr": 24057375992.0,
+            "pdf_page": 46,
+            "line": "Sales-net 25 24,057,375,992 11,300,240,540",
+            "reason": "read from column 2021 (page declares amounts in Rupees (no thousand/million scale))"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2020",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 11300240540.0,
+            "pdf_value_pkr": 11300240540.0,
+            "stage_b_value_pkr": 11300240540.0,
+            "pdf_page": 46,
+            "line": "Sales-net 25 24,057,375,992 11,300,240,540",
+            "reason": "read from column 2020 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -234,6 +280,8 @@
         "claimed_value": 14.54,
         "unit": "%",
         "pdf_value": 14.538190898970257,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": null,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -248,6 +296,33 @@
         "independence": "independent_pdf",
         "explanation": "recomputed NetProfitMargin = NetIncome / Revenue x 100 from PDF-read inputs = 14.5382; claim 14.54 %; tolerance \u00b10.005",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "NetIncome",
+            "period": "FY2021",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 3497507247.0,
+            "pdf_value_pkr": 3497507247.0,
+            "stage_b_value_pkr": 3497507247.0,
+            "pdf_page": 46,
+            "line": "Profit / (loss) after taxation 3,497,507,247 (443,735,698)",
+            "reason": "read from column 2021 (page declares amounts in Rupees (no thousand/million scale))"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2021",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 24057375992.0,
+            "pdf_value_pkr": 24057375992.0,
+            "stage_b_value_pkr": 24057375992.0,
+            "pdf_page": 46,
+            "line": "Sales-net 25 24,057,375,992 11,300,240,540",
+            "reason": "read from column 2021 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -337,6 +412,8 @@
         "claimed_value": 1.3,
         "unit": "x",
         "pdf_value": 1.3006446691414963,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": null,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -351,6 +428,33 @@
         "independence": "independent_pdf",
         "explanation": "recomputed CurrentRatio = CurrentAssets / CurrentLiabilities from PDF-read inputs = 1.3006; claim 1.3 x; tolerance \u00b10.005",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "CurrentAssets",
+            "period": "FY2021",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 9848798714.0,
+            "pdf_value_pkr": 9848798714.0,
+            "stage_b_value_pkr": 9848798714.0,
+            "pdf_page": 45,
+            "line": "9,848,798,714 5,237,623,778",
+            "reason": "read from column 2021 (page declares amounts in Rupees (no thousand/million scale))"
+          },
+          {
+            "metric": "CurrentLiabilities",
+            "period": "FY2021",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 7572243940.0,
+            "pdf_value_pkr": 7572243940.0,
+            "stage_b_value_pkr": 7572243940.0,
+            "pdf_page": 44,
+            "line": "7,572,243,940 6,279,548,271",
+            "reason": "read from column 2021 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -439,6 +543,8 @@
         "claimed_value": 24.1,
         "unit": "PKR_billion",
         "pdf_value": 24.057375992,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": 24057375992.0,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -453,6 +559,21 @@
         "independence": "independent_pdf",
         "explanation": "PDF p.46 line 'Sales-net 25 24,057,375,992 11,300,240,540' gives 24,057,375,992 (absolute) = 24.0574 PKR_billion; claim 24.1 PKR_billion; tolerance \u00b10.05",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "Revenue",
+            "period": "FY2021",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 24057375992.0,
+            "pdf_value_pkr": 24057375992.0,
+            "stage_b_value_pkr": 24057375992.0,
+            "pdf_page": 46,
+            "line": "Sales-net 25 24,057,375,992 11,300,240,540",
+            "reason": "read from column 2021 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -521,6 +642,8 @@
         "claimed_value": 11.3,
         "unit": "PKR_billion",
         "pdf_value": 11.30024054,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": 11300240540.0,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -535,6 +658,21 @@
         "independence": "independent_pdf",
         "explanation": "PDF p.46 line 'Sales-net 25 24,057,375,992 11,300,240,540' gives 11,300,240,540 (absolute) = 11.3002 PKR_billion; claim 11.3 PKR_billion; tolerance \u00b10.05",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "Revenue",
+            "period": "FY2020",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 11300240540.0,
+            "pdf_value_pkr": 11300240540.0,
+            "stage_b_value_pkr": 11300240540.0,
+            "pdf_page": 46,
+            "line": "Sales-net 25 24,057,375,992 11,300,240,540",
+            "reason": "read from column 2020 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -603,6 +741,8 @@
         "claimed_value": 3.5,
         "unit": "PKR_billion",
         "pdf_value": 3.497507247,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": 3497507247.0,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -617,6 +757,21 @@
         "independence": "independent_pdf",
         "explanation": "PDF p.46 line 'Profit / (loss) after taxation 3,497,507,247 (443,735,698)' gives 3,497,507,247 (absolute) = 3.4975 PKR_billion; claim 3.5 PKR_billion; tolerance \u00b10.05",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "NetIncome",
+            "period": "FY2021",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 3497507247.0,
+            "pdf_value_pkr": 3497507247.0,
+            "stage_b_value_pkr": 3497507247.0,
+            "pdf_page": 46,
+            "line": "Profit / (loss) after taxation 3,497,507,247 (443,735,698)",
+            "reason": "read from column 2021 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -685,6 +840,8 @@
         "claimed_value": -0.4,
         "unit": "PKR_billion",
         "pdf_value": -0.443735698,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": -443735698.0,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -699,6 +856,21 @@
         "independence": "independent_pdf",
         "explanation": "PDF p.46 line 'Profit / (loss) after taxation 3,497,507,247 (443,735,698)' gives (443,735,698) (absolute) = -0.4437 PKR_billion; claim -0.4 PKR_billion; tolerance \u00b10.05",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "NetIncome",
+            "period": "FY2020",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": -443735698.0,
+            "pdf_value_pkr": -443735698.0,
+            "stage_b_value_pkr": -443735698.0,
+            "pdf_page": 46,
+            "line": "Profit / (loss) after taxation 3,497,507,247 (443,735,698)",
+            "reason": "read from column 2020 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -768,6 +940,8 @@
         "claimed_value": 24.8,
         "unit": "%",
         "pdf_value": 24.79634130082893,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": null,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -782,6 +956,33 @@
         "independence": "independent_pdf",
         "explanation": "recomputed GrossProfitMargin = GrossProfit / Revenue x 100 from PDF-read inputs = 24.7963; claim 24.8 %; tolerance \u00b10.005",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "GrossProfit",
+            "period": "FY2021",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 5965349059.0,
+            "pdf_value_pkr": 5965349059.0,
+            "stage_b_value_pkr": 5965349059.0,
+            "pdf_page": 46,
+            "line": "Gross Profit / (loss) 5,965,349,059 (24,320,312)",
+            "reason": "read from column 2021 (page declares amounts in Rupees (no thousand/million scale))"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2021",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 24057375992.0,
+            "pdf_value_pkr": 24057375992.0,
+            "stage_b_value_pkr": 24057375992.0,
+            "pdf_page": 46,
+            "line": "Sales-net 25 24,057,375,992 11,300,240,540",
+            "reason": "read from column 2021 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -839,7 +1040,7 @@
       "value_basis": null,
       "source_filing": null,
       "status": "Supported",
-      "reason": "Original PDF check inconclusive: ratio inputs not all read from PDF: FY2021 TotalLiabilities: derived as TotalAssets - TotalEquity; input TotalAssets not read from PDF: line item 'Total assets' not found on page | Reference store: Claimed 0.62 x agrees with computed DebtToEquity 0.6238152184 (rounded 0.62) within tolerance 0.005; NOTE: limited independence \u2014 reference evidence is not fully separate from the generation filing family for this claim",
+      "reason": "Original PDF check inconclusive: ratio inputs not all read from PDF: FY2021 TotalLiabilities: derived as TotalAssets - TotalEquity; input TotalEquity not read from PDF: line item 'Total equity' not found on page | Reference store: Claimed 0.62 x agrees with computed DebtToEquity 0.6238152184 (rounded 0.62) within tolerance 0.005; NOTE: limited independence \u2014 reference evidence is not fully separate from the generation filing family for this claim",
       "evidence_ids": [
         "KOHC-FY2021-DebtToEquity",
         "KOHC-FY2021-TotalLiabilities",
@@ -871,6 +1072,8 @@
         "claimed_value": 0.62,
         "unit": "x",
         "pdf_value": null,
+        "mixed_value": null,
+        "evidence_basis": "none",
         "pdf_value_pkr": null,
         "page_unit": null,
         "page_scale": null,
@@ -883,28 +1086,89 @@
         "outcome": "Unverifiable",
         "method": "pdf_ratio_recompute",
         "independence": "unverifiable",
-        "explanation": "ratio inputs not all read from PDF: FY2021 TotalLiabilities: derived as TotalAssets - TotalEquity; input TotalAssets not read from PDF: line item 'Total assets' not found on page",
+        "explanation": "ratio inputs not all read from PDF: FY2021 TotalLiabilities: derived as TotalAssets - TotalEquity; input TotalEquity not read from PDF: line item 'Total equity' not found on page",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "TotalLiabilities",
+            "period": "FY2021",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 13863382066.0,
+            "pdf_page": 45,
+            "line": null,
+            "reason": "derived as TotalAssets - TotalEquity; input TotalEquity not read from PDF: line item 'Total equity' not found on page",
+            "components": [
+              {
+                "metric": "TotalAssets",
+                "period": "FY2021",
+                "source": "pdf",
+                "status": "pdf_matches_stage_b",
+                "value_used_pkr": 36086921437.0,
+                "pdf_value_pkr": 36086921437.0,
+                "stage_b_value_pkr": 36086921437.0,
+                "pdf_page": 45,
+                "line": "36,086,921,437 31,756,667,306",
+                "reason": "read from column 2021 (page declares amounts in Rupees (no thousand/million scale)); unlabelled grand total = non-current assets subtotal 26,238,122,723 + current assets subtotal 9,848,798,714"
+              },
+              {
+                "metric": "TotalEquity",
+                "period": "FY2021",
+                "source": "not_read",
+                "status": "not_read_from_pdf",
+                "value_used_pkr": null,
+                "pdf_value_pkr": null,
+                "stage_b_value_pkr": 22223539371.0,
+                "pdf_page": 44,
+                "line": null,
+                "reason": "line item 'Total equity' not found on page"
+              }
+            ]
+          },
+          {
+            "metric": "TotalEquity",
+            "period": "FY2021",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 22223539371.0,
+            "pdf_page": 44,
+            "line": null,
+            "reason": "line item 'Total equity' not found on page"
+          }
+        ],
         "inputs": [
           {
             "ok": false,
             "metric": "TotalLiabilities",
             "period": "FY2021",
-            "reason": "derived as TotalAssets - TotalEquity; input TotalAssets not read from PDF: line item 'Total assets' not found on page",
+            "reason": "derived as TotalAssets - TotalEquity; input TotalEquity not read from PDF: line item 'Total equity' not found on page",
             "pdf_path": "data/raw/psx/cement/KOHC/annual/FY2021.pdf",
             "pdf_page": 45,
             "value_basis": "current",
             "stage_b_value": 13863382066.0,
             "components": [
               {
-                "ok": false,
+                "ok": true,
                 "metric": "TotalAssets",
                 "period": "FY2021",
-                "reason": "line item 'Total assets' not found on page",
+                "reason": "read from column 2021 (page declares amounts in Rupees (no thousand/million scale)); unlabelled grand total = non-current assets subtotal 26,238,122,723 + current assets subtotal 9,848,798,714",
+                "value_pkr": 36086921437.0,
+                "unit": "absolute",
+                "scale": 1.0,
                 "pdf_path": "data/raw/psx/cement/KOHC/annual/FY2021.pdf",
                 "pdf_page": 45,
+                "statement": "FINANCIAL POSITION (title on p.44; two-page statement)",
+                "line": "36,086,921,437 31,756,667,306",
+                "value_text": "36,086,921,437",
+                "extraction_mode": "layout",
                 "value_basis": "current",
                 "stage_b_value": 36086921437.0,
+                "pdf_sha256": "862c3e0300dd3aeec43ca1e86840559ad90bd32dab7f9493583e2c3b2f5b57e2",
                 "rejected_evidence": false,
                 "pdf_filename": "FY2021.pdf"
               },
@@ -922,6 +1186,7 @@
               }
             ],
             "rejected_evidence": false,
+            "derived_op": "subtract",
             "pdf_filename": "FY2021.pdf"
           },
           {
@@ -952,7 +1217,7 @@
       "value_basis": "restated",
       "source_filing": "AR2021",
       "status": "Supported",
-      "reason": "Original PDF check inconclusive: ratio inputs not all read from PDF: FY2020 TotalLiabilities: derived as TotalAssets - TotalEquity; input TotalAssets not read from PDF: line item 'Total assets' not found on page | Reference store: Claimed 0.7 x agrees with computed DebtToEquity [restated] 0.6957986481 (rounded 0.7) within tolerance 0.005; NOTE: limited independence \u2014 reference evidence is not fully separate from the generation filing family for this claim",
+      "reason": "Original PDF check inconclusive: ratio inputs not all read from PDF: FY2020 TotalLiabilities: derived as TotalAssets - TotalEquity; input TotalEquity not read from PDF: line item 'Total equity' not found on page | Reference store: Claimed 0.7 x agrees with computed DebtToEquity [restated] 0.6957986481 (rounded 0.7) within tolerance 0.005; NOTE: limited independence \u2014 reference evidence is not fully separate from the generation filing family for this claim",
       "evidence_ids": [
         "KOHC-FY2020-DebtToEquity",
         "KOHC-REF-FY2020-TotalLiabilities",
@@ -984,6 +1249,8 @@
         "claimed_value": 0.7,
         "unit": "x",
         "pdf_value": null,
+        "mixed_value": null,
+        "evidence_basis": "none",
         "pdf_value_pkr": null,
         "page_unit": null,
         "page_scale": null,
@@ -996,28 +1263,89 @@
         "outcome": "Unverifiable",
         "method": "pdf_ratio_recompute",
         "independence": "unverifiable",
-        "explanation": "ratio inputs not all read from PDF: FY2020 TotalLiabilities: derived as TotalAssets - TotalEquity; input TotalAssets not read from PDF: line item 'Total assets' not found on page",
+        "explanation": "ratio inputs not all read from PDF: FY2020 TotalLiabilities: derived as TotalAssets - TotalEquity; input TotalEquity not read from PDF: line item 'Total equity' not found on page",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "TotalLiabilities",
+            "period": "FY2020",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 13029993982.0,
+            "pdf_page": 45,
+            "line": null,
+            "reason": "derived as TotalAssets - TotalEquity; input TotalEquity not read from PDF: line item 'Total equity' not found on page",
+            "components": [
+              {
+                "metric": "TotalAssets",
+                "period": "FY2020",
+                "source": "pdf",
+                "status": "pdf_matches_stage_b",
+                "value_used_pkr": 31756667306.0,
+                "pdf_value_pkr": 31756667306.0,
+                "stage_b_value_pkr": 31756667306.0,
+                "pdf_page": 45,
+                "line": "36,086,921,437 31,756,667,306",
+                "reason": "read from column 2020 (page declares amounts in Rupees (no thousand/million scale)); unlabelled grand total = non-current assets subtotal 26,519,043,528 + current assets subtotal 5,237,623,778"
+              },
+              {
+                "metric": "TotalEquity",
+                "period": "FY2020",
+                "source": "not_read",
+                "status": "not_read_from_pdf",
+                "value_used_pkr": null,
+                "pdf_value_pkr": null,
+                "stage_b_value_pkr": 18726673324.0,
+                "pdf_page": 44,
+                "line": null,
+                "reason": "line item 'Total equity' not found on page"
+              }
+            ]
+          },
+          {
+            "metric": "TotalEquity",
+            "period": "FY2020",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 18726673324.0,
+            "pdf_page": 44,
+            "line": null,
+            "reason": "line item 'Total equity' not found on page"
+          }
+        ],
         "inputs": [
           {
             "ok": false,
             "metric": "TotalLiabilities",
             "period": "FY2020",
-            "reason": "derived as TotalAssets - TotalEquity; input TotalAssets not read from PDF: line item 'Total assets' not found on page",
+            "reason": "derived as TotalAssets - TotalEquity; input TotalEquity not read from PDF: line item 'Total equity' not found on page",
             "pdf_path": "data/raw/psx/cement/KOHC/annual/FY2021.pdf",
             "pdf_page": 45,
             "value_basis": "restated",
             "stage_b_value": 13029993982.0,
             "components": [
               {
-                "ok": false,
+                "ok": true,
                 "metric": "TotalAssets",
                 "period": "FY2020",
-                "reason": "line item 'Total assets' not found on page",
+                "reason": "read from column 2020 (page declares amounts in Rupees (no thousand/million scale)); unlabelled grand total = non-current assets subtotal 26,519,043,528 + current assets subtotal 5,237,623,778",
+                "value_pkr": 31756667306.0,
+                "unit": "absolute",
+                "scale": 1.0,
                 "pdf_path": "data/raw/psx/cement/KOHC/annual/FY2021.pdf",
                 "pdf_page": 45,
+                "statement": "FINANCIAL POSITION (title on p.44; two-page statement)",
+                "line": "36,086,921,437 31,756,667,306",
+                "value_text": "31,756,667,306",
+                "extraction_mode": "layout",
                 "value_basis": "restated",
                 "stage_b_value": 31756667306.0,
+                "pdf_sha256": "862c3e0300dd3aeec43ca1e86840559ad90bd32dab7f9493583e2c3b2f5b57e2",
                 "rejected_evidence": false,
                 "pdf_filename": "FY2021.pdf"
               },
@@ -1035,6 +1363,7 @@
               }
             ],
             "rejected_evidence": false,
+            "derived_op": "subtract",
             "pdf_filename": "FY2021.pdf"
           },
           {
@@ -1097,6 +1426,8 @@
         "claimed_value": 1.3,
         "unit": "x",
         "pdf_value": 1.3006446691414963,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": null,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -1111,6 +1442,33 @@
         "independence": "independent_pdf",
         "explanation": "recomputed CurrentRatio = CurrentAssets / CurrentLiabilities from PDF-read inputs = 1.3006; claim 1.3 x; tolerance \u00b10.005",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "CurrentAssets",
+            "period": "FY2021",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 9848798714.0,
+            "pdf_value_pkr": 9848798714.0,
+            "stage_b_value_pkr": 9848798714.0,
+            "pdf_page": 45,
+            "line": "9,848,798,714 5,237,623,778",
+            "reason": "read from column 2021 (page declares amounts in Rupees (no thousand/million scale))"
+          },
+          {
+            "metric": "CurrentLiabilities",
+            "period": "FY2021",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 7572243940.0,
+            "pdf_value_pkr": 7572243940.0,
+            "stage_b_value_pkr": 7572243940.0,
+            "pdf_page": 44,
+            "line": "7,572,243,940 6,279,548,271",
+            "reason": "read from column 2021 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -1200,6 +1558,8 @@
         "claimed_value": 0.83,
         "unit": "x",
         "pdf_value": 0.8340765214256285,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": null,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -1214,6 +1574,33 @@
         "independence": "independent_pdf",
         "explanation": "recomputed CurrentRatio = CurrentAssets / CurrentLiabilities from PDF-read inputs = 0.8341; claim 0.83 x; tolerance \u00b10.005",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "CurrentAssets",
+            "period": "FY2020",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 5237623778.0,
+            "pdf_value_pkr": 5237623778.0,
+            "stage_b_value_pkr": 5237623778.0,
+            "pdf_page": 45,
+            "line": "9,848,798,714 5,237,623,778",
+            "reason": "read from column 2020 (page declares amounts in Rupees (no thousand/million scale))"
+          },
+          {
+            "metric": "CurrentLiabilities",
+            "period": "FY2020",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 6279548271.0,
+            "pdf_value_pkr": 6279548271.0,
+            "stage_b_value_pkr": 6279548271.0,
+            "pdf_page": 44,
+            "line": "7,572,243,940 6,279,548,271",
+            "reason": "read from column 2020 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -1303,6 +1690,8 @@
         "claimed_value": 24.8,
         "unit": "%",
         "pdf_value": 24.79634130082893,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": null,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -1317,6 +1706,33 @@
         "independence": "independent_pdf",
         "explanation": "recomputed GrossProfitMargin = GrossProfit / Revenue x 100 from PDF-read inputs = 24.7963; claim 24.8 %; tolerance \u00b10.005",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "GrossProfit",
+            "period": "FY2021",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 5965349059.0,
+            "pdf_value_pkr": 5965349059.0,
+            "stage_b_value_pkr": 5965349059.0,
+            "pdf_page": 46,
+            "line": "Gross Profit / (loss) 5,965,349,059 (24,320,312)",
+            "reason": "read from column 2021 (page declares amounts in Rupees (no thousand/million scale))"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2021",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 24057375992.0,
+            "pdf_value_pkr": 24057375992.0,
+            "stage_b_value_pkr": 24057375992.0,
+            "pdf_page": 46,
+            "line": "Sales-net 25 24,057,375,992 11,300,240,540",
+            "reason": "read from column 2021 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -1406,6 +1822,8 @@
         "claimed_value": -0.22,
         "unit": "%",
         "pdf_value": -0.215219418683277,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": null,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -1420,6 +1838,33 @@
         "independence": "independent_pdf",
         "explanation": "recomputed GrossProfitMargin = GrossProfit / Revenue x 100 from PDF-read inputs = -0.2152; claim -0.22 %; tolerance \u00b10.005",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "GrossProfit",
+            "period": "FY2020",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": -24320312.0,
+            "pdf_value_pkr": -24320312.0,
+            "stage_b_value_pkr": -24320312.0,
+            "pdf_page": 46,
+            "line": "Gross Profit / (loss) 5,965,349,059 (24,320,312)",
+            "reason": "read from column 2020 (page declares amounts in Rupees (no thousand/million scale))"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2020",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 11300240540.0,
+            "pdf_value_pkr": 11300240540.0,
+            "stage_b_value_pkr": 11300240540.0,
+            "pdf_page": 46,
+            "line": "Sales-net 25 24,057,375,992 11,300,240,540",
+            "reason": "read from column 2020 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -1509,6 +1954,8 @@
         "claimed_value": 14.54,
         "unit": "%",
         "pdf_value": 14.538190898970257,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": null,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -1523,6 +1970,33 @@
         "independence": "independent_pdf",
         "explanation": "recomputed NetProfitMargin = NetIncome / Revenue x 100 from PDF-read inputs = 14.5382; claim 14.54 %; tolerance \u00b10.005",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "NetIncome",
+            "period": "FY2021",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 3497507247.0,
+            "pdf_value_pkr": 3497507247.0,
+            "stage_b_value_pkr": 3497507247.0,
+            "pdf_page": 46,
+            "line": "Profit / (loss) after taxation 3,497,507,247 (443,735,698)",
+            "reason": "read from column 2021 (page declares amounts in Rupees (no thousand/million scale))"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2021",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 24057375992.0,
+            "pdf_value_pkr": 24057375992.0,
+            "stage_b_value_pkr": 24057375992.0,
+            "pdf_page": 46,
+            "line": "Sales-net 25 24,057,375,992 11,300,240,540",
+            "reason": "read from column 2021 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -1612,6 +2086,8 @@
         "claimed_value": -3.93,
         "unit": "%",
         "pdf_value": -3.9267809957609985,
+        "mixed_value": null,
+        "evidence_basis": "pdf_only",
         "pdf_value_pkr": null,
         "page_unit": "absolute",
         "page_scale": 1.0,
@@ -1626,6 +2102,33 @@
         "independence": "independent_pdf",
         "explanation": "recomputed NetProfitMargin = NetIncome / Revenue x 100 from PDF-read inputs = -3.9268; claim -3.93 %; tolerance \u00b10.005",
         "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "NetIncome",
+            "period": "FY2020",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": -443735698.0,
+            "pdf_value_pkr": -443735698.0,
+            "stage_b_value_pkr": -443735698.0,
+            "pdf_page": 46,
+            "line": "Profit / (loss) after taxation 3,497,507,247 (443,735,698)",
+            "reason": "read from column 2020 (page declares amounts in Rupees (no thousand/million scale))"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2020",
+            "source": "pdf",
+            "status": "pdf_matches_stage_b",
+            "value_used_pkr": 11300240540.0,
+            "pdf_value_pkr": 11300240540.0,
+            "stage_b_value_pkr": 11300240540.0,
+            "pdf_page": 46,
+            "line": "Sales-net 25 24,057,375,992 11,300,240,540",
+            "reason": "read from column 2020 (page declares amounts in Rupees (no thousand/million scale))"
+          }
+        ],
         "inputs": [
           {
             "ok": true,
@@ -1681,8 +2184,10 @@
     "logical_issues": 0,
     "independent_pdf_supported": 15,
     "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
     "limited_independence_supported": 2,
     "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
     "extraction_errors_detected": 0
   },
   "note": "Verification used the independent/reference evidence store. Claims marked limited_independence are not fully dual-sourced.",
@@ -1712,10 +2217,10 @@
     "passed": true
   },
   "pdf_verification": {
-    "method": "pdf_line_item_v1",
-    "checked_at": "2026-12-08T06:45:40.715027+00:00",
+    "method": "pdf_line_item_v2",
+    "checked_at": "2026-12-08T06:59:53.782042+00:00",
     "check_mode": "pipeline_run",
-    "description": "Each numeric claim is compared with the figure read from the original annual-report PDF page (pypdf text), using Stage B / curated facts only to locate the PDF, page and line label. Ratios are recomputed from PDF-read inputs. No LLM.",
+    "description": "Each numeric claim is compared with the figure read from the original annual-report PDF page (pypdf text), using Stage B / curated facts only to locate the PDF, page and line label. Ratios are recomputed from PDF-read inputs. When the PDF disproves an input but cannot supply another, the claim is re-evaluated with mixed evidence (mixed_value, independence 'mixed_evidence'), never counted as independent PDF evidence and never Supported. No LLM.",
     "pdfs": [
       {
         "path": "data/raw/psx/cement/KOHC/annual/FY2021.pdf",
@@ -1727,6 +2232,9 @@
       "supported": 15,
       "contradicted": 0,
       "unverifiable": 2,
+      "contradicted_independent_pdf": 0,
+      "contradicted_mixed_evidence": 0,
+      "input_contradicted_unconfirmed": 0,
       "extraction_errors_detected": 0,
       "evidence_rejected": 0
     }

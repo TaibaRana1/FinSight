@@ -251,7 +251,8 @@
     set("mid2-trust-pdf", pct(t.independent_pdf_pct));
     set("mid2-trust-limited", pct(t.limited_independence_pct));
     set("mid2-trust-unverifiable", pct(t.unverifiable_pct));
-    set("mid2-trust-contradicted", pct(t.contradicted_pct));
+    set("mid2-trust-contradicted", pct(t.pdf_contradicted_pct != null ? t.pdf_contradicted_pct : t.contradicted_pct));
+    set("mid2-trust-mixed", pct(t.mixed_contradicted_pct));
     const pv = data.pdf_verification;
     const when = pv && pv.checked_at ? new Date(pv.checked_at).toLocaleString() : null;
     set("mid2-pdf-check-note", !pv
@@ -301,6 +302,7 @@
   const MODE_LABEL = {
     independent_pdf: "Independently Verified (PDF)",
     unverifiable: "Unverifiable",
+    mixed_evidence: "Contradicted using mixed evidence (PDF + Stage B)",
     independent: "Prior-year filing cross-check (Stage B data; PDF not re-read)",
     limited_independence: "Limited independence (same-source check)",
     generation: "Generation closed loop (circular)",
@@ -520,6 +522,13 @@
     }).join("");
   }
 
+  function inputSourcesHtml(row) {
+    const srcs = row.input_sources || [];
+    if (srcs.length < 2 && row.evidence_basis !== "mixed") return "";
+    const fmt = (v) => (v == null ? "—" : Number(v).toLocaleString());
+    return `<br><small>Inputs: ${srcs.map((s) => `${escapeHtml(`${s.period} ${s.metric}`)} = ${escapeHtml(fmt(s.value_used_pkr))} from ${escapeHtml(s.source_label)} (${escapeHtml(String(s.status || "").replaceAll("_", " "))})`).join("; ")}</small>`;
+  }
+
   function verificationRowHtml(row) {
     return `
       <tr>
@@ -529,7 +538,7 @@
         <td>${escapeHtml(row.value_basis || "—")}</td>
         <td>${escapeHtml(row.claimed_display)}</td>
         <td>${escapeHtml(row.verified_display)}</td>
-        <td>${escapeHtml(row.pdf_value_display || "—")}</td>
+        <td>${escapeHtml(row.pdf_value_display || "—")}${row.mixed_value_display ? `<br><small>mixed (PDF + Stage B): ${escapeHtml(row.mixed_value_display)}</small>` : ""}</td>
         <td class="verdict--${statusClass(row.status)}">${escapeHtml(row.status)}</td>
         <td>${escapeHtml(row.independence_label || modeText(row.verification_mode))}</td>
         <td>${(row.pdf_sources || []).length
@@ -537,7 +546,7 @@
           : escapeHtml(row.source || "—")}</td>
         <td>${row.temporal_ok ? "Yes" : "No"}</td>
         <td>${escapeHtml((row.evidence_ids || []).join(", "))}</td>
-        <td>${escapeHtml(row.pdf_explanation ? `PDF: ${row.pdf_explanation}` : row.reason)}${row.extraction_error_detected ? "<br><strong>Extraction error detected: Stage B value differs from the PDF.</strong>" : ""}</td>
+        <td>${escapeHtml(row.pdf_explanation ? `PDF: ${row.pdf_explanation}` : row.reason)}${row.extraction_error_detected ? "<br><strong>Extraction error detected: Stage B value differs from the PDF.</strong>" : ""}${inputSourcesHtml(row)}</td>
       </tr>
     `;
   }

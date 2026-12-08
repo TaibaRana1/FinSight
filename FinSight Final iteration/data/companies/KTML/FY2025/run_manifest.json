@@ -5,7 +5,7 @@
   "report_type": "company_report",
   "basis": "consolidated",
   "tier": 1,
-  "generated_at": "2026-12-08T06:45:45.848044+00:00",
+  "generated_at": "2026-12-08T07:00:05.362255+00:00",
   "data_source": "stage_b_corrected_observations",
   "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
   "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
@@ -103,8 +103,10 @@
     "logical_issues": 0,
     "independent_pdf_supported": 17,
     "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
     "limited_independence_supported": 0,
     "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
     "extraction_errors_detected": 0
   },
   "outputs": {
@@ -126,7 +128,7 @@
     },
     "reference_path": {
       "path": "data/companies/KTML/FY2025/KTML_FY2025_independent_reference.json",
-      "sha256": "1490787daacb16178d5fd7faa0b050e84655c81cf5c45ab83924dc611f01218f"
+      "sha256": "bf5b7c004dcd8d15fabaa156c11cada131850d266ac5f40689b1d81a9625cc9b"
     },
     "report_txt_path": {
       "path": "data/companies/KTML/FY2025/KTML_FY2025_report.txt",
@@ -134,11 +136,11 @@
     },
     "report_json_path": {
       "path": "data/companies/KTML/FY2025/KTML_FY2025_report.json",
-      "sha256": "397d4530a99ca31986a62e61bffa5263e34d35337448b59fcc7590bbb59d6496"
+      "sha256": "6b256495fbd7979e6d5ed8a9cf9039daec440ceaeefa5d2b967818b342f408fd"
     },
     "claims_path": {
       "path": "data/companies/KTML/FY2025/KTML_FY2025_claims.json",
-      "sha256": "d41b43af6c3d416e8adbf3ce181501b372ac41c8aaf4fb47d2310709d14dcbb1"
+      "sha256": "0f420eef95a0ab9c04370342fe4bd5c5705094b0baad8f9fde011fe365e4dcad"
     },
     "verification_path": {
       "path": "data/companies/KTML/FY2025/KTML_FY2025_verification.json",
@@ -146,19 +148,19 @@
     },
     "independent_verification_path": {
       "path": "data/companies/KTML/FY2025/KTML_FY2025_independent_verification.json",
-      "sha256": "ba11108e719c847b964248f71db6d3c27c0f5e401996bb749b2d81c5ce2899cd"
+      "sha256": "fba5f0d5fea038ee9e6deef40a05180d7bc3ed0d2510ee31fc8a431e27a127ce"
     },
     "pdf_verification_path": {
       "path": "data/companies/KTML/FY2025/KTML_FY2025_pdf_verification.json",
-      "sha256": "5a307fcecbea0ae4126b9102cab315fd5ee4851cab869cf5a9e621b2acc1bfb9"
+      "sha256": "0c2e195a96aec63873af2c0bd00e53c3a7be20361c67e23fb87be7003664d0d4"
     },
     "refinement_path": {
       "path": "data/companies/KTML/FY2025/KTML_FY2025_refinement.json",
-      "sha256": "7733b4f200b4288607c7fcdc39a3038003b8e8a12934fdb6c0dd65fd34dcb1c3"
+      "sha256": "a124dc9999841815b43bf38e9f66508c8d80343223c862a9be6efb6a9009a5bd"
     },
     "summary_path": {
       "path": "data/companies/KTML/FY2025/KTML_FY2025_mid2_pipeline_summary.json",
-      "sha256": "949383669f97d1cd3310e519b43d2fa0dd3ddd2e119d986cc15af8cc861cf18d"
+      "sha256": "c29f1310c2b70b89e4b65705ee227abf9c61fbaa4303e8bb185ba83deddcce41"
     }
   }
 }

@@ -1,10 +1,10 @@
 {
   "entity": "FML",
   "period": "FY2025",
-  "method": "pdf_line_item_v1",
-  "checked_at": "2026-12-08T06:45:32.934860+00:00",
+  "method": "pdf_line_item_v2",
+  "checked_at": "2026-12-08T06:59:27.196004+00:00",
   "check_mode": "pipeline_run",
-  "description": "Each numeric claim is compared with the figure read from the original annual-report PDF page (pypdf text), using Stage B / curated facts only to locate the PDF, page and line label. Ratios are recomputed from PDF-read inputs. No LLM.",
+  "description": "Each numeric claim is compared with the figure read from the original annual-report PDF page (pypdf text), using Stage B / curated facts only to locate the PDF, page and line label. Ratios are recomputed from PDF-read inputs. When the PDF disproves an input but cannot supply another, the claim is re-evaluated with mixed evidence (mixed_value, independence 'mixed_evidence'), never counted as independent PDF evidence and never Supported. No LLM.",
   "pdfs": [
     {
       "path": "data/raw/psx/textile/FML/annual/FY2025.pdf",
@@ -16,6 +16,9 @@
     "supported": 0,
     "contradicted": 0,
     "unverifiable": 17,
+    "contradicted_independent_pdf": 0,
+    "contradicted_mixed_evidence": 0,
+    "input_contradicted_unconfirmed": 0,
     "extraction_errors_detected": 0,
     "evidence_rejected": 0
   },
@@ -28,6 +31,8 @@
       "claimed_value": 66.1,
       "unit": "PKR_billion",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -42,6 +47,21 @@
       "independence": "unverifiable",
       "explanation": "PDF figure not established: column years not identified on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "Revenue",
+          "period": "FY2025",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 66110531000.0,
+          "pdf_page": 86,
+          "line": null,
+          "reason": "column years not identified on page"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -65,6 +85,8 @@
       "claimed_value": -5.23,
       "unit": "%",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -79,6 +101,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2025 Revenue: column years not identified on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "Revenue",
+          "period": "FY2025",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 66110531000.0,
+          "pdf_page": 86,
+          "line": null,
+          "reason": "column years not identified on page"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2024",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 69757601000.0,
+          "pdf_page": 86,
+          "line": null,
+          "reason": "column years not identified on page"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -114,6 +163,8 @@
       "claimed_value": 0.15,
       "unit": "%",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -128,6 +179,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2025 NetIncome: column years not identified on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "NetIncome",
+          "period": "FY2025",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 99023000.0,
+          "pdf_page": 86,
+          "line": null,
+          "reason": "column years not identified on page"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2025",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 66110531000.0,
+          "pdf_page": 86,
+          "line": null,
+          "reason": "column years not identified on page"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -163,6 +241,8 @@
       "claimed_value": 1.05,
       "unit": "x",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -177,6 +257,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2025 CurrentAssets: column years not identified on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "CurrentAssets",
+          "period": "FY2025",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 46025450000.0,
+          "pdf_page": 86,
+          "line": null,
+          "reason": "column years not identified on page"
+        },
+        {
+          "metric": "CurrentLiabilities",
+          "period": "FY2025",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 43918019000.0,
+          "pdf_page": 86,
+          "line": null,
+          "reason": "column years not identified on page"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -212,6 +319,8 @@
       "claimed_value": 66.1,
       "unit": "PKR_billion",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -226,6 +335,21 @@
       "independence": "unverifiable",
       "explanation": "PDF figure not established: column years not identified on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "Revenue",
+          "period": "FY2025",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 66110531000.0,
+          "pdf_page": 86,
+          "line": null,
+          "reason": "column years not identified on page"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -249,6 +373,8 @@
       "claimed_value": 69.8,
       "unit": "PKR_billion",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -263,6 +389,21 @@
       "independence": "unverifiable",
       "explanation": "PDF figure not established: column years not identified on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "Revenue",
+          "period": "FY2024",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 69757601000.0,
+          "pdf_page": 86,
+          "line": null,
+          "reason": "column years not identified on page"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -286,6 +427,8 @@
       "claimed_value": 0.1,
       "unit": "PKR_billion",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -300,6 +443,21 @@
       "independence": "unverifiable",
       "explanation": "PDF figure not established: column years not identified on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "NetIncome",
+          "period": "FY2025",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 99023000.0,
+          "pdf_page": 86,
+          "line": null,
+          "reason": "column years not identified on page"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -323,6 +481,8 @@
       "claimed_value": 0.6,
       "unit": "PKR_billion",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -337,6 +497,21 @@
       "independence": "unverifiable",
       "explanation": "PDF figure not established: column years not identified on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "NetIncome",
+          "period": "FY2024",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 572341000.0,
+          "pdf_page": 86,
+          "line": null,
+          "reason": "column years not identified on page"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -360,6 +535,8 @@
       "claimed_value": 13.67,
       "unit": "%",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -374,6 +551,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2025 GrossProfit: column years not identified on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "GrossProfit",
+          "period": "FY2025",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 9039716000.0,
+          "pdf_page": 86,
+          "line": null,
+          "reason": "column years not identified on page"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2025",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 66110531000.0,
+          "pdf_page": 86,
+          "line": null,
+          "reason": "column years not identified on page"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -409,6 +613,8 @@
       "claimed_value": 1.48,
       "unit": "x",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -423,6 +629,59 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2025 TotalLiabilities: derived as TotalAssets - TotalEquity; input TotalAssets not read from PDF: column years not identified on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "TotalLiabilities",
+          "period": "FY2025",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 50060852000.0,
+          "pdf_page": 86,
+          "line": null,
+          "reason": "derived as TotalAssets - TotalEquity; input TotalAssets not read from PDF: column years not identified on page",
+          "components": [
+            {
+              "metric": "TotalAssets",
+              "period": "FY2025",
+              "source": "not_read",
+              "status": "not_read_from_pdf",
+              "value_used_pkr": null,
+              "pdf_value_pkr": null,
+              "stage_b_value_pkr": 83817015000.0,
+              "pdf_page": 86,
+              "line": null,
+              "reason": "column years not identified on page"
+            },
+            {
+              "metric": "TotalEquity",
+              "period": "FY2025",
+              "source": "not_read",
+              "status": "not_read_from_pdf",
+              "value_used_pkr": null,
+              "pdf_value_pkr": null,
+              "stage_b_value_pkr": 33756163000.0,
+              "pdf_page": 86,
+              "line": null,
+              "reason": "column years not identified on page"
+            }
+          ]
+        },
+        {
+          "metric": "TotalEquity",
+          "period": "FY2025",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 33756163000.0,
+          "pdf_page": 86,
+          "line": null,
+          "reason": "column years not identified on page"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -460,6 +719,7 @@
             }
           ],
           "rejected_evidence": false,
+          "derived_op": "subtract",
           "pdf_filename": "FY2025.pdf"
         },
         {
@@ -484,6 +744,8 @@
       "claimed_value": 1.4,
       "unit": "x",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -498,6 +760,59 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2024 TotalLiabilities: derived as TotalAssets - TotalEquity; input TotalAssets not read from PDF: column years not identified on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "TotalLiabilities",
+          "period": "FY2024",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 47222903000.0,
+          "pdf_page": 86,
+          "line": null,
+          "reason": "derived as TotalAssets - TotalEquity; input TotalAssets not read from PDF: column years not identified on page",
+          "components": [
+            {
+              "metric": "TotalAssets",
+              "period": "FY2024",
+              "source": "not_read",
+              "status": "not_read_from_pdf",
+              "value_used_pkr": null,
+              "pdf_value_pkr": null,
+              "stage_b_value_pkr": 80880043000.0,
+              "pdf_page": 86,
+              "line": null,
+              "reason": "column years not identified on page"
+            },
+            {
+              "metric": "TotalEquity",
+              "period": "FY2024",
+              "source": "not_read",
+              "status": "not_read_from_pdf",
+              "value_used_pkr": null,
+              "pdf_value_pkr": null,
+              "stage_b_value_pkr": 33657140000.0,
+              "pdf_page": 86,
+              "line": null,
+              "reason": "column years not identified on page"
+            }
+          ]
+        },
+        {
+          "metric": "TotalEquity",
+          "period": "FY2024",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 33657140000.0,
+          "pdf_page": 86,
+          "line": null,
+          "reason": "column years not identified on page"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -535,6 +850,7 @@
             }
           ],
           "rejected_evidence": false,
+          "derived_op": "subtract",
           "pdf_filename": "FY2025.pdf"
         },
         {
@@ -559,6 +875,8 @@
       "claimed_value": 1.05,
       "unit": "x",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -573,6 +891,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2025 CurrentAssets: column years not identified on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "CurrentAssets",
+          "period": "FY2025",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 46025450000.0,
+          "pdf_page": 86,
+          "line": null,
+          "reason": "column years not identified on page"
+        },
+        {
+          "metric": "CurrentLiabilities",
+          "period": "FY2025",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 43918019000.0,
+          "pdf_page": 86,
+          "line": null,
+          "reason": "column years not identified on page"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -608,6 +953,8 @@
       "claimed_value": 1.14,
       "unit": "x",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -622,6 +969,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2024 CurrentAssets: column years not identified on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "CurrentAssets",
+          "period": "FY2024",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 44097776000.0,
+          "pdf_page": 86,
+          "line": null,
+          "reason": "column years not identified on page"
+        },
+        {
+          "metric": "CurrentLiabilities",
+          "period": "FY2024",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 38787278000.0,
+          "pdf_page": 86,
+          "line": null,
+          "reason": "column years not identified on page"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -657,6 +1031,8 @@
       "claimed_value": 13.67,
       "unit": "%",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -671,6 +1047,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2025 GrossProfit: column years not identified on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "GrossProfit",
+          "period": "FY2025",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 9039716000.0,
+          "pdf_page": 86,
+          "line": null,
+          "reason": "column years not identified on page"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2025",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 66110531000.0,
+          "pdf_page": 86,
+          "line": null,
+          "reason": "column years not identified on page"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -706,6 +1109,8 @@
       "claimed_value": 16.96,
       "unit": "%",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -720,6 +1125,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2024 GrossProfit: column years not identified on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "GrossProfit",
+          "period": "FY2024",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 11832201000.0,
+          "pdf_page": 86,
+          "line": null,
+          "reason": "column years not identified on page"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2024",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 69757601000.0,
+          "pdf_page": 86,
+          "line": null,
+          "reason": "column years not identified on page"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -755,6 +1187,8 @@
       "claimed_value": 0.15,
       "unit": "%",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -769,6 +1203,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2025 NetIncome: column years not identified on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "NetIncome",
+          "period": "FY2025",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 99023000.0,
+          "pdf_page": 86,
+          "line": null,
+          "reason": "column years not identified on page"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2025",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 66110531000.0,
+          "pdf_page": 86,
+          "line": null,
+          "reason": "column years not identified on page"
+        }
+      ],
       "inputs": [
         {
           "ok": false,
@@ -804,6 +1265,8 @@
       "claimed_value": 0.82,
       "unit": "%",
       "pdf_value": null,
+      "mixed_value": null,
+      "evidence_basis": "none",
       "pdf_value_pkr": null,
       "page_unit": null,
       "page_scale": null,
@@ -818,6 +1281,33 @@
       "independence": "unverifiable",
       "explanation": "ratio inputs not all read from PDF: FY2024 NetIncome: column years not identified on page",
       "extraction_error_detected": false,
+      "input_contradicted": false,
+      "input_sources": [
+        {
+          "metric": "NetIncome",
+          "period": "FY2024",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 572341000.0,
+          "pdf_page": 86,
+          "line": null,
+          "reason": "column years not identified on page"
+        },
+        {
+          "metric": "Revenue",
+          "period": "FY2024",
+          "source": "not_read",
+          "status": "not_read_from_pdf",
+          "value_used_pkr": null,
+          "pdf_value_pkr": null,
+          "stage_b_value_pkr": 69757601000.0,
+          "pdf_page": 86,
+          "line": null,
+          "reason": "column years not identified on page"
+        }
+      ],
       "inputs": [
         {
           "ok": false,

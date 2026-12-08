@@ -5,7 +5,7 @@
   "report_type": "company_report",
   "basis": "consolidated",
   "tier": 3,
-  "generated_at": "2026-12-08T06:45:47.742450+00:00",
+  "generated_at": "2026-12-08T07:00:10.187731+00:00",
   "data_source": "stage_b_corrected_observations",
   "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
   "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
@@ -142,8 +142,10 @@
     "logical_issues": 0,
     "independent_pdf_supported": 6,
     "independent_pdf_contradicted": 3,
+    "mixed_evidence_contradicted": 0,
     "limited_independence_supported": 0,
     "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
     "extraction_errors_detected": 3
   },
   "outputs": {
@@ -165,7 +167,7 @@
     },
     "reference_path": {
       "path": "data/companies/LUCK/FY2023/LUCK_FY2023_independent_reference.json",
-      "sha256": "1b8f3d46d0786baf5f38223170223ed022a8230c290f911236d587940a869069"
+      "sha256": "54146145f1a341f06d3c2e7d17f8f47fb0e69df92b6f8de6d363dbcc74e74c54"
     },
     "report_txt_path": {
       "path": "data/companies/LUCK/FY2023/LUCK_FY2023_report.txt",
@@ -173,11 +175,11 @@
     },
     "report_json_path": {
       "path": "data/companies/LUCK/FY2023/LUCK_FY2023_report.json",
-      "sha256": "a219a2caf1b8125623f2ddb381a565002a736f70b5890ffb970d161a467b7783"
+      "sha256": "99e7d6c22c072ca39010744a53175ab02b4a9524d3e2337c3d1b886649fae6f8"
     },
     "claims_path": {
       "path": "data/companies/LUCK/FY2023/LUCK_FY2023_claims.json",
-      "sha256": "82d1a7c1a2f6c5b1e5d09bf0a6a42c6d4164af1b27ee4017e867a5f0f3682fca"
+      "sha256": "d0fdcd960c1dd2f20ac885edf4a132789f3fa98ee4c9ca580cab9296e0d8815c"
     },
     "verification_path": {
       "path": "data/companies/LUCK/FY2023/LUCK_FY2023_verification.json",
@@ -185,19 +187,19 @@
     },
     "independent_verification_path": {
       "path": "data/companies/LUCK/FY2023/LUCK_FY2023_independent_verification.json",
-      "sha256": "6f13da0add17196a6cde32491ce9fa3eab24d0ab52c8f79bb39c40f6315ab6b1"
+      "sha256": "be65a78579ca958eaa534a197ee6d7c7dd873f477096be454e48b84730fdb263"
     },
     "pdf_verification_path": {
       "path": "data/companies/LUCK/FY2023/LUCK_FY2023_pdf_verification.json",
-      "sha256": "40e12c4a76530f915321fdae58ce2ca06e516abc9c49c73eda1bfbe7f38e6da1"
+      "sha256": "291a65d4c3cc6eb16023b878d762f3bb68f85fe2697253d3bb7109767e458efc"
     },
     "refinement_path": {
       "path": "data/companies/LUCK/FY2023/LUCK_FY2023_refinement.json",
-      "sha256": "1d83340e5e26a287752fd8b369ec30bc6e8b062bc98fb49408591496a135d4f2"
+      "sha256": "0b480bd15dfd9dcb13dbabe867b95c94519cfe7c868955eeec03b3e12270949b"
     },
     "summary_path": {
       "path": "data/companies/LUCK/FY2023/LUCK_FY2023_mid2_pipeline_summary.json",
-      "sha256": "5b7faca90422e954042cb6b213c6990ea2077a66b6b34b6c3e02d00acc420864"
+      "sha256": "944382204487bf0cec57c6bb39e9997042c2d3daedea8b09fbdcc452f20bdf39"
     }
   }
 }

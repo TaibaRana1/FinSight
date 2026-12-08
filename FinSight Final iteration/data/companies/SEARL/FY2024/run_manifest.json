@@ -5,7 +5,7 @@
   "report_type": "company_report",
   "basis": "unconsolidated",
   "tier": 3,
-  "generated_at": "2026-12-08T06:45:59.105948+00:00",
+  "generated_at": "2026-12-08T07:00:46.616865+00:00",
   "data_source": "stage_b_corrected_observations",
   "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
   "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
@@ -99,8 +99,10 @@
     "logical_issues": 0,
     "independent_pdf_supported": 14,
     "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
     "limited_independence_supported": 0,
     "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
     "extraction_errors_detected": 0
   },
   "outputs": {
@@ -122,7 +124,7 @@
     },
     "reference_path": {
       "path": "data/companies/SEARL/FY2024/SEARL_FY2024_independent_reference.json",
-      "sha256": "7beb1adea94df5b446978f65fd3e33152d6a5259ef568f91289a5e148167c069"
+      "sha256": "9daa9e99202fc2598dd0886bb7cb68f70724b1ab3bca1ca371d3e1b767836b95"
     },
     "report_txt_path": {
       "path": "data/companies/SEARL/FY2024/SEARL_FY2024_report.txt",
@@ -130,11 +132,11 @@
     },
     "report_json_path": {
       "path": "data/companies/SEARL/FY2024/SEARL_FY2024_report.json",
-      "sha256": "90fa32b1de0dba223cd23b43dd0d86648b101590029c2802bc4ba2250a206ea4"
+      "sha256": "0c82c14efa90a314b6e969986cbc6e58e3e3ad071cc99c39329f4e4434502206"
     },
     "claims_path": {
       "path": "data/companies/SEARL/FY2024/SEARL_FY2024_claims.json",
-      "sha256": "e78a9d7ff4c959296c93aa4d3a9c12620e51af89d782713ce61c5f21d524a0f2"
+      "sha256": "9396f4960e6f040714d52e1753d9b3396efc356f665135aba878ddc7ddcee10d"
     },
     "verification_path": {
       "path": "data/companies/SEARL/FY2024/SEARL_FY2024_verification.json",
@@ -142,19 +144,19 @@
     },
     "independent_verification_path": {
       "path": "data/companies/SEARL/FY2024/SEARL_FY2024_independent_verification.json",
-      "sha256": "323b8f9cb2da715467ee9b03439e60b82b8567a6cb51e3ae8b08df058d842dce"
+      "sha256": "441809bb6aded404997a82bc27857c3b9f1c2c833660e509e93a2641f7b7dbec"
     },
     "pdf_verification_path": {
       "path": "data/companies/SEARL/FY2024/SEARL_FY2024_pdf_verification.json",
-      "sha256": "57278621eb8f24ce60906f4e8361a44f8b41fc6a0bd67856f67e859c34e4b92e"
+      "sha256": "b0a9a8042d9fd7ee82e908bfb527b32802ad7cd233f35adc8212ecb70a27c202"
     },
     "refinement_path": {
       "path": "data/companies/SEARL/FY2024/SEARL_FY2024_refinement.json",
-      "sha256": "78730676175cad8d661224ae64151a86b93483e6352243a2f453b360d2a889cc"
+      "sha256": "f5a464a55f0703906fba711f5be790eb2176c01bc5279478a6b980f91d01944b"
     },
     "summary_path": {
       "path": "data/companies/SEARL/FY2024/SEARL_FY2024_mid2_pipeline_summary.json",
-      "sha256": "d62c14e999cd25ae62fe16ee664fba4a4d141babfda698270795de9c42c61929"
+      "sha256": "9dcc740d8ddf2523fb40d99f05f8dd03b79339fb041b6234f02cb0019176ac7b"
     }
   }
 }

@@ -5,7 +5,7 @@
   "report_type": "company_report",
   "basis": "separate",
   "tier": 3,
-  "generated_at": "2026-12-08T06:45:42.877294+00:00",
+  "generated_at": "2026-12-08T06:59:58.154417+00:00",
   "data_source": "stage_b_corrected_observations",
   "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
   "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
@@ -106,8 +106,10 @@
     "logical_issues": 0,
     "independent_pdf_supported": 15,
     "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
     "limited_independence_supported": 1,
     "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
     "extraction_errors_detected": 0
   },
   "outputs": {
@@ -129,7 +131,7 @@
     },
     "reference_path": {
       "path": "data/companies/KOHC/FY2024/KOHC_FY2024_independent_reference.json",
-      "sha256": "28b133feb56d965924da5ce19c4632ed95e932303bfb6f332c8dcd549af9ff53"
+      "sha256": "942229f9428bbeabd832c44c23f5649646ba5162b440eaca4fc3bbe2a50c6fdb"
     },
     "report_txt_path": {
       "path": "data/companies/KOHC/FY2024/KOHC_FY2024_report.txt",
@@ -137,11 +139,11 @@
     },
     "report_json_path": {
       "path": "data/companies/KOHC/FY2024/KOHC_FY2024_report.json",
-      "sha256": "baf24732e77525a5d3c5f4d5c1d418915951b8558a96591cf1c006ef116be310"
+      "sha256": "925a4ccc89f0849678a4529adaf286179aef08a3c19b38dcbe1ba9eb79f652b4"
     },
     "claims_path": {
       "path": "data/companies/KOHC/FY2024/KOHC_FY2024_claims.json",
-      "sha256": "8ab97e03d90b0cfe8e8c3bc26e50da63945137836c2f90253bcd9c3a157a856d"
+      "sha256": "3f7522c5d1fb1d744e1baaf450c4916263a72b0b5fa55542b16b30388ffe8d76"
     },
     "verification_path": {
       "path": "data/companies/KOHC/FY2024/KOHC_FY2024_verification.json",
@@ -149,19 +151,19 @@
     },
     "independent_verification_path": {
       "path": "data/companies/KOHC/FY2024/KOHC_FY2024_independent_verification.json",
-      "sha256": "645660d1e20e2320d346535503b54ef201dba0ae609902f1755bc7c3b4b2e999"
+      "sha256": "3edb8c5bc206c06d2aecb05d4a016d35c0fda2cfc90721d319a957f7f4837804"
     },
     "pdf_verification_path": {
       "path": "data/companies/KOHC/FY2024/KOHC_FY2024_pdf_verification.json",
-      "sha256": "2a43bf876f3db37b5b617d43edfa42aa36848c8407cf98448a94d85fdcf2cc9d"
+      "sha256": "13734afd1caa47c2c1cd67f3cc2ce540649a36f661a2a07709fe7ba0a5904912"
     },
     "refinement_path": {
       "path": "data/companies/KOHC/FY2024/KOHC_FY2024_refinement.json",
-      "sha256": "9b28b5dc29b2dba30ca8e09184ca29af7b07348c5cc446229738e58d28c1be5e"
+      "sha256": "3d977f43c43f03995e917a6b7c216fe179fed14afed250bbd112e302bd8da845"
     },
     "summary_path": {
       "path": "data/companies/KOHC/FY2024/KOHC_FY2024_mid2_pipeline_summary.json",
-      "sha256": "86dcdbac89210f13d4939fc2b8128bae70079259eb1e2fded4f47f8ab51bbb14"
+      "sha256": "e7c3ab840104b3845c706685ccc5beba0fdb72f650635e2fff1b53e383ce32fd"
     }
   }
 }
