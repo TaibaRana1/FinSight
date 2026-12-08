@@ -1,0 +1,420 @@
+{
+  "label": "FINSIGHT FINANCIAL ANALYSIS REPORT",
+  "disclaimer": "FinSight evidence-grounded analysis report. Not an official filing; not personalized investment advice.",
+  "generation_mode": "multi_agent_deterministic",
+  "mode_note": "Fallback deterministic Writer Agent used (no ANTHROPIC_API_KEY / anthropic package). This is NOT an LLM-generated report.",
+  "generated_at": "2026-12-08T06:42:27.329219+00:00",
+  "company": {
+    "entity": "MLCF",
+    "name": "Maple Leaf Cement Factory Limited",
+    "exchange": "PSX",
+    "basis": "consolidated"
+  },
+  "periods": [
+    "FY2020",
+    "FY2021"
+  ],
+  "comparison": "FY2021 vs FY2020",
+  "currency": "PKR",
+  "period_kind": "annual",
+  "inputs": {
+    "cleaned": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\MLCF\\FY2021\\MLCF_FY2021_cleaned.json",
+    "metrics": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\MLCF\\FY2021\\MLCF_FY2021_metrics.json",
+    "reference": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\MLCF\\FY2021\\MLCF_FY2021_independent_reference.json"
+  },
+  "agents": {
+    "retriever_evidence_ids": 22,
+    "reasoning_insight_count": 4,
+    "consistency": {
+      "issue_count": 0,
+      "unsupported_count": 1,
+      "high_severity": 0
+    },
+    "writer_mode": "multi_agent_deterministic"
+  },
+  "agent_traces": {
+    "reasoning": {
+      "agent": "reasoning",
+      "insights": [
+        {
+          "category": "performance",
+          "text": "Revenue increased by 22.4% in FY2021 versus FY2020 (Python-computed growth; formula=(FY2021 Revenue - FY2020 Revenue) / abs(FY2020 Revenue) * 100).",
+          "evidence_ids": [
+            "MLCF-FY2021-RevenueGrowth",
+            "MLCF-FY2021-Revenue",
+            "MLCF-FY2020-Revenue"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "profitability",
+          "text": "Gross profit margin moved from 2.11% in FY2020 to 24.13% in FY2021 (change +22.02 percentage points).",
+          "evidence_ids": [
+            "MLCF-FY2021-GrossProfitMargin",
+            "MLCF-FY2020-GrossProfitMargin"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "profitability",
+          "text": "Net profit margin moved from -12.22% in FY2020 to 10.74% in FY2021 (change +22.96 percentage points).",
+          "evidence_ids": [
+            "MLCF-FY2021-NetProfitMargin",
+            "MLCF-FY2020-NetProfitMargin"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "liquidity",
+          "text": "Current ratio was 1.45x in FY2021 versus 1.08x in FY2020.",
+          "evidence_ids": [
+            "MLCF-FY2021-CurrentRatio",
+            "MLCF-FY2020-CurrentRatio"
+          ],
+          "claim_type": "interpretation"
+        }
+      ],
+      "anomalies": [],
+      "risk_factors": [
+        {
+          "level": "moderate_disclosure",
+          "text": "No formula-level anomalies detected in the available annual evidence. This does not eliminate operational, currency, concentration, or market risks that are outside the current evidence store.",
+          "evidence_ids": []
+        }
+      ],
+      "investment_stance": {
+        "allowed": true,
+        "stance": "neutral_to_constructive_on_historicals_only",
+        "rationale": "Historical annuals show positive revenue growth and current ratio above 1.0x, but this is not a buy/sell recommendation. Outlook is descriptive of verified historicals only.",
+        "evidence_ids": [
+          "MLCF-FY2021-RevenueGrowth",
+          "MLCF-FY2021-CurrentRatio"
+        ]
+      },
+      "key_figures": {
+        "revenue_fy2025": {
+          "kind": "source_fact",
+          "entity": "MLCF",
+          "metric": "Revenue",
+          "period": "FY2021",
+          "value": 35640181000.0,
+          "unit": "PKR",
+          "evidence_id": "MLCF-FY2021-Revenue",
+          "source": "AR2021",
+          "pdf_page": 250,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "revenue_fy2024": {
+          "kind": "source_fact",
+          "entity": "MLCF",
+          "metric": "Revenue",
+          "period": "FY2020",
+          "value": 29117734000.0,
+          "unit": "PKR",
+          "evidence_id": "MLCF-FY2020-Revenue",
+          "source": "AR2021",
+          "pdf_page": 250,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "net_income_fy2025": {
+          "kind": "source_fact",
+          "entity": "MLCF",
+          "metric": "NetIncome",
+          "period": "FY2021",
+          "value": 3828494000.0,
+          "unit": "PKR",
+          "evidence_id": "MLCF-FY2021-NetIncome",
+          "source": "AR2021",
+          "pdf_page": 250,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "net_income_fy2024": {
+          "kind": "source_fact",
+          "entity": "MLCF",
+          "metric": "NetIncome",
+          "period": "FY2020",
+          "value": -3559359000.0,
+          "unit": "PKR",
+          "evidence_id": "MLCF-FY2020-NetIncome",
+          "source": "AR2021",
+          "pdf_page": 250,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "revenue_growth_fy2025": {
+          "kind": "computed_metric",
+          "metric": "RevenueGrowth",
+          "period": "FY2021",
+          "value": 22.400256146305892,
+          "rounded": 22.4,
+          "unit": "percent",
+          "formula": "(FY2021 Revenue - FY2020 Revenue) / abs(FY2020 Revenue) * 100",
+          "inputs": [
+            "MLCF-FY2021-Revenue",
+            "MLCF-FY2020-Revenue"
+          ],
+          "evidence_id": "MLCF-FY2021-RevenueGrowth",
+          "source": "computed"
+        },
+        "gross_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "GrossProfitMargin",
+          "period": "FY2021",
+          "value": 24.131527278158323,
+          "rounded": 24.13,
+          "unit": "percent",
+          "formula": "GrossProfit / Revenue * 100",
+          "inputs": [
+            "MLCF-FY2021-GrossProfit",
+            "MLCF-FY2021-Revenue"
+          ],
+          "evidence_id": "MLCF-FY2021-GrossProfitMargin",
+          "source": "computed"
+        },
+        "net_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "NetProfitMargin",
+          "period": "FY2021",
+          "value": 10.742072269498294,
+          "rounded": 10.74,
+          "unit": "percent",
+          "formula": "NetIncome / Revenue * 100",
+          "inputs": [
+            "MLCF-FY2021-NetIncome",
+            "MLCF-FY2021-Revenue"
+          ],
+          "evidence_id": "MLCF-FY2021-NetProfitMargin",
+          "source": "computed"
+        },
+        "debt_to_equity_fy2025": null,
+        "current_ratio_fy2025": {
+          "kind": "computed_metric",
+          "metric": "CurrentRatio",
+          "period": "FY2021",
+          "value": 1.4523902164029672,
+          "rounded": 1.45,
+          "unit": "ratio",
+          "formula": "CurrentAssets / CurrentLiabilities",
+          "inputs": [
+            "MLCF-FY2021-CurrentAssets",
+            "MLCF-FY2021-CurrentLiabilities"
+          ],
+          "evidence_id": "MLCF-FY2021-CurrentRatio",
+          "source": "computed"
+        }
+      }
+    },
+    "consistency": {
+      "agent": "consistency",
+      "passed": false,
+      "issues": [],
+      "unsupported_conclusions": [
+        {
+          "code": "missing_required_evidence",
+          "period": "FY2021",
+          "metric": "DebtToEquity",
+          "message": "Missing metric evidence for FY2021 DebtToEquity."
+        }
+      ],
+      "cross_source_differences": [],
+      "independence_limited": true,
+      "summary": {
+        "issue_count": 0,
+        "unsupported_count": 1,
+        "high_severity": 0
+      }
+    }
+  },
+  "report_text": "FINSIGHT FINANCIAL ANALYSIS REPORT\nGeneration mode: multi_agent_deterministic\nThis report is produced by FinSight's evidence-grounded pipeline. It is not an official company filing and is not personalized investment advice.\nCompany: Maple Leaf Cement Factory Limited (MLCF)\nBasis: consolidated\nCurrency: PKR\nPeriods covered: FY2021 compared with FY2020\n\n1. Executive Summary\nIn FY2021, Maple Leaf Cement Factory Limited reported consolidated revenue of PKR 35.6 billion [MLCF-FY2021-Revenue] with revenue growth of 22.40% versus FY2020 [MLCF-FY2021-RevenueGrowth]. Net profit margin was 10.74% [MLCF-FY2021-NetProfitMargin] and the current ratio was 1.45x [MLCF-FY2021-CurrentRatio].\n\n2. Company and Reporting Period Overview\nMaple Leaf Cement Factory Limited (MLCF) is analysed on a consolidated annual basis in PKR. This report uses FinSight cleaned statement facts and Python-computed ratios only. Quarterly figures are not mixed into the annual comparison.\n\n3. Financial Performance Analysis\nRevenue was PKR 35.6 billion in FY2021 [MLCF-FY2021-Revenue] compared with PKR 29.1 billion in FY2020 [MLCF-FY2020-Revenue]. Profit for the year was PKR 3.8 billion in FY2021 [MLCF-FY2021-NetIncome] compared with PKR -3.6 billion in FY2020 [MLCF-FY2020-NetIncome]. Gross profit margin was 24.13% [MLCF-FY2021-GrossProfitMargin] and net profit margin was 10.74% [MLCF-FY2021-NetProfitMargin] in FY2021.\n\n4. Revenue and Profitability Analysis\nRevenue increased by 22.4% in FY2021 versus FY2020 (Python-computed growth; formula=(FY2021 Revenue - FY2020 Revenue) / abs(FY2020 Revenue) * 100). [MLCF-FY2021-RevenueGrowth MLCF-FY2021-Revenue MLCF-FY2020-Revenue] Gross profit margin moved from 2.11% in FY2020 to 24.13% in FY2021 (change +22.02 percentage points). [MLCF-FY2021-GrossProfitMargin MLCF-FY2020-GrossProfitMargin] Net profit margin moved from -12.22% in FY2020 to 10.74% in FY2021 (change +22.96 percentage points). [MLCF-FY2021-NetProfitMargin MLCF-FY2020-NetProfitMargin]\n\n5. Financial Ratio Analysis\nCurrent ratio was 1.45x in FY2021 [MLCF-FY2021-CurrentRatio], compared with 1.08x in FY2020 [MLCF-FY2020-CurrentRatio].\n\n6. Year-over-Year Comparisons\nGross profit margin was 24.13% in FY2021 [MLCF-FY2021-GrossProfitMargin], compared with 2.11% in FY2020 [MLCF-FY2020-GrossProfitMargin]. Net profit margin was 10.74% in FY2021 [MLCF-FY2021-NetProfitMargin], compared with -12.22% in FY2020 [MLCF-FY2020-NetProfitMargin]. Revenue increased by 22.4% in FY2021 versus FY2020 (Python-computed growth; formula=(FY2021 Revenue - FY2020 Revenue) / abs(FY2020 Revenue) * 100). Gross profit margin moved from 2.11% in FY2020 to 24.13% in FY2021 (change +22.02 percentage points). Net profit margin moved from -12.22% in FY2020 to 10.74% in FY2021 (change +22.96 percentage points). Current ratio was 1.45x in FY2021 versus 1.08x in FY2020.\n\n7. Liquidity and Solvency Analysis\nCurrent ratio was 1.45x in FY2021 versus 1.08x in FY2020.\n\n8. Risk Assessment\n[moderate_disclosure] No formula-level anomalies detected in the available annual evidence. This does not eliminate operational, currency, concentration, or market risks that are outside the current evidence store.\n\n9. Market and Industry Insights\nNo supporting news, market, or industry evidence is available in the current packet. This section is omitted from decision support.\n\n10. Investment Outlook and Recommendations\nStance: neutral_to_constructive_on_historicals_only. Historical annuals show positive revenue growth and current ratio above 1.0x, but this is not a buy/sell recommendation. Outlook is descriptive of verified historicals only. Evidence: MLCF-FY2021-RevenueGrowth, MLCF-FY2021-CurrentRatio.\n\n11. Limitations and Uncertainty\nAll numerical claims are restricted to FinSight cleaned facts and Python-computed metrics. LLM components (when enabled) may only narrate provided evidence. Independent reference coverage is partial (FY2021 still tied to the same annual filing family). Figures not available from the source data and excluded from analysis (not treated as zero): FY2021 TotalLiabilities (missing); FY2021 TotalEquity (missing); FY2020 TotalLiabilities (missing); FY2020 TotalEquity (missing). Ratios not computed: FY2021 DebtToEquity. Unsupported/missing: Missing metric evidence for FY2021 DebtToEquity.\n\n12. References and Evidence Citations\nMLCF-FY2020-CostOfRevenue, MLCF-FY2020-CurrentAssets, MLCF-FY2020-CurrentLiabilities, MLCF-FY2020-CurrentRatio, MLCF-FY2020-DebtToEquity, MLCF-FY2020-GrossProfit, MLCF-FY2020-GrossProfitMargin, MLCF-FY2020-NetIncome, MLCF-FY2020-NetProfitMargin, MLCF-FY2020-Revenue, MLCF-FY2020-TotalAssets, MLCF-FY2021-CostOfRevenue, MLCF-FY2021-CurrentAssets, MLCF-FY2021-CurrentLiabilities, MLCF-FY2021-CurrentRatio, MLCF-FY2021-GrossProfit, MLCF-FY2021-GrossProfitMargin, MLCF-FY2021-NetIncome, MLCF-FY2021-NetProfitMargin, MLCF-FY2021-Revenue, MLCF-FY2021-RevenueGrowth, MLCF-FY2021-TotalAssets\n",
+  "claims": [
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2021",
+      "value": 35640181000.0,
+      "display": "PKR 35.6 billion",
+      "unit": "PKR",
+      "evidence_id": "MLCF-FY2021-Revenue",
+      "source": "AR2021",
+      "pdf_page": 250
+    },
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2020",
+      "value": 29117734000.0,
+      "display": "PKR 29.1 billion",
+      "unit": "PKR",
+      "evidence_id": "MLCF-FY2020-Revenue",
+      "source": "AR2021",
+      "pdf_page": 250
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2021",
+      "value": 3828494000.0,
+      "display": "PKR 3.8 billion",
+      "unit": "PKR",
+      "evidence_id": "MLCF-FY2021-NetIncome",
+      "source": "AR2021",
+      "pdf_page": 250
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2020",
+      "value": -3559359000.0,
+      "display": "PKR -3.6 billion",
+      "unit": "PKR",
+      "evidence_id": "MLCF-FY2020-NetIncome",
+      "source": "AR2021",
+      "pdf_page": 250
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "RevenueGrowth",
+      "period": "FY2021",
+      "value": 22.4,
+      "raw_value": 22.400256146305892,
+      "display": "22.40%",
+      "unit": "percent",
+      "evidence_id": "MLCF-FY2021-RevenueGrowth",
+      "input_evidence_ids": [
+        "MLCF-FY2021-Revenue",
+        "MLCF-FY2020-Revenue"
+      ],
+      "formula": "(FY2021 Revenue - FY2020 Revenue) / abs(FY2020 Revenue) * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2021",
+      "value": 24.13,
+      "raw_value": 24.131527278158323,
+      "display": "24.13%",
+      "unit": "percent",
+      "evidence_id": "MLCF-FY2021-GrossProfitMargin",
+      "input_evidence_ids": [
+        "MLCF-FY2021-GrossProfit",
+        "MLCF-FY2021-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2020",
+      "value": 2.11,
+      "raw_value": 2.1079112818325765,
+      "display": "2.11%",
+      "unit": "percent",
+      "evidence_id": "MLCF-FY2020-GrossProfitMargin",
+      "input_evidence_ids": [
+        "MLCF-FY2020-GrossProfit",
+        "MLCF-FY2020-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2021",
+      "value": 10.74,
+      "raw_value": 10.742072269498294,
+      "display": "10.74%",
+      "unit": "percent",
+      "evidence_id": "MLCF-FY2021-NetProfitMargin",
+      "input_evidence_ids": [
+        "MLCF-FY2021-NetIncome",
+        "MLCF-FY2021-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2020",
+      "value": -12.22,
+      "raw_value": -12.224024712912069,
+      "display": "-12.22%",
+      "unit": "percent",
+      "evidence_id": "MLCF-FY2020-NetProfitMargin",
+      "input_evidence_ids": [
+        "MLCF-FY2020-NetIncome",
+        "MLCF-FY2020-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2021",
+      "value": 1.45,
+      "raw_value": 1.4523902164029672,
+      "display": "1.45x",
+      "unit": "ratio",
+      "evidence_id": "MLCF-FY2021-CurrentRatio",
+      "input_evidence_ids": [
+        "MLCF-FY2021-CurrentAssets",
+        "MLCF-FY2021-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2020",
+      "value": 1.08,
+      "raw_value": 1.0831167283123113,
+      "display": "1.08x",
+      "unit": "ratio",
+      "evidence_id": "MLCF-FY2020-CurrentRatio",
+      "input_evidence_ids": [
+        "MLCF-FY2020-CurrentAssets",
+        "MLCF-FY2020-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    }
+  ],
+  "evidence_ids": [
+    "MLCF-FY2021-Revenue",
+    "MLCF-FY2020-Revenue",
+    "MLCF-FY2021-NetIncome",
+    "MLCF-FY2020-NetIncome",
+    "MLCF-FY2021-RevenueGrowth",
+    "MLCF-FY2021-GrossProfitMargin",
+    "MLCF-FY2021-GrossProfit",
+    "MLCF-FY2020-GrossProfitMargin",
+    "MLCF-FY2020-GrossProfit",
+    "MLCF-FY2021-NetProfitMargin",
+    "MLCF-FY2020-NetProfitMargin",
+    "MLCF-FY2021-CurrentRatio",
+    "MLCF-FY2021-CurrentAssets",
+    "MLCF-FY2021-CurrentLiabilities",
+    "MLCF-FY2020-CurrentRatio",
+    "MLCF-FY2020-CurrentAssets",
+    "MLCF-FY2020-CurrentLiabilities"
+  ],
+  "headline_metrics_fy2025": {
+    "RevenueGrowth": 22.4,
+    "GrossProfitMargin": 24.13,
+    "NetProfitMargin": 10.74,
+    "DebtToEquity": null,
+    "CurrentRatio": 1.45
+  },
+  "current_period": "FY2021",
+  "prior_period": "FY2020",
+  "verification_feedback_applied": false,
+  "llm_available": false
+}

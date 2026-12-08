@@ -265,7 +265,7 @@
       "value_basis": null,
       "source_filing": null,
       "status": "Supported",
-      "reason": "Original PDF check inconclusive: ratio inputs not all read from PDF: FY2024 CurrentAssets: line item 'Total current assets' not found on page | Reference store: Claimed 1.52 x agrees with computed CurrentRatio 1.519467166 (rounded 1.52) within tolerance 0.005; NOTE: limited independence \u2014 reference evidence is not fully separate from the generation filing family for this claim",
+      "reason": "Original PDF check inconclusive: ratio inputs not all read from PDF: FY2024 CurrentAssets: line item 'Total current assets' not found on page. A PDF-read input contradicts the Stage B figure the claim was built on (FY2024 CurrentLiabilities: Stage B 78,593,208,000 vs PDF 78,380,394,000 PKR). Partial recompute CurrentRatio = CurrentAssets / CurrentLiabilities = 1.5236 (FY2024 CurrentAssets from Stage B (not read from PDF), FY2024 CurrentLiabilities from PDF); claim 1.52 x; tolerance \u00b10.005: still within tolerance, but not confirmed because an input was not read | Reference store: Claimed 1.52 x agrees with computed CurrentRatio 1.519467166 (rounded 1.52) within tolerance 0.005; NOTE: limited independence \u2014 reference evidence is not fully separate from the generation filing family for this claim",
       "evidence_ids": [
         "INDU-FY2024-CurrentRatio",
         "INDU-FY2024-CurrentAssets",
@@ -307,9 +307,9 @@
         "evidence_id": "INDU-FY2024-CurrentRatio",
         "value_basis": "current",
         "outcome": "Unverifiable",
-        "method": "pdf_ratio_recompute",
+        "method": "pdf_partial_recompute",
         "independence": "unverifiable",
-        "explanation": "ratio inputs not all read from PDF: FY2024 CurrentAssets: line item 'Total current assets' not found on page",
+        "explanation": "ratio inputs not all read from PDF: FY2024 CurrentAssets: line item 'Total current assets' not found on page. A PDF-read input contradicts the Stage B figure the claim was built on (FY2024 CurrentLiabilities: Stage B 78,593,208,000 vs PDF 78,380,394,000 PKR). Partial recompute CurrentRatio = CurrentAssets / CurrentLiabilities = 1.5236 (FY2024 CurrentAssets from Stage B (not read from PDF), FY2024 CurrentLiabilities from PDF); claim 1.52 x; tolerance \u00b10.005: still within tolerance, but not confirmed because an input was not read",
         "extraction_error_detected": false,
         "inputs": [
           {
@@ -743,7 +743,7 @@
       "value_basis": null,
       "source_filing": null,
       "status": "Supported",
-      "reason": "Original PDF check inconclusive: ratio inputs not all read from PDF: FY2024 CurrentAssets: line item 'Total current assets' not found on page | Reference store: Claimed 1.52 x agrees with computed CurrentRatio 1.519467166 (rounded 1.52) within tolerance 0.005; NOTE: limited independence \u2014 reference evidence is not fully separate from the generation filing family for this claim",
+      "reason": "Original PDF check inconclusive: ratio inputs not all read from PDF: FY2024 CurrentAssets: line item 'Total current assets' not found on page. A PDF-read input contradicts the Stage B figure the claim was built on (FY2024 CurrentLiabilities: Stage B 78,593,208,000 vs PDF 78,380,394,000 PKR). Partial recompute CurrentRatio = CurrentAssets / CurrentLiabilities = 1.5236 (FY2024 CurrentAssets from Stage B (not read from PDF), FY2024 CurrentLiabilities from PDF); claim 1.52 x; tolerance \u00b10.005: still within tolerance, but not confirmed because an input was not read | Reference store: Claimed 1.52 x agrees with computed CurrentRatio 1.519467166 (rounded 1.52) within tolerance 0.005; NOTE: limited independence \u2014 reference evidence is not fully separate from the generation filing family for this claim",
       "evidence_ids": [
         "INDU-FY2024-CurrentRatio",
         "INDU-FY2024-CurrentAssets",
@@ -785,9 +785,9 @@
         "evidence_id": "INDU-FY2024-CurrentRatio",
         "value_basis": "current",
         "outcome": "Unverifiable",
-        "method": "pdf_ratio_recompute",
+        "method": "pdf_partial_recompute",
         "independence": "unverifiable",
-        "explanation": "ratio inputs not all read from PDF: FY2024 CurrentAssets: line item 'Total current assets' not found on page",
+        "explanation": "ratio inputs not all read from PDF: FY2024 CurrentAssets: line item 'Total current assets' not found on page. A PDF-read input contradicts the Stage B figure the claim was built on (FY2024 CurrentLiabilities: Stage B 78,593,208,000 vs PDF 78,380,394,000 PKR). Partial recompute CurrentRatio = CurrentAssets / CurrentLiabilities = 1.5236 (FY2024 CurrentAssets from Stage B (not read from PDF), FY2024 CurrentLiabilities from PDF); claim 1.52 x; tolerance \u00b10.005: still within tolerance, but not confirmed because an input was not read",
         "extraction_error_detected": false,
         "inputs": [
           {
@@ -837,8 +837,8 @@
       "comparison_period": null,
       "value_basis": "restated",
       "source_filing": "AR2024",
-      "status": "Supported",
-      "reason": "Original PDF check inconclusive: ratio inputs not all read from PDF: FY2023 CurrentAssets: line item 'Total current assets' not found on page | Reference store: Claimed 1.57 x agrees with computed CurrentRatio [restated] 1.566011487 (rounded 1.57) within tolerance 0.005; NOTE: limited independence \u2014 reference evidence is not fully separate from the generation filing family for this claim",
+      "status": "Contradicted",
+      "reason": "Original PDF contradicts the claim: ratio inputs not all read from PDF: FY2023 CurrentAssets: line item 'Total current assets' not found on page. A PDF-read input contradicts the Stage B figure the claim was built on (FY2023 CurrentLiabilities: Stage B 62,694,399,000 vs PDF 62,140,701,000 PKR). Partial recompute CurrentRatio = CurrentAssets / CurrentLiabilities = 1.5800 (FY2023 CurrentAssets from Stage B (not read from PDF), FY2023 CurrentLiabilities from PDF); claim 1.57 x; tolerance \u00b10.005 | Reference store: Claimed 1.57 x agrees with computed CurrentRatio [restated] 1.566011487 (rounded 1.57) within tolerance 0.005; NOTE: limited independence \u2014 reference evidence is not fully separate from the generation filing family for this claim",
       "evidence_ids": [
         "INDU-FY2023-CurrentRatio",
         "INDU-REF-FY2023-CurrentAssets",
@@ -859,7 +859,7 @@
         "passed": true,
         "issues": []
       },
-      "verification_mode": "limited_independence",
+      "verification_mode": "independent_pdf",
       "reference_store_status": "Supported",
       "reference_store_mode": "limited_independence",
       "pdf_verification": {
@@ -869,7 +869,7 @@
         "metric": "CurrentRatio",
         "claimed_value": 1.57,
         "unit": "x",
-        "pdf_value": null,
+        "pdf_value": 1.5799652630246317,
         "pdf_value_pkr": null,
         "page_unit": "thousand",
         "page_scale": 1000.0,
@@ -879,11 +879,11 @@
         "statement": "STATEMENT OF FINANCIAL POSITION                                                                                                                                                                                                                                STATEMENT OF PROFIT OR LOSS",
         "evidence_id": "INDU-FY2023-CurrentRatio",
         "value_basis": "restated",
-        "outcome": "Unverifiable",
-        "method": "pdf_ratio_recompute",
-        "independence": "unverifiable",
-        "explanation": "ratio inputs not all read from PDF: FY2023 CurrentAssets: line item 'Total current assets' not found on page",
-        "extraction_error_detected": false,
+        "outcome": "Contradicted",
+        "method": "pdf_partial_recompute",
+        "independence": "independent_pdf",
+        "explanation": "ratio inputs not all read from PDF: FY2023 CurrentAssets: line item 'Total current assets' not found on page. A PDF-read input contradicts the Stage B figure the claim was built on (FY2023 CurrentLiabilities: Stage B 62,694,399,000 vs PDF 62,140,701,000 PKR). Partial recompute CurrentRatio = CurrentAssets / CurrentLiabilities = 1.5800 (FY2023 CurrentAssets from Stage B (not read from PDF), FY2023 CurrentLiabilities from PDF); claim 1.57 x; tolerance \u00b10.005",
+        "extraction_error_detected": true,
         "inputs": [
           {
             "ok": false,
@@ -919,7 +919,7 @@
           }
         ]
       },
-      "independence": "limited_independence"
+      "independence": "independent_pdf"
     },
     {
       "claim_id": "C012",
@@ -1272,16 +1272,16 @@
   ],
   "summary": {
     "total_claims": 15,
-    "supported": 15,
-    "contradicted": 0,
+    "supported": 14,
+    "contradicted": 1,
     "unverifiable": 0,
     "temporal_flags": 0,
     "logical_issues": 0,
     "independent_pdf_supported": 0,
-    "independent_pdf_contradicted": 0,
-    "limited_independence_supported": 15,
+    "independent_pdf_contradicted": 1,
+    "limited_independence_supported": 14,
     "unverifiable_claims": 0,
-    "extraction_errors_detected": 0
+    "extraction_errors_detected": 1
   },
   "note": "Verification used the independent/reference evidence store. Claims marked limited_independence are not fully dual-sourced.",
   "verification_regime": {
@@ -1311,7 +1311,7 @@
   },
   "pdf_verification": {
     "method": "pdf_line_item_v1",
-    "checked_at": "2026-12-08T06:19:53.914894+00:00",
+    "checked_at": "2026-12-08T06:45:37.260963+00:00",
     "check_mode": "pipeline_run",
     "description": "Each numeric claim is compared with the figure read from the original annual-report PDF page (pypdf text), using Stage B / curated facts only to locate the PDF, page and line label. Ratios are recomputed from PDF-read inputs. No LLM.",
     "pdfs": [
@@ -1323,9 +1323,9 @@
     "summary": {
       "total_claims": 15,
       "supported": 0,
-      "contradicted": 0,
-      "unverifiable": 15,
-      "extraction_errors_detected": 0,
+      "contradicted": 1,
+      "unverifiable": 14,
+      "extraction_errors_detected": 1,
       "evidence_rejected": 0
     }
   },

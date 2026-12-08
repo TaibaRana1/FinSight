@@ -678,12 +678,77 @@ def _stage_b_disagrees(read: FactRead) -> bool:
     return abs(a - b) > tol
 
 
+def _scale_only_difference(read: FactRead) -> bool:
+    """PDF and Stage B agree up to a factor of 1e3 / 1e6: a page-unit ambiguity, not an error."""
+    if not read.ok or not read.stage_b_value or not read.value_pkr:
+        return False
+    ratio = abs(float(read.stage_b_value) / float(read.value_pkr))
+    return any(abs(ratio - f) <= 1e-4 * f for f in (1e3, 1e6, 1e-3, 1e-6))
+
+
+def _unit_ambiguous_result(claim: dict[str, Any], reads: list[FactRead], *, ctx) -> dict[str, Any]:
+    odd = [r for r in reads if _scale_only_difference(r)]
+    detail = "; ".join(f"{r.period} {r.metric}: PDF {r.value_text} (page unit {r.unit}) vs Stage B "
+                       f"{r.stage_b_value:,.0f} PKR" for r in odd)
+    return _result(claim, STATUS_UNVERIFIABLE,
+                   f"PDF input matches Stage B only at a different scale ({detail}): page unit "
+                   "ambiguous, so the ratio is not recomputed", ctx=ctx, method="pdf_ratio_recompute",
+                   reads=reads)
+
+
 def _compare(claimed: float, expected: float, tol: float) -> str:
     return STATUS_SUPPORTED if abs(claimed - expected) <= tol else STATUS_CONTRADICTED
 
 
 def _other_scale_matches(claimed: float, expected: float, tol: float) -> bool:
     return any(abs(claimed - expected * f) <= tol for f in (1e3, 1e6, 1e-3, 1e-6))
+
+
+def _ratio_value(metric: str, a: float, b: float) -> float:
+    if metric in GROWTH_INPUT:
+        return (a - b) / abs(b) * 100.0
+    return a / b * (100.0 if metric in PERCENT_RATIOS else 1.0)
+
+
+def _partial_input_result(claim: dict[str, Any], metric: str, reads: list[FactRead],
+                          bad: list[FactRead], formula: str, tol: float, *, ctx) -> dict[str, Any]:
+    """Ratio/growth claim where only some inputs could be read from the PDF.
+
+    The claim cannot be confirmed from the PDF alone, so it is never Supported here. But when an
+    input that WAS read from the PDF disagrees with the Stage B value the claim was built from,
+    the claim is re-evaluated with the PDF figure in place of the wrong Stage B figure (unread
+    inputs keep their Stage B value). If that partial recompute still contradicts the claim, the
+    claim rests on a figure the original PDF disproves, so it is Contradicted: a Stage B fallback
+    must never mark it Supported.
+    """
+    claimed = float(claim.get("claimed_value"))
+    unit = claim.get("unit") or ""
+    reason = (f"ratio inputs not all read from PDF: {bad[0].period} {bad[0].metric}: "
+              f"{bad[0].reason}")
+    disproved = [r for r in reads if _stage_b_disagrees(r)]
+    if not disproved:
+        return _result(claim, STATUS_UNVERIFIABLE, reason, ctx=ctx,
+                       method="pdf_ratio_recompute", reads=reads)
+    values = [r.value_pkr if r.ok else r.stage_b_value for r in reads]
+    detail = "; ".join(f"{r.period} {r.metric}: Stage B {r.stage_b_value:,.0f} vs PDF "
+                       f"{r.value_pkr:,.0f} PKR" for r in disproved)
+    if any(v is None for v in values) or values[1] == 0:
+        return _result(claim, STATUS_UNVERIFIABLE,
+                       f"{reason}. Extraction disagreement in a PDF-read input ({detail}); the "
+                       "claim could not be re-evaluated without the unread input",
+                       ctx=ctx, method="pdf_partial_recompute", reads=reads)
+    value = _ratio_value(metric, float(values[0]), float(values[1]))
+    sources = ", ".join(f"{r.period} {r.metric} from {'PDF' if r.ok else 'Stage B (not read from PDF)'}"
+                        for r in reads)
+    expl = (f"{reason}. A PDF-read input contradicts the Stage B figure the claim was built on "
+            f"({detail}). Partial recompute {metric} = {formula} = {value:.4f} ({sources}); "
+            f"claim {claimed} {unit}; tolerance ±{tol:.4g}")
+    if _compare(claimed, value, tol) == STATUS_CONTRADICTED:
+        return _result(claim, STATUS_CONTRADICTED, expl, ctx=ctx, method="pdf_partial_recompute",
+                       pdf_value=value, reads=reads, extraction_error=True)
+    return _result(claim, STATUS_UNVERIFIABLE,
+                   expl + ": still within tolerance, but not confirmed because an input was not read",
+                   ctx=ctx, method="pdf_partial_recompute", reads=reads)
 
 
 def verify_claim_against_pdf(claim: dict[str, Any], cleaned: dict[str, Any],
@@ -758,22 +823,21 @@ def verify_claim_against_pdf(claim: dict[str, Any], cleaned: dict[str, Any],
             locs = [locate_fact(cleaned, m, period, value_basis=value_basis, cur_year=cur_year)
                     for m in RATIO_INPUTS[metric]]
         reads = [reader.read(cleaned, loc) for loc in locs]
+        if metric in GROWTH_INPUT:
+            formula = f"({reads[0].period} - {reads[1].period}) / |{reads[1].period}| x 100"
+        else:
+            formula = f"{RATIO_INPUTS[metric][0]} / {RATIO_INPUTS[metric][1]}" + (
+                " x 100" if metric in PERCENT_RATIOS else "")
+        if any(_scale_only_difference(r) for r in reads):
+            return _unit_ambiguous_result(claim, reads, ctx=ctx)
         bad = [r for r in reads if not r.ok]
         if bad:
-            return _result(claim, STATUS_UNVERIFIABLE,
-                           f"ratio inputs not all read from PDF: {bad[0].period} {bad[0].metric}: "
-                           f"{bad[0].reason}", ctx=ctx, method="pdf_ratio_recompute", reads=reads)
+            return _partial_input_result(claim, metric, reads, bad, formula, tol, ctx=ctx)
         a, b = reads[0].value_pkr, reads[1].value_pkr
         if b == 0:
             return _result(claim, STATUS_UNVERIFIABLE, "denominator read from PDF is zero",
                            ctx=ctx, method="pdf_ratio_recompute", reads=reads)
-        if metric in GROWTH_INPUT:
-            value = (a - b) / abs(b) * 100.0
-            formula = f"({reads[0].period} - {reads[1].period}) / |{reads[1].period}| x 100"
-        else:
-            value = a / b * (100.0 if metric in PERCENT_RATIOS else 1.0)
-            formula = f"{RATIO_INPUTS[metric][0]} / {RATIO_INPUTS[metric][1]}" + (
-                " x 100" if metric in PERCENT_RATIOS else "")
+        value = _ratio_value(metric, a, b)
         outcome = _compare(float(claimed), value, tol)
         input_errors = [r for r in reads if _stage_b_disagrees(r)]
         expl = (f"recomputed {metric} = {formula} from PDF-read inputs = {value:.4f}; "

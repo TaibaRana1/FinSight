@@ -356,6 +356,58 @@ def test_subtotal_rule_never_guesses_grand_totals_or_bad_sums():
     assert current["outcome"] == "Unverifiable" and "sum" in current["explanation"]
 
 
+def _unreadable_liabilities_store(equity_stage_b):
+    """Total liabilities cannot be found on the PDF page; Stage B equity is ``equity_stage_b``."""
+    cleaned = cleaned_store()
+    fields = cleaned["periods"]["FY2025"]["fields"]
+    fields["TotalLiabilities"]["label_in_source"] = "Liabilities not printed on this page"
+    fields["TotalEquity"]["value"] = equity_stage_b
+    return cleaned
+
+
+def test_pdf_disproved_input_blocks_stage_b_support():
+    """Regression (MLCF FY2025): one ratio input unreadable, another disproved by the PDF.
+
+    Stage B equity -496 thousand gave a debt-to-equity claim of -262,158x. The PDF prints equity
+    170,238,313 thousand, so the claim must be Contradicted, never Supported via Stage B.
+    """
+    wrong = -496_000.0
+    claimed = round(130_030_564_000.0 / wrong, 2)
+    r = one(run([claim("C1", "DebtToEquity", claimed, "x")],
+                cleaned=_unreadable_liabilities_store(wrong)))
+    assert r["outcome"] == "Contradicted", r["explanation"]
+    assert r["method"] == "pdf_partial_recompute" and r["extraction_error_detected"]
+    assert "Stage B (not read from PDF)" in r["explanation"]
+    assert abs(r["pdf_value"] - 130_030_564 / 170_238_313) < 1e-6
+    merged = pv.apply_pdf_verification(
+        {"results": [{"claim_id": "C1", "status": "Supported", "verification_mode": "limited_independence"}],
+         "summary": {}}, {"results": [r], "summary": {}})
+    assert merged["results"][0]["status"] == "Contradicted"
+
+
+def test_small_input_disagreement_within_tolerance_stays_unverifiable():
+    """A PDF-read input slightly off in Stage B, claim still right: not Contradicted, not Supported."""
+    off = 170_000_000_000.0  # Stage B equity 0.14 % below the PDF figure
+    claimed = round(130_030_564_000.0 / off, 2)  # 0.76; with the PDF equity also 0.76
+    r = one(run([claim("C1", "DebtToEquity", claimed, "x")], cleaned=_unreadable_liabilities_store(off)))
+    assert r["outcome"] == "Unverifiable", r["explanation"]
+    assert r["pdf_value"] is None and "within tolerance" in r["explanation"]
+    # Inputs that agree with Stage B: unchanged plain "not all read" result.
+    good = 170_238_313_000.0
+    r = one(run([claim("C1", "DebtToEquity", round(130_030_564_000.0 / good, 2), "x")],
+                cleaned=_unreadable_liabilities_store(good)))
+    assert r["outcome"] == "Unverifiable" and r["method"] == "pdf_ratio_recompute"
+
+
+def test_scale_only_input_difference_is_unit_ambiguity_not_contradiction():
+    """Regression (BWCL FY2024): a PDF figure equal to Stage B / 1000 is a page-unit misread."""
+    scaled = 170_238_313_000.0 * 1000
+    r = one(run([claim("C1", "DebtToEquity", round(130_030_564_000.0 / scaled, 4), "x")],
+                cleaned=_unreadable_liabilities_store(scaled)))
+    assert r["outcome"] == "Unverifiable" and "different scale" in r["explanation"], r["explanation"]
+    assert not r["extraction_error_detected"]
+
+
 def test_trust_score_weights_independence():
     sys.path.insert(0, str(FFI.parent))
     import mid2_web  # noqa: WPS433

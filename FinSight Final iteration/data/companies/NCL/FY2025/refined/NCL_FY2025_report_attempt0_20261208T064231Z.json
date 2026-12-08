@@ -1,0 +1,490 @@
+{
+  "label": "FINSIGHT FINANCIAL ANALYSIS REPORT",
+  "disclaimer": "FinSight evidence-grounded analysis report. Not an official filing; not personalized investment advice.",
+  "generation_mode": "multi_agent_deterministic",
+  "mode_note": "Fallback deterministic Writer Agent used (no ANTHROPIC_API_KEY / anthropic package). This is NOT an LLM-generated report.",
+  "generated_at": "2026-12-08T06:42:31.907098+00:00",
+  "company": {
+    "entity": "NCL",
+    "name": "Nishat Chunian Limited",
+    "exchange": "PSX",
+    "basis": "consolidated"
+  },
+  "periods": [
+    "FY2024",
+    "FY2025"
+  ],
+  "comparison": "FY2025 vs FY2024",
+  "currency": "PKR",
+  "period_kind": "annual",
+  "inputs": {
+    "cleaned": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\NCL\\FY2025\\NCL_FY2025_cleaned.json",
+    "metrics": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\NCL\\FY2025\\NCL_FY2025_metrics.json",
+    "reference": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\NCL\\FY2025\\NCL_FY2025_independent_reference.json"
+  },
+  "agents": {
+    "retriever_evidence_ids": 29,
+    "reasoning_insight_count": 5,
+    "consistency": {
+      "issue_count": 1,
+      "unsupported_count": 0,
+      "high_severity": 1
+    },
+    "writer_mode": "multi_agent_deterministic"
+  },
+  "agent_traces": {
+    "reasoning": {
+      "agent": "reasoning",
+      "insights": [
+        {
+          "category": "performance",
+          "text": "Revenue decreased by 3.98% in FY2025 versus FY2024 (Python-computed growth; formula=(FY2025 Revenue - FY2024 Revenue) / abs(FY2024 Revenue) * 100).",
+          "evidence_ids": [
+            "NCL-FY2025-RevenueGrowth",
+            "NCL-FY2025-Revenue",
+            "NCL-FY2024-Revenue"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "profitability",
+          "text": "Gross profit margin moved from 12.43% in FY2024 to 10.49% in FY2025 (change -1.94 percentage points).",
+          "evidence_ids": [
+            "NCL-FY2025-GrossProfitMargin",
+            "NCL-FY2024-GrossProfitMargin"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "profitability",
+          "text": "Net profit margin moved from 0.8% in FY2024 to 0.88% in FY2025 (change +0.08 percentage points).",
+          "evidence_ids": [
+            "NCL-FY2025-NetProfitMargin",
+            "NCL-FY2024-NetProfitMargin"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "solvency",
+          "text": "Debt-to-equity (total liabilities/equity) was 2.51x in FY2025 versus 2.23x in FY2024.",
+          "evidence_ids": [
+            "NCL-FY2025-DebtToEquity",
+            "NCL-FY2024-DebtToEquity"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "liquidity",
+          "text": "Current ratio was 1.15x in FY2025 versus 1.21x in FY2024.",
+          "evidence_ids": [
+            "NCL-FY2025-CurrentRatio",
+            "NCL-FY2024-CurrentRatio"
+          ],
+          "claim_type": "interpretation"
+        }
+      ],
+      "anomalies": [
+        {
+          "code": "high_leverage",
+          "message": "Debt-to-equity above 2.0x may indicate elevated leverage risk.",
+          "evidence_ids": [
+            "NCL-FY2025-DebtToEquity"
+          ]
+        }
+      ],
+      "risk_factors": [
+        {
+          "level": "elevated",
+          "text": "Debt-to-equity above 2.0x may indicate elevated leverage risk.",
+          "evidence_ids": [
+            "NCL-FY2025-DebtToEquity"
+          ]
+        }
+      ],
+      "investment_stance": {
+        "allowed": false,
+        "stance": "no_recommendation",
+        "rationale": "Investment recommendations are withheld unless broader market, peer, and forward-looking evidence packs are available. Current packet is limited to historical annual statements and computed ratios.",
+        "evidence_ids": []
+      },
+      "key_figures": {
+        "revenue_fy2025": {
+          "kind": "source_fact",
+          "entity": "NCL",
+          "metric": "Revenue",
+          "period": "FY2025",
+          "value": 85505369011.0,
+          "unit": "PKR",
+          "evidence_id": "NCL-FY2025-Revenue",
+          "source": "AR2025",
+          "pdf_page": 126,
+          "provenance": "reported",
+          "unit_scale_factor": 1.0
+        },
+        "revenue_fy2024": {
+          "kind": "source_fact",
+          "entity": "NCL",
+          "metric": "Revenue",
+          "period": "FY2024",
+          "value": 89045617565.0,
+          "unit": "PKR",
+          "evidence_id": "NCL-FY2024-Revenue",
+          "source": "AR2025",
+          "pdf_page": 126,
+          "provenance": "reported",
+          "unit_scale_factor": 1.0
+        },
+        "net_income_fy2025": {
+          "kind": "source_fact",
+          "entity": "NCL",
+          "metric": "NetIncome",
+          "period": "FY2025",
+          "value": 751451274.0,
+          "unit": "PKR",
+          "evidence_id": "NCL-FY2025-NetIncome",
+          "source": "AR2025",
+          "pdf_page": 126,
+          "provenance": "reported",
+          "unit_scale_factor": 1.0
+        },
+        "net_income_fy2024": {
+          "kind": "source_fact",
+          "entity": "NCL",
+          "metric": "NetIncome",
+          "period": "FY2024",
+          "value": 710699662.0,
+          "unit": "PKR",
+          "evidence_id": "NCL-FY2024-NetIncome",
+          "source": "AR2025",
+          "pdf_page": 126,
+          "provenance": "reported",
+          "unit_scale_factor": 1.0
+        },
+        "revenue_growth_fy2025": {
+          "kind": "computed_metric",
+          "metric": "RevenueGrowth",
+          "period": "FY2025",
+          "value": -3.97576955588606,
+          "rounded": -3.98,
+          "unit": "percent",
+          "formula": "(FY2025 Revenue - FY2024 Revenue) / abs(FY2024 Revenue) * 100",
+          "inputs": [
+            "NCL-FY2025-Revenue",
+            "NCL-FY2024-Revenue"
+          ],
+          "evidence_id": "NCL-FY2025-RevenueGrowth",
+          "source": "computed"
+        },
+        "gross_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "GrossProfitMargin",
+          "period": "FY2025",
+          "value": 10.494812450719406,
+          "rounded": 10.49,
+          "unit": "percent",
+          "formula": "GrossProfit / Revenue * 100",
+          "inputs": [
+            "NCL-FY2025-GrossProfit",
+            "NCL-FY2025-Revenue"
+          ],
+          "evidence_id": "NCL-FY2025-GrossProfitMargin",
+          "source": "computed"
+        },
+        "net_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "NetProfitMargin",
+          "period": "FY2025",
+          "value": 0.878835192095748,
+          "rounded": 0.88,
+          "unit": "percent",
+          "formula": "NetIncome / Revenue * 100",
+          "inputs": [
+            "NCL-FY2025-NetIncome",
+            "NCL-FY2025-Revenue"
+          ],
+          "evidence_id": "NCL-FY2025-NetProfitMargin",
+          "source": "computed"
+        },
+        "debt_to_equity_fy2025": {
+          "kind": "computed_metric",
+          "metric": "DebtToEquity",
+          "period": "FY2025",
+          "value": 2.506793299509644,
+          "rounded": 2.51,
+          "unit": "ratio",
+          "formula": "TotalLiabilities / TotalEquity",
+          "inputs": [
+            "NCL-FY2025-TotalLiabilities",
+            "NCL-FY2025-TotalEquity"
+          ],
+          "evidence_id": "NCL-FY2025-DebtToEquity",
+          "source": "computed"
+        },
+        "current_ratio_fy2025": {
+          "kind": "computed_metric",
+          "metric": "CurrentRatio",
+          "period": "FY2025",
+          "value": 1.1488563245984795,
+          "rounded": 1.15,
+          "unit": "ratio",
+          "formula": "CurrentAssets / CurrentLiabilities",
+          "inputs": [
+            "NCL-FY2025-CurrentAssets",
+            "NCL-FY2025-CurrentLiabilities"
+          ],
+          "evidence_id": "NCL-FY2025-CurrentRatio",
+          "source": "computed"
+        }
+      }
+    },
+    "consistency": {
+      "agent": "consistency",
+      "passed": false,
+      "issues": [
+        {
+          "code": "high_leverage",
+          "severity": "high",
+          "message": "Debt-to-equity above 2.0x may indicate elevated leverage risk.",
+          "evidence_ids": [
+            "NCL-FY2025-DebtToEquity"
+          ]
+        }
+      ],
+      "unsupported_conclusions": [],
+      "cross_source_differences": [],
+      "independence_limited": false,
+      "summary": {
+        "issue_count": 1,
+        "unsupported_count": 0,
+        "high_severity": 1
+      }
+    }
+  },
+  "report_text": "FINSIGHT FINANCIAL ANALYSIS REPORT\nGeneration mode: multi_agent_deterministic\nThis report is produced by FinSight's evidence-grounded pipeline. It is not an official company filing and is not personalized investment advice.\nCompany: Nishat Chunian Limited (NCL)\nBasis: consolidated\nCurrency: PKR\nPeriods covered: FY2025 compared with FY2024\n\n1. Executive Summary\nIn FY2025, Nishat Chunian Limited reported consolidated revenue of PKR 85.5 billion [NCL-FY2025-Revenue] with revenue growth of -3.98% versus FY2024 [NCL-FY2025-RevenueGrowth]. Net profit margin was 0.88% [NCL-FY2025-NetProfitMargin] and the current ratio was 1.15x [NCL-FY2025-CurrentRatio].\n\n2. Company and Reporting Period Overview\nNishat Chunian Limited (NCL) is analysed on a consolidated annual basis in PKR. This report uses FinSight cleaned statement facts and Python-computed ratios only. Quarterly figures are not mixed into the annual comparison.\n\n3. Financial Performance Analysis\nRevenue was PKR 85.5 billion in FY2025 [NCL-FY2025-Revenue] compared with PKR 89.0 billion in FY2024 [NCL-FY2024-Revenue]. Profit for the year was PKR 0.8 billion in FY2025 [NCL-FY2025-NetIncome] compared with PKR 0.7 billion in FY2024 [NCL-FY2024-NetIncome]. Gross profit margin was 10.49% [NCL-FY2025-GrossProfitMargin] and net profit margin was 0.88% [NCL-FY2025-NetProfitMargin] in FY2025.\n\n4. Revenue and Profitability Analysis\nRevenue decreased by 3.98% in FY2025 versus FY2024 (Python-computed growth; formula=(FY2025 Revenue - FY2024 Revenue) / abs(FY2024 Revenue) * 100). [NCL-FY2025-RevenueGrowth NCL-FY2025-Revenue NCL-FY2024-Revenue] Gross profit margin moved from 12.43% in FY2024 to 10.49% in FY2025 (change -1.94 percentage points). [NCL-FY2025-GrossProfitMargin NCL-FY2024-GrossProfitMargin] Net profit margin moved from 0.8% in FY2024 to 0.88% in FY2025 (change +0.08 percentage points). [NCL-FY2025-NetProfitMargin NCL-FY2024-NetProfitMargin]\n\n5. Financial Ratio Analysis\nDebt-to-equity (total liabilities / total equity) was 2.51x in FY2025 [NCL-FY2025-DebtToEquity], compared with 2.23x in FY2024 [NCL-FY2024-DebtToEquity]. Current ratio was 1.15x in FY2025 [NCL-FY2025-CurrentRatio], compared with 1.21x in FY2024 [NCL-FY2024-CurrentRatio].\n\n6. Year-over-Year Comparisons\nGross profit margin was 10.49% in FY2025 [NCL-FY2025-GrossProfitMargin], compared with 12.43% in FY2024 [NCL-FY2024-GrossProfitMargin]. Net profit margin was 0.88% in FY2025 [NCL-FY2025-NetProfitMargin], compared with 0.80% in FY2024 [NCL-FY2024-NetProfitMargin]. Revenue decreased by 3.98% in FY2025 versus FY2024 (Python-computed growth; formula=(FY2025 Revenue - FY2024 Revenue) / abs(FY2024 Revenue) * 100). Gross profit margin moved from 12.43% in FY2024 to 10.49% in FY2025 (change -1.94 percentage points). Net profit margin moved from 0.8% in FY2024 to 0.88% in FY2025 (change +0.08 percentage points). Debt-to-equity (total liabilities/equity) was 2.51x in FY2025 versus 2.23x in FY2024. Current ratio was 1.15x in FY2025 versus 1.21x in FY2024.\n\n7. Liquidity and Solvency Analysis\nDebt-to-equity (total liabilities/equity) was 2.51x in FY2025 versus 2.23x in FY2024. Current ratio was 1.15x in FY2025 versus 1.21x in FY2024.\n\n8. Risk Assessment\n[elevated] Debt-to-equity above 2.0x may indicate elevated leverage risk.\n\n9. Market and Industry Insights\nNo supporting news, market, or industry evidence is available in the current packet. This section is omitted from decision support.\n\n10. Investment Outlook and Recommendations\nNo investment recommendation is issued. Reason: Investment recommendations are withheld unless broader market, peer, and forward-looking evidence packs are available. Current packet is limited to historical annual statements and computed ratios.\n\n11. Limitations and Uncertainty\nAll numerical claims are restricted to FinSight cleaned facts and Python-computed metrics. LLM components (when enabled) may only narrate provided evidence. Consistency note: Debt-to-equity above 2.0x may indicate elevated leverage risk.\n\n12. References and Evidence Citations\nNCL-FY2024-CostOfRevenue, NCL-FY2024-CurrentAssets, NCL-FY2024-CurrentLiabilities, NCL-FY2024-CurrentRatio, NCL-FY2024-DebtToEquity, NCL-FY2024-GrossProfit, NCL-FY2024-GrossProfitMargin, NCL-FY2024-NetIncome, NCL-FY2024-NetProfitMargin, NCL-FY2024-OperatingProfit, NCL-FY2024-Revenue, NCL-FY2024-TotalAssets, NCL-FY2024-TotalEquity, NCL-FY2024-TotalLiabilities, NCL-FY2025-CostOfRevenue, NCL-FY2025-CurrentAssets, NCL-FY2025-CurrentLiabilities, NCL-FY2025-CurrentRatio, NCL-FY2025-DebtToEquity, NCL-FY2025-GrossProfit, NCL-FY2025-GrossProfitMargin, NCL-FY2025-NetIncome, NCL-FY2025-NetProfitMargin, NCL-FY2025-OperatingProfit, NCL-FY2025-Revenue, NCL-FY2025-RevenueGrowth, NCL-FY2025-TotalAssets, NCL-FY2025-TotalEquity, NCL-FY2025-TotalLiabilities\n",
+  "claims": [
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2025",
+      "value": 85505369011.0,
+      "display": "PKR 85.5 billion",
+      "unit": "PKR",
+      "evidence_id": "NCL-FY2025-Revenue",
+      "source": "AR2025",
+      "pdf_page": 126
+    },
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2024",
+      "value": 89045617565.0,
+      "display": "PKR 89.0 billion",
+      "unit": "PKR",
+      "evidence_id": "NCL-FY2024-Revenue",
+      "source": "AR2025",
+      "pdf_page": 126
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2025",
+      "value": 751451274.0,
+      "display": "PKR 0.8 billion",
+      "unit": "PKR",
+      "evidence_id": "NCL-FY2025-NetIncome",
+      "source": "AR2025",
+      "pdf_page": 126
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2024",
+      "value": 710699662.0,
+      "display": "PKR 0.7 billion",
+      "unit": "PKR",
+      "evidence_id": "NCL-FY2024-NetIncome",
+      "source": "AR2025",
+      "pdf_page": 126
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "RevenueGrowth",
+      "period": "FY2025",
+      "value": -3.98,
+      "raw_value": -3.97576955588606,
+      "display": "-3.98%",
+      "unit": "percent",
+      "evidence_id": "NCL-FY2025-RevenueGrowth",
+      "input_evidence_ids": [
+        "NCL-FY2025-Revenue",
+        "NCL-FY2024-Revenue"
+      ],
+      "formula": "(FY2025 Revenue - FY2024 Revenue) / abs(FY2024 Revenue) * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2025",
+      "value": 10.49,
+      "raw_value": 10.494812450719406,
+      "display": "10.49%",
+      "unit": "percent",
+      "evidence_id": "NCL-FY2025-GrossProfitMargin",
+      "input_evidence_ids": [
+        "NCL-FY2025-GrossProfit",
+        "NCL-FY2025-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2024",
+      "value": 12.43,
+      "raw_value": 12.426373548280303,
+      "display": "12.43%",
+      "unit": "percent",
+      "evidence_id": "NCL-FY2024-GrossProfitMargin",
+      "input_evidence_ids": [
+        "NCL-FY2024-GrossProfit",
+        "NCL-FY2024-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2025",
+      "value": 0.88,
+      "raw_value": 0.878835192095748,
+      "display": "0.88%",
+      "unit": "percent",
+      "evidence_id": "NCL-FY2025-NetProfitMargin",
+      "input_evidence_ids": [
+        "NCL-FY2025-NetIncome",
+        "NCL-FY2025-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2024",
+      "value": 0.8,
+      "raw_value": 0.7981298590929706,
+      "display": "0.80%",
+      "unit": "percent",
+      "evidence_id": "NCL-FY2024-NetProfitMargin",
+      "input_evidence_ids": [
+        "NCL-FY2024-NetIncome",
+        "NCL-FY2024-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "DebtToEquity",
+      "period": "FY2025",
+      "value": 2.51,
+      "raw_value": 2.506793299509644,
+      "display": "2.51x",
+      "unit": "ratio",
+      "evidence_id": "NCL-FY2025-DebtToEquity",
+      "input_evidence_ids": [
+        "NCL-FY2025-TotalLiabilities",
+        "NCL-FY2025-TotalEquity"
+      ],
+      "formula": "TotalLiabilities / TotalEquity",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "DebtToEquity",
+      "period": "FY2024",
+      "value": 2.23,
+      "raw_value": 2.2279797023098027,
+      "display": "2.23x",
+      "unit": "ratio",
+      "evidence_id": "NCL-FY2024-DebtToEquity",
+      "input_evidence_ids": [
+        "NCL-FY2024-TotalLiabilities",
+        "NCL-FY2024-TotalEquity"
+      ],
+      "formula": "TotalLiabilities / TotalEquity",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2025",
+      "value": 1.15,
+      "raw_value": 1.1488563245984795,
+      "display": "1.15x",
+      "unit": "ratio",
+      "evidence_id": "NCL-FY2025-CurrentRatio",
+      "input_evidence_ids": [
+        "NCL-FY2025-CurrentAssets",
+        "NCL-FY2025-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2024",
+      "value": 1.21,
+      "raw_value": 1.2148273808864276,
+      "display": "1.21x",
+      "unit": "ratio",
+      "evidence_id": "NCL-FY2024-CurrentRatio",
+      "input_evidence_ids": [
+        "NCL-FY2024-CurrentAssets",
+        "NCL-FY2024-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    }
+  ],
+  "evidence_ids": [
+    "NCL-FY2025-Revenue",
+    "NCL-FY2024-Revenue",
+    "NCL-FY2025-NetIncome",
+    "NCL-FY2024-NetIncome",
+    "NCL-FY2025-RevenueGrowth",
+    "NCL-FY2025-GrossProfitMargin",
+    "NCL-FY2025-GrossProfit",
+    "NCL-FY2024-GrossProfitMargin",
+    "NCL-FY2024-GrossProfit",
+    "NCL-FY2025-NetProfitMargin",
+    "NCL-FY2024-NetProfitMargin",
+    "NCL-FY2025-DebtToEquity",
+    "NCL-FY2025-TotalLiabilities",
+    "NCL-FY2025-TotalEquity",
+    "NCL-FY2024-DebtToEquity",
+    "NCL-FY2024-TotalLiabilities",
+    "NCL-FY2024-TotalEquity",
+    "NCL-FY2025-CurrentRatio",
+    "NCL-FY2025-CurrentAssets",
+    "NCL-FY2025-CurrentLiabilities",
+    "NCL-FY2024-CurrentRatio",
+    "NCL-FY2024-CurrentAssets",
+    "NCL-FY2024-CurrentLiabilities"
+  ],
+  "headline_metrics_fy2025": {
+    "RevenueGrowth": -3.98,
+    "GrossProfitMargin": 10.49,
+    "NetProfitMargin": 0.88,
+    "DebtToEquity": 2.51,
+    "CurrentRatio": 1.15
+  },
+  "current_period": "FY2025",
+  "prior_period": "FY2024",
+  "verification_feedback_applied": false,
+  "llm_available": false
+}

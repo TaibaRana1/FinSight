@@ -2,7 +2,7 @@
   "entity": "BWCL",
   "period": "FY2024",
   "method": "pdf_line_item_v1",
-  "checked_at": "2026-12-08T06:19:44.957655+00:00",
+  "checked_at": "2026-12-08T06:45:27.363284+00:00",
   "check_mode": "pipeline_run",
   "description": "Each numeric claim is compared with the figure read from the original annual-report PDF page (pypdf text), using Stage B / curated facts only to locate the PDF, page and line label. Ratios are recomputed from PDF-read inputs. No LLM.",
   "pdfs": [
@@ -13,9 +13,9 @@
   ],
   "summary": {
     "total_claims": 16,
-    "supported": 1,
+    "supported": 0,
     "contradicted": 0,
-    "unverifiable": 15,
+    "unverifiable": 16,
     "extraction_errors_detected": 0,
     "evidence_rejected": 0
   },
@@ -72,7 +72,7 @@
       "metric": "RevenueGrowth",
       "claimed_value": 18.44,
       "unit": "%",
-      "pdf_value": 18.44098113679257,
+      "pdf_value": null,
       "pdf_value_pkr": null,
       "page_unit": "absolute",
       "page_scale": 1.0,
@@ -82,10 +82,10 @@
       "statement": "STATEMENT OF PROFIT OR LOSS",
       "evidence_id": "BWCL-FY2024-RevenueGrowth",
       "value_basis": "current",
-      "outcome": "Supported",
+      "outcome": "Unverifiable",
       "method": "pdf_ratio_recompute",
-      "independence": "independent_pdf",
-      "explanation": "recomputed RevenueGrowth = (FY2024 - FY2023) / |FY2023| x 100 from PDF-read inputs = 18.4410; claim 18.44 %; tolerance \u00b10.005; extraction disagreement in FY2024 Revenue (Stage B 103,922,263,000 vs PDF 103,922,263), FY2023 Revenue (Stage B 87,741,812,000 vs PDF 87,741,812)",
+      "independence": "unverifiable",
+      "explanation": "PDF input matches Stage B only at a different scale (FY2024 Revenue: PDF 103,922,263 (page unit absolute) vs Stage B 103,922,263,000 PKR; FY2023 Revenue: PDF 87,741,812 (page unit absolute) vs Stage B 87,741,812,000 PKR): page unit ambiguous, so the ratio is not recomputed",
       "extraction_error_detected": false,
       "inputs": [
         {
@@ -150,7 +150,7 @@
       "outcome": "Unverifiable",
       "method": "pdf_ratio_recompute",
       "independence": "unverifiable",
-      "explanation": "ratio inputs not all read from PDF: FY2024 NetIncome: line item 'Profit for the year' not found on page",
+      "explanation": "PDF input matches Stage B only at a different scale (FY2024 Revenue: PDF 103,922,263 (page unit absolute) vs Stage B 103,922,263,000 PKR): page unit ambiguous, so the ratio is not recomputed",
       "extraction_error_detected": false,
       "inputs": [
         {
@@ -207,7 +207,7 @@
       "outcome": "Unverifiable",
       "method": "pdf_ratio_recompute",
       "independence": "unverifiable",
-      "explanation": "ratio inputs not all read from PDF: FY2024 CurrentAssets: 'current assets' subtotal: item lines do not parse into 2 columns: ambiguous",
+      "explanation": "PDF input matches Stage B only at a different scale (FY2024 CurrentLiabilities: PDF 38,295,972 (page unit absolute) vs Stage B 38,295,972,000 PKR): page unit ambiguous, so the ratio is not recomputed",
       "extraction_error_detected": false,
       "inputs": [
         {
@@ -428,7 +428,7 @@
       "outcome": "Unverifiable",
       "method": "pdf_ratio_recompute",
       "independence": "unverifiable",
-      "explanation": "ratio inputs not all read from PDF: FY2024 GrossProfit: line item 'Gross profit' not found on page",
+      "explanation": "PDF input matches Stage B only at a different scale (FY2024 Revenue: PDF 103,922,263 (page unit absolute) vs Stage B 103,922,263,000 PKR): page unit ambiguous, so the ratio is not recomputed",
       "extraction_error_detected": false,
       "inputs": [
         {
@@ -485,7 +485,7 @@
       "outcome": "Unverifiable",
       "method": "pdf_ratio_recompute",
       "independence": "unverifiable",
-      "explanation": "ratio inputs not all read from PDF: FY2024 TotalEquity: line item 'Total equity' not found on page",
+      "explanation": "PDF input matches Stage B only at a different scale (FY2024 TotalLiabilities: PDF 104,849,470 (page unit absolute) vs Stage B 104,849,470,000 PKR): page unit ambiguous, so the ratio is not recomputed",
       "extraction_error_detected": false,
       "inputs": [
         {
@@ -542,7 +542,7 @@
       "outcome": "Unverifiable",
       "method": "pdf_ratio_recompute",
       "independence": "unverifiable",
-      "explanation": "ratio inputs not all read from PDF: FY2023 TotalEquity: line item 'Total equity' not found on page",
+      "explanation": "PDF input matches Stage B only at a different scale (FY2023 TotalLiabilities: PDF 113,294,060 (page unit absolute) vs Stage B 113,294,060,000 PKR): page unit ambiguous, so the ratio is not recomputed",
       "extraction_error_detected": false,
       "inputs": [
         {
@@ -599,7 +599,7 @@
       "outcome": "Unverifiable",
       "method": "pdf_ratio_recompute",
       "independence": "unverifiable",
-      "explanation": "ratio inputs not all read from PDF: FY2024 CurrentAssets: 'current assets' subtotal: item lines do not parse into 2 columns: ambiguous",
+      "explanation": "PDF input matches Stage B only at a different scale (FY2024 CurrentLiabilities: PDF 38,295,972 (page unit absolute) vs Stage B 38,295,972,000 PKR): page unit ambiguous, so the ratio is not recomputed",
       "extraction_error_detected": false,
       "inputs": [
         {
@@ -656,7 +656,7 @@
       "outcome": "Unverifiable",
       "method": "pdf_ratio_recompute",
       "independence": "unverifiable",
-      "explanation": "ratio inputs not all read from PDF: FY2024 GrossProfit: line item 'Gross profit' not found on page",
+      "explanation": "PDF input matches Stage B only at a different scale (FY2024 Revenue: PDF 103,922,263 (page unit absolute) vs Stage B 103,922,263,000 PKR): page unit ambiguous, so the ratio is not recomputed",
       "extraction_error_detected": false,
       "inputs": [
         {
@@ -713,7 +713,7 @@
       "outcome": "Unverifiable",
       "method": "pdf_ratio_recompute",
       "independence": "unverifiable",
-      "explanation": "ratio inputs not all read from PDF: FY2023 GrossProfit: line item 'Gross profit' not found on page",
+      "explanation": "PDF input matches Stage B only at a different scale (FY2023 Revenue: PDF 87,741,812 (page unit absolute) vs Stage B 87,741,812,000 PKR): page unit ambiguous, so the ratio is not recomputed",
       "extraction_error_detected": false,
       "inputs": [
         {
@@ -770,7 +770,7 @@
       "outcome": "Unverifiable",
       "method": "pdf_ratio_recompute",
       "independence": "unverifiable",
-      "explanation": "ratio inputs not all read from PDF: FY2024 NetIncome: line item 'Profit for the year' not found on page",
+      "explanation": "PDF input matches Stage B only at a different scale (FY2024 Revenue: PDF 103,922,263 (page unit absolute) vs Stage B 103,922,263,000 PKR): page unit ambiguous, so the ratio is not recomputed",
       "extraction_error_detected": false,
       "inputs": [
         {
@@ -827,7 +827,7 @@
       "outcome": "Unverifiable",
       "method": "pdf_ratio_recompute",
       "independence": "unverifiable",
-      "explanation": "ratio inputs not all read from PDF: FY2023 NetIncome: line item 'Profit for the year' not found on page",
+      "explanation": "PDF input matches Stage B only at a different scale (FY2023 Revenue: PDF 87,741,812 (page unit absolute) vs Stage B 87,741,812,000 PKR): page unit ambiguous, so the ratio is not recomputed",
       "extraction_error_detected": false,
       "inputs": [
         {

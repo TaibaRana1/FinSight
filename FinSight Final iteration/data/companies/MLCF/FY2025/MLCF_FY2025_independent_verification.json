@@ -851,8 +851,8 @@
       "comparison_period": "FY2024",
       "value_basis": null,
       "source_filing": null,
-      "status": "Supported",
-      "reason": "Original PDF check inconclusive: ratio inputs not all read from PDF: FY2025 TotalLiabilities: derived as TotalAssets - TotalEquity; input TotalAssets not read from PDF: line item 'Total assets' not found on page | Reference store: Claimed -239379.22 x agrees with computed DebtToEquity -239379.2238 (rounded -239379.22) within tolerance 0.5; NOTE: limited independence \u2014 reference evidence is not fully separate from the generation filing family for this claim",
+      "status": "Contradicted",
+      "reason": "Original PDF contradicts the claim: ratio inputs not all read from PDF: FY2025 TotalLiabilities: derived as TotalAssets - TotalEquity; input TotalAssets not read from PDF: line item 'Total assets' not found on page. A PDF-read input contradicts the Stage B figure the claim was built on (FY2025 TotalEquity: Stage B -496,000 vs PDF 70,959,286,000 PKR). Partial recompute DebtToEquity = TotalLiabilities / TotalEquity = 1.6732 (FY2025 TotalLiabilities from Stage B (not read from PDF), FY2025 TotalEquity from PDF); claim -239379.22 x; tolerance \u00b10.5 | Reference store: Claimed -239379.22 x agrees with computed DebtToEquity -239379.2238 (rounded -239379.22) within tolerance 0.5; NOTE: limited independence \u2014 reference evidence is not fully separate from the generation filing family for this claim",
       "evidence_ids": [
         "MLCF-FY2025-DebtToEquity",
         "MLCF-FY2025-TotalLiabilities",
@@ -873,7 +873,7 @@
         "passed": true,
         "issues": []
       },
-      "verification_mode": "limited_independence",
+      "verification_mode": "independent_pdf",
       "reference_store_status": "Supported",
       "reference_store_mode": "limited_independence",
       "pdf_verification": {
@@ -883,7 +883,7 @@
         "metric": "DebtToEquity",
         "claimed_value": -239379.22,
         "unit": "x",
-        "pdf_value": null,
+        "pdf_value": 1.6732425267074982,
         "pdf_value_pkr": null,
         "page_unit": "thousand",
         "page_scale": 1000.0,
@@ -893,11 +893,11 @@
         "statement": "FINANCIAL POSITION",
         "evidence_id": "MLCF-FY2025-DebtToEquity",
         "value_basis": "current",
-        "outcome": "Unverifiable",
-        "method": "pdf_ratio_recompute",
-        "independence": "unverifiable",
-        "explanation": "ratio inputs not all read from PDF: FY2025 TotalLiabilities: derived as TotalAssets - TotalEquity; input TotalAssets not read from PDF: line item 'Total assets' not found on page",
-        "extraction_error_detected": false,
+        "outcome": "Contradicted",
+        "method": "pdf_partial_recompute",
+        "independence": "independent_pdf",
+        "explanation": "ratio inputs not all read from PDF: FY2025 TotalLiabilities: derived as TotalAssets - TotalEquity; input TotalAssets not read from PDF: line item 'Total assets' not found on page. A PDF-read input contradicts the Stage B figure the claim was built on (FY2025 TotalEquity: Stage B -496,000 vs PDF 70,959,286,000 PKR). Partial recompute DebtToEquity = TotalLiabilities / TotalEquity = 1.6732 (FY2025 TotalLiabilities from Stage B (not read from PDF), FY2025 TotalEquity from PDF); claim -239379.22 x; tolerance \u00b10.5",
+        "extraction_error_detected": true,
         "inputs": [
           {
             "ok": false,
@@ -969,7 +969,7 @@
           }
         ]
       },
-      "independence": "limited_independence"
+      "independence": "independent_pdf"
     },
     {
       "claim_id": "C011",
@@ -982,8 +982,8 @@
       "comparison_period": null,
       "value_basis": "restated",
       "source_filing": "AR2025",
-      "status": "Supported",
-      "reason": "Original PDF check inconclusive: ratio inputs not all read from PDF: FY2024 TotalLiabilities: derived as TotalAssets - TotalEquity; input TotalAssets not read from PDF: line item 'Total assets' not found on page | Reference store: Claimed 3493.72 x agrees with computed DebtToEquity [restated] 3493.723157 (rounded 3493.72) within tolerance 0.5; NOTE: limited independence \u2014 reference evidence is not fully separate from the generation filing family for this claim",
+      "status": "Contradicted",
+      "reason": "Original PDF contradicts the claim: ratio inputs not all read from PDF: FY2024 TotalLiabilities: derived as TotalAssets - TotalEquity; input TotalAssets not read from PDF: line item 'Total assets' not found on page. A PDF-read input contradicts the Stage B figure the claim was built on (FY2024 TotalEquity: Stage B 28,713,000 vs PDF 57,643,643,000 PKR). Partial recompute DebtToEquity = TotalLiabilities / TotalEquity = 1.7403 (FY2024 TotalLiabilities from Stage B (not read from PDF), FY2024 TotalEquity from PDF); claim 3493.72 x; tolerance \u00b10.5 | Reference store: Claimed 3493.72 x agrees with computed DebtToEquity [restated] 3493.723157 (rounded 3493.72) within tolerance 0.5; NOTE: limited independence \u2014 reference evidence is not fully separate from the generation filing family for this claim",
       "evidence_ids": [
         "MLCF-FY2024-DebtToEquity",
         "MLCF-REF-FY2024-TotalLiabilities",
@@ -1004,7 +1004,7 @@
         "passed": true,
         "issues": []
       },
-      "verification_mode": "limited_independence",
+      "verification_mode": "independent_pdf",
       "reference_store_status": "Supported",
       "reference_store_mode": "limited_independence",
       "pdf_verification": {
@@ -1014,7 +1014,7 @@
         "metric": "DebtToEquity",
         "claimed_value": 3493.72,
         "unit": "x",
-        "pdf_value": null,
+        "pdf_value": 1.7402660168442166,
         "pdf_value_pkr": null,
         "page_unit": "thousand",
         "page_scale": 1000.0,
@@ -1024,11 +1024,11 @@
         "statement": "FINANCIAL POSITION",
         "evidence_id": "MLCF-FY2024-DebtToEquity",
         "value_basis": "restated",
-        "outcome": "Unverifiable",
-        "method": "pdf_ratio_recompute",
-        "independence": "unverifiable",
-        "explanation": "ratio inputs not all read from PDF: FY2024 TotalLiabilities: derived as TotalAssets - TotalEquity; input TotalAssets not read from PDF: line item 'Total assets' not found on page",
-        "extraction_error_detected": false,
+        "outcome": "Contradicted",
+        "method": "pdf_partial_recompute",
+        "independence": "independent_pdf",
+        "explanation": "ratio inputs not all read from PDF: FY2024 TotalLiabilities: derived as TotalAssets - TotalEquity; input TotalAssets not read from PDF: line item 'Total assets' not found on page. A PDF-read input contradicts the Stage B figure the claim was built on (FY2024 TotalEquity: Stage B 28,713,000 vs PDF 57,643,643,000 PKR). Partial recompute DebtToEquity = TotalLiabilities / TotalEquity = 1.7403 (FY2024 TotalLiabilities from Stage B (not read from PDF), FY2024 TotalEquity from PDF); claim 3493.72 x; tolerance \u00b10.5",
+        "extraction_error_detected": true,
         "inputs": [
           {
             "ok": false,
@@ -1100,7 +1100,7 @@
           }
         ]
       },
-      "independence": "limited_independence"
+      "independence": "independent_pdf"
     },
     {
       "claim_id": "C012",
@@ -1735,16 +1735,16 @@
   ],
   "summary": {
     "total_claims": 17,
-    "supported": 17,
-    "contradicted": 0,
+    "supported": 15,
+    "contradicted": 2,
     "unverifiable": 0,
     "temporal_flags": 0,
     "logical_issues": 0,
     "independent_pdf_supported": 15,
-    "independent_pdf_contradicted": 0,
-    "limited_independence_supported": 2,
+    "independent_pdf_contradicted": 2,
+    "limited_independence_supported": 0,
     "unverifiable_claims": 0,
-    "extraction_errors_detected": 0
+    "extraction_errors_detected": 2
   },
   "note": "Verification used the independent/reference evidence store. Claims marked limited_independence are not fully dual-sourced.",
   "verification_regime": {
@@ -1784,7 +1784,7 @@
   },
   "pdf_verification": {
     "method": "pdf_line_item_v1",
-    "checked_at": "2026-12-08T06:20:05.892149+00:00",
+    "checked_at": "2026-12-08T06:45:50.731728+00:00",
     "check_mode": "pipeline_run",
     "description": "Each numeric claim is compared with the figure read from the original annual-report PDF page (pypdf text), using Stage B / curated facts only to locate the PDF, page and line label. Ratios are recomputed from PDF-read inputs. No LLM.",
     "pdfs": [
@@ -1796,9 +1796,9 @@
     "summary": {
       "total_claims": 17,
       "supported": 15,
-      "contradicted": 0,
-      "unverifiable": 2,
-      "extraction_errors_detected": 0,
+      "contradicted": 2,
+      "unverifiable": 0,
+      "extraction_errors_detected": 2,
       "evidence_rejected": 0
     }
   },

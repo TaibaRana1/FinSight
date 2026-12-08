@@ -1,0 +1,331 @@
+{
+  "label": "FINSIGHT FINANCIAL ANALYSIS REPORT",
+  "disclaimer": "FinSight evidence-grounded analysis report. Not an official filing; not personalized investment advice.",
+  "generation_mode": "multi_agent_deterministic",
+  "mode_note": "Fallback deterministic Writer Agent used (no ANTHROPIC_API_KEY / anthropic package). This is NOT an LLM-generated report.",
+  "generated_at": "2026-12-08T06:42:25.276958+00:00",
+  "company": {
+    "entity": "LUCK",
+    "name": "Lucky Cement Limited",
+    "exchange": "PSX",
+    "basis": "consolidated"
+  },
+  "periods": [
+    "FY2020",
+    "FY2021"
+  ],
+  "comparison": "FY2021 vs FY2020",
+  "currency": "PKR",
+  "period_kind": "annual",
+  "inputs": {
+    "cleaned": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\LUCK\\FY2021\\LUCK_FY2021_cleaned.json",
+    "metrics": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\LUCK\\FY2021\\LUCK_FY2021_metrics.json",
+    "reference": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\LUCK\\FY2021\\LUCK_FY2021_independent_reference.json"
+  },
+  "agents": {
+    "retriever_evidence_ids": 19,
+    "reasoning_insight_count": 1,
+    "consistency": {
+      "issue_count": 1,
+      "unsupported_count": 3,
+      "high_severity": 1
+    },
+    "writer_mode": "multi_agent_deterministic"
+  },
+  "agent_traces": {
+    "reasoning": {
+      "agent": "reasoning",
+      "insights": [
+        {
+          "category": "solvency",
+          "text": "Debt-to-equity (total liabilities/equity) was 1.3x in FY2021 versus 1.22x in FY2020.",
+          "evidence_ids": [
+            "LUCK-FY2021-DebtToEquity",
+            "LUCK-FY2020-DebtToEquity"
+          ],
+          "claim_type": "interpretation"
+        }
+      ],
+      "anomalies": [
+        {
+          "code": "weak_liquidity",
+          "message": "Current ratio below 1.0x indicates current liabilities exceed current assets.",
+          "evidence_ids": [
+            "LUCK-FY2021-CurrentRatio"
+          ]
+        }
+      ],
+      "risk_factors": [
+        {
+          "level": "elevated",
+          "text": "Current ratio below 1.0x indicates current liabilities exceed current assets.",
+          "evidence_ids": [
+            "LUCK-FY2021-CurrentRatio"
+          ]
+        }
+      ],
+      "investment_stance": {
+        "allowed": false,
+        "stance": "no_recommendation",
+        "rationale": "Investment recommendations are withheld unless broader market, peer, and forward-looking evidence packs are available. Current packet is limited to historical annual statements and computed ratios.",
+        "evidence_ids": []
+      },
+      "key_figures": {
+        "revenue_fy2025": {
+          "kind": "source_fact",
+          "entity": "LUCK",
+          "metric": "Revenue",
+          "period": "FY2021",
+          "value": 267725109000.0,
+          "unit": "PKR",
+          "evidence_id": "LUCK-FY2021-Revenue",
+          "source": "AR2021",
+          "pdf_page": 237,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "revenue_fy2024": null,
+        "net_income_fy2025": {
+          "kind": "source_fact",
+          "entity": "LUCK",
+          "metric": "NetIncome",
+          "period": "FY2021",
+          "value": 28228924000.0,
+          "unit": "PKR",
+          "evidence_id": "LUCK-FY2021-NetIncome",
+          "source": "AR2021",
+          "pdf_page": 237,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "net_income_fy2024": {
+          "kind": "source_fact",
+          "entity": "LUCK",
+          "metric": "NetIncome",
+          "period": "FY2020",
+          "value": 7317207000.0,
+          "unit": "PKR",
+          "evidence_id": "LUCK-FY2020-NetIncome",
+          "source": "AR2021",
+          "pdf_page": 237,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "revenue_growth_fy2025": null,
+        "gross_margin_fy2025": null,
+        "net_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "NetProfitMargin",
+          "period": "FY2021",
+          "value": 10.543995707178889,
+          "rounded": 10.54,
+          "unit": "percent",
+          "formula": "NetIncome / Revenue * 100",
+          "inputs": [
+            "LUCK-FY2021-NetIncome",
+            "LUCK-FY2021-Revenue"
+          ],
+          "evidence_id": "LUCK-FY2021-NetProfitMargin",
+          "source": "computed"
+        },
+        "debt_to_equity_fy2025": {
+          "kind": "computed_metric",
+          "metric": "DebtToEquity",
+          "period": "FY2021",
+          "value": 1.3015102464496837,
+          "rounded": 1.3,
+          "unit": "ratio",
+          "formula": "TotalLiabilities / TotalEquity",
+          "inputs": [
+            "LUCK-FY2021-TotalLiabilities",
+            "LUCK-FY2021-TotalEquity"
+          ],
+          "evidence_id": "LUCK-FY2021-DebtToEquity",
+          "source": "computed"
+        },
+        "current_ratio_fy2025": {
+          "kind": "computed_metric",
+          "metric": "CurrentRatio",
+          "period": "FY2021",
+          "value": 0.6899340631755706,
+          "rounded": 0.69,
+          "unit": "ratio",
+          "formula": "CurrentAssets / CurrentLiabilities",
+          "inputs": [
+            "LUCK-FY2021-CurrentAssets",
+            "LUCK-FY2021-CurrentLiabilities"
+          ],
+          "evidence_id": "LUCK-FY2021-CurrentRatio",
+          "source": "computed"
+        }
+      }
+    },
+    "consistency": {
+      "agent": "consistency",
+      "passed": false,
+      "issues": [
+        {
+          "code": "weak_liquidity",
+          "severity": "high",
+          "message": "Current ratio below 1.0x indicates current liabilities exceed current assets.",
+          "evidence_ids": [
+            "LUCK-FY2021-CurrentRatio"
+          ]
+        }
+      ],
+      "unsupported_conclusions": [
+        {
+          "code": "missing_required_evidence",
+          "period": "FY2020",
+          "metric": "Revenue",
+          "message": "Missing fact evidence for FY2020 Revenue."
+        },
+        {
+          "code": "missing_required_evidence",
+          "period": "FY2021",
+          "metric": "RevenueGrowth",
+          "message": "Missing metric evidence for FY2021 RevenueGrowth."
+        },
+        {
+          "code": "missing_required_evidence",
+          "period": "FY2021",
+          "metric": "GrossProfitMargin",
+          "message": "Missing metric evidence for FY2021 GrossProfitMargin."
+        }
+      ],
+      "cross_source_differences": [],
+      "independence_limited": true,
+      "summary": {
+        "issue_count": 1,
+        "unsupported_count": 3,
+        "high_severity": 1
+      }
+    }
+  },
+  "report_text": "FINSIGHT FINANCIAL ANALYSIS REPORT\nGeneration mode: multi_agent_deterministic\nThis report is produced by FinSight's evidence-grounded pipeline. It is not an official company filing and is not personalized investment advice.\nCompany: Lucky Cement Limited (LUCK)\nBasis: consolidated\nCurrency: PKR\nPeriods covered: FY2021 compared with FY2020\n\n1. Executive Summary\nIn FY2021, Lucky Cement Limited reported consolidated revenue of PKR 267.7 billion [LUCK-FY2021-Revenue]. Revenue growth is not reported because a comparable prior-period revenue figure is unavailable. Net profit margin was 10.54% [LUCK-FY2021-NetProfitMargin] and the current ratio was 0.69x [LUCK-FY2021-CurrentRatio].\n\n2. Company and Reporting Period Overview\nLucky Cement Limited (LUCK) is analysed on a consolidated annual basis in PKR. This report uses FinSight cleaned statement facts and Python-computed ratios only. Quarterly figures are not mixed into the annual comparison.\n\n3. Financial Performance Analysis\nProfit for the year was PKR 28.2 billion in FY2021 [LUCK-FY2021-NetIncome] compared with PKR 7.3 billion in FY2020 [LUCK-FY2020-NetIncome]. Net profit margin was 10.54% [LUCK-FY2021-NetProfitMargin] in FY2021; gross profit margin is unavailable for this period.\n\n4. Revenue and Profitability Analysis\n\n\n5. Financial Ratio Analysis\nDebt-to-equity (total liabilities / total equity) was 1.30x in FY2021 [LUCK-FY2021-DebtToEquity], compared with 1.22x in FY2020 [LUCK-FY2020-DebtToEquity]. Current ratio was 0.69x in FY2021 [LUCK-FY2021-CurrentRatio].\n\n6. Year-over-Year Comparisons\nDebt-to-equity (total liabilities/equity) was 1.3x in FY2021 versus 1.22x in FY2020.\n\n7. Liquidity and Solvency Analysis\nDebt-to-equity (total liabilities/equity) was 1.3x in FY2021 versus 1.22x in FY2020.\n\n8. Risk Assessment\n[elevated] Current ratio below 1.0x indicates current liabilities exceed current assets.\n\n9. Market and Industry Insights\nNo supporting news, market, or industry evidence is available in the current packet. This section is omitted from decision support.\n\n10. Investment Outlook and Recommendations\nNo investment recommendation is issued. Reason: Investment recommendations are withheld unless broader market, peer, and forward-looking evidence packs are available. Current packet is limited to historical annual statements and computed ratios.\n\n11. Limitations and Uncertainty\nAll numerical claims are restricted to FinSight cleaned facts and Python-computed metrics. LLM components (when enabled) may only narrate provided evidence. Independent reference coverage is partial (FY2021 still tied to the same annual filing family). Derived figures (not printed in the filing, computed from printed lines): FY2021 TotalLiabilities = TotalAssets - TotalEquity; FY2020 TotalLiabilities = TotalAssets - TotalEquity. Figures not available from the source data and excluded from analysis (not treated as zero): FY2021 CostOfRevenue (inconsistent); FY2021 GrossProfit (inconsistent); FY2020 Revenue (missing); FY2020 CostOfRevenue (missing); FY2020 CurrentLiabilities (missing). Ratios not computed: FY2020 NetProfitMargin; FY2021 GrossProfitMargin; FY2021 RevenueGrowth. Consistency note: Current ratio below 1.0x indicates current liabilities exceed current assets. Unsupported/missing: Missing fact evidence for FY2020 Revenue. Unsupported/missing: Missing metric evidence for FY2021 RevenueGrowth. Unsupported/missing: Missing metric evidence for FY2021 GrossProfitMargin.\n\n12. References and Evidence Citations\nLUCK-FY2020-CurrentAssets, LUCK-FY2020-CurrentRatio, LUCK-FY2020-DebtToEquity, LUCK-FY2020-GrossProfit, LUCK-FY2020-GrossProfitMargin, LUCK-FY2020-NetIncome, LUCK-FY2020-TotalAssets, LUCK-FY2020-TotalEquity, LUCK-FY2020-TotalLiabilities, LUCK-FY2021-CurrentAssets, LUCK-FY2021-CurrentLiabilities, LUCK-FY2021-CurrentRatio, LUCK-FY2021-DebtToEquity, LUCK-FY2021-NetIncome, LUCK-FY2021-NetProfitMargin, LUCK-FY2021-Revenue, LUCK-FY2021-TotalAssets, LUCK-FY2021-TotalEquity, LUCK-FY2021-TotalLiabilities\n",
+  "claims": [
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2021",
+      "value": 267725109000.0,
+      "display": "PKR 267.7 billion",
+      "unit": "PKR",
+      "evidence_id": "LUCK-FY2021-Revenue",
+      "source": "AR2021",
+      "pdf_page": 237
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2021",
+      "value": 28228924000.0,
+      "display": "PKR 28.2 billion",
+      "unit": "PKR",
+      "evidence_id": "LUCK-FY2021-NetIncome",
+      "source": "AR2021",
+      "pdf_page": 237
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2020",
+      "value": 7317207000.0,
+      "display": "PKR 7.3 billion",
+      "unit": "PKR",
+      "evidence_id": "LUCK-FY2020-NetIncome",
+      "source": "AR2021",
+      "pdf_page": 237
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2021",
+      "value": 10.54,
+      "raw_value": 10.543995707178889,
+      "display": "10.54%",
+      "unit": "percent",
+      "evidence_id": "LUCK-FY2021-NetProfitMargin",
+      "input_evidence_ids": [
+        "LUCK-FY2021-NetIncome",
+        "LUCK-FY2021-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "DebtToEquity",
+      "period": "FY2021",
+      "value": 1.3,
+      "raw_value": 1.3015102464496837,
+      "display": "1.30x",
+      "unit": "ratio",
+      "evidence_id": "LUCK-FY2021-DebtToEquity",
+      "input_evidence_ids": [
+        "LUCK-FY2021-TotalLiabilities",
+        "LUCK-FY2021-TotalEquity"
+      ],
+      "formula": "TotalLiabilities / TotalEquity",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "DebtToEquity",
+      "period": "FY2020",
+      "value": 1.22,
+      "raw_value": 1.21988891514496,
+      "display": "1.22x",
+      "unit": "ratio",
+      "evidence_id": "LUCK-FY2020-DebtToEquity",
+      "input_evidence_ids": [
+        "LUCK-FY2020-TotalLiabilities",
+        "LUCK-FY2020-TotalEquity"
+      ],
+      "formula": "TotalLiabilities / TotalEquity",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2021",
+      "value": 0.69,
+      "raw_value": 0.6899340631755706,
+      "display": "0.69x",
+      "unit": "ratio",
+      "evidence_id": "LUCK-FY2021-CurrentRatio",
+      "input_evidence_ids": [
+        "LUCK-FY2021-CurrentAssets",
+        "LUCK-FY2021-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    }
+  ],
+  "evidence_ids": [
+    "LUCK-FY2021-Revenue",
+    "LUCK-FY2021-NetIncome",
+    "LUCK-FY2020-NetIncome",
+    "LUCK-FY2021-NetProfitMargin",
+    "LUCK-FY2021-DebtToEquity",
+    "LUCK-FY2021-TotalLiabilities",
+    "LUCK-FY2021-TotalEquity",
+    "LUCK-FY2020-DebtToEquity",
+    "LUCK-FY2020-TotalLiabilities",
+    "LUCK-FY2020-TotalEquity",
+    "LUCK-FY2021-CurrentRatio",
+    "LUCK-FY2021-CurrentAssets",
+    "LUCK-FY2021-CurrentLiabilities"
+  ],
+  "headline_metrics_fy2025": {
+    "RevenueGrowth": null,
+    "GrossProfitMargin": null,
+    "NetProfitMargin": 10.54,
+    "DebtToEquity": 1.3,
+    "CurrentRatio": 0.69
+  },
+  "current_period": "FY2021",
+  "prior_period": "FY2020",
+  "verification_feedback_applied": false,
+  "llm_available": false
+}

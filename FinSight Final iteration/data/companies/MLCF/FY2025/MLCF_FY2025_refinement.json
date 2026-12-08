@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-08T06:20:06.136241+00:00",
+  "generated_at": "2026-12-08T06:45:50.757537+00:00",
   "max_retries": 1,
   "attempts": [
     {
       "attempt": 0,
-      "txt_path": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\MLCF\\FY2025\\refined\\MLCF_FY2025_report_attempt0_20261208T062004Z.txt",
-      "json_path": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\MLCF\\FY2025\\refined\\MLCF_FY2025_report_attempt0_20261208T062004Z.json",
+      "txt_path": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\MLCF\\FY2025\\refined\\MLCF_FY2025_report_attempt0_20261208T064549Z.txt",
+      "json_path": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\MLCF\\FY2025\\refined\\MLCF_FY2025_report_attempt0_20261208T064549Z.json",
       "generation_mode": "multi_agent_deterministic",
       "summary": {
         "total_claims": 17,
-        "supported": 17,
-        "contradicted": 0,
+        "supported": 15,
+        "contradicted": 2,
         "unverifiable": 0,
         "temporal_flags": 0,
         "logical_issues": 0,
         "independent_pdf_supported": 15,
-        "independent_pdf_contradicted": 0,
-        "limited_independence_supported": 2,
+        "independent_pdf_contradicted": 2,
+        "limited_independence_supported": 0,
         "unverifiable_claims": 0,
-        "extraction_errors_detected": 0
+        "extraction_errors_detected": 2
       },
       "feedback_in": null,
       "logical_issues": [],
@@ -33,35 +33,35 @@
       },
       "independent_summary": {
         "total_claims": 17,
-        "supported": 17,
-        "contradicted": 0,
+        "supported": 15,
+        "contradicted": 2,
         "unverifiable": 0,
         "temporal_flags": 0,
         "logical_issues": 0,
         "independent_pdf_supported": 15,
-        "independent_pdf_contradicted": 0,
-        "limited_independence_supported": 2,
+        "independent_pdf_contradicted": 2,
+        "limited_independence_supported": 0,
         "unverifiable_claims": 0,
-        "extraction_errors_detected": 0
+        "extraction_errors_detected": 2
       }
     },
     {
       "attempt": 1,
-      "txt_path": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\MLCF\\FY2025\\refined\\MLCF_FY2025_report_attempt1_20261208T062005Z.txt",
-      "json_path": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\MLCF\\FY2025\\refined\\MLCF_FY2025_report_attempt1_20261208T062005Z.json",
+      "txt_path": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\MLCF\\FY2025\\refined\\MLCF_FY2025_report_attempt1_20261208T064550Z.txt",
+      "json_path": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\MLCF\\FY2025\\refined\\MLCF_FY2025_report_attempt1_20261208T064550Z.json",
       "generation_mode": "multi_agent_deterministic",
       "summary": {
         "total_claims": 17,
-        "supported": 17,
-        "contradicted": 0,
+        "supported": 15,
+        "contradicted": 2,
         "unverifiable": 0,
         "temporal_flags": 0,
         "logical_issues": 0,
         "independent_pdf_supported": 15,
-        "independent_pdf_contradicted": 0,
-        "limited_independence_supported": 2,
+        "independent_pdf_contradicted": 2,
+        "limited_independence_supported": 0,
         "unverifiable_claims": 0,
-        "extraction_errors_detected": 0
+        "extraction_errors_detected": 2
       },
       "feedback_in": [
         {
@@ -80,23 +80,23 @@
   ],
   "final_summary": {
     "total_claims": 17,
-    "supported": 17,
-    "contradicted": 0,
+    "supported": 15,
+    "contradicted": 2,
     "unverifiable": 0,
     "temporal_flags": 0,
     "logical_issues": 0,
     "independent_pdf_supported": 15,
-    "independent_pdf_contradicted": 0,
-    "limited_independence_supported": 2,
+    "independent_pdf_contradicted": 2,
+    "limited_independence_supported": 0,
     "unverifiable_claims": 0,
-    "extraction_errors_detected": 0
+    "extraction_errors_detected": 2
   },
   "pdf_verification_summary": {
     "total_claims": 17,
     "supported": 15,
-    "contradicted": 0,
-    "unverifiable": 2,
-    "extraction_errors_detected": 0,
+    "contradicted": 2,
+    "unverifiable": 0,
+    "extraction_errors_detected": 2,
     "evidence_rejected": 0
   },
   "final_feedback_remaining": [],
