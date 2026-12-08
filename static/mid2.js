@@ -594,6 +594,8 @@
     "Unavailable": "unavailable",
     "Period Mismatch": "period",
     "Insufficient Evidence": "insufficient",
+    "Basis Mismatch": "basis",
+    "Restated": "restated",
   };
 
   function externalChip(status) {
@@ -601,58 +603,235 @@
     return `<span class="mid2-ext mid2-ext--${key}">${escapeHtml(status || "Unavailable")}</span>`;
   }
 
+  function fmtMissing(value) {
+    return value == null || value === "" ? "—" : String(value);
+  }
+
+  function independentEvidenceHtml(row) {
+    const comps = (row.comparisons || []).filter((c) => c.independent_value != null || c.record);
+    if (!comps.length && !row.independent_evidence_id) return "—";
+    const parts = comps.map((c) => {
+      const rec = c.record || {};
+      const url = rec.url || "";
+      const label = c.provider_id === "psx_dps" ? "PSX Financials" : (rec.document_id || c.provider || "Source");
+      const link = url
+        ? `<a href="${escapeHtml(url)}${c.provider_id === "psx_dps" ? "#financials" : ""}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`
+        : escapeHtml(label);
+      const eid = rec.evidence_id || c.independent_evidence_id || "";
+      return `<div><code>${escapeHtml(eid || "—")}</code><br>${link}` +
+        `<br><small>${escapeHtml(c.status || "")}` +
+        (rec.retrieved_at ? ` · retrieved ${escapeHtml(rec.retrieved_at)}` : "") +
+        (rec.basis ? ` · ${escapeHtml(rec.basis)}` : "") +
+        `</small></div>`;
+    });
+    if (!parts.length && row.independent_evidence_id) {
+      return `<code>${escapeHtml(row.independent_evidence_id)}</code>`;
+    }
+    return parts.join("");
+  }
+
+  function providerChips(row) {
+    const comps = row.comparisons || [];
+    if (!comps.length) return "—";
+    return `<div class="mid2-ext-provider-chips">${comps.map((c) =>
+      `${externalChip(c.status)} <small>${escapeHtml(c.provider_id || "")}</small>`
+    ).join(" ")}</div>`;
+  }
+
+  function renderProviderCards(providers) {
+    const host = document.getElementById("mid2-external-providers");
+    if (!host) return;
+    if (!providers || !providers.length) {
+      host.innerHTML = "<p class=\"mid2-demo__note\">No independent providers loaded for this company.</p>";
+      return;
+    }
+    host.innerHTML = providers.map((p) => {
+      const avail = p.available
+        ? `Available · ${(p.years || []).join(", ") || "years unknown"}`
+        : `Unavailable${p.reason ? `: ${p.reason}` : ""}`;
+      const when = p.retrieved_at ? new Date(p.retrieved_at).toLocaleString() : null;
+      return `<article class="mid2-ext-provider">` +
+        `<h4>${escapeHtml(p.name || p.provider_id || "Provider")}</h4>` +
+        `<p><strong>${escapeHtml(p.independence_label || p.independence_class || "")}</strong>` +
+        ` · ${escapeHtml(p.publisher || "")}</p>` +
+        `<p>${escapeHtml(avail)}` +
+        (when ? ` · snapshot ${escapeHtml(when)}` : "") +
+        (p.content_sha256 ? ` · SHA-256 ${escapeHtml(String(p.content_sha256).slice(0, 12))}…` : "") +
+        `</p>` +
+        `<p>Basis: ${escapeHtml(p.basis_policy || "—")}. Currency: ${escapeHtml(p.currency_policy || "—")}.</p>` +
+        (p.website
+          ? `<p><a href="${escapeHtml(p.website)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.website)}</a></p>`
+          : "") +
+        `</article>`;
+    }).join("");
+  }
+
+  function renderCoverageCards(ext, trust) {
+    const host = document.getElementById("mid2-external-coverage");
+    if (!host) return;
+    const counts = ((ext.coverage || {}).report || {}).counts || (ext.summary || {}).counts || {};
+    const eff = (trust || {}).external_source || {};
+    const cards = [
+      ["Comparable figures", fmtMissing(eff.figures ?? (ext.summary || {}).figures_checked)],
+      ["Verified", fmtMissing(counts.Verified ?? eff.verified)],
+      ["Mismatch", fmtMissing(counts.Mismatch ?? eff.mismatched)],
+      ["Restated", fmtMissing(counts.Restated ?? eff.restated)],
+      ["Basis mismatch", fmtMissing(counts["Basis Mismatch"] ?? eff.basis_mismatch)],
+      ["Period mismatch", fmtMissing(counts["Period Mismatch"] ?? eff.period_mismatch)],
+      ["Insufficient evidence", fmtMissing(counts["Insufficient Evidence"] ?? eff.insufficient)],
+      ["Unavailable", fmtMissing(counts.Unavailable ?? eff.unavailable)],
+    ];
+    host.innerHTML = cards.map(([label, value]) =>
+      `<div class="mid2-ext-cov-card"><strong>${escapeHtml(value)}</strong><span>${escapeHtml(label)}</span></div>`
+    ).join("");
+  }
+
   function renderExternal(data) {
     const body = document.getElementById("mid2-external");
     if (!body) return;
     const ext = data.external_verification || {};
     const src = ext.source || {};
+    const providers = ext.providers || [];
     const set = (id, html) => {
       const el = document.getElementById(id);
       if (el) el.innerHTML = html;
     };
-    set("mid2-external-source", src.url
-      ? `${escapeHtml(src.source_name || "")} &mdash; <a href="${escapeHtml(src.url)}#financials" target="_blank" rel="noopener noreferrer">${escapeHtml(src.url)}</a> (${escapeHtml(src.publisher || "")})`
-      : escapeHtml(src.source_name || "none"));
+    const names = providers.length
+      ? providers.map((p) => p.name || p.provider_id).filter(Boolean).join("; ")
+      : (src.source_name || "none");
+    set("mid2-external-source", escapeHtml(names));
     const t = data.trust || {};
     const eff = t.external_source || {};
     let meta;
-    if (!src.available) {
-      meta = src.error ? `Unavailable: ${src.error}` : "Unavailable: no snapshot of the independent source is stored for this company.";
+    if (!src.available && !providers.some((p) => p.available)) {
+      meta = src.error
+        ? `Unavailable: ${src.error}`
+        : "Unavailable: no snapshot of an independent source is stored for this company.";
     } else {
-      const when = src.retrieved_at ? new Date(src.retrieved_at).toLocaleString() : "unknown date";
-      meta = `Stored snapshot retrieved ${when} (not a live check; SHA-256 ${String(src.snapshot_sha256 || "").slice(0, 12)}…). ` +
-        `Years published: ${(src.years_published || []).join(", ") || "none"}. ` +
-        `Trust ${t.trust_score_before_external ?? "—"}% before this layer → ${t.trust_score ?? "—"}% after (factor ${eff.factor ?? 1}).`;
+      meta = `Method ${ext.method || "multi_source_v2"}; stored snapshots only (not a live check). ` +
+        `Report basis: ${ext.report_basis || data.company?.basis || "—"}. ` +
+        `Trust ${t.trust_score_before_external ?? "—"}% before this layer → ${t.trust_score ?? "—"}% after ` +
+        `(factor ${eff.factor ?? 1}` +
+        (eff.mismatched_unexplained ? `; ${eff.mismatched_unexplained} unexplained mismatch(es)` : "") +
+        `).`;
     }
     set("mid2-external-meta", escapeHtml(meta));
+    renderProviderCards(providers);
+    renderCoverageCards(ext, t);
     const counts = (ext.summary || {}).counts || {};
     set("mid2-external-counts", Object.keys(EXTERNAL_CLASS)
-      .map((s) => `<li>${externalChip(s)} ${escapeHtml(String(counts[s] ?? 0))}</li>`).join(""));
+      .map((s) => `<li>${externalChip(s)} ${escapeHtml(fmtMissing(counts[s] ?? 0))}</li>`).join(""));
+
     const rows = ext.results || [];
     body.innerHTML = rows.length ? rows.map((r) => {
       const prim = r.primary_source || {};
-      const ref = r.source_reference || {};
       const original = r.primary_pdf_url
         ? `<code>${escapeHtml(r.original_evidence_id || "")}</code><br><a href="${escapeHtml(r.primary_pdf_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.primary_pdf_file || "PDF")} p.${escapeHtml(prim.page ?? "?")}</a>`
         : `<code>${escapeHtml(r.original_evidence_id || "—")}</code>`;
-      const independent = r.independent_evidence_id
-        ? `<code>${escapeHtml(r.independent_evidence_id)}</code><br><a href="${escapeHtml(ref.url || "#")}#financials" target="_blank" rel="noopener noreferrer">PSX Financials</a>` +
-          `<br><small>retrieved ${escapeHtml(ref.retrieved_at || "?")}</small>`
-        : "—";
       const scope = r.scope === "supplementary"
-        ? `<br><small>${escapeHtml(prim.basis || "")} figure (not used in this report)</small>` : "";
+        ? `<br><small>${escapeHtml(prim.basis || r.basis || "")} figure (not used in this report)</small>` : "";
+      const basis = r.basis || prim.basis || "—";
+      const claim = r.claim_class_label
+        ? `<br><small>${escapeHtml(r.claim_class_label)}</small>` : "";
+      const comparability = r.comparability
+        ? `<br><small>comparability: ${escapeHtml(r.comparability)}</small>` : "";
       return `<tr class="${r.scope === "supplementary" ? "mid2-ext-row--supp" : ""}">` +
-        `<td>${escapeHtml(r.metric || "")}${scope}</td><td>${escapeHtml(r.fiscal_year || "")}</td>` +
-        `<td>${escapeHtml(r.primary_value_display || "—")}</td><td>${escapeHtml(r.independent_value_display || "—")}</td>` +
-        `<td>${escapeHtml(r.difference_display || "—")}</td><td>${escapeHtml(r.pct_difference_display || "—")}</td>` +
-        `<td>${externalChip(r.status)}</td><td>${original}</td><td>${independent}</td>` +
+        `<td>${escapeHtml(r.metric || "")}${scope}${comparability}</td>` +
+        `<td>${escapeHtml(r.fiscal_year || "")}${r.period_end ? `<br><small>${escapeHtml(r.period_end)}</small>` : ""}</td>` +
+        `<td>${escapeHtml(basis)}</td>` +
+        `<td>${escapeHtml(r.primary_value_display || "—")}</td>` +
+        `<td>${escapeHtml(r.independent_value_display || "—")}</td>` +
+        `<td>${escapeHtml(r.difference_display || "—")}</td>` +
+        `<td>${escapeHtml(r.pct_difference_display || "—")}</td>` +
+        `<td>${externalChip(r.status)}${claim}</td>` +
+        `<td>${providerChips(r)}</td>` +
+        `<td>${original}</td>` +
+        `<td>${independentEvidenceHtml(r)}</td>` +
         `<td>${escapeHtml(r.explanation || "")}</td></tr>`;
-    }).join("") : `<tr><td colspan="10">No report figure can be compared with an independent source.</td></tr>`;
+    }).join("") : `<tr><td colspan="12">No report figure can be compared with an independent source.</td></tr>`;
+
+    const ratiosBody = document.getElementById("mid2-external-ratios");
+    if (ratiosBody) {
+      const ratios = ext.ratios || [];
+      ratiosBody.innerHTML = ratios.length ? ratios.map((r) => {
+        const names = r.inputs || [];
+        const statuses = r.input_statuses || [];
+        const inputs = names.map((name, i) =>
+          `${escapeHtml(typeof name === "string" ? name : (name.metric || ""))}` +
+          (statuses[i] ? `: ${externalChip(statuses[i])}` : "")
+        ).join("<br>") || "—";
+        const independentlyVerified = (r.classification || "").includes("independently verified");
+        const statusLabel = r.status || (independentlyVerified ? "Verified" : null);
+        const statusHtml = statusLabel && EXTERNAL_CLASS[statusLabel]
+          ? externalChip(statusLabel)
+          : `<span class="mid2-ext mid2-ext--unavailable">${escapeHtml(r.classification || "Unavailable")}</span>`;
+        const value = r.primary_value_display || r.value_display
+          || (r.primary_value == null && r.value == null ? "—" : String(r.primary_value ?? r.value));
+        return `<tr><td>${escapeHtml(r.metric || r.ratio || "")}</td>` +
+          `<td>${escapeHtml(r.fiscal_year || r.period || "")}</td>` +
+          `<td>${escapeHtml(r.basis || "—")}</td>` +
+          `<td>${escapeHtml(value)}</td>` +
+          `<td>${statusHtml}</td><td>${inputs}</td>` +
+          `<td>${escapeHtml(r.explanation || "")}</td></tr>`;
+      }).join("") : `<tr><td colspan="7">No independently verifiable ratios for this report.</td></tr>`;
+    }
+
+    const metricsBody = document.getElementById("mid2-external-metrics");
+    if (metricsBody) {
+      const metrics = ext.metric_classification || [];
+      metricsBody.innerHTML = metrics.length ? metrics.map((m) =>
+        `<tr><td>${escapeHtml(m.metric || "")}` +
+        (m.comparability ? `<br><small>${escapeHtml(m.comparability)}</small>` : "") +
+        `</td>` +
+        `<td>${escapeHtml(m.statement || "")}</td>` +
+        `<td>${escapeHtml(m.classification || "")}` +
+        (m.definition_note ? `<br><small>${escapeHtml(m.definition_note)}</small>` : "") +
+        `</td>` +
+        `<td>${escapeHtml((m.providers || []).join(", ") || "—")}</td></tr>`
+      ).join("") : `<tr><td colspan="4">No metric classification available.</td></tr>`;
+    }
+
     const missing = ((ext.summary || {}).metrics_without_external_source || []).join(", ");
+    const republication = (ext.republication || [])
+      .filter((r) => r.shared_underlying_source || r.flag)
+      .map((r) => r.summary || r.explanation || JSON.stringify(r))
+      .join(" ");
     set("mid2-external-note", escapeHtml(
       (ext.independence_note || "") +
       (missing ? ` No independent source is available for: ${missing}.` : "") +
+      (republication ? ` Republication check: ${republication}` : "") +
       (src.disclaimer ? ` Source disclaimer: ${src.disclaimer}` : "")));
+  }
+
+  async function loadIndependentCoverage() {
+    const out = document.getElementById("mid2-ext-coverage-out");
+    const btn = document.getElementById("mid2-ext-coverage-btn");
+    if (!out || !btn) return;
+    btn.disabled = true;
+    out.hidden = false;
+    out.textContent = "Loading cross-company coverage…";
+    try {
+      const res = await fetch("/api/mid2/independent-coverage");
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || res.statusText);
+      const report = data.report_figures || {};
+      const lines = [
+        `Reports: ${data.reports ?? "—"}`,
+        `Report figures: ${report.total ?? "—"}`,
+        `Counts: ${JSON.stringify(report.counts || {})}`,
+        `By company: ${JSON.stringify(report.by_company || {}, null, 2)}`,
+        `By year: ${JSON.stringify(report.by_year || {}, null, 2)}`,
+        `By metric: ${JSON.stringify(report.by_metric || {}, null, 2)}`,
+        `By provider: ${JSON.stringify(report.by_provider || {}, null, 2)}`,
+        `By basis: ${JSON.stringify(report.by_basis || {}, null, 2)}`,
+        data.note || "",
+      ];
+      out.textContent = lines.join("\n\n");
+    } catch (err) {
+      out.textContent = `Coverage failed: ${err.message || err}`;
+    } finally {
+      btn.disabled = false;
+    }
   }
 
   function renderAll(data) {
@@ -1053,6 +1232,7 @@
     setTab("verification");
     showToast("Restored original verification results.");
   });
+  document.getElementById("mid2-ext-coverage-btn")?.addEventListener("click", loadIndependentCoverage);
 
   dropzone?.addEventListener("click", () => fileInput.click());
   dropzone?.addEventListener("keydown", (event) => {

@@ -2,7 +2,7 @@
   "entity": "GATM",
   "period": "FY2025",
   "method": "pdf_line_item_v2",
-  "checked_at": "2026-12-08T07:45:57.613633+00:00",
+  "checked_at": "2026-12-08T09:49:56.715837+00:00",
   "check_mode": "pipeline_run",
   "description": "Each numeric claim is compared with the figure read from the original annual-report PDF page (pypdf text), using Stage B / curated facts only to locate the PDF, page and line label. Ratios are recomputed from PDF-read inputs. When the PDF disproves an input but cannot supply another, the claim is re-evaluated with mixed evidence (mixed_value, independence 'mixed_evidence'), never counted as independent PDF evidence and never Supported. No LLM.",
   "pdfs": [

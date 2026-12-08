@@ -145,13 +145,13 @@ class CausesAdapterNegativeTests(unittest.TestCase):
 
 @unittest.skipUnless(causes_artefacts_available(), "Cause Identification artefacts missing")
 class CausesDossierIntegrationTests(unittest.TestCase):
-    def test_tier_a_dossier_has_temporal_not_trust(self):
+    def test_tier_a_dossier_has_temporal_and_trust(self):
         dossier = build_company_dossier("KOHC")
         self.assertEqual(
             dossier["module_execution"]["cause_identification"]["state"],
             "completed_with_findings",
         )
-        self.assertEqual(dossier["module_execution"]["mid2_trust"]["state"], "not_integrated")
+        self.assertEqual(dossier["module_execution"]["mid2_trust"]["state"], "completed_with_findings")
         # Milestone 3: Tier A also integrates CCAI peer anomalies.
         self.assertIn(
             dossier["module_execution"]["ccai"]["state"],
@@ -159,7 +159,7 @@ class CausesDossierIntegrationTests(unittest.TestCase):
         )
         self.assertTrue(dossier["sections"]["temporal_anomaly_findings"]["available"])
         self.assertTrue(dossier["sections"]["cause_identification_findings"]["available"])
-        self.assertFalse(dossier["sections"]["financial_trust_assessment"]["available"])
+        self.assertTrue(dossier["sections"]["financial_trust_assessment"]["available"])
         # Distinct from Trust temporal consistency.
         self.assertNotEqual(
             dossier["sections"]["temporal_consistency"]["content"]["concept"],
@@ -168,6 +168,7 @@ class CausesDossierIntegrationTests(unittest.TestCase):
         raw = __import__("json").dumps(dossier)
         self.assertIn("temporal_anomaly", raw)
         self.assertIn("cause_identification", raw)
+        self.assertIn("mid2_trust", raw)
 
     @unittest.skipUnless(mid2_artefacts_available(), "Mid-2 artefacts missing")
     def test_sys_trust_unchanged_and_causes_empty(self):

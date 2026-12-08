@@ -272,7 +272,7 @@
       s.analysis = json.result;
       window.FS.toast(
         `Risk ${json.result.risk.total} (${json.result.risk.band}) · ${json.result.graphSourceLabel} · ` +
-          `${json.result.crossValidation.confirmedCount} confirmed alerts · run ${json.result.runId}`,
+          `${json.result.crossValidation.confirmedCount} multi-agent confirmed alerts · run ${json.result.runId}`,
         "ok"
       );
       App.setStage(App.STAGES.length);

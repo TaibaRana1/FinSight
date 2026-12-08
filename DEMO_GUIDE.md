@@ -30,9 +30,10 @@ FinSight connects three financial-statement perspectives:
 
 | Perspective | Meaning | Demo company |
 |---|---|---|
-| Report Trust | Verify figures/claims against evidence | **SYS** |
+| Report Trust | Verify figures/claims against evidence | **SYS** (Trust-only) or **KOHC** (triad) |
 | Temporal (Causes) | Unusual vs own history | **KOHC** (Tier A) |
 | Cross-Company (CCAI) | Unusual vs peers | **KOHC** (Tier A) |
+| All three together | Consolidated Financial Intelligence Dossier | **KOHC** (first complete triad) |
 
 Navigate with the top bar: Mid-2 · CCAI · Causes · **Dossier**.
 
@@ -59,16 +60,18 @@ Use **Report view** for Trust / Temporal / Cross-company / Consolidated projecti
 
 ---
 
-## 4. KOHC — Temporal + CCAI workflow
+## 4. KOHC — first complete triad (Trust + Temporal + CCAI)
 
 1. Select **KOHC**.
-2. Confirm Causes + CCAI `completed_with_findings`; Trust `not_integrated`.
+2. Confirm Trust + Causes + CCAI all `completed_with_findings` (~61 findings; Trust from Mid-2 FY2025 artefacts).
 3. Read **Executive Summary**.
-4. Open **Historical Behaviour** (own-history anomalies).
-5. Open **Cross-Company Benchmarking** (peer anomalies; precomputed Phase 14).
-6. Open **Combined Findings and Relationships** (related-family links are **not** identical metrics).
-7. Open **Key Findings Requiring Attention** and click finding IDs.
-8. Review **Evidence and Methodology** + **Limitations**.
+4. Open **Financial Data Reliability** (Trust score, verification coverage, evidence).
+5. Open **Historical Behaviour** (own-history anomalies; precomputed Causes).
+6. Open **Cross-Company Benchmarking** (peer anomalies; precomputed Phase 14 CCAI).
+7. Open **Combined Findings and Relationships** (related-family links are **not** identical metrics).
+8. Open **Key Findings Requiring Attention** and click finding IDs.
+9. Review **Evidence and Methodology** + **Limitations**.
+10. Optionally open each module’s individual report projection alongside the consolidated dossier.
 
 ---
 

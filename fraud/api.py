@@ -20,8 +20,9 @@ def create_fraud_blueprint():
     bp = Blueprint("fraud", __name__)
 
     def _role_of(payload):
+        """Return a valid demo role, or None — never silently escalate to admin."""
         role = (payload or {}).get("role")
-        return role if role in D.ROLES else "admin"
+        return role if role in D.ROLES else None
 
     # ------------------------------------------------------------------ analyze
     @bp.route("/api/fraud/analyze", methods=["POST"])
@@ -31,6 +32,11 @@ def create_fraud_blueprint():
             return jsonify({"ok": False, "error": "A JSON request body is required."}), 400
 
         role = _role_of(body)
+        if not role:
+            return jsonify({
+                "ok": False,
+                "error": "A valid role is required (admin|analyst|auditor).",
+            }), 400
         ok, value, error = S.require_permission(role, "run_analysis")
         if not ok:
             return jsonify({"ok": False, "error": error}), value
@@ -40,6 +46,10 @@ def create_fraud_blueprint():
             return jsonify({"ok": False, "error": f"Unsupported report type: {report_type}"}), 400
 
         graph_source = "ledger" if body.get("graphSource") == "ledger" else "planted"
+        if graph_source == "ledger":
+            limit_err = E.ledger_payload_limit_error(body.get("transactions"), body.get("docs"))
+            if limit_err:
+                return jsonify({"ok": False, "error": limit_err}), 413
         try:
             result = E.run_analysis(
                 report_type, role, graph_source,
@@ -51,17 +61,30 @@ def create_fraud_blueprint():
         except Exception as error:  # noqa: BLE001 — surface engine failures honestly
             return jsonify({"ok": False, "error": f"Analysis failed: {error}"}), 500
 
-        return jsonify({"ok": True, "result": result, "historyPersisted": True})
+        # Surface the engine's honest persistence status (in-memory, not durable DB).
+        return jsonify({
+            "ok": True,
+            "result": result,
+            "historyPersisted": result.get("historyPersisted") or {
+                "ok": True,
+                "storage": "in_memory_process",
+                "durable": False,
+            },
+        })
 
     # ---------------------------------------------------------------- scan-docs
     @bp.route("/api/fraud/scan-docs", methods=["POST"])
     def scan_docs():
         body = request.get_json(silent=True) or {}
         role = _role_of(body)
-        if not S.parse_role(role):
-            return jsonify({"ok": False, "error": "Invalid role."}), 400
+        if not role:
+            return jsonify({"ok": False, "error": "A valid role is required (admin|analyst|auditor)."}), 400
 
         graph_source = "ledger" if body.get("graphSource") == "ledger" else "planted"
+        if graph_source == "ledger":
+            limit_err = E.ledger_payload_limit_error(None, body.get("docs"))
+            if limit_err:
+                return jsonify({"ok": False, "error": limit_err}), 413
         _, docs = E.resolve_document_corpus(graph_source, body.get("docs"))
         if not docs:
             return jsonify({
@@ -83,8 +106,12 @@ def create_fraud_blueprint():
     # -------------------------------------------------------------------- audit
     @bp.route("/api/fraud/audit", methods=["GET"])
     def audit_snapshot():
-        role = request.args.get("role", "admin")
-        role = S.parse_role(role) or "admin"
+        role = S.parse_role(request.args.get("role"))
+        if not role:
+            return jsonify({
+                "ok": False,
+                "error": "A valid role is required (admin|analyst|auditor).",
+            }), 400
         snapshot = S.security_snapshot(role)
         can_view = D.can(role, "view_audit_trail")
         return jsonify({
@@ -101,8 +128,8 @@ def create_fraud_blueprint():
         if not isinstance(body, dict):
             return jsonify({"ok": False, "error": "A JSON request body is required."}), 400
         role = _role_of(body)
-        if not S.parse_role(role):
-            return jsonify({"ok": False, "error": "Invalid role."}), 400
+        if not role:
+            return jsonify({"ok": False, "error": "A valid role is required (admin|analyst|auditor)."}), 400
         action = body.get("action") or "SESSION_EVENT"
         allowed_actions = {"ROLE_SWITCH", "REVIEW_PACKAGE", "SESSION_EVENT", "LEDGER_UPLOAD"}
         if action not in allowed_actions:
@@ -120,8 +147,12 @@ def create_fraud_blueprint():
     # ------------------------------------------------------------------ history
     @bp.route("/api/fraud/history")
     def history():
-        role = request.args.get("role", "admin")
-        role = S.parse_role(role) or "admin"
+        role = S.parse_role(request.args.get("role"))
+        if not role:
+            return jsonify({
+                "ok": False,
+                "error": "A valid role is required (admin|analyst|auditor).",
+            }), 400
         if not D.can(role, "view_analysis_history"):
             return jsonify({"ok": False, "error": "Role cannot view analysis history."}), 403
         graph_source = request.args.get("graphSource") or None

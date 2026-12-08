@@ -161,7 +161,7 @@ class Milestone7NavigationTests(unittest.TestCase):
 
     def test_dossier_module_availability_and_no_fake_zero_findings(self) -> None:
         kohc = self.client.get("/api/dossier/KOHC").get_json()["dossier"]
-        self.assertEqual(kohc["module_execution"]["mid2_trust"]["state"], "not_integrated")
+        self.assertEqual(kohc["module_execution"]["mid2_trust"]["state"], "completed_with_findings")
         self.assertEqual(kohc["module_execution"]["enterprise_fraud"]["state"], "not_integrated")
         self.assertEqual(kohc["module_execution"]["cause_identification"]["state"], "completed_with_findings")
         self.assertEqual(kohc["module_execution"]["ccai"]["state"], "completed_with_findings")

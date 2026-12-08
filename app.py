@@ -494,6 +494,16 @@ def api_mid2_bundle():
         return jsonify({"error": str(error)}), 500
 
 
+@app.route("/api/mid2/independent-coverage")
+def api_mid2_independent_coverage():
+    """Cross-company independent-source coverage (SBP FSA + PSX), stored snapshots only."""
+    refresh = (request.args.get("refresh") or "").lower() in {"1", "true", "yes"}
+    try:
+        return jsonify(mid2_web.independent_source_coverage(refresh=refresh))
+    except Exception as error:  # noqa: BLE001 - surface the failure; never invent coverage
+        return jsonify({"error": f"Independent-source coverage failed: {error}"}), 500
+
+
 @app.route("/api/companies/eligible")
 def api_companies_eligible():
     """Company / year dropdown data from the Stage B eligibility registry."""

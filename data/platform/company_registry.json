@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "note": "SYS = Mid-2 Trust. Tier A = Causes + CCAI peer (Milestone 3). CCAI lane true only for Tier A integrated companies.",
+  "note": "SYS = Mid-2 Trust gold. Tier A = Causes + CCAI peer + Mid-2 Trust (company bundles when artefacts exist).",
   "companies": [
     {
       "company_id": "SYS",
@@ -40,7 +40,7 @@
       "default_currency": "PKR",
       "default_basis": "separate",
       "lanes": {
-        "mid2_trust": false,
+        "mid2_trust": true,
         "cause_identification": true,
         "ccai": true,
         "enterprise_fraud": false
@@ -58,7 +58,7 @@
           "label": "FY2025",
           "kind": "annual",
           "fiscal_year": 2025,
-          "notes": "Cause ID Tier A presentation period. CCAI peer anomalies may also exist for earlier FY2021\u2013FY2023 in frozen Phase 14."
+          "notes": "Cause ID Tier A presentation period. CCAI peer anomalies may also exist for earlier FY2021\u2013FY2023 in frozen Phase 14. Mid-2 Trust artefacts under data/companies/ when present."
         }
       ]
     },
@@ -70,7 +70,7 @@
       "default_currency": "PKR",
       "default_basis": "separate",
       "lanes": {
-        "mid2_trust": false,
+        "mid2_trust": true,
         "cause_identification": true,
         "ccai": true,
         "enterprise_fraud": false
@@ -88,7 +88,7 @@
           "label": "FY2025",
           "kind": "annual",
           "fiscal_year": 2025,
-          "notes": "Cause ID Tier A presentation period. CCAI peer anomalies may also exist for earlier FY2021\u2013FY2023 in frozen Phase 14."
+          "notes": "Cause ID Tier A presentation period. CCAI peer anomalies may also exist for earlier FY2021\u2013FY2023 in frozen Phase 14. Mid-2 Trust artefacts under data/companies/ when present."
         }
       ]
     },
@@ -100,7 +100,7 @@
       "default_currency": "PKR",
       "default_basis": "separate",
       "lanes": {
-        "mid2_trust": false,
+        "mid2_trust": true,
         "cause_identification": true,
         "ccai": true,
         "enterprise_fraud": false
@@ -118,7 +118,7 @@
           "label": "FY2025",
           "kind": "annual",
           "fiscal_year": 2025,
-          "notes": "Cause ID Tier A presentation period. CCAI peer anomalies may also exist for earlier FY2021\u2013FY2023 in frozen Phase 14."
+          "notes": "Cause ID Tier A presentation period. CCAI peer anomalies may also exist for earlier FY2021\u2013FY2023 in frozen Phase 14. Mid-2 Trust artefacts under data/companies/ when present."
         }
       ]
     },
@@ -130,7 +130,7 @@
       "default_currency": "PKR",
       "default_basis": "separate",
       "lanes": {
-        "mid2_trust": false,
+        "mid2_trust": true,
         "cause_identification": true,
         "ccai": true,
         "enterprise_fraud": false
@@ -148,7 +148,7 @@
           "label": "FY2025",
           "kind": "annual",
           "fiscal_year": 2025,
-          "notes": "Cause ID Tier A presentation period. CCAI peer anomalies may also exist for earlier FY2021\u2013FY2023 in frozen Phase 14."
+          "notes": "Cause ID Tier A presentation period. CCAI peer anomalies may also exist for earlier FY2021\u2013FY2023 in frozen Phase 14. Mid-2 Trust artefacts under data/companies/ when present."
         }
       ]
     },
@@ -160,7 +160,7 @@
       "default_currency": "PKR",
       "default_basis": "consolidated",
       "lanes": {
-        "mid2_trust": false,
+        "mid2_trust": true,
         "cause_identification": true,
         "ccai": true,
         "enterprise_fraud": false
@@ -178,7 +178,7 @@
           "label": "FY2025",
           "kind": "annual",
           "fiscal_year": 2025,
-          "notes": "Cause ID Tier A presentation period. CCAI peer anomalies may also exist for earlier FY2021\u2013FY2023 in frozen Phase 14."
+          "notes": "Cause ID Tier A presentation period. CCAI peer anomalies may also exist for earlier FY2021\u2013FY2023 in frozen Phase 14. Mid-2 Trust artefacts under data/companies/ when present."
         }
       ]
     },
@@ -190,7 +190,7 @@
       "default_currency": "PKR",
       "default_basis": "consolidated",
       "lanes": {
-        "mid2_trust": false,
+        "mid2_trust": true,
         "cause_identification": true,
         "ccai": true,
         "enterprise_fraud": false
@@ -208,7 +208,7 @@
           "label": "FY2025",
           "kind": "annual",
           "fiscal_year": 2025,
-          "notes": "Cause ID Tier A presentation period. CCAI peer anomalies may also exist for earlier FY2021\u2013FY2023 in frozen Phase 14."
+          "notes": "Cause ID Tier A presentation period. CCAI peer anomalies may also exist for earlier FY2021\u2013FY2023 in frozen Phase 14. Mid-2 Trust artefacts under data/companies/ when present."
         }
       ]
     },
@@ -220,7 +220,7 @@
       "default_currency": "PKR",
       "default_basis": "consolidated",
       "lanes": {
-        "mid2_trust": false,
+        "mid2_trust": true,
         "cause_identification": true,
         "ccai": true,
         "enterprise_fraud": false
@@ -238,7 +238,7 @@
           "label": "FY2025",
           "kind": "annual",
           "fiscal_year": 2025,
-          "notes": "Cause ID Tier A presentation period. CCAI peer anomalies may also exist for earlier FY2021\u2013FY2023 in frozen Phase 14."
+          "notes": "Cause ID Tier A presentation period. CCAI peer anomalies may also exist for earlier FY2021\u2013FY2023 in frozen Phase 14. Mid-2 Trust artefacts under data/companies/ when present."
         }
       ]
     },
@@ -250,7 +250,7 @@
       "default_currency": "PKR",
       "default_basis": "unconsolidated",
       "lanes": {
-        "mid2_trust": false,
+        "mid2_trust": true,
         "cause_identification": true,
         "ccai": true,
         "enterprise_fraud": false
@@ -268,7 +268,7 @@
           "label": "FY2025",
           "kind": "annual",
           "fiscal_year": 2025,
-          "notes": "Cause ID Tier A presentation period. CCAI peer anomalies may also exist for earlier FY2021\u2013FY2023 in frozen Phase 14."
+          "notes": "Cause ID Tier A presentation period. CCAI peer anomalies may also exist for earlier FY2021\u2013FY2023 in frozen Phase 14. Mid-2 Trust artefacts under data/companies/ when present."
         }
       ]
     }

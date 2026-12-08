@@ -387,19 +387,26 @@ class TrustIntegrationTests(unittest.TestCase):
         self.assertNotIn("Independently verified", t["independence_label"])
 
     def test_bundle_exposes_external_layer_without_network(self):
+        import multi_source as MS
+
         with mock.patch("urllib.request.urlopen", side_effect=AssertionError("network used")):
             self.M._load_bundle_cached.cache_clear()
             bundle = self.M.load_bundle("SYS", "FY2025")
         ext = bundle["external_verification"]
         self.assertIn("results", ext)
-        self.assertEqual(ext["source"]["source_name"], X.SOURCE_NAME)
+        self.assertEqual(ext.get("method"), "multi_source_v2")
+        provider_ids = {p.get("provider_id") for p in ext.get("providers") or []}
+        self.assertTrue({"sbp_fsa", "psx_dps"} & provider_ids or ext["source"]["source_name"] in
+                        {X.SOURCE_NAME, MS.PROVIDERS["sbp_fsa"]["name"]})
         self.assertIn("external_source", bundle["trust"])
         for row in ext["results"]:
-            self.assertIn(row["status"], X.STATUSES)
+            self.assertIn(row["status"], MS.STATUSES)
             self.assertIn("primary_value_display", row)
 
     def test_bundle_survives_a_broken_external_layer(self):
-        with mock.patch.object(X, "verify_company_year", side_effect=RuntimeError("boom")):
+        import multi_source as MS
+
+        with mock.patch.object(MS, "verify_report", side_effect=RuntimeError("boom")):
             self.M._load_bundle_cached.cache_clear()
             bundle = self.M.load_bundle("SYS", "FY2025")
         self.M._load_bundle_cached.cache_clear()

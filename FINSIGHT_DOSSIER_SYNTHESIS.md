@@ -56,5 +56,5 @@ Never: unified risk score, causation claims, fraud claims, invented evidence.
 
 ## Acceptance examples
 
-- **KOHC:** Causes + CCAI completed_with_findings; synthesis relationships; Trust `not_integrated`.  
+- **KOHC:** Trust + Causes + CCAI all `completed_with_findings` (first complete triad; Trust from Mid-2 FY2025 company artefacts; Causes/CCAI still frozen).  
 - **SYS:** Trust only; Causes and CCAI remain `not_integrated` (no fabricated peer/temporal analyses).

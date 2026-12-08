@@ -217,6 +217,7 @@ def run_external_audit(
 ) -> dict[str, Any]:
     _ensure_import_paths()
     from external_audit.pipeline import (  # noqa: WPS433
+        MAX_UPLOAD_BYTES,
         audit_report_bytes,
         audit_report_file,
         audit_text,
@@ -277,11 +278,23 @@ def run_external_audit(
             "stage": "input",
         }
 
+    # Explicit size guard (also enforced in audit_report_bytes / Flask MAX_CONTENT_LENGTH).
+    if len(file_bytes) > MAX_UPLOAD_BYTES:
+        return {
+            "ok": False,
+            "error": (
+                f"PDF exceeds the {MAX_UPLOAD_BYTES // (1024 * 1024)} MB upload limit "
+                f"({len(file_bytes)} bytes received)."
+            ),
+            "stage": "input",
+        }
+
     result = audit_report_bytes(
         file_bytes,
         filename=safe_name,
         entity_hint=entity,
         period_hint=period,
+        max_pages=60,
         save=save,
     )
     return format_audit_result(result)

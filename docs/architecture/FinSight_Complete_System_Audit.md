@@ -18,9 +18,9 @@ FinSight today is **not one report generator**. It contains **three distinct nar
 | Mid-2 SYS (`FinSight Final iteration/report_generation/`) | Multi-agent evidence-grounded FY2025 report | **View only** `/mid2` | PSX SYS gold from filings (precomputed) |
 | Dossier (`scripts/platform_kernel/`) | FindingEnvelope synthesis + report *projections* | **Yes** `/dossier` | Adapts Mid-2 gold + Causes + CCAI freezes |
 
-**Confirmed:** The original interactive “generate report” path used by evaluators for Mid-1 is **limited sample/US data**, not KOHC/Tier A PSX research. Mid-2’s narrative report is **SYS-only gold**, served precomputed. The dossier does **not** regenerate Mid-1/Mid-2 narrative reports; it adapts frozen intelligence.
+**Confirmed:** The original interactive “generate report” path used by evaluators for Mid-1 is **limited sample/US data**, not KOHC/Tier A PSX research. Mid-2’s full narrative gold report remains **SYS-focused** and precomputed; the dossier Trust adapter now generalizes Mid-2 company artefacts beyond SYS (KOHC FY2025 included). The dossier does **not** regenerate Mid-1/Mid-2 narrative reports; it adapts Mid-2 Trust artefacts + Causes/CCAI freezes.
 
-**KOHC** has Causes+CCAI dossier coverage but **no** Mid-1/Mid-2 original report generation. **SYS** has Mid-2 Trust + dossier Trust projection, but Causes/CCAI are `not_integrated`.
+**KOHC** is the first complete triad in the dossier: Trust + Causes + CCAI `completed_with_findings` (Trust from Mid-2 FY2025 company artefacts; Causes/CCAI still frozen). **SYS** has Mid-2 Trust + dossier Trust projection; Causes/CCAI remain `not_integrated`.
 
 ---
 
@@ -371,8 +371,8 @@ flowchart TB
 | Mid-1 KOHC generate | 422 Unsupported company |
 | Mid-2 bundle | 200, loads gold SYS artefacts |
 | Dossier SYS | Trust `completed_with_findings`; Causes/CCAI `not_integrated`; 33 findings |
-| Dossier KOHC | Causes+CCAI completed; Trust `not_integrated`; 30 findings; synthesis relationships present |
-| KOHC “original report” via Mid-1/Mid-2 | **Not available** — no generator coverage |
+| Dossier KOHC | Trust + Causes + CCAI completed; ~61 findings; synthesis relationships present (first triad) |
+| KOHC Mid-2 Trust artefacts | Available under Mid-2 company path (FY2025); dossier adapts them — not a live Mid-1 regenerate |
 
 ---
 
@@ -381,7 +381,7 @@ flowchart TB
 | ID | Issue | Severity | Effect |
 |---|---|---|---|
 | P1 | Mid-1 “report generation” uses limited US sample/SEC/FinQA, not PSX Tier A | **Critical** | Evaluators can mistake Mid-1 for the research companies’ report engine |
-| P2 | Mid-2 narrative is SYS-only precomputed gold; Flask does not regenerate | **High** | “Generate report” expectation vs view-gold reality |
+| P2 | Mid-2 full narrative gold remains SYS-focused; Flask does not regenerate (Trust adapter is now multi-company) | **High** | “Generate report” expectation vs view-gold reality |
 | P3 | Multiple competing financial-truth lanes without a single source-of-truth router | **High** | Confused metric/company identity across demos |
 | P4 | Mid-2 D/E ≠ CCAI peer D/E if compared naively | **High** | False cross-module confirmation risk (mitigated in dossier synthesis, not in Mid-1/Mid-2 UIs) |
 | P5 | No shared company/period session across `/mid1`, `/mid2`, `/dossier`, `/ccai`, `/causes` | **Medium** | Manual re-selection; easy to compare wrong entities |
@@ -398,7 +398,7 @@ flowchart TB
 1. **Keep Mid-1** as a **teaching/demo Trust pipeline** for US sample data — clearly labeled “not PSX research”.  
 2. **Keep Mid-2 writer** as the **SYS gold narrative producer** (offline); Flask remains a gold viewer unless a controlled regenerate action is added later.  
 3. **Do not merge** Mid-1 writer into dossier; instead make dossier the **PSX multi-module intelligence report**.  
-4. **Verified financial facts** for SYS should continue to flow from Mid-2 cleaned/metrics; Tier A facts from Causes/CCAI freezes — never from Mid-1 sample.  
+4. **Verified financial facts** for SYS and Tier A Trust should continue to flow from Mid-2 cleaned/metrics artefacts; Causes/CCAI remain freeze-adapted — never from Mid-1 sample.  
 5. **Unified company/period selection** should be a shared platform concept (registry-driven) with deep links into each UI.  
 6. **Shared metric dictionary** already started in `metrics_dictionary.py` — extend carefully; never collapse CCAI peer D/E into Mid-2 D/E.  
 7. **Original Mid-1/Mid-2 narrative** = prose over prepared facts; **dossier** = structured multi-perspective intelligence with synthesis — complementary, not duplicates.  

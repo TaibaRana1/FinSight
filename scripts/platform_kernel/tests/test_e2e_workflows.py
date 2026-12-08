@@ -46,7 +46,7 @@ class EndToEndWorkflowTests(unittest.TestCase):
         d = body["dossier"]
         self.assertEqual(d["module_execution"]["cause_identification"]["state"], "completed_with_findings")
         self.assertEqual(d["module_execution"]["ccai"]["state"], "completed_with_findings")
-        self.assertEqual(d["module_execution"]["mid2_trust"]["state"], "not_integrated")
+        self.assertEqual(d["module_execution"]["mid2_trust"]["state"], "completed_with_findings")
         self.assertGreater(
             len(d["sections"]["temporal_anomaly_findings"]["content"]["findings"]), 0
         )

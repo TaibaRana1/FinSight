@@ -148,7 +148,7 @@ class CcaiDossierIntegrationTests(unittest.TestCase):
             dossier["module_execution"]["cause_identification"]["state"],
             "completed_with_findings",
         )
-        self.assertEqual(dossier["module_execution"]["mid2_trust"]["state"], "not_integrated")
+        self.assertEqual(dossier["module_execution"]["mid2_trust"]["state"], "completed_with_findings")
         self.assertTrue(dossier["sections"]["cross_company_findings"]["available"])
         peers = dossier["sections"]["cross_company_findings"]["content"]["findings"]
         self.assertTrue(peers)

@@ -545,14 +545,43 @@ def _external_snapshot_path(ticker: str) -> Path:
     return _external_module().snapshot_path(ticker)
 
 
+def _multi_source_module():
+    _external_module()  # puts initial_verification on sys.path
+    import multi_source  # noqa: WPS433 - FFI module, path added above
+    return multi_source
+
+
+def _independent_source_paths(ticker: str) -> dict[str, Path]:
+    """Every stored snapshot the independent layer reads for one company (cache signature)."""
+    paths = {"external_snapshot": _external_snapshot_path(ticker)}
+    try:
+        sbp = _multi_source_module().sbp
+        paths["sbp_company_map"] = sbp.MAP_PATH
+        for edition in sbp.EDITIONS:
+            paths[f"sbp_{edition}"] = sbp.snapshot_path(ticker, edition)
+    except Exception:  # noqa: BLE001 - a broken layer is reported in the bundle, not here
+        pass
+    return paths
+
+
 def _fmt_pkr(value: Any) -> str:
     return fmt_cleaned_value(value, "PKR") if value is not None else "—"
 
 
-def _external_verification(ticker: str, period: str, cleaned: dict[str, Any]) -> dict[str, Any]:
-    """Compare report figures with the stored PSX Data Portal snapshot (no network access).
+def _display_fields(item: dict[str, Any]) -> None:
+    item["primary_value_display"] = _fmt_pkr(item.get("primary_value"))
+    item["independent_value_display"] = _fmt_pkr(item.get("independent_value"))
+    item["difference_display"] = _fmt_pkr(item.get("difference"))
+    item["pct_difference_display"] = (f"{item['pct_difference']:+.2f}%"
+                                      if item.get("pct_difference") is not None else "—")
 
+
+def _external_verification(ticker: str, period: str, cleaned: dict[str, Any]) -> dict[str, Any]:
+    """Compare report figures with every stored independent source (no network access).
+
+    Providers: SBP "Financial Statements Analysis" and the PSX Data Portal (multi_source v2).
     A failure here never breaks the report: it is shown as an unavailable source.
+    Unavailable values stay None (shown as "—"), never zero.
     """
     ext = _external_module()
     try:
@@ -565,22 +594,23 @@ def _external_verification(ticker: str, period: str, cleaned: dict[str, Any]) ->
             rows = stage_b_loader.load_rows()
         except FileNotFoundError:
             rows = ()
-        doc = ext.verify_company_year(ticker, period, cleaned, stage_b_rows=rows)
+        doc = _multi_source_module().verify_report(ticker, period, cleaned, stage_b_rows=rows)
     except Exception as error:  # noqa: BLE001 - shown, never hidden, never fatal
-        doc = {"entity": ticker, "period": period, "method": ext.METHOD, "results": [],
-               "source": {"source_name": ext.SOURCE_NAME, "available": False,
+        statuses = getattr(sys.modules.get("multi_source"), "STATUSES", ext.STATUSES)
+        doc = {"entity": ticker, "period": period, "method": "multi_source_v2", "results": [],
+               "providers": [], "ratios": [], "metric_classification": [],
+               "source": {"source_name": "Independent sources (SBP FSA, PSX Data Portal)",
+                          "available": False,
                           "error": f"External-source verification failed: {error}"},
-               "summary": {"figures_checked": 0, "counts": {s: 0 for s in ext.STATUSES},
+               "summary": {"figures_checked": 0, "counts": {s: 0 for s in statuses},
                            "supplementary_verified": 0, "metrics_without_external_source": []}}
     for row in doc.get("results") or []:
         prim = row.get("primary_source") or {}
-        row["primary_value_display"] = _fmt_pkr(row.get("primary_value"))
-        row["independent_value_display"] = _fmt_pkr(row.get("independent_value"))
-        row["difference_display"] = _fmt_pkr(row.get("difference"))
-        row["pct_difference_display"] = (f"{row['pct_difference']:+.2f}%"
-                                         if row.get("pct_difference") is not None else "—")
+        _display_fields(row)
         row["primary_pdf_url"] = pdf_url(prim.get("document_reference"), prim.get("page"))
         row["primary_pdf_file"] = (prim.get("document_reference") or "").rsplit("/", 1)[-1] or None
+        for comp in row.get("comparisons") or []:
+            _display_fields(comp)
     return doc
 
 
@@ -613,8 +643,7 @@ def load_bundle(company: str | None = None, period: str | None = None) -> dict[s
             f"(missing: {', '.join(missing_files(ticker, period_u))})"
         )
     paths = bundle_paths(ticker, period_u)
-    signature = _file_signature(paths) + _file_signature(
-        {"external_snapshot": _external_snapshot_path(ticker)})
+    signature = _file_signature(paths) + _file_signature(_independent_source_paths(ticker))
     bundle = _load_bundle_cached(ticker, period_u, signature)
     return copy.deepcopy(bundle)
 
@@ -776,28 +805,61 @@ def _coverage(cleaned: dict, current: str, prior: str | None) -> dict[str, Any]:
     }
 
 
+# Mismatch reasons that are explained, so they are listed but never lower trust.
+_EXPLAINED_MISMATCH = {
+    "restated": "explained by a restatement",
+    "definition_may_differ": "the provider's line item is defined differently (see the note)",
+    "providers_disagree": "independent providers disagree with each other, one confirms the figure",
+}
+
+
 def _external_effect(external: dict[str, Any] | None) -> dict[str, Any]:
-    """How the external-source layer changes trust (documented in the trust methodology)."""
+    """How the independent-source layer changes trust (documented in the trust methodology).
+
+    One aggregated status per report figure across all providers, so two providers never
+    count the same figure twice. Only unexplained Mismatches lower the score.
+    """
     rows = [r for r in (external or {}).get("results") or [] if r.get("scope") == "report"]
 
     def count(status: str) -> int:
         return sum(1 for r in rows if r.get("status") == status)
 
-    compared = count("Verified") + count("Mismatch")
-    penalised = sum(1 for r in rows
-                    if r.get("status") == "Mismatch" and r.get("reason_code") != "restated")
+    def ref(r: dict[str, Any]) -> dict[str, Any]:
+        return {"metric": r.get("metric"), "fiscal_year": r.get("fiscal_year"),
+                "basis": r.get("basis"), "status": r.get("status"),
+                "reason_code": r.get("reason_code"),
+                "independent_evidence_id": r.get("independent_evidence_id"),
+                "original_evidence_id": r.get("original_evidence_id")}
+
+    penalised_rows = [r for r in rows if r.get("status") == "Mismatch"
+                      and r.get("reason_code") not in _EXPLAINED_MISMATCH]
+    explained_rows = [r for r in rows if r.get("status") == "Mismatch"
+                      and r.get("reason_code") in _EXPLAINED_MISMATCH]
+    compared = count("Verified") + count("Mismatch") + count("Restated")
+    penalised = len(penalised_rows)
     factor = 1.0 - 0.5 * penalised / compared if compared else 1.0
+    providers = [p.get("name") for p in (external or {}).get("providers") or [] if p.get("available")]
     return {
         "source_available": bool(((external or {}).get("source") or {}).get("available")),
+        "providers": providers,
         "figures": len(rows),
         "compared": compared,
         "verified": count("Verified"),
         "mismatched": count("Mismatch"),
         "mismatched_unexplained": penalised,
+        "restated": count("Restated"),
+        "basis_mismatch": count("Basis Mismatch"),
         "period_mismatch": count("Period Mismatch"),
         "insufficient": count("Insufficient Evidence"),
         "unavailable": count("Unavailable"),
         "factor": round(factor, 4),
+        "affecting_score": [ref(r) for r in penalised_rows],
+        "explained_mismatches": [dict(ref(r), why=_EXPLAINED_MISMATCH[r.get("reason_code")])
+                                 for r in explained_rows],
+        "verified_figures": [ref(r) for r in rows if r.get("status") == "Verified"],
+        "not_penalised": [ref(r) for r in rows if r.get("status") in
+                          ("Restated", "Basis Mismatch", "Period Mismatch",
+                           "Insufficient Evidence", "Unavailable")],
     }
 
 
@@ -891,13 +953,17 @@ def _trust(summary: dict[str, Any], coverage: dict[str, Any], *, prior: str | No
             + (f"; {limited_supported} supported only by the same extracted data (limited independence)"
                if limited_supported else "")
         )
+    source_names = ", ".join(effect["providers"]) or "SBP FSA, PSX Data Portal"
     if effect["compared"]:
         independence += (
-            f". External source (PSX Data Portal): {effect['verified']}/{effect['figures']} report "
+            f". Independent sources ({source_names}): {effect['verified']}/{effect['figures']} report "
             "figure(s) verified"
-            + (f", {effect['mismatched']} mismatched" if effect["mismatched"] else ""))
+            + (f", {effect['mismatched']} mismatched" if effect["mismatched"] else "")
+            + (f" ({effect['mismatched_unexplained']} unexplained)"
+               if effect["mismatched"] and effect["mismatched_unexplained"] != effect["mismatched"] else "")
+            + (f", {effect['restated']} restated" if effect["restated"] else ""))
     elif external is not None:
-        independence += ". External source (PSX Data Portal): no report figure could be compared"
+        independence += f". Independent sources ({source_names}): no report figure could be compared"
     return {
         "claim_support_pct": claim_support,
         "independent_pdf_pct": pct(pdf_supported),
@@ -915,19 +981,22 @@ def _trust(summary: dict[str, Any], coverage: dict[str, Any], *, prior: str | No
         "status_label": label,
         "independence_label": independence,
         "pdf_check_recorded": pdf_checked,
+        # PDF re-read matches the issuer's own annual report — not an independent publisher.
+        # Keep independently_verified_claims as a backward-compatible alias of pdf_confirmed_claims.
+        "pdf_confirmed_claims": pdf_supported,
         "independently_verified_claims": pdf_supported,
         "pdf_contradicted_claims": pdf_contradicted,
         "mixed_contradicted_claims": mixed_contradicted,
         "input_contradicted_claims": input_contradicted,
         "limited_independence_claims": limited_supported,
         "same_source_caveat": (
-            "Limited-independence checks compare a claim with the same extracted figure (Stage B "
-            "observation or curated SYS value) the report was written from. They confirm the "
-            "report copies its data correctly, not that the data matches the annual report. "
-            "Only 'Confirmed by PDF re-read (primary source)' claims were re-read from the original PDF. The PDF is the "
-            "primary source: re-reading it checks the extraction, not the figure against an "
-            "independent publisher. External-source verification (PSX Data Portal) is the only "
-            "check against a separately published source."
+            "Distinguish three checks: (1) PDF re-read confirms the claim against the issuer's "
+            "own annual-report PDF (primary source, not an independent publisher); (2) limited-"
+            "independence Stage B checks confirm the report copies the extracted figure; "
+            "(3) independent-publisher verification compares FinSight's figure with SBP and/or "
+            "PSX. SBP and PSX still originate from issuer accounts, so publisher agreement is "
+            "not a certification of the company's accounting. Standalone never confirms "
+            "consolidated."
         ),
         "derived_inputs": coverage["derived"],
         "missing_or_withheld_figures": missing_figures,
@@ -940,13 +1009,19 @@ def _trust(summary: dict[str, Any], coverage: dict[str, Any], *, prior: str | No
             "or using mixed PDF + Stage B evidence) and unverifiable claims earn no credit; a "
             "claim whose input the PDF disproves is unverifiable even if Stage B agrees. Claim "
             "support, independent-PDF, limited, unverifiable, PDF-contradicted and "
-            "mixed-evidence-contradicted rates are shown separately. External source (PSX Data "
-            "Portal, a separate publisher): trust is then multiplied by 1 - 0.5 x (report "
-            "figures that mismatch the external source without a restatement explanation / "
-            "report figures that could be compared). Verified figures confirm the score; "
-            "figures the source does not cover (Unavailable), cannot be compared on the same "
-            "basis or unit (Insufficient Evidence) or appear under another year (Period "
-            "Mismatch) leave it unchanged and are listed, not counted as failures."
+            "mixed-evidence-contradicted rates are shown separately. "
+            "Independent-publisher layer (SBP Financial Statements Analysis and the PSX Data "
+            "Portal): each report figure gets one aggregated status across providers, so two "
+            "providers never inflate the score for the same figure. Trust is then multiplied by "
+            "1 - 0.5 x (unexplained Mismatch report figures / Verified + Mismatch + Restated). "
+            "Verified means independent-publisher agreement on the same basis and period — not "
+            "proof that the issuer's accounting is correct, and not the same as PDF re-read "
+            "primary-source confirmation. Unexplained Mismatches lower the factor. Mismatches "
+            "explained by a documented approximate definition difference or by providers "
+            "disagreeing with each other, Restated figures, Basis Mismatch (including "
+            "standalone vs consolidated), Period Mismatch, Insufficient Evidence (including "
+            "metrics that are not directly comparable), and Unavailable leave the factor "
+            "unchanged. Missing external data is never treated as poor reliability."
         ),
         "legacy_reference": legacy,
     }
@@ -1444,3 +1519,59 @@ def read_evidence_pdf(path_arg: str) -> tuple[str | None, bytes | None]:
     if relpath is None or relpath not in pdf_allowlist():
         return relpath, None
     return relpath, pdf_evidence.read_pdf_bytes(relpath)
+
+
+def _generated_reports() -> list[tuple[str, str, dict[str, Any]]]:
+    """(ticker, period, cleaned) for every generated company-year report on disk."""
+    out: list[tuple[str, str, dict[str, Any]]] = []
+    for company in eligible_companies()["companies"]:
+        ticker = company["ticker"]
+        for year in company.get("years") or []:
+            period = year["period"]
+            if not available(ticker, period):
+                continue
+            cleaned_path = bundle_paths(ticker, period)["cleaned"]
+            try:
+                cleaned = json.loads(cleaned_path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            out.append((ticker, period, cleaned))
+    return out
+
+
+@lru_cache(maxsize=4)
+def _independent_coverage_cached(signature: tuple) -> dict[str, Any]:
+    del signature  # used only as the cache key
+    ms = _multi_source_module()
+    ingestion = str(FFI / "data_ingestion")
+    if ingestion not in sys.path:
+        sys.path.insert(0, ingestion)
+    import stage_b_loader  # noqa: WPS433
+
+    try:
+        rows = stage_b_loader.load_rows()
+    except FileNotFoundError:
+        rows = ()
+    reports = _generated_reports()
+    tickers = sorted({t for t, _, _ in reports} |
+                     {c["ticker"] for c in eligible_companies()["companies"]})
+    return ms.coverage_across_reports(reports, stage_b_rows=rows, tickers=tickers)
+
+
+def independent_source_coverage(*, refresh: bool = False) -> dict[str, Any]:
+    """Cross-company coverage of the independent-source layer (stored snapshots only).
+
+    Counts report figures only; Unavailable means no comparable independent value, never zero.
+    Cached on the mtimes of every cleaned JSON and every independent-source snapshot.
+    """
+    if refresh:
+        _independent_coverage_cached.cache_clear()
+    paths: dict[str, Path] = {}
+    for ticker, period, _ in _generated_reports():
+        paths[f"cleaned:{ticker}:{period}"] = bundle_paths(ticker, period)["cleaned"]
+        paths.update({f"{ticker}:{k}": v for k, v in _independent_source_paths(ticker).items()})
+    try:
+        paths["sbp_map"] = _multi_source_module().sbp.MAP_PATH
+    except Exception:  # noqa: BLE001
+        pass
+    return copy.deepcopy(_independent_coverage_cached(_file_signature(paths)))

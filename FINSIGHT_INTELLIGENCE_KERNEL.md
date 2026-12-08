@@ -42,8 +42,10 @@ Schema: dossier `schema_version` = **4**
 
 | Company | Trust | Causes | CCAI peer |
 |---|---|---|---|
-| SYS | Yes | `not_integrated` | `not_integrated` |
-| Tier A (FCCL, KML, KOHC, KTML, MLCF, NCL, NML, SFL) | No | Yes | Yes |
+| SYS | Yes (FY2025 curated gold) | `not_integrated` | `not_integrated` |
+| Tier A (FCCL, KML, KOHC, KTML, MLCF, NCL, NML, SFL) | Yes (Mid-2 `data/companies/<T>/FY2025` when artefacts exist) | Yes (frozen) | Yes (frozen Phase 14) |
+
+**First complete triad (Trust + Causes + CCAI):** KOHC (and other Tier A with Mid-2 FY2025 bundles).
 
 ## 4. Dossier sections (M4)
 

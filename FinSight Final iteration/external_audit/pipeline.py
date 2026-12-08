@@ -138,6 +138,11 @@ def audit_report_file(
     return result
 
 
+# Align with Flask app.config["MAX_CONTENT_LENGTH"] (32 MiB). Refuse oversized
+# payloads even when this helper is called outside the HTTP layer.
+MAX_UPLOAD_BYTES = 32 * 1024 * 1024
+
+
 def audit_report_bytes(
     data: bytes,
     *,
@@ -147,15 +152,44 @@ def audit_report_bytes(
     max_pages: int | None = None,
     save: bool = True,
 ) -> dict[str, Any]:
+    safe_name = Path(filename).name
+    if not safe_name or not safe_name.lower().endswith(".pdf"):
+        return {
+            "ok": False,
+            "error": "Only PDF uploads are supported.",
+            "stage": "input",
+        }
+    if data is None:
+        return {"ok": False, "error": "Empty upload.", "stage": "input"}
+    if len(data) > MAX_UPLOAD_BYTES:
+        return {
+            "ok": False,
+            "error": (
+                f"PDF exceeds the {MAX_UPLOAD_BYTES // (1024 * 1024)} MB upload limit "
+                f"({len(data)} bytes received)."
+            ),
+            "stage": "input",
+        }
+
     upload_dir = default_upload_dir()
     upload_dir.mkdir(parents=True, exist_ok=True)
-    saved_upload = upload_dir / filename
+    saved_upload = upload_dir / safe_name
     saved_upload.write_bytes(data)
 
-    extracted = extract_pdf_bytes(data, filename=filename, max_pages=max_pages)
+    try:
+        extracted = extract_pdf_bytes(data, filename=safe_name, max_pages=max_pages)
+    except Exception as exc:  # noqa: BLE001 — surface ingest failures honestly
+        return {
+            "ok": False,
+            "error": f"Could not read PDF: {exc}",
+            "stage": "pdf_ingest",
+            "ingest": {"saved_upload": str(saved_upload)},
+            "source_name": safe_name,
+        }
+
     result = audit_text(
         extracted["text"],
-        source_name=filename,
+        source_name=safe_name,
         page_count=extracted.get("page_count"),
         entity_hint=entity_hint,
         period_hint=period_hint,
@@ -166,7 +200,7 @@ def audit_report_bytes(
         "saved_upload": str(saved_upload),
     }
     if save and result.get("ok"):
-        out = save_audit_result(result, source_stem=Path(filename).stem)
+        out = save_audit_result(result, source_stem=Path(safe_name).stem)
         result["output_path"] = str(out)
     return result
 
