@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "source_id": "psx_dps",
+  "source_name": "PSX Data Portal - company financials",
+  "publisher": "Pakistan Stock Exchange (data powered by Capital Stake)",
+  "ticker": "FML",
+  "url": "https://dps.psx.com.pk/company/FML",
+  "section_anchor": "#financials",
+  "retrieved_at": "2026-12-08T08:47:13Z",
+  "page_sha256": "9dfc11c6a0462597e99fce02572aa6f23f38e2902efaa2064098f3aa66fbfd19",
+  "section_sha256": "32e075f5d364a127e0b5ddefd2c4d95e3c246887063e2dfae6c82094d93cc1f4",
+  "currency": "PKR",
+  "currency_basis": "inferred: the page quotes prices in 'Rs.'; the Financials table does not state a currency",
+  "basis_stated": null,
+  "unit_statement": "All numbers in thousands (000's) except EPS",
+  "scale": 1000.0,
+  "unscaled_metrics": [
+    "EPS"
+  ],
+  "disclaimer": "Data powered by Capital Stake . To provide comparable data, information might have been standardized. The data presented may therefore differ from issuer's annual report and 'as reported' data should be obtained directly from the source issuer.",
+  "annual": {
+    "2026": {
+      "Profit after Taxation": 804269.0,
+      "EPS": 2.01
+    },
+    "2025": {
+      "Profit after Taxation": 99023.0,
+      "EPS": 0.25
+    },
+    "2024": {
+      "Profit after Taxation": 572341.0,
+      "EPS": 1.43
+    },
+    "2023": {
+      "Profit after Taxation": 8969458.0,
+      "EPS": 22.46
+    }
+  },
+  "quarterly": {
+    "Q1 2027": {
+      "Profit after Taxation": 105428.0,
+      "EPS": 0.26
+    },
+    "Q3 2026": {
+      "Profit after Taxation": 41010.0,
+      "EPS": 0.1
+    },
+    "Q2 2026": {
+      "Profit after Taxation": 16880.0,
+      "EPS": 0.04
+    },
+    "Q1 2026": {
+      "Profit after Taxation": 40685.0,
+      "EPS": 0.1
+    }
+  },
+  "section_html": "<div class=\"section section--padded company\" id=\"financials\"><div class=\"company__financials\"><h1 class=\"section__title\">Financials</h1><div id=\"financialTab\"> <div class=\"tabs tabs--capsule tabs--align-right\"><p style=\"color:#666; float:left;\">All numbers in thousands (000's) except EPS</p><div class=\"tabs__list\"><div class=\"tabs__list__item\" data-name=\"Annual\">Annual</div><div class=\"tabs__list__item\" data-name=\"Quarterly\">Quarterly</div></div><div class=\"tabs__panels\"><div class=\"tabs__panel\" data-name=\"Annual\"><div class=\"tbl__wrapper\"><table class=\"tbl tbl--col-striped\"> <thead class=\"tbl__head\"><tr><th></th><th class=\"right\">2026</th><th class=\"right\">2025</th><th class=\"right\">2024</th><th class=\"right\">2023</th></tr><tbody class=\"tbl__body\"><tr><td>Profit after Taxation</td><td class=\"right\"><span class=\"\">804,269</span></td><td class=\"right\"><span class=\"\">99,023</span></td><td class=\"right\"><span class=\"\">572,341</span></td><td class=\"right\"><span class=\"\">8,969,458</span></td></tr><tr><td>EPS</td><td class=\"right\"><span class=\"\">2.01</span></td><td class=\"right\"><span class=\"\">0.25</span></td><td class=\"right\"><span class=\"\">1.43</span></td><td class=\"right\"><span class=\"\">22.46</span></td></tr></tbody></thead></table></div></div><div class=\"tabs__panel\" data-name=\"Quarterly\"><div class=\"tbl__wrapper\"><table class=\"tbl tbl--col-striped\"> <thead class=\"tbl__head\"><tr><th></th><th class=\"right\">Q1 2027</th><th class=\"right\">Q3 2026</th><th class=\"right\">Q2 2026</th><th class=\"right\">Q1 2026</th></tr><tbody class=\"tbl__body\"><tr><td>Profit after Taxation</td><td class=\"right\"><span class=\"\">105,428</span></td><td class=\"right\"><span class=\"\">41,010</span></td><td class=\"right\"><span class=\"\">16,880</span></td><td class=\"right\"><span class=\"\">40,685</span></td></tr><tr><td>EPS</td><td class=\"right\"><span class=\"\">0.26</span></td><td class=\"right\"><span class=\"\">0.10</span></td><td class=\"right\"><span class=\"\">0.04</span></td><td class=\"right\"><span class=\"\">0.10</span></td></tr></tbody></thead></table></div></div></div></div></div></div><div class=\"poweredBy\"><div class=\"logo\"><img src=\"https://www.capitalstake.com/assets/images/logo-360.png\"></div><div class=\"text\">Data powered by  <span style=\"font-weight:bold; color:#4583b6;\">Capital Stake</span>. To provide comparable data, information might have been standardized. The data presented may therefore differ from issuer's annual report and 'as reported' data should be obtained directly from the source issuer. See the  <a class=\"open__disclaimer\">Capital Stake Terms of Use</a>.</div></div></div>"
+}

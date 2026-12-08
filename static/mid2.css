@@ -219,3 +219,13 @@
 .mid2-grade--strong { border-color: #2e7d32; color: #2e7d32; }
 .mid2-grade--moderate { border-color: #b26a00; color: #b26a00; }
 .mid2-grade--manually_curated { border-color: #6a5acd; color: #6a5acd; }
+
+/* independent source verification */
+.mid2-ext { display: inline-block; padding: 1px 8px; border: 1px solid; border-radius: 10px; font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
+.mid2-ext--verified { border-color: #2e7d32; color: #2e7d32; background: #edf7ee; }
+.mid2-ext--mismatch { border-color: #c62828; color: #c62828; background: #fdecea; }
+.mid2-ext--unavailable { border-color: #757575; color: #555; background: #f3f3f3; }
+.mid2-ext--period { border-color: #b26a00; color: #8a5200; background: #fff4e0; }
+.mid2-ext--insufficient { border-color: #6a5acd; color: #4b3fa6; background: #f1effc; }
+.mid2-external-counts { display: flex; flex-wrap: wrap; gap: 12px; list-style: none; padding: 0; margin: 8px 0; }
+.mid2-ext-row--supp td { color: #555; font-style: italic; }

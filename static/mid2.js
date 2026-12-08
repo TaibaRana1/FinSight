@@ -300,7 +300,7 @@
   }
 
   const MODE_LABEL = {
-    independent_pdf: "Independently Verified (PDF)",
+    independent_pdf: "Confirmed by PDF re-read (primary source)",
     unverifiable: "Unverifiable",
     mixed_evidence: "Contradicted using mixed evidence (PDF + Stage B)",
     independent: "Prior-year filing cross-check (Stage B data; PDF not re-read)",
@@ -588,6 +588,73 @@
     }
   }
 
+  const EXTERNAL_CLASS = {
+    "Verified": "verified",
+    "Mismatch": "mismatch",
+    "Unavailable": "unavailable",
+    "Period Mismatch": "period",
+    "Insufficient Evidence": "insufficient",
+  };
+
+  function externalChip(status) {
+    const key = EXTERNAL_CLASS[status] || "unavailable";
+    return `<span class="mid2-ext mid2-ext--${key}">${escapeHtml(status || "Unavailable")}</span>`;
+  }
+
+  function renderExternal(data) {
+    const body = document.getElementById("mid2-external");
+    if (!body) return;
+    const ext = data.external_verification || {};
+    const src = ext.source || {};
+    const set = (id, html) => {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = html;
+    };
+    set("mid2-external-source", src.url
+      ? `${escapeHtml(src.source_name || "")} &mdash; <a href="${escapeHtml(src.url)}#financials" target="_blank" rel="noopener noreferrer">${escapeHtml(src.url)}</a> (${escapeHtml(src.publisher || "")})`
+      : escapeHtml(src.source_name || "none"));
+    const t = data.trust || {};
+    const eff = t.external_source || {};
+    let meta;
+    if (!src.available) {
+      meta = src.error ? `Unavailable: ${src.error}` : "Unavailable: no snapshot of the independent source is stored for this company.";
+    } else {
+      const when = src.retrieved_at ? new Date(src.retrieved_at).toLocaleString() : "unknown date";
+      meta = `Stored snapshot retrieved ${when} (not a live check; SHA-256 ${String(src.snapshot_sha256 || "").slice(0, 12)}…). ` +
+        `Years published: ${(src.years_published || []).join(", ") || "none"}. ` +
+        `Trust ${t.trust_score_before_external ?? "—"}% before this layer → ${t.trust_score ?? "—"}% after (factor ${eff.factor ?? 1}).`;
+    }
+    set("mid2-external-meta", escapeHtml(meta));
+    const counts = (ext.summary || {}).counts || {};
+    set("mid2-external-counts", Object.keys(EXTERNAL_CLASS)
+      .map((s) => `<li>${externalChip(s)} ${escapeHtml(String(counts[s] ?? 0))}</li>`).join(""));
+    const rows = ext.results || [];
+    body.innerHTML = rows.length ? rows.map((r) => {
+      const prim = r.primary_source || {};
+      const ref = r.source_reference || {};
+      const original = r.primary_pdf_url
+        ? `<code>${escapeHtml(r.original_evidence_id || "")}</code><br><a href="${escapeHtml(r.primary_pdf_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.primary_pdf_file || "PDF")} p.${escapeHtml(prim.page ?? "?")}</a>`
+        : `<code>${escapeHtml(r.original_evidence_id || "—")}</code>`;
+      const independent = r.independent_evidence_id
+        ? `<code>${escapeHtml(r.independent_evidence_id)}</code><br><a href="${escapeHtml(ref.url || "#")}#financials" target="_blank" rel="noopener noreferrer">PSX Financials</a>` +
+          `<br><small>retrieved ${escapeHtml(ref.retrieved_at || "?")}</small>`
+        : "—";
+      const scope = r.scope === "supplementary"
+        ? `<br><small>${escapeHtml(prim.basis || "")} figure (not used in this report)</small>` : "";
+      return `<tr class="${r.scope === "supplementary" ? "mid2-ext-row--supp" : ""}">` +
+        `<td>${escapeHtml(r.metric || "")}${scope}</td><td>${escapeHtml(r.fiscal_year || "")}</td>` +
+        `<td>${escapeHtml(r.primary_value_display || "—")}</td><td>${escapeHtml(r.independent_value_display || "—")}</td>` +
+        `<td>${escapeHtml(r.difference_display || "—")}</td><td>${escapeHtml(r.pct_difference_display || "—")}</td>` +
+        `<td>${externalChip(r.status)}</td><td>${original}</td><td>${independent}</td>` +
+        `<td>${escapeHtml(r.explanation || "")}</td></tr>`;
+    }).join("") : `<tr><td colspan="10">No report figure can be compared with an independent source.</td></tr>`;
+    const missing = ((ext.summary || {}).metrics_without_external_source || []).join(", ");
+    set("mid2-external-note", escapeHtml(
+      (ext.independence_note || "") +
+      (missing ? ` No independent source is available for: ${missing}.` : "") +
+      (src.disclaimer ? ` Source disclaimer: ${src.disclaimer}` : "")));
+  }
+
   function renderAll(data) {
     hideEmptyState();
     const ids = populateCompany(data);
@@ -601,6 +668,7 @@
     renderClaims(data);
     renderEvidence(data);
     renderVerification(data);
+    renderExternal(data);
     renderDemoNote(data);
     const company = data.company || {};
     const demoTag = data.demo_action ? ` · demo:${data.demo_action}` : "";

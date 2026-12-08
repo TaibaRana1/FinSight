@@ -417,7 +417,7 @@ def _verify_rows(results: list[dict]) -> list[dict]:
 
 
 INDEPENDENCE_LABELS = {
-    "independent_pdf": "Independently Verified (PDF)",
+    "independent_pdf": "Confirmed by PDF re-read (primary source)",
     "limited_independence": "Supported only by Stage B (limited independence)",
     "mixed_evidence": "Contradicted using mixed evidence",
     "unverifiable": "Unverifiable",
@@ -533,6 +533,57 @@ REQUIRED_FIELD_NAMES = (
 )
 
 
+def _external_module():
+    verification = str(FFI / "initial_verification")
+    if verification not in sys.path:
+        sys.path.insert(0, verification)
+    import external_sources  # noqa: WPS433 - FFI module, path added above
+    return external_sources
+
+
+def _external_snapshot_path(ticker: str) -> Path:
+    return _external_module().snapshot_path(ticker)
+
+
+def _fmt_pkr(value: Any) -> str:
+    return fmt_cleaned_value(value, "PKR") if value is not None else "—"
+
+
+def _external_verification(ticker: str, period: str, cleaned: dict[str, Any]) -> dict[str, Any]:
+    """Compare report figures with the stored PSX Data Portal snapshot (no network access).
+
+    A failure here never breaks the report: it is shown as an unavailable source.
+    """
+    ext = _external_module()
+    try:
+        ingestion = str(FFI / "data_ingestion")
+        if ingestion not in sys.path:
+            sys.path.insert(0, ingestion)
+        import stage_b_loader  # noqa: WPS433
+
+        try:
+            rows = stage_b_loader.load_rows()
+        except FileNotFoundError:
+            rows = ()
+        doc = ext.verify_company_year(ticker, period, cleaned, stage_b_rows=rows)
+    except Exception as error:  # noqa: BLE001 - shown, never hidden, never fatal
+        doc = {"entity": ticker, "period": period, "method": ext.METHOD, "results": [],
+               "source": {"source_name": ext.SOURCE_NAME, "available": False,
+                          "error": f"External-source verification failed: {error}"},
+               "summary": {"figures_checked": 0, "counts": {s: 0 for s in ext.STATUSES},
+                           "supplementary_verified": 0, "metrics_without_external_source": []}}
+    for row in doc.get("results") or []:
+        prim = row.get("primary_source") or {}
+        row["primary_value_display"] = _fmt_pkr(row.get("primary_value"))
+        row["independent_value_display"] = _fmt_pkr(row.get("independent_value"))
+        row["difference_display"] = _fmt_pkr(row.get("difference"))
+        row["pct_difference_display"] = (f"{row['pct_difference']:+.2f}%"
+                                         if row.get("pct_difference") is not None else "—")
+        row["primary_pdf_url"] = pdf_url(prim.get("document_reference"), prim.get("page"))
+        row["primary_pdf_file"] = (prim.get("document_reference") or "").rsplit("/", 1)[-1] or None
+    return doc
+
+
 def _file_signature(paths: dict[str, Path]) -> tuple:
     return tuple(
         (name, path.stat().st_mtime_ns if path.exists() else None)
@@ -562,7 +613,9 @@ def load_bundle(company: str | None = None, period: str | None = None) -> dict[s
             f"(missing: {', '.join(missing_files(ticker, period_u))})"
         )
     paths = bundle_paths(ticker, period_u)
-    bundle = _load_bundle_cached(ticker, period_u, _file_signature(paths))
+    signature = _file_signature(paths) + _file_signature(
+        {"external_snapshot": _external_snapshot_path(ticker)})
+    bundle = _load_bundle_cached(ticker, period_u, signature)
     return copy.deepcopy(bundle)
 
 
@@ -723,9 +776,35 @@ def _coverage(cleaned: dict, current: str, prior: str | None) -> dict[str, Any]:
     }
 
 
+def _external_effect(external: dict[str, Any] | None) -> dict[str, Any]:
+    """How the external-source layer changes trust (documented in the trust methodology)."""
+    rows = [r for r in (external or {}).get("results") or [] if r.get("scope") == "report"]
+
+    def count(status: str) -> int:
+        return sum(1 for r in rows if r.get("status") == status)
+
+    compared = count("Verified") + count("Mismatch")
+    penalised = sum(1 for r in rows
+                    if r.get("status") == "Mismatch" and r.get("reason_code") != "restated")
+    factor = 1.0 - 0.5 * penalised / compared if compared else 1.0
+    return {
+        "source_available": bool(((external or {}).get("source") or {}).get("available")),
+        "figures": len(rows),
+        "compared": compared,
+        "verified": count("Verified"),
+        "mismatched": count("Mismatch"),
+        "mismatched_unexplained": penalised,
+        "period_mismatch": count("Period Mismatch"),
+        "insufficient": count("Insufficient Evidence"),
+        "unavailable": count("Unavailable"),
+        "factor": round(factor, 4),
+    }
+
+
 def _trust(summary: dict[str, Any], coverage: dict[str, Any], *, prior: str | None,
            independent_prior: bool, legacy: bool,
-           results: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+           results: list[dict[str, Any]] | None = None,
+           external: dict[str, Any] | None = None) -> dict[str, Any]:
     """Independence-weighted, coverage-adjusted trust score.
 
     Per numeric claim, credit is 1.0 when the original PDF confirms it (independent_pdf),
@@ -762,7 +841,9 @@ def _trust(summary: dict[str, Any], coverage: dict[str, Any], *, prior: str | No
     claim_support = pct(status_counts["Supported"])
     coverage_pct = coverage["coverage_pct"]
     weighted = (pdf_supported + 0.5 * limited_supported) / total if total else None
-    adjusted = round(100.0 * weighted * coverage_pct / 100.0, 1) if weighted is not None else None
+    before_external = (100.0 * weighted * coverage_pct / 100.0) if weighted is not None else None
+    effect = _external_effect(external)
+    adjusted = round(before_external * effect["factor"], 1) if before_external is not None else None
 
     not_performed = []
     if not pdf_checked:
@@ -797,10 +878,11 @@ def _trust(summary: dict[str, Any], coverage: dict[str, Any], *, prior: str | No
     if not pdf_checked:
         independence = "No independent PDF check recorded: same-source (limited-independence) checks only"
     elif total and pdf_supported == total:
-        independence = "Independently verified: every claim confirmed against the original annual-report PDF"
+        independence = ("PDF re-read: every claim confirmed against the original annual-report PDF "
+                        "(the primary source, not an independent one)")
     else:
         independence = (
-            f"{pdf_supported}/{total} claim(s) independently verified against the original PDF"
+            f"{pdf_supported}/{total} claim(s) confirmed by re-reading the original PDF (primary source)"
             + (f"; {pdf_contradicted} contradicted by the PDF" if pdf_contradicted else "")
             + (f"; {mixed_contradicted} contradicted using mixed evidence (PDF + Stage B)"
                if mixed_contradicted else "")
@@ -809,6 +891,13 @@ def _trust(summary: dict[str, Any], coverage: dict[str, Any], *, prior: str | No
             + (f"; {limited_supported} supported only by the same extracted data (limited independence)"
                if limited_supported else "")
         )
+    if effect["compared"]:
+        independence += (
+            f". External source (PSX Data Portal): {effect['verified']}/{effect['figures']} report "
+            "figure(s) verified"
+            + (f", {effect['mismatched']} mismatched" if effect["mismatched"] else ""))
+    elif external is not None:
+        independence += ". External source (PSX Data Portal): no report figure could be compared"
     return {
         "claim_support_pct": claim_support,
         "independent_pdf_pct": pct(pdf_supported),
@@ -821,6 +910,8 @@ def _trust(summary: dict[str, Any], coverage: dict[str, Any], *, prior: str | No
         "direct_evidence_coverage_pct": coverage.get("direct_coverage_pct"),
         "derived_coverage_pct": coverage.get("derived_coverage_pct"),
         "trust_score": adjusted,
+        "trust_score_before_external": round(before_external, 1) if before_external is not None else None,
+        "external_source": effect,
         "status_label": label,
         "independence_label": independence,
         "pdf_check_recorded": pdf_checked,
@@ -833,7 +924,10 @@ def _trust(summary: dict[str, Any], coverage: dict[str, Any], *, prior: str | No
             "Limited-independence checks compare a claim with the same extracted figure (Stage B "
             "observation or curated SYS value) the report was written from. They confirm the "
             "report copies its data correctly, not that the data matches the annual report. "
-            "Only 'Independently Verified (PDF)' claims were re-read from the original PDF."
+            "Only 'Confirmed by PDF re-read (primary source)' claims were re-read from the original PDF. The PDF is the "
+            "primary source: re-reading it checks the extraction, not the figure against an "
+            "independent publisher. External-source verification (PSX Data Portal) is the only "
+            "check against a separately published source."
         ),
         "derived_inputs": coverage["derived"],
         "missing_or_withheld_figures": missing_figures,
@@ -846,7 +940,13 @@ def _trust(summary: dict[str, Any], coverage: dict[str, Any], *, prior: str | No
             "or using mixed PDF + Stage B evidence) and unverifiable claims earn no credit; a "
             "claim whose input the PDF disproves is unverifiable even if Stage B agrees. Claim "
             "support, independent-PDF, limited, unverifiable, PDF-contradicted and "
-            "mixed-evidence-contradicted rates are shown separately."
+            "mixed-evidence-contradicted rates are shown separately. External source (PSX Data "
+            "Portal, a separate publisher): trust is then multiplied by 1 - 0.5 x (report "
+            "figures that mismatch the external source without a restatement explanation / "
+            "report figures that could be compared). Verified figures confirm the score; "
+            "figures the source does not cover (Unavailable), cannot be compared on the same "
+            "basis or unit (Insufficient Evidence) or appear under another year (Period "
+            "Mismatch) leave it unchanged and are listed, not counted as failures."
         ),
         "legacy_reference": legacy,
     }
@@ -957,7 +1057,7 @@ def _source_verification(dq_rows: list[dict[str, Any]], legacy: bool) -> dict[st
 
 
 _MODE_TEXT = {
-    "independent_pdf": "Independently Verified (PDF): the figure(s) were re-read from the original "
+    "independent_pdf": "Confirmed by PDF re-read (primary source): the figure(s) were re-read from the original "
                        "annual-report PDF page and compared with the claim; ratios were recomputed "
                        "from PDF-read inputs",
     "unverifiable": "Unverifiable: neither the original PDF nor the reference store could confirm "
@@ -1130,8 +1230,9 @@ def _load_bundle_cached(ticker: str, period: str, _signature: tuple) -> dict[str
     independent_prior = bool(
         ((reference or {}).get("independence_summary") or {}).get("fields_from_ar2024_original")
     )
+    external = _external_verification(ticker, period, cleaned)
     trust = _trust(summary, coverage, prior=prior, independent_prior=independent_prior,
-                   legacy=legacy, results=primary_results)
+                   legacy=legacy, results=primary_results, external=external)
     dq_rows = _data_quality_rows(cleaned, entry)
     company_listing = next((c for c in load_registry().get("companies") or []
                             if c.get("ticker") == ticker), {})
@@ -1205,6 +1306,7 @@ def _load_bundle_cached(ticker: str, period: str, _signature: tuple) -> dict[str
         "generation_summary": generation_summary,
         "independent_verification_available": independent_available,
         "pdf_verification": (independent or {}).get("pdf_verification"),
+        "external_verification": external,
         "report": {
             "text": report_text,
             "html": highlight_report(report_text, evidence_status),
@@ -1268,8 +1370,8 @@ def _status_line(summary: dict[str, Any], claims_level: dict[str, Any],
     if modes.get("unverifiable"):
         parts.append(f"{modes['unverifiable']['claims']} not confirmable from the PDF or reference store")
     if modes.get("independent"):
-        parts.append(f"{modes['independent']['claims']} independently verified against a prior-year "
-                     "original filing")
+        parts.append(f"{modes['independent']['claims']} cross-checked against a prior-year "
+                     "original filing (same issuer)")
     if modes.get("limited_independence"):
         parts.append(f"{modes['limited_independence']['claims']} checked against cited evidence "
                      "(limited independence: same filing as the report data)")
@@ -1314,7 +1416,7 @@ def apply_verification(bundle: dict[str, Any], claims_doc: dict[str, Any],
     out["trust"] = _trust(out["summary"], coverage, prior=out["company"].get("prior_period"),
                           independent_prior=out["header"].get("independent_prior_filing", False),
                           legacy=out["company"].get("legacy_reference", False),
-                          results=results)
+                          results=results, external=out.get("external_verification"))
     pdf_live = any(r.get("pdf_verification") for r in results)
     out["verification_levels"]["claims"] = _claim_verification(results, results, pdf_live)
     out["header"]["verification_status"] = _status_line(

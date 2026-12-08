@@ -396,7 +396,7 @@
 
         <section class="panel">
           <h2 class="panel__title">Claim verification (primary)</h2>
-          <p class="mid2-demo__note">Each numeric claim is re-read from the original annual-report PDF page (Independently Verified (PDF)) and also matched against the reference store. "Limited Independence" means only the same extracted data agreed: the PDF figure could not be located unambiguously. The PDF value column is the figure read from the PDF (ratios recomputed from PDF-read inputs).</p>
+          <p class="mid2-demo__note">Each numeric claim is re-read from the original annual-report PDF page (&ldquo;Confirmed by PDF re-read&rdquo;: a check of the extraction against the same document, not against an independent source) and also matched against the reference store. "Limited Independence" means only the same extracted data agreed: the PDF figure could not be located unambiguously. The PDF value column is the figure read from the PDF (ratios recomputed from PDF-read inputs).</p>
           <p id="mid2-pdf-check-note" class="message"></p>
           <div class="mid1__table-wrap">
             <table>
@@ -410,6 +410,28 @@
               <tbody id="mid2-verification"></tbody>
             </table>
           </div>
+        </section>
+
+        <section class="panel" id="mid2-external-panel" aria-label="Independent source verification">
+          <h2 class="panel__title">Independent source verification</h2>
+          <p class="mid2-demo__note">Report figures compared with a separately published source, not with the
+            annual-report PDF or data extracted from it. Primary source: the annual report. Independent source:
+            <span id="mid2-external-source">&mdash;</span></p>
+          <p id="mid2-external-meta" class="message"></p>
+          <ul id="mid2-external-counts" class="mid2-external-counts"></ul>
+          <div class="mid1__table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Metric</th><th>Period</th><th>Primary value (annual report)</th><th>Independent value</th>
+                  <th>Difference</th><th>%</th><th>Status</th><th>Original evidence</th>
+                  <th>Independent evidence</th><th>Explanation</th>
+                </tr>
+              </thead>
+              <tbody id="mid2-external"></tbody>
+            </table>
+          </div>
+          <p class="mid2-demo__note" id="mid2-external-note"></p>
         </section>
 
         <section class="panel">
