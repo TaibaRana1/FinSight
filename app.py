@@ -515,16 +515,43 @@ def api_reports_generate():
     except mid2_web.BundleRequestError as error:
         return jsonify({"error": str(error)}), _request_error_status(error)
     except report_jobs.GenerationBusy as error:
-        return jsonify({"error": str(error)}), 409
+        return jsonify({"error": str(error), "job": error.job}), 409
+    except report_jobs.GenerationTimeout as error:
+        return jsonify({"error": str(error), "output_tail": error.output_tail}), 504
     except report_jobs.GenerationFailed as error:
         return jsonify({
             "error": str(error), "exit_code": error.exit_code, "output_tail": error.output_tail,
         }), 500
-    except subprocess.TimeoutExpired:
-        return jsonify({"error": f"Report generation timed out for {company} {period}."}), 504
     except mid2_web.BundleMismatch as error:
         return jsonify({"error": f"Bundle integrity check failed: {error}"}), 409
     return jsonify({"job": job, "bundle": bundle})
+
+
+@app.route("/api/reports/jobs", methods=["POST"])
+def api_reports_jobs_create():
+    """Queue Mid-2 report generation in the background; returns the job id at once (202)."""
+    body = request.get_json(silent=True)
+    if not isinstance(body, dict):
+        return jsonify({"error": "A JSON body with company and period is required."}), 400
+    company, period = body.get("company"), body.get("period")
+    if not isinstance(company, str) or not isinstance(period, str):
+        return jsonify({"error": "company and period must be strings."}), 400
+    try:
+        job = report_jobs.submit(company, period)
+    except mid2_web.BundleRequestError as error:
+        return jsonify({"error": str(error)}), _request_error_status(error)
+    except report_jobs.GenerationBusy as error:
+        return jsonify({"error": str(error), "job": error.job}), 409
+    return jsonify({"job": job, "status_url": f"/api/reports/jobs/{job['job_id']}"}), 202
+
+
+@app.route("/api/reports/jobs/<job_id>")
+def api_reports_jobs_status(job_id):
+    """State, progress and result (or error) of one report-generation job."""
+    job = report_jobs.get(job_id)
+    if job is None:
+        return jsonify({"error": f"Unknown report job: {job_id}"}), 404
+    return jsonify({"job": job})
 
 
 @app.route("/api/evidence/pdf")

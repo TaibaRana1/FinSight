@@ -769,6 +769,47 @@
     }
   }
 
+  const JOB_POLL_MS = 1000;
+  const generateProgress = document.getElementById("mid2-generate-progress");
+
+  function showJobProgress(job) {
+    const p = job.progress || {};
+    if (generateProgress) {
+      generateProgress.hidden = false;
+      generateProgress.max = p.total || 6;
+      generateProgress.value = p.step || 0;
+    }
+    const state = job.state === "pending"
+      ? "Queued, waiting for a worker"
+      : `Step ${p.step || 0}/${p.total || 6}: ${p.label || "…"}`;
+    pickerStatus.className = "message";
+    pickerStatus.textContent = `Generating ${job.company} ${job.period} · ${state}`;
+    readyEl.textContent = `Generating ${job.company} ${job.period}…`;
+  }
+
+  async function waitForJob(jobId) {
+    // Polls the real job record; progress comes from the pipeline's own stage markers.
+    for (;;) {
+      const response = await fetch(`/api/reports/jobs/${encodeURIComponent(jobId)}`);
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || `Status request failed (${response.status}).`);
+      const job = data.job;
+      if (job.state === "completed" || job.state === "failed") return job;
+      showJobProgress(job);
+      await new Promise((resolve) => setTimeout(resolve, JOB_POLL_MS));
+    }
+  }
+
+  function jobFailureMessage(job) {
+    const tail = (job.output_tail || []).slice(-3).join(" | ");
+    const restored = job.outputs_restored === true
+      ? " The previously saved report was left unchanged."
+      : job.outputs_restored === false
+        ? " Restoring the previous outputs failed; a backup was kept on the server."
+        : "";
+    return `${job.error || "Report generation failed."}${tail ? ` — ${tail}` : ""}${restored}`;
+  }
+
   async function generateReport() {
     const year = selectedYear();
     if (!year || generateBusy) return;
@@ -776,41 +817,45 @@
     const period = periodSelect.value;
     generateBusy = true;
     updatePickerButtons();
-    const token = ++requestToken;
     pickerStatus.className = "message";
-    pickerStatus.textContent = `Generating ${company} ${period}: Stage B data → metrics → report → claims → verification…`;
+    pickerStatus.textContent = `Submitting ${company} ${period} for generation…`;
     readyEl.textContent = `Generating ${company} ${period}…`;
     setError("");
     let outcome = null;
     try {
-      const response = await fetch("/api/reports/generate", {
+      const response = await fetch("/api/reports/jobs", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ company, period }),
       });
       const data = await response.json();
-      if (!response.ok) {
-        const tail = (data.output_tail || []).join(" | ");
-        throw new Error(`${data.error || `Request failed (${response.status}).`}${tail ? ` — ${tail}` : ""}`);
+      let job = data.job;
+      if (response.status === 409 && job) {
+        showToast(`${company} ${period} is already being generated — following that job.`);
+      } else if (!response.ok) {
+        throw new Error(data.error || `Request failed (${response.status}).`);
       }
-      year.generated = true;
-      if (token === requestToken) {
-        active = { company, period };
-        syncUrl();
-        renderAll(data.bundle);
+      showJobProgress(job);
+      job = await waitForJob(job.job_id);
+      if (job.state === "failed") throw new Error(jobFailureMessage(job));
+      const result = job.result || {};
+      if (!result.legacy_reference) year.generated = true;
+      if (companySelect.value === company && periodSelect.value === period) {
+        await loadBundle(company, period);
       }
       outcome = {
         cls: "message",
-        text: data.job?.legacy_reference
-          ? data.job.message
-          : `Generated ${company} ${period} in ${data.job?.elapsed_seconds ?? "?"}s · ${describeYear(year)}`,
+        text: result.legacy_reference
+          ? result.message
+          : `Generated ${company} ${period} in ${result.elapsed_seconds ?? "?"}s · ${describeYear(year)}`,
       };
       showToast(`Report ready · ${company} ${period}`);
     } catch (error) {
       outcome = { cls: "message message--error", text: error.message };
-      if (token === requestToken) setError(error.message);
+      if (companySelect.value === company && periodSelect.value === period) setError(error.message);
     } finally {
       generateBusy = false;
+      if (generateProgress) generateProgress.hidden = true;
       fillPeriods(companySelect.value, periodSelect.value);
       if (outcome && companySelect.value === company && periodSelect.value === period) {
         pickerStatus.className = outcome.cls;
@@ -818,6 +863,7 @@
       }
     }
   }
+
 
   async function loadSamples() {
     try {
