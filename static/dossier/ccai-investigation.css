@@ -1,0 +1,978 @@
+/* Cross-Company Intelligence investigation workspace (dossier "Cross-Company Analysis Report"). */
+
+.ccai-ws h2 {
+  margin: 0;
+}
+
+.ccai-ws__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.ccai-step {
+  margin: 0 0 1.1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid #e7eaf1;
+  border-radius: 10px;
+  background: #fbfcfe;
+}
+
+.ccai-step h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+
+.ccai-step[aria-disabled="true"] {
+  opacity: 0.65;
+}
+
+.ccai-step__n {
+  display: inline-grid;
+  place-items: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 50%;
+  background: #0d9488;
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 600;
+  flex: none;
+}
+
+.ccai-empty {
+  margin: 0.4rem 0;
+  color: #7a8794;
+  font-size: 0.86rem;
+  font-style: italic;
+}
+
+/* Buttons */
+.ccai-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.95rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  color: #16233b;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ccai-btn:hover {
+  border-color: #0d9488;
+}
+
+.ccai-btn:focus-visible,
+.ccai-option:focus-visible,
+.ccai-link:focus-visible,
+.ccai-tabs button:focus-visible {
+  outline: 2px solid #0d9488;
+  outline-offset: 2px;
+}
+
+.ccai-btn--primary {
+  border-color: #0f766e;
+  background: #0d9488;
+  color: #fff;
+  font-weight: 600;
+}
+
+.ccai-btn--primary:hover {
+  background: #0f766e;
+}
+
+.ccai-btn--primary[disabled] {
+  border-color: #9fb7b5;
+  background: #9fb7b5;
+  cursor: not-allowed;
+}
+
+.ccai-btn--ghost {
+  background: transparent;
+}
+
+.ccai-btn--small {
+  padding: 0.25rem 0.6rem;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.ccai-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #0f766e;
+  font: inherit;
+  font-size: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ccai-spinner {
+  display: inline-block;
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: ccai-spin 0.8s linear infinite;
+  vertical-align: -0.12rem;
+}
+
+@keyframes ccai-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ccai-spinner {
+    animation: none;
+  }
+}
+
+/* Searchable company picker */
+.ccai-search {
+  position: relative;
+  max-width: 34rem;
+  margin: 0.5rem 0;
+}
+
+.ccai-search__input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.ccai-search__list {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  max-height: 18rem;
+  overflow-y: auto;
+  margin-top: 0.25rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(23, 33, 43, 0.12);
+}
+
+.ccai-option {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-bottom: 1px solid #f0f2f6;
+  background: #fff;
+  font: inherit;
+  font-size: 0.86rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ccai-option:hover,
+.ccai-option:focus {
+  background: rgba(13, 148, 136, 0.08);
+}
+
+.ccai-option__meta {
+  display: block;
+  color: #6a7a86;
+  font-size: 0.76rem;
+}
+
+.ccai-selected {
+  max-width: 44rem;
+  margin-top: 0.4rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid rgba(13, 148, 136, 0.35);
+  border-left: 4px solid #0d9488;
+  border-radius: 8px;
+  background: rgba(13, 148, 136, 0.06);
+}
+
+/* Segmented control and chips */
+.ccai-seg {
+  display: inline-flex;
+  margin: 0.2rem 0 0.5rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.ccai-seg button {
+  padding: 0.45rem 0.85rem;
+  border: 0;
+  background: #fff;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.ccai-seg button + button {
+  border-left: 1px solid #cbd5e1;
+}
+
+.ccai-seg button[aria-checked="true"] {
+  background: #0d9488;
+  color: #fff;
+}
+
+.ccai-seg em {
+  margin-left: 0.3rem;
+  font-size: 0.72rem;
+  font-style: normal;
+  opacity: 0.85;
+}
+
+.ccai-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.4rem 0;
+}
+
+.ccai-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.3rem 0.25rem 0.65rem;
+  border: 1px solid #c7d6dc;
+  border-radius: 999px;
+  background: #f5f8fa;
+  font-size: 0.8rem;
+}
+
+.ccai-chip--other {
+  border-style: dashed;
+}
+
+.ccai-chip button {
+  width: 1.3rem;
+  height: 1.3rem;
+  border: 0;
+  border-radius: 50%;
+  background: #e2e8ee;
+  font-size: 0.9rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ccai-chip button:hover {
+  background: #f8d7dd;
+}
+
+/* Period + availability */
+.ccai-period {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.4rem;
+  margin: 0.3rem 0 0.8rem;
+  font-size: 0.88rem;
+}
+
+.ccai-period select,
+.ccai-inline select,
+.ccai-inline input {
+  margin-left: 0.3rem;
+  padding: 0.3rem 0.45rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.ccai-matrix-wrap {
+  overflow-x: auto;
+}
+
+.ccai-matrix {
+  width: auto;
+}
+
+.ccai-matrix th,
+.ccai-matrix td {
+  padding: 0.35rem 0.7rem;
+  text-align: center;
+}
+
+.ccai-matrix th[scope="row"] {
+  text-align: left;
+}
+
+.ccai-av--yes {
+  color: #047857;
+}
+
+.ccai-av--no {
+  color: #b4bcc6;
+}
+
+.ccai-av--scope {
+  background: rgba(13, 148, 136, 0.07);
+}
+
+/* Summary + run */
+.ccai-summary {
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(13, 148, 136, 0.35);
+  border-radius: 10px;
+  background: #f6fbfa;
+}
+
+.ccai-summary h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1rem;
+}
+
+.ccai-dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.3rem 1rem;
+  margin: 0 0 0.8rem;
+  font-size: 0.88rem;
+}
+
+.ccai-dl dt {
+  color: #6a7a86;
+}
+
+.ccai-dl dd {
+  margin: 0;
+}
+
+.ccai-run {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Results */
+.ccai-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0.4rem 0 1rem;
+  border-bottom: 1px solid #e4e7f0;
+}
+
+.ccai-tabs button {
+  margin-bottom: -1px;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 8px 8px 0 0;
+  background: transparent;
+  color: #536675;
+  font: inherit;
+  font-size: 0.87rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ccai-tabs button[aria-selected="true"] {
+  border-color: #e4e7f0;
+  border-bottom-color: #fff;
+  background: #fff;
+  color: #0f766e;
+  font-weight: 600;
+}
+
+.ccai-stat {
+  font-size: 1.45rem;
+  font-weight: 600;
+}
+
+.ccai-prose p {
+  margin: 0 0 0.55rem;
+  line-height: 1.6;
+}
+
+.ccai-list {
+  margin: 0.5rem 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.ccai-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.ccai-metric-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.8rem;
+}
+
+.ccai-metric-chips button {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid #d5dde3;
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.ccai-metric-chips button[aria-selected="true"] {
+  border-color: #0d9488;
+  background: rgba(13, 148, 136, 0.1);
+  color: #0f766e;
+  font-weight: 600;
+}
+
+.ccai-count {
+  display: inline-block;
+  min-width: 1.1rem;
+  margin-left: 0.2rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: #e11d48;
+  color: #fff;
+  font-size: 0.7rem;
+  text-align: center;
+}
+
+.ccai-chart-card {
+  margin-bottom: 1.2rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid #e7eaf1;
+  border-radius: 10px;
+}
+
+.ccai-chart-card h3,
+.ccai-chart-card h4 {
+  margin: 0 0 0.3rem;
+}
+
+.ccai-chart {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+}
+
+.ccai-grid {
+  stroke: #edf0f4;
+}
+
+.ccai-axis {
+  fill: #6a7a86;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+}
+
+.ccai-axis--strong {
+  fill: #16233b;
+  font-weight: 600;
+}
+
+.ccai-outscope {
+  fill: #f2f4f7;
+}
+
+.ccai-band {
+  fill: rgba(13, 148, 136, 0.12);
+  stroke: none;
+}
+
+.ccai-line {
+  fill: none;
+  stroke-width: 2;
+}
+
+.ccai-line--company {
+  stroke: #16233b;
+}
+
+.ccai-line--median {
+  stroke: #0d9488;
+  stroke-dasharray: 5 4;
+  stroke-width: 2;
+}
+
+.ccai-median-tick {
+  stroke-dasharray: none;
+  stroke-width: 3;
+}
+
+.ccai-fence {
+  stroke: #b4bcc6;
+  stroke-dasharray: 2 3;
+}
+
+.ccai-dot--company {
+  fill: #16233b;
+  cursor: pointer;
+}
+
+.ccai-dot--anomaly {
+  fill: #e11d48;
+  stroke: #fff;
+  stroke-width: 2;
+  cursor: pointer;
+}
+
+.ccai-dot--peer {
+  fill: #94a3b8;
+}
+
+.ccai-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.5rem;
+  margin: 0.4rem 0;
+  color: #6a7a86;
+  font-size: 0.78rem;
+}
+
+.ccai-key {
+  display: inline-block;
+  width: 14px;
+  height: 10px;
+  margin-left: 0.4rem;
+  border-radius: 2px;
+}
+
+.ccai-key--company {
+  background: #16233b;
+}
+
+.ccai-key--median {
+  border-top: 2px dashed #0d9488;
+  height: 0;
+}
+
+.ccai-key--band {
+  background: rgba(13, 148, 136, 0.18);
+}
+
+.ccai-key--peer {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+
+.ccai-key--anomaly {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e11d48;
+}
+
+.ccai-finding__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ccai-finding code {
+  font-size: 0.8rem;
+}
+
+.ccai-row-hl td {
+  background: rgba(225, 29, 72, 0.06);
+  font-weight: 600;
+}
+
+/* Investigation */
+.ccai-inline {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 0.8rem;
+  font-size: 0.86rem;
+}
+
+.ccai-inv-head h3 {
+  margin: 0.3rem 0;
+}
+
+.ccai-inv-block {
+  margin: 0.8rem 0;
+  padding: 0.8rem 1rem;
+  border: 1px solid #e7eaf1;
+  border-radius: 10px;
+}
+
+.ccai-inv-block h4 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.45rem;
+  font-size: 0.95rem;
+}
+
+.ccai-inv-block ul {
+  margin: 0.3rem 0;
+  padding-left: 1.1rem;
+  line-height: 1.55;
+}
+
+.ccai-legend-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.ccai-tag {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.ccai-tag--fact {
+  border-color: rgba(5, 150, 105, 0.35);
+  background: rgba(5, 150, 105, 0.08);
+  color: #047857;
+}
+
+.ccai-tag--stat {
+  border-color: rgba(2, 132, 199, 0.35);
+  background: rgba(2, 132, 199, 0.08);
+  color: #0369a1;
+}
+
+.ccai-tag--factor {
+  border-color: rgba(217, 119, 6, 0.35);
+  background: rgba(217, 119, 6, 0.08);
+  color: #b45309;
+}
+
+.ccai-tag--supported {
+  border-color: rgba(124, 58, 237, 0.35);
+  background: rgba(124, 58, 237, 0.08);
+  color: #6d28d9;
+}
+
+.ccai-tag--hypothesis {
+  border-color: rgba(100, 116, 139, 0.4);
+  background: rgba(100, 116, 139, 0.08);
+  color: #475569;
+}
+
+/* Report */
+.ccai-report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.ccai-report {
+  padding: 1.2rem 1.4rem;
+  border: 1px solid #e7eaf1;
+  border-radius: 10px;
+  background: #fff;
+  line-height: 1.55;
+}
+
+.ccai-report h3 {
+  margin: 1.3rem 0 0.5rem;
+  font-family: "Source Serif 4", serif;
+}
+
+.ccai-report-item {
+  margin: 0.6rem 0;
+  padding-left: 0.8rem;
+  border-left: 3px solid #e4e7f0;
+}
+
+.ccai-report-item h4 {
+  margin: 0 0 0.25rem;
+}
+
+.ccai-report-item p {
+  margin: 0.15rem 0;
+  font-size: 0.9rem;
+}
+
+.reporting-notice--ok {
+  padding: 0.6rem 0.85rem;
+  border: 1px solid rgba(5, 150, 105, 0.3);
+  border-radius: 8px;
+  background: rgba(5, 150, 105, 0.08);
+  color: #047857;
+  margin-bottom: 0.8rem;
+}
+
+@media (max-width: 800px) {
+  .ccai-dl {
+    grid-template-columns: 1fr;
+  }
+
+  .ccai-list li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Print: only the investigation report */
+/* ---- Eligibility, peer cards, evidence states (CCAI UX pass 2) */
+.ccai-option__main {
+  display: block;
+}
+
+.ccai-option--off {
+  background: #fafbfc;
+  color: #6a7a86;
+  cursor: not-allowed;
+}
+
+.ccai-option--off:hover,
+.ccai-option--off:focus {
+  background: #f3f5f8;
+}
+
+.ccai-avail {
+  display: inline-block;
+  padding: 0 0.4rem;
+  border-radius: 4px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ccai-avail--yes {
+  background: rgba(4, 120, 87, 0.1);
+  color: #047857;
+}
+
+.ccai-avail--part {
+  background: rgba(180, 83, 9, 0.1);
+  color: #92400e;
+}
+
+.ccai-avail--no {
+  background: #eef1f5;
+  color: #5b6875;
+}
+
+.ccai-selected__title {
+  margin-bottom: 0.35rem;
+}
+
+.ccai-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.15rem 0.9rem;
+  margin: 0;
+  font-size: 0.84rem;
+}
+
+.ccai-facts dt {
+  color: #6a7a86;
+}
+
+.ccai-facts dd {
+  margin: 0;
+}
+
+.ccai-peer-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ccai-peer-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #d5dee5;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 0.84rem;
+}
+
+.ccai-peer-card > div {
+  min-width: 0;
+}
+
+.ccai-peer-card .dossier-meta {
+  margin: 0.15rem 0;
+  font-size: 0.74rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.ccai-peer-card--other {
+  border-style: dashed;
+}
+
+.ccai-peer-card .ccai-avail {
+  white-space: normal;
+}
+
+.ccai-peer-card__x {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: #eef1f5;
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ccai-peer-card__x:hover,
+.ccai-peer-card__x:focus-visible {
+  background: #f8d7dd;
+}
+
+.ccai-av--part {
+  color: #b45309;
+}
+
+.ccai-coverage-notice p {
+  margin: 0.35rem 0;
+}
+
+.ccai-quickpick .ccai-link {
+  margin-right: 0.35rem;
+}
+
+.ccai-details summary {
+  color: #0f766e;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.ccai-details p {
+  margin: 0.35rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.ccai-stat-sub {
+  display: block;
+  margin-top: 0.2rem;
+  color: #5b6875;
+  font-size: 0.76rem;
+  line-height: 1.35;
+}
+
+.ccai-dl--inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.4rem;
+  margin: 0 0 0.8rem;
+}
+
+.ccai-dl--inline dt {
+  margin: 0;
+}
+
+.ccai-dl--inline dd {
+  margin: 0 0.4rem 0 0;
+}
+
+.ccai-findings-table td {
+  vertical-align: top;
+}
+
+.ccai-ev-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.5rem;
+  margin: 0 0 0.9rem;
+}
+
+.ccai-ev-summary__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #e3e8ee;
+  border-radius: 8px;
+}
+
+.ccai-ev-summary__item strong {
+  font-size: 1.2rem;
+}
+
+.ccai-ev-summary__item .dossier-meta {
+  margin: 0;
+  font-size: 0.74rem;
+}
+
+.ccai-list--findings li > span {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  justify-content: flex-end;
+}
+
+.ccai-finding-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #0f4c5c;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ccai-finding-link:hover,
+.ccai-finding-link:focus-visible {
+  text-decoration: underline;
+}
+
+@media print {
+  body.ccai-printing .dossier-page-header,
+  body.ccai-printing .dossier-main > *:not(#dossier-ccai-workspace),
+  body.ccai-printing #dossier-ccai-workspace > *:not(.ccai-tabpanel),
+  body.ccai-printing .ccai-report-actions {
+    display: none !important;
+  }
+
+  body.ccai-printing .dossier-panel {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  body.ccai-printing .ccai-report {
+    border: 0;
+    padding: 0;
+  }
+
+  body.ccai-printing .dossier-table {
+    font-size: 0.75rem;
+  }
+}

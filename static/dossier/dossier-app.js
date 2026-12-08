@@ -1790,6 +1790,24 @@
       });
   }
 
+  // Lets the Cross-Company investigation workspace (ccai-investigation.js) follow the
+  // selected report view and company without coupling the two scripts.
+  function notifyView(companyChanged) {
+    var select = document.getElementById("dossier-company");
+    var detail = {
+      view: state.reportView,
+      companyId: select ? select.value : null,
+      period: state.period,
+      companyChanged: !!companyChanged,
+    };
+    window.__DOSSIER_VIEW__ = detail;
+    try {
+      document.dispatchEvent(new CustomEvent("dossier:view", { detail: detail }));
+    } catch (e) {
+      /* very old browsers: the workspace reads window.__DOSSIER_VIEW__ on load */
+    }
+  }
+
   function initPicker() {
     var select = document.getElementById("dossier-company");
     var periodSelect = document.getElementById("dossier-period");
@@ -1864,6 +1882,7 @@
           url.searchParams.set("company", id);
           window.history.replaceState({}, "", url);
           loadCompany(id);
+          notifyView(true);
         });
         periodSelect.addEventListener("change", function () {
           state.period = periodSelect.value;
@@ -1883,6 +1902,7 @@
           url.searchParams.set("report", state.reportView);
           window.history.replaceState({}, "", url);
           if (state.dossier) renderDossier(state.dossier);
+          notifyView(false);
         });
         if (requestedCompany && !hasMatch && initialNav.company && !initialNav.company.ok) {
           document.getElementById("dossier-status").innerHTML =
@@ -1890,9 +1910,11 @@
           return;
         }
         loadCompany(select.value);
+        notifyView(false);
       })
       .catch(function () {
         loadCompany("SYS");
+        notifyView(false);
       });
   }
 

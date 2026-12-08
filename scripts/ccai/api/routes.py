@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any, Callable
 
-from flask import Blueprint, request
+from flask import Blueprint, Response, request
 
 from ..service_boundary import get_data_access
 from .auth import auth_meta, require_ccai_view
@@ -513,7 +513,85 @@ def register_routes(bp: Blueprint) -> None:
         status_code = 200 if payload.get("status") == "ok" else 503
         return success(payload, meta={"auth": auth_meta(role)}, status=status_code)
 
+    def _investigation_error(exc):
+        return error(exc.code, exc.message, status=exc.status, details=exc.details)
+
+    def _csv_arg(name: str) -> list[str]:
+        raw = request.args.get(name) or ""
+        return [p.strip() for p in raw.split(",") if p.strip()]
+
+    def _years_arg() -> list[int] | None:
+        years = _csv_arg("years")
+        start, end = request.args.get("from"), request.args.get("to")
+        try:
+            out = [int(y.upper().removeprefix("FY")) for y in years]
+            if start or end:
+                lo = int(str(start or end).upper().removeprefix("FY"))
+                hi = int(str(end or start).upper().removeprefix("FY"))
+                if lo > hi:
+                    raise ValidationError("INVALID_PERIOD_RANGE",
+                                          "The period range starts after it ends.")
+                if hi - lo > 50:
+                    raise ValidationError("INVALID_PERIOD_RANGE", "The period range is too long.")
+                out.extend(range(lo, hi + 1))
+        except ValueError:
+            raise ValidationError("INVALID_YEAR", "Reporting years must look like 2024 or FY2024.")
+        return out or None
+
+    @_with_auth
+    def investigation_catalog(role: str):
+        """CCAI companies with their frozen coverage and investigation eligibility."""
+        from ..investigation_service import get_investigation_service
+
+        return success(get_investigation_service().catalog(), meta={"auth": auth_meta(role)})
+
+    @_with_auth
+    def investigation_peers(role: str):
+        from ..investigation_service import InvestigationError, get_investigation_service
+
+        try:
+            data = get_investigation_service().suggest_peers(request.args.get("primary") or "")
+        except InvestigationError as exc:
+            return _investigation_error(exc)
+        return success(data, meta={"auth": auth_meta(role)})
+
+    @_with_auth
+    def investigation(role: str):
+        """Assemble a cross-company investigation from the frozen CCAI outputs (read-only)."""
+        from ..investigation_service import InvestigationError, get_investigation_service
+
+        try:
+            data = get_investigation_service().investigate(
+                request.args.get("primary"), _csv_arg("peers"), _years_arg(),
+                peer_mode=(request.args.get("peer_mode") or "manual").lower(),
+            )
+        except InvestigationError as exc:
+            return _investigation_error(exc)
+        return success(data, meta={"auth": auth_meta(role), "live_recomputation": False})
+
+    @_with_auth
+    def source_pdf(role: str):
+        """Serve an annual-report PDF on the CCAI allowlist (inline, read-only)."""
+        from ..pdf_source import PdfAccessError, read_allowlisted_pdf
+
+        access = get_data_access()
+        try:
+            rel, data = read_allowlisted_pdf(request.args.get("path") or "", access._allowlist)
+        except PdfAccessError:
+            return error("PDF_NOT_ALLOWED", "This PDF is not cited as CCAI evidence.", status=403)
+        if data is None:
+            return error("PDF_UNAVAILABLE", "The annual report is not available on this machine "
+                         "(neither data/raw nor data.zip holds it).", status=404)
+        return Response(data, mimetype="application/pdf", headers={
+            "Content-Disposition": f'inline; filename="{rel.rsplit("/", 1)[-1]}"',
+            "X-Content-Type-Options": "nosniff",
+        })
+
     # GET-only registration
+    bp.add_url_rule("/investigation/catalog", view_func=investigation_catalog, methods=["GET"])
+    bp.add_url_rule("/investigation/peers", view_func=investigation_peers, methods=["GET"])
+    bp.add_url_rule("/investigation", view_func=investigation, methods=["GET"])
+    bp.add_url_rule("/source-pdf", view_func=source_pdf, methods=["GET"])
     bp.add_url_rule("/companies", view_func=companies, methods=["GET"])
     bp.add_url_rule(
         "/companies/<ticker>", view_func=company_detail, methods=["GET"]

@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='reporting.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='dossier/dossier.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='dossier/ccai-investigation.css') }}">
 </head>
 
 <body class="dossier-body">
@@ -70,6 +71,8 @@
       <div class="dossier-links" id="dossier-report-links"></div>
     </section>
 
+    <section class="dossier-panel ccai-ws" id="dossier-ccai-workspace" aria-label="Cross-company investigation" hidden></section>
+
     <aside class="dossier-panel dossier-toc" id="dossier-toc" hidden>
       <h2>Contents</h2>
       <nav aria-label="Dossier sections" id="dossier-toc-nav"></nav>
@@ -102,5 +105,6 @@
     window.__DOSSIER_NAV__ = {{ (nav_context or {})|tojson }};
   </script>
   <script src="{{ url_for('static', filename='dossier/dossier-app.js') }}"></script>
+  <script src="{{ url_for('static', filename='dossier/ccai-investigation.js') }}"></script>
 </body>
 </html>
