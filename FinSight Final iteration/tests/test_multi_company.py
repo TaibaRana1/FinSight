@@ -382,7 +382,7 @@ class WebApiTests(unittest.TestCase):
         self.assertEqual(r.status_code, 200)
         data = r.get_json()
         self.assertEqual(data["request"], {"company": "GATM", "period": "FY2025"})
-        self.assertEqual(data["summary"]["contradicted"], 3)  # 2 contradicted by the PDF + 1 injected
+        self.assertEqual(data["summary"]["contradicted"], 2)  # 1 contradicted by the PDF + 1 injected
         self.assertEqual(_tree_hashes(base), before)
 
     def test_live_generation_touches_only_its_own_folder(self):

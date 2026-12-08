@@ -100,11 +100,16 @@ def load_rows(path: Path | None = None) -> tuple[dict[str, str], ...]:
 
 
 def stage_b_sha256(path: Path | None = None) -> str:
+    """Content hash of the Stage B CSV, stable across Windows/Linux checkouts.
+
+    Git may check the file out with CRLF on Windows and LF on Linux CI. Hash the
+    LF-normalized bytes so ``run_manifest.stage_b_sha256`` compares equal in both.
+    """
     csv_path = path or STAGE_B_CSV
     digest = hashlib.sha256()
     with csv_path.open("rb") as fh:
         for chunk in iter(lambda: fh.read(1 << 20), b""):
-            digest.update(chunk)
+            digest.update(chunk.replace(b"\r\n", b"\n").replace(b"\r", b"\n"))
     return digest.hexdigest()
 
 
