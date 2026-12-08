@@ -10,13 +10,16 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import textwrap
 import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 FFI = Path(__file__).resolve().parents[1]
 REPO = FFI.parent
@@ -104,7 +107,7 @@ class _Sandbox:
             company_dir=self.company_dir,
             validator=self.validate,
             cwd=self.root,
-            **kw,
+            **{"rollback_retry_delays": (0.01, 0.02), **kw},
         )
 
     def company_dir(self, ticker: str, period: str) -> Path:
@@ -419,6 +422,264 @@ class JobApiTests(unittest.TestCase):
         data = r.get_json()
         self.assertTrue(data["job"]["generated"])
         self.assertEqual(data["bundle"]["request"], {"company": "NML", "period": "FY2025"})
+
+
+def _kill_tree(proc: subprocess.Popen) -> None:
+    """Hard-kill a process and its children (a venv python.exe on Windows is a launcher)."""
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)], capture_output=True)
+    else:
+        proc.kill()
+    try:
+        proc.wait(timeout=30)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+
+
+def _wait_step(manager, job_id, step, limit=30):
+    deadline = time.monotonic() + limit
+    job = manager.get(job_id)
+    while time.monotonic() < deadline and job["progress"]["step"] < step:
+        time.sleep(0.05)
+        job = manager.get(job_id)
+    return job
+
+
+class CrossProcessLockTests(unittest.TestCase):
+    """A second manager on the same jobs folder stands in for a second server process."""
+
+    def setUp(self):
+        self.sb = _Sandbox()
+
+    def tearDown(self):
+        self.sb.close()
+
+    def test_second_manager_leaves_a_live_job_alone(self):
+        out = self.sb.seed("NML", "FY2025")
+        self.sb.mode("NML", tag="new", hold=True)
+        job = self.sb.manager.submit("NML", "FY2025")
+        self.assertEqual(_wait_step(self.sb.manager, job["job_id"], 2)["state"], "running")
+        other = self.sb.make_manager()
+        try:
+            self.assertEqual(other.recovered, [], "a live job must not be recovered")
+            self.assertEqual(other.get(job["job_id"])["state"], "running")
+            self.assertTrue(self.sb.jobs_dir.joinpath("backups", job["job_id"]).exists(),
+                            "the live job's backup must be kept")
+            with self.assertRaises(report_jobs.GenerationBusy) as ctx:
+                other.submit("NML", "FY2025")
+            self.assertIn("another server process", str(ctx.exception))
+            self.assertEqual(ctx.exception.job["job_id"], job["job_id"])
+            self.sb.release("NML")
+            done = self.sb.manager.wait(job["job_id"], 60)
+            self.assertEqual(done["state"], "completed", done.get("error"))
+            self.assertEqual(json.loads((out / "NML_FY2025_report.json").read_text())["run"], "new")
+            again = other.submit("NML", "FY2025")  # lock released when the job finished
+            self.assertEqual(other.wait(again["job_id"], 60)["state"], "completed")
+        finally:
+            other.shutdown()
+
+    def test_lock_is_released_when_the_owning_process_is_killed(self):
+        out = self.sb.seed("NML", "FY2025")
+        before = _tree(out)
+        self.sb.mode("NML", tag="orphan", hold=True)
+        child = textwrap.dedent(f"""
+            import sys, time
+            sys.path[:0] = {[str(FFI / "tests"), str(FFI), str(REPO)]!r}
+            import test_report_jobs as T
+            from pathlib import Path
+            sb = T._Sandbox.__new__(T._Sandbox)
+            sb.root = Path({str(self.sb.root)!r}); sb.script = sb.root / "fake_pipeline.py"
+            sb.jobs_dir = sb.root / "jobs"
+            m = sb.make_manager()
+            job = m.submit("NML", "FY2025")
+            deadline = time.monotonic() + 30
+            while not (sb.root / "started" / "NML").exists():
+                if time.monotonic() > deadline:
+                    sys.exit(2)
+                time.sleep(0.05)
+            (sb.root / "child_job_id").write_text(job["job_id"])
+            time.sleep(120)
+        """)
+        id_file = self.sb.root / "child_job_id"
+        proc = subprocess.Popen([sys.executable, "-c", child])
+        try:
+            deadline = time.monotonic() + 60
+            while not id_file.exists() and proc.poll() is None and time.monotonic() < deadline:
+                time.sleep(0.05)
+            self.assertTrue(id_file.exists(), f"child did not start its job (exit {proc.poll()})")
+            job_id = id_file.read_text().strip()
+            self.assertIsNone(self.sb.manager.locks.try_acquire("NML", "FY2025"),
+                              "the live process holds the company-year lock")
+        finally:
+            _kill_tree(proc)
+        restarted = self.sb.make_manager()
+        try:
+            self.assertEqual(restarted.recovered, [job_id])
+            rec = restarted.get(job_id)
+            self.assertEqual((rec["state"], rec["error_kind"]), ("failed", "interrupted"))
+            self.assertEqual(_tree(out), before)
+        finally:
+            restarted.shutdown()
+            self.sb.release("NML")  # let the orphaned stand-in pipeline exit
+
+    def test_submit_recovers_an_orphan_before_the_new_run(self):
+        out = self.sb.seed("NML", "FY2025")
+        store = report_jobs.JobStore(self.sb.jobs_dir)
+        orphan = self.sb.manager._new_job("NML", "FY2025", tier=1)
+        orphan["state"] = "running"
+        store.save(orphan)
+        report_jobs._snapshot(out, store.backup_dir(orphan["job_id"]))
+        (out / "NML_FY2025_report.json").write_text("half-written")
+        self.sb.mode("NML", tag="fresh")
+        job = self.sb.manager.submit("NML", "FY2025")  # same manager, no restart
+        rec = self.sb.manager.get(orphan["job_id"])
+        self.assertEqual((rec["state"], rec["error_kind"]), ("failed", "interrupted"))
+        self.assertTrue(rec["outputs_restored"])
+        done = self.sb.manager.wait(job["job_id"], 60)
+        self.assertEqual(done["state"], "completed", done.get("error"))
+        self.assertEqual(json.loads((out / "NML_FY2025_report.json").read_text())["run"], "fresh")
+
+
+class MalformedRecordTests(unittest.TestCase):
+    def test_bad_records_are_skipped_and_never_block_start_up(self):
+        sb = _Sandbox()
+        try:
+            good, out = None, sb.seed("NML", "FY2025")
+            store = report_jobs.JobStore(sb.jobs_dir)
+            good = sb.manager._new_job("NML", "FY2025", tier=1)
+            good["state"] = "running"
+            store.save(good)
+            bad = {
+                "a" * 32: '{"state": "running"}',
+                "b" * 32: "[1, 2]",
+                "c" * 32: "{}",
+                "d" * 32: '"text"',
+                "e" * 32: "not json",
+                "f" * 32: json.dumps(dict(good, job_id="0" * 32)),  # id does not match file
+                "1" * 32: json.dumps(dict(good, job_id="1" * 32, state="exploded")),
+            }
+            for name, content in bad.items():
+                (sb.jobs_dir / f"{name}.json").write_text(content)
+            restarted = sb.make_manager()
+            try:
+                self.assertEqual(sorted(restarted.invalid_records), sorted(f"{n}.json" for n in bad))
+                self.assertEqual(restarted.recovered, [good["job_id"]], "valid records still recovered")
+                self.assertEqual(restarted.recovery_errors, [])
+                for name in bad:
+                    self.assertIsNone(restarted.get(name))
+                job = restarted.submit("SYS", "FY2025")
+                self.assertEqual(job["state"], "completed")
+            finally:
+                restarted.shutdown()
+        finally:
+            sb.close()
+
+
+class RollbackRetryTests(unittest.TestCase):
+    def setUp(self):
+        self.sb = _Sandbox()
+        self.real_rollback = report_jobs._rollback
+
+    def tearDown(self):
+        self.sb.close()
+
+    def _failing(self, times):
+        calls = {"n": 0}
+
+        def flaky(company_dir, backup, existed):
+            calls["n"] += 1
+            if calls["n"] <= times:
+                raise PermissionError("[WinError 32] file in use")
+            return self.real_rollback(company_dir, backup, existed)
+        return flaky, calls
+
+    def test_transient_lock_is_retried_and_restores(self):
+        out = self.sb.seed("NML", "FY2025")
+        before = _tree(out)
+        self.sb.mode("NML", tag="broken", fail=True)
+        flaky, calls = self._failing(2)
+        with mock.patch.object(report_jobs, "_rollback", side_effect=flaky):
+            job = self.sb.manager.wait(self.sb.manager.submit("NML", "FY2025")["job_id"], 60)
+        self.assertEqual(calls["n"], 3)
+        self.assertEqual(job["state"], "failed")
+        self.assertTrue(job["outputs_restored"])
+        self.assertFalse(job["rollback_pending"])
+        self.assertEqual(_tree(out), before)
+
+    def test_persistent_lock_blocks_new_runs_until_restored(self):
+        out = self.sb.seed("NML", "FY2025")
+        before = _tree(out)
+        self.sb.mode("NML", tag="broken", fail=True)
+        flaky, _ = self._failing(10 ** 6)
+        with mock.patch.object(report_jobs, "_rollback", side_effect=flaky):
+            job = self.sb.manager.wait(self.sb.manager.submit("NML", "FY2025")["job_id"], 60)
+            self.assertEqual(job["state"], "failed")
+            self.assertIs(job["outputs_restored"], False)
+            self.assertTrue(job["rollback_pending"])
+            self.assertTrue(self.sb.jobs_dir.joinpath("backups", job["job_id"]).exists())
+            self.assertNotEqual(_tree(out), before, "folder is still half-restored")
+            with self.assertRaises(report_jobs.RollbackPending) as ctx:
+                self.sb.manager.submit("NML", "FY2025")
+            self.assertEqual(ctx.exception.job["job_id"], job["job_id"])
+            restarted = self.sb.make_manager()  # start-up retry also still blocked
+            restarted.shutdown()
+            self.assertTrue(self.sb.manager.get(job["job_id"])["rollback_pending"])
+        # the file is no longer locked: the next submission restores first, then runs
+        self.sb.mode("NML", tag="fresh")
+        new = self.sb.manager.submit("NML", "FY2025")
+        rec = report_jobs.JobStore(self.sb.jobs_dir).load(job["job_id"])
+        self.assertTrue(rec["outputs_restored"])
+        self.assertFalse(rec["rollback_pending"])
+        self.assertIn("restored later", rec["error"])
+        self.assertFalse(self.sb.jobs_dir.joinpath("backups", job["job_id"]).exists())
+        self.assertEqual(self.sb.manager.wait(new["job_id"], 60)["state"], "completed")
+
+    def test_pending_rollback_is_retried_at_start_up(self):
+        out = self.sb.seed("NML", "FY2025")
+        before = _tree(out)
+        self.sb.mode("NML", tag="broken", fail=True)
+        flaky, _ = self._failing(10 ** 6)
+        with mock.patch.object(report_jobs, "_rollback", side_effect=flaky):
+            job = self.sb.manager.wait(self.sb.manager.submit("NML", "FY2025")["job_id"], 60)
+        self.assertTrue(job["rollback_pending"])
+        restarted = self.sb.make_manager()
+        try:
+            rec = restarted.get(job["job_id"])
+            self.assertTrue(rec["outputs_restored"])
+            self.assertFalse(rec["rollback_pending"])
+            self.assertEqual(_tree(out), before)
+        finally:
+            restarted.shutdown()
+
+    @unittest.skipUnless(os.name == "nt", "Windows refuses to delete a file that is open")
+    def test_real_open_handle_is_reported_not_hidden(self):
+        out = self.sb.seed("NML", "FY2025")
+        backup = self.sb.jobs_dir / "backups" / ("9" * 32)
+        report_jobs._snapshot(out, backup)
+        (out / "created_by_run.json").write_text("{}")
+        with open(out / "created_by_run.json", "rb"):
+            self.assertIs(self.sb.manager._safe_rollback(out, backup), False)
+        self.assertTrue(backup.exists(), "backup kept while the restore is blocked")
+        self.assertTrue(self.sb.manager._safe_rollback(out, backup))
+        self.assertFalse((out / "created_by_run.json").exists())
+
+    def test_api_refuses_new_run_while_rollback_is_pending(self):
+        import app as flask_app
+        client = flask_app.app.test_client()
+        previous = report_jobs.set_manager(self.sb.manager)
+        try:
+            self.sb.seed("NML", "FY2025")
+            self.sb.mode("NML", tag="broken", fail=True)
+            flaky, _ = self._failing(10 ** 6)
+            with mock.patch.object(report_jobs, "_rollback", side_effect=flaky):
+                job = self.sb.manager.wait(self.sb.manager.submit("NML", "FY2025")["job_id"], 60)
+                r = client.post("/api/reports/jobs", json={"company": "NML", "period": "FY2025"})
+            self.assertEqual(r.status_code, 409)
+            body = r.get_json()
+            self.assertIn("could not be restored yet", body["error"])
+            self.assertEqual((body["job"]["job_id"], body["job"]["state"]), (job["job_id"], "failed"))
+        finally:
+            report_jobs.set_manager(previous)
 
 
 class RealPipelineJobTests(unittest.TestCase):

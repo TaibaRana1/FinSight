@@ -830,7 +830,7 @@
       });
       const data = await response.json();
       let job = data.job;
-      if (response.status === 409 && job) {
+      if (response.status === 409 && job && (job.state === "pending" || job.state === "running")) {
         showToast(`${company} ${period} is already being generated — following that job.`);
       } else if (!response.ok) {
         throw new Error(data.error || `Request failed (${response.status}).`);

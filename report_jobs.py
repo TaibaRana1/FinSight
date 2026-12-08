@@ -15,12 +15,19 @@ Job lifecycle: ``pending`` -> ``running`` -> ``completed`` | ``failed``.
 * Before a run the company-year folder is copied to the job's backup. If the run fails (or
   the server stops mid-run) the folder is put back as it was: files the run changed are
   restored and files it created are removed. Nothing that existed before the run is lost.
-* One job per (ticker, period) at a time; different company-years run in parallel because
-  their outputs live in separate folders (``data/companies/<TICKER>/<PERIOD>/``).
+* One job per (ticker, period) at a time, also across server processes: each job holds an
+  operating-system file lock for its company-year, which the OS releases if the process
+  dies. Different company-years run in parallel because their outputs live in separate
+  folders (``data/companies/<TICKER>/<PERIOD>/``).
 * Job records are JSON files written atomically under ``instance/report_jobs/`` (or
   ``$FINSIGHT_REPORT_JOBS_DIR``), so status survives a restart. On start-up, jobs left
-  ``pending`` or ``running`` by a previous server process are marked ``failed`` and rolled
-  back.
+  ``pending`` or ``running`` by a process that no longer holds their lock are marked
+  ``failed`` and rolled back; jobs of a live process are left alone. Records that are not
+  valid job records are skipped (listed in ``JobManager.invalid_records``), never fatal.
+* A rollback blocked by the OS (e.g. a locked file) is retried with a short back-off. If it
+  still fails, the job is flagged ``rollback_pending``: the rollback is retried on start-up
+  and before any new job for that company-year, and new jobs are refused until it succeeds
+  (a half-restored folder is never used as the next run's backup).
 
 SYS FY2025 is the curated reference bundle and is never regenerated from the web UI.
 """
@@ -68,6 +75,10 @@ class GenerationBusy(RuntimeError):
     def __init__(self, message: str, job: dict[str, Any] | None = None):
         super().__init__(message)
         self.job = job
+
+
+class RollbackPending(GenerationBusy):
+    """A previous failed job's outputs could not be restored yet; no new run until they are."""
 
 
 class GenerationFailed(RuntimeError):
@@ -156,19 +167,31 @@ class JobStore:
         tmp.write_text(json.dumps(job, indent=2) + "\n", encoding="utf-8")
         os.replace(tmp, target)
 
+    @staticmethod
+    def _valid(job: Any, job_id: str) -> bool:
+        return (isinstance(job, dict)
+                and job.get("job_id") == job_id
+                and all(isinstance(job.get(k), str) and job.get(k) for k in ("company", "period"))
+                and job.get("state") in (PENDING, RUNNING, COMPLETED, FAILED))
+
     def load(self, job_id: str) -> dict[str, Any] | None:
+        """The job record, or None if it is missing, unreadable or not a valid job record."""
         try:
-            return json.loads(self.path(job_id).read_text(encoding="utf-8"))
+            job = json.loads(self.path(job_id).read_text(encoding="utf-8"))
         except (OSError, ValueError):
             return None
+        return job if self._valid(job, job_id) else None
 
-    def all(self) -> list[dict[str, Any]]:
-        jobs = []
-        for p in self.root.glob("*.json"):
+    def all(self) -> tuple[list[dict[str, Any]], list[str]]:
+        """(valid job records, names of files that are not valid job records)."""
+        jobs, invalid = [], []
+        for p in sorted(self.root.glob("*.json")):
             job = self.load(p.stem)
-            if job:
+            if job is None:
+                invalid.append(p.name)
+            else:
                 jobs.append(job)
-        return jobs
+        return jobs, invalid
 
 
 # --------------------------------------------------------------------------- backup / rollback
@@ -219,6 +242,58 @@ def _rollback(company_dir: Path, backup: Path, existed: bool) -> None:
         company_dir.rmdir()
 
 
+# --------------------------------------------------------------------------- cross-process locks
+if os.name == "nt":
+    import msvcrt
+
+    def _lock_fd(fd: int) -> None:
+        os.lseek(fd, 0, os.SEEK_SET)
+        msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
+
+    def _unlock_fd(fd: int) -> None:
+        os.lseek(fd, 0, os.SEEK_SET)
+        msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
+else:
+    import fcntl
+
+    def _lock_fd(fd: int) -> None:
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+    def _unlock_fd(fd: int) -> None:
+        fcntl.flock(fd, fcntl.LOCK_UN)
+
+
+class KeyLocks:
+    """One OS file lock per company-year, held for a job's whole life.
+
+    The OS releases the lock when the holding process exits or is killed, so a lock that
+    can be taken means no live process (or other manager) owns a job for that company-year.
+    Lock files are never deleted, which avoids unlink races between processes.
+    """
+
+    def __init__(self, root: Path):
+        self.root = Path(root)
+        self.root.mkdir(parents=True, exist_ok=True)
+
+    def try_acquire(self, ticker: str, period: str) -> int | None:
+        fd = os.open(self.root / f"{ticker}_{period}.lock", os.O_RDWR | os.O_CREAT, 0o644)
+        try:
+            _lock_fd(fd)
+        except OSError:
+            os.close(fd)
+            return None
+        return fd
+
+    @staticmethod
+    def release(fd: int) -> None:
+        try:
+            _unlock_fd(fd)
+        except OSError:
+            pass
+        finally:
+            os.close(fd)
+
+
 # --------------------------------------------------------------------------- manager
 class JobManager:
     def __init__(
@@ -231,8 +306,14 @@ class JobManager:
         validator: Callable[[str, str, Path, str | None], list[str]] = default_validator,
         cwd: Path = mid2_web.FFI,
         timeout: float = TIMEOUT_SECONDS,
+        rollback_retry_delays: tuple[float, ...] = (0.2, 0.5, 1.0, 2.0),
     ):
         self.store = JobStore(Path(jobs_dir))
+        self.locks = KeyLocks(self.store.root / "locks")
+        self._held: dict[str, int] = {}
+        self._retry_delays = rollback_retry_delays
+        self.invalid_records: list[str] = []
+        self.recovery_errors: list[str] = []
         self._command, self._company_dir, self._validator = command, company_dir, validator
         self._cwd, self._timeout = cwd, timeout
         self._lock = threading.Lock()
@@ -273,11 +354,33 @@ class JobManager:
             if active_id:
                 raise GenerationBusy(f"A report for {ticker} {period_u} is already being generated",
                                      job=dict(self._jobs[active_id]))
-            job = self._new_job(ticker, period_u, tier=entry.get("tier"))
-            self._active[(ticker, period_u)] = job["job_id"]
-            self._jobs[job["job_id"]] = job
-            self._done[job["job_id"]] = threading.Event()
-            self.store.save(job)
+            fd = self.locks.try_acquire(ticker, period_u)
+            if fd is None:  # another process (or manager) owns a job for this company-year
+                raise GenerationBusy(
+                    f"A report for {ticker} {period_u} is already being generated by another "
+                    "server process", job=self._latest_record(ticker, period_u, ACTIVE_STATES))
+            try:
+                # We hold the lock, so any active record for this key belongs to a process that
+                # has gone: recover it (and retry pending rollbacks) before the new run.
+                for record in self._records_for(ticker, period_u):
+                    if record["state"] in ACTIVE_STATES or record.get("rollback_pending"):
+                        self._recover_record(record)
+                stuck = self._latest_record(ticker, period_u, None, rollback_pending=True)
+                if stuck:
+                    raise RollbackPending(
+                        f"The outputs of an earlier failed run for {ticker} {period_u} could not "
+                        "be restored yet (a file is locked). No new run until they are; "
+                        "try again shortly.", job=stuck)
+                job = self._new_job(ticker, period_u, tier=entry.get("tier"))
+                self._active[(ticker, period_u)] = job["job_id"]
+                self._jobs[job["job_id"]] = job
+                self._done[job["job_id"]] = threading.Event()
+                self._held[job["job_id"]] = fd
+                self.store.save(job)
+            except BaseException:
+                if fd not in self._held.values():
+                    KeyLocks.release(fd)
+                raise
         self._executor.submit(self._run, job["job_id"])
         return dict(job)
 
@@ -316,6 +419,7 @@ class JobManager:
             "exit_code": None,
             "output_tail": [],
             "outputs_restored": None,
+            "rollback_pending": False,
         }
 
     @staticmethod
@@ -330,6 +434,9 @@ class JobManager:
                 key = (job["company"], job["period"])
                 if self._active.get(key) == job["job_id"]:
                     del self._active[key]
+                fd = self._held.pop(job["job_id"], None)
+                if fd is not None:
+                    KeyLocks.release(fd)
                 self._done.setdefault(job["job_id"], threading.Event()).set()
 
     def _update(self, job_id: str, **changes) -> dict[str, Any]:
@@ -376,7 +483,7 @@ class JobManager:
             self._update(job_id, state=FAILED, finished_at=_now(), error=message, error_kind=kind,
                          exit_code=exit_code,
                          output_tail=getattr(error, "output_tail", None) or [l for l in lines if l.strip()][-8:],
-                         outputs_restored=restored,
+                         outputs_restored=restored, rollback_pending=restored is False,
                          progress=dict(self._jobs[job_id]["progress"], label="Failed"))
             return
         shutil.rmtree(backup, ignore_errors=True)
@@ -427,32 +534,76 @@ class JobManager:
         if existed is None:
             shutil.rmtree(backup, ignore_errors=True)
             return None
-        try:
-            _rollback(company_dir, backup, existed)
-        except Exception:  # noqa: BLE001 - keep the backup for manual recovery
-            return False
-        shutil.rmtree(backup, ignore_errors=True)
-        return True
-
-    def _recover(self) -> list[str]:
-        """Fail jobs a previous server process left pending/running, and roll them back."""
-        recovered = []
-        for job in self.store.all():
-            if job.get("state") not in ACTIVE_STATES:
+        for delay in (0.0, *self._retry_delays):
+            time.sleep(delay)  # back-off between attempts (e.g. a file briefly locked by a reader)
+            try:
+                _rollback(company_dir, backup, existed)
+            except OSError:
                 continue
-            backup = self.store.backup_dir(job["job_id"])
-            restored = self._safe_rollback(self._company_dir(job["company"], job["period"]), backup)
-            job.update(state=FAILED, finished_at=_now(), error_kind="interrupted",
-                       error="Interrupted: the server stopped before this job finished. "
-                             "Outputs were restored to their state before the job."
-                       if restored else
-                       "Interrupted: the server stopped before this job could restore outputs; "
-                       "the backup was kept for manual recovery." if restored is False else
-                       "Interrupted: the server stopped before the pipeline started; outputs were not changed.",
+            except Exception:  # noqa: BLE001 - not transient: keep the backup, report failure
+                return False
+            shutil.rmtree(backup, ignore_errors=True)
+            return True
+        return False  # the backup is kept; the rollback is retried later
+
+    def _records_for(self, ticker: str, period: str) -> list[dict[str, Any]]:
+        jobs, _ = self.store.all()
+        return [j for j in jobs if (j["company"], j["period"]) == (ticker, period)]
+
+    def _latest_record(self, ticker: str, period: str, states, *, rollback_pending: bool = False):
+        matches = [j for j in self._records_for(ticker, period)
+                   if (states is None or j["state"] in states)
+                   and (not rollback_pending or j.get("rollback_pending"))]
+        return max(matches, key=lambda j: j.get("created_at") or "", default=None)
+
+    def _recover_record(self, job: dict[str, Any]) -> None:
+        """Fail an orphaned job and/or retry its rollback. The caller holds the key's lock."""
+        backup = self.store.backup_dir(job["job_id"])
+        restored = self._safe_rollback(self._company_dir(job["company"], job["period"]), backup)
+        if job["state"] in ACTIVE_STATES:
+            if restored:
+                error = ("Interrupted: the server stopped before this job finished. "
+                         "Outputs were restored to their state before the job.")
+            elif restored is False:
+                error = ("Interrupted: the server stopped before this job finished, and its outputs "
+                         "could not be restored yet; the backup was kept and the restore will be "
+                         "retried.")
+            else:
+                error = ("Interrupted: the server stopped before the pipeline started; outputs "
+                         "were not changed.")
+            job.update(state=FAILED, finished_at=_now(), error_kind="interrupted", error=error,
                        outputs_restored=restored,
                        progress=dict(job.get("progress") or self._progress(0, ""), label="Failed"))
-            self.store.save(job)
-            recovered.append(job["job_id"])
+        elif restored:
+            job.update(outputs_restored=True,
+                       error=(job.get("error") or "") + " The outputs were restored later.")
+        job["rollback_pending"] = restored is False
+        self.store.save(job)
+
+    def _recover(self) -> list[str]:
+        """Fail jobs left pending/running by a process that has gone, and roll them back.
+
+        A job whose company-year lock is still held belongs to a live process (or another
+        manager) and is left alone. Each record is recovered on its own, so one bad record
+        never stops start-up.
+        """
+        jobs, self.invalid_records = self.store.all()
+        recovered = []
+        for job in jobs:
+            if job["state"] not in ACTIVE_STATES and not job.get("rollback_pending"):
+                continue
+            fd = self.locks.try_acquire(job["company"], job["period"])
+            if fd is None:
+                continue  # its owner is alive
+            try:
+                was_active = job["state"] in ACTIVE_STATES
+                self._recover_record(job)
+                if was_active:
+                    recovered.append(job["job_id"])
+            except Exception as error:  # noqa: BLE001 - keep starting up; report the record
+                self.recovery_errors.append(f"{job['job_id']}: {error}")
+            finally:
+                KeyLocks.release(fd)
         return recovered
 
 
