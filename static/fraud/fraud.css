@@ -2,11 +2,7 @@
    Fraud Detection console — page layout & visualisations.
    Shares all tokens/components with the platform design system (finsight.css).
    ========================================================================== */
-/* Claim Verification — card and section headings */
-.fraud-main .fs-card__title,
-.fraud-main .fs-section-title h2 {
-  color: #16233b !important;
-}
+
 .fraud-hero {
   padding-bottom: 26px;
   background:
@@ -517,13 +513,8 @@
 .fs-perm--yes { color: var(--fs-ok); }
 .fs-perm--no { color: var(--fs-muted-2); }
 
-/* ledger upload */
-.fraud-ledger { border-color: rgba(13, 148, 136, 0.3); margin-bottom: 16px; }
-.fraud-ledger__actions { display: flex; gap: 8px; flex-wrap: wrap; }
-.fraud-ledger__progress { margin-top: 10px; }
-.fraud-ledger__summary { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
-.fraud-ledger__actions-row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
-
+/* Keep hidden attributes effective when component styles set display. */
+[hidden] { display: none !important; }
 @media (max-width: 1100px) {
   .fraud-grid-score { grid-template-columns: 1fr 1fr; }
   .fraud-grid-score > .fraud-card--span { grid-column: 1 / -1; }
@@ -536,11 +527,11 @@
   .fraud-controls { grid-template-columns: 1fr; }
   .fraud-hero__row { flex-direction: column; align-items: stretch; }
 }
-
 /* Improve readability of explanatory text in Fraud cards */
 .fraud-main .fs-plain p:not(.fs-plain__tag) {
   color: #1e293b;
 }
+
 /* Claim Verification — improve text readability */
 .fraud-main .fs-checkcard,
 .fraud-main .fs-checkcard *,
@@ -568,4 +559,10 @@
 .fraud-main .fs-ratio__value--bad,
 .fraud-main .fs-perm--no {
   color: #dc2626;
-} 
+}
+
+/* Claim Verification headings */
+.fraud-main .fs-card__title,
+.fraud-main .fs-section-title h2 {
+  color: #16233b !important;
+}

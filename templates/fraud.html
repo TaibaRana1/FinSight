@@ -38,9 +38,7 @@
         <p class="fs-eyebrow">Phase 3 · dual-pipeline · multi-agent · SOX / SEC / GAAP / FinCEN aware</p>
         <h1 class="fs-hero__title">Fraud Detection</h1>
         <p class="fs-hero__pitch">
-          Run a forensic analysis over a payment ledger and its documents: DBSCAN clusters
-          disbursements, the relationship graph maps vendors and accounts, six specialised
-          agents raise evidence-backed findings, and a weighted 0–100 score summarises the risk.
+          Explore the built-in fraud-detection demo with sample transactions, documents, and planted patterns.
         </p>
       </div>
       <div class="fraud-controls" aria-label="Analysis controls">
@@ -58,13 +56,6 @@
             <option value="admin">Admin</option>
             <option value="analyst">Analyst</option>
             <option value="auditor">Auditor (read-only)</option>
-          </select>
-        </label>
-        <label class="fs-field fraud-controls__field">
-          <span class="fs-label">Data source</span>
-          <select id="fraud-graph-source" class="fs-select">
-            <option value="planted">Demo corpus (planted patterns)</option>
-            <option value="ledger">My ledger (CSV upload)</option>
           </select>
         </label>
         <div class="fraud-controls__actions">
@@ -86,36 +77,6 @@
 </header>
 
 <main class="fraud-main">
-  <!-- ledger upload (visible only in ledger mode) -->
-  <section id="fraud-ledger-panel" class="fs-card fraud-ledger" hidden>
-    <div class="fs-card__head">
-      <div>
-        <h2 class="fs-card__title">Upload a payment ledger</h2>
-        <p class="fs-card__note">
-          CSV with columns <code class="fs-mono">id, vendorId, amount</code> — optional:
-          <span class="fs-mono">vendorName, date, category, department, approver, hourOfDay, isWeekend</span>.
-          Limits: 8 MB / 25,000 rows. Oversize files are refused entirely, never truncated.
-        </p>
-      </div>
-      <div class="fraud-ledger__actions">
-        <button type="button" id="fraud-ledger-template" class="fs-btn fs-btn--sm">Download CSV template</button>
-        <button type="button" id="fraud-ledger-choose" class="fs-btn fs-btn--sm fs-btn--primary">Choose file</button>
-        <input type="file" id="fraud-ledger-file" accept=".csv,text/csv" hidden>
-      </div>
-    </div>
-    <div id="fraud-ledger-progress" class="fraud-ledger__progress" hidden>
-      <p class="fs-message" id="fraud-ledger-phase">Reading file…</p>
-      <div class="fs-progress"><div class="fs-progress__bar" id="fraud-ledger-bar" style="width:0%"></div></div>
-    </div>
-    <div id="fraud-ledger-error" class="fs-message--error" hidden></div>
-    <div id="fraud-ledger-summary" class="fraud-ledger__summary" hidden></div>
-    <div id="fraud-ledger-preview" hidden></div>
-    <div class="fraud-ledger__actions-row">
-      <button type="button" id="fraud-ledger-analyze" class="fs-btn fs-btn--primary" disabled>Analyze uploaded ledger</button>
-      <button type="button" id="fraud-ledger-clear" class="fs-btn fs-btn--ghost">Clear</button>
-    </div>
-  </section>
-
   <div id="fraud-status" class="fraud-status" hidden></div>
 
   <nav class="fs-tabs fraud-tabs" id="fraud-tabs" aria-label="Fraud detection sections"></nav>

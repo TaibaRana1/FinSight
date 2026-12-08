@@ -36,7 +36,7 @@ Flask is **optional** and **not** required for Enterprise to run. Keep demos on 
 | `/` | Report Verification (same page as `/mid2`, served directly at the root) |
 | `/mid1` | **Phase 1 — Report Generation** (evidence-linked report writer + claim verification, optional LLM) |
 | `/mid2` | **Phase 2 — Report Verification** (pipeline outputs: visual report, claim extraction, evidence lookup, verification results, external PDF audit — company identity comes from the loaded outputs, never hardcoded) |
-| `/fraud` | **Phase 3 — Fraud Detection** — dual-pipeline forensic console (demo corpus or your own CSV ledger) |
+| `/fraud` | **Phase 3 — Fraud Detection** — built-in demo fraud analysis |
 | `/ccai` | Module — Cross-Company Anomaly Intelligence (research SPA) |
 | `/causes` | Module — Automatic Identification of Anomaly Causes (SPA) |
 
@@ -66,16 +66,12 @@ Optional Mid-1 environment variables (root `.env` via `python-dotenv` if install
 AES-256-GCM demo cipher. Without it the tab shows an honest "unavailable" state —
 no fake ciphertext is ever displayed.
 
-### Fraud Detection data modes
+### Fraud Detection demo
 
-- **Demo corpus (planted patterns)** — the FY2025 disbursement ledger, invoice/email
-  corpus and relationship graph with planted fraud scenarios (threshold splits,
-  duplicates, BEC redirect, bill-and-hold, records destruction, shell-vendor ring).
-  Engines never read the planted tags — findings are derived from the evidence only.
-- **My ledger (CSV upload)** — upload your own disbursement CSV (`id, vendorId, amount`
-  plus optional columns). Parsing is client-side (8 MB / 25,000-row limits), analysis is
-  stateless per request, and the demo corpus is **never** silently substituted:
-  statement claims are listed as unavailable for uploaded ledgers.
+The demo uses a bundled FY2025 disbursement ledger, invoice/email corpus, and relationship
+graph with planted fraud scenarios (threshold splits, duplicates, BEC redirect,
+bill-and-hold, records destruction, and a shell-vendor ring). Engines never read planted
+tags; findings are derived from the evidence only.
 
 ### Risk score (unchanged methodology)
 

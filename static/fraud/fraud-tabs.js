@@ -34,7 +34,7 @@
     const a = App.state.analysis;
     if (!a) {
       root.appendChild(App.el(`<div class="fs-empty"><span class="fs-empty__icon">🛡</span><span class="fs-empty__title">Pipeline idle</span>
-        <p>Run the analysis from the header to compute the dual-pipeline fraud assessment. In ledger mode, upload a CSV first — the demo corpus is never silently substituted.</p></div>`));
+        <p>Run the analysis from the header to inspect the built-in demo corpus and calculate its dual-pipeline fraud assessment.</p></div>`));
       return;
     }
     const s = App.state;
@@ -45,12 +45,9 @@
     // top chip row
     const chips = [
       chip("primary", esc(a.graphSourceLabel), false),
-      chip("", a.transactionSource === "ledger" ? "Uploaded ledger transactions" : "Demo corpus transactions", false),
-      chip(a.entity === "UPLOAD" ? "warn" : "", esc(a.entityName), false),
+      chip("", "Demo corpus transactions", false),
+      chip("", esc(a.entityName), false),
     ];
-    if (a.graphSource === "ledger") {
-      chips.push(chip("", `${a.transactions.length.toLocaleString()} txs`, true));
-    }
     frags.appendChild(App.el(`<div class="fraud-grid-2" style="margin-bottom:14px"><div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center">${chips.join(" ")}</div></div>`));
 
     // row 1
@@ -201,7 +198,7 @@
             <div style="display:flex;gap:7px;margin-top:9px">${chip("", "0 claims", true)}${chip("", "Demo claim register not applied")}</div>
           </div>
         </div>
-        ${plainBox("The demo statement claims belong to the built-in demo corpus. Uploaded ledgers are not silently enriched with demo claims — claim verification needs the matching financial statements.", "amber", "Why is this empty?")}
+        ${plainBox("Claim verification requires matching financial statements and report claims. Company anomaly findings are a separate analysis and are not used to verify these claims.", "amber", "Why is this empty?")}
       </div>`));
       return;
     }
@@ -312,7 +309,6 @@
       App.render(); // re-render this tab with skeleton state
       try {
         const payload = { graphSource: st.graphSource, role: st.role };
-        if (st.graphSource === "ledger") payload.docs = (st.analysis && st.analysis.documents) || [];
         const json = await Api.scanDocs(payload);
         st.llmScan = json;
         window.FS.toast(json.message || "Document scan complete — does not affect risk score.", "ok");

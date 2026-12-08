@@ -112,9 +112,6 @@ project): `finsight_mid1part/`, `scripts/ccai/`, `scripts/cause_identification/`
 - **Demo corpus** ships with the app (`fraud/data.py`): 44-row FY2025 ledger,
   10 documents, 14-node relationship graph, planted fraud patterns. Engines never
   read planted tags.
-- **CSV ledger upload**: parsed client-side; limits 8 MB / 25,000 rows (oversize
-  refused, never truncated); analysis is stateless — rows are not persisted
-  server-side; demo claims are NOT applied to uploaded ledgers.
 - **Risk score**: `0.70 × pipeline + 0.20 × compliance + 0.10 × ratios`; when
   statement ratios are unavailable the 10% leg is redistributed (missing ≠ clean).
 - **History**: in-memory (process-local), resets on Flask restart. Not durable.

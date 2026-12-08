@@ -30,6 +30,14 @@ def create_fraud_blueprint():
         if not isinstance(body, dict):
             return jsonify({"ok": False, "error": "A JSON request body is required."}), 400
 
+        if body.get("graphSource") == "ledger" or "transactions" in body:
+            return jsonify({
+                "ok": False,
+                "error": "Uploaded-ledger analysis has been removed. Use the built-in demo corpus.",
+            }), 410
+        if body.get("graphSource", "planted") != "planted":
+            return jsonify({"ok": False, "error": "Unsupported fraud-analysis source."}), 400
+
         role = _role_of(body)
         ok, value, error = S.require_permission(role, "run_analysis")
         if not ok:
@@ -39,11 +47,9 @@ def create_fraud_blueprint():
         if report_type not in D.REPORT_CONFIG:
             return jsonify({"ok": False, "error": f"Unsupported report type: {report_type}"}), 400
 
-        graph_source = "ledger" if body.get("graphSource") == "ledger" else "planted"
         try:
             result = E.run_analysis(
-                report_type, role, graph_source,
-                transactions=body.get("transactions"),
+                report_type, role, "planted",
                 docs=body.get("docs"),
             )
         except E.LedgerUploadRequiredError as error:
@@ -57,17 +63,25 @@ def create_fraud_blueprint():
     @bp.route("/api/fraud/scan-docs", methods=["POST"])
     def scan_docs():
         body = request.get_json(silent=True) or {}
+        if not isinstance(body, dict):
+            return jsonify({"ok": False, "error": "A JSON request body is required."}), 400
+        if body.get("graphSource") == "ledger":
+            return jsonify({
+                "ok": False,
+                "error": "Uploaded-ledger document scanning has been removed.",
+            }), 410
+        if body.get("graphSource", "planted") != "planted":
+            return jsonify({"ok": False, "error": "Unsupported document source."}), 400
         role = _role_of(body)
         if not S.parse_role(role):
             return jsonify({"ok": False, "error": "Invalid role."}), 400
 
-        graph_source = "ledger" if body.get("graphSource") == "ledger" else "planted"
-        _, docs = E.resolve_document_corpus(graph_source, body.get("docs"))
+        _, docs = E.resolve_document_corpus("planted", body.get("docs"))
         if not docs:
             return jsonify({
                 "ok": True, "analyses": [], "modelLabel": "Deterministic regex cue detector (not AI-generated)",
                 "source": "no_documents", "affectsRiskScore": False,
-                "documentSource": graph_source, "documentCount": 0,
+                "documentSource": "planted", "documentCount": 0,
                 "message": "No documents available for this corpus — nothing was scanned.",
             })
         analyses = S.run_heuristic_scan(docs)
@@ -76,7 +90,7 @@ def create_fraud_blueprint():
             "ok": True, "analyses": analyses,
             "modelLabel": "Deterministic regex cue detector (not AI-generated)",
             "source": "heuristic", "affectsRiskScore": False,
-            "documentSource": graph_source, "documentCount": len(docs),
+            "documentSource": "planted", "documentCount": len(docs),
             "message": f"Rule-based scan complete: {cue_count} cue(s) across {len(docs)} document(s). This scan never affects the risk score.",
         })
 
@@ -104,7 +118,7 @@ def create_fraud_blueprint():
         if not S.parse_role(role):
             return jsonify({"ok": False, "error": "Invalid role."}), 400
         action = body.get("action") or "SESSION_EVENT"
-        allowed_actions = {"ROLE_SWITCH", "REVIEW_PACKAGE", "SESSION_EVENT", "LEDGER_UPLOAD"}
+        allowed_actions = {"ROLE_SWITCH", "REVIEW_PACKAGE", "SESSION_EVENT"}
         if action not in allowed_actions:
             return jsonify({"ok": False, "error": f"Unsupported audit action: {action}"}), 400
         event = S.record_event({
