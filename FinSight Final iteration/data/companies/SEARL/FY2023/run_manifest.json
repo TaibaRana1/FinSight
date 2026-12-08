@@ -1,0 +1,165 @@
+{
+  "ticker": "SEARL",
+  "period": "FY2023",
+  "prior_period": "FY2022",
+  "report_type": "company_report",
+  "basis": "consolidated",
+  "tier": 1,
+  "generated_at": "2026-12-08T07:00:45.837576+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "SEARL_FY2023_CONSOL_FP_current_assets_CMP_2022",
+    "SEARL_FY2023_CONSOL_FP_current_assets_CUR_2023",
+    "SEARL_FY2023_CONSOL_FP_current_liabilities_CMP_2022",
+    "SEARL_FY2023_CONSOL_FP_current_liabilities_CUR_2023",
+    "SEARL_FY2023_CONSOL_FP_equity_CMP_2022",
+    "SEARL_FY2023_CONSOL_FP_equity_CUR_2023",
+    "SEARL_FY2023_CONSOL_FP_total_assets_CMP_2022",
+    "SEARL_FY2023_CONSOL_FP_total_assets_CUR_2023",
+    "SEARL_FY2023_CONSOL_FP_total_liabilities_CMP_2022",
+    "SEARL_FY2023_CONSOL_FP_total_liabilities_CUR_2023",
+    "SEARL_FY2023_CONSOL_PL_cost_of_sales_CMP_2022",
+    "SEARL_FY2023_CONSOL_PL_cost_of_sales_CUR_2023",
+    "SEARL_FY2023_CONSOL_PL_gross_profit_CMP_2022",
+    "SEARL_FY2023_CONSOL_PL_gross_profit_CUR_2023",
+    "SEARL_FY2023_CONSOL_PL_operating_profit_CMP_2022",
+    "SEARL_FY2023_CONSOL_PL_operating_profit_CUR_2023",
+    "SEARL_FY2023_CONSOL_PL_profit_after_tax_CMP_2022",
+    "SEARL_FY2023_CONSOL_PL_profit_after_tax_CUR_2023",
+    "SEARL_FY2023_CONSOL_PL_revenue_CMP_2022",
+    "SEARL_FY2023_CONSOL_PL_revenue_CUR_2023"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [],
+  "registry_entry": {
+    "ticker": "SEARL",
+    "name": "The Searle Company Limited",
+    "sector": "pharmaceuticals",
+    "period": "FY2023",
+    "prior_period": "FY2022",
+    "basis": "consolidated",
+    "fiscal_year_end": "2023-06-30",
+    "tier": 1,
+    "eligible": true,
+    "completeness": "complete_reported",
+    "periods_in_report": [
+      "FY2023",
+      "FY2022"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2023 annual report, comparative column",
+      "independent_prior_filing": false
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": false,
+    "source_flags": [],
+    "reasons": [
+      "complete: all required fields reported for both periods"
+    ],
+    "field_status": {
+      "FY2023": {
+        "reported": 8,
+        "derived": 0,
+        "missing": 0,
+        "inconsistent": 0
+      },
+      "FY2022": {
+        "reported": 8,
+        "derived": 0,
+        "missing": 0,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 16,
+        "moderate": 4
+      },
+      "pdfs": {
+        "data/raw/company_expansion/pharmaceuticals/SEARL/annual/FY2023.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 20,
+      "text_matched": 20,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": []
+  },
+  "verification_summary": {
+    "total_claims": 17,
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 17,
+    "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
+    "limited_independence_supported": 0,
+    "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/SEARL/FY2023/SEARL_FY2023_annual.json",
+      "sha256": "2d9e41c02971f0fc5fd7f0b692d85a8654b2b6ad129170d08b5c6a422ec0a889"
+    },
+    "clean_path": {
+      "path": "data/companies/SEARL/FY2023/SEARL_FY2023_cleaned.json",
+      "sha256": "7e62b077785ac141b2ed135abe1eb6bab4c901c55586c64946a68dcffe3904a6"
+    },
+    "validation_path": {
+      "path": "data/companies/SEARL/FY2023/SEARL_FY2023_validation.json",
+      "sha256": "d30e418b700af6740a85a697dae3c5bd35ed7d8ff87e39bf685f382a0548867a"
+    },
+    "metrics_path": {
+      "path": "data/companies/SEARL/FY2023/SEARL_FY2023_metrics.json",
+      "sha256": "7e44f42f22ce13e8195e8500d1dbac3db808c625849367170edb1d1d7b0df6f8"
+    },
+    "reference_path": {
+      "path": "data/companies/SEARL/FY2023/SEARL_FY2023_independent_reference.json",
+      "sha256": "d75c7874d1c94e4795de2e47b0fbda7b356f6eac52506e4faeda77848166caa1"
+    },
+    "report_txt_path": {
+      "path": "data/companies/SEARL/FY2023/SEARL_FY2023_report.txt",
+      "sha256": "40af22456376842b2ecad7bd0682a7fddce5dd9deedaf51fd6fa091f17af3d72"
+    },
+    "report_json_path": {
+      "path": "data/companies/SEARL/FY2023/SEARL_FY2023_report.json",
+      "sha256": "0ff1d5ebba866632d66d3680cd05fcedbb965ee19030873f2cec8bdd3bb8bdc2"
+    },
+    "claims_path": {
+      "path": "data/companies/SEARL/FY2023/SEARL_FY2023_claims.json",
+      "sha256": "0f8e0c554a58891aa2a4a55aa2315f33585e2207198cbc0d3edb2dab87a1bff9"
+    },
+    "verification_path": {
+      "path": "data/companies/SEARL/FY2023/SEARL_FY2023_verification.json",
+      "sha256": "ccaf744713b73fe21d129489e17c592547eac4f73c8bb506cbd0c5245463f41d"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/SEARL/FY2023/SEARL_FY2023_independent_verification.json",
+      "sha256": "79927a20e0157843dc0eeaf45a277878a19dd06a61823fd14ef59b716bb93471"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/SEARL/FY2023/SEARL_FY2023_pdf_verification.json",
+      "sha256": "e1fc7b0e5c4289e43630902fd3fa5073777df73fc5ed397303fc4852e057a4d6"
+    },
+    "refinement_path": {
+      "path": "data/companies/SEARL/FY2023/SEARL_FY2023_refinement.json",
+      "sha256": "5f011bad70022808c7e9b41db8b01320581fdddae2065546508af05a862cd088"
+    },
+    "summary_path": {
+      "path": "data/companies/SEARL/FY2023/SEARL_FY2023_mid2_pipeline_summary.json",
+      "sha256": "2e70cd9084c3ac4254f95eea1213f22eb0540916a92b26ff8c689beeec7fe647"
+    }
+  }
+}

@@ -1,0 +1,591 @@
+{
+  "entity": "HCAR",
+  "source_claims": null,
+  "currency": "PKR",
+  "basis": "separate",
+  "period_kind": "annual",
+  "results": [
+    {
+      "claim_id": "C001",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 55.1,
+      "verified_value": 55.071323,
+      "unit": "PKR_billion",
+      "period": "FY2024",
+      "comparison_period": "FY2023",
+      "value_basis": null,
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 55.1 PKR_billion agrees with cleaned Revenue 55.0713 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "HCAR-FY2024-Revenue"
+      ],
+      "source": "AR2024",
+      "pdf_page": 40,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": "FY2023",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C002",
+      "metric": "Revenue growth",
+      "metric_key": "RevenueGrowth",
+      "claimed_value": -42.08,
+      "verified_value": -42.08337876967334,
+      "unit": "%",
+      "period": "FY2024",
+      "comparison_period": "FY2023",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed -42.08 % agrees with computed RevenueGrowth -42.08337877 (rounded -42.08) within tolerance 0.005",
+      "evidence_ids": [
+        "HCAR-FY2024-RevenueGrowth",
+        "HCAR-FY2024-Revenue",
+        "HCAR-FY2023-Revenue"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 40,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": "FY2023",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C003",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 4.24,
+      "verified_value": 4.237949758352455,
+      "unit": "%",
+      "period": "FY2024",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 4.24 % agrees with computed NetProfitMargin 4.237949758 (rounded 4.24) within tolerance 0.005",
+      "evidence_ids": [
+        "HCAR-FY2024-NetProfitMargin",
+        "HCAR-FY2024-NetIncome",
+        "HCAR-FY2024-Revenue"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 40,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C004",
+      "metric": "Current ratio",
+      "metric_key": "CurrentRatio",
+      "claimed_value": 1.67,
+      "verified_value": 1.665485009973651,
+      "unit": "x",
+      "period": "FY2024",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 1.67 x agrees with computed CurrentRatio 1.66548501 (rounded 1.67) within tolerance 0.005",
+      "evidence_ids": [
+        "HCAR-FY2024-CurrentRatio",
+        "HCAR-FY2024-CurrentAssets",
+        "HCAR-FY2024-CurrentLiabilities"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 39,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C005",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 55.1,
+      "verified_value": 55.071323,
+      "unit": "PKR_billion",
+      "period": "FY2024",
+      "comparison_period": "FY2023",
+      "value_basis": null,
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 55.1 PKR_billion agrees with cleaned Revenue 55.0713 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "HCAR-FY2024-Revenue"
+      ],
+      "source": "AR2024",
+      "pdf_page": 40,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": "FY2023",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C006",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 95.1,
+      "verified_value": 95.087251,
+      "unit": "PKR_billion",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 95.1 PKR_billion agrees with cleaned Revenue [restated] 95.0873 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "HCAR-FY2023-Revenue"
+      ],
+      "source": "AR2024",
+      "pdf_page": 40,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C007",
+      "metric": "Net income",
+      "metric_key": "NetIncome",
+      "claimed_value": 2.3,
+      "verified_value": 2.333895,
+      "unit": "PKR_billion",
+      "period": "FY2024",
+      "comparison_period": "FY2023",
+      "value_basis": null,
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 2.3 PKR_billion agrees with cleaned NetIncome 2.3339 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "HCAR-FY2024-NetIncome"
+      ],
+      "source": "AR2024",
+      "pdf_page": 40,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": "FY2023",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C008",
+      "metric": "Net income",
+      "metric_key": "NetIncome",
+      "claimed_value": 0.3,
+      "verified_value": 0.260141,
+      "unit": "PKR_billion",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 0.3 PKR_billion agrees with cleaned NetIncome [restated] 0.260141 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "HCAR-FY2023-NetIncome"
+      ],
+      "source": "AR2024",
+      "pdf_page": 40,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C009",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 8.19,
+      "verified_value": 8.1859191942783,
+      "unit": "%",
+      "period": "FY2024",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 8.19 % agrees with computed GrossProfitMargin 8.185919194 (rounded 8.19) within tolerance 0.005",
+      "evidence_ids": [
+        "HCAR-FY2024-GrossProfitMargin",
+        "HCAR-FY2024-GrossProfit",
+        "HCAR-FY2024-Revenue"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 40,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C010",
+      "metric": "Debt-to-equity",
+      "metric_key": "DebtToEquity",
+      "claimed_value": 1.3,
+      "verified_value": 1.3010955243722264,
+      "unit": "x",
+      "period": "FY2024",
+      "comparison_period": "FY2023",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 1.3 x agrees with computed DebtToEquity 1.301095524 (rounded 1.3) within tolerance 0.005",
+      "evidence_ids": [
+        "HCAR-FY2024-DebtToEquity",
+        "HCAR-FY2024-TotalLiabilities",
+        "HCAR-FY2024-TotalEquity"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 39,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": "FY2023",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C011",
+      "metric": "Debt-to-equity",
+      "metric_key": "DebtToEquity",
+      "claimed_value": 2.25,
+      "verified_value": 2.2541022849230377,
+      "unit": "x",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 2.25 x agrees with computed DebtToEquity [restated] 2.254102285 (rounded 2.25) within tolerance 0.005",
+      "evidence_ids": [
+        "HCAR-FY2023-DebtToEquity",
+        "HCAR-FY2023-TotalLiabilities",
+        "HCAR-FY2023-TotalEquity"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 39,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C012",
+      "metric": "Current ratio",
+      "metric_key": "CurrentRatio",
+      "claimed_value": 1.67,
+      "verified_value": 1.665485009973651,
+      "unit": "x",
+      "period": "FY2024",
+      "comparison_period": "FY2023",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 1.67 x agrees with computed CurrentRatio 1.66548501 (rounded 1.67) within tolerance 0.005",
+      "evidence_ids": [
+        "HCAR-FY2024-CurrentRatio",
+        "HCAR-FY2024-CurrentAssets",
+        "HCAR-FY2024-CurrentLiabilities"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 39,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": "FY2023",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C013",
+      "metric": "Current ratio",
+      "metric_key": "CurrentRatio",
+      "claimed_value": 1.32,
+      "verified_value": 1.3239950981484416,
+      "unit": "x",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 1.32 x agrees with computed CurrentRatio [restated] 1.323995098 (rounded 1.32) within tolerance 0.005",
+      "evidence_ids": [
+        "HCAR-FY2023-CurrentRatio",
+        "HCAR-FY2023-CurrentAssets",
+        "HCAR-FY2023-CurrentLiabilities"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 39,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C014",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 8.19,
+      "verified_value": 8.1859191942783,
+      "unit": "%",
+      "period": "FY2024",
+      "comparison_period": "FY2023",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 8.19 % agrees with computed GrossProfitMargin 8.185919194 (rounded 8.19) within tolerance 0.005",
+      "evidence_ids": [
+        "HCAR-FY2024-GrossProfitMargin",
+        "HCAR-FY2024-GrossProfit",
+        "HCAR-FY2024-Revenue"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 40,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": "FY2023",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C015",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 7.53,
+      "verified_value": 7.5310159087468,
+      "unit": "%",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 7.53 % agrees with computed GrossProfitMargin [restated] 7.531015909 (rounded 7.53) within tolerance 0.005",
+      "evidence_ids": [
+        "HCAR-FY2023-GrossProfitMargin",
+        "HCAR-FY2023-GrossProfit",
+        "HCAR-FY2023-Revenue"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 40,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C016",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 4.24,
+      "verified_value": 4.237949758352455,
+      "unit": "%",
+      "period": "FY2024",
+      "comparison_period": "FY2023",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 4.24 % agrees with computed NetProfitMargin 4.237949758 (rounded 4.24) within tolerance 0.005",
+      "evidence_ids": [
+        "HCAR-FY2024-NetProfitMargin",
+        "HCAR-FY2024-NetIncome",
+        "HCAR-FY2024-Revenue"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 40,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": "FY2023",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C017",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 0.27,
+      "verified_value": 0.273581365813173,
+      "unit": "%",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 0.27 % agrees with computed NetProfitMargin [restated] 0.2735813658 (rounded 0.27) within tolerance 0.005",
+      "evidence_ids": [
+        "HCAR-FY2023-NetProfitMargin",
+        "HCAR-FY2023-NetIncome",
+        "HCAR-FY2023-Revenue"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 40,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    }
+  ],
+  "summary": {
+    "total_claims": 17,
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0
+  },
+  "note": "Initial verification compares extracted claims to cleaned source facts and independently computed metrics. No LLM was used for numerical checks.",
+  "logical_consistency": {
+    "issue_count": 0,
+    "issues": [],
+    "passed": true
+  }
+}

@@ -41,14 +41,16 @@ def write_phase2_outputs(
             "records": records,
         },
     )
+    companies_evaluated = len({r.get("company_id") for r in records if r.get("company_id")})
+    metrics_evaluated = len({r.get("canonical_metric") for r in records if r.get("canonical_metric")})
     _write_json(
         out / "summary.json",
         {
             "generated_at_utc": generated,
             "records_assessed": len(records),
             "classification_counts": counts,
-            "companies_evaluated": 8,
-            "metrics_evaluated": 15,
+            "companies_evaluated": companies_evaluated,
+            "metrics_evaluated": metrics_evaluated,
             "detection_methods": sorted(
                 {r.get("detection_method") for r in records if r.get("detection_method")}
             ),

@@ -1,0 +1,202 @@
+{
+  "ticker": "LUCK",
+  "period": "FY2021",
+  "prior_period": "FY2020",
+  "report_type": "company_report",
+  "basis": "consolidated",
+  "tier": 3,
+  "generated_at": "2026-12-08T07:00:06.295908+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "LUCK_FY2021_CONSOL_FP_current_assets_CMP_2020",
+    "LUCK_FY2021_CONSOL_FP_current_assets_CUR_2021",
+    "LUCK_FY2021_CONSOL_FP_current_liabilities_CUR_2021",
+    "LUCK_FY2021_CONSOL_FP_equity_CMP_2020",
+    "LUCK_FY2021_CONSOL_FP_equity_CUR_2021",
+    "LUCK_FY2021_CONSOL_FP_total_assets_CMP_2020",
+    "LUCK_FY2021_CONSOL_FP_total_assets_CUR_2021",
+    "LUCK_FY2021_CONSOL_PL_gross_profit_CMP_2020",
+    "LUCK_FY2021_CONSOL_PL_gross_profit_CUR_2021",
+    "LUCK_FY2021_CONSOL_PL_profit_after_tax_CMP_2020",
+    "LUCK_FY2021_CONSOL_PL_profit_after_tax_CUR_2021",
+    "PHASE15_REBIND_LUCK_2021_CONSOL_cost_of_sales_current",
+    "PHASE15_REBIND_LUCK_2021_CONSOL_revenue_current"
+  ],
+  "excluded_rows": [
+    {
+      "observation_id": "LUCK_FY2021_CONSOL_PL_revenue_CUR_2021",
+      "metric": "Revenue",
+      "reason": "quarantined"
+    },
+    {
+      "observation_id": "LUCK_FY2021_CONSOL_PL_cost_of_sales_CUR_2021",
+      "metric": "CostOfRevenue",
+      "reason": "quarantined"
+    },
+    {
+      "observation_id": "LUCK_FY2021_CONSOL_PL_revenue_CMP_2020",
+      "metric": "Revenue",
+      "reason": "quarantined"
+    },
+    {
+      "observation_id": "LUCK_FY2021_CONSOL_PL_cost_of_sales_CMP_2020",
+      "metric": "CostOfRevenue",
+      "reason": "quarantined"
+    },
+    {
+      "observation_id": "PHASE15_REBIND_LUCK_2021_CONSOL_revenue_comparative",
+      "metric": "Revenue",
+      "reason": "comparative_period_label=unavailable"
+    },
+    {
+      "observation_id": "PHASE15_REBIND_LUCK_2021_CONSOL_cost_of_sales_comparative",
+      "metric": "CostOfRevenue",
+      "reason": "comparative_period_label=unavailable"
+    }
+  ],
+  "loader_notes": [
+    "FY2021 TotalLiabilities derived as TotalAssets - TotalEquity",
+    "FY2021 gross-profit identity failed; CostOfRevenue/GrossProfit withheld",
+    "FY2020 TotalLiabilities derived as TotalAssets - TotalEquity"
+  ],
+  "registry_entry": {
+    "ticker": "LUCK",
+    "name": "Lucky Cement Limited",
+    "sector": "cement",
+    "period": "FY2021",
+    "prior_period": "FY2020",
+    "basis": "consolidated",
+    "fiscal_year_end": "2021-06-30",
+    "tier": 3,
+    "eligible": true,
+    "completeness": "partial",
+    "periods_in_report": [
+      "FY2021",
+      "FY2020"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2021 annual report, comparative column",
+      "independent_prior_filing": false
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": false,
+    "source_flags": [],
+    "reasons": [
+      "missing or inconsistent required fields: FY2021 CostOfRevenue, FY2021 GrossProfit, FY2020 Revenue, FY2020 CostOfRevenue, FY2020 CurrentLiabilities"
+    ],
+    "field_status": {
+      "FY2021": {
+        "reported": 5,
+        "derived": 1,
+        "missing": 0,
+        "inconsistent": 2
+      },
+      "FY2020": {
+        "reported": 4,
+        "derived": 1,
+        "missing": 3,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [
+      "FY2020 TotalLiabilities",
+      "FY2021 TotalLiabilities"
+    ],
+    "inconsistent_fields": [
+      "FY2021 CostOfRevenue",
+      "FY2021 GrossProfit"
+    ],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "moderate": 11
+      },
+      "pdfs": {
+        "data/raw/psx/cement/LUCK/annual/FY2021.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 11,
+      "text_matched": 11,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": [
+      "FY2021 TotalLiabilities derived as TotalAssets - TotalEquity",
+      "FY2021 gross-profit identity failed; CostOfRevenue/GrossProfit withheld",
+      "FY2020 TotalLiabilities derived as TotalAssets - TotalEquity"
+    ]
+  },
+  "verification_summary": {
+    "total_claims": 8,
+    "supported": 6,
+    "contradicted": 2,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 6,
+    "independent_pdf_contradicted": 2,
+    "mixed_evidence_contradicted": 0,
+    "limited_independence_supported": 0,
+    "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
+    "extraction_errors_detected": 2
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/LUCK/FY2021/LUCK_FY2021_annual.json",
+      "sha256": "f26b6c66e8ae1023a1a6423fcdaeeb96adae387e27d523ae9c8773d914603b51"
+    },
+    "clean_path": {
+      "path": "data/companies/LUCK/FY2021/LUCK_FY2021_cleaned.json",
+      "sha256": "ee15f2d95aa8e6149c5cbf116bb1513efe977ed1ab531ae9f95323b5594a0f0d"
+    },
+    "validation_path": {
+      "path": "data/companies/LUCK/FY2021/LUCK_FY2021_validation.json",
+      "sha256": "b1d8bbb4e69f87e5db51c0027d565181108d01778a7756af8332e956ab56f3cc"
+    },
+    "metrics_path": {
+      "path": "data/companies/LUCK/FY2021/LUCK_FY2021_metrics.json",
+      "sha256": "2026abf9304a3577454410715acb4d70f825f7d22b28243752206b0c43aa8135"
+    },
+    "reference_path": {
+      "path": "data/companies/LUCK/FY2021/LUCK_FY2021_independent_reference.json",
+      "sha256": "55254bddd6fb484c679d3e28d6cbfbaa95ee76c1ea90f7ef8b2ddfdd4e3ec622"
+    },
+    "report_txt_path": {
+      "path": "data/companies/LUCK/FY2021/LUCK_FY2021_report.txt",
+      "sha256": "85b68731d0095d7c94cc3da1667c56f807b3900cc80735d39105c0e871157fc2"
+    },
+    "report_json_path": {
+      "path": "data/companies/LUCK/FY2021/LUCK_FY2021_report.json",
+      "sha256": "8e4440f6828dfa25f322809fa57564dedb8e1304cd7896df2606768977e703bf"
+    },
+    "claims_path": {
+      "path": "data/companies/LUCK/FY2021/LUCK_FY2021_claims.json",
+      "sha256": "4f1b31c911b003374b2e5b03f998915887bc76c84869a169be5da66bc57b9463"
+    },
+    "verification_path": {
+      "path": "data/companies/LUCK/FY2021/LUCK_FY2021_verification.json",
+      "sha256": "1a5b2919a4afce86f57c46ca318d73800e87a3c4daf78836ccd7a86fd4187c2c"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/LUCK/FY2021/LUCK_FY2021_independent_verification.json",
+      "sha256": "0ca0abb39e66902c7e30cc41f876874a771c7f1440dc5e61d8d65e0dfbe0b072"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/LUCK/FY2021/LUCK_FY2021_pdf_verification.json",
+      "sha256": "03dac6d521ab1881a93658e5a9010db4bc2794185436bf402b0811d7f609bb09"
+    },
+    "refinement_path": {
+      "path": "data/companies/LUCK/FY2021/LUCK_FY2021_refinement.json",
+      "sha256": "16e702d4d43ec78d55399a544f901b957ef86802f586c5949772b309a38e3872"
+    },
+    "summary_path": {
+      "path": "data/companies/LUCK/FY2021/LUCK_FY2021_mid2_pipeline_summary.json",
+      "sha256": "73a2220875c46215ea9e602b75f7d494802c97d047de89cd8d87c2157b3e672e"
+    }
+  }
+}

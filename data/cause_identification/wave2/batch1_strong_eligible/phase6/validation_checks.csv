@@ -1,0 +1,11 @@
+check_id,check_name,status,detail
+P6V01,eligible_matches_phase5,PASS,eligible=21 phase5=21
+P6V02,phase2_classes_preserved,PASS,all interpretation anomaly classes are ANOMALOUS|WATCH
+P6V03,unique_interpretation_ids,PASS,n=21
+P6V04,evidence_traceability,PASS,all rows have supporting_evidence_ids
+P6V05,no_causation_asserted,PASS,causation_asserted is False everywhere
+P6V06,no_double_count_category_per_anomaly,PASS,pairs=21 unique=21
+P6V07,elevated_requires_anomalous,PASS,bad=0
+P6V08,insufficient_severity_not_assigned,PASS,bad=0
+P6V09,no_forbidden_causal_language,PASS,hits=0
+P6V10,reporting_basis_ok,PASS,bad=0

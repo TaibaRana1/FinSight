@@ -1,0 +1,523 @@
+{
+  "entity": "MLCF",
+  "source_claims": null,
+  "currency": "PKR",
+  "basis": "consolidated",
+  "period_kind": "annual",
+  "results": [
+    {
+      "claim_id": "C001",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 62.1,
+      "verified_value": 62.075259,
+      "unit": "PKR_billion",
+      "period": "FY2023",
+      "comparison_period": "FY2022",
+      "value_basis": null,
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Claimed 62.1 PKR_billion agrees with cleaned Revenue 62.0753 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "MLCF-FY2023-Revenue"
+      ],
+      "source": "AR2023",
+      "pdf_page": 143,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": "FY2022",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C002",
+      "metric": "Revenue growth",
+      "metric_key": "RevenueGrowth",
+      "claimed_value": 27.94,
+      "verified_value": 27.93846374153533,
+      "unit": "%",
+      "period": "FY2023",
+      "comparison_period": "FY2022",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 27.94 % agrees with computed RevenueGrowth 27.93846374 (rounded 27.94) within tolerance 0.005",
+      "evidence_ids": [
+        "MLCF-FY2023-RevenueGrowth",
+        "MLCF-FY2023-Revenue",
+        "MLCF-FY2022-Revenue"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 143,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": "FY2022",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C003",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 9.3,
+      "verified_value": 9.296396169688153,
+      "unit": "%",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 9.3 % agrees with computed NetProfitMargin 9.29639617 (rounded 9.3) within tolerance 0.005",
+      "evidence_ids": [
+        "MLCF-FY2023-NetProfitMargin",
+        "MLCF-FY2023-NetIncome",
+        "MLCF-FY2023-Revenue"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 143,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C004",
+      "metric": "Current ratio",
+      "metric_key": "CurrentRatio",
+      "claimed_value": 1.51,
+      "verified_value": 1.5121808864781903,
+      "unit": "x",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 1.51 x agrees with computed CurrentRatio 1.512180886 (rounded 1.51) within tolerance 0.005",
+      "evidence_ids": [
+        "MLCF-FY2023-CurrentRatio",
+        "MLCF-FY2023-CurrentAssets",
+        "MLCF-FY2023-CurrentLiabilities"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 142,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C005",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 62.1,
+      "verified_value": 62.075259,
+      "unit": "PKR_billion",
+      "period": "FY2023",
+      "comparison_period": "FY2022",
+      "value_basis": null,
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Claimed 62.1 PKR_billion agrees with cleaned Revenue 62.0753 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "MLCF-FY2023-Revenue"
+      ],
+      "source": "AR2023",
+      "pdf_page": 143,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": "FY2022",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C006",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 48.5,
+      "verified_value": 48.519622,
+      "unit": "PKR_billion",
+      "period": "FY2022",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Claimed 48.5 PKR_billion agrees with cleaned Revenue [restated] 48.5196 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "MLCF-FY2022-Revenue"
+      ],
+      "source": "AR2023",
+      "pdf_page": 143,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C007",
+      "metric": "Net income",
+      "metric_key": "NetIncome",
+      "claimed_value": 5.8,
+      "verified_value": 5.770762,
+      "unit": "PKR_billion",
+      "period": "FY2023",
+      "comparison_period": "FY2022",
+      "value_basis": null,
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Claimed 5.8 PKR_billion agrees with cleaned NetIncome 5.77076 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "MLCF-FY2023-NetIncome"
+      ],
+      "source": "AR2023",
+      "pdf_page": 143,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": "FY2022",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C008",
+      "metric": "Net income",
+      "metric_key": "NetIncome",
+      "claimed_value": 4.6,
+      "verified_value": 4.553125,
+      "unit": "PKR_billion",
+      "period": "FY2022",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Claimed 4.6 PKR_billion agrees with cleaned NetIncome [restated] 4.55312 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "MLCF-FY2022-NetIncome"
+      ],
+      "source": "AR2023",
+      "pdf_page": 143,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C009",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 28.37,
+      "verified_value": 28.374501023024322,
+      "unit": "%",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 28.37 % agrees with computed GrossProfitMargin 28.37450102 (rounded 28.37) within tolerance 0.005",
+      "evidence_ids": [
+        "MLCF-FY2023-GrossProfitMargin",
+        "MLCF-FY2023-GrossProfit",
+        "MLCF-FY2023-Revenue"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 143,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C010",
+      "metric": "Current ratio",
+      "metric_key": "CurrentRatio",
+      "claimed_value": 1.51,
+      "verified_value": 1.5121808864781903,
+      "unit": "x",
+      "period": "FY2023",
+      "comparison_period": "FY2022",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 1.51 x agrees with computed CurrentRatio 1.512180886 (rounded 1.51) within tolerance 0.005",
+      "evidence_ids": [
+        "MLCF-FY2023-CurrentRatio",
+        "MLCF-FY2023-CurrentAssets",
+        "MLCF-FY2023-CurrentLiabilities"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 142,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": "FY2022",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C011",
+      "metric": "Current ratio",
+      "metric_key": "CurrentRatio",
+      "claimed_value": 1.25,
+      "verified_value": 1.2524095057061564,
+      "unit": "x",
+      "period": "FY2022",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Claimed 1.25 x agrees with computed CurrentRatio [restated] 1.252409506 (rounded 1.25) within tolerance 0.005",
+      "evidence_ids": [
+        "MLCF-FY2022-CurrentRatio",
+        "MLCF-FY2022-CurrentAssets",
+        "MLCF-FY2022-CurrentLiabilities"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 142,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C012",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 28.37,
+      "verified_value": 28.374501023024322,
+      "unit": "%",
+      "period": "FY2023",
+      "comparison_period": "FY2022",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 28.37 % agrees with computed GrossProfitMargin 28.37450102 (rounded 28.37) within tolerance 0.005",
+      "evidence_ids": [
+        "MLCF-FY2023-GrossProfitMargin",
+        "MLCF-FY2023-GrossProfit",
+        "MLCF-FY2023-Revenue"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 143,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": "FY2022",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C013",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 27.29,
+      "verified_value": 27.286566659567136,
+      "unit": "%",
+      "period": "FY2022",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Claimed 27.29 % agrees with computed GrossProfitMargin [restated] 27.28656666 (rounded 27.29) within tolerance 0.005",
+      "evidence_ids": [
+        "MLCF-FY2022-GrossProfitMargin",
+        "MLCF-FY2022-GrossProfit",
+        "MLCF-FY2022-Revenue"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 143,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C014",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 9.3,
+      "verified_value": 9.296396169688153,
+      "unit": "%",
+      "period": "FY2023",
+      "comparison_period": "FY2022",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 9.3 % agrees with computed NetProfitMargin 9.29639617 (rounded 9.3) within tolerance 0.005",
+      "evidence_ids": [
+        "MLCF-FY2023-NetProfitMargin",
+        "MLCF-FY2023-NetIncome",
+        "MLCF-FY2023-Revenue"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 143,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": "FY2022",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C015",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 9.38,
+      "verified_value": 9.384090007955956,
+      "unit": "%",
+      "period": "FY2022",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Claimed 9.38 % agrees with computed NetProfitMargin [restated] 9.384090008 (rounded 9.38) within tolerance 0.005",
+      "evidence_ids": [
+        "MLCF-FY2022-NetProfitMargin",
+        "MLCF-FY2022-NetIncome",
+        "MLCF-FY2022-Revenue"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 143,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    }
+  ],
+  "summary": {
+    "total_claims": 15,
+    "supported": 15,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0
+  },
+  "note": "Initial verification compares extracted claims to cleaned source facts and independently computed metrics. No LLM was used for numerical checks.",
+  "logical_consistency": {
+    "issue_count": 0,
+    "issues": [],
+    "passed": true
+  }
+}

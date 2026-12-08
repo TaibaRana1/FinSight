@@ -12,13 +12,21 @@ import re
 from pathlib import Path
 from typing import Any
 
+import sys as _sys
+
+_FFI_ROOT = str(Path(__file__).resolve().parents[1])
+if _FFI_ROOT not in _sys.path:
+    _sys.path.insert(0, _FFI_ROOT)
+
+from run_context import get_context  # noqa: E402
+
 # Cited FinSight format: number + optional period + [Evidence-ID]
 CLAIM_RE = re.compile(
     r"""
     (?:
-        (?P<pkr>PKR)\s+(?P<pkr_num>\d[\d,]*(?:\.\d+)?)\s+(?P<pkr_scale>billion|million)
-      | (?P<pct_num>\d[\d,]*(?:\.\d+)?)\s*(?P<pct>%)
-      | (?P<ratio_num>\d[\d,]*(?:\.\d+)?)\s*(?P<ratio>x)
+        (?P<pkr>PKR)\s+(?P<pkr_num>-?\d[\d,]*(?:\.\d+)?)\s+(?P<pkr_scale>billion|million)
+      | (?<![\w.])(?P<pct_num>-?\d[\d,]*(?:\.\d+)?)\s*(?P<pct>%)
+      | (?<![\w.])(?P<ratio_num>-?\d[\d,]*(?:\.\d+)?)\s*(?P<ratio>x)
     )
     (?:
         \s+in\s+FY\d{4}
@@ -90,11 +98,11 @@ def project_root() -> Path:
 
 
 def default_report_path() -> Path:
-    return project_root() / "data" / "reports" / "generated" / "SYS_FY2025_report.txt"
+    return get_context().report_txt_path
 
 
 def default_claims_path() -> Path:
-    return project_root() / "data" / "claims" / "SYS_FY2025_claims.json"
+    return get_context().claims_path
 
 
 def load_report(path: Path | None = None) -> str:
@@ -221,8 +229,10 @@ def enrich_claims_with_provenance(
     Does not invent a basis when evidence metadata is missing — leaves value_basis
     unset so verification can mark ambiguous FY2024 restatement metrics Unverifiable.
     """
+    ctx = get_context()
+    prior, cur_doc, prev_doc = ctx.prev, ctx.cur_doc, ctx.prev_doc
     if cleaned is None:
-        clean_path = project_root() / "data" / "clean" / "SYS_cleaned.json"
+        clean_path = ctx.clean_path
         if clean_path.exists():
             cleaned = json.loads(clean_path.read_text(encoding="utf-8"))
     if not cleaned:
@@ -241,8 +251,8 @@ def enrich_claims_with_provenance(
                 by_id[eid] = {**field, "period": period, "metric": metric}
 
     preferred_fy2024 = (
-        ((cleaned.get("periods") or {}).get("FY2024") or {}).get("preferred_basis") or ""
-    )
+        ((cleaned.get("periods") or {}).get(prior) or {}).get("preferred_basis") or ""
+    ) if prior else ""
 
     for claim in claims:
         if claim.get("value_basis"):
@@ -257,20 +267,20 @@ def enrich_claims_with_provenance(
                 claim["value_basis"] = str(fact["value_basis"]).strip().lower()
             elif role == "restated_comparative" or "restated" in role:
                 claim["value_basis"] = "restated"
-            elif period == "FY2024" and source.upper().startswith("AR2025"):
+            elif prior and period == prior and source.upper().startswith(cur_doc):
                 claim["value_basis"] = "restated"
-            elif "AR2024" in source.upper() and "original" in source.lower():
+            elif prev_doc and prev_doc in source.upper() and "original" in source.lower():
                 claim["value_basis"] = "original"
             if source:
                 claim["source_filing"] = source
                 year_match = re.search(r"(20\d{2})", source)
                 if year_match:
                     claim["filing_year"] = int(year_match.group(1))
-        elif period == "FY2024" and "restated" in str(preferred_fy2024).lower():
-            # Computed FY2024 metrics in the generation store use restated inputs.
+        elif prior and period == prior and "restated" in str(preferred_fy2024).lower():
+            # Computed prior-period metrics in the generation store use restated inputs.
             claim["value_basis"] = "restated"
-            claim["source_filing"] = claim.get("source_filing") or "AR2025"
-            claim["filing_year"] = claim.get("filing_year") or 2025
+            claim["source_filing"] = claim.get("source_filing") or cur_doc
+            claim["filing_year"] = claim.get("filing_year") or int(cur_doc[2:])
     return claims
 
 
@@ -604,7 +614,7 @@ def extract_claims(
             continue
         if sentence.startswith("Currency:"):
             continue
-        if sentence.startswith("Periods covered:"):
+        if sentence.startswith("Periods covered:") or sentence.startswith("Period covered:"):
             continue
         if sentence.startswith("Generation mode:"):
             continue
@@ -665,17 +675,20 @@ def build_claims_document(
     report_text: str,
     *,
     report_path: Path,
-    entity: str = "SYS",
+    entity: str | None = None,
     include_uncited: bool = False,
     include_qualitative: bool = True,
     use_llm_assist: bool = False,
 ) -> dict[str, Any]:
     # For FinSight-generated reports, cited extraction is primary; qualitative optional.
+    ctx = get_context()
+    entity = entity or ctx.ticker
     claims = extract_claims(
         report_text,
         include_uncited=include_uncited,
         include_qualitative=include_qualitative,
         use_llm_assist=use_llm_assist,
+        default_period=ctx.cur,
         entity=entity,
         source_document=str(report_path),
     )
@@ -691,7 +704,8 @@ def build_claims_document(
         "note": (
             "Claims extracted from report text. Numerical verification is performed separately. "
             "Qualitative claims are marked pending/unverifiable unless linked evidence exists. "
-            "FY2024 claims may carry value_basis=restated|original when evidence metadata provides it."
+            f"{ctx.prev or 'Prior-period'} claims may carry value_basis=restated|original "
+            "when evidence metadata provides it."
         ),
     }
 

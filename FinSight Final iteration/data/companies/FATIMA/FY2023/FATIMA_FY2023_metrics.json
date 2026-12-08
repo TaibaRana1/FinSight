@@ -1,0 +1,487 @@
+{
+  "entity": "FATIMA",
+  "name": "Fatima Fertilizer Company Limited",
+  "currency": "PKR",
+  "basis": "consolidated",
+  "period_kind": "annual",
+  "comparison": "FY2023 vs FY2022",
+  "metrics_by_period": {
+    "FY2022": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2022",
+        "value": 32.97617263974822,
+        "rounded": 32.98,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "FATIMA-FY2022-GrossProfit",
+          "FATIMA-FY2022-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "GrossProfit": 52677847000.0,
+          "Revenue": 159745182000.0
+        },
+        "source_document": "AR2023",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "GrossProfitMargin",
+            "period": "FY2022",
+            "value": null,
+            "rounded": null,
+            "unit": "percent",
+            "formula": "GrossProfit / Revenue * 100",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "available": false,
+            "unavailable_reason": "Missing original inputs: GrossProfit, Revenue"
+          },
+          "restated": {
+            "metric": "GrossProfitMargin",
+            "period": "FY2022",
+            "value": 32.97617263974822,
+            "rounded": 32.98,
+            "unit": "percent",
+            "formula": "GrossProfit / Revenue * 100",
+            "inputs": [
+              "FATIMA-FY2022-GrossProfit",
+              "FATIMA-FY2022-Revenue"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "GrossProfit": 52677847000.0,
+              "Revenue": 159745182000.0
+            },
+            "source_document": "AR2023",
+            "available": true
+          }
+        }
+      },
+      "NetProfitMargin": {
+        "metric": "NetProfitMargin",
+        "period": "FY2022",
+        "value": 9.210778576095022,
+        "rounded": 9.21,
+        "unit": "percent",
+        "formula": "NetIncome / Revenue * 100",
+        "inputs": [
+          "FATIMA-FY2022-NetIncome",
+          "FATIMA-FY2022-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2022",
+        "value": 5.102341018628456,
+        "rounded": 5.1,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "FATIMA-FY2022-TotalLiabilities",
+          "FATIMA-FY2022-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "TotalLiabilities": 195366015000.0,
+          "TotalEquity": 38289486000.0
+        },
+        "source_document": "AR2023",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "DebtToEquity",
+            "period": "FY2022",
+            "value": null,
+            "rounded": null,
+            "unit": "ratio",
+            "formula": "TotalLiabilities / TotalEquity",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "available": false,
+            "unavailable_reason": "Missing original inputs: TotalLiabilities, TotalEquity"
+          },
+          "restated": {
+            "metric": "DebtToEquity",
+            "period": "FY2022",
+            "value": 5.102341018628456,
+            "rounded": 5.1,
+            "unit": "ratio",
+            "formula": "TotalLiabilities / TotalEquity",
+            "inputs": [
+              "FATIMA-FY2022-TotalLiabilities",
+              "FATIMA-FY2022-TotalEquity"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "TotalLiabilities": 195366015000.0,
+              "TotalEquity": 38289486000.0
+            },
+            "source_document": "AR2023",
+            "available": true
+          }
+        }
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2022",
+        "value": null,
+        "rounded": null,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "available": false,
+        "unavailable_reason": "Missing restated inputs: CurrentLiabilities",
+        "by_basis": {
+          "original": {
+            "metric": "CurrentRatio",
+            "period": "FY2022",
+            "value": null,
+            "rounded": null,
+            "unit": "ratio",
+            "formula": "CurrentAssets / CurrentLiabilities",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "available": false,
+            "unavailable_reason": "Missing original inputs: CurrentAssets, CurrentLiabilities"
+          },
+          "restated": {
+            "metric": "CurrentRatio",
+            "period": "FY2022",
+            "value": null,
+            "rounded": null,
+            "unit": "ratio",
+            "formula": "CurrentAssets / CurrentLiabilities",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "available": false,
+            "unavailable_reason": "Missing restated inputs: CurrentLiabilities"
+          }
+        }
+      }
+    },
+    "FY2023": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2023",
+        "value": 31.510438331981543,
+        "rounded": 31.51,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "FATIMA-FY2023-GrossProfit",
+          "FATIMA-FY2023-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2023",
+        "available": true
+      },
+      "NetProfitMargin": {
+        "metric": "NetProfitMargin",
+        "period": "FY2023",
+        "value": 9.773209319235644,
+        "rounded": 9.77,
+        "unit": "percent",
+        "formula": "NetIncome / Revenue * 100",
+        "inputs": [
+          "FATIMA-FY2023-NetIncome",
+          "FATIMA-FY2023-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2023",
+        "value": 5.169876810078269,
+        "rounded": 5.17,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "FATIMA-FY2023-TotalLiabilities",
+          "FATIMA-FY2023-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2023",
+        "available": true
+      },
+      "RevenueGrowth": {
+        "metric": "RevenueGrowth",
+        "period": "FY2023",
+        "value": 47.37429890060784,
+        "rounded": 47.37,
+        "unit": "percent",
+        "formula": "(FY2023 Revenue - FY2022 Revenue) / abs(FY2022 Revenue) * 100",
+        "inputs": [
+          "FATIMA-FY2023-Revenue",
+          "FATIMA-FY2022-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      }
+    }
+  },
+  "dual_basis_fy2024_ratios": {
+    "original": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2022",
+        "value": null,
+        "rounded": null,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "available": false,
+        "unavailable_reason": "Missing original inputs: GrossProfit, Revenue"
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2022",
+        "value": null,
+        "rounded": null,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "available": false,
+        "unavailable_reason": "Missing original inputs: TotalLiabilities, TotalEquity"
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2022",
+        "value": null,
+        "rounded": null,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "available": false,
+        "unavailable_reason": "Missing original inputs: CurrentAssets, CurrentLiabilities"
+      }
+    },
+    "restated": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2022",
+        "value": 32.97617263974822,
+        "rounded": 32.98,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "FATIMA-FY2022-GrossProfit",
+          "FATIMA-FY2022-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "GrossProfit": 52677847000.0,
+          "Revenue": 159745182000.0
+        },
+        "source_document": "AR2023",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2022",
+        "value": 5.102341018628456,
+        "rounded": 5.1,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "FATIMA-FY2022-TotalLiabilities",
+          "FATIMA-FY2022-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "TotalLiabilities": 195366015000.0,
+          "TotalEquity": 38289486000.0
+        },
+        "source_document": "AR2023",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2022",
+        "value": null,
+        "rounded": null,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "available": false,
+        "unavailable_reason": "Missing restated inputs: CurrentLiabilities"
+      }
+    }
+  },
+  "headline_fy2025": {
+    "RevenueGrowth": 47.37,
+    "GrossProfitMargin": 31.51,
+    "NetProfitMargin": 9.77,
+    "DebtToEquity": 5.17,
+    "CurrentRatio": null
+  },
+  "benchmarks": {
+    "all_match": null,
+    "results": [],
+    "note": "No external benchmark exists for this company-year."
+  },
+  "current_period": "FY2023",
+  "prior_period": "FY2022",
+  "extended_metrics_by_period": {
+    "FY2022": {
+      "OperatingMargin": {
+        "metric": "OperatingMargin",
+        "period": "FY2022",
+        "value": null,
+        "rounded": null,
+        "unit": "percent",
+        "formula": "OperatingProfit / Revenue * 100",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "reported",
+        "available": false,
+        "unavailable_reason": "OperatingProfit unavailable (not in source data)"
+      },
+      "ReturnOnAssets": {
+        "metric": "ReturnOnAssets",
+        "period": "FY2022",
+        "value": 6.297208898154724,
+        "rounded": 6.3,
+        "unit": "percent",
+        "formula": "NetIncome / TotalAssets * 100",
+        "inputs": [
+          "FATIMA-FY2022-NetIncome",
+          "FATIMA-FY2022-TotalAssets"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 14713775000.0,
+          "TotalAssets": 233655501000.0
+        },
+        "available": true
+      },
+      "ReturnOnEquity": {
+        "metric": "ReturnOnEquity",
+        "period": "FY2022",
+        "value": 38.42771616208168,
+        "rounded": 38.43,
+        "unit": "percent",
+        "formula": "NetIncome / TotalEquity * 100",
+        "inputs": [
+          "FATIMA-FY2022-NetIncome",
+          "FATIMA-FY2022-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 14713775000.0,
+          "TotalEquity": 38289486000.0
+        },
+        "available": true
+      }
+    },
+    "FY2023": {
+      "OperatingMargin": {
+        "metric": "OperatingMargin",
+        "period": "FY2023",
+        "value": null,
+        "rounded": null,
+        "unit": "percent",
+        "formula": "OperatingProfit / Revenue * 100",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "reported",
+        "available": false,
+        "unavailable_reason": "OperatingProfit unavailable (not in source data)"
+      },
+      "ReturnOnAssets": {
+        "metric": "ReturnOnAssets",
+        "period": "FY2023",
+        "value": 9.837764606465724,
+        "rounded": 9.84,
+        "unit": "percent",
+        "formula": "NetIncome / TotalAssets * 100",
+        "inputs": [
+          "FATIMA-FY2023-NetIncome",
+          "FATIMA-FY2023-TotalAssets"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 23008416000.0,
+          "TotalAssets": 233878497000.0
+        },
+        "available": true
+      },
+      "ReturnOnEquity": {
+        "metric": "ReturnOnEquity",
+        "period": "FY2023",
+        "value": 60.69779570844164,
+        "rounded": 60.7,
+        "unit": "percent",
+        "formula": "NetIncome / TotalEquity * 100",
+        "inputs": [
+          "FATIMA-FY2023-NetIncome",
+          "FATIMA-FY2023-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 23008416000.0,
+          "TotalEquity": 37906510000.0
+        },
+        "available": true
+      }
+    }
+  },
+  "metrics_unavailable": [
+    {
+      "period": "FY2023",
+      "metric": "CurrentRatio",
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "reason": "CurrentLiabilities unavailable (not reported in Stage B for this basis/period)"
+    }
+  ]
+}

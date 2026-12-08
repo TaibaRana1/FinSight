@@ -1,4 +1,8 @@
-"""Load Mid-2 / Iteration-2 SYS pipeline outputs for the Mid-2 Streamlit UI."""
+"""Load Mid-2 / Iteration-2 SYS pipeline outputs for the LEGACY Mid-2 Streamlit UI.
+
+SYS-only by design (curated FY2025 reference files). The multi-company loader used by the
+primary Flask /mid2 interface is ``mid2_web.py`` at the repository root.
+"""
 from __future__ import annotations
 
 import html
@@ -176,7 +180,7 @@ def highlight_report(report_text: str, evidence_status: dict[str, str]) -> str:
             f"[{html.escape(eid)}]</span>"
         )
 
-    return re.sub(r"\[([A-Z0-9-]+)\]", repl, escaped).replace("\n", "<br>")
+    return re.sub(r"\[([A-Za-z0-9_-]+)\]", repl, escaped).replace("\n", "<br>")
 
 
 def claims_dataframe(claims: list[dict], status_by_claim: dict[str, dict]) -> pd.DataFrame:

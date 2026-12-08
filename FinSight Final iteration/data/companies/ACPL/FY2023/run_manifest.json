@@ -1,0 +1,161 @@
+{
+  "ticker": "ACPL",
+  "period": "FY2023",
+  "prior_period": "FY2022",
+  "report_type": "company_report",
+  "basis": "unconsolidated",
+  "tier": 3,
+  "generated_at": "2026-12-08T06:59:01.362773+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "ACPL_FY2023_UNCONSOL_FP_current_liabilities_CMP_2022",
+    "ACPL_FY2023_UNCONSOL_FP_current_liabilities_CUR_2023",
+    "ACPL_FY2023_UNCONSOL_FP_total_assets_CMP_2022",
+    "ACPL_FY2023_UNCONSOL_FP_total_assets_CUR_2023",
+    "ACPL_FY2023_UNCONSOL_FP_total_liabilities_CMP_2022",
+    "ACPL_FY2023_UNCONSOL_FP_total_liabilities_CUR_2023",
+    "ACPL_FY2023_UNCONSOL_PL_cost_of_sales_CMP_2022",
+    "ACPL_FY2023_UNCONSOL_PL_cost_of_sales_CUR_2023",
+    "ACPL_FY2023_UNCONSOL_PL_gross_profit_CMP_2022",
+    "ACPL_FY2023_UNCONSOL_PL_gross_profit_CUR_2023",
+    "ACPL_FY2023_UNCONSOL_PL_operating_profit_CMP_2022",
+    "ACPL_FY2023_UNCONSOL_PL_operating_profit_CUR_2023",
+    "ACPL_FY2023_UNCONSOL_PL_profit_after_tax_CMP_2022",
+    "ACPL_FY2023_UNCONSOL_PL_profit_after_tax_CUR_2023",
+    "ACPL_FY2023_UNCONSOL_PL_revenue_CMP_2022",
+    "ACPL_FY2023_UNCONSOL_PL_revenue_CUR_2023"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [],
+  "registry_entry": {
+    "ticker": "ACPL",
+    "name": "Attock Cement Pakistan Limited",
+    "sector": "cement",
+    "period": "FY2023",
+    "prior_period": "FY2022",
+    "basis": "unconsolidated",
+    "fiscal_year_end": "2023-06-30",
+    "tier": 3,
+    "eligible": true,
+    "completeness": "partial",
+    "periods_in_report": [
+      "FY2023",
+      "FY2022"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2023 annual report, comparative column",
+      "independent_prior_filing": true
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": true,
+    "source_flags": [],
+    "reasons": [
+      "missing or inconsistent required fields: FY2023 CurrentAssets, FY2023 TotalEquity, FY2022 CurrentAssets, FY2022 TotalEquity"
+    ],
+    "field_status": {
+      "FY2023": {
+        "reported": 6,
+        "derived": 0,
+        "missing": 2,
+        "inconsistent": 0
+      },
+      "FY2022": {
+        "reported": 6,
+        "derived": 0,
+        "missing": 2,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 14,
+        "moderate": 2
+      },
+      "pdfs": {
+        "data/raw/psx/cement/ACPL/annual/FY2023.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 16,
+      "text_matched": 16,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": []
+  },
+  "verification_summary": {
+    "total_claims": 12,
+    "supported": 12,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 12,
+    "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
+    "limited_independence_supported": 0,
+    "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/ACPL/FY2023/ACPL_FY2023_annual.json",
+      "sha256": "fce3152c86643f5cff4a8147be0fb249dcbe48f07aab30e005630cbcafb45e21"
+    },
+    "clean_path": {
+      "path": "data/companies/ACPL/FY2023/ACPL_FY2023_cleaned.json",
+      "sha256": "e7ab078ac82c2ab538aa0355177a8ee4c1dd7183f1b9ba95a3e70ec8fa40d563"
+    },
+    "validation_path": {
+      "path": "data/companies/ACPL/FY2023/ACPL_FY2023_validation.json",
+      "sha256": "7082e520eb11923c6f38c573b0f10f67d53862b68ead99558713483ab1029c4b"
+    },
+    "metrics_path": {
+      "path": "data/companies/ACPL/FY2023/ACPL_FY2023_metrics.json",
+      "sha256": "75775ff80c3172f96346dd32967ef12c097a35ae59224fb4c5f767fec582b059"
+    },
+    "reference_path": {
+      "path": "data/companies/ACPL/FY2023/ACPL_FY2023_independent_reference.json",
+      "sha256": "153d00a4c5d0a5c19fc30e96a1ad3a3cb5de8a1e31d439c75ff452a2066b7297"
+    },
+    "report_txt_path": {
+      "path": "data/companies/ACPL/FY2023/ACPL_FY2023_report.txt",
+      "sha256": "16c6c3a1a4d90d598e82e9f961d03f34d24eed089f703646450c3264ed4ea718"
+    },
+    "report_json_path": {
+      "path": "data/companies/ACPL/FY2023/ACPL_FY2023_report.json",
+      "sha256": "abc8ee9467e894f0b4b2bebc2a1f8517601c6b4b96fd2ea91e924682259e32fd"
+    },
+    "claims_path": {
+      "path": "data/companies/ACPL/FY2023/ACPL_FY2023_claims.json",
+      "sha256": "6a2cdcf52941f77b0bc259588df3c76c3a1213d86757f3bcea0bbd8321a9747b"
+    },
+    "verification_path": {
+      "path": "data/companies/ACPL/FY2023/ACPL_FY2023_verification.json",
+      "sha256": "73cf28fa7b41af896aba0cd20fa3dee0017b750a102cf497e5547973ff896c4f"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/ACPL/FY2023/ACPL_FY2023_independent_verification.json",
+      "sha256": "99999a34bfdce208acc1fba9ca1a207d6eca6939a617a9fcb1ad128506a398a2"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/ACPL/FY2023/ACPL_FY2023_pdf_verification.json",
+      "sha256": "e384f3a7263d05502939ad76b6f12da75d0f957fc5c1687c382812f1b16a9462"
+    },
+    "refinement_path": {
+      "path": "data/companies/ACPL/FY2023/ACPL_FY2023_refinement.json",
+      "sha256": "1e79d1b9aabe0820bd438f18ff8993e818f342c5bf03382517cd3df988aac508"
+    },
+    "summary_path": {
+      "path": "data/companies/ACPL/FY2023/ACPL_FY2023_mid2_pipeline_summary.json",
+      "sha256": "625ff9cba84697c8199955f0921cd9ac18a79df982a4f609e9321730d6b46eb4"
+    }
+  }
+}

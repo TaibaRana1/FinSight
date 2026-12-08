@@ -1,0 +1,527 @@
+{
+  "entity": "KML",
+  "name": "Kohinoor Mills Limited",
+  "currency": "PKR",
+  "basis": "separate",
+  "period_kind": "annual",
+  "comparison": "FY2021 vs FY2020",
+  "metrics_by_period": {
+    "FY2020": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2020",
+        "value": 15.559075555344462,
+        "rounded": 15.56,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "KML-FY2020-GrossProfit",
+          "KML-FY2020-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "GrossProfit": 1866748038.0,
+          "Revenue": 11997808169.0
+        },
+        "source_document": "AR2021",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "GrossProfitMargin",
+            "period": "FY2020",
+            "value": null,
+            "rounded": null,
+            "unit": "percent",
+            "formula": "GrossProfit / Revenue * 100",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "available": false,
+            "unavailable_reason": "Missing original inputs: GrossProfit, Revenue"
+          },
+          "restated": {
+            "metric": "GrossProfitMargin",
+            "period": "FY2020",
+            "value": 15.559075555344462,
+            "rounded": 15.56,
+            "unit": "percent",
+            "formula": "GrossProfit / Revenue * 100",
+            "inputs": [
+              "KML-FY2020-GrossProfit",
+              "KML-FY2020-Revenue"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "GrossProfit": 1866748038.0,
+              "Revenue": 11997808169.0
+            },
+            "source_document": "AR2021",
+            "available": true
+          }
+        }
+      },
+      "NetProfitMargin": {
+        "metric": "NetProfitMargin",
+        "period": "FY2020",
+        "value": 3.0439955519845583,
+        "rounded": 3.04,
+        "unit": "percent",
+        "formula": "NetIncome / Revenue * 100",
+        "inputs": [
+          "KML-FY2020-NetIncome",
+          "KML-FY2020-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2020",
+        "value": 1.5676827235315478,
+        "rounded": 1.57,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "KML-FY2020-TotalLiabilities",
+          "KML-FY2020-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "TotalLiabilities": 6206713062.0,
+          "TotalEquity": 3959164038.0
+        },
+        "source_document": "AR2021",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "DebtToEquity",
+            "period": "FY2020",
+            "value": null,
+            "rounded": null,
+            "unit": "ratio",
+            "formula": "TotalLiabilities / TotalEquity",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "available": false,
+            "unavailable_reason": "Missing original inputs: TotalLiabilities, TotalEquity"
+          },
+          "restated": {
+            "metric": "DebtToEquity",
+            "period": "FY2020",
+            "value": 1.5676827235315478,
+            "rounded": 1.57,
+            "unit": "ratio",
+            "formula": "TotalLiabilities / TotalEquity",
+            "inputs": [
+              "KML-FY2020-TotalLiabilities",
+              "KML-FY2020-TotalEquity"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "TotalLiabilities": 6206713062.0,
+              "TotalEquity": 3959164038.0
+            },
+            "source_document": "AR2021",
+            "available": true
+          }
+        }
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2020",
+        "value": 0.9419111099744635,
+        "rounded": 0.94,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "KML-FY2020-CurrentAssets",
+          "KML-FY2020-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "CurrentAssets": 5068911037.0,
+          "CurrentLiabilities": 5381517410.0
+        },
+        "source_document": "AR2021",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "CurrentRatio",
+            "period": "FY2020",
+            "value": null,
+            "rounded": null,
+            "unit": "ratio",
+            "formula": "CurrentAssets / CurrentLiabilities",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "available": false,
+            "unavailable_reason": "Missing original inputs: CurrentAssets, CurrentLiabilities"
+          },
+          "restated": {
+            "metric": "CurrentRatio",
+            "period": "FY2020",
+            "value": 0.9419111099744635,
+            "rounded": 0.94,
+            "unit": "ratio",
+            "formula": "CurrentAssets / CurrentLiabilities",
+            "inputs": [
+              "KML-FY2020-CurrentAssets",
+              "KML-FY2020-CurrentLiabilities"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "CurrentAssets": 5068911037.0,
+              "CurrentLiabilities": 5381517410.0
+            },
+            "source_document": "AR2021",
+            "available": true
+          }
+        }
+      }
+    },
+    "FY2021": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2021",
+        "value": 12.988671016618497,
+        "rounded": 12.99,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "KML-FY2021-GrossProfit",
+          "KML-FY2021-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2021",
+        "available": true
+      },
+      "NetProfitMargin": {
+        "metric": "NetProfitMargin",
+        "period": "FY2021",
+        "value": 2.022373110369969,
+        "rounded": 2.02,
+        "unit": "percent",
+        "formula": "NetIncome / Revenue * 100",
+        "inputs": [
+          "KML-FY2021-NetIncome",
+          "KML-FY2021-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2021",
+        "value": 1.6606322920193983,
+        "rounded": 1.66,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "KML-FY2021-TotalLiabilities",
+          "KML-FY2021-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2021",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2021",
+        "value": 0.9007990854924763,
+        "rounded": 0.9,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "KML-FY2021-CurrentAssets",
+          "KML-FY2021-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2021",
+        "available": true
+      },
+      "RevenueGrowth": {
+        "metric": "RevenueGrowth",
+        "period": "FY2021",
+        "value": 10.362073242779816,
+        "rounded": 10.36,
+        "unit": "percent",
+        "formula": "(FY2021 Revenue - FY2020 Revenue) / abs(FY2020 Revenue) * 100",
+        "inputs": [
+          "KML-FY2021-Revenue",
+          "KML-FY2020-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      }
+    }
+  },
+  "dual_basis_fy2024_ratios": {
+    "original": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2020",
+        "value": null,
+        "rounded": null,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "available": false,
+        "unavailable_reason": "Missing original inputs: GrossProfit, Revenue"
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2020",
+        "value": null,
+        "rounded": null,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "available": false,
+        "unavailable_reason": "Missing original inputs: TotalLiabilities, TotalEquity"
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2020",
+        "value": null,
+        "rounded": null,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "available": false,
+        "unavailable_reason": "Missing original inputs: CurrentAssets, CurrentLiabilities"
+      }
+    },
+    "restated": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2020",
+        "value": 15.559075555344462,
+        "rounded": 15.56,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "KML-FY2020-GrossProfit",
+          "KML-FY2020-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "GrossProfit": 1866748038.0,
+          "Revenue": 11997808169.0
+        },
+        "source_document": "AR2021",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2020",
+        "value": 1.5676827235315478,
+        "rounded": 1.57,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "KML-FY2020-TotalLiabilities",
+          "KML-FY2020-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "TotalLiabilities": 6206713062.0,
+          "TotalEquity": 3959164038.0
+        },
+        "source_document": "AR2021",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2020",
+        "value": 0.9419111099744635,
+        "rounded": 0.94,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "KML-FY2020-CurrentAssets",
+          "KML-FY2020-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "CurrentAssets": 5068911037.0,
+          "CurrentLiabilities": 5381517410.0
+        },
+        "source_document": "AR2021",
+        "available": true
+      }
+    }
+  },
+  "headline_fy2025": {
+    "RevenueGrowth": 10.36,
+    "GrossProfitMargin": 12.99,
+    "NetProfitMargin": 2.02,
+    "DebtToEquity": 1.66,
+    "CurrentRatio": 0.9
+  },
+  "benchmarks": {
+    "all_match": null,
+    "results": [],
+    "note": "No external benchmark exists for this company-year."
+  },
+  "current_period": "FY2021",
+  "prior_period": "FY2020",
+  "extended_metrics_by_period": {
+    "FY2020": {
+      "OperatingMargin": {
+        "metric": "OperatingMargin",
+        "period": "FY2020",
+        "value": 6.966590607438141,
+        "rounded": 6.97,
+        "unit": "percent",
+        "formula": "OperatingProfit / Revenue * 100",
+        "inputs": [
+          "KML-FY2020-OperatingProfit",
+          "KML-FY2020-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "OperatingProfit": 835838177.0,
+          "Revenue": 11997808169.0
+        },
+        "available": true
+      },
+      "ReturnOnAssets": {
+        "metric": "ReturnOnAssets",
+        "period": "FY2020",
+        "value": 3.592535532423464,
+        "rounded": 3.59,
+        "unit": "percent",
+        "formula": "NetIncome / TotalAssets * 100",
+        "inputs": [
+          "KML-FY2020-NetIncome",
+          "KML-FY2020-TotalAssets"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 365212747.0,
+          "TotalAssets": 10165877100.0
+        },
+        "available": true
+      },
+      "ReturnOnEquity": {
+        "metric": "ReturnOnEquity",
+        "period": "FY2020",
+        "value": 9.224491420276939,
+        "rounded": 9.22,
+        "unit": "percent",
+        "formula": "NetIncome / TotalEquity * 100",
+        "inputs": [
+          "KML-FY2020-NetIncome",
+          "KML-FY2020-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 365212747.0,
+          "TotalEquity": 3959164038.0
+        },
+        "available": true
+      }
+    },
+    "FY2021": {
+      "OperatingMargin": {
+        "metric": "OperatingMargin",
+        "period": "FY2021",
+        "value": 6.104019051595463,
+        "rounded": 6.1,
+        "unit": "percent",
+        "formula": "OperatingProfit / Revenue * 100",
+        "inputs": [
+          "KML-FY2021-OperatingProfit",
+          "KML-FY2021-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "OperatingProfit": 808234984.0,
+          "Revenue": 13241029839.0
+        },
+        "available": true
+      },
+      "ReturnOnAssets": {
+        "metric": "ReturnOnAssets",
+        "period": "FY2021",
+        "value": 1.9728594192544346,
+        "rounded": 1.97,
+        "unit": "percent",
+        "formula": "NetIncome / TotalAssets * 100",
+        "inputs": [
+          "KML-FY2021-NetIncome",
+          "KML-FY2021-TotalAssets"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 267783027.0,
+          "TotalAssets": 13573345591.0
+        },
+        "available": true
+      },
+      "ReturnOnEquity": {
+        "metric": "ReturnOnEquity",
+        "period": "FY2021",
+        "value": 5.249053478482986,
+        "rounded": 5.25,
+        "unit": "percent",
+        "formula": "NetIncome / TotalEquity * 100",
+        "inputs": [
+          "KML-FY2021-NetIncome",
+          "KML-FY2021-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 267783027.0,
+          "TotalEquity": 5101548843.0
+        },
+        "available": true
+      }
+    }
+  },
+  "metrics_unavailable": []
+}

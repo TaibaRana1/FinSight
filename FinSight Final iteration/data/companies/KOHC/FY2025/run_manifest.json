@@ -1,0 +1,173 @@
+{
+  "ticker": "KOHC",
+  "period": "FY2025",
+  "prior_period": "FY2024",
+  "report_type": "company_report",
+  "basis": "separate",
+  "tier": 2,
+  "generated_at": "2026-12-08T06:59:59.307383+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "KOHC_FY2025_SEPARATE_FP_current_assets_CMP_2024",
+    "KOHC_FY2025_SEPARATE_FP_current_assets_CUR_2025",
+    "KOHC_FY2025_SEPARATE_FP_current_liabilities_CMP_2024",
+    "KOHC_FY2025_SEPARATE_FP_current_liabilities_CUR_2025",
+    "KOHC_FY2025_SEPARATE_FP_equity_CMP_2024",
+    "KOHC_FY2025_SEPARATE_FP_equity_CUR_2025",
+    "KOHC_FY2025_SEPARATE_FP_total_assets_CMP_2024",
+    "KOHC_FY2025_SEPARATE_FP_total_assets_CUR_2025",
+    "KOHC_FY2025_SEPARATE_PL_cost_of_sales_CMP_2024",
+    "KOHC_FY2025_SEPARATE_PL_cost_of_sales_CUR_2025",
+    "KOHC_FY2025_SEPARATE_PL_gross_profit_CMP_2024",
+    "KOHC_FY2025_SEPARATE_PL_gross_profit_CUR_2025",
+    "KOHC_FY2025_SEPARATE_PL_operating_profit_CMP_2024",
+    "KOHC_FY2025_SEPARATE_PL_operating_profit_CUR_2025",
+    "KOHC_FY2025_SEPARATE_PL_profit_after_tax_CMP_2024",
+    "KOHC_FY2025_SEPARATE_PL_profit_after_tax_CUR_2025",
+    "KOHC_FY2025_SEPARATE_PL_revenue_CMP_2024",
+    "KOHC_FY2025_SEPARATE_PL_revenue_CUR_2025"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [
+    "FY2025 TotalLiabilities derived as TotalAssets - TotalEquity",
+    "FY2024 TotalLiabilities derived as TotalAssets - TotalEquity"
+  ],
+  "registry_entry": {
+    "ticker": "KOHC",
+    "name": "Kohat Cement Company Limited",
+    "sector": "cement",
+    "period": "FY2025",
+    "prior_period": "FY2024",
+    "basis": "separate",
+    "fiscal_year_end": "2025-06-30",
+    "tier": 2,
+    "eligible": true,
+    "completeness": "complete_with_derived",
+    "periods_in_report": [
+      "FY2025",
+      "FY2024"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2025 annual report, comparative column",
+      "independent_prior_filing": true
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": true,
+    "source_flags": [],
+    "reasons": [
+      "complete, with derived TotalLiabilities = TotalAssets - TotalEquity"
+    ],
+    "field_status": {
+      "FY2025": {
+        "reported": 7,
+        "derived": 1,
+        "missing": 0,
+        "inconsistent": 0
+      },
+      "FY2024": {
+        "reported": 7,
+        "derived": 1,
+        "missing": 0,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [
+      "FY2024 TotalLiabilities",
+      "FY2025 TotalLiabilities"
+    ],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 14,
+        "moderate": 11
+      },
+      "pdfs": {
+        "data/raw/psx/cement/KOHC/annual/FY2025.pdf": "archive",
+        "data/raw/psx/cement/KOHC/annual/FY2024.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 25,
+      "text_matched": 25,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": [
+      "FY2025 TotalLiabilities derived as TotalAssets - TotalEquity",
+      "FY2024 TotalLiabilities derived as TotalAssets - TotalEquity"
+    ]
+  },
+  "verification_summary": {
+    "total_claims": 17,
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 15,
+    "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
+    "limited_independence_supported": 2,
+    "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/KOHC/FY2025/KOHC_FY2025_annual.json",
+      "sha256": "bacd29c3740a008c8d0ee60ff135a5f08fa6b0da98158f8f71e05dc7d792b38a"
+    },
+    "clean_path": {
+      "path": "data/companies/KOHC/FY2025/KOHC_FY2025_cleaned.json",
+      "sha256": "167d7224a7157af1d9499b9bb0043b7f7d3c2af466afa23282737af30a2556d0"
+    },
+    "validation_path": {
+      "path": "data/companies/KOHC/FY2025/KOHC_FY2025_validation.json",
+      "sha256": "fc5b63547d93c2f4765ac01059c8de9782105b22fba05da382f1a999da943cfd"
+    },
+    "metrics_path": {
+      "path": "data/companies/KOHC/FY2025/KOHC_FY2025_metrics.json",
+      "sha256": "1c0f1e5085183011fa90463ac06d5da16cddbfd9b1cb1f7cd3f2806b299890cd"
+    },
+    "reference_path": {
+      "path": "data/companies/KOHC/FY2025/KOHC_FY2025_independent_reference.json",
+      "sha256": "4fce521fa95f46b035cc6c81206ea5a23103e786e985f5a6978f2b0c8228f532"
+    },
+    "report_txt_path": {
+      "path": "data/companies/KOHC/FY2025/KOHC_FY2025_report.txt",
+      "sha256": "77ee555f2f65ffc0b71a544b2cb5b8d1a567ac1e81d547520c462607552e6783"
+    },
+    "report_json_path": {
+      "path": "data/companies/KOHC/FY2025/KOHC_FY2025_report.json",
+      "sha256": "ce1f4e6baaf933616d575c000f806bab53747e6e06973684712b2925d38488b9"
+    },
+    "claims_path": {
+      "path": "data/companies/KOHC/FY2025/KOHC_FY2025_claims.json",
+      "sha256": "ca8d46be91aeeb89bada6c59f76e40f06791929029721e36672ca270e68604d4"
+    },
+    "verification_path": {
+      "path": "data/companies/KOHC/FY2025/KOHC_FY2025_verification.json",
+      "sha256": "38335fb13628e108581cf1d0b6b4befae130075287d563b40d2d1436f23e1b36"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/KOHC/FY2025/KOHC_FY2025_independent_verification.json",
+      "sha256": "33e3f5ebea3e83c7a8928ae775f37290294cc39cc281915adbf372ad43b831a8"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/KOHC/FY2025/KOHC_FY2025_pdf_verification.json",
+      "sha256": "3847503ee521cede824f6d6f98dff0aa7d1aad52bdc2ce986e7f97277f5fd88a"
+    },
+    "refinement_path": {
+      "path": "data/companies/KOHC/FY2025/KOHC_FY2025_refinement.json",
+      "sha256": "875dbb1f63db7217eb66a93020a3c11927d63c80d8c5cce557227fdd6682ee46"
+    },
+    "summary_path": {
+      "path": "data/companies/KOHC/FY2025/KOHC_FY2025_mid2_pipeline_summary.json",
+      "sha256": "974c3f39ecf183834d305f1ff96b0fddf9285411c876ac546f76c5cf3e5d3c42"
+    }
+  }
+}

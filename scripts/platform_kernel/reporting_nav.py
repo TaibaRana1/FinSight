@@ -6,7 +6,9 @@ validated deep-link helpers, and consistent report-type terminology only.
 
 from __future__ import annotations
 
+import json
 from functools import lru_cache
+from pathlib import Path
 from typing import Any
 
 from platform_kernel.adapters.cause_identification import (
@@ -46,14 +48,22 @@ MODULE_LABELS = {
         ),
     },
     "mid2": {
-        "title": "SYS evidence-grounded reference report (Mid-2)",
+        "title": "Evidence-grounded company reports (Mid-2)",
         "report_type": "reference_report",
         "report_type_label": REPORT_TYPES["reference_report"],
         "classification": "Research / reference report",
-        "generation": "Pre-generated and retrieved from disk — not a live report-generation operation",
-        "coverage": "SYS only · FY2024–FY2025",
+        "generation": (
+            "SYS FY2025: curated reference report, pre-generated and retrieved from disk — not a "
+            "live report-generation operation. Other eligible company-years: generated on demand "
+            "from Stage B corrected observations (template writer)."
+        ),
+        "coverage": "SYS reference (FY2024–FY2025) + eligible Stage B company-years (Tiers 1–3)",
         "live": False,
-        "notes": "Existing gold report is retrieved from disk; /mid2 does not regenerate the multi-agent writer live.",
+        "notes": (
+            "Coverage follows the eligibility registry "
+            "(FinSight Final iteration/data/companies/eligibility_registry.json). The SYS gold "
+            "report is retrieved from disk; /mid2 does not regenerate the multi-agent writer live."
+        ),
     },
     "mid1": {
         "title": "Experimental US sample-data report generator (Mid-1)",
@@ -327,6 +337,33 @@ def mid1_coverage(company_id: str | None) -> dict[str, Any]:
     }
 
 
+_MID2_REGISTRY = (
+    Path(__file__).resolve().parents[2]
+    / "FinSight Final iteration" / "data" / "companies" / "eligibility_registry.json"
+)
+_mid2_registry_cache: dict[str, Any] = {}
+
+
+def _mid2_eligible_years(ticker: str) -> list[str]:
+    """Eligible report-years for ``ticker`` from the Mid-2 eligibility registry (mtime-cached)."""
+    try:
+        mtime = _MID2_REGISTRY.stat().st_mtime
+    except OSError:
+        return []
+    if _mid2_registry_cache.get("mtime") != mtime:
+        try:
+            data = json.loads(_MID2_REGISTRY.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return []
+        _mid2_registry_cache.clear()
+        _mid2_registry_cache["mtime"] = mtime
+        _mid2_registry_cache["years"] = {
+            c.get("ticker"): sorted(y["period"] for y in c.get("years") or [])
+            for c in data.get("companies") or []
+        }
+    return list(_mid2_registry_cache["years"].get(ticker) or [])
+
+
 def mid2_coverage(company_id: str | None, period: str | None = None) -> dict[str, Any]:
     meta = MODULE_LABELS["mid2"]
     ticker = (company_id or "").strip().upper()
@@ -362,20 +399,39 @@ def mid2_coverage(company_id: str | None, period: str | None = None) -> dict[str
             "generation_status": "pre_generated_on_disk",
         }
 
+    eligible_years = _mid2_eligible_years(ticker)
+    if eligible_years:
+        period_ok = not period_u or period_u in eligible_years
+        chosen = period_u if period_u and period_ok else eligible_years[-1]
+        return {
+            "module": "mid2",
+            "supported": period_ok,
+            "company_id": ticker,
+            "period": chosen if period_ok else None,
+            "supported_companies": [ticker],
+            "supported_periods": eligible_years,
+            **meta,
+            "href": f"/mid2?company={ticker}&period={chosen}",
+            "message": None if period_ok else (
+                f"Mid-2 covers {ticker} for {', '.join(eligible_years)} only; "
+                f"'{period_u}' is outside that window."
+            ),
+            "generation_status": "on_demand",
+        }
+
     return {
         "module": "mid2",
         "supported": False,
         "company_id": ticker,
-        "supported_companies": ["SYS"],
-        "supported_periods": list(MID2_SUPPORTED_PERIODS),
+        "supported_companies": [],
+        "supported_periods": [],
         **meta,
         "href": "/mid2",
         "message": (
-            f"Mid-2 is a SYS-only evidence-grounded reference report (FY2024–FY2025). "
-            f"{ticker} is not covered. The existing gold report is pre-generated and retrieved from disk; "
-            "it is not a live report-generation operation for other companies."
+            f"{ticker} is not covered: it has no eligible report-year in the Mid-2 eligibility "
+            "registry (see the excluded-company reasons on /mid2)."
         ),
-        "generation_status": "pre_generated_on_disk",
+        "generation_status": "unsupported",
     }
 
 

@@ -61,6 +61,103 @@
   box-sizing: border-box;
 }
 
+.dossier-main--report {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.dossier-toc {
+  position: sticky;
+  top: 0.75rem;
+  z-index: 2;
+  background: #fbfcfe;
+}
+
+.dossier-toc__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.85rem;
+}
+
+.dossier-toc__link {
+  color: #2f5f68;
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.dossier-toc__link:hover {
+  border-bottom-color: #2f5f68;
+}
+
+.dossier-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0.9rem 0 1.1rem;
+}
+
+.dossier-stat-grid > div {
+  padding: 0.75rem 0.85rem;
+  border: 1px solid #e7eaf1;
+  background: #fbfcfe;
+}
+
+.dossier-stat-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #6a7a86;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.dossier-narrative {
+  margin: 0.4rem 0 1rem;
+  padding-left: 1.15rem;
+  line-height: 1.55;
+}
+
+.dossier-table--narrow {
+  max-width: 28rem;
+}
+
+.dossier-role {
+  display: inline-block;
+  margin-right: 0.25rem;
+  padding: 0.05rem 0.4rem;
+  border: 1px solid #dce4e8;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.dossier-role--support {
+  border-color: #c7e4d8;
+  background: #edf8f2;
+  color: #26734e;
+}
+
+.dossier-role--conflict {
+  border-color: #f0d9a8;
+  background: #fff8eb;
+  color: #9a6700;
+}
+
+.dossier-role--related {
+  border-color: #c9d7e4;
+  background: #f2f6fa;
+  color: #3a5a72;
+}
+
+.dossier-finding--attenuated {
+  background: #fffaf2;
+}
+
+.dossier-scenario {
+  border-left: 3px solid #548b91;
+}
+
 /* Panels and cards */
 
 .dossier-panel {
@@ -86,6 +183,39 @@
   color: #294653;
   font-family: "Source Serif 4", serif;
   font-size: 1.08rem;
+}
+
+.dossier-card {
+  margin: 0.85rem 0;
+  padding: 0.95rem 1.05rem;
+  border: 1px solid #e7eaf1;
+  border-radius: 10px;
+  background: #fbfcfe;
+}
+
+.dossier-card h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1rem;
+}
+
+.dossier-card p {
+  margin: 0.4rem 0;
+  line-height: 1.55;
+}
+
+.dossier-card details {
+  margin-top: 0.55rem;
+}
+
+.dossier-card summary {
+  cursor: pointer;
+  color: #294653;
+  font-weight: 600;
+}
+
+.dossier-card ul {
+  margin: 0.35rem 0 0.55rem 1.1rem;
+  padding: 0;
 }
 
 /* Company and report filters */
@@ -138,6 +268,22 @@
   line-height: 1.6;
 }
 
+.dossier-compact-counts,
+.dossier-compact-limitations ul,
+.dossier-compact-notes ul {
+  margin: 0.55rem 0 0.9rem;
+  padding-left: 1.2rem;
+  color: #5d6b76;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.76rem;
+  line-height: 1.55;
+}
+
+.dossier-compact-limitations,
+.dossier-compact-notes {
+  margin-top: 0.55rem;
+}
+
 .dossier-links {
   margin: 0.8rem 0 0;
   color: #397c82;
@@ -173,6 +319,18 @@
   border-color: #c7e4d8;
   background: #edf8f2;
   color: #26734e;
+}
+
+.dossier-pill--warn {
+  border-color: #f0d9a8;
+  background: #fff8eb;
+  color: #9a6700;
+}
+
+.dossier-pill--bad {
+  border-color: #f0c4c8;
+  background: #fdf0f1;
+  color: #a33a46;
 }
 
 .dossier-pill--muted {
@@ -264,5 +422,13 @@
   .dossier-table {
     display: block;
     overflow-x: auto;
+  }
+
+  .dossier-stat-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dossier-toc {
+    position: static;
   }
 }

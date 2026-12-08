@@ -26,6 +26,41 @@
     );
   }
 
+  function verificationStatusClass(status) {
+    var s = String(status || "").toLowerCase();
+    if (s === "supported") return "dossier-pill--ok";
+    if (s === "contradicted") return "dossier-pill--bad";
+    if (s === "inconclusive") return "dossier-pill--warn";
+    if (s === "unverifiable" || s === "not_checked" || s === "unavailable") {
+      return "dossier-pill--muted";
+    }
+    return "dossier-pill--muted";
+  }
+
+  function verificationStatusPill(finding) {
+    var extras = (finding && finding.extras) || {};
+    var status = finding && finding.status;
+    var label = extras.display_label || status || "—";
+    return (
+      '<span class="dossier-pill ' +
+      verificationStatusClass(status) +
+      '" title="' +
+      esc(
+        "agreement=" +
+          (extras.agreement_status || "—") +
+          "; pdf=" +
+          (extras.pdf_outcome || "not_checked") +
+          "; coverage=" +
+          (extras.evidence_coverage || "—") +
+          "; mode=" +
+          (extras.verification_mode || "—")
+      ) +
+      '">' +
+      esc(label) +
+      "</span>"
+    );
+  }
+
   function show(id, html) {
     var el = document.getElementById(id);
     if (!el) return;
@@ -42,21 +77,317 @@
 
   function panelIds() {
     return [
+      "dossier-toc",
       "dossier-executive",
       "dossier-modules",
       "dossier-context",
       "dossier-trust",
       "dossier-verification",
       "dossier-metrics",
+      "dossier-interpretation",
       "dossier-temporal-consistency",
       "dossier-temporal-anomalies",
       "dossier-causes",
       "dossier-ccai",
       "dossier-relationships",
+      "dossier-compact-signals",
+      "dossier-evidence-limitations",
+      "dossier-findings-index",
       "dossier-attention",
       "dossier-methodology",
       "dossier-limitations",
     ];
+  }
+
+  function roleClass(role) {
+    var r = String(role || "").toLowerCase();
+    if (r.indexOf("conflict") !== -1) return "dossier-role dossier-role--conflict";
+    if (r.indexOf("related") !== -1) return "dossier-role dossier-role--related";
+    if (r.indexOf("support") !== -1 || r.indexOf("calculated") !== -1 || r.indexOf("claim") !== -1)
+      return "dossier-role dossier-role--support";
+    return "dossier-role";
+  }
+
+  function assessmentPill(assessment) {
+    var a = String(assessment || "insufficient_evidence");
+    var cls = "dossier-pill--muted";
+    if (a === "strong") cls = "dossier-pill--ok";
+    else if (a === "moderate") cls = "dossier-pill--ok";
+    else if (a === "mixed") cls = "dossier-pill--warn";
+    else if (a === "weak") cls = "dossier-pill--bad";
+    return '<span class="dossier-pill ' + cls + '">' + esc(a) + "</span>";
+  }
+
+  function compactGroupPeriodMatch(g) {
+    if (state.period === "ALL") return true;
+    if (periodMatch(g.reporting_period)) return true;
+    var involved = g.periods_involved || [];
+    for (var i = 0; i < involved.length; i++) {
+      if (periodMatch(involved[i])) return true;
+    }
+    // Keep groups with no period metadata visible under ALL only; when a
+    // specific period is selected and neither reporting nor involved matches,
+    // hide unless there is no period info at all (legacy).
+    if (!g.reporting_period && (!involved || !involved.length)) return true;
+    return false;
+  }
+
+  function renderCompactLimitationItems(g) {
+    var items = g.verification_limitation_items;
+    if (!items || !items.length) {
+      var plain = g.verification_limitations || [];
+      if (!plain.length) return "";
+      items = plain.map(function (t) {
+        return { text: t, finding_ids: [] };
+      });
+    }
+    return (
+      '<div class="dossier-compact-limitations"><p class="dossier-meta"><strong>Verification limitations (' +
+      esc(String(items.length)) +
+      "):</strong></p><ul>" +
+      items
+        .map(function (item) {
+          var fids = item.finding_ids || [];
+          var anchors = fids
+            .map(function (fid) {
+              return findingAnchor(fid);
+            })
+            .join(" ");
+          return (
+            "<li>" +
+            esc(item.text || "") +
+            (anchors ? " · " + anchors : "") +
+            "</li>"
+          );
+        })
+        .join("") +
+      "</ul></div>"
+    );
+  }
+
+  function renderCompactSignals(section) {
+    var c = (section && section.content) || {};
+    if (!section || section.available === false) {
+      return (
+        "<h2>Compact Signals</h2>" +
+        '<p class="dossier-meta">Signal compaction unavailable.</p>'
+      );
+    }
+    var counts = c.counts || {};
+    var originalCount =
+      counts.original_finding_count != null
+        ? counts.original_finding_count
+        : c.original_finding_count;
+    var uniqueCount =
+      counts.unique_findings_represented != null
+        ? counts.unique_findings_represented
+        : c.unique_findings_represented != null
+          ? c.unique_findings_represented
+          : c.findings_represented_in_groups;
+    var memberCount =
+      counts.group_member_count != null
+        ? counts.group_member_count
+        : c.group_member_count;
+    var overlapCount =
+      counts.overlapping_finding_count != null
+        ? counts.overlapping_finding_count
+        : c.overlapping_finding_count;
+    var uncompactedCount =
+      counts.uncompacted_finding_count != null
+        ? counts.uncompacted_finding_count
+        : c.uncompacted_finding_count;
+    var groupCount =
+      counts.compact_group_count != null
+        ? counts.compact_group_count
+        : c.compact_group_count;
+
+    var groups = (c.groups || []).filter(compactGroupPeriodMatch);
+    function memberList(label, items) {
+      items = items || [];
+      if (!items.length) return "";
+      return (
+        "<p><strong>" +
+        esc(label) +
+        ":</strong></p><ul>" +
+        items
+          .map(function (m) {
+            return (
+              "<li>" +
+              findingAnchor(m.finding_id) +
+              " · " +
+              esc(m.evidence_role || m.role || "") +
+              " · " +
+              esc(m.finding_type || "") +
+              " · " +
+              esc(m.source_module || "") +
+              " · " +
+              esc(m.evidence_quality || "") +
+              " · period " +
+              esc(m.reporting_period || "—") +
+              (m.title ? " — " + esc(m.title) : "") +
+              "</li>"
+            );
+          })
+          .join("") +
+        "</ul>"
+      );
+    }
+    var cards = groups
+      .map(function (g, idx) {
+        var detailsId = "compact-details-" + idx;
+        var involved = g.periods_involved || [];
+        var periodLabel =
+          "Reporting period: " +
+          esc(g.reporting_period || "—") +
+          " · Periods involved: " +
+          esc(involved.length ? involved.join(", ") : g.reporting_period || "—");
+        var notes = g.conflicting_notes || [];
+        return (
+          '<article class="dossier-card">' +
+          "<h3>" +
+          esc(g.title || g.group_id) +
+          "</h3>" +
+          "<p>" +
+          '<span class="dossier-pill dossier-pill--muted">' +
+          esc(g.compaction_kind || "") +
+          "</span> " +
+          '<span class="dossier-pill dossier-pill--muted">' +
+          esc(g.evidence_quality || "") +
+          "</span></p>" +
+          "<p>" +
+          esc(g.description || "") +
+          "</p>" +
+          '<p class="dossier-meta">Group members: ' +
+          esc(
+            g.group_member_count != null
+              ? g.group_member_count
+              : g.underlying_finding_count != null
+                ? g.underlying_finding_count
+                : (g.original_finding_ids || []).length
+          ) +
+          " · Modules: " +
+          esc((g.source_modules || []).join(", ") || "—") +
+          " · " +
+          periodLabel +
+          " · Metric: " +
+          esc(g.metric_id || "—") +
+          "</p>" +
+          renderCompactLimitationItems(g) +
+          (notes.length
+            ? '<div class="dossier-compact-notes"><p class="dossier-meta"><strong>Notes (' +
+              esc(String(notes.length)) +
+              "):</strong></p><ul>" +
+              notes
+                .map(function (n) {
+                  return "<li>" + esc(n) + "</li>";
+                })
+                .join("") +
+              "</ul></div>"
+            : "") +
+          "<details id=\"" +
+          detailsId +
+          "\"><summary>Original findings (" +
+          esc(String((g.original_finding_ids || []).length)) +
+          ")</summary>" +
+          memberList("Supporting", g.supporting_findings) +
+          memberList("Conflicting", g.conflicting_findings) +
+          memberList("Related (distinct)", g.related_findings) +
+          '<p class="dossier-meta">Compaction reason: ' +
+          esc(g.compaction_reason || "") +
+          "</p>" +
+          "</details></article>"
+        );
+      })
+      .join("");
+    return (
+      "<h2>Compact Signals</h2>" +
+      '<p class="dossier-meta">Evidence-preserving compaction. Original findings are never deleted. ' +
+      "Group-member slots are not unique findings.</p>" +
+      '<ul class="dossier-compact-counts">' +
+      "<li>Original findings: " +
+      esc(originalCount != null ? originalCount : "—") +
+      "</li>" +
+      "<li>Unique findings represented: " +
+      esc(uniqueCount != null ? uniqueCount : "—") +
+      "</li>" +
+      "<li>Group-member count: " +
+      esc(memberCount != null ? memberCount : "—") +
+      "</li>" +
+      "<li>Overlapping findings: " +
+      esc(overlapCount != null ? overlapCount : "—") +
+      "</li>" +
+      "<li>Uncompacted findings: " +
+      esc(uncompactedCount != null ? uncompactedCount : "—") +
+      "</li>" +
+      "<li>Compact groups: " +
+      esc(groupCount != null ? groupCount : groups.length) +
+      "</li>" +
+      "</ul>" +
+      (cards || "<p>No compact signal groups for this filter.</p>")
+    );
+  }
+
+  function renderInterpretation(section) {
+    var c = (section && section.content) || {};
+    if (!section || section.available === false) {
+      return (
+        "<h2>Financial Interpretation</h2>" +
+        '<p class="dossier-meta">Interpretation unavailable for this company.</p>'
+      );
+    }
+    var cats = c.categories || [];
+    var companyLevel = c.company_level || {};
+    var catRows = cats
+      .map(function (cat) {
+        return (
+          "<tr><td>" +
+          esc(cat.title || cat.category_id) +
+          "</td><td>" +
+          assessmentPill(cat.assessment) +
+          '<div class="dossier-meta">' +
+          esc(cat.assessment_reason || "") +
+          "</div></td><td>" +
+          esc((cat.relevant_periods || []).join(", ") || "—") +
+          "</td><td>" +
+          esc((cat.positive_signals || []).slice(0, 2).join(" · ") || "—") +
+          "</td><td>" +
+          esc((cat.negative_signals || []).slice(0, 2).join(" · ") || "—") +
+          "</td></tr>"
+        );
+      })
+      .join("");
+    function listBlock(title, items) {
+      items = items || [];
+      if (!items.length) return "";
+      return (
+        "<h3>" +
+        esc(title) +
+        "</h3><ul>" +
+        items
+          .slice(0, 8)
+          .map(function (x) {
+            return "<li>" + esc(x) + "</li>";
+          })
+          .join("") +
+        "</ul>"
+      );
+    }
+    return (
+      "<h2>Historical Financial Interpretation</h2>" +
+      '<p class="dossier-meta">' +
+      esc(companyLevel.disclaimer || "") +
+      " · Deterministic engine (no LLM). Uses the audited interpretation module. Signal strength, evidence reliability, and peer position are separate dimensions.</p>" +
+      '<table class="dossier-table"><thead><tr><th>Category</th><th>Assessment</th><th>Periods</th><th>Positive signals</th><th>Negative signals</th></tr></thead><tbody>' +
+      catRows +
+      "</tbody></table>" +
+      listBlock("Improving", companyLevel.improving) +
+      listBlock("Deteriorating", companyLevel.deteriorating) +
+      listBlock("Mixed", companyLevel.mixed) +
+      listBlock("Unusual vs history", companyLevel.unusual_vs_history) +
+      listBlock("Unusual vs peers", companyLevel.unusual_vs_peers) +
+      listBlock("Reliable conclusions", companyLevel.reliable_conclusions) +
+      listBlock("Cannot currently conclude", companyLevel.cannot_currently_conclude)
+    );
   }
 
   function periodMatch(period) {
@@ -88,54 +419,123 @@
       .join("");
   }
 
+  // Canonical HTML id for a finding lives only on Findings Index rows:
+  // id="finding-{finding_id}". Detail cards must not emit that id.
   function findingAnchor(fid) {
     return fid ? '<a class="dossier-finding-ref" href="#finding-' + esc(fid) + '">' + esc(fid) + "</a>" : "—";
   }
 
-  function renderModules(moduleExecution) {
+  function renderModules(moduleExecution, presentation) {
+    var cov = ((presentation || {}).content || {}).research_coverage || {};
+    var rowsFromPresentation = cov.modules || [];
     var sourceKind = {
       mid2_trust: "On-disk Mid-2 gold (adapted)",
       cause_identification: "Frozen Phases 1–6 (precomputed)",
       ccai: "Frozen Phase 14 (precomputed)",
       enterprise_fraud: "Independent Enterprise app",
     };
-    var rows = Object.keys(moduleExecution || {})
-      .map(function (key) {
-        var m = moduleExecution[key] || {};
-        var stateOk =
-          m.state === "completed_with_findings" || m.state === "completed_no_findings";
-        var findingsDisplay = stateOk
-          ? esc(m.finding_count != null ? m.finding_count : 0)
-          : "Unavailable (" + esc(m.state || "not_integrated") + ")";
-        return (
-          "<tr><td>" +
-          esc(m.label || key) +
-          "</td><td>" +
-          pill(m.state || "", stateOk) +
-          "</td><td>" +
-          esc(sourceKind[key] || "Kernel adapter") +
-          "</td><td>" +
-          esc(m.detail || "") +
-          "</td><td>" +
-          findingsDisplay +
-          "</td></tr>"
-        );
-      })
-      .join("");
+    var rows;
+    if (rowsFromPresentation.length) {
+      rows = rowsFromPresentation
+        .map(function (m) {
+          var stateOk = String(m.coverage || "").indexOf("completed") === 0;
+          return (
+            "<tr><td>" +
+            esc(m.label || m.module_id) +
+            "</td><td>" +
+            pill(m.coverage || m.state || "", stateOk) +
+            "</td><td>" +
+            esc(sourceKind[m.module_id] || "Kernel adapter") +
+            "</td><td>" +
+            esc(m.detail || "") +
+            "</td><td>" +
+            (stateOk
+              ? esc(m.finding_count != null ? m.finding_count : 0)
+              : "Not a zero-finding result — " + esc(m.state || "not_integrated")) +
+            "</td></tr>"
+          );
+        })
+        .join("");
+    } else {
+      rows = Object.keys(moduleExecution || {})
+        .map(function (key) {
+          var m = moduleExecution[key] || {};
+          var stateOk =
+            m.state === "completed_with_findings" || m.state === "completed_no_findings";
+          var findingsDisplay = stateOk
+            ? esc(m.finding_count != null ? m.finding_count : 0)
+            : "Unavailable (" + esc(m.state || "not_integrated") + ")";
+          return (
+            "<tr><td>" +
+            esc(m.label || key) +
+            "</td><td>" +
+            pill(m.state || "", stateOk) +
+            "</td><td>" +
+            esc(sourceKind[key] || "Kernel adapter") +
+            "</td><td>" +
+            esc(m.detail || "") +
+            "</td><td>" +
+            findingsDisplay +
+            "</td></tr>"
+          );
+        })
+        .join("");
+    }
     return (
-      "<h2>Module execution &amp; source freshness</h2>" +
-      '<p class="dossier-meta">Unavailable modules (not_integrated / integrated_not_run) are never labelled as zero findings.</p>' +
-      '<table class="dossier-table"><thead><tr><th>Module</th><th>State</th><th>Data mode</th><th>Detail</th><th>Findings</th></tr></thead><tbody>' +
+      "<h2>Research Coverage and Module Status</h2>" +
+      '<p class="dossier-meta">' +
+      esc(cov.note || "Unavailable modules are coverage gaps — never labelled as zero findings or financial deterioration.") +
+      (cov.trust_only
+        ? " This company currently has Trust-only coverage in the dossier integration."
+        : "") +
+      "</p>" +
+      '<table class="dossier-table"><thead><tr><th>Module</th><th>Coverage</th><th>Data mode</th><th>Detail</th><th>Findings</th></tr></thead><tbody>' +
       rows +
       "</tbody></table>"
     );
   }
 
-  function renderExecutive(section) {
+  function renderExecutive(section, dossier) {
     var c = (section && section.content) || {};
-    var bullets = (c.bullets || [])
+    var presentation =
+      (((dossier || {}).sections || {}).consolidated_presentation || {}).content || {};
+    var exec = presentation.executive_intelligence || {};
+    var narrative = exec.narrative_bullets || c.narrative_bullets || c.bullets || [];
+    var bullets = narrative
       .map(function (b) {
         return "<li>" + esc(b) + "</li>";
+      })
+      .join("");
+    var counts = exec.finding_counts || c.finding_counts || {};
+    var scenarioCounts =
+      exec.scenario_counts_by_classification || c.scenario_counts_by_classification || {};
+    var scenarioRows = Object.keys(scenarioCounts)
+      .map(function (k) {
+        return (
+          "<tr><td>" +
+          esc(k) +
+          "</td><td>" +
+          esc(scenarioCounts[k]) +
+          "</td></tr>"
+        );
+      })
+      .join("");
+    var lims = exec.important_evidence_limitations || c.important_evidence_limitations || [];
+    var limHtml = lims
+      .map(function (item) {
+        var anchors = (item.finding_ids || [])
+          .map(function (fid) {
+            return findingAnchor(fid);
+          })
+          .join(" ");
+        return (
+          "<li><span class=\"dossier-pill dossier-pill--muted\">" +
+          esc(item.kind || "") +
+          "</span> " +
+          esc(item.text || "") +
+          (anchors ? " · " + anchors : "") +
+          "</li>"
+        );
       })
       .join("");
     var matters = (c.key_matters_requiring_further_review || [])
@@ -146,25 +546,58 @@
           findingAnchor(m.finding_id) +
           " — " +
           esc(m.reason) +
-          " <span class=\"dossier-meta\">(" +
+          ' <span class="dossier-meta">(' +
           esc(m.module) +
           ")</span></li>"
         );
       })
       .join("");
     return (
-      "<h2>Executive Summary</h2>" +
+      "<h2>Executive Financial Intelligence Summary</h2>" +
       "<p><strong>" +
-      esc(c.company_name || c.company_id || "") +
-      "</strong> · Periods in scope: " +
-      esc((c.reporting_periods_in_scope || []).join(", ") || "—") +
+      esc(exec.company_name || c.company_name || c.company_id || "") +
+      "</strong> · Reporting periods: " +
+      esc(
+        (exec.reporting_periods || c.reporting_periods_in_scope || []).join(", ") || "—"
+      ) +
       "</p>" +
       '<p class="dossier-meta">' +
-      esc(c.disclaimer || "") +
-      " · Generated from structured module outputs (no LLM invention).</p>" +
-      "<ul>" +
+      esc(exec.disclaimer || c.disclaimer || "") +
+      " No overall financial-health score. Generated from structured module outputs (no LLM).</p>" +
+      '<div class="dossier-stat-grid">' +
+      "<div><span class=\"dossier-stat-label\">Original findings</span><strong>" +
+      esc(counts.original_finding_count != null ? counts.original_finding_count : "—") +
+      "</strong></div>" +
+      "<div><span class=\"dossier-stat-label\">Unique in compact groups</span><strong>" +
+      esc(
+        counts.unique_findings_represented != null
+          ? counts.unique_findings_represented
+          : "—"
+      ) +
+      "</strong></div>" +
+      "<div><span class=\"dossier-stat-label\">Uncompacted</span><strong>" +
+      esc(
+        counts.uncompacted_finding_count != null ? counts.uncompacted_finding_count : "—"
+      ) +
+      "</strong></div>" +
+      "<div><span class=\"dossier-stat-label\">Overlapping memberships</span><strong>" +
+      esc(
+        counts.overlapping_finding_count != null ? counts.overlapping_finding_count : "—"
+      ) +
+      "</strong></div>" +
+      "</div>" +
+      "<h3>Deterministic summary</h3><ul class=\"dossier-narrative\">" +
       bullets +
       "</ul>" +
+      (scenarioRows
+        ? "<h3>Scenario counts by classification</h3>" +
+          '<table class="dossier-table dossier-table--narrow"><thead><tr><th>Classification</th><th>Count</th></tr></thead><tbody>' +
+          scenarioRows +
+          "</tbody></table>"
+        : "") +
+      (limHtml
+        ? "<h3>Important evidence limitations</h3><ul>" + limHtml + "</ul>"
+        : "") +
       (matters
         ? "<h3>Key matters requiring further review</h3><ul>" + matters + "</ul>"
         : "")
@@ -247,12 +680,12 @@
     ) {
       if (trustState.state === "not_integrated" || trustState.state === "integrated_not_run") {
         return unavailableModuleHtml(
-          "Financial Data Reliability (Report Trust)",
+          "Report Trust Intelligence",
           trustState
         );
       }
       return (
-        "<h2>Financial Data Reliability</h2>" +
+        "<h2>Report Trust Intelligence</h2>" +
         '<p class="dossier-meta">' +
         esc((section && section.content && section.content.note) || "Not available for this company.") +
         "</p>"
@@ -262,7 +695,8 @@
     var gen = (section.content && section.content.generation) || {};
     var headline = (section.content && section.content.headline_fy2025) || {};
     return (
-      "<h2>Financial Data Reliability (Report Trust)</h2>" +
+      "<h2>Report Trust Intelligence</h2>" +
+      '<p class="dossier-meta">Calculated financial metrics and extracted annual-report claims are separate evidence identities. See Metrics and Verification sections below.</p>' +
       "<p>" +
       pill(
         "Independent claim support: " +
@@ -278,6 +712,8 @@
       '<p class="dossier-meta">' +
       esc(section.content && section.content.note) +
       "</p>" +
+      '<p class="dossier-meta">Aggregate Mid-2 Supported rate is not the same as PDF-backed verification. ' +
+      "See Verification Findings for per-claim PDF outcome vs reference agreement.</p>" +
       "<p><strong>FY2025 headline metrics (from Mid-2, not recomputed):</strong> " +
       esc(JSON.stringify(headline)) +
       "</p>" +
@@ -306,29 +742,38 @@
     var body = findings
       .slice(0, 25)
       .map(function (f) {
+        var x = f.extras || {};
         return (
-          "<tr id=\"finding-" +
-          esc(f.finding_id) +
-          "\"><td>" +
-          esc(f.extras && f.extras.claim_id ? f.extras.claim_id : f.finding_id) +
+          "<tr><td>" +
+          findingAnchor(f.finding_id) +
+          (x.claim_id ? " · " + esc(x.claim_id) : "") +
           "</td><td>" +
           esc(f.reporting_period || "") +
           "</td><td>" +
-          esc(f.status) +
+          verificationStatusPill(f) +
+          "</td><td>" +
+          esc(x.pdf_outcome || "not_checked") +
+          "</td><td>" +
+          esc(x.agreement_status || "—") +
           "</td><td>" +
           esc(f.title) +
           "</td></tr>"
         );
       })
       .join("");
+    var honestyNote =
+      '<p class="dossier-meta">Status separates PDF verification from reference-store agreement. ' +
+      "Green = supported by available PDF evidence. Amber = PDF inconclusive / partial. " +
+      "Reference agreement alone is not shown as fully verified.</p>";
     return (
       "<h2>Verification Findings</h2>" +
+      honestyNote +
       "<p>Showing " +
       Math.min(25, findings.length) +
       " of " +
       findings.length +
       " claim verification findings.</p>" +
-      '<table class="dossier-table"><thead><tr><th>Claim</th><th>Period</th><th>Status</th><th>Title</th></tr></thead><tbody>' +
+      '<table class="dossier-table"><thead><tr><th>Claim</th><th>Period</th><th>Verification</th><th>PDF outcome</th><th>Agreement</th><th>Title</th></tr></thead><tbody>' +
       body +
       "</tbody></table>"
     );
@@ -349,9 +794,9 @@
     var body = findings
       .map(function (f) {
         return (
-          "<tr id=\"finding-" +
-          esc(f.finding_id) +
-          "\"><td>" +
+          "<tr><td>" +
+          findingAnchor(f.finding_id) +
+          "</td><td>" +
           esc(f.reporting_period || "") +
           "</td><td>" +
           esc((f.extras && f.extras.mid2_metric_key) || f.metric_id || "") +
@@ -368,7 +813,7 @@
       '<p class="dossier-meta">' +
       esc(section.content && section.content.note) +
       "</p>" +
-      '<table class="dossier-table"><thead><tr><th>Period</th><th>Metric</th><th>Value</th><th>Unit</th></tr></thead><tbody>' +
+      '<table class="dossier-table"><thead><tr><th>Finding</th><th>Period</th><th>Metric</th><th>Value</th><th>Unit</th></tr></thead><tbody>' +
       body +
       "</tbody></table>"
     );
@@ -396,12 +841,12 @@
           findings
             .map(function (f) {
               return (
-                "<li id=\"finding-" +
-                esc(f.finding_id) +
-                "\"><strong>" +
+                "<li><strong>" +
                 esc(f.title) +
                 "</strong> — " +
                 esc(f.description) +
+                " · " +
+                findingAnchor(f.finding_id) +
                 "</li>"
               );
             })
@@ -418,7 +863,7 @@
       causesState.state === "integrated_not_run"
     ) {
       return unavailableModuleHtml(
-        "Financial Performance and Historical Behaviour",
+        "Temporal Anomaly Intelligence",
         causesState
       );
     }
@@ -427,9 +872,7 @@
       .map(function (f) {
         var x = f.extras || {};
         return (
-          '<article class="dossier-finding" id="finding-' +
-          esc(f.finding_id) +
-          '">' +
+          '<article class="dossier-finding">' +
           "<h3>" +
           esc(f.title) +
           "</h3>" +
@@ -437,9 +880,19 @@
           pill(x.anomaly_classification || f.status, x.anomaly_classification === "ANOMALOUS") +
           pill(f.reporting_period || "", false) +
           pill(f.metric_id || "", false) +
+          pill(x.change_direction || "", false) +
           "</p>" +
           "<p>" +
           esc(f.description) +
+          "</p>" +
+          '<p class="dossier-meta">Anomaly metric: ' +
+          esc(f.metric_id || "—") +
+          " · Fiscal period: " +
+          esc(f.reporting_period || "—") +
+          " · Direction: " +
+          esc(x.change_direction || "—") +
+          " · Classification: " +
+          esc(x.anomaly_classification || "—") +
           "</p>" +
           '<p class="dossier-meta">Observed: ' +
           esc(f.observed_value) +
@@ -448,9 +901,9 @@
           " · Change: " +
           esc(x.percentage_change != null ? x.percentage_change + "%" : "—") +
           "</p>" +
-          '<p class="dossier-meta">Methodology: ' +
-          esc(f.methodology || "") +
-          "</p>" +
+          '<p class="dossier-meta">Finding: ' +
+          findingAnchor(f.finding_id) +
+          " · Module: cause_identification. Anomalies are not proven fraud.</p>" +
           "<p><strong>Evidence</strong></p><ul>" +
           evidenceList(f.evidence_references) +
           "</ul></article>"
@@ -458,10 +911,10 @@
       })
       .join("");
     return (
-      "<h2>Financial Performance and Historical Behaviour</h2>" +
+      "<h2>Temporal Anomaly Intelligence</h2>" +
       '<p class="dossier-meta">' +
       esc((section && section.content && section.content.note) || "") +
-      "</p>" +
+      " Own-history unusualness only — never described as proven fraud.</p>" +
       (findings.length ? cards : "<p>No temporal anomaly findings for this filter.</p>")
     );
   }
@@ -483,9 +936,7 @@
         var x = f.extras || {};
         var factors = x.possible_contributing_factors || [];
         return (
-          '<article class="dossier-finding" id="finding-' +
-          esc(f.finding_id) +
-          '">' +
+          '<article class="dossier-finding">' +
           "<h3>" +
           esc(f.title) +
           "</h3>" +
@@ -497,7 +948,9 @@
           "<p>" +
           esc(x.narrative || f.description) +
           "</p>" +
-          '<p class="dossier-meta">Possible explanation — not a confirmed cause.</p>' +
+          '<p class="dossier-meta">Possible explanation — not a confirmed cause. Finding: ' +
+          findingAnchor(f.finding_id) +
+          "</p>" +
           "<p><strong>Possible contributing factors</strong></p><ul>" +
           (factors.length
             ? factors
@@ -523,16 +976,17 @@
   function renderCcai(section, dossier) {
     var ccaiState = moduleState(dossier, "ccai");
     if (ccaiState.state === "not_integrated" || ccaiState.state === "integrated_not_run") {
-      return unavailableModuleHtml("Cross-Company Benchmarking", ccaiState);
+      return unavailableModuleHtml("Cross-Company Intelligence", ccaiState);
     }
     var findings = filterFindings((section && section.content && section.content.findings) || []);
     var summary = (section && section.content && section.content.summary) || {};
     var cards = findings
       .map(function (f) {
         var x = f.extras || {};
+        var attenuated = x.evidence_available === false;
         return (
-          '<article class="dossier-finding" id="finding-' +
-          esc(f.finding_id) +
+          '<article class="dossier-finding' +
+          (attenuated ? " dossier-finding--attenuated" : "") +
           '">' +
           "<h3>" +
           esc(f.title) +
@@ -540,20 +994,33 @@
           "<p>" +
           pill(f.reporting_period || "", false) +
           pill(x.panel_metric || f.metric_id || "", false) +
-          pill(x.evidence_available ? "evidence available" : "evidence unavailable", !!x.evidence_available) +
+          pill(
+            attenuated ? "attenuated peer evidence" : "evidence available",
+            !attenuated
+          ) +
           (x.small_peer_group ? pill("small peer group", false) : "") +
           "</p>" +
           "<p>" +
           esc(f.description) +
           "</p>" +
-          '<p class="dossier-meta">Observed: ' +
+          '<p class="dossier-meta">Company metric: ' +
           esc(f.observed_value) +
-          " · Peer median: " +
+          " · Peer metric (median): " +
           esc(f.reference_value) +
-          " · Peers (n=" +
-          esc(x.peer_group_size) +
-          ")</p>" +
-          '<p class="dossier-meta">Precomputed frozen Phase 14 — not live recomputation; not fraud.</p>' +
+          " · Comparison period: " +
+          esc(f.reporting_period || "—") +
+          " · Peer sample size: " +
+          esc(x.peer_group_size != null ? x.peer_group_size : "—") +
+          " · Direction: " +
+          esc(x.anomaly_direction || "—") +
+          "</p>" +
+          '<p class="dossier-meta">Finding: ' +
+          findingAnchor(f.finding_id) +
+          ". Precomputed frozen Phase 14 — not live recomputation; not fraud. " +
+          (attenuated
+            ? "Attenuated evidence is not fully supported and must not be treated as industry-normal confirmation."
+            : "") +
+          "</p>" +
           "<p><strong>Evidence</strong></p><ul>" +
           evidenceList(f.evidence_references) +
           "</ul></article>"
@@ -561,16 +1028,125 @@
       })
       .join("");
     return (
-      "<h2>Cross-Company Benchmarking</h2>" +
+      "<h2>Cross-Company Intelligence</h2>" +
       '<p class="dossier-meta">' +
       esc((section && section.content && section.content.note) || "") +
-      "</p>" +
+      " Missing peer anomalies are not evidence of normal industry performance.</p>" +
       "<p>" +
       pill("Peer anomalies: " + findings.length, true) +
-      pill("Evidence gaps (all periods): " + (summary.evidence_unavailable_count != null ? summary.evidence_unavailable_count : "—"), false) +
+      pill(
+        "Evidence gaps (all periods): " +
+          (summary.evidence_unavailable_count != null
+            ? summary.evidence_unavailable_count
+            : "—"),
+        false
+      ) +
       "</p>" +
       (findings.length ? cards : "<p>No CCAI peer anomaly findings for this filter.</p>")
     );
+  }
+
+  function scenarioClassPill(classification) {
+    var a = String(classification || "insufficient_evidence");
+    var cls = "dossier-pill--muted";
+    if (a === "company_specific_candidate") cls = "dossier-pill--ok";
+    else if (a === "contradictory_signals") cls = "dossier-pill--warn";
+    else if (a === "peer_aligned_candidate" || a === "industry_wide_candidate")
+      cls = "dossier-pill--ok";
+    return '<span class="dossier-pill ' + cls + '">' + esc(a) + "</span>";
+  }
+
+  function scenarioPeriodsLabel(s) {
+    var involved = s.periods_involved || [];
+    if (involved.length) return involved.join(", ");
+    return s.reporting_period || "—";
+  }
+
+  function renderScenarioCards(scenarios) {
+    scenarios = (scenarios || []).filter(function (s) {
+      if (state.period === "ALL") return true;
+      if (periodMatch(s.reporting_period) || !s.reporting_period) return true;
+      var involved = s.periods_involved || [];
+      for (var i = 0; i < involved.length; i++) {
+        if (periodMatch(involved[i])) return true;
+      }
+      return false;
+    });
+    if (!scenarios.length) {
+      return "<p class=\"dossier-meta\">No scenario cards for this filter.</p>";
+    }
+    function idList(label, ids, cls) {
+      ids = ids || [];
+      if (!ids.length) return "";
+      return (
+        '<p class="dossier-meta"><span class="' +
+        roleClass(cls || label) +
+        '">' +
+        esc(label) +
+        "</span>: " +
+        ids.map(findingAnchor).join(" · ") +
+        "</p>"
+      );
+    }
+    return scenarios
+      .map(function (s) {
+        var lims = s.verification_limitations || [];
+        var cannot = s.cannot_conclude || [];
+        var competing = s.competing_explanations || [];
+        return (
+          '<article class="dossier-card dossier-scenario">' +
+          "<h3>" +
+          esc(s.title || s.scenario_id) +
+          "</h3>" +
+          "<p>" +
+          scenarioClassPill(s.scenario_classification) +
+          " " +
+          '<span class="dossier-pill dossier-pill--muted">' +
+          esc(s.evidence_quality || "") +
+          "</span></p>" +
+          '<p class="dossier-meta">Reporting period: ' +
+          esc(s.reporting_period || "—") +
+          " · Periods involved: " +
+          esc(scenarioPeriodsLabel(s)) +
+          " · Metrics: " +
+          esc((s.metrics_involved || []).join(", ") || "—") +
+          "</p>" +
+          "<p><strong>Company direction:</strong> " +
+          esc(s.company_direction || "unknown") +
+          " · <strong>Peer direction:</strong> " +
+          esc(s.peer_direction || "no_comparable_evidence") +
+          "</p>" +
+          "<p>" +
+          esc(s.interpretation || "") +
+          "</p>" +
+          idList("Supporting findings", s.supporting_finding_ids, "supporting") +
+          idList("Conflicting findings", s.conflicting_finding_ids, "conflicting") +
+          idList("Related findings", s.related_finding_ids, "related") +
+          (lims.length
+            ? "<div class=\"dossier-compact-limitations\"><p class=\"dossier-meta\"><strong>Evidence-quality qualifications (" +
+              esc(String(lims.length)) +
+              "):</strong></p><ul>" +
+              lims
+                .map(function (x) {
+                  return "<li>" + esc(x) + "</li>";
+                })
+                .join("") +
+              "</ul></div>"
+            : "") +
+          (competing.length
+            ? "<p class=\"dossier-meta\">Competing explanations: " +
+              esc(competing.join(" · ")) +
+              "</p>"
+            : "") +
+          (cannot.length
+            ? "<p class=\"dossier-meta\">Cannot conclude: " +
+              esc(cannot.join(" · ")) +
+              "</p>"
+            : "") +
+          "</article>"
+        );
+      })
+      .join("");
   }
 
   function renderRelationships(section) {
@@ -578,9 +1154,7 @@
     var rels = (content.relationships || []).filter(function (r) {
       return periodMatch(r.reporting_period) || !r.reporting_period || state.period === "ALL";
     });
-    // Always keep incompatible / evidence types when ALL
     var rows = rels
-      .slice(0, 40)
       .map(function (r) {
         return (
           "<tr><td>" +
@@ -596,23 +1170,113 @@
           "</td><td>" +
           esc(r.indicates || "") +
           '<div class="dossier-meta">' +
-          esc(((r.limitations || [])[0]) || "") +
+          esc((r.limitations || []).join(" · ") || "") +
           "</div></td></tr>"
         );
       })
       .join("");
+    var scenarioBlock =
+      "<h3>Scenarios</h3>" +
+      '<p class="dossier-meta">Existing scenario classifications preserved exactly. Deterministic directional reasoning only — no causation claims. ' +
+      "Scenarios: " +
+      esc(content.scenario_count != null ? content.scenario_count : (content.scenarios || []).length) +
+      ".</p>" +
+      renderScenarioCards(content.scenarios || []);
     return (
-      "<h2>Combined Findings and Relationships</h2>" +
+      "<h2>Scenario-Aware Synthesis</h2>" +
       '<p class="dossier-meta">' +
       esc(content.note || "") +
       " · Relationships: " +
       esc(content.relationship_count != null ? content.relationship_count : rels.length) +
       "</p>" +
+      scenarioBlock +
       (rows
-        ? '<table class="dossier-table"><thead><tr><th>Type</th><th>Period</th><th>Metrics</th><th>Findings</th><th>Indicates</th></tr></thead><tbody>' +
+        ? '<h3>Relationship records</h3><table class="dossier-table"><thead><tr><th>Type</th><th>Period</th><th>Metrics</th><th>Findings</th><th>Indicates</th></tr></thead><tbody>' +
           rows +
           "</tbody></table>"
         : "<p>No cross-module relationships for this filter.</p>")
+    );
+  }
+
+  function renderEvidenceLimitations(section) {
+    var c = (section && section.content) || {};
+    var items = c.items || [];
+    if (!items.length) {
+      return (
+        "<h2>Evidence and Limitations</h2>" +
+        '<p class="dossier-meta">No structured evidence limitations catalogued.</p>'
+      );
+    }
+    var rows = items
+      .map(function (item) {
+        return (
+          "<tr><td>" +
+          esc(item.kind || "") +
+          "</td><td>" +
+          esc(item.text || "") +
+          "</td><td>" +
+          ((item.finding_ids || []).map(findingAnchor).join("<br>") || "—") +
+          "</td></tr>"
+        );
+      })
+      .join("");
+    return (
+      "<h2>Evidence and Limitations</h2>" +
+      '<p class="dossier-meta">Inconclusive verification, attenuated peer evidence, incompatible definitions, missing modules, signed-expense caveats, and multi-period comparison limits. Each row links to original findings where available.</p>' +
+      '<table class="dossier-table"><thead><tr><th>Kind</th><th>Limitation</th><th>Finding IDs</th></tr></thead><tbody>' +
+      rows +
+      "</tbody></table>"
+    );
+  }
+
+  function renderFindingsIndex(section, dossier) {
+    var presentation = (section && section.content) || {};
+    var rows = presentation.finding_index || [];
+    if (!rows.length && dossier && dossier.findings) {
+      rows = (dossier.findings || []).map(function (f) {
+        return {
+          finding_id: f.finding_id,
+          finding_type: f.finding_type,
+          source_module: f.source_module,
+          reporting_period: f.reporting_period,
+          metric_id: f.metric_id || ((f.extras || {}).panel_metric),
+          status: f.status,
+          title: f.title,
+        };
+      });
+    }
+    rows = rows.filter(function (r) {
+      return periodMatch(r.reporting_period) || !r.reporting_period || state.period === "ALL";
+    });
+    var html = rows
+      .map(function (r) {
+        return (
+          "<tr id=\"finding-" +
+          esc(r.finding_id) +
+          "\"><td>" +
+          findingAnchor(r.finding_id) +
+          "</td><td>" +
+          esc(r.source_module || "") +
+          "</td><td>" +
+          esc(r.finding_type || "") +
+          "</td><td>" +
+          esc(r.reporting_period || "—") +
+          "</td><td>" +
+          esc(r.metric_id || "—") +
+          "</td><td>" +
+          esc(r.status || "—") +
+          "</td><td>" +
+          esc(r.title || "") +
+          "</td></tr>"
+        );
+      })
+      .join("");
+    return (
+      "<h2>Original Findings Index</h2>" +
+      '<p class="dossier-meta">Compact summaries never replace these original FindingEnvelope identities. Click a finding ID from any section to jump here.</p>' +
+      '<table class="dossier-table"><thead><tr><th>Finding ID</th><th>Module</th><th>Type</th><th>Period</th><th>Metric</th><th>Status</th><th>Title</th></tr></thead><tbody>' +
+      html +
+      "</tbody></table>"
     );
   }
 
@@ -761,14 +1425,29 @@
           linkItems.push(
             '<a class="reporting-pill-link" href="' +
               esc(mid2Href) +
-              '">Mid-2 Reference Report (pre-generated on disk)</a>'
+              '">' +
+              (companyId === "SYS"
+                ? "Mid-2 Reference Report (pre-generated on disk)"
+                : "Mid-2 Company Report") +
+              "</a>"
+          );
+        } else if (mod && mod.supported) {
+          // Trust (the SYS-only adapter) is unavailable, but Mid-2 covers this company-year.
+          linkItems.push(
+            '<span class="reporting-pill-link reporting-pill-link--disabled" title="Trust adapter covers SYS only">' +
+              "Trust · SYS only</span>"
+          );
+          linkItems.push(
+            '<a class="reporting-pill-link" href="' +
+              esc(mod.href || "/mid2?company=" + encodeURIComponent(companyId) + periodSuffix) +
+              '">Mid-2 Company Report</a>'
           );
         } else {
           linkItems.push(
             '<span class="reporting-pill-link reporting-pill-link--disabled" title="' +
               esc((mod && mod.message) || "SYS only") +
               '">Trust / Mid-2 Reference · unavailable (' +
-              esc((mod && mod.message) || "SYS FY2024–FY2025 only") +
+              esc((mod && mod.message) || "not in the Mid-2 eligibility registry") +
               ")</span>"
           );
         }
@@ -840,24 +1519,35 @@
     var map = {
       consolidated: panelIds(),
       trust: [
+        "dossier-toc",
         "dossier-modules",
         "dossier-trust",
         "dossier-verification",
         "dossier-metrics",
+        "dossier-interpretation",
+        "dossier-compact-signals",
         "dossier-temporal-consistency",
+        "dossier-evidence-limitations",
+        "dossier-findings-index",
         "dossier-methodology",
         "dossier-limitations",
       ],
       temporal: [
+        "dossier-toc",
         "dossier-modules",
         "dossier-temporal-anomalies",
         "dossier-causes",
+        "dossier-evidence-limitations",
+        "dossier-findings-index",
         "dossier-methodology",
         "dossier-limitations",
       ],
       cross_company: [
+        "dossier-toc",
         "dossier-modules",
         "dossier-ccai",
+        "dossier-evidence-limitations",
+        "dossier-findings-index",
         "dossier-methodology",
         "dossier-limitations",
       ],
@@ -879,9 +1569,53 @@
     }
   }
 
+  function renderToc(presentation) {
+    var sections = ((presentation || {}).content || {}).section_index || [];
+    if (!sections.length) {
+      sections = [
+        { id: "executive", title: "Executive Financial Intelligence Summary" },
+        { id: "coverage", title: "Research Coverage and Module Status" },
+        { id: "trust", title: "Report Trust Intelligence" },
+        { id: "interpretation", title: "Historical Financial Interpretation" },
+        { id: "temporal", title: "Temporal Anomaly Intelligence" },
+        { id: "ccai", title: "Cross-Company Intelligence" },
+        { id: "scenarios", title: "Scenario-Aware Synthesis" },
+        { id: "compact", title: "Compact Signals" },
+        { id: "evidence", title: "Evidence and Limitations" },
+        { id: "findings", title: "Original Findings Index" },
+      ];
+    }
+    var map = {
+      executive: "dossier-executive",
+      coverage: "dossier-modules",
+      trust: "dossier-trust",
+      interpretation: "dossier-interpretation",
+      temporal: "dossier-temporal-anomalies",
+      ccai: "dossier-ccai",
+      scenarios: "dossier-relationships",
+      compact: "dossier-compact-signals",
+      evidence: "dossier-evidence-limitations",
+      findings: "dossier-findings-index",
+    };
+    var links = sections
+      .map(function (s) {
+        var target = map[s.id] || ("dossier-" + s.id);
+        return (
+          '<a class="dossier-toc__link" href="#' +
+          esc(target) +
+          '">' +
+          esc(s.title) +
+          "</a>"
+        );
+      })
+      .join("");
+    return "<h2>Contents</h2><nav class=\"dossier-toc__nav\" aria-label=\"Dossier sections\">" + links + "</nav>";
+  }
+
   function renderDossier(d) {
     state.dossier = d;
     var company = d.company || {};
+    var presentation = d.sections.consolidated_presentation || { content: {} };
     if (state.reportView !== "fraud") {
       var statusEl = document.getElementById("dossier-status");
       statusEl.innerHTML =
@@ -901,11 +1635,14 @@
         esc(state.reportView) +
         " · Period filter: " +
         esc(state.period) +
+        " · Original findings: " +
+        esc((d.findings || []).length) +
         "</p>";
     }
 
-    show("dossier-executive", renderExecutive(d.sections.executive_summary));
-    show("dossier-modules", renderModules(d.module_execution));
+    show("dossier-toc", renderToc(presentation));
+    show("dossier-executive", renderExecutive(d.sections.executive_summary, d));
+    show("dossier-modules", renderModules(d.module_execution, presentation));
     show(
       "dossier-context",
       renderContext(d.sections.company_and_reporting_context || { content: {} })
@@ -913,6 +1650,16 @@
     show(
       "dossier-trust",
       renderTrust(d.sections.financial_trust_assessment || { available: false, content: {} }, d)
+    );
+    show(
+      "dossier-interpretation",
+      renderInterpretation(
+        d.sections.financial_interpretation || { available: false, content: {} }
+      )
+    );
+    show(
+      "dossier-compact-signals",
+      renderCompactSignals(d.sections.compact_signals || { available: false, content: {} })
     );
     show(
       "dossier-verification",
@@ -947,6 +1694,16 @@
     show(
       "dossier-relationships",
       renderRelationships(d.sections.combined_findings_and_relationships || { content: {} })
+    );
+    show(
+      "dossier-evidence-limitations",
+      renderEvidenceLimitations(
+        d.sections.evidence_and_limitations || { content: { items: [] } }
+      )
+    );
+    show(
+      "dossier-findings-index",
+      renderFindingsIndex(presentation, d)
     );
     show(
       "dossier-attention",
@@ -1054,20 +1811,33 @@
         return r.json();
       })
       .then(function (body) {
+        // Canonical source: body.catalog.companies from /api/dossier/companies.
+        // Do not use body.companies (raw registry rows without eligibility flags).
         var catalog = (body.catalog && body.catalog.companies) || [];
         if (!catalog.length) {
-          catalog = [{ company_id: "SYS", display_name: "Systems Limited", dossier_supported: true }];
+          catalog = [{ company_id: "SYS", display_name: "Systems Limited", dossier_supported: true, coverage_class: "trust_only" }];
         }
-        select.innerHTML = catalog
-          .filter(function (c) {
-            return c.dossier_supported !== false;
-          })
+        var eligible = catalog.filter(function (c) {
+          return c.dossier_supported !== false;
+        });
+        select.innerHTML = eligible
           .map(function (c) {
             var lanes = [];
             if (c.mid2_trust_available || (c.lanes && c.lanes.mid2_trust)) lanes.push("Trust");
             if (c.cause_identification_available || (c.lanes && c.lanes.cause_identification))
               lanes.push("Causes");
             if (c.ccai_available || (c.lanes && c.lanes.ccai)) lanes.push("CCAI");
+            var trustOnly =
+              c.coverage_class === "trust_only" ||
+              (!c.coverage_class &&
+                lanes.indexOf("Trust") >= 0 &&
+                lanes.indexOf("Causes") < 0 &&
+                lanes.indexOf("CCAI") < 0);
+            var suffix = trustOnly
+              ? " [Trust-only]"
+              : lanes.length
+                ? " (" + lanes.join(", ") + ")"
+                : "";
             return (
               '<option value="' +
               esc(c.company_id) +
@@ -1075,11 +1845,12 @@
               esc(c.company_id) +
               " — " +
               esc(c.display_name || c.company_id) +
-              (lanes.length ? " (" + lanes.join(", ") + ")" : "") +
+              suffix +
               "</option>"
             );
           })
           .join("");
+        select.setAttribute("data-catalog-count", String(eligible.length));
         var initial = (params.get("company") || "SYS").toUpperCase();
         var hasMatch = [].some.call(select.options, function (o) { return o.value === initial; });
         if (hasMatch) {

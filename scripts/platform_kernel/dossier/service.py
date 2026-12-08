@@ -17,9 +17,12 @@ from platform_kernel.adapters.ccai_peer import (
     missing_artefacts as ccai_missing,
 )
 from platform_kernel.adapters.mid2_sys_trust import (
-    adapt_mid2_sys_trust,
+    adapt_mid2_trust,
+    default_trust_period,
     mid2_artefacts_available,
+    mid2_artefacts_available_for,
     missing_artefacts as mid2_missing,
+    missing_artefacts_for as mid2_missing_for,
 )
 from platform_kernel.dossier.assembler import assemble_dossier
 from platform_kernel.identity import get_company, list_companies, require_company
@@ -42,39 +45,54 @@ def build_company_dossier(company_id: str) -> dict[str, Any]:
     report_excerpt: str | None = None
     module_statuses: dict[str, dict[str, Any]] = {}
 
-    # Mid-2 Trust (SYS only).
-    if cid == "SYS":
-        if mid2_artefacts_available():
-            adapted = adapt_mid2_sys_trust(company_id="SYS")
-            findings.extend(adapted["findings"])
-            provenance["adapters"].append(adapted["provenance"])
-            summaries.update(adapted.get("summaries") or {})
-            analysis_run_ids.append(adapted["analysis_run_id"])
-            report_excerpt = adapted.get("report_excerpt")
-            module_statuses["mid2_trust"] = {
-                "module_id": "mid2_trust",
-                "label": "Report Trust Intelligence (Mid-2 SYS)",
-                "state": "completed_with_findings"
-                if adapted["findings"]
-                else "completed_no_findings",
-                "detail": "Adapted from Mid-2 gold artefacts.",
-                "finding_count": len(adapted["findings"]),
-            }
-        else:
-            module_statuses["mid2_trust"] = {
-                "module_id": "mid2_trust",
-                "label": "Report Trust Intelligence (Mid-2 SYS)",
-                "state": "integrated_not_run",
-                "detail": "Mid-2 adapter present but gold artefacts missing.",
-                "finding_count": 0,
-                "missing": mid2_missing(),
-            }
+    # Mid-2 Trust (company-year artefacts: SYS gold or data/companies/<T>/<P>/).
+    trust_lane = bool(company.lanes.get("mid2_trust")) or cid == "SYS"
+    trust_period = default_trust_period(cid) if trust_lane else None
+    if trust_lane and trust_period and mid2_artefacts_available_for(cid, trust_period):
+        # Stable run id (no wall-clock) so dossier assembly is deterministic across calls.
+        adapted = adapt_mid2_trust(
+            company_id=cid,
+            period=trust_period,
+            analysis_run_id=f"mid2-trust::{cid}::{trust_period}",
+            created_at="artefact-adapted",
+        )
+        findings.extend(adapted["findings"])
+        provenance["adapters"].append(adapted["provenance"])
+        summaries.update(adapted.get("summaries") or {})
+        analysis_run_ids.append(adapted["analysis_run_id"])
+        report_excerpt = adapted.get("report_excerpt")
+        module_statuses["mid2_trust"] = {
+            "module_id": "mid2_trust",
+            "label": "Report Trust Intelligence (Mid-2)",
+            "state": "completed_with_findings"
+            if adapted["findings"]
+            else "completed_no_findings",
+            "detail": (
+                f"Adapted from Mid-2 artefacts for {cid} {trust_period}"
+                + (" (SYS FY2025 curated gold)." if cid == "SYS" and trust_period == "FY2025"
+                   else " under data/companies/.")
+            ),
+            "finding_count": len(adapted["findings"]),
+            "reporting_period": trust_period,
+        }
+    elif trust_lane:
+        module_statuses["mid2_trust"] = {
+            "module_id": "mid2_trust",
+            "label": "Report Trust Intelligence (Mid-2)",
+            "state": "integrated_not_run",
+            "detail": (
+                f"Mid-2 Trust lane enabled for {cid} but required artefacts are missing"
+                + (f" for period {trust_period}." if trust_period else ".")
+            ),
+            "finding_count": 0,
+            "missing": mid2_missing_for(cid, trust_period) if trust_period else mid2_missing(),
+        }
     else:
         module_statuses["mid2_trust"] = {
             "module_id": "mid2_trust",
-            "label": "Report Trust Intelligence (Mid-2 SYS)",
+            "label": "Report Trust Intelligence (Mid-2)",
             "state": "not_integrated",
-            "detail": "Mid-2 Trust adapter applies to SYS only.",
+            "detail": "Mid-2 Trust lane is not enabled for this company in the platform registry.",
             "finding_count": 0,
         }
 
@@ -173,10 +191,26 @@ def build_company_dossier(company_id: str) -> dict[str, Any]:
     )
 
 
+def _coverage_class(*, trust_ok: bool, causes_ok: bool, ccai_ok: bool) -> str:
+    """Honest dossier coverage label from integrated lane availability."""
+    if trust_ok and not causes_ok and not ccai_ok:
+        return "trust_only"
+    if trust_ok and causes_ok and ccai_ok:
+        return "complete"
+    if trust_ok or causes_ok or ccai_ok:
+        return "partial"
+    return "unsupported"
+
+
 def dossier_catalog() -> dict[str, Any]:
     companies = []
     for c in list_companies():
-        trust_ok = c.company_id == "SYS" and mid2_artefacts_available()
+        trust_period = default_trust_period(c.company_id) if (
+            bool(c.lanes.get("mid2_trust")) or c.company_id == "SYS"
+        ) else None
+        trust_ok = bool(
+            trust_period and mid2_artefacts_available_for(c.company_id, trust_period)
+        )
         causes_ok = bool(c.lanes.get("cause_identification")) and causes_artefacts_available()
         ccai_ok = bool(c.lanes.get("ccai")) and ccai_artefacts_available()
         companies.append(
@@ -184,8 +218,12 @@ def dossier_catalog() -> dict[str, Any]:
                 "company_id": c.company_id,
                 "display_name": c.display_name,
                 "dossier_supported": trust_ok or causes_ok or ccai_ok or c.company_id == "SYS",
+                "coverage_class": _coverage_class(
+                    trust_ok=trust_ok, causes_ok=causes_ok, ccai_ok=ccai_ok
+                ),
                 "lanes": c.lanes,
                 "mid2_trust_available": trust_ok,
+                "mid2_trust_period": trust_period if trust_ok else None,
                 "cause_identification_available": causes_ok,
                 "ccai_available": ccai_ok,
             }
@@ -204,8 +242,12 @@ def company_supported(company_id: str) -> bool:
     company = get_company(company_id)
     if company is None:
         return False
-    if company.company_id == "SYS":
-        return mid2_artefacts_available() or causes_artefacts_available()
+    trust_period = default_trust_period(company.company_id) if (
+        bool(company.lanes.get("mid2_trust")) or company.company_id == "SYS"
+    ) else None
+    trust_ok = bool(
+        trust_period and mid2_artefacts_available_for(company.company_id, trust_period)
+    )
     causes_ok = bool(company.lanes.get("cause_identification")) and causes_artefacts_available()
     ccai_ok = bool(company.lanes.get("ccai")) and ccai_artefacts_available()
-    return causes_ok or ccai_ok
+    return trust_ok or causes_ok or ccai_ok

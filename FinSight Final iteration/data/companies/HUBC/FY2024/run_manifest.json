@@ -1,0 +1,159 @@
+{
+  "ticker": "HUBC",
+  "period": "FY2024",
+  "prior_period": "FY2023",
+  "report_type": "company_report",
+  "basis": "consolidated",
+  "tier": 3,
+  "generated_at": "2026-12-08T12:19:37.623449+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "HUBC_FY2024_CONSOL_FP_current_assets_CMP_2023",
+    "HUBC_FY2024_CONSOL_FP_current_assets_CUR_2024",
+    "HUBC_FY2024_CONSOL_FP_current_liabilities_CMP_2023",
+    "HUBC_FY2024_CONSOL_FP_current_liabilities_CUR_2024",
+    "HUBC_FY2024_CONSOL_FP_total_assets_CMP_2023",
+    "HUBC_FY2024_CONSOL_FP_total_assets_CUR_2024",
+    "HUBC_FY2024_CONSOL_PL_gross_profit_CMP_2023",
+    "HUBC_FY2024_CONSOL_PL_gross_profit_CUR_2024",
+    "HUBC_FY2024_CONSOL_PL_operating_profit_CMP_2023",
+    "HUBC_FY2024_CONSOL_PL_operating_profit_CUR_2024",
+    "HUBC_FY2024_CONSOL_PL_profit_after_tax_CMP_2023",
+    "HUBC_FY2024_CONSOL_PL_profit_after_tax_CUR_2024",
+    "HUBC_FY2024_CONSOL_PL_revenue_CMP_2023",
+    "HUBC_FY2024_CONSOL_PL_revenue_CUR_2024"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [],
+  "registry_entry": {
+    "ticker": "HUBC",
+    "name": "The Hub Power Company Limited",
+    "sector": "power_generation",
+    "period": "FY2024",
+    "prior_period": "FY2023",
+    "basis": "consolidated",
+    "fiscal_year_end": "2024-06-30",
+    "tier": 3,
+    "eligible": true,
+    "completeness": "partial",
+    "periods_in_report": [
+      "FY2024",
+      "FY2023"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2024 annual report, comparative column",
+      "independent_prior_filing": false
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": false,
+    "source_flags": [],
+    "reasons": [
+      "missing or inconsistent required fields: FY2024 CostOfRevenue, FY2024 TotalLiabilities, FY2024 TotalEquity, FY2023 CostOfRevenue, FY2023 TotalLiabilities, FY2023 TotalEquity"
+    ],
+    "field_status": {
+      "FY2024": {
+        "reported": 5,
+        "derived": 0,
+        "missing": 3,
+        "inconsistent": 0
+      },
+      "FY2023": {
+        "reported": 5,
+        "derived": 0,
+        "missing": 3,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 10,
+        "moderate": 4
+      },
+      "pdfs": {
+        "data/raw/company_expansion/power_generation/HUBC/annual/FY2024.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 14,
+      "text_matched": 14,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": []
+  },
+  "verification_summary": {
+    "total_claims": 15,
+    "supported": 15,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 15,
+    "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
+    "limited_independence_supported": 0,
+    "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/HUBC/FY2024/HUBC_FY2024_annual.json",
+      "sha256": "48326699c42e369befbf63991dccd9456f6a4f4987d391794701f1a82840882b"
+    },
+    "clean_path": {
+      "path": "data/companies/HUBC/FY2024/HUBC_FY2024_cleaned.json",
+      "sha256": "d7a562489173739df8aaf58c31c91772a45e72317a5d0848d2b8d01fd41302ee"
+    },
+    "validation_path": {
+      "path": "data/companies/HUBC/FY2024/HUBC_FY2024_validation.json",
+      "sha256": "9665dd4bb430477db086cfa1167dbd7d8fc71d721e0860d514b71c44b0c3b553"
+    },
+    "metrics_path": {
+      "path": "data/companies/HUBC/FY2024/HUBC_FY2024_metrics.json",
+      "sha256": "952298e60f4f559644f688c31d727a56888e111f274beeaf5fe666ca2fe5b286"
+    },
+    "reference_path": {
+      "path": "data/companies/HUBC/FY2024/HUBC_FY2024_independent_reference.json",
+      "sha256": "905c27bec9c08b5c52af65123443f99f0a5b44d79aed6511f1a73f2968047970"
+    },
+    "report_txt_path": {
+      "path": "data/companies/HUBC/FY2024/HUBC_FY2024_report.txt",
+      "sha256": "2b9e90dd1c82e798b7ba0428e251bcc095c50e19004268a90d85c07b8774d312"
+    },
+    "report_json_path": {
+      "path": "data/companies/HUBC/FY2024/HUBC_FY2024_report.json",
+      "sha256": "1d4cddc8fd6cf849eb8331e56c585cdc5867fd36ed241daaa546e42f634d450e"
+    },
+    "claims_path": {
+      "path": "data/companies/HUBC/FY2024/HUBC_FY2024_claims.json",
+      "sha256": "90c0db3a80cee542238a192f0e265585d1b45af95e3d97bacc720ad7f3963e2e"
+    },
+    "verification_path": {
+      "path": "data/companies/HUBC/FY2024/HUBC_FY2024_verification.json",
+      "sha256": "390f8a9b579e21f5fc3abe51f3fce581864f09987d197d60b32bec14f80e41b3"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/HUBC/FY2024/HUBC_FY2024_independent_verification.json",
+      "sha256": "db2544c9513693f1aed11a736da04ef1d26fe4763f2b3bcebd9266d8b4ab8d6d"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/HUBC/FY2024/HUBC_FY2024_pdf_verification.json",
+      "sha256": "6522c4caa6c8d13d2a24a48f2abf07294c562ca109243666b13f96b4a73b5317"
+    },
+    "refinement_path": {
+      "path": "data/companies/HUBC/FY2024/HUBC_FY2024_refinement.json",
+      "sha256": "8e09bbf62ed14fd859b086054a59890b7ad422ad55d6350ef051d34d627b1970"
+    },
+    "summary_path": {
+      "path": "data/companies/HUBC/FY2024/HUBC_FY2024_mid2_pipeline_summary.json",
+      "sha256": "0732e91c31ae96b5a1d6c75f1e352d7db3ab46df2deb461b26ffd89fb502e159"
+    }
+  }
+}

@@ -1,0 +1,569 @@
+{
+  "entity": "KTML",
+  "name": "Kohinoor Textile Mills Limited",
+  "currency": "PKR",
+  "basis": "consolidated",
+  "period_kind": "annual",
+  "comparison": "FY2023 vs FY2022",
+  "metrics_by_period": {
+    "FY2022": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2022",
+        "value": 27.42581277184441,
+        "rounded": 27.43,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "KTML-FY2022-GrossProfit",
+          "KTML-FY2022-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "GrossProfit": 24128288000.0,
+          "Revenue": 87976565000.0
+        },
+        "source_document": "AR2023",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "GrossProfitMargin",
+            "period": "FY2022",
+            "value": 27.42581277184441,
+            "rounded": 27.43,
+            "unit": "percent",
+            "formula": "GrossProfit / Revenue * 100",
+            "inputs": [
+              "KTML-FY2022-GrossProfit",
+              "KTML-FY2022-Revenue"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "input_values": {
+              "GrossProfit": 24128288000.0,
+              "Revenue": 87976565000.0
+            },
+            "source_document": "AR2022",
+            "available": true
+          },
+          "restated": {
+            "metric": "GrossProfitMargin",
+            "period": "FY2022",
+            "value": 27.42581277184441,
+            "rounded": 27.43,
+            "unit": "percent",
+            "formula": "GrossProfit / Revenue * 100",
+            "inputs": [
+              "KTML-FY2022-GrossProfit",
+              "KTML-FY2022-Revenue"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "GrossProfit": 24128288000.0,
+              "Revenue": 87976565000.0
+            },
+            "source_document": "AR2023",
+            "available": true
+          }
+        }
+      },
+      "NetProfitMargin": {
+        "metric": "NetProfitMargin",
+        "period": "FY2022",
+        "value": 6.0588703366629515,
+        "rounded": 6.06,
+        "unit": "percent",
+        "formula": "NetIncome / Revenue * 100",
+        "inputs": [
+          "KTML-FY2022-NetIncome",
+          "KTML-FY2022-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2022",
+        "value": 0.9689550434031685,
+        "rounded": 0.97,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "KTML-FY2022-TotalLiabilities",
+          "KTML-FY2022-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "TotalLiabilities": 55114783000.0,
+          "TotalEquity": 56880640000.0
+        },
+        "source_document": "AR2023",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "DebtToEquity",
+            "period": "FY2022",
+            "value": 0.9689550434031685,
+            "rounded": 0.97,
+            "unit": "ratio",
+            "formula": "TotalLiabilities / TotalEquity",
+            "inputs": [
+              "KTML-FY2022-TotalLiabilities",
+              "KTML-FY2022-TotalEquity"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "input_values": {
+              "TotalLiabilities": 55114783000.0,
+              "TotalEquity": 56880640000.0
+            },
+            "source_document": "AR2022",
+            "available": true
+          },
+          "restated": {
+            "metric": "DebtToEquity",
+            "period": "FY2022",
+            "value": 0.9689550434031685,
+            "rounded": 0.97,
+            "unit": "ratio",
+            "formula": "TotalLiabilities / TotalEquity",
+            "inputs": [
+              "KTML-FY2022-TotalLiabilities",
+              "KTML-FY2022-TotalEquity"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "TotalLiabilities": 55114783000.0,
+              "TotalEquity": 56880640000.0
+            },
+            "source_document": "AR2023",
+            "available": true
+          }
+        }
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2022",
+        "value": 1.3835925854644875,
+        "rounded": 1.38,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "KTML-FY2022-CurrentAssets",
+          "KTML-FY2022-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "CurrentAssets": 38209701000.0,
+          "CurrentLiabilities": 27616295000.0
+        },
+        "source_document": "AR2023",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "CurrentRatio",
+            "period": "FY2022",
+            "value": 1.3835925854644875,
+            "rounded": 1.38,
+            "unit": "ratio",
+            "formula": "CurrentAssets / CurrentLiabilities",
+            "inputs": [
+              "KTML-FY2022-CurrentAssets",
+              "KTML-FY2022-CurrentLiabilities"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "input_values": {
+              "CurrentAssets": 38209701000.0,
+              "CurrentLiabilities": 27616295000.0
+            },
+            "source_document": "AR2022",
+            "available": true
+          },
+          "restated": {
+            "metric": "CurrentRatio",
+            "period": "FY2022",
+            "value": 1.3835925854644875,
+            "rounded": 1.38,
+            "unit": "ratio",
+            "formula": "CurrentAssets / CurrentLiabilities",
+            "inputs": [
+              "KTML-FY2022-CurrentAssets",
+              "KTML-FY2022-CurrentLiabilities"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "CurrentAssets": 38209701000.0,
+              "CurrentLiabilities": 27616295000.0
+            },
+            "source_document": "AR2023",
+            "available": true
+          }
+        }
+      }
+    },
+    "FY2023": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2023",
+        "value": 24.778868876959198,
+        "rounded": 24.78,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "KTML-FY2023-GrossProfit",
+          "KTML-FY2023-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2023",
+        "available": true
+      },
+      "NetProfitMargin": {
+        "metric": "NetProfitMargin",
+        "period": "FY2023",
+        "value": 8.825128646198579,
+        "rounded": 8.83,
+        "unit": "percent",
+        "formula": "NetIncome / Revenue * 100",
+        "inputs": [
+          "KTML-FY2023-NetIncome",
+          "KTML-FY2023-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2023",
+        "value": 0.9845589925020093,
+        "rounded": 0.98,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "KTML-FY2023-TotalLiabilities",
+          "KTML-FY2023-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2023",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2023",
+        "value": 1.49196063514061,
+        "rounded": 1.49,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "KTML-FY2023-CurrentAssets",
+          "KTML-FY2023-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2023",
+        "available": true
+      },
+      "RevenueGrowth": {
+        "metric": "RevenueGrowth",
+        "period": "FY2023",
+        "value": 18.349326323436248,
+        "rounded": 18.35,
+        "unit": "percent",
+        "formula": "(FY2023 Revenue - FY2022 Revenue) / abs(FY2022 Revenue) * 100",
+        "inputs": [
+          "KTML-FY2023-Revenue",
+          "KTML-FY2022-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      }
+    }
+  },
+  "dual_basis_fy2024_ratios": {
+    "original": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2022",
+        "value": 27.42581277184441,
+        "rounded": 27.43,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "KTML-FY2022-GrossProfit",
+          "KTML-FY2022-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "input_values": {
+          "GrossProfit": 24128288000.0,
+          "Revenue": 87976565000.0
+        },
+        "source_document": "AR2022",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2022",
+        "value": 0.9689550434031685,
+        "rounded": 0.97,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "KTML-FY2022-TotalLiabilities",
+          "KTML-FY2022-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "input_values": {
+          "TotalLiabilities": 55114783000.0,
+          "TotalEquity": 56880640000.0
+        },
+        "source_document": "AR2022",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2022",
+        "value": 1.3835925854644875,
+        "rounded": 1.38,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "KTML-FY2022-CurrentAssets",
+          "KTML-FY2022-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "input_values": {
+          "CurrentAssets": 38209701000.0,
+          "CurrentLiabilities": 27616295000.0
+        },
+        "source_document": "AR2022",
+        "available": true
+      }
+    },
+    "restated": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2022",
+        "value": 27.42581277184441,
+        "rounded": 27.43,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "KTML-FY2022-GrossProfit",
+          "KTML-FY2022-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "GrossProfit": 24128288000.0,
+          "Revenue": 87976565000.0
+        },
+        "source_document": "AR2023",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2022",
+        "value": 0.9689550434031685,
+        "rounded": 0.97,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "KTML-FY2022-TotalLiabilities",
+          "KTML-FY2022-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "TotalLiabilities": 55114783000.0,
+          "TotalEquity": 56880640000.0
+        },
+        "source_document": "AR2023",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2022",
+        "value": 1.3835925854644875,
+        "rounded": 1.38,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "KTML-FY2022-CurrentAssets",
+          "KTML-FY2022-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "CurrentAssets": 38209701000.0,
+          "CurrentLiabilities": 27616295000.0
+        },
+        "source_document": "AR2023",
+        "available": true
+      }
+    }
+  },
+  "headline_fy2025": {
+    "RevenueGrowth": 18.35,
+    "GrossProfitMargin": 24.78,
+    "NetProfitMargin": 8.83,
+    "DebtToEquity": 0.98,
+    "CurrentRatio": 1.49
+  },
+  "benchmarks": {
+    "all_match": null,
+    "results": [],
+    "note": "No external benchmark exists for this company-year."
+  },
+  "current_period": "FY2023",
+  "prior_period": "FY2022",
+  "extended_metrics_by_period": {
+    "FY2022": {
+      "OperatingMargin": {
+        "metric": "OperatingMargin",
+        "period": "FY2022",
+        "value": 14.752990185511337,
+        "rounded": 14.75,
+        "unit": "percent",
+        "formula": "OperatingProfit / Revenue * 100",
+        "inputs": [
+          "KTML-FY2022-OperatingProfit",
+          "KTML-FY2022-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "OperatingProfit": 12979174000.0,
+          "Revenue": 87976565000.0
+        },
+        "available": true
+      },
+      "ReturnOnAssets": {
+        "metric": "ReturnOnAssets",
+        "period": "FY2022",
+        "value": 4.759467715033319,
+        "rounded": 4.76,
+        "unit": "percent",
+        "formula": "NetIncome / TotalAssets * 100",
+        "inputs": [
+          "KTML-FY2022-NetIncome",
+          "KTML-FY2022-TotalAssets"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 5330386000.0,
+          "TotalAssets": 111995423000.0
+        },
+        "available": true
+      },
+      "ReturnOnEquity": {
+        "metric": "ReturnOnEquity",
+        "period": "FY2022",
+        "value": 9.371177961429407,
+        "rounded": 9.37,
+        "unit": "percent",
+        "formula": "NetIncome / TotalEquity * 100",
+        "inputs": [
+          "KTML-FY2022-NetIncome",
+          "KTML-FY2022-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 5330386000.0,
+          "TotalEquity": 56880640000.0
+        },
+        "available": true
+      }
+    },
+    "FY2023": {
+      "OperatingMargin": {
+        "metric": "OperatingMargin",
+        "period": "FY2023",
+        "value": 19.07385474668034,
+        "rounded": 19.07,
+        "unit": "percent",
+        "formula": "OperatingProfit / Revenue * 100",
+        "inputs": [
+          "KTML-FY2023-OperatingProfit",
+          "KTML-FY2023-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "OperatingProfit": 19859635000.0,
+          "Revenue": 104119672000.0
+        },
+        "available": true
+      },
+      "ReturnOnAssets": {
+        "metric": "ReturnOnAssets",
+        "period": "FY2023",
+        "value": 7.0389540249732665,
+        "rounded": 7.04,
+        "unit": "percent",
+        "formula": "NetIncome / TotalAssets * 100",
+        "inputs": [
+          "KTML-FY2023-NetIncome",
+          "KTML-FY2023-TotalAssets"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 9188695000.0,
+          "TotalAssets": 130540631000.0
+        },
+        "available": true
+      },
+      "ReturnOnEquity": {
+        "metric": "ReturnOnEquity",
+        "period": "FY2023",
+        "value": 13.969219508068909,
+        "rounded": 13.97,
+        "unit": "percent",
+        "formula": "NetIncome / TotalEquity * 100",
+        "inputs": [
+          "KTML-FY2023-NetIncome",
+          "KTML-FY2023-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 9188695000.0,
+          "TotalEquity": 65778156000.0
+        },
+        "available": true
+      }
+    }
+  },
+  "metrics_unavailable": []
+}

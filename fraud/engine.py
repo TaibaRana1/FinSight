@@ -172,7 +172,8 @@ def _cluster_point(t, feature, cluster_id, is_noise):
         "vendorName": t.get("vendorName", t["vendorId"]), "vendorId": t["vendorId"],
         "date": t.get("date", ""), "hourOfDay": t.get("hourOfDay", 12),
         "isWeekend": t.get("isWeekend", False),
-        "clusterId": cluster_id, "isNoise": is_noise, "plantedTag": t.get("plantedTag"),
+        "clusterId": cluster_id, "isNoise": is_noise,
+        # plantedTag is narration-only ground truth — never returned to API clients.
     }
 
 
@@ -1525,6 +1526,69 @@ def compute_risk(findings, compliance, ratios, cross_validation=None, structured
 # Orchestrator
 # ==========================================================================
 
+# Match the client-side ledger limits (static/fraud/fraud-app.js).
+MAX_LEDGER_ROWS = 25_000
+MAX_LEDGER_DOCS = 200
+MAX_DOC_BODY_CHARS = 100_000
+
+
+def ledger_payload_limit_error(transactions=None, docs=None):
+    """Return an error string if ledger payload exceeds demo limits, else None."""
+    if transactions is not None:
+        if not isinstance(transactions, list):
+            return "Ledger transactions must be a JSON array."
+        if len(transactions) > MAX_LEDGER_ROWS:
+            return (
+                f"Ledger exceeds the {MAX_LEDGER_ROWS:,}-row server limit "
+                f"({len(transactions):,} rows received)."
+            )
+    if docs is not None:
+        if not isinstance(docs, list):
+            return "Ledger documents must be a JSON array."
+        if len(docs) > MAX_LEDGER_DOCS:
+            return (
+                f"Document list exceeds the {MAX_LEDGER_DOCS}-document server limit "
+                f"({len(docs)} received)."
+            )
+        for d in docs:
+            if isinstance(d, dict) and isinstance(d.get("body"), str):
+                if len(d["body"]) > MAX_DOC_BODY_CHARS:
+                    return (
+                        f"Document body exceeds the {MAX_DOC_BODY_CHARS:,}-character "
+                        "server limit."
+                    )
+    return None
+
+
+def _public_transaction(t):
+    """Copy a transaction without planted ground-truth tags."""
+    return {
+        "id": t["id"],
+        "date": t.get("date") or "",
+        "vendorId": t["vendorId"],
+        "vendorName": t.get("vendorName") or t["vendorId"],
+        "amount": t["amount"],
+        "category": t.get("category") or "",
+        "department": t.get("department") or "",
+        "approver": t.get("approver") or "",
+        "hourOfDay": t.get("hourOfDay", 12),
+        "isWeekend": bool(t.get("isWeekend")),
+    }
+
+
+def _public_document(d):
+    """Copy a document without planted ground-truth tags."""
+    return {
+        "id": d["id"], "kind": d["kind"],
+        "title": d.get("title") or "",
+        "from": d.get("from") or "",
+        "to": d.get("to") or "",
+        "date": d.get("date") or "",
+        "amount": d.get("amount"),
+        "body": d["body"],
+    }
+
+
 def _sanitize_transactions(rows):
     out = []
     for t in rows or []:
@@ -1537,7 +1601,7 @@ def _sanitize_transactions(rows):
             continue
         if not isinstance(t.get("vendorId"), str) or not t["vendorId"].strip():
             continue
-        out.append({
+        out.append(_public_transaction({
             "id": t["id"].strip(),
             "date": t.get("date") if isinstance(t.get("date"), str) else "",
             "vendorId": t["vendorId"].strip(),
@@ -1548,8 +1612,7 @@ def _sanitize_transactions(rows):
             "approver": t.get("approver") if isinstance(t.get("approver"), str) else "",
             "hourOfDay": t.get("hourOfDay") if isinstance(t.get("hourOfDay"), (int, float)) else 12,
             "isWeekend": t.get("isWeekend") if isinstance(t.get("isWeekend"), bool) else False,
-            "plantedTag": t.get("plantedTag"),
-        })
+        }))
     return out
 
 
@@ -1565,15 +1628,18 @@ def _sanitize_documents(rows):
             continue
         if d.get("kind") not in valid_kinds:
             continue
-        out.append({
+        body = d["body"]
+        if len(body) > MAX_DOC_BODY_CHARS:
+            body = body[:MAX_DOC_BODY_CHARS]
+        out.append(_public_document({
             "id": d["id"].strip(), "kind": d["kind"],
             "title": d.get("title") if isinstance(d.get("title"), str) else "",
             "from": d.get("from") if isinstance(d.get("from"), str) else "",
             "to": d.get("to") if isinstance(d.get("to"), str) else "",
             "date": d.get("date") if isinstance(d.get("date"), str) else "",
             "amount": d.get("amount") if isinstance(d.get("amount"), (int, float)) else None,
-            "body": d["body"], "plantedTag": d.get("plantedTag"),
-        })
+            "body": body,
+        }))
     return out
 
 
@@ -1729,8 +1795,10 @@ def smart_audit(report_type, findings, mode, history_note, confirmed_alert_count
         "signalCounts": counts, "riskTrend": risk_trend,
         "historyComparison": comparison, "historySource": "in_memory_process",
         "historyMode": mode,
-        "historyNote": history_note, "historyPersisted": True,
-        "historyDatabaseAvailable": True,
+        "historyNote": history_note,
+        # Honest flags: history is process-local memory, not a durable database.
+        "historyPersisted": False,
+        "historyDatabaseAvailable": False,
         "reviewPackage": review_package, "nextReview": next_review,
         "adaptationNote": cfg["note"],
     }
@@ -1825,32 +1893,41 @@ def run_analysis(report_type, role, graph_source="planted", transactions=None, d
          "summary": "Not available — financial statements / report claims not provided for this ledger", "itemCount": 0}
     )
 
+    # Never leak planted ground-truth tags to API clients (engines never read them).
+    public_txs = [_public_transaction(t) for t in txs]
+    public_docs = [_public_document(d) for d in docs_list]
+
     return {
         "runId": run_id, "generatedAt": generated_at, "reportType": report_type,
         "entity": entity_meta["entity"], "entityName": entity_meta["entityName"], "currency": entity_meta["currency"],
         "graphSource": graph_source, "graphSourceLabel": graph_source_label,
         "transactionSource": transaction_source, "documentSource": document_source,
-        "documents": docs_list, "transactions": txs,
+        "documents": public_docs, "transactions": public_txs,
         "ledgerGraphMeta": ledger_meta,
         "pipelines": [
             {"id": "structured", "name": f"Structured Pipeline (DBSCAN · {transaction_source})", "status": structured_status,
              "summary": structured_summary, "itemCount": len(structured["points"])},
             {"id": "graph", "name": f"Graph Analysis ({graph_source_label})", "status": graph_status,
              "summary": graph_summary, "itemCount": len(graph["nodes"])},
-            {"id": "llm", "name": "Optional document contextual scan", "status": "ok",
-             "summary": (f"{len(docs_list)} demo documents available for optional separate scan (LLM or regex) — results do not feed the risk score"
+            {"id": "document_scan", "name": "Optional document contextual scan", "status": "ok",
+             "summary": (f"{len(docs_list)} demo documents available for optional separate regex scan — results do not feed the risk score"
                          if graph_source != "ledger" else
                          ("No uploaded documents — optional scan idle; planted demo docs not used; does not affect risk score" if not docs_list
-                          else f"{len(docs_list)} uploaded document(s) available for optional separate scan (LLM or regex) — results do not feed the risk score")),
+                          else f"{len(docs_list)} uploaded document(s) available for optional separate regex scan — results do not feed the risk score")),
              "itemCount": len(docs_list)},
-            {"id": "agents", "name": "Multi-Agent Layer", "status": "alert" if critical_alerts else "warn",
-             "summary": f"{len(all_findings)} findings from {len(agents)} specialised agents", "itemCount": len(agents)},
+            {"id": "agents", "name": "Multi-Agent Layer (rule-based)", "status": "alert" if critical_alerts else "warn",
+             "summary": f"{len(all_findings)} findings from {len(agents)} specialised rule-based agents", "itemCount": len(agents)},
             claims_pipeline,
         ],
         "structured": structured, "graph": graph, "agents": agents,
         "compliance": compliance, "ratios": ratios, "crossValidation": cross_validation,
         "risk": risk, "smartAudit": smart, "claimVerification": claim_verification,
-        "historyPersisted": {"ok": True, "storage": "in_memory_process"},
+        "historyPersisted": {
+            "ok": True,
+            "storage": "in_memory_process",
+            "durable": False,
+            "note": "Recorded in server process memory only; resets on Flask restart.",
+        },
         "inputFingerprint": fingerprint_transactions(txs),
     }
 

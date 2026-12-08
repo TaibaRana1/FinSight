@@ -1,0 +1,555 @@
+{
+  "entity": "MLCF",
+  "name": "Maple Leaf Cement Factory Limited",
+  "currency": "PKR",
+  "basis": "consolidated",
+  "period_kind": "annual",
+  "comparison": "FY2024 vs FY2023",
+  "metrics_by_period": {
+    "FY2023": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2023",
+        "value": 31.19301040693201,
+        "rounded": 31.19,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "MLCF-FY2023-GrossProfit",
+          "MLCF-FY2023-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "GrossProfit": 19363142000.0,
+          "Revenue": 62075259000.0
+        },
+        "source_document": "AR2024",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "GrossProfitMargin",
+            "period": "FY2023",
+            "value": 28.374501023024322,
+            "rounded": 28.37,
+            "unit": "percent",
+            "formula": "GrossProfit / Revenue * 100",
+            "inputs": [
+              "MLCF-FY2023-GrossProfit",
+              "MLCF-FY2023-Revenue"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "input_values": {
+              "GrossProfit": 17613545000.0,
+              "Revenue": 62075259000.0
+            },
+            "source_document": "AR2023",
+            "available": true
+          },
+          "restated": {
+            "metric": "GrossProfitMargin",
+            "period": "FY2023",
+            "value": 31.19301040693201,
+            "rounded": 31.19,
+            "unit": "percent",
+            "formula": "GrossProfit / Revenue * 100",
+            "inputs": [
+              "MLCF-FY2023-GrossProfit",
+              "MLCF-FY2023-Revenue"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "GrossProfit": 19363142000.0,
+              "Revenue": 62075259000.0
+            },
+            "source_document": "AR2024",
+            "available": true
+          }
+        }
+      },
+      "NetProfitMargin": {
+        "metric": "NetProfitMargin",
+        "period": "FY2023",
+        "value": 9.296396169688153,
+        "rounded": 9.3,
+        "unit": "percent",
+        "formula": "NetIncome / Revenue * 100",
+        "inputs": [
+          "MLCF-FY2023-NetIncome",
+          "MLCF-FY2023-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2023",
+        "value": 0.8695092217951069,
+        "rounded": 0.87,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "MLCF-FY2023-TotalLiabilities",
+          "MLCF-FY2023-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "TotalLiabilities": 41666135000.0,
+          "TotalEquity": 47919141000.0
+        },
+        "source_document": "AR2024",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "DebtToEquity",
+            "period": "FY2023",
+            "value": null,
+            "rounded": null,
+            "unit": "ratio",
+            "formula": "TotalLiabilities / TotalEquity",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "available": false,
+            "unavailable_reason": "Missing original inputs: TotalLiabilities, TotalEquity"
+          },
+          "restated": {
+            "metric": "DebtToEquity",
+            "period": "FY2023",
+            "value": 0.8695092217951069,
+            "rounded": 0.87,
+            "unit": "ratio",
+            "formula": "TotalLiabilities / TotalEquity",
+            "inputs": [
+              "MLCF-FY2023-TotalLiabilities",
+              "MLCF-FY2023-TotalEquity"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "TotalLiabilities": 41666135000.0,
+              "TotalEquity": 47919141000.0
+            },
+            "source_document": "AR2024",
+            "available": true
+          }
+        }
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2023",
+        "value": 1.5121808864781903,
+        "rounded": 1.51,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "MLCF-FY2023-CurrentAssets",
+          "MLCF-FY2023-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "CurrentAssets": 22755735000.0,
+          "CurrentLiabilities": 15048289000.0
+        },
+        "source_document": "AR2024",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "CurrentRatio",
+            "period": "FY2023",
+            "value": 1.5121808864781903,
+            "rounded": 1.51,
+            "unit": "ratio",
+            "formula": "CurrentAssets / CurrentLiabilities",
+            "inputs": [
+              "MLCF-FY2023-CurrentAssets",
+              "MLCF-FY2023-CurrentLiabilities"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "input_values": {
+              "CurrentAssets": 22755735000.0,
+              "CurrentLiabilities": 15048289000.0
+            },
+            "source_document": "AR2023",
+            "available": true
+          },
+          "restated": {
+            "metric": "CurrentRatio",
+            "period": "FY2023",
+            "value": 1.5121808864781903,
+            "rounded": 1.51,
+            "unit": "ratio",
+            "formula": "CurrentAssets / CurrentLiabilities",
+            "inputs": [
+              "MLCF-FY2023-CurrentAssets",
+              "MLCF-FY2023-CurrentLiabilities"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "CurrentAssets": 22755735000.0,
+              "CurrentLiabilities": 15048289000.0
+            },
+            "source_document": "AR2024",
+            "available": true
+          }
+        }
+      }
+    },
+    "FY2024": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2024",
+        "value": 33.75420985876978,
+        "rounded": 33.75,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "MLCF-FY2024-GrossProfit",
+          "MLCF-FY2024-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2024",
+        "available": true
+      },
+      "NetProfitMargin": {
+        "metric": "NetProfitMargin",
+        "period": "FY2024",
+        "value": 10.41314145889924,
+        "rounded": 10.41,
+        "unit": "percent",
+        "formula": "NetIncome / Revenue * 100",
+        "inputs": [
+          "MLCF-FY2024-NetIncome",
+          "MLCF-FY2024-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2024",
+        "value": 0.7407641290124568,
+        "rounded": 0.74,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "MLCF-FY2024-TotalLiabilities",
+          "MLCF-FY2024-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2024",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2024",
+        "value": 1.4386486972536425,
+        "rounded": 1.44,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "MLCF-FY2024-CurrentAssets",
+          "MLCF-FY2024-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2024",
+        "available": true
+      },
+      "RevenueGrowth": {
+        "metric": "RevenueGrowth",
+        "period": "FY2024",
+        "value": 7.051261759536113,
+        "rounded": 7.05,
+        "unit": "percent",
+        "formula": "(FY2024 Revenue - FY2023 Revenue) / abs(FY2023 Revenue) * 100",
+        "inputs": [
+          "MLCF-FY2024-Revenue",
+          "MLCF-FY2023-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      }
+    }
+  },
+  "dual_basis_fy2024_ratios": {
+    "original": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2023",
+        "value": 28.374501023024322,
+        "rounded": 28.37,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "MLCF-FY2023-GrossProfit",
+          "MLCF-FY2023-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "input_values": {
+          "GrossProfit": 17613545000.0,
+          "Revenue": 62075259000.0
+        },
+        "source_document": "AR2023",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2023",
+        "value": null,
+        "rounded": null,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "available": false,
+        "unavailable_reason": "Missing original inputs: TotalLiabilities, TotalEquity"
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2023",
+        "value": 1.5121808864781903,
+        "rounded": 1.51,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "MLCF-FY2023-CurrentAssets",
+          "MLCF-FY2023-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "input_values": {
+          "CurrentAssets": 22755735000.0,
+          "CurrentLiabilities": 15048289000.0
+        },
+        "source_document": "AR2023",
+        "available": true
+      }
+    },
+    "restated": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2023",
+        "value": 31.19301040693201,
+        "rounded": 31.19,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "MLCF-FY2023-GrossProfit",
+          "MLCF-FY2023-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "GrossProfit": 19363142000.0,
+          "Revenue": 62075259000.0
+        },
+        "source_document": "AR2024",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2023",
+        "value": 0.8695092217951069,
+        "rounded": 0.87,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "MLCF-FY2023-TotalLiabilities",
+          "MLCF-FY2023-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "TotalLiabilities": 41666135000.0,
+          "TotalEquity": 47919141000.0
+        },
+        "source_document": "AR2024",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2023",
+        "value": 1.5121808864781903,
+        "rounded": 1.51,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "MLCF-FY2023-CurrentAssets",
+          "MLCF-FY2023-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "CurrentAssets": 22755735000.0,
+          "CurrentLiabilities": 15048289000.0
+        },
+        "source_document": "AR2024",
+        "available": true
+      }
+    }
+  },
+  "headline_fy2025": {
+    "RevenueGrowth": 7.05,
+    "GrossProfitMargin": 33.75,
+    "NetProfitMargin": 10.41,
+    "DebtToEquity": 0.74,
+    "CurrentRatio": 1.44
+  },
+  "benchmarks": {
+    "all_match": null,
+    "results": [],
+    "note": "No external benchmark exists for this company-year."
+  },
+  "current_period": "FY2024",
+  "prior_period": "FY2023",
+  "extended_metrics_by_period": {
+    "FY2023": {
+      "OperatingMargin": {
+        "metric": "OperatingMargin",
+        "period": "FY2023",
+        "value": 21.062283445325615,
+        "rounded": 21.06,
+        "unit": "percent",
+        "formula": "OperatingProfit / Revenue * 100",
+        "inputs": [
+          "MLCF-FY2023-OperatingProfit",
+          "MLCF-FY2023-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "OperatingProfit": 13074467000.0,
+          "Revenue": 62075259000.0
+        },
+        "available": true
+      },
+      "ReturnOnAssets": {
+        "metric": "ReturnOnAssets",
+        "period": "FY2023",
+        "value": 6.4416411464759005,
+        "rounded": 6.44,
+        "unit": "percent",
+        "formula": "NetIncome / TotalAssets * 100",
+        "inputs": [
+          "MLCF-FY2023-NetIncome",
+          "MLCF-FY2023-TotalAssets"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 5770762000.0,
+          "TotalAssets": 89585276000.0
+        },
+        "available": true
+      },
+      "ReturnOnEquity": {
+        "metric": "ReturnOnEquity",
+        "period": "FY2023",
+        "value": 12.042707526831501,
+        "rounded": 12.04,
+        "unit": "percent",
+        "formula": "NetIncome / TotalEquity * 100",
+        "inputs": [
+          "MLCF-FY2023-NetIncome",
+          "MLCF-FY2023-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 5770762000.0,
+          "TotalEquity": 47919141000.0
+        },
+        "available": true
+      }
+    },
+    "FY2024": {
+      "OperatingMargin": {
+        "metric": "OperatingMargin",
+        "period": "FY2024",
+        "value": 21.58116519825605,
+        "rounded": 21.58,
+        "unit": "percent",
+        "formula": "OperatingProfit / Revenue * 100",
+        "inputs": [
+          "MLCF-FY2024-OperatingProfit",
+          "MLCF-FY2024-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "OperatingProfit": 14341191000.0,
+          "Revenue": 66452348000.0
+        },
+        "available": true
+      },
+      "ReturnOnAssets": {
+        "metric": "ReturnOnAssets",
+        "period": "FY2024",
+        "value": 6.896055534409406,
+        "rounded": 6.9,
+        "unit": "percent",
+        "formula": "NetIncome / TotalAssets * 100",
+        "inputs": [
+          "MLCF-FY2024-NetIncome",
+          "MLCF-FY2024-TotalAssets"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 6919777000.0,
+          "TotalAssets": 100343986000.0
+        },
+        "available": true
+      },
+      "ReturnOnEquity": {
+        "metric": "ReturnOnEquity",
+        "period": "FY2024",
+        "value": 12.004406105977722,
+        "rounded": 12.0,
+        "unit": "percent",
+        "formula": "NetIncome / TotalEquity * 100",
+        "inputs": [
+          "MLCF-FY2024-NetIncome",
+          "MLCF-FY2024-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 6919777000.0,
+          "TotalEquity": 57643643000.0
+        },
+        "available": true
+      }
+    }
+  },
+  "metrics_unavailable": []
+}

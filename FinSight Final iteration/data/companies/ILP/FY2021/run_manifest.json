@@ -1,0 +1,172 @@
+{
+  "ticker": "ILP",
+  "period": "FY2021",
+  "prior_period": "FY2020",
+  "report_type": "company_report",
+  "basis": "separate",
+  "tier": 2,
+  "generated_at": "2026-12-08T06:59:37.575650+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "ILP_FY2021_SEPARATE_FP_current_assets_CMP_2020",
+    "ILP_FY2021_SEPARATE_FP_current_assets_CUR_2021",
+    "ILP_FY2021_SEPARATE_FP_current_liabilities_CMP_2020",
+    "ILP_FY2021_SEPARATE_FP_current_liabilities_CUR_2021",
+    "ILP_FY2021_SEPARATE_FP_equity_CMP_2020",
+    "ILP_FY2021_SEPARATE_FP_equity_CUR_2021",
+    "ILP_FY2021_SEPARATE_FP_total_assets_CMP_2020",
+    "ILP_FY2021_SEPARATE_FP_total_assets_CUR_2021",
+    "ILP_FY2021_SEPARATE_PL_cost_of_sales_CMP_2020",
+    "ILP_FY2021_SEPARATE_PL_cost_of_sales_CUR_2021",
+    "ILP_FY2021_SEPARATE_PL_gross_profit_CMP_2020",
+    "ILP_FY2021_SEPARATE_PL_gross_profit_CUR_2021",
+    "ILP_FY2021_SEPARATE_PL_operating_profit_CMP_2020",
+    "ILP_FY2021_SEPARATE_PL_operating_profit_CUR_2021",
+    "ILP_FY2021_SEPARATE_PL_profit_after_tax_CMP_2020",
+    "ILP_FY2021_SEPARATE_PL_profit_after_tax_CUR_2021",
+    "ILP_FY2021_SEPARATE_PL_revenue_CMP_2020",
+    "ILP_FY2021_SEPARATE_PL_revenue_CUR_2021"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [
+    "FY2021 TotalLiabilities derived as TotalAssets - TotalEquity",
+    "FY2020 TotalLiabilities derived as TotalAssets - TotalEquity"
+  ],
+  "registry_entry": {
+    "ticker": "ILP",
+    "name": "Interloop Limited",
+    "sector": "textile",
+    "period": "FY2021",
+    "prior_period": "FY2020",
+    "basis": "separate",
+    "fiscal_year_end": "2021-06-30",
+    "tier": 2,
+    "eligible": true,
+    "completeness": "complete_with_derived",
+    "periods_in_report": [
+      "FY2021",
+      "FY2020"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2021 annual report, comparative column",
+      "independent_prior_filing": false
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": false,
+    "source_flags": [],
+    "reasons": [
+      "complete, with derived TotalLiabilities = TotalAssets - TotalEquity"
+    ],
+    "field_status": {
+      "FY2021": {
+        "reported": 7,
+        "derived": 1,
+        "missing": 0,
+        "inconsistent": 0
+      },
+      "FY2020": {
+        "reported": 7,
+        "derived": 1,
+        "missing": 0,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [
+      "FY2020 TotalLiabilities",
+      "FY2021 TotalLiabilities"
+    ],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 12,
+        "moderate": 6
+      },
+      "pdfs": {
+        "data/raw/psx/textile/ILP/annual/FY2021.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 18,
+      "text_matched": 18,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": [
+      "FY2021 TotalLiabilities derived as TotalAssets - TotalEquity",
+      "FY2020 TotalLiabilities derived as TotalAssets - TotalEquity"
+    ]
+  },
+  "verification_summary": {
+    "total_claims": 17,
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 15,
+    "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
+    "limited_independence_supported": 2,
+    "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/ILP/FY2021/ILP_FY2021_annual.json",
+      "sha256": "218ed2d67ebc2b6288f4d52f4c0cd703815a0c7d0e09da672e514b5d27273851"
+    },
+    "clean_path": {
+      "path": "data/companies/ILP/FY2021/ILP_FY2021_cleaned.json",
+      "sha256": "cc6831516e37da47f6e4442ed15523d8e6338af5ec0a3b6d82f3b9339ba20c02"
+    },
+    "validation_path": {
+      "path": "data/companies/ILP/FY2021/ILP_FY2021_validation.json",
+      "sha256": "1175ffcbd6421c0d1cab2a775808cc64fe2a20ae7145196c35024e7ce93c3563"
+    },
+    "metrics_path": {
+      "path": "data/companies/ILP/FY2021/ILP_FY2021_metrics.json",
+      "sha256": "db4830f32a0f00ae77434e4277affcfb06f1b02ae81e8fdd10c8e76a15c4d02f"
+    },
+    "reference_path": {
+      "path": "data/companies/ILP/FY2021/ILP_FY2021_independent_reference.json",
+      "sha256": "a8ae583026640fe3689bbc7b37c394c149c55fbba8375a9d20eadaaae4cbe477"
+    },
+    "report_txt_path": {
+      "path": "data/companies/ILP/FY2021/ILP_FY2021_report.txt",
+      "sha256": "e924bf46ead01f302d39a58bd099cd8eb7d76c05cf30947c786ec6cd82c68009"
+    },
+    "report_json_path": {
+      "path": "data/companies/ILP/FY2021/ILP_FY2021_report.json",
+      "sha256": "c68f20935d78a2aa46c6709718168ecb065df086e8bb6b41665964156beae6bf"
+    },
+    "claims_path": {
+      "path": "data/companies/ILP/FY2021/ILP_FY2021_claims.json",
+      "sha256": "98caad16489281c9531529ce35c862879354ca8240aa62b2988269b09191c522"
+    },
+    "verification_path": {
+      "path": "data/companies/ILP/FY2021/ILP_FY2021_verification.json",
+      "sha256": "0d573d79707cdefefbd6b5f3c1851e1c7e1abc53db62ed262d4194d49ce552fa"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/ILP/FY2021/ILP_FY2021_independent_verification.json",
+      "sha256": "af65bf552c0c39ca0404dc9e6302b39110a7212d21b75691989d303787367ebc"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/ILP/FY2021/ILP_FY2021_pdf_verification.json",
+      "sha256": "3cbe1487397f7aa854cfffa3c1528d0919b22d33c9be2174034b492fff82f862"
+    },
+    "refinement_path": {
+      "path": "data/companies/ILP/FY2021/ILP_FY2021_refinement.json",
+      "sha256": "8290b88646f0a5d54a080680f365692cfa95c4c846e614b3585c3db2336d2751"
+    },
+    "summary_path": {
+      "path": "data/companies/ILP/FY2021/ILP_FY2021_mid2_pipeline_summary.json",
+      "sha256": "a9fefdf5bb8300296c4d34a6ceceb1a003245275e6313aae7f61ff7c7212449d"
+    }
+  }
+}

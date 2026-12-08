@@ -1,0 +1,163 @@
+{
+  "ticker": "KML",
+  "period": "FY2021",
+  "prior_period": "FY2020",
+  "report_type": "company_report",
+  "basis": "separate",
+  "tier": 3,
+  "generated_at": "2026-12-08T06:59:48.549789+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "KML_FY2021_SEPARATE_FP_current_assets_CMP_2020",
+    "KML_FY2021_SEPARATE_FP_current_assets_CUR_2021",
+    "KML_FY2021_SEPARATE_FP_current_liabilities_CMP_2020",
+    "KML_FY2021_SEPARATE_FP_current_liabilities_CUR_2021",
+    "KML_FY2021_SEPARATE_FP_equity_CMP_2020",
+    "KML_FY2021_SEPARATE_FP_equity_CUR_2021",
+    "KML_FY2021_SEPARATE_FP_total_assets_CMP_2020",
+    "KML_FY2021_SEPARATE_FP_total_assets_CUR_2021",
+    "KML_FY2021_SEPARATE_FP_total_liabilities_CMP_2020",
+    "KML_FY2021_SEPARATE_FP_total_liabilities_CUR_2021",
+    "KML_FY2021_SEPARATE_PL_gross_profit_CMP_2020",
+    "KML_FY2021_SEPARATE_PL_gross_profit_CUR_2021",
+    "KML_FY2021_SEPARATE_PL_operating_profit_CMP_2020",
+    "KML_FY2021_SEPARATE_PL_operating_profit_CUR_2021",
+    "KML_FY2021_SEPARATE_PL_profit_after_tax_CMP_2020",
+    "KML_FY2021_SEPARATE_PL_profit_after_tax_CUR_2021",
+    "KML_FY2021_SEPARATE_PL_revenue_CMP_2020",
+    "KML_FY2021_SEPARATE_PL_revenue_CUR_2021"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [],
+  "registry_entry": {
+    "ticker": "KML",
+    "name": "Kohinoor Mills Limited",
+    "sector": "textile",
+    "period": "FY2021",
+    "prior_period": "FY2020",
+    "basis": "separate",
+    "fiscal_year_end": "2021-06-30",
+    "tier": 3,
+    "eligible": true,
+    "completeness": "partial",
+    "periods_in_report": [
+      "FY2021",
+      "FY2020"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2021 annual report, comparative column",
+      "independent_prior_filing": false
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": false,
+    "source_flags": [],
+    "reasons": [
+      "missing or inconsistent required fields: FY2021 CostOfRevenue, FY2020 CostOfRevenue"
+    ],
+    "field_status": {
+      "FY2021": {
+        "reported": 7,
+        "derived": 0,
+        "missing": 1,
+        "inconsistent": 0
+      },
+      "FY2020": {
+        "reported": 7,
+        "derived": 0,
+        "missing": 1,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 12,
+        "moderate": 6
+      },
+      "pdfs": {
+        "data/raw/psx/textile/KML/annual/FY2021.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 18,
+      "text_matched": 18,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": []
+  },
+  "verification_summary": {
+    "total_claims": 17,
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 17,
+    "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
+    "limited_independence_supported": 0,
+    "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/KML/FY2021/KML_FY2021_annual.json",
+      "sha256": "d8ad31e5703e9aa9ceb58f4823b351b5c90a045732e6ebb481deeea693cc04d3"
+    },
+    "clean_path": {
+      "path": "data/companies/KML/FY2021/KML_FY2021_cleaned.json",
+      "sha256": "7492abfc4be64d5de8f3ccabebfb98efd48a277af9c59baede9f14eebd2bdfac"
+    },
+    "validation_path": {
+      "path": "data/companies/KML/FY2021/KML_FY2021_validation.json",
+      "sha256": "56f56e6de9b582cdba5dcc22c805b361ea5aa8b531818ec778f59d167510a424"
+    },
+    "metrics_path": {
+      "path": "data/companies/KML/FY2021/KML_FY2021_metrics.json",
+      "sha256": "41ae1e80cccee0bff06560b8904c0f03dcee93060f107f67493e0fccab265b99"
+    },
+    "reference_path": {
+      "path": "data/companies/KML/FY2021/KML_FY2021_independent_reference.json",
+      "sha256": "3084e130be595e42102301e3e3d0d90e56c51d88d09b8758691e341c6a30821d"
+    },
+    "report_txt_path": {
+      "path": "data/companies/KML/FY2021/KML_FY2021_report.txt",
+      "sha256": "08e6f88b5337c70e1bfd33670865ca833d7703e6ad1724f81b40231cb41969bd"
+    },
+    "report_json_path": {
+      "path": "data/companies/KML/FY2021/KML_FY2021_report.json",
+      "sha256": "684af314823fda6e291fd3e09fabc4f3b47fcd583d4ee3e34660e34356a02b81"
+    },
+    "claims_path": {
+      "path": "data/companies/KML/FY2021/KML_FY2021_claims.json",
+      "sha256": "3745eb8c1807f96e3e975ad02afe545253204f6d1610bf7ec5d8aae7c3f19d30"
+    },
+    "verification_path": {
+      "path": "data/companies/KML/FY2021/KML_FY2021_verification.json",
+      "sha256": "37ea9aacc2018d8556949882d5c47642206d5ccaa139ffa14dc127cedd0abb84"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/KML/FY2021/KML_FY2021_independent_verification.json",
+      "sha256": "7a17f929b72a53ced3671910650671791a8dcec022d0aba2167335f27841d369"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/KML/FY2021/KML_FY2021_pdf_verification.json",
+      "sha256": "a7185195aa55b6cd3d7e56afbbe7c27d8666e42ddf0e7f1eb4eb3fd8c745fe4e"
+    },
+    "refinement_path": {
+      "path": "data/companies/KML/FY2021/KML_FY2021_refinement.json",
+      "sha256": "ecc51e6bfcb0cf98329fffb11605be058ce7718e0c2cbdac62fd3dfe2f354fbe"
+    },
+    "summary_path": {
+      "path": "data/companies/KML/FY2021/KML_FY2021_mid2_pipeline_summary.json",
+      "sha256": "7dc6ff9424b7262b1dd832e0ca60e14e2e2a05497a6ea4390412aeeab5b15185"
+    }
+  }
+}

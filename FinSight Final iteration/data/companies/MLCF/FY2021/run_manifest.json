@@ -1,0 +1,159 @@
+{
+  "ticker": "MLCF",
+  "period": "FY2021",
+  "prior_period": "FY2020",
+  "report_type": "company_report",
+  "basis": "consolidated",
+  "tier": 3,
+  "generated_at": "2026-12-08T07:00:11.149340+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "MLCF_FY2021_CONSOL_FP_current_assets_CMP_2020",
+    "MLCF_FY2021_CONSOL_FP_current_assets_CUR_2021",
+    "MLCF_FY2021_CONSOL_FP_current_liabilities_CMP_2020",
+    "MLCF_FY2021_CONSOL_FP_current_liabilities_CUR_2021",
+    "MLCF_FY2021_CONSOL_FP_total_assets_CMP_2020",
+    "MLCF_FY2021_CONSOL_FP_total_assets_CUR_2021",
+    "MLCF_FY2021_CONSOL_PL_cost_of_sales_CMP_2020",
+    "MLCF_FY2021_CONSOL_PL_cost_of_sales_CUR_2021",
+    "MLCF_FY2021_CONSOL_PL_gross_profit_CMP_2020",
+    "MLCF_FY2021_CONSOL_PL_gross_profit_CUR_2021",
+    "MLCF_FY2021_CONSOL_PL_profit_after_tax_CMP_2020",
+    "MLCF_FY2021_CONSOL_PL_profit_after_tax_CUR_2021",
+    "MLCF_FY2021_CONSOL_PL_revenue_CMP_2020",
+    "MLCF_FY2021_CONSOL_PL_revenue_CUR_2021"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [],
+  "registry_entry": {
+    "ticker": "MLCF",
+    "name": "Maple Leaf Cement Factory Limited",
+    "sector": "cement",
+    "period": "FY2021",
+    "prior_period": "FY2020",
+    "basis": "consolidated",
+    "fiscal_year_end": "2021-06-30",
+    "tier": 3,
+    "eligible": true,
+    "completeness": "partial",
+    "periods_in_report": [
+      "FY2021",
+      "FY2020"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2021 annual report, comparative column",
+      "independent_prior_filing": false
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": false,
+    "source_flags": [],
+    "reasons": [
+      "missing or inconsistent required fields: FY2021 TotalLiabilities, FY2021 TotalEquity, FY2020 TotalLiabilities, FY2020 TotalEquity"
+    ],
+    "field_status": {
+      "FY2021": {
+        "reported": 6,
+        "derived": 0,
+        "missing": 2,
+        "inconsistent": 0
+      },
+      "FY2020": {
+        "reported": 6,
+        "derived": 0,
+        "missing": 2,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 8,
+        "moderate": 6
+      },
+      "pdfs": {
+        "data/raw/psx/cement/MLCF/annual/FY2021.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 14,
+      "text_matched": 14,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": []
+  },
+  "verification_summary": {
+    "total_claims": 15,
+    "supported": 15,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 15,
+    "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
+    "limited_independence_supported": 0,
+    "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/MLCF/FY2021/MLCF_FY2021_annual.json",
+      "sha256": "862d074d3a2dadc230a0fa91435c2f3a00125615a3a1b8623c5092c9bb552264"
+    },
+    "clean_path": {
+      "path": "data/companies/MLCF/FY2021/MLCF_FY2021_cleaned.json",
+      "sha256": "ee9de347941b772577cbcb148f19405d6cd35f8e6eb49aac26fca5491052ac5b"
+    },
+    "validation_path": {
+      "path": "data/companies/MLCF/FY2021/MLCF_FY2021_validation.json",
+      "sha256": "cf1e5398cbbbac7be798e6efc97baa7030f93ff177865b76fffe5bc84d3d1f92"
+    },
+    "metrics_path": {
+      "path": "data/companies/MLCF/FY2021/MLCF_FY2021_metrics.json",
+      "sha256": "48730ba49d2db28fe338053b1222a9aeb870831469569047c08b8062b2d5ef3a"
+    },
+    "reference_path": {
+      "path": "data/companies/MLCF/FY2021/MLCF_FY2021_independent_reference.json",
+      "sha256": "c05320fce674c5e7f7d0b9e5b91d8afd3c27b7dd6370c800bfa003af5f93ab24"
+    },
+    "report_txt_path": {
+      "path": "data/companies/MLCF/FY2021/MLCF_FY2021_report.txt",
+      "sha256": "ddd3c8716a0ee285dc11ece9cd13dbe37d47bea5ebe9909514c5e51aff3b68f1"
+    },
+    "report_json_path": {
+      "path": "data/companies/MLCF/FY2021/MLCF_FY2021_report.json",
+      "sha256": "364929467ac73498bd7f298d8f53eea15d1edd2b73382ba73188b92ca92b0ab6"
+    },
+    "claims_path": {
+      "path": "data/companies/MLCF/FY2021/MLCF_FY2021_claims.json",
+      "sha256": "fcf4dfa466d63b3b15de4d1cee9ebcf77a0b10481abc34e7c269e531fcbf6e79"
+    },
+    "verification_path": {
+      "path": "data/companies/MLCF/FY2021/MLCF_FY2021_verification.json",
+      "sha256": "c7205090f0be3d229a30656d1c2d19f754f116452cc99f135c68724b9f92625b"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/MLCF/FY2021/MLCF_FY2021_independent_verification.json",
+      "sha256": "efb090a0687a3d99d20471306a81c374de44e6082dc67ea2219a3f324051ce68"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/MLCF/FY2021/MLCF_FY2021_pdf_verification.json",
+      "sha256": "84d9bdcba0356bf2dd74ba6903713b62ac88637c450b8d1bb4c4b22ed913534e"
+    },
+    "refinement_path": {
+      "path": "data/companies/MLCF/FY2021/MLCF_FY2021_refinement.json",
+      "sha256": "612666a2c8cbbf5aac9668d041bea5538ee2e3241bd6d8a46b36f8bb64d462d1"
+    },
+    "summary_path": {
+      "path": "data/companies/MLCF/FY2021/MLCF_FY2021_mid2_pipeline_summary.json",
+      "sha256": "2f09c24bf30325d1e7da5bcf9dced7a0b015b2380281b7f4474dbb29bf06215f"
+    }
+  }
+}

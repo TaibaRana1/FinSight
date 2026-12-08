@@ -1,0 +1,170 @@
+{
+  "ticker": "GATM",
+  "period": "FY2025",
+  "prior_period": null,
+  "report_type": "company_report",
+  "basis": "consolidated",
+  "tier": 3,
+  "generated_at": "2026-12-08T14:29:49.375156+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "GATM_FY2025_CONSOL_FP_current_assets_CUR_2025",
+    "GATM_FY2025_CONSOL_FP_current_liabilities_CUR_2025",
+    "GATM_FY2025_CONSOL_PL_cost_of_sales_CUR_2025",
+    "GATM_FY2025_CONSOL_PL_gross_profit_CUR_2025",
+    "GATM_FY2025_CONSOL_PL_operating_profit_CUR_2025",
+    "GATM_FY2025_CONSOL_PL_profit_after_tax_CUR_2025",
+    "GATM_FY2025_CONSOL_PL_revenue_CUR_2025"
+  ],
+  "excluded_rows": [
+    {
+      "observation_id": "GATM_FY2025_CONSOL_PL_revenue_CMP_unknown",
+      "metric": "Revenue",
+      "reason": "comparative_period_label=unknown"
+    },
+    {
+      "observation_id": "GATM_FY2025_CONSOL_PL_cost_of_sales_CMP_unknown",
+      "metric": "CostOfRevenue",
+      "reason": "comparative_period_label=unknown"
+    },
+    {
+      "observation_id": "GATM_FY2025_CONSOL_PL_gross_profit_CMP_unknown",
+      "metric": "GrossProfit",
+      "reason": "comparative_period_label=unknown"
+    },
+    {
+      "observation_id": "GATM_FY2025_CONSOL_PL_operating_profit_CMP_unknown",
+      "metric": "OperatingProfit",
+      "reason": "comparative_period_label=unknown"
+    },
+    {
+      "observation_id": "GATM_FY2025_CONSOL_PL_profit_after_tax_CMP_unknown",
+      "metric": "NetIncome",
+      "reason": "comparative_period_label=unknown"
+    }
+  ],
+  "loader_notes": [],
+  "registry_entry": {
+    "ticker": "GATM",
+    "name": "Gul Ahmed Textile Mills Limited",
+    "sector": "textile",
+    "period": "FY2025",
+    "prior_period": null,
+    "basis": "consolidated",
+    "fiscal_year_end": "2025-06-30",
+    "tier": 3,
+    "eligible": true,
+    "completeness": "partial",
+    "periods_in_report": [
+      "FY2025"
+    ],
+    "history": "single_period",
+    "temporal_verification": {
+      "available": false,
+      "comparative_source": null,
+      "independent_prior_filing": false
+    },
+    "temporal_checks": false,
+    "independent_prior_filing": false,
+    "source_flags": [],
+    "reasons": [
+      "no usable prior-period comparative: single-year report, no temporal checks"
+    ],
+    "field_status": {
+      "FY2025": {
+        "reported": 6,
+        "derived": 0,
+        "missing": 2,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 7
+      },
+      "pdfs": {
+        "data/raw/psx/textile/GATM/annual/FY2025.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 7,
+      "text_matched": 7,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": []
+  },
+  "verification_summary": {
+    "total_claims": 5,
+    "supported": 4,
+    "contradicted": 1,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 4,
+    "independent_pdf_contradicted": 1,
+    "mixed_evidence_contradicted": 0,
+    "limited_independence_supported": 0,
+    "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
+    "extraction_errors_detected": 1
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/GATM/FY2025/GATM_FY2025_annual.json",
+      "sha256": "3b507c7b2138e8b35be1ad0845f5a0b6d1f57a373dbc4727b2ce53d82ee27847"
+    },
+    "clean_path": {
+      "path": "data/companies/GATM/FY2025/GATM_FY2025_cleaned.json",
+      "sha256": "c5f690034f55f274089ce583550b7da67f6355bbfa4ab95242fb0022ccc32dda"
+    },
+    "validation_path": {
+      "path": "data/companies/GATM/FY2025/GATM_FY2025_validation.json",
+      "sha256": "596c5d6277e99ff6a3569131bd194396f6a71b6e5abd6c9bcdffcfb5340cae7e"
+    },
+    "metrics_path": {
+      "path": "data/companies/GATM/FY2025/GATM_FY2025_metrics.json",
+      "sha256": "d705cb0dbab40b7dc4b717a4c083e3ac7aa9b55275b5a0211fa25c9acf851ac1"
+    },
+    "reference_path": {
+      "path": "data/companies/GATM/FY2025/GATM_FY2025_independent_reference.json",
+      "sha256": "662bee90c588791be37dc658214c0bce1f50717e7b8f41940a69e5390df6ac61"
+    },
+    "report_txt_path": {
+      "path": "data/companies/GATM/FY2025/GATM_FY2025_report.txt",
+      "sha256": "549776ef26a308aec0a49b2bf2dad4274be8c8a39b848afebe2d4aba0028a61c"
+    },
+    "report_json_path": {
+      "path": "data/companies/GATM/FY2025/GATM_FY2025_report.json",
+      "sha256": "3af9fa263f5ec88633b9df2eba6dace51599aa502f4acb608887d9858cc45ac6"
+    },
+    "claims_path": {
+      "path": "data/companies/GATM/FY2025/GATM_FY2025_claims.json",
+      "sha256": "da25df22c9f01eab7a00fd910e60bbc37e179027e515516f926c93d879527e23"
+    },
+    "verification_path": {
+      "path": "data/companies/GATM/FY2025/GATM_FY2025_verification.json",
+      "sha256": "db736b281e2e521590d7c98987a39243fd6b81e6c87ab5e6ca0dc52a0cfc01d9"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/GATM/FY2025/GATM_FY2025_independent_verification.json",
+      "sha256": "ceacf8f47405b52184d8a97d1d386663637045aee9bc34560b7ddeec4379c084"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/GATM/FY2025/GATM_FY2025_pdf_verification.json",
+      "sha256": "d4a6f6be33034b2c8f66ff521614cfe4aedae9f917151a96711c881705d893dc"
+    },
+    "refinement_path": {
+      "path": "data/companies/GATM/FY2025/GATM_FY2025_refinement.json",
+      "sha256": "2e1e75a3a3ca691c24ea1a03c775ebdb5acd811b5a9a8e77d3e7850fccb806c4"
+    },
+    "summary_path": {
+      "path": "data/companies/GATM/FY2025/GATM_FY2025_mid2_pipeline_summary.json",
+      "sha256": "ca7a99c90f5351eb236bd6189533b6a8c92c78802f500c4d96b6f3884040ba64"
+    }
+  }
+}

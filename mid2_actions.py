@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -45,8 +46,9 @@ def _ui_rows_from_verification(
 ) -> dict[str, Any]:
     results = verification.get("results") or []
     summary = verification.get("summary") or {}
-    total = int(summary.get("total_claims") or len(results) or 1)
+    total = int(summary.get("total_claims") or len(results) or 0)
     supported = int(summary.get("supported") or 0)
+    # Claim support rate (supported / claims), not the coverage-adjusted report Trust Score.
     trust = round(100.0 * supported / total, 1) if total else None
     evidence_status = mid2_web.status_by_evidence(results)
     status_by_claim = {row.get("claim_id"): row for row in results}
@@ -216,6 +218,7 @@ def run_external_audit(
 ) -> dict[str, Any]:
     _ensure_import_paths()
     from external_audit.pipeline import (  # noqa: WPS433
+        MAX_UPLOAD_BYTES,
         audit_report_bytes,
         audit_report_file,
         audit_text,
@@ -276,91 +279,131 @@ def run_external_audit(
             "stage": "input",
         }
 
+    # Explicit size guard (also enforced in audit_report_bytes / Flask MAX_CONTENT_LENGTH).
+    if len(file_bytes) > MAX_UPLOAD_BYTES:
+        return {
+            "ok": False,
+            "error": (
+                f"PDF exceeds the {MAX_UPLOAD_BYTES // (1024 * 1024)} MB upload limit "
+                f"({len(file_bytes)} bytes received)."
+            ),
+            "stage": "input",
+        }
+
     result = audit_report_bytes(
         file_bytes,
         filename=safe_name,
         entity_hint=entity,
         period_hint=period,
+        max_pages=60,
         save=save,
     )
     return format_audit_result(result)
 
 
-def run_demo_error(action: str) -> dict[str, Any]:
-    """Inject a numeric or temporal error into Mid-2 claims and re-verify live.
+_NUMBER_RE = re.compile(r"-?\d[\d,]*(?:\.\d+)?")
 
-    Saved gold JSON files on disk are never modified.
+
+def _pick_numeric_target(claims: list[dict[str, Any]]) -> dict[str, Any] | None:
+    preference = ("RevenueGrowth", "NetProfitMargin", "GrossProfitMargin", "Revenue", "NetIncome")
+    for key in preference:
+        for claim in claims:
+            if claim.get("metric_key") == key and claim.get("claimed_value") is not None:
+                return claim
+    return None
+
+
+def _swap_span_number(report_text: str, claim: dict[str, Any], new_number: str) -> str:
+    span = (claim.get("span_in_sentence") or {}).get("text") or ""
+    if not span or span not in report_text:
+        return report_text
+    new_span = _NUMBER_RE.sub(new_number, span, count=1)
+    return report_text.replace(span, new_span, 1)
+
+
+def run_demo_error(action: str, company: str | None = None,
+                   period: str | None = None) -> dict[str, Any]:
+    """Inject a numeric or temporal error into one company-year's claims and re-verify live.
+
+    Works for any generated company-year (default: SYS FY2025). The saved JSON files on
+    disk are never modified: the edit is made on in-memory copies, and verification runs
+    with that company's RunContext active.
     """
-    if not mid2_web.available():
-        raise FileNotFoundError(
-            "Mid-2 outputs missing: " + ", ".join(mid2_web.missing_files())
-        )
-
     action = (action or "").strip().lower()
     if action not in {"numeric", "temporal"}:
         raise ValueError("Unsupported demo error. Use 'numeric' or 'temporal'.")
 
+    bundle = mid2_web.load_bundle(company, period)  # raises for ineligible / not generated
+    ticker = bundle["request"]["company"]
+    period_u = bundle["request"]["period"]
+    paths = mid2_web.bundle_paths(ticker, period_u)
+
     _ensure_import_paths()
+    from run_context import company_context, using_context  # noqa: WPS433
     from verify import verify_claims_document  # noqa: WPS433
+    from logical import apply_logical_flags, check_logical_consistency  # noqa: WPS433
 
-    claims_doc = copy.deepcopy(
-        json.loads(mid2_web.CLAIMS_JSON.read_text(encoding="utf-8"))
-    )
-    cleaned = json.loads(mid2_web.CLEAN_JSON.read_text(encoding="utf-8"))
-    metrics = json.loads(mid2_web.METRICS_JSON.read_text(encoding="utf-8"))
-    report_text = mid2_web.REPORT_TXT.read_text(encoding="utf-8")
-    report_meta = (
-        json.loads(mid2_web.REPORT_JSON.read_text(encoding="utf-8"))
-        if mid2_web.REPORT_JSON.exists()
-        else {}
-    )
+    claims_doc = copy.deepcopy(json.loads(paths["claims"].read_text(encoding="utf-8")))
+    cleaned = json.loads(paths["cleaned"].read_text(encoding="utf-8"))
+    metrics = json.loads(paths["metrics"].read_text(encoding="utf-8"))
+    report_text = paths["report_txt"].read_text(encoding="utf-8")
+    claims = claims_doc.get("claims") or []
 
-    target = None
-    for claim in claims_doc.get("claims") or []:
-        if claim.get("claim_id") == "C003" or claim.get("metric_key") == "RevenueGrowth":
-            target = claim
-            break
+    target = _pick_numeric_target(claims)
     if target is None:
-        raise ValueError("No RevenueGrowth claim available to alter for the demo.")
+        raise ValueError(f"{ticker} {period_u}: no numeric claim available to alter for the demo.")
+    label = target.get("metric") or target.get("metric_key")
 
     if action == "numeric":
-        old_display = "19.15%"
-        new_display = "50.0%"
-        target["claimed_value"] = 50.0
-        if old_display in report_text:
-            report_text = report_text.replace(old_display, new_display, 1)
-        else:
-            # Fallback: rewrite the evidence-tagged growth figure if rounding text differs.
-            eid = target.get("evidence_id") or "SYS-FY2025-RevenueGrowth"
-            report_text = report_text.replace(
-                f"[{eid}]",
-                f"{new_display} [{eid}]",
-                1,
-            )
+        old_value = float(target["claimed_value"])
+        new_value = round(old_value * 1.5 + 10.0, 2)
+        target["claimed_value"] = new_value
+        report_text = _swap_span_number(report_text, target, f"{new_value:g}")
         note = (
-            "Injected calculation error: Revenue growth claim changed to 50.0% "
-            "(true computed value ~19.15%). Verifier should mark it Contradicted."
+            f"Injected calculation error: {label} claim changed from {old_value:g} to "
+            f"{new_value:g}. The verifier should mark it Contradicted."
         )
     else:
-        # Keep the FY2025 growth evidence citation/value, but label the claim as FY2024.
-        target["period"] = "FY2024"
-        report_text = report_text.replace(
-            "Revenue growth in FY2025 versus FY2024 was 19.15% [SYS-FY2025-RevenueGrowth]",
-            "Revenue growth in FY2024 versus FY2023 was 19.15% [SYS-FY2025-RevenueGrowth]",
-            1,
-        )
+        current = bundle["company"]["period"]
+        year = int(current.replace("FY", ""))
+        wrong_period = f"FY{year - 1}"
+        target["period"] = wrong_period
+        sentence = target.get("sentence") or ""
+        eid = target.get("evidence_id") or ""
+        if sentence and sentence in report_text:
+            masked = sentence.replace(eid, "\x00") if eid else sentence
+            edited = masked.replace(current, wrong_period).replace("\x00", eid)
+            report_text = report_text.replace(sentence, edited, 1)
         note = (
-            "Injected temporal error: growth claim period set to FY2024 while evidence "
-            "ID remains SYS-FY2025-RevenueGrowth. Verifier should flag it Unverifiable."
+            f"Injected temporal error: {label} claim period set to {wrong_period} while its "
+            f"evidence ID remains {eid or 'the ' + current + ' figure'}. The verifier should "
+            "flag the period mismatch."
         )
 
-    verification = verify_claims_document(claims_doc, cleaned, metrics)
-    bundle = _ui_rows_from_verification(
-        claims_doc,
-        verification,
-        report_text,
-        generation_mode=report_meta.get("generation_mode", "template"),
-        demo_action=action,
+    company_meta = bundle["company"]
+    ctx = company_context(
+        ticker, period_u,
+        name=company_meta.get("name") or ticker,
+        prior_period=company_meta.get("prior_period"),
+        basis=company_meta.get("basis") or "consolidated",
+        tier=company_meta.get("tier"),
     )
-    bundle["demo_note"] = note
-    return bundle
+    # Same claim set and logical checks as the pipeline's generation verification.
+    numeric_doc = {**claims_doc, "claims": [c for c in claims if c.get("claimed_value") is not None]}
+    from pdf_verify import apply_pdf_verification, verify_claims_against_pdf  # noqa: WPS433
+
+    with using_context(ctx):
+        verification = verify_claims_document(numeric_doc, cleaned, metrics)
+        verification = apply_logical_flags(
+            verification,
+            check_logical_consistency(verification.get("results") or [], cleaned=cleaned),
+        )
+        # Live re-read of the original PDF for the edited claims (not a cached audit result).
+        verification = apply_pdf_verification(
+            verification, verify_claims_against_pdf(numeric_doc, cleaned, live=True))
+
+    out = mid2_web.apply_verification(bundle, numeric_doc, verification, report_text)
+    out["demo_action"] = action
+    out["demo_note"] = note
+    out["demo_target_claim"] = target.get("claim_id")
+    return out

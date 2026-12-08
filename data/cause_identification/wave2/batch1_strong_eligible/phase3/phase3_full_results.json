@@ -1,0 +1,2333 @@
+{
+  "generated_at_utc": "2026-12-08T14:11:34.720541+00:00",
+  "phase": "cause_identification_phase3",
+  "registry": {
+    "registry_version": "phase3_identity_registry_v1",
+    "sign_convention": {
+      "expense_metrics_negative_in_stage_b": [
+        "cost_of_sales",
+        "administrative_expenses",
+        "finance_cost"
+      ],
+      "note": "Coefficients are defined on Stage B signed analysis_value_pkr deltas."
+    },
+    "identities": [
+      {
+        "identity_id": "GP_REV_COS_V1",
+        "name": "Gross profit bridge (revenue and cost of sales)",
+        "target_metric": "gross_profit",
+        "formula_display": "Gross Profit = Revenue − Cost of Sales",
+        "formula_stage_b_signed": "gross_profit = revenue + cost_of_sales  (COS stored negative)",
+        "components": [
+          {
+            "metric": "revenue",
+            "delta_coefficient": 1.0,
+            "role": "additive_inflow",
+            "notes": "Δrevenue contributes +Δrevenue to Δgross_profit"
+          },
+          {
+            "metric": "cost_of_sales",
+            "delta_coefficient": 1.0,
+            "role": "signed_expense",
+            "notes": "COS is negative in Stage B; ΔCOS contributes +ΔCOS (more negative COS lowers GP)"
+          }
+        ],
+        "completeness": "complete",
+        "required_metrics": [
+          "gross_profit",
+          "revenue",
+          "cost_of_sales"
+        ],
+        "missing_when_absent": [],
+        "sign_convention_notes": "Verified exact reconciliation on Tier A when using signed COS. Do not apply coefficient −1 to COS unless converting to positive expense magnitude first.",
+        "reporting_basis_rule": "All components and target must share the same reporting_basis.",
+        "rounding_abs_tolerance": 1.0,
+        "rounding_rel_tolerance": 1e-09,
+        "missing_component_rule": "Missing components are never treated as zero; result is INSUFFICIENT_DATA or PARTIAL.",
+        "notes": "Primary DIRECT_MATHEMATICAL identity for Phase 3."
+      },
+      {
+        "identity_id": "OP_GP_ADMIN_PARTIAL_V1",
+        "name": "Operating profit partial bridge (gross profit and administrative expenses)",
+        "target_metric": "operating_profit",
+        "formula_display": "Operating Profit ≈ Gross Profit − Administrative Expenses − other opex + other income",
+        "formula_stage_b_signed": "Partial proxy: operating_profit ≈ gross_profit + administrative_expenses (admin stored negative). Other opex/income not in Phase 1/2/3 15-metric set.",
+        "components": [
+          {
+            "metric": "gross_profit",
+            "delta_coefficient": 1.0,
+            "role": "additive_inflow",
+            "notes": ""
+          },
+          {
+            "metric": "administrative_expenses",
+            "delta_coefficient": 1.0,
+            "role": "signed_expense",
+            "notes": "Admin negative in Stage B; coefficient +1 on signed Δ"
+          }
+        ],
+        "completeness": "partial",
+        "required_metrics": [
+          "operating_profit",
+          "gross_profit",
+          "administrative_expenses"
+        ],
+        "missing_when_absent": [
+          "distribution_cost",
+          "other_expenses",
+          "other_income",
+          "selling_expenses"
+        ],
+        "sign_convention_notes": "Partial by construction; residual expected and must be disclosed.",
+        "reporting_basis_rule": "All components and target must share the same reporting_basis.",
+        "rounding_abs_tolerance": 1.0,
+        "rounding_rel_tolerance": 1e-09,
+        "missing_component_rule": "Missing components are never treated as zero; result is INSUFFICIENT_DATA or PARTIAL.",
+        "notes": "Cannot be DIRECT_MATHEMATICAL with only the 15 supported metrics. Emits PARTIAL_MATHEMATICAL when components present."
+      },
+      {
+        "identity_id": "PAT_OP_FINANCE_PARTIAL_V1",
+        "name": "Profit after tax partial bridge (operating profit and finance costs)",
+        "target_metric": "profit_after_tax",
+        "formula_display": "Profit after tax ≈ Operating Profit − Finance Costs − tax − other below-OP items",
+        "formula_stage_b_signed": "Partial proxy: profit_after_tax ≈ operating_profit + finance_cost (finance_cost stored negative). Tax and other items unavailable in 15-metric set.",
+        "components": [
+          {
+            "metric": "operating_profit",
+            "delta_coefficient": 1.0,
+            "role": "additive_inflow",
+            "notes": ""
+          },
+          {
+            "metric": "finance_cost",
+            "delta_coefficient": 1.0,
+            "role": "signed_expense",
+            "notes": "Finance cost negative in Stage B; coefficient +1 on signed Δ"
+          }
+        ],
+        "completeness": "partial",
+        "required_metrics": [
+          "profit_after_tax",
+          "operating_profit",
+          "finance_cost"
+        ],
+        "missing_when_absent": [
+          "income_tax_expense",
+          "profit_before_tax",
+          "other_below_operating_items"
+        ],
+        "sign_convention_notes": "",
+        "reporting_basis_rule": "All components and target must share the same reporting_basis.",
+        "rounding_abs_tolerance": 1.0,
+        "rounding_rel_tolerance": 1e-09,
+        "missing_component_rule": "Missing components are never treated as zero; result is INSUFFICIENT_DATA or PARTIAL.",
+        "notes": "PARTIAL_MATHEMATICAL only; never claim complete PAT bridge."
+      },
+      {
+        "identity_id": "OCF_UNSUPPORTED_V1",
+        "name": "Operating cash flow reconciliation",
+        "target_metric": "operating_cash_flow",
+        "formula_display": "OCF ≠ simple function of revenue/receivables/inventory alone",
+        "formula_stage_b_signed": "No complete OCF identity in the 15-metric Phase 3 set",
+        "components": [],
+        "completeness": "unsupported",
+        "required_metrics": [
+          "operating_cash_flow"
+        ],
+        "missing_when_absent": [
+          "trade_payables",
+          "depreciation",
+          "working_capital_bridge_lines",
+          "indirect_method_adjustments"
+        ],
+        "sign_convention_notes": "",
+        "reporting_basis_rule": "All components and target must share the same reporting_basis.",
+        "rounding_abs_tolerance": 1.0,
+        "rounding_rel_tolerance": 1e-09,
+        "missing_component_rule": "Missing components are never treated as zero; result is INSUFFICIENT_DATA or PARTIAL.",
+        "notes": "NOT_SUPPORTED for DIRECT contribution. May be ASSOCIATIVE_ONLY vs WC metrics."
+      },
+      {
+        "identity_id": "BS_CA_UNSUPPORTED_V1",
+        "name": "Current assets composition",
+        "target_metric": "current_assets",
+        "formula_display": "Current assets ≠ receivables + inventory + cash (other CA missing)",
+        "formula_stage_b_signed": "No complete CA identity in 15-metric set",
+        "components": [],
+        "completeness": "unsupported",
+        "required_metrics": [
+          "current_assets"
+        ],
+        "missing_when_absent": [
+          "other_current_assets",
+          "prepayments",
+          "short_term_investments"
+        ],
+        "sign_convention_notes": "",
+        "reporting_basis_rule": "All components and target must share the same reporting_basis.",
+        "rounding_abs_tolerance": 1.0,
+        "rounding_rel_tolerance": 1e-09,
+        "missing_component_rule": "Missing components are never treated as zero; result is INSUFFICIENT_DATA or PARTIAL.",
+        "notes": "NOT_SUPPORTED. Components are not interchangeable."
+      }
+    ],
+    "associative_target_notes": {
+      "revenue": "Revenue is a GP component under GP_REV_COS_V1; not a contribution target itself.",
+      "cost_of_sales": "Cost of sales is a GP component under GP_REV_COS_V1; not a contribution target itself.",
+      "administrative_expenses": "Admin is a partial OP component; not a contribution target itself.",
+      "finance_cost": "Finance cost is a partial PAT component; not a contribution target itself.",
+      "trade_receivables": "No accounting identity for Δreceivables among supported metrics.",
+      "inventory": "No accounting identity for Δinventory among supported metrics.",
+      "cash_and_cash_equivalents": "No cash identity among supported metrics.",
+      "current_liabilities": "No CL composition identity among supported metrics.",
+      "short_term_borrowings": "No debt identity / interest bridge among supported metrics.",
+      "long_term_borrowings": "No debt identity / interest bridge among supported metrics."
+    }
+  },
+  "freeze": {
+    "phase1_comparable_expected": null,
+    "phase2_counts_expected": null
+  },
+  "priority_phase2_records": 21,
+  "priority_breakdown": {
+    "ANOMALOUS": 6,
+    "WATCH": 15
+  },
+  "analyses": [
+    {
+      "company_id": "DGKC",
+      "ticker": "DGKC",
+      "financial_year": 2024,
+      "previous_financial_year": 2023,
+      "reporting_basis": "unconsolidated",
+      "target_metric": "cost_of_sales",
+      "phase2_classification": "WATCH",
+      "contribution_classification": "ASSOCIATIVE_ONLY",
+      "identity_results": [],
+      "component_contributions": [],
+      "reasons": [
+        "Cost of sales is a GP component under GP_REV_COS_V1; not a contribution target itself."
+      ],
+      "phase2_anomaly": {
+        "company_id": "DGKC",
+        "financial_year": 2024,
+        "previous_financial_year": 2023,
+        "canonical_metric": "cost_of_sales",
+        "classification": "WATCH",
+        "anomaly_score": 4.442822681874983,
+        "detection_method": "modified_z_abs_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "DGKC_FY2023_UNCONSOL_PL_cost_of_sales_CUR_2023",
+          "current_observation_id": "DGKC_FY2024_UNCONSOL_PL_cost_of_sales_CUR_2024",
+          "calculation_status": "OK_NEGATIVE_PRIOR",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "DGKC_FY2023_UNCONSOL_PL_cost_of_sales_CUR_2023",
+            "current_observation_id": "DGKC_FY2024_UNCONSOL_PL_cost_of_sales_CUR_2024",
+            "previous_source_pdf": "data/raw/psx/cement/DGKC/annual/FY2023.pdf",
+            "previous_source_page": 153,
+            "current_source_pdf": "data/raw/psx/cement/DGKC/annual/FY2024.pdf",
+            "current_source_page": 153,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "company_id": "DGKC",
+      "ticker": "DGKC",
+      "financial_year": 2025,
+      "previous_financial_year": 2024,
+      "reporting_basis": "unconsolidated",
+      "target_metric": "cost_of_sales",
+      "phase2_classification": "WATCH",
+      "contribution_classification": "ASSOCIATIVE_ONLY",
+      "identity_results": [],
+      "component_contributions": [],
+      "reasons": [
+        "Cost of sales is a GP component under GP_REV_COS_V1; not a contribution target itself."
+      ],
+      "phase2_anomaly": {
+        "company_id": "DGKC",
+        "financial_year": 2025,
+        "previous_financial_year": 2024,
+        "canonical_metric": "cost_of_sales",
+        "classification": "WATCH",
+        "anomaly_score": 2.421772299872292,
+        "detection_method": "modified_z_abs_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "DGKC_FY2024_UNCONSOL_PL_cost_of_sales_CUR_2024",
+          "current_observation_id": "DGKC_FY2025_UNCONSOL_PL_cost_of_sales_CUR_2025",
+          "calculation_status": "OK_NEGATIVE_PRIOR",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "DGKC_FY2024_UNCONSOL_PL_cost_of_sales_CUR_2024",
+            "current_observation_id": "DGKC_FY2025_UNCONSOL_PL_cost_of_sales_CUR_2025",
+            "previous_source_pdf": "data/raw/psx/cement/DGKC/annual/FY2024.pdf",
+            "previous_source_page": 153,
+            "current_source_pdf": "data/raw/psx/cement/DGKC/annual/FY2025.pdf",
+            "current_source_page": 155,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "company_id": "DGKC",
+      "ticker": "DGKC",
+      "financial_year": 2025,
+      "previous_financial_year": 2024,
+      "reporting_basis": "unconsolidated",
+      "target_metric": "gross_profit",
+      "phase2_classification": "WATCH",
+      "contribution_classification": "DIRECT_MATHEMATICAL",
+      "identity_results": [
+        {
+          "identity_id": "GP_REV_COS_V1",
+          "target_metric": "gross_profit",
+          "previous_target_value": 10528260000.0,
+          "current_target_value": 18505671000.0,
+          "actual_target_change": 7977411000.0,
+          "components": [
+            {
+              "component_metric": "revenue",
+              "previous_value": 66038689000.0,
+              "current_value": 71892837000.0,
+              "absolute_change": 5854148000.0,
+              "delta_coefficient": 1.0,
+              "signed_contribution": 5854148000.0,
+              "contribution_direction": "INCREASES_TARGET",
+              "contribution_percentage": 73.38405906377395,
+              "role": "additive_inflow"
+            },
+            {
+              "component_metric": "cost_of_sales",
+              "previous_value": -55510429000.0,
+              "current_value": -53387166000.0,
+              "absolute_change": 2123263000.0,
+              "delta_coefficient": 1.0,
+              "signed_contribution": 2123263000.0,
+              "contribution_direction": "INCREASES_TARGET",
+              "contribution_percentage": 26.61594093622605,
+              "role": "signed_expense"
+            }
+          ],
+          "reconstructed_change": 7977411000.0,
+          "reconciliation_residual": 0.0,
+          "reconciliation_status": "RECONCILED",
+          "contribution_classification": "DIRECT_MATHEMATICAL",
+          "reasons": [],
+          "missing_metrics": []
+        }
+      ],
+      "component_contributions": [
+        {
+          "company_id": "DGKC",
+          "ticker": "DGKC",
+          "financial_year": 2025,
+          "previous_financial_year": 2024,
+          "reporting_basis": "unconsolidated",
+          "target_metric": "gross_profit",
+          "component_metric": "revenue",
+          "previous_component_value": 66038689000.0,
+          "current_component_value": 71892837000.0,
+          "component_absolute_change": 5854148000.0,
+          "signed_contribution": 5854148000.0,
+          "contribution_percentage": 73.38405906377395,
+          "contribution_direction": "INCREASES_TARGET",
+          "contribution_classification": "DIRECT_MATHEMATICAL",
+          "accounting_identity_id": "GP_REV_COS_V1",
+          "reconciliation_residual": 0.0,
+          "reconciliation_status": "RECONCILED",
+          "currency": "PKR",
+          "unit": "analysis_value_pkr",
+          "phase2_classification": "WATCH",
+          "phase2_anomaly": {
+            "company_id": "DGKC",
+            "financial_year": 2025,
+            "previous_financial_year": 2024,
+            "canonical_metric": "gross_profit",
+            "classification": "WATCH",
+            "anomaly_score": 2.3858728103080855,
+            "detection_method": "modified_z_pct_change_mad",
+            "phase1_source": {
+              "previous_observation_id": "DGKC_FY2024_UNCONSOL_PL_gross_profit_CUR_2024",
+              "current_observation_id": "DGKC_FY2025_UNCONSOL_PL_gross_profit_CUR_2025",
+              "calculation_status": "OK",
+              "eligibility_status": "ELIGIBLE",
+              "comparability_status": "COMPARABLE_MULTI_YEAR",
+              "evidence_status": "COMPLETE",
+              "source_reference": {
+                "previous_observation_id": "DGKC_FY2024_UNCONSOL_PL_gross_profit_CUR_2024",
+                "current_observation_id": "DGKC_FY2025_UNCONSOL_PL_gross_profit_CUR_2025",
+                "previous_source_pdf": "data/raw/psx/cement/DGKC/annual/FY2024.pdf",
+                "previous_source_page": 153,
+                "current_source_pdf": "data/raw/psx/cement/DGKC/annual/FY2025.pdf",
+                "current_source_page": 155,
+                "previous_evidence_ref_id": null,
+                "current_evidence_ref_id": null,
+                "previous_original_unit": "thousand",
+                "current_original_unit": "thousand",
+                "value_field": "analysis_value_pkr"
+              }
+            }
+          },
+          "phase1_target_refs": {
+            "previous": "DGKC_FY2024_UNCONSOL_PL_gross_profit_CUR_2024",
+            "current": "DGKC_FY2025_UNCONSOL_PL_gross_profit_CUR_2025"
+          },
+          "phase1_component_refs": {
+            "previous": "DGKC_FY2024_UNCONSOL_PL_revenue_CUR_2024",
+            "current": "DGKC_FY2025_UNCONSOL_PL_revenue_CUR_2025"
+          }
+        },
+        {
+          "company_id": "DGKC",
+          "ticker": "DGKC",
+          "financial_year": 2025,
+          "previous_financial_year": 2024,
+          "reporting_basis": "unconsolidated",
+          "target_metric": "gross_profit",
+          "component_metric": "cost_of_sales",
+          "previous_component_value": -55510429000.0,
+          "current_component_value": -53387166000.0,
+          "component_absolute_change": 2123263000.0,
+          "signed_contribution": 2123263000.0,
+          "contribution_percentage": 26.61594093622605,
+          "contribution_direction": "INCREASES_TARGET",
+          "contribution_classification": "DIRECT_MATHEMATICAL",
+          "accounting_identity_id": "GP_REV_COS_V1",
+          "reconciliation_residual": 0.0,
+          "reconciliation_status": "RECONCILED",
+          "currency": "PKR",
+          "unit": "analysis_value_pkr",
+          "phase2_classification": "WATCH",
+          "phase2_anomaly": {
+            "company_id": "DGKC",
+            "financial_year": 2025,
+            "previous_financial_year": 2024,
+            "canonical_metric": "gross_profit",
+            "classification": "WATCH",
+            "anomaly_score": 2.3858728103080855,
+            "detection_method": "modified_z_pct_change_mad",
+            "phase1_source": {
+              "previous_observation_id": "DGKC_FY2024_UNCONSOL_PL_gross_profit_CUR_2024",
+              "current_observation_id": "DGKC_FY2025_UNCONSOL_PL_gross_profit_CUR_2025",
+              "calculation_status": "OK",
+              "eligibility_status": "ELIGIBLE",
+              "comparability_status": "COMPARABLE_MULTI_YEAR",
+              "evidence_status": "COMPLETE",
+              "source_reference": {
+                "previous_observation_id": "DGKC_FY2024_UNCONSOL_PL_gross_profit_CUR_2024",
+                "current_observation_id": "DGKC_FY2025_UNCONSOL_PL_gross_profit_CUR_2025",
+                "previous_source_pdf": "data/raw/psx/cement/DGKC/annual/FY2024.pdf",
+                "previous_source_page": 153,
+                "current_source_pdf": "data/raw/psx/cement/DGKC/annual/FY2025.pdf",
+                "current_source_page": 155,
+                "previous_evidence_ref_id": null,
+                "current_evidence_ref_id": null,
+                "previous_original_unit": "thousand",
+                "current_original_unit": "thousand",
+                "value_field": "analysis_value_pkr"
+              }
+            }
+          },
+          "phase1_target_refs": {
+            "previous": "DGKC_FY2024_UNCONSOL_PL_gross_profit_CUR_2024",
+            "current": "DGKC_FY2025_UNCONSOL_PL_gross_profit_CUR_2025"
+          },
+          "phase1_component_refs": {
+            "previous": "DGKC_FY2024_UNCONSOL_PL_cost_of_sales_CUR_2024",
+            "current": "DGKC_FY2025_UNCONSOL_PL_cost_of_sales_CUR_2025"
+          }
+        }
+      ],
+      "reasons": [],
+      "phase2_anomaly": {
+        "company_id": "DGKC",
+        "financial_year": 2025,
+        "previous_financial_year": 2024,
+        "canonical_metric": "gross_profit",
+        "classification": "WATCH",
+        "anomaly_score": 2.3858728103080855,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "DGKC_FY2024_UNCONSOL_PL_gross_profit_CUR_2024",
+          "current_observation_id": "DGKC_FY2025_UNCONSOL_PL_gross_profit_CUR_2025",
+          "calculation_status": "OK",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "DGKC_FY2024_UNCONSOL_PL_gross_profit_CUR_2024",
+            "current_observation_id": "DGKC_FY2025_UNCONSOL_PL_gross_profit_CUR_2025",
+            "previous_source_pdf": "data/raw/psx/cement/DGKC/annual/FY2024.pdf",
+            "previous_source_page": 153,
+            "current_source_pdf": "data/raw/psx/cement/DGKC/annual/FY2025.pdf",
+            "current_source_page": 155,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "company_id": "DGKC",
+      "ticker": "DGKC",
+      "financial_year": 2024,
+      "previous_financial_year": 2023,
+      "reporting_basis": "unconsolidated",
+      "target_metric": "administrative_expenses",
+      "phase2_classification": "WATCH",
+      "contribution_classification": "ASSOCIATIVE_ONLY",
+      "identity_results": [],
+      "component_contributions": [],
+      "reasons": [
+        "Admin is a partial OP component; not a contribution target itself."
+      ],
+      "phase2_anomaly": {
+        "company_id": "DGKC",
+        "financial_year": 2024,
+        "previous_financial_year": 2023,
+        "canonical_metric": "administrative_expenses",
+        "classification": "WATCH",
+        "anomaly_score": 11.822259848421753,
+        "detection_method": "modified_z_abs_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "DGKC_FY2023_UNCONSOL_PL_administrative_expenses_CUR_2023",
+          "current_observation_id": "DGKC_FY2024_UNCONSOL_PL_administrative_expenses_CUR_2024",
+          "calculation_status": "OK_NEGATIVE_PRIOR",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "DGKC_FY2023_UNCONSOL_PL_administrative_expenses_CUR_2023",
+            "current_observation_id": "DGKC_FY2024_UNCONSOL_PL_administrative_expenses_CUR_2024",
+            "previous_source_pdf": "data/raw/psx/cement/DGKC/annual/FY2023.pdf",
+            "previous_source_page": 153,
+            "current_source_pdf": "data/raw/psx/cement/DGKC/annual/FY2024.pdf",
+            "current_source_page": 153,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "company_id": "DGKC",
+      "ticker": "DGKC",
+      "financial_year": 2025,
+      "previous_financial_year": 2024,
+      "reporting_basis": "unconsolidated",
+      "target_metric": "finance_cost",
+      "phase2_classification": "ANOMALOUS",
+      "contribution_classification": "ASSOCIATIVE_ONLY",
+      "identity_results": [],
+      "component_contributions": [],
+      "reasons": [
+        "Finance cost is a partial PAT component; not a contribution target itself."
+      ],
+      "phase2_anomaly": {
+        "company_id": "DGKC",
+        "financial_year": 2025,
+        "previous_financial_year": 2024,
+        "canonical_metric": "finance_cost",
+        "classification": "ANOMALOUS",
+        "anomaly_score": 5.974068273511465,
+        "detection_method": "modified_z_abs_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "DGKC_FY2024_UNCONSOL_PL_finance_cost_CUR_2024",
+          "current_observation_id": "DGKC_FY2025_UNCONSOL_PL_finance_cost_CUR_2025",
+          "calculation_status": "OK_NEGATIVE_PRIOR",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "DGKC_FY2024_UNCONSOL_PL_finance_cost_CUR_2024",
+            "current_observation_id": "DGKC_FY2025_UNCONSOL_PL_finance_cost_CUR_2025",
+            "previous_source_pdf": "data/raw/psx/cement/DGKC/annual/FY2024.pdf",
+            "previous_source_page": 153,
+            "current_source_pdf": "data/raw/psx/cement/DGKC/annual/FY2025.pdf",
+            "current_source_page": 155,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "company_id": "DGKC",
+      "ticker": "DGKC",
+      "financial_year": 2024,
+      "previous_financial_year": 2023,
+      "reporting_basis": "unconsolidated",
+      "target_metric": "trade_receivables",
+      "phase2_classification": "WATCH",
+      "contribution_classification": "ASSOCIATIVE_ONLY",
+      "identity_results": [],
+      "component_contributions": [],
+      "reasons": [
+        "No accounting identity for Δreceivables among supported metrics."
+      ],
+      "phase2_anomaly": {
+        "company_id": "DGKC",
+        "financial_year": 2024,
+        "previous_financial_year": 2023,
+        "canonical_metric": "trade_receivables",
+        "classification": "WATCH",
+        "anomaly_score": 2.7421720452191463,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "DGKC_FY2023_UNCONSOL_FP_trade_receivables_CUR_2023",
+          "current_observation_id": "DGKC_FY2024_UNCONSOL_FP_trade_receivables_CUR_2024",
+          "calculation_status": "OK",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "DGKC_FY2023_UNCONSOL_FP_trade_receivables_CUR_2023",
+            "current_observation_id": "DGKC_FY2024_UNCONSOL_FP_trade_receivables_CUR_2024",
+            "previous_source_pdf": "data/raw/psx/cement/DGKC/annual/FY2023.pdf",
+            "previous_source_page": 152,
+            "current_source_pdf": "data/raw/psx/cement/DGKC/annual/FY2024.pdf",
+            "current_source_page": 152,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "company_id": "DGKC",
+      "ticker": "DGKC",
+      "financial_year": 2025,
+      "previous_financial_year": 2024,
+      "reporting_basis": "unconsolidated",
+      "target_metric": "trade_receivables",
+      "phase2_classification": "ANOMALOUS",
+      "contribution_classification": "ASSOCIATIVE_ONLY",
+      "identity_results": [],
+      "component_contributions": [],
+      "reasons": [
+        "No accounting identity for Δreceivables among supported metrics."
+      ],
+      "phase2_anomaly": {
+        "company_id": "DGKC",
+        "financial_year": 2025,
+        "previous_financial_year": 2024,
+        "canonical_metric": "trade_receivables",
+        "classification": "ANOMALOUS",
+        "anomaly_score": 10.033066850147335,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "DGKC_FY2024_UNCONSOL_FP_trade_receivables_CUR_2024",
+          "current_observation_id": "DGKC_FY2025_UNCONSOL_FP_trade_receivables_CUR_2025",
+          "calculation_status": "OK",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "DGKC_FY2024_UNCONSOL_FP_trade_receivables_CUR_2024",
+            "current_observation_id": "DGKC_FY2025_UNCONSOL_FP_trade_receivables_CUR_2025",
+            "previous_source_pdf": "data/raw/psx/cement/DGKC/annual/FY2024.pdf",
+            "previous_source_page": 152,
+            "current_source_pdf": "data/raw/psx/cement/DGKC/annual/FY2025.pdf",
+            "current_source_page": 154,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "company_id": "DGKC",
+      "ticker": "DGKC",
+      "financial_year": 2024,
+      "previous_financial_year": 2023,
+      "reporting_basis": "unconsolidated",
+      "target_metric": "current_liabilities",
+      "phase2_classification": "WATCH",
+      "contribution_classification": "ASSOCIATIVE_ONLY",
+      "identity_results": [],
+      "component_contributions": [],
+      "reasons": [
+        "No CL composition identity among supported metrics."
+      ],
+      "phase2_anomaly": {
+        "company_id": "DGKC",
+        "financial_year": 2024,
+        "previous_financial_year": 2023,
+        "canonical_metric": "current_liabilities",
+        "classification": "WATCH",
+        "anomaly_score": 6.739625060129358,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "DGKC_FY2023_UNCONSOL_FP_current_liabilities_CUR_2023",
+          "current_observation_id": "DGKC_FY2024_UNCONSOL_FP_current_liabilities_CUR_2024",
+          "calculation_status": "OK",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "DGKC_FY2023_UNCONSOL_FP_current_liabilities_CUR_2023",
+            "current_observation_id": "DGKC_FY2024_UNCONSOL_FP_current_liabilities_CUR_2024",
+            "previous_source_pdf": "data/raw/psx/cement/DGKC/annual/FY2023.pdf",
+            "previous_source_page": 151,
+            "current_source_pdf": "data/raw/psx/cement/DGKC/annual/FY2024.pdf",
+            "current_source_page": 151,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "company_id": "DGKC",
+      "ticker": "DGKC",
+      "financial_year": 2024,
+      "previous_financial_year": 2023,
+      "reporting_basis": "unconsolidated",
+      "target_metric": "short_term_borrowings",
+      "phase2_classification": "WATCH",
+      "contribution_classification": "ASSOCIATIVE_ONLY",
+      "identity_results": [],
+      "component_contributions": [],
+      "reasons": [
+        "No debt identity / interest bridge among supported metrics."
+      ],
+      "phase2_anomaly": {
+        "company_id": "DGKC",
+        "financial_year": 2024,
+        "previous_financial_year": 2023,
+        "canonical_metric": "short_term_borrowings",
+        "classification": "WATCH",
+        "anomaly_score": 2.5347721762240147,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "DGKC_FY2023_UNCONSOL_FP_short_term_borrowings_CUR_2023",
+          "current_observation_id": "DGKC_FY2024_UNCONSOL_FP_short_term_borrowings_CUR_2024",
+          "calculation_status": "OK",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "DGKC_FY2023_UNCONSOL_FP_short_term_borrowings_CUR_2023",
+            "current_observation_id": "DGKC_FY2024_UNCONSOL_FP_short_term_borrowings_CUR_2024",
+            "previous_source_pdf": "data/raw/psx/cement/DGKC/annual/FY2023.pdf",
+            "previous_source_page": 151,
+            "current_source_pdf": "data/raw/psx/cement/DGKC/annual/FY2024.pdf",
+            "current_source_page": 151,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "company_id": "DGKC",
+      "ticker": "DGKC",
+      "financial_year": 2024,
+      "previous_financial_year": 2023,
+      "reporting_basis": "unconsolidated",
+      "target_metric": "long_term_borrowings",
+      "phase2_classification": "WATCH",
+      "contribution_classification": "ASSOCIATIVE_ONLY",
+      "identity_results": [],
+      "component_contributions": [],
+      "reasons": [
+        "No debt identity / interest bridge among supported metrics."
+      ],
+      "phase2_anomaly": {
+        "company_id": "DGKC",
+        "financial_year": 2024,
+        "previous_financial_year": 2023,
+        "canonical_metric": "long_term_borrowings",
+        "classification": "WATCH",
+        "anomaly_score": 24.470716806657993,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "DGKC_FY2023_UNCONSOL_FP_long_term_borrowings_CUR_2023",
+          "current_observation_id": "DGKC_FY2024_UNCONSOL_FP_long_term_borrowings_CUR_2024",
+          "calculation_status": "OK",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "DGKC_FY2023_UNCONSOL_FP_long_term_borrowings_CUR_2023",
+            "current_observation_id": "DGKC_FY2024_UNCONSOL_FP_long_term_borrowings_CUR_2024",
+            "previous_source_pdf": "data/raw/psx/cement/DGKC/annual/FY2023.pdf",
+            "previous_source_page": 151,
+            "current_source_pdf": "data/raw/psx/cement/DGKC/annual/FY2024.pdf",
+            "current_source_page": 151,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "company_id": "BWCL",
+      "ticker": "BWCL",
+      "financial_year": 2025,
+      "previous_financial_year": 2024,
+      "reporting_basis": "separate",
+      "target_metric": "revenue",
+      "phase2_classification": "ANOMALOUS",
+      "contribution_classification": "ASSOCIATIVE_ONLY",
+      "identity_results": [],
+      "component_contributions": [],
+      "reasons": [
+        "Revenue is a GP component under GP_REV_COS_V1; not a contribution target itself."
+      ],
+      "phase2_anomaly": {
+        "company_id": "BWCL",
+        "financial_year": 2025,
+        "previous_financial_year": 2024,
+        "canonical_metric": "revenue",
+        "classification": "ANOMALOUS",
+        "anomaly_score": 4.2291758574315335,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "BWCL_FY2024_SEPARATE_PL_revenue_CUR_2024",
+          "current_observation_id": "BWCL_FY2025_SEPARATE_PL_revenue_CUR_2025",
+          "calculation_status": "OK",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "BWCL_FY2024_SEPARATE_PL_revenue_CUR_2024",
+            "current_observation_id": "BWCL_FY2025_SEPARATE_PL_revenue_CUR_2025",
+            "previous_source_pdf": "data/raw/psx/cement/BWCL/annual/FY2024.pdf",
+            "previous_source_page": 35,
+            "current_source_pdf": "data/raw/psx/cement/BWCL/annual/FY2025.pdf",
+            "current_source_page": 35,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "company_id": "BWCL",
+      "ticker": "BWCL",
+      "financial_year": 2025,
+      "previous_financial_year": 2024,
+      "reporting_basis": "separate",
+      "target_metric": "cost_of_sales",
+      "phase2_classification": "WATCH",
+      "contribution_classification": "ASSOCIATIVE_ONLY",
+      "identity_results": [],
+      "component_contributions": [],
+      "reasons": [
+        "Cost of sales is a GP component under GP_REV_COS_V1; not a contribution target itself."
+      ],
+      "phase2_anomaly": {
+        "company_id": "BWCL",
+        "financial_year": 2025,
+        "previous_financial_year": 2024,
+        "canonical_metric": "cost_of_sales",
+        "classification": "WATCH",
+        "anomaly_score": 74.79260575494142,
+        "detection_method": "modified_z_abs_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "BWCL_FY2024_SEPARATE_PL_cost_of_sales_CUR_2024",
+          "current_observation_id": "BWCL_FY2025_SEPARATE_PL_cost_of_sales_CUR_2025",
+          "calculation_status": "OK_NEGATIVE_PRIOR",
+          "eligibility_status": "PARTIALLY_ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "BWCL_FY2024_SEPARATE_PL_cost_of_sales_CUR_2024",
+            "current_observation_id": "BWCL_FY2025_SEPARATE_PL_cost_of_sales_CUR_2025",
+            "previous_source_pdf": "data/raw/psx/cement/BWCL/annual/FY2024.pdf",
+            "previous_source_page": 35,
+            "current_source_pdf": "data/raw/psx/cement/BWCL/annual/FY2025.pdf",
+            "current_source_page": 35,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "company_id": "BWCL",
+      "ticker": "BWCL",
+      "financial_year": 2025,
+      "previous_financial_year": 2024,
+      "reporting_basis": "separate",
+      "target_metric": "finance_cost",
+      "phase2_classification": "WATCH",
+      "contribution_classification": "ASSOCIATIVE_ONLY",
+      "identity_results": [],
+      "component_contributions": [],
+      "reasons": [
+        "Finance cost is a partial PAT component; not a contribution target itself."
+      ],
+      "phase2_anomaly": {
+        "company_id": "BWCL",
+        "financial_year": 2025,
+        "previous_financial_year": 2024,
+        "canonical_metric": "finance_cost",
+        "classification": "WATCH",
+        "anomaly_score": 11.83857447327604,
+        "detection_method": "modified_z_abs_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "BWCL_FY2024_SEPARATE_PL_finance_cost_CUR_2024",
+          "current_observation_id": "BWCL_FY2025_SEPARATE_PL_finance_cost_CUR_2025",
+          "calculation_status": "OK_NEGATIVE_PRIOR",
+          "eligibility_status": "PARTIALLY_ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "BWCL_FY2024_SEPARATE_PL_finance_cost_CUR_2024",
+            "current_observation_id": "BWCL_FY2025_SEPARATE_PL_finance_cost_CUR_2025",
+            "previous_source_pdf": "data/raw/psx/cement/BWCL/annual/FY2024.pdf",
+            "previous_source_page": 35,
+            "current_source_pdf": "data/raw/psx/cement/BWCL/annual/FY2025.pdf",
+            "current_source_page": 35,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "company_id": "BWCL",
+      "ticker": "BWCL",
+      "financial_year": 2025,
+      "previous_financial_year": 2024,
+      "reporting_basis": "separate",
+      "target_metric": "profit_after_tax",
+      "phase2_classification": "ANOMALOUS",
+      "contribution_classification": "PARTIAL_MATHEMATICAL",
+      "identity_results": [
+        {
+          "identity_id": "PAT_OP_FINANCE_PARTIAL_V1",
+          "target_metric": "profit_after_tax",
+          "previous_target_value": 13768575000.0,
+          "current_target_value": 23864368000.0,
+          "actual_target_change": 10095793000.0,
+          "components": [
+            {
+              "component_metric": "operating_profit",
+              "previous_value": 28223613000.0,
+              "current_value": 31839542000.0,
+              "absolute_change": 3615929000.0,
+              "delta_coefficient": 1.0,
+              "signed_contribution": 3615929000.0,
+              "contribution_direction": "INCREASES_TARGET",
+              "contribution_percentage": null,
+              "role": "additive_inflow"
+            },
+            {
+              "component_metric": "finance_cost",
+              "previous_value": -11212392000.0,
+              "current_value": -7625366000.0,
+              "absolute_change": 3587026000.0,
+              "delta_coefficient": 1.0,
+              "signed_contribution": 3587026000.0,
+              "contribution_direction": "INCREASES_TARGET",
+              "contribution_percentage": null,
+              "role": "signed_expense"
+            }
+          ],
+          "reconstructed_change": 7202955000.0,
+          "reconciliation_residual": 2892838000.0,
+          "reconciliation_status": "NOT_RECONCILED",
+          "contribution_classification": "PARTIAL_MATHEMATICAL",
+          "reasons": [
+            "Partial accounting bridge; residual includes unavailable line items. Contribution percentages omitted because identity does not fully reconcile by design."
+          ],
+          "missing_metrics": []
+        }
+      ],
+      "component_contributions": [
+        {
+          "company_id": "BWCL",
+          "ticker": "BWCL",
+          "financial_year": 2025,
+          "previous_financial_year": 2024,
+          "reporting_basis": "separate",
+          "target_metric": "profit_after_tax",
+          "component_metric": "operating_profit",
+          "previous_component_value": 28223613000.0,
+          "current_component_value": 31839542000.0,
+          "component_absolute_change": 3615929000.0,
+          "signed_contribution": 3615929000.0,
+          "contribution_percentage": null,
+          "contribution_direction": "INCREASES_TARGET",
+          "contribution_classification": "PARTIAL_MATHEMATICAL",
+          "accounting_identity_id": "PAT_OP_FINANCE_PARTIAL_V1",
+          "reconciliation_residual": 2892838000.0,
+          "reconciliation_status": "NOT_RECONCILED",
+          "currency": "PKR",
+          "unit": "analysis_value_pkr",
+          "phase2_classification": "ANOMALOUS",
+          "phase2_anomaly": {
+            "company_id": "BWCL",
+            "financial_year": 2025,
+            "previous_financial_year": 2024,
+            "canonical_metric": "profit_after_tax",
+            "classification": "ANOMALOUS",
+            "anomaly_score": 38.81194893684964,
+            "detection_method": "modified_z_pct_change_mad",
+            "phase1_source": {
+              "previous_observation_id": "BWCL_FY2024_SEPARATE_PL_profit_after_tax_CUR_2024",
+              "current_observation_id": "BWCL_FY2025_SEPARATE_PL_profit_after_tax_CUR_2025",
+              "calculation_status": "OK",
+              "eligibility_status": "ELIGIBLE",
+              "comparability_status": "COMPARABLE_MULTI_YEAR",
+              "evidence_status": "COMPLETE",
+              "source_reference": {
+                "previous_observation_id": "BWCL_FY2024_SEPARATE_PL_profit_after_tax_CUR_2024",
+                "current_observation_id": "BWCL_FY2025_SEPARATE_PL_profit_after_tax_CUR_2025",
+                "previous_source_pdf": "data/raw/psx/cement/BWCL/annual/FY2024.pdf",
+                "previous_source_page": 35,
+                "current_source_pdf": "data/raw/psx/cement/BWCL/annual/FY2025.pdf",
+                "current_source_page": 35,
+                "previous_evidence_ref_id": null,
+                "current_evidence_ref_id": null,
+                "previous_original_unit": "thousand",
+                "current_original_unit": "thousand",
+                "value_field": "analysis_value_pkr"
+              }
+            }
+          },
+          "phase1_target_refs": {
+            "previous": "BWCL_FY2024_SEPARATE_PL_profit_after_tax_CUR_2024",
+            "current": "BWCL_FY2025_SEPARATE_PL_profit_after_tax_CUR_2025"
+          },
+          "phase1_component_refs": {
+            "previous": "BWCL_FY2024_SEPARATE_PL_operating_profit_CUR_2024",
+            "current": "BWCL_FY2025_SEPARATE_PL_operating_profit_CUR_2025"
+          }
+        },
+        {
+          "company_id": "BWCL",
+          "ticker": "BWCL",
+          "financial_year": 2025,
+          "previous_financial_year": 2024,
+          "reporting_basis": "separate",
+          "target_metric": "profit_after_tax",
+          "component_metric": "finance_cost",
+          "previous_component_value": -11212392000.0,
+          "current_component_value": -7625366000.0,
+          "component_absolute_change": 3587026000.0,
+          "signed_contribution": 3587026000.0,
+          "contribution_percentage": null,
+          "contribution_direction": "INCREASES_TARGET",
+          "contribution_classification": "PARTIAL_MATHEMATICAL",
+          "accounting_identity_id": "PAT_OP_FINANCE_PARTIAL_V1",
+          "reconciliation_residual": 2892838000.0,
+          "reconciliation_status": "NOT_RECONCILED",
+          "currency": "PKR",
+          "unit": "analysis_value_pkr",
+          "phase2_classification": "ANOMALOUS",
+          "phase2_anomaly": {
+            "company_id": "BWCL",
+            "financial_year": 2025,
+            "previous_financial_year": 2024,
+            "canonical_metric": "profit_after_tax",
+            "classification": "ANOMALOUS",
+            "anomaly_score": 38.81194893684964,
+            "detection_method": "modified_z_pct_change_mad",
+            "phase1_source": {
+              "previous_observation_id": "BWCL_FY2024_SEPARATE_PL_profit_after_tax_CUR_2024",
+              "current_observation_id": "BWCL_FY2025_SEPARATE_PL_profit_after_tax_CUR_2025",
+              "calculation_status": "OK",
+              "eligibility_status": "ELIGIBLE",
+              "comparability_status": "COMPARABLE_MULTI_YEAR",
+              "evidence_status": "COMPLETE",
+              "source_reference": {
+                "previous_observation_id": "BWCL_FY2024_SEPARATE_PL_profit_after_tax_CUR_2024",
+                "current_observation_id": "BWCL_FY2025_SEPARATE_PL_profit_after_tax_CUR_2025",
+                "previous_source_pdf": "data/raw/psx/cement/BWCL/annual/FY2024.pdf",
+                "previous_source_page": 35,
+                "current_source_pdf": "data/raw/psx/cement/BWCL/annual/FY2025.pdf",
+                "current_source_page": 35,
+                "previous_evidence_ref_id": null,
+                "current_evidence_ref_id": null,
+                "previous_original_unit": "thousand",
+                "current_original_unit": "thousand",
+                "value_field": "analysis_value_pkr"
+              }
+            }
+          },
+          "phase1_target_refs": {
+            "previous": "BWCL_FY2024_SEPARATE_PL_profit_after_tax_CUR_2024",
+            "current": "BWCL_FY2025_SEPARATE_PL_profit_after_tax_CUR_2025"
+          },
+          "phase1_component_refs": {
+            "previous": "BWCL_FY2024_SEPARATE_PL_finance_cost_CUR_2024",
+            "current": "BWCL_FY2025_SEPARATE_PL_finance_cost_CUR_2025"
+          }
+        }
+      ],
+      "reasons": [
+        "Partial accounting bridge; residual includes unavailable line items. Contribution percentages omitted because identity does not fully reconcile by design."
+      ],
+      "phase2_anomaly": {
+        "company_id": "BWCL",
+        "financial_year": 2025,
+        "previous_financial_year": 2024,
+        "canonical_metric": "profit_after_tax",
+        "classification": "ANOMALOUS",
+        "anomaly_score": 38.81194893684964,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "BWCL_FY2024_SEPARATE_PL_profit_after_tax_CUR_2024",
+          "current_observation_id": "BWCL_FY2025_SEPARATE_PL_profit_after_tax_CUR_2025",
+          "calculation_status": "OK",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "BWCL_FY2024_SEPARATE_PL_profit_after_tax_CUR_2024",
+            "current_observation_id": "BWCL_FY2025_SEPARATE_PL_profit_after_tax_CUR_2025",
+            "previous_source_pdf": "data/raw/psx/cement/BWCL/annual/FY2024.pdf",
+            "previous_source_page": 35,
+            "current_source_pdf": "data/raw/psx/cement/BWCL/annual/FY2025.pdf",
+            "current_source_page": 35,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "company_id": "PIOC",
+      "ticker": "PIOC",
+      "financial_year": 2025,
+      "previous_financial_year": 2024,
+      "reporting_basis": "separate",
+      "target_metric": "gross_profit",
+      "phase2_classification": "ANOMALOUS",
+      "contribution_classification": "DIRECT_MATHEMATICAL",
+      "identity_results": [
+        {
+          "identity_id": "GP_REV_COS_V1",
+          "target_metric": "gross_profit",
+          "previous_target_value": 11763257000.0,
+          "current_target_value": 10443524000.0,
+          "actual_target_change": -1319733000.0,
+          "components": [
+            {
+              "component_metric": "revenue",
+              "previous_value": 35519271000.0,
+              "current_value": 33308611000.0,
+              "absolute_change": -2210660000.0,
+              "delta_coefficient": 1.0,
+              "signed_contribution": -2210660000.0,
+              "contribution_direction": "DECREASES_TARGET",
+              "contribution_percentage": 167.50812474947585,
+              "role": "additive_inflow"
+            },
+            {
+              "component_metric": "cost_of_sales",
+              "previous_value": -23756014000.0,
+              "current_value": -22865087000.0,
+              "absolute_change": 890927000.0,
+              "delta_coefficient": 1.0,
+              "signed_contribution": 890927000.0,
+              "contribution_direction": "INCREASES_TARGET",
+              "contribution_percentage": -67.50812474947584,
+              "role": "signed_expense"
+            }
+          ],
+          "reconstructed_change": -1319733000.0,
+          "reconciliation_residual": 0.0,
+          "reconciliation_status": "RECONCILED",
+          "contribution_classification": "DIRECT_MATHEMATICAL",
+          "reasons": [],
+          "missing_metrics": []
+        }
+      ],
+      "component_contributions": [
+        {
+          "company_id": "PIOC",
+          "ticker": "PIOC",
+          "financial_year": 2025,
+          "previous_financial_year": 2024,
+          "reporting_basis": "separate",
+          "target_metric": "gross_profit",
+          "component_metric": "revenue",
+          "previous_component_value": 35519271000.0,
+          "current_component_value": 33308611000.0,
+          "component_absolute_change": -2210660000.0,
+          "signed_contribution": -2210660000.0,
+          "contribution_percentage": 167.50812474947585,
+          "contribution_direction": "DECREASES_TARGET",
+          "contribution_classification": "DIRECT_MATHEMATICAL",
+          "accounting_identity_id": "GP_REV_COS_V1",
+          "reconciliation_residual": 0.0,
+          "reconciliation_status": "RECONCILED",
+          "currency": "PKR",
+          "unit": "analysis_value_pkr",
+          "phase2_classification": "ANOMALOUS",
+          "phase2_anomaly": {
+            "company_id": "PIOC",
+            "financial_year": 2025,
+            "previous_financial_year": 2024,
+            "canonical_metric": "gross_profit",
+            "classification": "ANOMALOUS",
+            "anomaly_score": 5.028654421966603,
+            "detection_method": "modified_z_pct_change_mad",
+            "phase1_source": {
+              "previous_observation_id": "PIOC_FY2024_SEPARATE_PL_gross_profit_CUR_2024",
+              "current_observation_id": "PIOC_FY2025_SEPARATE_PL_gross_profit_CUR_2025",
+              "calculation_status": "OK",
+              "eligibility_status": "ELIGIBLE",
+              "comparability_status": "COMPARABLE_MULTI_YEAR",
+              "evidence_status": "COMPLETE",
+              "source_reference": {
+                "previous_observation_id": "PIOC_FY2024_SEPARATE_PL_gross_profit_CUR_2024",
+                "current_observation_id": "PIOC_FY2025_SEPARATE_PL_gross_profit_CUR_2025",
+                "previous_source_pdf": "data/raw/psx/cement/PIOC/annual/FY2024.pdf",
+                "previous_source_page": 124,
+                "current_source_pdf": "data/raw/psx/cement/PIOC/annual/FY2025.pdf",
+                "current_source_page": 122,
+                "previous_evidence_ref_id": null,
+                "current_evidence_ref_id": null,
+                "previous_original_unit": "thousand",
+                "current_original_unit": "thousand",
+                "value_field": "analysis_value_pkr"
+              }
+            }
+          },
+          "phase1_target_refs": {
+            "previous": "PIOC_FY2024_SEPARATE_PL_gross_profit_CUR_2024",
+            "current": "PIOC_FY2025_SEPARATE_PL_gross_profit_CUR_2025"
+          },
+          "phase1_component_refs": {
+            "previous": "PIOC_FY2024_SEPARATE_PL_revenue_CUR_2024",
+            "current": "PIOC_FY2025_SEPARATE_PL_revenue_CUR_2025"
+          }
+        },
+        {
+          "company_id": "PIOC",
+          "ticker": "PIOC",
+          "financial_year": 2025,
+          "previous_financial_year": 2024,
+          "reporting_basis": "separate",
+          "target_metric": "gross_profit",
+          "component_metric": "cost_of_sales",
+          "previous_component_value": -23756014000.0,
+          "current_component_value": -22865087000.0,
+          "component_absolute_change": 890927000.0,
+          "signed_contribution": 890927000.0,
+          "contribution_percentage": -67.50812474947584,
+          "contribution_direction": "INCREASES_TARGET",
+          "contribution_classification": "DIRECT_MATHEMATICAL",
+          "accounting_identity_id": "GP_REV_COS_V1",
+          "reconciliation_residual": 0.0,
+          "reconciliation_status": "RECONCILED",
+          "currency": "PKR",
+          "unit": "analysis_value_pkr",
+          "phase2_classification": "ANOMALOUS",
+          "phase2_anomaly": {
+            "company_id": "PIOC",
+            "financial_year": 2025,
+            "previous_financial_year": 2024,
+            "canonical_metric": "gross_profit",
+            "classification": "ANOMALOUS",
+            "anomaly_score": 5.028654421966603,
+            "detection_method": "modified_z_pct_change_mad",
+            "phase1_source": {
+              "previous_observation_id": "PIOC_FY2024_SEPARATE_PL_gross_profit_CUR_2024",
+              "current_observation_id": "PIOC_FY2025_SEPARATE_PL_gross_profit_CUR_2025",
+              "calculation_status": "OK",
+              "eligibility_status": "ELIGIBLE",
+              "comparability_status": "COMPARABLE_MULTI_YEAR",
+              "evidence_status": "COMPLETE",
+              "source_reference": {
+                "previous_observation_id": "PIOC_FY2024_SEPARATE_PL_gross_profit_CUR_2024",
+                "current_observation_id": "PIOC_FY2025_SEPARATE_PL_gross_profit_CUR_2025",
+                "previous_source_pdf": "data/raw/psx/cement/PIOC/annual/FY2024.pdf",
+                "previous_source_page": 124,
+                "current_source_pdf": "data/raw/psx/cement/PIOC/annual/FY2025.pdf",
+                "current_source_page": 122,
+                "previous_evidence_ref_id": null,
+                "current_evidence_ref_id": null,
+                "previous_original_unit": "thousand",
+                "current_original_unit": "thousand",
+                "value_field": "analysis_value_pkr"
+              }
+            }
+          },
+          "phase1_target_refs": {
+            "previous": "PIOC_FY2024_SEPARATE_PL_gross_profit_CUR_2024",
+            "current": "PIOC_FY2025_SEPARATE_PL_gross_profit_CUR_2025"
+          },
+          "phase1_component_refs": {
+            "previous": "PIOC_FY2024_SEPARATE_PL_cost_of_sales_CUR_2024",
+            "current": "PIOC_FY2025_SEPARATE_PL_cost_of_sales_CUR_2025"
+          }
+        }
+      ],
+      "reasons": [],
+      "phase2_anomaly": {
+        "company_id": "PIOC",
+        "financial_year": 2025,
+        "previous_financial_year": 2024,
+        "canonical_metric": "gross_profit",
+        "classification": "ANOMALOUS",
+        "anomaly_score": 5.028654421966603,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "PIOC_FY2024_SEPARATE_PL_gross_profit_CUR_2024",
+          "current_observation_id": "PIOC_FY2025_SEPARATE_PL_gross_profit_CUR_2025",
+          "calculation_status": "OK",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "PIOC_FY2024_SEPARATE_PL_gross_profit_CUR_2024",
+            "current_observation_id": "PIOC_FY2025_SEPARATE_PL_gross_profit_CUR_2025",
+            "previous_source_pdf": "data/raw/psx/cement/PIOC/annual/FY2024.pdf",
+            "previous_source_page": 124,
+            "current_source_pdf": "data/raw/psx/cement/PIOC/annual/FY2025.pdf",
+            "current_source_page": 122,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "company_id": "PIOC",
+      "ticker": "PIOC",
+      "financial_year": 2024,
+      "previous_financial_year": 2023,
+      "reporting_basis": "separate",
+      "target_metric": "administrative_expenses",
+      "phase2_classification": "WATCH",
+      "contribution_classification": "ASSOCIATIVE_ONLY",
+      "identity_results": [],
+      "component_contributions": [],
+      "reasons": [
+        "Admin is a partial OP component; not a contribution target itself."
+      ],
+      "phase2_anomaly": {
+        "company_id": "PIOC",
+        "financial_year": 2024,
+        "previous_financial_year": 2023,
+        "canonical_metric": "administrative_expenses",
+        "classification": "WATCH",
+        "anomaly_score": 5.707719144104804,
+        "detection_method": "modified_z_abs_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "PIOC_FY2023_SEPARATE_PL_administrative_expenses_CUR_2023",
+          "current_observation_id": "PIOC_FY2024_SEPARATE_PL_administrative_expenses_CUR_2024",
+          "calculation_status": "OK_NEGATIVE_PRIOR",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "PIOC_FY2023_SEPARATE_PL_administrative_expenses_CUR_2023",
+            "current_observation_id": "PIOC_FY2024_SEPARATE_PL_administrative_expenses_CUR_2024",
+            "previous_source_pdf": "data/raw/psx/cement/PIOC/annual/FY2023.pdf",
+            "previous_source_page": 121,
+            "current_source_pdf": "data/raw/psx/cement/PIOC/annual/FY2024.pdf",
+            "current_source_page": 124,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "company_id": "PIOC",
+      "ticker": "PIOC",
+      "financial_year": 2025,
+      "previous_financial_year": 2024,
+      "reporting_basis": "separate",
+      "target_metric": "administrative_expenses",
+      "phase2_classification": "WATCH",
+      "contribution_classification": "ASSOCIATIVE_ONLY",
+      "identity_results": [],
+      "component_contributions": [],
+      "reasons": [
+        "Admin is a partial OP component; not a contribution target itself."
+      ],
+      "phase2_anomaly": {
+        "company_id": "PIOC",
+        "financial_year": 2025,
+        "previous_financial_year": 2024,
+        "canonical_metric": "administrative_expenses",
+        "classification": "WATCH",
+        "anomaly_score": 2.6886453624454147,
+        "detection_method": "modified_z_abs_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "PIOC_FY2024_SEPARATE_PL_administrative_expenses_CUR_2024",
+          "current_observation_id": "PIOC_FY2025_SEPARATE_PL_administrative_expenses_CUR_2025",
+          "calculation_status": "OK_NEGATIVE_PRIOR",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "PIOC_FY2024_SEPARATE_PL_administrative_expenses_CUR_2024",
+            "current_observation_id": "PIOC_FY2025_SEPARATE_PL_administrative_expenses_CUR_2025",
+            "previous_source_pdf": "data/raw/psx/cement/PIOC/annual/FY2024.pdf",
+            "previous_source_page": 124,
+            "current_source_pdf": "data/raw/psx/cement/PIOC/annual/FY2025.pdf",
+            "current_source_page": 122,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "company_id": "PIOC",
+      "ticker": "PIOC",
+      "financial_year": 2024,
+      "previous_financial_year": 2023,
+      "reporting_basis": "separate",
+      "target_metric": "finance_cost",
+      "phase2_classification": "WATCH",
+      "contribution_classification": "ASSOCIATIVE_ONLY",
+      "identity_results": [],
+      "component_contributions": [],
+      "reasons": [
+        "Finance cost is a partial PAT component; not a contribution target itself."
+      ],
+      "phase2_anomaly": {
+        "company_id": "PIOC",
+        "financial_year": 2024,
+        "previous_financial_year": 2023,
+        "canonical_metric": "finance_cost",
+        "classification": "WATCH",
+        "anomaly_score": 4.912382130749627,
+        "detection_method": "modified_z_abs_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "PIOC_FY2023_SEPARATE_PL_finance_cost_CUR_2023",
+          "current_observation_id": "PIOC_FY2024_SEPARATE_PL_finance_cost_CUR_2024",
+          "calculation_status": "OK_NEGATIVE_PRIOR",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "PIOC_FY2023_SEPARATE_PL_finance_cost_CUR_2023",
+            "current_observation_id": "PIOC_FY2024_SEPARATE_PL_finance_cost_CUR_2024",
+            "previous_source_pdf": "data/raw/psx/cement/PIOC/annual/FY2023.pdf",
+            "previous_source_page": 121,
+            "current_source_pdf": "data/raw/psx/cement/PIOC/annual/FY2024.pdf",
+            "current_source_page": 124,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "company_id": "PIOC",
+      "ticker": "PIOC",
+      "financial_year": 2025,
+      "previous_financial_year": 2024,
+      "reporting_basis": "separate",
+      "target_metric": "finance_cost",
+      "phase2_classification": "ANOMALOUS",
+      "contribution_classification": "ASSOCIATIVE_ONLY",
+      "identity_results": [],
+      "component_contributions": [],
+      "reasons": [
+        "Finance cost is a partial PAT component; not a contribution target itself."
+      ],
+      "phase2_anomaly": {
+        "company_id": "PIOC",
+        "financial_year": 2025,
+        "previous_financial_year": 2024,
+        "canonical_metric": "finance_cost",
+        "classification": "ANOMALOUS",
+        "anomaly_score": 4.403307104069809,
+        "detection_method": "modified_z_abs_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "PIOC_FY2024_SEPARATE_PL_finance_cost_CUR_2024",
+          "current_observation_id": "PIOC_FY2025_SEPARATE_PL_finance_cost_CUR_2025",
+          "calculation_status": "OK_NEGATIVE_PRIOR",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "PIOC_FY2024_SEPARATE_PL_finance_cost_CUR_2024",
+            "current_observation_id": "PIOC_FY2025_SEPARATE_PL_finance_cost_CUR_2025",
+            "previous_source_pdf": "data/raw/psx/cement/PIOC/annual/FY2024.pdf",
+            "previous_source_page": 124,
+            "current_source_pdf": "data/raw/psx/cement/PIOC/annual/FY2025.pdf",
+            "current_source_page": 122,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "company_id": "PIOC",
+      "ticker": "PIOC",
+      "financial_year": 2025,
+      "previous_financial_year": 2024,
+      "reporting_basis": "separate",
+      "target_metric": "operating_profit",
+      "phase2_classification": "WATCH",
+      "contribution_classification": "PARTIAL_MATHEMATICAL",
+      "identity_results": [
+        {
+          "identity_id": "OP_GP_ADMIN_PARTIAL_V1",
+          "target_metric": "operating_profit",
+          "previous_target_value": 10755668000.0,
+          "current_target_value": 9196253000.0,
+          "actual_target_change": -1559415000.0,
+          "components": [
+            {
+              "component_metric": "gross_profit",
+              "previous_value": 11763257000.0,
+              "current_value": 10443524000.0,
+              "absolute_change": -1319733000.0,
+              "delta_coefficient": 1.0,
+              "signed_contribution": -1319733000.0,
+              "contribution_direction": "DECREASES_TARGET",
+              "contribution_percentage": null,
+              "role": "additive_inflow"
+            },
+            {
+              "component_metric": "administrative_expenses",
+              "previous_value": -309970000.0,
+              "current_value": -458542000.0,
+              "absolute_change": -148572000.0,
+              "delta_coefficient": 1.0,
+              "signed_contribution": -148572000.0,
+              "contribution_direction": "DECREASES_TARGET",
+              "contribution_percentage": null,
+              "role": "signed_expense"
+            }
+          ],
+          "reconstructed_change": -1468305000.0,
+          "reconciliation_residual": -91110000.0,
+          "reconciliation_status": "NOT_RECONCILED",
+          "contribution_classification": "PARTIAL_MATHEMATICAL",
+          "reasons": [
+            "Partial accounting bridge; residual includes unavailable line items. Contribution percentages omitted because identity does not fully reconcile by design."
+          ],
+          "missing_metrics": []
+        }
+      ],
+      "component_contributions": [
+        {
+          "company_id": "PIOC",
+          "ticker": "PIOC",
+          "financial_year": 2025,
+          "previous_financial_year": 2024,
+          "reporting_basis": "separate",
+          "target_metric": "operating_profit",
+          "component_metric": "gross_profit",
+          "previous_component_value": 11763257000.0,
+          "current_component_value": 10443524000.0,
+          "component_absolute_change": -1319733000.0,
+          "signed_contribution": -1319733000.0,
+          "contribution_percentage": null,
+          "contribution_direction": "DECREASES_TARGET",
+          "contribution_classification": "PARTIAL_MATHEMATICAL",
+          "accounting_identity_id": "OP_GP_ADMIN_PARTIAL_V1",
+          "reconciliation_residual": -91110000.0,
+          "reconciliation_status": "NOT_RECONCILED",
+          "currency": "PKR",
+          "unit": "analysis_value_pkr",
+          "phase2_classification": "WATCH",
+          "phase2_anomaly": {
+            "company_id": "PIOC",
+            "financial_year": 2025,
+            "previous_financial_year": 2024,
+            "canonical_metric": "operating_profit",
+            "classification": "WATCH",
+            "anomaly_score": 4.372655330550916,
+            "detection_method": "modified_z_pct_change_mad",
+            "phase1_source": {
+              "previous_observation_id": "PIOC_FY2024_SEPARATE_PL_operating_profit_CUR_2024",
+              "current_observation_id": "PIOC_FY2025_SEPARATE_PL_operating_profit_CUR_2025",
+              "calculation_status": "OK",
+              "eligibility_status": "PARTIALLY_ELIGIBLE",
+              "comparability_status": "COMPARABLE_MULTI_YEAR",
+              "evidence_status": "COMPLETE",
+              "source_reference": {
+                "previous_observation_id": "PIOC_FY2024_SEPARATE_PL_operating_profit_CUR_2024",
+                "current_observation_id": "PIOC_FY2025_SEPARATE_PL_operating_profit_CUR_2025",
+                "previous_source_pdf": "data/raw/psx/cement/PIOC/annual/FY2024.pdf",
+                "previous_source_page": 124,
+                "current_source_pdf": "data/raw/psx/cement/PIOC/annual/FY2025.pdf",
+                "current_source_page": 122,
+                "previous_evidence_ref_id": null,
+                "current_evidence_ref_id": null,
+                "previous_original_unit": "thousand",
+                "current_original_unit": "thousand",
+                "value_field": "analysis_value_pkr"
+              }
+            }
+          },
+          "phase1_target_refs": {
+            "previous": "PIOC_FY2024_SEPARATE_PL_operating_profit_CUR_2024",
+            "current": "PIOC_FY2025_SEPARATE_PL_operating_profit_CUR_2025"
+          },
+          "phase1_component_refs": {
+            "previous": "PIOC_FY2024_SEPARATE_PL_gross_profit_CUR_2024",
+            "current": "PIOC_FY2025_SEPARATE_PL_gross_profit_CUR_2025"
+          }
+        },
+        {
+          "company_id": "PIOC",
+          "ticker": "PIOC",
+          "financial_year": 2025,
+          "previous_financial_year": 2024,
+          "reporting_basis": "separate",
+          "target_metric": "operating_profit",
+          "component_metric": "administrative_expenses",
+          "previous_component_value": -309970000.0,
+          "current_component_value": -458542000.0,
+          "component_absolute_change": -148572000.0,
+          "signed_contribution": -148572000.0,
+          "contribution_percentage": null,
+          "contribution_direction": "DECREASES_TARGET",
+          "contribution_classification": "PARTIAL_MATHEMATICAL",
+          "accounting_identity_id": "OP_GP_ADMIN_PARTIAL_V1",
+          "reconciliation_residual": -91110000.0,
+          "reconciliation_status": "NOT_RECONCILED",
+          "currency": "PKR",
+          "unit": "analysis_value_pkr",
+          "phase2_classification": "WATCH",
+          "phase2_anomaly": {
+            "company_id": "PIOC",
+            "financial_year": 2025,
+            "previous_financial_year": 2024,
+            "canonical_metric": "operating_profit",
+            "classification": "WATCH",
+            "anomaly_score": 4.372655330550916,
+            "detection_method": "modified_z_pct_change_mad",
+            "phase1_source": {
+              "previous_observation_id": "PIOC_FY2024_SEPARATE_PL_operating_profit_CUR_2024",
+              "current_observation_id": "PIOC_FY2025_SEPARATE_PL_operating_profit_CUR_2025",
+              "calculation_status": "OK",
+              "eligibility_status": "PARTIALLY_ELIGIBLE",
+              "comparability_status": "COMPARABLE_MULTI_YEAR",
+              "evidence_status": "COMPLETE",
+              "source_reference": {
+                "previous_observation_id": "PIOC_FY2024_SEPARATE_PL_operating_profit_CUR_2024",
+                "current_observation_id": "PIOC_FY2025_SEPARATE_PL_operating_profit_CUR_2025",
+                "previous_source_pdf": "data/raw/psx/cement/PIOC/annual/FY2024.pdf",
+                "previous_source_page": 124,
+                "current_source_pdf": "data/raw/psx/cement/PIOC/annual/FY2025.pdf",
+                "current_source_page": 122,
+                "previous_evidence_ref_id": null,
+                "current_evidence_ref_id": null,
+                "previous_original_unit": "thousand",
+                "current_original_unit": "thousand",
+                "value_field": "analysis_value_pkr"
+              }
+            }
+          },
+          "phase1_target_refs": {
+            "previous": "PIOC_FY2024_SEPARATE_PL_operating_profit_CUR_2024",
+            "current": "PIOC_FY2025_SEPARATE_PL_operating_profit_CUR_2025"
+          },
+          "phase1_component_refs": {
+            "previous": "PIOC_FY2024_SEPARATE_PL_administrative_expenses_CUR_2024",
+            "current": "PIOC_FY2025_SEPARATE_PL_administrative_expenses_CUR_2025"
+          }
+        }
+      ],
+      "reasons": [
+        "Partial accounting bridge; residual includes unavailable line items. Contribution percentages omitted because identity does not fully reconcile by design."
+      ],
+      "phase2_anomaly": {
+        "company_id": "PIOC",
+        "financial_year": 2025,
+        "previous_financial_year": 2024,
+        "canonical_metric": "operating_profit",
+        "classification": "WATCH",
+        "anomaly_score": 4.372655330550916,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "PIOC_FY2024_SEPARATE_PL_operating_profit_CUR_2024",
+          "current_observation_id": "PIOC_FY2025_SEPARATE_PL_operating_profit_CUR_2025",
+          "calculation_status": "OK",
+          "eligibility_status": "PARTIALLY_ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "PIOC_FY2024_SEPARATE_PL_operating_profit_CUR_2024",
+            "current_observation_id": "PIOC_FY2025_SEPARATE_PL_operating_profit_CUR_2025",
+            "previous_source_pdf": "data/raw/psx/cement/PIOC/annual/FY2024.pdf",
+            "previous_source_page": 124,
+            "current_source_pdf": "data/raw/psx/cement/PIOC/annual/FY2025.pdf",
+            "current_source_page": 122,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    },
+    {
+      "company_id": "PIOC",
+      "ticker": "PIOC",
+      "financial_year": 2024,
+      "previous_financial_year": 2023,
+      "reporting_basis": "separate",
+      "target_metric": "short_term_borrowings",
+      "phase2_classification": "WATCH",
+      "contribution_classification": "ASSOCIATIVE_ONLY",
+      "identity_results": [],
+      "component_contributions": [],
+      "reasons": [
+        "No debt identity / interest bridge among supported metrics."
+      ],
+      "phase2_anomaly": {
+        "company_id": "PIOC",
+        "financial_year": 2024,
+        "previous_financial_year": 2023,
+        "canonical_metric": "short_term_borrowings",
+        "classification": "WATCH",
+        "anomaly_score": 3.155344264187087,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "PIOC_FY2023_SEPARATE_FP_short_term_borrowings_CUR_2023",
+          "current_observation_id": "PIOC_FY2024_SEPARATE_FP_short_term_borrowings_CUR_2024",
+          "calculation_status": "OK",
+          "eligibility_status": "PARTIALLY_ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "PIOC_FY2023_SEPARATE_FP_short_term_borrowings_CUR_2023",
+            "current_observation_id": "PIOC_FY2024_SEPARATE_FP_short_term_borrowings_CUR_2024",
+            "previous_source_pdf": "data/raw/psx/cement/PIOC/annual/FY2023.pdf",
+            "previous_source_page": 120,
+            "current_source_pdf": "data/raw/psx/cement/PIOC/annual/FY2024.pdf",
+            "current_source_page": 123,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "currency": "PKR",
+      "unit": "analysis_value_pkr"
+    }
+  ],
+  "component_contribution_rows": [
+    {
+      "company_id": "DGKC",
+      "ticker": "DGKC",
+      "financial_year": 2025,
+      "previous_financial_year": 2024,
+      "reporting_basis": "unconsolidated",
+      "target_metric": "gross_profit",
+      "component_metric": "revenue",
+      "previous_component_value": 66038689000.0,
+      "current_component_value": 71892837000.0,
+      "component_absolute_change": 5854148000.0,
+      "signed_contribution": 5854148000.0,
+      "contribution_percentage": 73.38405906377395,
+      "contribution_direction": "INCREASES_TARGET",
+      "contribution_classification": "DIRECT_MATHEMATICAL",
+      "accounting_identity_id": "GP_REV_COS_V1",
+      "reconciliation_residual": 0.0,
+      "reconciliation_status": "RECONCILED",
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "phase2_classification": "WATCH",
+      "phase2_anomaly": {
+        "company_id": "DGKC",
+        "financial_year": 2025,
+        "previous_financial_year": 2024,
+        "canonical_metric": "gross_profit",
+        "classification": "WATCH",
+        "anomaly_score": 2.3858728103080855,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "DGKC_FY2024_UNCONSOL_PL_gross_profit_CUR_2024",
+          "current_observation_id": "DGKC_FY2025_UNCONSOL_PL_gross_profit_CUR_2025",
+          "calculation_status": "OK",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "DGKC_FY2024_UNCONSOL_PL_gross_profit_CUR_2024",
+            "current_observation_id": "DGKC_FY2025_UNCONSOL_PL_gross_profit_CUR_2025",
+            "previous_source_pdf": "data/raw/psx/cement/DGKC/annual/FY2024.pdf",
+            "previous_source_page": 153,
+            "current_source_pdf": "data/raw/psx/cement/DGKC/annual/FY2025.pdf",
+            "current_source_page": 155,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "phase1_target_refs": {
+        "previous": "DGKC_FY2024_UNCONSOL_PL_gross_profit_CUR_2024",
+        "current": "DGKC_FY2025_UNCONSOL_PL_gross_profit_CUR_2025"
+      },
+      "phase1_component_refs": {
+        "previous": "DGKC_FY2024_UNCONSOL_PL_revenue_CUR_2024",
+        "current": "DGKC_FY2025_UNCONSOL_PL_revenue_CUR_2025"
+      }
+    },
+    {
+      "company_id": "DGKC",
+      "ticker": "DGKC",
+      "financial_year": 2025,
+      "previous_financial_year": 2024,
+      "reporting_basis": "unconsolidated",
+      "target_metric": "gross_profit",
+      "component_metric": "cost_of_sales",
+      "previous_component_value": -55510429000.0,
+      "current_component_value": -53387166000.0,
+      "component_absolute_change": 2123263000.0,
+      "signed_contribution": 2123263000.0,
+      "contribution_percentage": 26.61594093622605,
+      "contribution_direction": "INCREASES_TARGET",
+      "contribution_classification": "DIRECT_MATHEMATICAL",
+      "accounting_identity_id": "GP_REV_COS_V1",
+      "reconciliation_residual": 0.0,
+      "reconciliation_status": "RECONCILED",
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "phase2_classification": "WATCH",
+      "phase2_anomaly": {
+        "company_id": "DGKC",
+        "financial_year": 2025,
+        "previous_financial_year": 2024,
+        "canonical_metric": "gross_profit",
+        "classification": "WATCH",
+        "anomaly_score": 2.3858728103080855,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "DGKC_FY2024_UNCONSOL_PL_gross_profit_CUR_2024",
+          "current_observation_id": "DGKC_FY2025_UNCONSOL_PL_gross_profit_CUR_2025",
+          "calculation_status": "OK",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "DGKC_FY2024_UNCONSOL_PL_gross_profit_CUR_2024",
+            "current_observation_id": "DGKC_FY2025_UNCONSOL_PL_gross_profit_CUR_2025",
+            "previous_source_pdf": "data/raw/psx/cement/DGKC/annual/FY2024.pdf",
+            "previous_source_page": 153,
+            "current_source_pdf": "data/raw/psx/cement/DGKC/annual/FY2025.pdf",
+            "current_source_page": 155,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "phase1_target_refs": {
+        "previous": "DGKC_FY2024_UNCONSOL_PL_gross_profit_CUR_2024",
+        "current": "DGKC_FY2025_UNCONSOL_PL_gross_profit_CUR_2025"
+      },
+      "phase1_component_refs": {
+        "previous": "DGKC_FY2024_UNCONSOL_PL_cost_of_sales_CUR_2024",
+        "current": "DGKC_FY2025_UNCONSOL_PL_cost_of_sales_CUR_2025"
+      }
+    },
+    {
+      "company_id": "BWCL",
+      "ticker": "BWCL",
+      "financial_year": 2025,
+      "previous_financial_year": 2024,
+      "reporting_basis": "separate",
+      "target_metric": "profit_after_tax",
+      "component_metric": "operating_profit",
+      "previous_component_value": 28223613000.0,
+      "current_component_value": 31839542000.0,
+      "component_absolute_change": 3615929000.0,
+      "signed_contribution": 3615929000.0,
+      "contribution_percentage": null,
+      "contribution_direction": "INCREASES_TARGET",
+      "contribution_classification": "PARTIAL_MATHEMATICAL",
+      "accounting_identity_id": "PAT_OP_FINANCE_PARTIAL_V1",
+      "reconciliation_residual": 2892838000.0,
+      "reconciliation_status": "NOT_RECONCILED",
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "phase2_classification": "ANOMALOUS",
+      "phase2_anomaly": {
+        "company_id": "BWCL",
+        "financial_year": 2025,
+        "previous_financial_year": 2024,
+        "canonical_metric": "profit_after_tax",
+        "classification": "ANOMALOUS",
+        "anomaly_score": 38.81194893684964,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "BWCL_FY2024_SEPARATE_PL_profit_after_tax_CUR_2024",
+          "current_observation_id": "BWCL_FY2025_SEPARATE_PL_profit_after_tax_CUR_2025",
+          "calculation_status": "OK",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "BWCL_FY2024_SEPARATE_PL_profit_after_tax_CUR_2024",
+            "current_observation_id": "BWCL_FY2025_SEPARATE_PL_profit_after_tax_CUR_2025",
+            "previous_source_pdf": "data/raw/psx/cement/BWCL/annual/FY2024.pdf",
+            "previous_source_page": 35,
+            "current_source_pdf": "data/raw/psx/cement/BWCL/annual/FY2025.pdf",
+            "current_source_page": 35,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "phase1_target_refs": {
+        "previous": "BWCL_FY2024_SEPARATE_PL_profit_after_tax_CUR_2024",
+        "current": "BWCL_FY2025_SEPARATE_PL_profit_after_tax_CUR_2025"
+      },
+      "phase1_component_refs": {
+        "previous": "BWCL_FY2024_SEPARATE_PL_operating_profit_CUR_2024",
+        "current": "BWCL_FY2025_SEPARATE_PL_operating_profit_CUR_2025"
+      }
+    },
+    {
+      "company_id": "BWCL",
+      "ticker": "BWCL",
+      "financial_year": 2025,
+      "previous_financial_year": 2024,
+      "reporting_basis": "separate",
+      "target_metric": "profit_after_tax",
+      "component_metric": "finance_cost",
+      "previous_component_value": -11212392000.0,
+      "current_component_value": -7625366000.0,
+      "component_absolute_change": 3587026000.0,
+      "signed_contribution": 3587026000.0,
+      "contribution_percentage": null,
+      "contribution_direction": "INCREASES_TARGET",
+      "contribution_classification": "PARTIAL_MATHEMATICAL",
+      "accounting_identity_id": "PAT_OP_FINANCE_PARTIAL_V1",
+      "reconciliation_residual": 2892838000.0,
+      "reconciliation_status": "NOT_RECONCILED",
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "phase2_classification": "ANOMALOUS",
+      "phase2_anomaly": {
+        "company_id": "BWCL",
+        "financial_year": 2025,
+        "previous_financial_year": 2024,
+        "canonical_metric": "profit_after_tax",
+        "classification": "ANOMALOUS",
+        "anomaly_score": 38.81194893684964,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "BWCL_FY2024_SEPARATE_PL_profit_after_tax_CUR_2024",
+          "current_observation_id": "BWCL_FY2025_SEPARATE_PL_profit_after_tax_CUR_2025",
+          "calculation_status": "OK",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "BWCL_FY2024_SEPARATE_PL_profit_after_tax_CUR_2024",
+            "current_observation_id": "BWCL_FY2025_SEPARATE_PL_profit_after_tax_CUR_2025",
+            "previous_source_pdf": "data/raw/psx/cement/BWCL/annual/FY2024.pdf",
+            "previous_source_page": 35,
+            "current_source_pdf": "data/raw/psx/cement/BWCL/annual/FY2025.pdf",
+            "current_source_page": 35,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "phase1_target_refs": {
+        "previous": "BWCL_FY2024_SEPARATE_PL_profit_after_tax_CUR_2024",
+        "current": "BWCL_FY2025_SEPARATE_PL_profit_after_tax_CUR_2025"
+      },
+      "phase1_component_refs": {
+        "previous": "BWCL_FY2024_SEPARATE_PL_finance_cost_CUR_2024",
+        "current": "BWCL_FY2025_SEPARATE_PL_finance_cost_CUR_2025"
+      }
+    },
+    {
+      "company_id": "PIOC",
+      "ticker": "PIOC",
+      "financial_year": 2025,
+      "previous_financial_year": 2024,
+      "reporting_basis": "separate",
+      "target_metric": "gross_profit",
+      "component_metric": "revenue",
+      "previous_component_value": 35519271000.0,
+      "current_component_value": 33308611000.0,
+      "component_absolute_change": -2210660000.0,
+      "signed_contribution": -2210660000.0,
+      "contribution_percentage": 167.50812474947585,
+      "contribution_direction": "DECREASES_TARGET",
+      "contribution_classification": "DIRECT_MATHEMATICAL",
+      "accounting_identity_id": "GP_REV_COS_V1",
+      "reconciliation_residual": 0.0,
+      "reconciliation_status": "RECONCILED",
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "phase2_classification": "ANOMALOUS",
+      "phase2_anomaly": {
+        "company_id": "PIOC",
+        "financial_year": 2025,
+        "previous_financial_year": 2024,
+        "canonical_metric": "gross_profit",
+        "classification": "ANOMALOUS",
+        "anomaly_score": 5.028654421966603,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "PIOC_FY2024_SEPARATE_PL_gross_profit_CUR_2024",
+          "current_observation_id": "PIOC_FY2025_SEPARATE_PL_gross_profit_CUR_2025",
+          "calculation_status": "OK",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "PIOC_FY2024_SEPARATE_PL_gross_profit_CUR_2024",
+            "current_observation_id": "PIOC_FY2025_SEPARATE_PL_gross_profit_CUR_2025",
+            "previous_source_pdf": "data/raw/psx/cement/PIOC/annual/FY2024.pdf",
+            "previous_source_page": 124,
+            "current_source_pdf": "data/raw/psx/cement/PIOC/annual/FY2025.pdf",
+            "current_source_page": 122,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "phase1_target_refs": {
+        "previous": "PIOC_FY2024_SEPARATE_PL_gross_profit_CUR_2024",
+        "current": "PIOC_FY2025_SEPARATE_PL_gross_profit_CUR_2025"
+      },
+      "phase1_component_refs": {
+        "previous": "PIOC_FY2024_SEPARATE_PL_revenue_CUR_2024",
+        "current": "PIOC_FY2025_SEPARATE_PL_revenue_CUR_2025"
+      }
+    },
+    {
+      "company_id": "PIOC",
+      "ticker": "PIOC",
+      "financial_year": 2025,
+      "previous_financial_year": 2024,
+      "reporting_basis": "separate",
+      "target_metric": "gross_profit",
+      "component_metric": "cost_of_sales",
+      "previous_component_value": -23756014000.0,
+      "current_component_value": -22865087000.0,
+      "component_absolute_change": 890927000.0,
+      "signed_contribution": 890927000.0,
+      "contribution_percentage": -67.50812474947584,
+      "contribution_direction": "INCREASES_TARGET",
+      "contribution_classification": "DIRECT_MATHEMATICAL",
+      "accounting_identity_id": "GP_REV_COS_V1",
+      "reconciliation_residual": 0.0,
+      "reconciliation_status": "RECONCILED",
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "phase2_classification": "ANOMALOUS",
+      "phase2_anomaly": {
+        "company_id": "PIOC",
+        "financial_year": 2025,
+        "previous_financial_year": 2024,
+        "canonical_metric": "gross_profit",
+        "classification": "ANOMALOUS",
+        "anomaly_score": 5.028654421966603,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "PIOC_FY2024_SEPARATE_PL_gross_profit_CUR_2024",
+          "current_observation_id": "PIOC_FY2025_SEPARATE_PL_gross_profit_CUR_2025",
+          "calculation_status": "OK",
+          "eligibility_status": "ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "PIOC_FY2024_SEPARATE_PL_gross_profit_CUR_2024",
+            "current_observation_id": "PIOC_FY2025_SEPARATE_PL_gross_profit_CUR_2025",
+            "previous_source_pdf": "data/raw/psx/cement/PIOC/annual/FY2024.pdf",
+            "previous_source_page": 124,
+            "current_source_pdf": "data/raw/psx/cement/PIOC/annual/FY2025.pdf",
+            "current_source_page": 122,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "phase1_target_refs": {
+        "previous": "PIOC_FY2024_SEPARATE_PL_gross_profit_CUR_2024",
+        "current": "PIOC_FY2025_SEPARATE_PL_gross_profit_CUR_2025"
+      },
+      "phase1_component_refs": {
+        "previous": "PIOC_FY2024_SEPARATE_PL_cost_of_sales_CUR_2024",
+        "current": "PIOC_FY2025_SEPARATE_PL_cost_of_sales_CUR_2025"
+      }
+    },
+    {
+      "company_id": "PIOC",
+      "ticker": "PIOC",
+      "financial_year": 2025,
+      "previous_financial_year": 2024,
+      "reporting_basis": "separate",
+      "target_metric": "operating_profit",
+      "component_metric": "gross_profit",
+      "previous_component_value": 11763257000.0,
+      "current_component_value": 10443524000.0,
+      "component_absolute_change": -1319733000.0,
+      "signed_contribution": -1319733000.0,
+      "contribution_percentage": null,
+      "contribution_direction": "DECREASES_TARGET",
+      "contribution_classification": "PARTIAL_MATHEMATICAL",
+      "accounting_identity_id": "OP_GP_ADMIN_PARTIAL_V1",
+      "reconciliation_residual": -91110000.0,
+      "reconciliation_status": "NOT_RECONCILED",
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "phase2_classification": "WATCH",
+      "phase2_anomaly": {
+        "company_id": "PIOC",
+        "financial_year": 2025,
+        "previous_financial_year": 2024,
+        "canonical_metric": "operating_profit",
+        "classification": "WATCH",
+        "anomaly_score": 4.372655330550916,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "PIOC_FY2024_SEPARATE_PL_operating_profit_CUR_2024",
+          "current_observation_id": "PIOC_FY2025_SEPARATE_PL_operating_profit_CUR_2025",
+          "calculation_status": "OK",
+          "eligibility_status": "PARTIALLY_ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "PIOC_FY2024_SEPARATE_PL_operating_profit_CUR_2024",
+            "current_observation_id": "PIOC_FY2025_SEPARATE_PL_operating_profit_CUR_2025",
+            "previous_source_pdf": "data/raw/psx/cement/PIOC/annual/FY2024.pdf",
+            "previous_source_page": 124,
+            "current_source_pdf": "data/raw/psx/cement/PIOC/annual/FY2025.pdf",
+            "current_source_page": 122,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "phase1_target_refs": {
+        "previous": "PIOC_FY2024_SEPARATE_PL_operating_profit_CUR_2024",
+        "current": "PIOC_FY2025_SEPARATE_PL_operating_profit_CUR_2025"
+      },
+      "phase1_component_refs": {
+        "previous": "PIOC_FY2024_SEPARATE_PL_gross_profit_CUR_2024",
+        "current": "PIOC_FY2025_SEPARATE_PL_gross_profit_CUR_2025"
+      }
+    },
+    {
+      "company_id": "PIOC",
+      "ticker": "PIOC",
+      "financial_year": 2025,
+      "previous_financial_year": 2024,
+      "reporting_basis": "separate",
+      "target_metric": "operating_profit",
+      "component_metric": "administrative_expenses",
+      "previous_component_value": -309970000.0,
+      "current_component_value": -458542000.0,
+      "component_absolute_change": -148572000.0,
+      "signed_contribution": -148572000.0,
+      "contribution_percentage": null,
+      "contribution_direction": "DECREASES_TARGET",
+      "contribution_classification": "PARTIAL_MATHEMATICAL",
+      "accounting_identity_id": "OP_GP_ADMIN_PARTIAL_V1",
+      "reconciliation_residual": -91110000.0,
+      "reconciliation_status": "NOT_RECONCILED",
+      "currency": "PKR",
+      "unit": "analysis_value_pkr",
+      "phase2_classification": "WATCH",
+      "phase2_anomaly": {
+        "company_id": "PIOC",
+        "financial_year": 2025,
+        "previous_financial_year": 2024,
+        "canonical_metric": "operating_profit",
+        "classification": "WATCH",
+        "anomaly_score": 4.372655330550916,
+        "detection_method": "modified_z_pct_change_mad",
+        "phase1_source": {
+          "previous_observation_id": "PIOC_FY2024_SEPARATE_PL_operating_profit_CUR_2024",
+          "current_observation_id": "PIOC_FY2025_SEPARATE_PL_operating_profit_CUR_2025",
+          "calculation_status": "OK",
+          "eligibility_status": "PARTIALLY_ELIGIBLE",
+          "comparability_status": "COMPARABLE_MULTI_YEAR",
+          "evidence_status": "COMPLETE",
+          "source_reference": {
+            "previous_observation_id": "PIOC_FY2024_SEPARATE_PL_operating_profit_CUR_2024",
+            "current_observation_id": "PIOC_FY2025_SEPARATE_PL_operating_profit_CUR_2025",
+            "previous_source_pdf": "data/raw/psx/cement/PIOC/annual/FY2024.pdf",
+            "previous_source_page": 124,
+            "current_source_pdf": "data/raw/psx/cement/PIOC/annual/FY2025.pdf",
+            "current_source_page": 122,
+            "previous_evidence_ref_id": null,
+            "current_evidence_ref_id": null,
+            "previous_original_unit": "thousand",
+            "current_original_unit": "thousand",
+            "value_field": "analysis_value_pkr"
+          }
+        }
+      },
+      "phase1_target_refs": {
+        "previous": "PIOC_FY2024_SEPARATE_PL_operating_profit_CUR_2024",
+        "current": "PIOC_FY2025_SEPARATE_PL_operating_profit_CUR_2025"
+      },
+      "phase1_component_refs": {
+        "previous": "PIOC_FY2024_SEPARATE_PL_administrative_expenses_CUR_2024",
+        "current": "PIOC_FY2025_SEPARATE_PL_administrative_expenses_CUR_2025"
+      }
+    }
+  ],
+  "summary": {
+    "companies_processed": 3,
+    "phase2_priority_considered": 21,
+    "identities_registered": 5,
+    "contribution_classification_counts": {
+      "ASSOCIATIVE_ONLY": 17,
+      "DIRECT_MATHEMATICAL": 2,
+      "PARTIAL_MATHEMATICAL": 2
+    },
+    "component_rows": 8,
+    "reconciliation_counts": {
+      "RECONCILED": 2,
+      "NOT_RECONCILED": 2,
+      "OTHER": 0
+    },
+    "direct_mathematical_analyses": 2,
+    "partial_mathematical_analyses": 2,
+    "associative_only_analyses": 17,
+    "unsupported_analyses": 0,
+    "insufficient_data_analyses": 0
+  },
+  "wave2": {
+    "batch": "batch1_strong_eligible",
+    "company_tracks": {
+      "DGKC": "unconsolidated",
+      "BWCL": "separate",
+      "PIOC": "separate"
+    },
+    "generated_at_utc": "2026-12-08T14:11:34.714494+00:00"
+  }
+}

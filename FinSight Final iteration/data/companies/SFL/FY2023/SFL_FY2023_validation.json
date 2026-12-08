@@ -1,0 +1,130 @@
+{
+  "entity": "SFL",
+  "passed": true,
+  "error_count": 0,
+  "warning_count": 0,
+  "info_count": 3,
+  "errors": [],
+  "warnings": [],
+  "infos": [
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2023: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2023"
+    },
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2022: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2022"
+    },
+    {
+      "level": "info",
+      "code": "restatement_note_preserved",
+      "message": "FY2022 restatement cross-check metadata preserved from source dataset",
+      "decision": "Use AR2023 comparative figures as the working prior-period dataset; AR2022 originals are the independent cross-check.",
+      "differences": []
+    }
+  ],
+  "restatement_metadata": {
+    "source": "AR2022",
+    "schema_note": "Legacy key names: 'ar2024_original' = AR2022 original filing, 'ar2025_restated' = AR2023 comparative column.",
+    "pl_pdf_page": 121,
+    "sofp_pdf_page": 120,
+    "matches": {
+      "Revenue": {
+        "ar2024_original": 65729421620.0,
+        "ar2025_restated": 65729421620.0,
+        "original_pdf_page": 121,
+        "original_pdf_path": "data/raw/psx/textile/SFL/annual/FY2022.pdf",
+        "original_observation_id": "SFL_FY2022_CONSOL_PL_revenue_CUR_2022",
+        "original_value_text": "65,729,421,620",
+        "status": "match"
+      },
+      "CostOfRevenue": {
+        "ar2024_original": 52827189426.0,
+        "ar2025_restated": 52827189426.0,
+        "original_pdf_page": 121,
+        "original_pdf_path": "data/raw/psx/textile/SFL/annual/FY2022.pdf",
+        "original_observation_id": "SFL_FY2022_CONSOL_PL_cost_of_sales_CUR_2022",
+        "original_value_text": "(52,827,189,426)",
+        "status": "match"
+      },
+      "GrossProfit": {
+        "ar2024_original": 12902232194.0,
+        "ar2025_restated": 12902232194.0,
+        "original_pdf_page": 121,
+        "original_pdf_path": "data/raw/psx/textile/SFL/annual/FY2022.pdf",
+        "original_observation_id": "SFL_FY2022_CONSOL_PL_gross_profit_CUR_2022",
+        "original_value_text": "12,902,232,194",
+        "status": "match"
+      },
+      "NetIncome": {
+        "ar2024_original": 8193386404.0,
+        "ar2025_restated": 8193386404.0,
+        "original_pdf_page": 121,
+        "original_pdf_path": "data/raw/psx/textile/SFL/annual/FY2022.pdf",
+        "original_observation_id": "SFL_FY2022_CONSOL_PL_profit_after_tax_CUR_2022",
+        "original_value_text": "8,193,386,404",
+        "status": "match"
+      },
+      "CurrentAssets": {
+        "ar2024_original": 42553343534.0,
+        "ar2025_restated": 42553343534.0,
+        "original_pdf_page": 120,
+        "original_pdf_path": "data/raw/psx/textile/SFL/annual/FY2022.pdf",
+        "original_observation_id": "SFL_FY2022_CONSOL_FP_current_assets_CUR_2022",
+        "original_value_text": "42,553,343,534",
+        "status": "match"
+      },
+      "CurrentLiabilities": {
+        "ar2024_original": 26246922225.0,
+        "ar2025_restated": 26246922225.0,
+        "original_pdf_page": 120,
+        "original_pdf_path": "data/raw/psx/textile/SFL/annual/FY2022.pdf",
+        "original_observation_id": "SFL_FY2022_CONSOL_FP_current_liabilities_CUR_2022",
+        "original_value_text": "26,246,922,225",
+        "status": "match"
+      },
+      "TotalLiabilities": {
+        "ar2024_original": 32423275751.0,
+        "ar2025_restated": 32423275751.0,
+        "original_pdf_page": 120,
+        "original_pdf_path": "data/raw/psx/textile/SFL/annual/FY2022.pdf",
+        "original_observation_id": "SFL_FY2022_CONSOL_FP_total_liabilities_CUR_2022",
+        "original_value_text": "32,423,275,751",
+        "status": "match"
+      },
+      "TotalEquity": {
+        "ar2024_original": 41373142396.0,
+        "ar2025_restated": 41373142396.0,
+        "original_pdf_page": 120,
+        "original_pdf_path": "data/raw/psx/textile/SFL/annual/FY2022.pdf",
+        "original_observation_id": "SFL_FY2022_CONSOL_FP_equity_CUR_2022",
+        "original_value_text": "41,373,142,396",
+        "status": "match"
+      }
+    },
+    "differences": {},
+    "decision": "Use AR2023 comparative figures as the working prior-period dataset; AR2022 originals are the independent cross-check."
+  },
+  "summary": {
+    "periods_checked": [
+      "FY2022",
+      "FY2023"
+    ],
+    "fields_checked": [
+      "Revenue",
+      "CostOfRevenue",
+      "GrossProfit",
+      "NetIncome",
+      "CurrentAssets",
+      "CurrentLiabilities",
+      "TotalLiabilities",
+      "TotalEquity"
+    ],
+    "currency": "PKR",
+    "basis": "consolidated"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "entity": "KML",
+  "passed": true,
+  "error_count": 0,
+  "warning_count": 5,
+  "info_count": 0,
+  "errors": [],
+  "warnings": [
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2021.CostOfRevenue not available: not reported in Stage B for this basis/period",
+      "period": "FY2021",
+      "metric": "CostOfRevenue",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2020.CostOfRevenue not available: not reported in Stage B for this basis/period",
+      "period": "FY2020",
+      "metric": "CostOfRevenue",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "restatement_note_missing",
+      "message": "FY2020 cross_check_vs_AR2024_original metadata not found (no original prior-year filing to cross-check against)"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2021.CostOfRevenue: missing value kept as null"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2020.CostOfRevenue: missing value kept as null"
+    }
+  ],
+  "infos": [],
+  "restatement_metadata": null,
+  "summary": {
+    "periods_checked": [
+      "FY2020",
+      "FY2021"
+    ],
+    "fields_checked": [
+      "Revenue",
+      "CostOfRevenue",
+      "GrossProfit",
+      "NetIncome",
+      "CurrentAssets",
+      "CurrentLiabilities",
+      "TotalLiabilities",
+      "TotalEquity"
+    ],
+    "currency": "PKR",
+    "basis": "separate"
+  }
+}

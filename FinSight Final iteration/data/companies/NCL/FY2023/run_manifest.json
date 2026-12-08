@@ -1,0 +1,166 @@
+{
+  "ticker": "NCL",
+  "period": "FY2023",
+  "prior_period": "FY2022",
+  "report_type": "company_report",
+  "basis": "consolidated",
+  "tier": 1,
+  "generated_at": "2026-12-08T07:00:24.766598+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "NCL_FY2023_CONSOL_FP_current_assets_CMP_2022",
+    "NCL_FY2023_CONSOL_FP_current_assets_CUR_2023",
+    "NCL_FY2023_CONSOL_FP_current_liabilities_CMP_2022",
+    "NCL_FY2023_CONSOL_FP_current_liabilities_CUR_2023",
+    "NCL_FY2023_CONSOL_FP_equity_CMP_2022",
+    "NCL_FY2023_CONSOL_FP_equity_CUR_2023",
+    "NCL_FY2023_CONSOL_FP_total_assets_CMP_2022",
+    "NCL_FY2023_CONSOL_FP_total_assets_CUR_2023",
+    "NCL_FY2023_CONSOL_FP_total_liabilities_CMP_2022",
+    "NCL_FY2023_CONSOL_FP_total_liabilities_CUR_2023",
+    "NCL_FY2023_CONSOL_PL_cost_of_sales_CMP_2022",
+    "NCL_FY2023_CONSOL_PL_cost_of_sales_CUR_2023",
+    "NCL_FY2023_CONSOL_PL_gross_profit_CMP_2022",
+    "NCL_FY2023_CONSOL_PL_gross_profit_CUR_2023",
+    "NCL_FY2023_CONSOL_PL_operating_profit_CMP_2022",
+    "NCL_FY2023_CONSOL_PL_operating_profit_CUR_2023",
+    "NCL_FY2023_CONSOL_PL_profit_after_tax_CMP_2022",
+    "NCL_FY2023_CONSOL_PL_profit_after_tax_CUR_2023",
+    "NCL_FY2023_CONSOL_PL_revenue_CMP_2022",
+    "NCL_FY2023_CONSOL_PL_revenue_CUR_2023"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [],
+  "registry_entry": {
+    "ticker": "NCL",
+    "name": "Nishat Chunian Limited",
+    "sector": "textile",
+    "period": "FY2023",
+    "prior_period": "FY2022",
+    "basis": "consolidated",
+    "fiscal_year_end": "2023-06-30",
+    "tier": 1,
+    "eligible": true,
+    "completeness": "complete_reported",
+    "periods_in_report": [
+      "FY2023",
+      "FY2022"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2023 annual report, comparative column",
+      "independent_prior_filing": true
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": true,
+    "source_flags": [],
+    "reasons": [
+      "complete: all required fields reported for both periods"
+    ],
+    "field_status": {
+      "FY2023": {
+        "reported": 8,
+        "derived": 0,
+        "missing": 0,
+        "inconsistent": 0
+      },
+      "FY2022": {
+        "reported": 8,
+        "derived": 0,
+        "missing": 0,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 22,
+        "moderate": 6
+      },
+      "pdfs": {
+        "data/raw/psx/textile/NCL/annual/FY2023.pdf": "archive",
+        "data/raw/psx/textile/NCL/annual/FY2022.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 28,
+      "text_matched": 28,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": []
+  },
+  "verification_summary": {
+    "total_claims": 17,
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 17,
+    "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
+    "limited_independence_supported": 0,
+    "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/NCL/FY2023/NCL_FY2023_annual.json",
+      "sha256": "a302890240c6e6dc04593fd5d52a2d47dffce00050375bebcaaa4559cbb80736"
+    },
+    "clean_path": {
+      "path": "data/companies/NCL/FY2023/NCL_FY2023_cleaned.json",
+      "sha256": "fdb03a6581a304c226931399249d8199c0fa3cd3b276116974ac96cd095e69ae"
+    },
+    "validation_path": {
+      "path": "data/companies/NCL/FY2023/NCL_FY2023_validation.json",
+      "sha256": "0d9fa3004f45ab8b2b5aafa76347b25cd3447023de5dc3b74fe88280adb02d24"
+    },
+    "metrics_path": {
+      "path": "data/companies/NCL/FY2023/NCL_FY2023_metrics.json",
+      "sha256": "22edba5e7d58bba9050bd8e425184d00665c590829889fb659302effb81dc222"
+    },
+    "reference_path": {
+      "path": "data/companies/NCL/FY2023/NCL_FY2023_independent_reference.json",
+      "sha256": "766172c1eec897b9340719c612fd2cc2afe0dad6d2d5dd5dcfdefe5aaa124968"
+    },
+    "report_txt_path": {
+      "path": "data/companies/NCL/FY2023/NCL_FY2023_report.txt",
+      "sha256": "d44b112713776726232991b1f0ae7459ac3d9e70297c83521440b422daec82f2"
+    },
+    "report_json_path": {
+      "path": "data/companies/NCL/FY2023/NCL_FY2023_report.json",
+      "sha256": "6e2c1a8c988b0480baa92179c91d6aff22e451d2ad0530705e1d84ce781674a0"
+    },
+    "claims_path": {
+      "path": "data/companies/NCL/FY2023/NCL_FY2023_claims.json",
+      "sha256": "fb6c50b6f66c556f9a279435f6da0a91983752aef8e4a235319f7af9a0d50e9c"
+    },
+    "verification_path": {
+      "path": "data/companies/NCL/FY2023/NCL_FY2023_verification.json",
+      "sha256": "97805cf457e474f607dae749412f240eac6f629aa30febf6c3117dde8427cfb3"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/NCL/FY2023/NCL_FY2023_independent_verification.json",
+      "sha256": "6962cf91f407129bce43e9545e3fe91f83aaa77c06d40c4332c630f1b836ab74"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/NCL/FY2023/NCL_FY2023_pdf_verification.json",
+      "sha256": "4a7b6bbd7a0ff75cbc022ff84888b49c9b8027ae18373296560fe8b6ca32b5ea"
+    },
+    "refinement_path": {
+      "path": "data/companies/NCL/FY2023/NCL_FY2023_refinement.json",
+      "sha256": "68c44b56b75efec129d9344c07947a77aa93a42210fa9b8a6ee4b7c0a730845d"
+    },
+    "summary_path": {
+      "path": "data/companies/NCL/FY2023/NCL_FY2023_mid2_pipeline_summary.json",
+      "sha256": "aa6dd22f006fa913887b2a789f1dccf47b0e8bd73277f3d4c6f590fda9a61d70"
+    }
+  }
+}

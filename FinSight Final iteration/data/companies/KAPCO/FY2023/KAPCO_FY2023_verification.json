@@ -1,0 +1,591 @@
+{
+  "entity": "KAPCO",
+  "source_claims": null,
+  "currency": "PKR",
+  "basis": "separate",
+  "period_kind": "annual",
+  "results": [
+    {
+      "claim_id": "C001",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 25.4,
+      "verified_value": 25.435312,
+      "unit": "PKR_billion",
+      "period": "FY2023",
+      "comparison_period": "FY2022",
+      "value_basis": null,
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Claimed 25.4 PKR_billion agrees with cleaned Revenue 25.4353 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "KAPCO-FY2023-Revenue"
+      ],
+      "source": "AR2023",
+      "pdf_page": 70,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": "FY2022",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C002",
+      "metric": "Revenue growth",
+      "metric_key": "RevenueGrowth",
+      "claimed_value": -81.38,
+      "verified_value": -81.37966177710709,
+      "unit": "%",
+      "period": "FY2023",
+      "comparison_period": "FY2022",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed -81.38 % agrees with computed RevenueGrowth -81.37966178 (rounded -81.38) within tolerance 0.005",
+      "evidence_ids": [
+        "KAPCO-FY2023-RevenueGrowth",
+        "KAPCO-FY2023-Revenue",
+        "KAPCO-FY2022-Revenue"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 70,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": "FY2022",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C003",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 15.56,
+      "verified_value": 15.564019816230287,
+      "unit": "%",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 15.56 % agrees with computed NetProfitMargin 15.56401982 (rounded 15.56) within tolerance 0.005",
+      "evidence_ids": [
+        "KAPCO-FY2023-NetProfitMargin",
+        "KAPCO-FY2023-NetIncome",
+        "KAPCO-FY2023-Revenue"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 70,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C004",
+      "metric": "Current ratio",
+      "metric_key": "CurrentRatio",
+      "claimed_value": 3.01,
+      "verified_value": 3.0128338653752444,
+      "unit": "x",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 3.01 x agrees with computed CurrentRatio 3.012833865 (rounded 3.01) within tolerance 0.005",
+      "evidence_ids": [
+        "KAPCO-FY2023-CurrentRatio",
+        "KAPCO-FY2023-CurrentAssets",
+        "KAPCO-FY2023-CurrentLiabilities"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 69,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C005",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 25.4,
+      "verified_value": 25.435312,
+      "unit": "PKR_billion",
+      "period": "FY2023",
+      "comparison_period": "FY2022",
+      "value_basis": null,
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Claimed 25.4 PKR_billion agrees with cleaned Revenue 25.4353 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "KAPCO-FY2023-Revenue"
+      ],
+      "source": "AR2023",
+      "pdf_page": 70,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": "FY2022",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C006",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 136.6,
+      "verified_value": 136.599624,
+      "unit": "PKR_billion",
+      "period": "FY2022",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Claimed 136.6 PKR_billion agrees with cleaned Revenue [restated] 136.6 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "KAPCO-FY2022-Revenue"
+      ],
+      "source": "AR2023",
+      "pdf_page": 70,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C007",
+      "metric": "Net income",
+      "metric_key": "NetIncome",
+      "claimed_value": 4.0,
+      "verified_value": 3.958757,
+      "unit": "PKR_billion",
+      "period": "FY2023",
+      "comparison_period": "FY2022",
+      "value_basis": null,
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Claimed 4.0 PKR_billion agrees with cleaned NetIncome 3.95876 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "KAPCO-FY2023-NetIncome"
+      ],
+      "source": "AR2023",
+      "pdf_page": 70,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": "FY2022",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C008",
+      "metric": "Net income",
+      "metric_key": "NetIncome",
+      "claimed_value": 9.9,
+      "verified_value": 9.89362,
+      "unit": "PKR_billion",
+      "period": "FY2022",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Claimed 9.9 PKR_billion agrees with cleaned NetIncome [restated] 9.89362 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "KAPCO-FY2022-NetIncome"
+      ],
+      "source": "AR2023",
+      "pdf_page": 70,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C009",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": -2.24,
+      "verified_value": -2.236445929973259,
+      "unit": "%",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed -2.24 % agrees with computed GrossProfitMargin -2.23644593 (rounded -2.24) within tolerance 0.005",
+      "evidence_ids": [
+        "KAPCO-FY2023-GrossProfitMargin",
+        "KAPCO-FY2023-GrossProfit",
+        "KAPCO-FY2023-Revenue"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 70,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C010",
+      "metric": "Debt-to-equity",
+      "metric_key": "DebtToEquity",
+      "claimed_value": 0.54,
+      "verified_value": 0.5411988037539105,
+      "unit": "x",
+      "period": "FY2023",
+      "comparison_period": "FY2022",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 0.54 x agrees with computed DebtToEquity 0.5411988038 (rounded 0.54) within tolerance 0.005",
+      "evidence_ids": [
+        "KAPCO-FY2023-DebtToEquity",
+        "KAPCO-FY2023-TotalLiabilities",
+        "KAPCO-FY2023-TotalEquity"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 69,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": "FY2022",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C011",
+      "metric": "Debt-to-equity",
+      "metric_key": "DebtToEquity",
+      "claimed_value": 0.99,
+      "verified_value": 0.9937248006105553,
+      "unit": "x",
+      "period": "FY2022",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Claimed 0.99 x agrees with computed DebtToEquity [restated] 0.9937248006 (rounded 0.99) within tolerance 0.005",
+      "evidence_ids": [
+        "KAPCO-FY2022-DebtToEquity",
+        "KAPCO-FY2022-TotalLiabilities",
+        "KAPCO-FY2022-TotalEquity"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 69,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C012",
+      "metric": "Current ratio",
+      "metric_key": "CurrentRatio",
+      "claimed_value": 3.01,
+      "verified_value": 3.0128338653752444,
+      "unit": "x",
+      "period": "FY2023",
+      "comparison_period": "FY2022",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 3.01 x agrees with computed CurrentRatio 3.012833865 (rounded 3.01) within tolerance 0.005",
+      "evidence_ids": [
+        "KAPCO-FY2023-CurrentRatio",
+        "KAPCO-FY2023-CurrentAssets",
+        "KAPCO-FY2023-CurrentLiabilities"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 69,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": "FY2022",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C013",
+      "metric": "Current ratio",
+      "metric_key": "CurrentRatio",
+      "claimed_value": 2.02,
+      "verified_value": 2.0182617135712912,
+      "unit": "x",
+      "period": "FY2022",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Claimed 2.02 x agrees with computed CurrentRatio [restated] 2.018261714 (rounded 2.02) within tolerance 0.005",
+      "evidence_ids": [
+        "KAPCO-FY2022-CurrentRatio",
+        "KAPCO-FY2022-CurrentAssets",
+        "KAPCO-FY2022-CurrentLiabilities"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 69,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C014",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": -2.24,
+      "verified_value": -2.236445929973259,
+      "unit": "%",
+      "period": "FY2023",
+      "comparison_period": "FY2022",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed -2.24 % agrees with computed GrossProfitMargin -2.23644593 (rounded -2.24) within tolerance 0.005",
+      "evidence_ids": [
+        "KAPCO-FY2023-GrossProfitMargin",
+        "KAPCO-FY2023-GrossProfit",
+        "KAPCO-FY2023-Revenue"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 70,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": "FY2022",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C015",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 6.25,
+      "verified_value": 6.246067705135118,
+      "unit": "%",
+      "period": "FY2022",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Claimed 6.25 % agrees with computed GrossProfitMargin [restated] 6.246067705 (rounded 6.25) within tolerance 0.005",
+      "evidence_ids": [
+        "KAPCO-FY2022-GrossProfitMargin",
+        "KAPCO-FY2022-GrossProfit",
+        "KAPCO-FY2022-Revenue"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 70,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C016",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 15.56,
+      "verified_value": 15.564019816230287,
+      "unit": "%",
+      "period": "FY2023",
+      "comparison_period": "FY2022",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 15.56 % agrees with computed NetProfitMargin 15.56401982 (rounded 15.56) within tolerance 0.005",
+      "evidence_ids": [
+        "KAPCO-FY2023-NetProfitMargin",
+        "KAPCO-FY2023-NetIncome",
+        "KAPCO-FY2023-Revenue"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 70,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": "FY2022",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C017",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 7.24,
+      "verified_value": 7.242787139736197,
+      "unit": "%",
+      "period": "FY2022",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Claimed 7.24 % agrees with computed NetProfitMargin [restated] 7.24278714 (rounded 7.24) within tolerance 0.005",
+      "evidence_ids": [
+        "KAPCO-FY2022-NetProfitMargin",
+        "KAPCO-FY2022-NetIncome",
+        "KAPCO-FY2022-Revenue"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 70,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    }
+  ],
+  "summary": {
+    "total_claims": 17,
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0
+  },
+  "note": "Initial verification compares extracted claims to cleaned source facts and independently computed metrics. No LLM was used for numerical checks.",
+  "logical_consistency": {
+    "issue_count": 0,
+    "issues": [],
+    "passed": true
+  }
+}

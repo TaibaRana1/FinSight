@@ -1,0 +1,131 @@
+{
+  "entity": "SYS",
+  "passed": true,
+  "error_count": 0,
+  "warning_count": 4,
+  "info_count": 1,
+  "errors": [],
+  "warnings": [
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2024.CostOfRevenue not available: not reported in Stage B for this basis/period",
+      "period": "FY2024",
+      "metric": "CostOfRevenue",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2023.CostOfRevenue not available: not reported in Stage B for this basis/period",
+      "period": "FY2023",
+      "metric": "CostOfRevenue",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2024.CostOfRevenue: missing value kept as null"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2023.CostOfRevenue: missing value kept as null"
+    }
+  ],
+  "infos": [
+    {
+      "level": "info",
+      "code": "restatement_note_preserved",
+      "message": "FY2023 restatement cross-check metadata preserved from source dataset",
+      "decision": "Use AR2024 comparative figures as the working prior-period dataset; AR2023 originals are the independent cross-check.",
+      "differences": [
+        "GrossProfit"
+      ]
+    }
+  ],
+  "restatement_metadata": {
+    "source": "AR2023",
+    "schema_note": "Legacy key names: 'ar2024_original' = AR2023 original filing, 'ar2025_restated' = AR2024 comparative column.",
+    "pl_pdf_page": 176,
+    "sofp_pdf_page": 175,
+    "matches": {
+      "Revenue": {
+        "ar2024_original": 53435483177.0,
+        "ar2025_restated": 53435483177.0,
+        "original_pdf_page": 176,
+        "original_pdf_path": "data/raw/company_expansion/technology/SYS/annual/FY2023.pdf",
+        "original_observation_id": "SYS_FY2023_CONSOL_PL_revenue_CUR_2023",
+        "original_value_text": "53,435,483,177",
+        "status": "match"
+      },
+      "NetIncome": {
+        "ar2024_original": 8688889893.0,
+        "ar2025_restated": 8688889893.0,
+        "original_pdf_page": 176,
+        "original_pdf_path": "data/raw/company_expansion/technology/SYS/annual/FY2023.pdf",
+        "original_observation_id": "SYS_FY2023_CONSOL_PL_profit_after_tax_CUR_2023",
+        "original_value_text": "8,688,889,893",
+        "status": "match"
+      },
+      "CurrentAssets": {
+        "ar2024_original": 33515464121.0,
+        "ar2025_restated": 33515464121.0,
+        "original_pdf_page": 175,
+        "original_pdf_path": "data/raw/company_expansion/technology/SYS/annual/FY2023.pdf",
+        "original_observation_id": "SYS_FY2023_CONSOL_FP_current_assets_CUR_2023",
+        "original_value_text": "33,515,464,121",
+        "status": "match"
+      },
+      "CurrentLiabilities": {
+        "ar2024_original": 15368663832.0,
+        "ar2025_restated": 15368663832.0,
+        "original_pdf_page": 175,
+        "original_pdf_path": "data/raw/company_expansion/technology/SYS/annual/FY2023.pdf",
+        "original_observation_id": "SYS_FY2023_CONSOL_FP_current_liabilities_CUR_2023",
+        "original_value_text": "15,368,663,832",
+        "status": "match"
+      },
+      "TotalEquity": {
+        "ar2024_original": 32331619066.0,
+        "ar2025_restated": 32331619066.0,
+        "original_pdf_page": 175,
+        "original_pdf_path": "data/raw/company_expansion/technology/SYS/annual/FY2023.pdf",
+        "original_observation_id": "SYS_FY2023_CONSOL_FP_equity_CUR_2023",
+        "original_value_text": "32,331,619,066",
+        "status": "match"
+      }
+    },
+    "differences": {
+      "GrossProfit": {
+        "ar2024_original": 13656685787.0,
+        "ar2025_restated": 13845519888.0,
+        "original_pdf_page": 176,
+        "original_pdf_path": "data/raw/company_expansion/technology/SYS/annual/FY2023.pdf",
+        "original_observation_id": "SYS_FY2023_CONSOL_PL_gross_profit_CUR_2023",
+        "original_value_text": "13,656,685,787",
+        "delta": 188834101.0,
+        "status": "restated_or_reclassified_in_AR2024"
+      }
+    },
+    "decision": "Use AR2024 comparative figures as the working prior-period dataset; AR2023 originals are the independent cross-check."
+  },
+  "summary": {
+    "periods_checked": [
+      "FY2023",
+      "FY2024"
+    ],
+    "fields_checked": [
+      "Revenue",
+      "CostOfRevenue",
+      "GrossProfit",
+      "NetIncome",
+      "CurrentAssets",
+      "CurrentLiabilities",
+      "TotalLiabilities",
+      "TotalEquity"
+    ],
+    "currency": "PKR",
+    "basis": "consolidated"
+  }
+}

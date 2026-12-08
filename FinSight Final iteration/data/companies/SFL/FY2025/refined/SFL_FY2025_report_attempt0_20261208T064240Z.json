@@ -1,0 +1,471 @@
+{
+  "label": "FINSIGHT FINANCIAL ANALYSIS REPORT",
+  "disclaimer": "FinSight evidence-grounded analysis report. Not an official filing; not personalized investment advice.",
+  "generation_mode": "multi_agent_deterministic",
+  "mode_note": "Fallback deterministic Writer Agent used (no ANTHROPIC_API_KEY / anthropic package). This is NOT an LLM-generated report.",
+  "generated_at": "2026-12-08T06:42:40.306289+00:00",
+  "company": {
+    "entity": "SFL",
+    "name": "Sapphire Fibres Limited",
+    "exchange": "PSX",
+    "basis": "consolidated"
+  },
+  "periods": [
+    "FY2024",
+    "FY2025"
+  ],
+  "comparison": "FY2025 vs FY2024",
+  "currency": "PKR",
+  "period_kind": "annual",
+  "inputs": {
+    "cleaned": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\SFL\\FY2025\\SFL_FY2025_cleaned.json",
+    "metrics": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\SFL\\FY2025\\SFL_FY2025_metrics.json",
+    "reference": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\SFL\\FY2025\\SFL_FY2025_independent_reference.json"
+  },
+  "agents": {
+    "retriever_evidence_ids": 29,
+    "reasoning_insight_count": 5,
+    "consistency": {
+      "issue_count": 0,
+      "unsupported_count": 0,
+      "high_severity": 0
+    },
+    "writer_mode": "multi_agent_deterministic"
+  },
+  "agent_traces": {
+    "reasoning": {
+      "agent": "reasoning",
+      "insights": [
+        {
+          "category": "performance",
+          "text": "Revenue decreased by 7.56% in FY2025 versus FY2024 (Python-computed growth; formula=(FY2025 Revenue - FY2024 Revenue) / abs(FY2024 Revenue) * 100).",
+          "evidence_ids": [
+            "SFL-FY2025-RevenueGrowth",
+            "SFL-FY2025-Revenue",
+            "SFL-FY2024-Revenue"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "profitability",
+          "text": "Gross profit margin moved from 12.83% in FY2024 to 9.74% in FY2025 (change -3.09 percentage points).",
+          "evidence_ids": [
+            "SFL-FY2025-GrossProfitMargin",
+            "SFL-FY2024-GrossProfitMargin"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "profitability",
+          "text": "Net profit margin moved from 7.03% in FY2024 to 53.54% in FY2025 (change +46.51 percentage points).",
+          "evidence_ids": [
+            "SFL-FY2025-NetProfitMargin",
+            "SFL-FY2024-NetProfitMargin"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "solvency",
+          "text": "Debt-to-equity (total liabilities/equity) was 0.39x in FY2025 versus 0.47x in FY2024.",
+          "evidence_ids": [
+            "SFL-FY2025-DebtToEquity",
+            "SFL-FY2024-DebtToEquity"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "liquidity",
+          "text": "Current ratio was 1.6x in FY2025 versus 2.15x in FY2024.",
+          "evidence_ids": [
+            "SFL-FY2025-CurrentRatio",
+            "SFL-FY2024-CurrentRatio"
+          ],
+          "claim_type": "interpretation"
+        }
+      ],
+      "anomalies": [],
+      "risk_factors": [
+        {
+          "level": "moderate_disclosure",
+          "text": "No formula-level anomalies detected in the available annual evidence. This does not eliminate operational, currency, concentration, or market risks that are outside the current evidence store.",
+          "evidence_ids": []
+        }
+      ],
+      "investment_stance": {
+        "allowed": false,
+        "stance": "no_recommendation",
+        "rationale": "Investment recommendations are withheld unless broader market, peer, and forward-looking evidence packs are available. Current packet is limited to historical annual statements and computed ratios.",
+        "evidence_ids": []
+      },
+      "key_figures": {
+        "revenue_fy2025": {
+          "kind": "source_fact",
+          "entity": "SFL",
+          "metric": "Revenue",
+          "period": "FY2025",
+          "value": 62438480728.0,
+          "unit": "PKR",
+          "evidence_id": "SFL-FY2025-Revenue",
+          "source": "AR2025",
+          "pdf_page": 131,
+          "provenance": "reported",
+          "unit_scale_factor": 1.0
+        },
+        "revenue_fy2024": {
+          "kind": "source_fact",
+          "entity": "SFL",
+          "metric": "Revenue",
+          "period": "FY2024",
+          "value": 67545307699.0,
+          "unit": "PKR",
+          "evidence_id": "SFL-FY2024-Revenue",
+          "source": "AR2025",
+          "pdf_page": 131,
+          "provenance": "reported",
+          "unit_scale_factor": 1.0
+        },
+        "net_income_fy2025": {
+          "kind": "source_fact",
+          "entity": "SFL",
+          "metric": "NetIncome",
+          "period": "FY2025",
+          "value": 33429906713.0,
+          "unit": "PKR",
+          "evidence_id": "SFL-FY2025-NetIncome",
+          "source": "AR2025",
+          "pdf_page": 131,
+          "provenance": "reported",
+          "unit_scale_factor": 1.0
+        },
+        "net_income_fy2024": {
+          "kind": "source_fact",
+          "entity": "SFL",
+          "metric": "NetIncome",
+          "period": "FY2024",
+          "value": 4750988859.0,
+          "unit": "PKR",
+          "evidence_id": "SFL-FY2024-NetIncome",
+          "source": "AR2025",
+          "pdf_page": 131,
+          "provenance": "reported",
+          "unit_scale_factor": 1.0
+        },
+        "revenue_growth_fy2025": {
+          "kind": "computed_metric",
+          "metric": "RevenueGrowth",
+          "period": "FY2025",
+          "value": -7.560594725184154,
+          "rounded": -7.56,
+          "unit": "percent",
+          "formula": "(FY2025 Revenue - FY2024 Revenue) / abs(FY2024 Revenue) * 100",
+          "inputs": [
+            "SFL-FY2025-Revenue",
+            "SFL-FY2024-Revenue"
+          ],
+          "evidence_id": "SFL-FY2025-RevenueGrowth",
+          "source": "computed"
+        },
+        "gross_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "GrossProfitMargin",
+          "period": "FY2025",
+          "value": 9.74374154057812,
+          "rounded": 9.74,
+          "unit": "percent",
+          "formula": "GrossProfit / Revenue * 100",
+          "inputs": [
+            "SFL-FY2025-GrossProfit",
+            "SFL-FY2025-Revenue"
+          ],
+          "evidence_id": "SFL-FY2025-GrossProfitMargin",
+          "source": "computed"
+        },
+        "net_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "NetProfitMargin",
+          "period": "FY2025",
+          "value": 53.54055115247006,
+          "rounded": 53.54,
+          "unit": "percent",
+          "formula": "NetIncome / Revenue * 100",
+          "inputs": [
+            "SFL-FY2025-NetIncome",
+            "SFL-FY2025-Revenue"
+          ],
+          "evidence_id": "SFL-FY2025-NetProfitMargin",
+          "source": "computed"
+        },
+        "debt_to_equity_fy2025": {
+          "kind": "computed_metric",
+          "metric": "DebtToEquity",
+          "period": "FY2025",
+          "value": 0.3942873318279784,
+          "rounded": 0.39,
+          "unit": "ratio",
+          "formula": "TotalLiabilities / TotalEquity",
+          "inputs": [
+            "SFL-FY2025-TotalLiabilities",
+            "SFL-FY2025-TotalEquity"
+          ],
+          "evidence_id": "SFL-FY2025-DebtToEquity",
+          "source": "computed"
+        },
+        "current_ratio_fy2025": {
+          "kind": "computed_metric",
+          "metric": "CurrentRatio",
+          "period": "FY2025",
+          "value": 1.6042481899151961,
+          "rounded": 1.6,
+          "unit": "ratio",
+          "formula": "CurrentAssets / CurrentLiabilities",
+          "inputs": [
+            "SFL-FY2025-CurrentAssets",
+            "SFL-FY2025-CurrentLiabilities"
+          ],
+          "evidence_id": "SFL-FY2025-CurrentRatio",
+          "source": "computed"
+        }
+      }
+    },
+    "consistency": {
+      "agent": "consistency",
+      "passed": true,
+      "issues": [],
+      "unsupported_conclusions": [],
+      "cross_source_differences": [],
+      "independence_limited": false,
+      "summary": {
+        "issue_count": 0,
+        "unsupported_count": 0,
+        "high_severity": 0
+      }
+    }
+  },
+  "report_text": "FINSIGHT FINANCIAL ANALYSIS REPORT\nGeneration mode: multi_agent_deterministic\nThis report is produced by FinSight's evidence-grounded pipeline. It is not an official company filing and is not personalized investment advice.\nCompany: Sapphire Fibres Limited (SFL)\nBasis: consolidated\nCurrency: PKR\nPeriods covered: FY2025 compared with FY2024\n\n1. Executive Summary\nIn FY2025, Sapphire Fibres Limited reported consolidated revenue of PKR 62.4 billion [SFL-FY2025-Revenue] with revenue growth of -7.56% versus FY2024 [SFL-FY2025-RevenueGrowth]. Net profit margin was 53.54% [SFL-FY2025-NetProfitMargin] and the current ratio was 1.60x [SFL-FY2025-CurrentRatio].\n\n2. Company and Reporting Period Overview\nSapphire Fibres Limited (SFL) is analysed on a consolidated annual basis in PKR. This report uses FinSight cleaned statement facts and Python-computed ratios only. Quarterly figures are not mixed into the annual comparison.\n\n3. Financial Performance Analysis\nRevenue was PKR 62.4 billion in FY2025 [SFL-FY2025-Revenue] compared with PKR 67.5 billion in FY2024 [SFL-FY2024-Revenue]. Profit for the year was PKR 33.4 billion in FY2025 [SFL-FY2025-NetIncome] compared with PKR 4.8 billion in FY2024 [SFL-FY2024-NetIncome]. Gross profit margin was 9.74% [SFL-FY2025-GrossProfitMargin] and net profit margin was 53.54% [SFL-FY2025-NetProfitMargin] in FY2025.\n\n4. Revenue and Profitability Analysis\nRevenue decreased by 7.56% in FY2025 versus FY2024 (Python-computed growth; formula=(FY2025 Revenue - FY2024 Revenue) / abs(FY2024 Revenue) * 100). [SFL-FY2025-RevenueGrowth SFL-FY2025-Revenue SFL-FY2024-Revenue] Gross profit margin moved from 12.83% in FY2024 to 9.74% in FY2025 (change -3.09 percentage points). [SFL-FY2025-GrossProfitMargin SFL-FY2024-GrossProfitMargin] Net profit margin moved from 7.03% in FY2024 to 53.54% in FY2025 (change +46.51 percentage points). [SFL-FY2025-NetProfitMargin SFL-FY2024-NetProfitMargin]\n\n5. Financial Ratio Analysis\nDebt-to-equity (total liabilities / total equity) was 0.39x in FY2025 [SFL-FY2025-DebtToEquity], compared with 0.47x in FY2024 [SFL-FY2024-DebtToEquity]. Current ratio was 1.60x in FY2025 [SFL-FY2025-CurrentRatio], compared with 2.15x in FY2024 [SFL-FY2024-CurrentRatio].\n\n6. Year-over-Year Comparisons\nGross profit margin was 9.74% in FY2025 [SFL-FY2025-GrossProfitMargin], compared with 12.83% in FY2024 [SFL-FY2024-GrossProfitMargin]. Net profit margin was 53.54% in FY2025 [SFL-FY2025-NetProfitMargin], compared with 7.03% in FY2024 [SFL-FY2024-NetProfitMargin]. Revenue decreased by 7.56% in FY2025 versus FY2024 (Python-computed growth; formula=(FY2025 Revenue - FY2024 Revenue) / abs(FY2024 Revenue) * 100). Gross profit margin moved from 12.83% in FY2024 to 9.74% in FY2025 (change -3.09 percentage points). Net profit margin moved from 7.03% in FY2024 to 53.54% in FY2025 (change +46.51 percentage points). Debt-to-equity (total liabilities/equity) was 0.39x in FY2025 versus 0.47x in FY2024. Current ratio was 1.6x in FY2025 versus 2.15x in FY2024.\n\n7. Liquidity and Solvency Analysis\nDebt-to-equity (total liabilities/equity) was 0.39x in FY2025 versus 0.47x in FY2024. Current ratio was 1.6x in FY2025 versus 2.15x in FY2024.\n\n8. Risk Assessment\n[moderate_disclosure] No formula-level anomalies detected in the available annual evidence. This does not eliminate operational, currency, concentration, or market risks that are outside the current evidence store.\n\n9. Market and Industry Insights\nNo supporting news, market, or industry evidence is available in the current packet. This section is omitted from decision support.\n\n10. Investment Outlook and Recommendations\nNo investment recommendation is issued. Reason: Investment recommendations are withheld unless broader market, peer, and forward-looking evidence packs are available. Current packet is limited to historical annual statements and computed ratios.\n\n11. Limitations and Uncertainty\nAll numerical claims are restricted to FinSight cleaned facts and Python-computed metrics. LLM components (when enabled) may only narrate provided evidence.\n\n12. References and Evidence Citations\nSFL-FY2024-CostOfRevenue, SFL-FY2024-CurrentAssets, SFL-FY2024-CurrentLiabilities, SFL-FY2024-CurrentRatio, SFL-FY2024-DebtToEquity, SFL-FY2024-GrossProfit, SFL-FY2024-GrossProfitMargin, SFL-FY2024-NetIncome, SFL-FY2024-NetProfitMargin, SFL-FY2024-OperatingProfit, SFL-FY2024-Revenue, SFL-FY2024-TotalAssets, SFL-FY2024-TotalEquity, SFL-FY2024-TotalLiabilities, SFL-FY2025-CostOfRevenue, SFL-FY2025-CurrentAssets, SFL-FY2025-CurrentLiabilities, SFL-FY2025-CurrentRatio, SFL-FY2025-DebtToEquity, SFL-FY2025-GrossProfit, SFL-FY2025-GrossProfitMargin, SFL-FY2025-NetIncome, SFL-FY2025-NetProfitMargin, SFL-FY2025-OperatingProfit, SFL-FY2025-Revenue, SFL-FY2025-RevenueGrowth, SFL-FY2025-TotalAssets, SFL-FY2025-TotalEquity, SFL-FY2025-TotalLiabilities\n",
+  "claims": [
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2025",
+      "value": 62438480728.0,
+      "display": "PKR 62.4 billion",
+      "unit": "PKR",
+      "evidence_id": "SFL-FY2025-Revenue",
+      "source": "AR2025",
+      "pdf_page": 131
+    },
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2024",
+      "value": 67545307699.0,
+      "display": "PKR 67.5 billion",
+      "unit": "PKR",
+      "evidence_id": "SFL-FY2024-Revenue",
+      "source": "AR2025",
+      "pdf_page": 131
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2025",
+      "value": 33429906713.0,
+      "display": "PKR 33.4 billion",
+      "unit": "PKR",
+      "evidence_id": "SFL-FY2025-NetIncome",
+      "source": "AR2025",
+      "pdf_page": 131
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2024",
+      "value": 4750988859.0,
+      "display": "PKR 4.8 billion",
+      "unit": "PKR",
+      "evidence_id": "SFL-FY2024-NetIncome",
+      "source": "AR2025",
+      "pdf_page": 131
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "RevenueGrowth",
+      "period": "FY2025",
+      "value": -7.56,
+      "raw_value": -7.560594725184154,
+      "display": "-7.56%",
+      "unit": "percent",
+      "evidence_id": "SFL-FY2025-RevenueGrowth",
+      "input_evidence_ids": [
+        "SFL-FY2025-Revenue",
+        "SFL-FY2024-Revenue"
+      ],
+      "formula": "(FY2025 Revenue - FY2024 Revenue) / abs(FY2024 Revenue) * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2025",
+      "value": 9.74,
+      "raw_value": 9.74374154057812,
+      "display": "9.74%",
+      "unit": "percent",
+      "evidence_id": "SFL-FY2025-GrossProfitMargin",
+      "input_evidence_ids": [
+        "SFL-FY2025-GrossProfit",
+        "SFL-FY2025-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2024",
+      "value": 12.83,
+      "raw_value": 12.828734584516946,
+      "display": "12.83%",
+      "unit": "percent",
+      "evidence_id": "SFL-FY2024-GrossProfitMargin",
+      "input_evidence_ids": [
+        "SFL-FY2024-GrossProfit",
+        "SFL-FY2024-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2025",
+      "value": 53.54,
+      "raw_value": 53.54055115247006,
+      "display": "53.54%",
+      "unit": "percent",
+      "evidence_id": "SFL-FY2025-NetProfitMargin",
+      "input_evidence_ids": [
+        "SFL-FY2025-NetIncome",
+        "SFL-FY2025-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2024",
+      "value": 7.03,
+      "raw_value": 7.03378076264258,
+      "display": "7.03%",
+      "unit": "percent",
+      "evidence_id": "SFL-FY2024-NetProfitMargin",
+      "input_evidence_ids": [
+        "SFL-FY2024-NetIncome",
+        "SFL-FY2024-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "DebtToEquity",
+      "period": "FY2025",
+      "value": 0.39,
+      "raw_value": 0.3942873318279784,
+      "display": "0.39x",
+      "unit": "ratio",
+      "evidence_id": "SFL-FY2025-DebtToEquity",
+      "input_evidence_ids": [
+        "SFL-FY2025-TotalLiabilities",
+        "SFL-FY2025-TotalEquity"
+      ],
+      "formula": "TotalLiabilities / TotalEquity",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "DebtToEquity",
+      "period": "FY2024",
+      "value": 0.47,
+      "raw_value": 0.470265620506767,
+      "display": "0.47x",
+      "unit": "ratio",
+      "evidence_id": "SFL-FY2024-DebtToEquity",
+      "input_evidence_ids": [
+        "SFL-FY2024-TotalLiabilities",
+        "SFL-FY2024-TotalEquity"
+      ],
+      "formula": "TotalLiabilities / TotalEquity",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2025",
+      "value": 1.6,
+      "raw_value": 1.6042481899151961,
+      "display": "1.60x",
+      "unit": "ratio",
+      "evidence_id": "SFL-FY2025-CurrentRatio",
+      "input_evidence_ids": [
+        "SFL-FY2025-CurrentAssets",
+        "SFL-FY2025-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2024",
+      "value": 2.15,
+      "raw_value": 2.148888441098742,
+      "display": "2.15x",
+      "unit": "ratio",
+      "evidence_id": "SFL-FY2024-CurrentRatio",
+      "input_evidence_ids": [
+        "SFL-FY2024-CurrentAssets",
+        "SFL-FY2024-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    }
+  ],
+  "evidence_ids": [
+    "SFL-FY2025-Revenue",
+    "SFL-FY2024-Revenue",
+    "SFL-FY2025-NetIncome",
+    "SFL-FY2024-NetIncome",
+    "SFL-FY2025-RevenueGrowth",
+    "SFL-FY2025-GrossProfitMargin",
+    "SFL-FY2025-GrossProfit",
+    "SFL-FY2024-GrossProfitMargin",
+    "SFL-FY2024-GrossProfit",
+    "SFL-FY2025-NetProfitMargin",
+    "SFL-FY2024-NetProfitMargin",
+    "SFL-FY2025-DebtToEquity",
+    "SFL-FY2025-TotalLiabilities",
+    "SFL-FY2025-TotalEquity",
+    "SFL-FY2024-DebtToEquity",
+    "SFL-FY2024-TotalLiabilities",
+    "SFL-FY2024-TotalEquity",
+    "SFL-FY2025-CurrentRatio",
+    "SFL-FY2025-CurrentAssets",
+    "SFL-FY2025-CurrentLiabilities",
+    "SFL-FY2024-CurrentRatio",
+    "SFL-FY2024-CurrentAssets",
+    "SFL-FY2024-CurrentLiabilities"
+  ],
+  "headline_metrics_fy2025": {
+    "RevenueGrowth": -7.56,
+    "GrossProfitMargin": 9.74,
+    "NetProfitMargin": 53.54,
+    "DebtToEquity": 0.39,
+    "CurrentRatio": 1.6
+  },
+  "current_period": "FY2025",
+  "prior_period": "FY2024",
+  "verification_feedback_applied": false,
+  "llm_available": false
+}

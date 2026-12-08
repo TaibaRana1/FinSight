@@ -1,0 +1,166 @@
+{
+  "ticker": "PIOC",
+  "period": "FY2022",
+  "prior_period": "FY2021",
+  "report_type": "company_report",
+  "basis": "separate",
+  "tier": 1,
+  "generated_at": "2026-12-08T07:00:34.962668+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "PIOC_FY2022_SEPARATE_FP_current_assets_CMP_2021",
+    "PIOC_FY2022_SEPARATE_FP_current_assets_CUR_2022",
+    "PIOC_FY2022_SEPARATE_FP_current_liabilities_CMP_2021",
+    "PIOC_FY2022_SEPARATE_FP_current_liabilities_CUR_2022",
+    "PIOC_FY2022_SEPARATE_FP_equity_CMP_2021",
+    "PIOC_FY2022_SEPARATE_FP_equity_CUR_2022",
+    "PIOC_FY2022_SEPARATE_FP_total_assets_CMP_2021",
+    "PIOC_FY2022_SEPARATE_FP_total_assets_CUR_2022",
+    "PIOC_FY2022_SEPARATE_FP_total_liabilities_CMP_2021",
+    "PIOC_FY2022_SEPARATE_FP_total_liabilities_CUR_2022",
+    "PIOC_FY2022_SEPARATE_PL_cost_of_sales_CMP_2021",
+    "PIOC_FY2022_SEPARATE_PL_cost_of_sales_CUR_2022",
+    "PIOC_FY2022_SEPARATE_PL_gross_profit_CMP_2021",
+    "PIOC_FY2022_SEPARATE_PL_gross_profit_CUR_2022",
+    "PIOC_FY2022_SEPARATE_PL_operating_profit_CMP_2021",
+    "PIOC_FY2022_SEPARATE_PL_operating_profit_CUR_2022",
+    "PIOC_FY2022_SEPARATE_PL_profit_after_tax_CMP_2021",
+    "PIOC_FY2022_SEPARATE_PL_profit_after_tax_CUR_2022",
+    "PIOC_FY2022_SEPARATE_PL_revenue_CMP_2021",
+    "PIOC_FY2022_SEPARATE_PL_revenue_CUR_2022"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [],
+  "registry_entry": {
+    "ticker": "PIOC",
+    "name": "Pioneer Cement Limited",
+    "sector": "cement",
+    "period": "FY2022",
+    "prior_period": "FY2021",
+    "basis": "separate",
+    "fiscal_year_end": "2022-06-30",
+    "tier": 1,
+    "eligible": true,
+    "completeness": "complete_reported",
+    "periods_in_report": [
+      "FY2022",
+      "FY2021"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2022 annual report, comparative column",
+      "independent_prior_filing": true
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": true,
+    "source_flags": [],
+    "reasons": [
+      "complete: all required fields reported for both periods"
+    ],
+    "field_status": {
+      "FY2022": {
+        "reported": 8,
+        "derived": 0,
+        "missing": 0,
+        "inconsistent": 0
+      },
+      "FY2021": {
+        "reported": 8,
+        "derived": 0,
+        "missing": 0,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 17,
+        "moderate": 7
+      },
+      "pdfs": {
+        "data/raw/psx/cement/PIOC/annual/FY2022.pdf": "archive",
+        "data/raw/psx/cement/PIOC/annual/FY2021.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 24,
+      "text_matched": 24,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": []
+  },
+  "verification_summary": {
+    "total_claims": 17,
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 15,
+    "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
+    "limited_independence_supported": 2,
+    "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/PIOC/FY2022/PIOC_FY2022_annual.json",
+      "sha256": "d3ec887e7a99eaf0ccd98aa67b82b279862231646cbfb932cf1131a423415bd5"
+    },
+    "clean_path": {
+      "path": "data/companies/PIOC/FY2022/PIOC_FY2022_cleaned.json",
+      "sha256": "bfa2c0e729f06d05100a84fbea4a7812d9c0151e682c46531f07b99a1a962119"
+    },
+    "validation_path": {
+      "path": "data/companies/PIOC/FY2022/PIOC_FY2022_validation.json",
+      "sha256": "4dd8504ec2766e5ac064d3170b615fa298cf973e7954d8422fe986ed6f7c2b7c"
+    },
+    "metrics_path": {
+      "path": "data/companies/PIOC/FY2022/PIOC_FY2022_metrics.json",
+      "sha256": "a4081356d301863fd47a54b9aadf19997597dbde0c078dae8fe1fa40d04f046b"
+    },
+    "reference_path": {
+      "path": "data/companies/PIOC/FY2022/PIOC_FY2022_independent_reference.json",
+      "sha256": "7322ede9bd8872404dc7e2a38ad34e938964473dcf7fd109bbc3086230446391"
+    },
+    "report_txt_path": {
+      "path": "data/companies/PIOC/FY2022/PIOC_FY2022_report.txt",
+      "sha256": "8e8d67b54d655d4e82997e1d54c876586e3bc3430cbe6250c93718c7d6b5693b"
+    },
+    "report_json_path": {
+      "path": "data/companies/PIOC/FY2022/PIOC_FY2022_report.json",
+      "sha256": "3952368102a30a3a7c22f9b7e88d57c94bce31dd9727617694adccb4e06f86ac"
+    },
+    "claims_path": {
+      "path": "data/companies/PIOC/FY2022/PIOC_FY2022_claims.json",
+      "sha256": "702ff345aa62bc21e6c4a8e43e0a0820fe1ada085bb7f436535efc4fdd714c42"
+    },
+    "verification_path": {
+      "path": "data/companies/PIOC/FY2022/PIOC_FY2022_verification.json",
+      "sha256": "dbff9492d53b62a347295d6ed3574112d22c44617523892c38b08b8abb05ca67"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/PIOC/FY2022/PIOC_FY2022_independent_verification.json",
+      "sha256": "d588dfb8a4614b23f1abb69c4f119c003c930a30750fe22884341f9dafce56bd"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/PIOC/FY2022/PIOC_FY2022_pdf_verification.json",
+      "sha256": "c19d5b3a18327c8e0d274b9a5ff3b778004225f9b98e8671ca4ed6eb469a3991"
+    },
+    "refinement_path": {
+      "path": "data/companies/PIOC/FY2022/PIOC_FY2022_refinement.json",
+      "sha256": "36e3c83cdf4dda0f2b82c1f098a4b34bf0b0adbeffdc52ce9488662fa15fa5f3"
+    },
+    "summary_path": {
+      "path": "data/companies/PIOC/FY2022/PIOC_FY2022_mid2_pipeline_summary.json",
+      "sha256": "526e308b24a96703a0cd14d88e4e629d8dd9883f0cbc208193d232efca5e265b"
+    }
+  }
+}

@@ -1,0 +1,541 @@
+{
+  "entity": "ILP",
+  "name": "Interloop Limited",
+  "currency": "PKR",
+  "basis": "consolidated",
+  "period_kind": "annual",
+  "comparison": "FY2025 vs FY2024",
+  "metrics_by_period": {
+    "FY2024": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2024",
+        "value": 27.920631456587873,
+        "rounded": 27.92,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "ILP-FY2024-GrossProfit",
+          "ILP-FY2024-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "GrossProfit": 44165614000.0,
+          "Revenue": 158182719000.0
+        },
+        "source_document": "AR2025",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "GrossProfitMargin",
+            "period": "FY2024",
+            "value": null,
+            "rounded": null,
+            "unit": "percent",
+            "formula": "GrossProfit / Revenue * 100",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "available": false,
+            "unavailable_reason": "Missing original inputs: GrossProfit"
+          },
+          "restated": {
+            "metric": "GrossProfitMargin",
+            "period": "FY2024",
+            "value": 27.920631456587873,
+            "rounded": 27.92,
+            "unit": "percent",
+            "formula": "GrossProfit / Revenue * 100",
+            "inputs": [
+              "ILP-FY2024-GrossProfit",
+              "ILP-FY2024-Revenue"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "GrossProfit": 44165614000.0,
+              "Revenue": 158182719000.0
+            },
+            "source_document": "AR2025",
+            "available": true
+          }
+        }
+      },
+      "NetProfitMargin": {
+        "metric": "NetProfitMargin",
+        "period": "FY2024",
+        "value": 10.403158514426599,
+        "rounded": 10.4,
+        "unit": "percent",
+        "formula": "NetIncome / Revenue * 100",
+        "inputs": [
+          "ILP-FY2024-NetIncome",
+          "ILP-FY2024-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2024",
+        "value": 1.7869427609311102,
+        "rounded": 1.79,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "ILP-FY2024-TotalLiabilities",
+          "ILP-FY2024-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "TotalLiabilities": 99152336000.0,
+          "TotalEquity": 55487136000.0
+        },
+        "source_document": "AR2025",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "DebtToEquity",
+            "period": "FY2024",
+            "value": null,
+            "rounded": null,
+            "unit": "ratio",
+            "formula": "TotalLiabilities / TotalEquity",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "available": false,
+            "unavailable_reason": "Missing original inputs: TotalLiabilities"
+          },
+          "restated": {
+            "metric": "DebtToEquity",
+            "period": "FY2024",
+            "value": 1.7869427609311102,
+            "rounded": 1.79,
+            "unit": "ratio",
+            "formula": "TotalLiabilities / TotalEquity",
+            "inputs": [
+              "ILP-FY2024-TotalLiabilities",
+              "ILP-FY2024-TotalEquity"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "TotalLiabilities": 99152336000.0,
+              "TotalEquity": 55487136000.0
+            },
+            "source_document": "AR2025",
+            "available": true
+          }
+        }
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2024",
+        "value": 1.1638656514061296,
+        "rounded": 1.16,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "ILP-FY2024-CurrentAssets",
+          "ILP-FY2024-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "CurrentAssets": 83775294000.0,
+          "CurrentLiabilities": 71980210000.0
+        },
+        "source_document": "AR2025",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "CurrentRatio",
+            "period": "FY2024",
+            "value": 1.1638656514061296,
+            "rounded": 1.16,
+            "unit": "ratio",
+            "formula": "CurrentAssets / CurrentLiabilities",
+            "inputs": [
+              "ILP-FY2024-CurrentAssets",
+              "ILP-FY2024-CurrentLiabilities"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "input_values": {
+              "CurrentAssets": 83775294000.0,
+              "CurrentLiabilities": 71980210000.0
+            },
+            "source_document": "AR2024",
+            "available": true
+          },
+          "restated": {
+            "metric": "CurrentRatio",
+            "period": "FY2024",
+            "value": 1.1638656514061296,
+            "rounded": 1.16,
+            "unit": "ratio",
+            "formula": "CurrentAssets / CurrentLiabilities",
+            "inputs": [
+              "ILP-FY2024-CurrentAssets",
+              "ILP-FY2024-CurrentLiabilities"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "CurrentAssets": 83775294000.0,
+              "CurrentLiabilities": 71980210000.0
+            },
+            "source_document": "AR2025",
+            "available": true
+          }
+        }
+      }
+    },
+    "FY2025": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2025",
+        "value": 20.49026114799529,
+        "rounded": 20.49,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "ILP-FY2025-GrossProfit",
+          "ILP-FY2025-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2025",
+        "available": true
+      },
+      "NetProfitMargin": {
+        "metric": "NetProfitMargin",
+        "period": "FY2025",
+        "value": 3.1477456547363767,
+        "rounded": 3.15,
+        "unit": "percent",
+        "formula": "NetIncome / Revenue * 100",
+        "inputs": [
+          "ILP-FY2025-NetIncome",
+          "ILP-FY2025-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2025",
+        "value": 2.1405849079627637,
+        "rounded": 2.14,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "ILP-FY2025-TotalLiabilities",
+          "ILP-FY2025-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2025",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2025",
+        "value": 1.1971984042918726,
+        "rounded": 1.2,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "ILP-FY2025-CurrentAssets",
+          "ILP-FY2025-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2025",
+        "available": true
+      },
+      "RevenueGrowth": {
+        "metric": "RevenueGrowth",
+        "period": "FY2025",
+        "value": 13.416487043695335,
+        "rounded": 13.42,
+        "unit": "percent",
+        "formula": "(FY2025 Revenue - FY2024 Revenue) / abs(FY2024 Revenue) * 100",
+        "inputs": [
+          "ILP-FY2025-Revenue",
+          "ILP-FY2024-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      }
+    }
+  },
+  "dual_basis_fy2024_ratios": {
+    "original": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2024",
+        "value": null,
+        "rounded": null,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "available": false,
+        "unavailable_reason": "Missing original inputs: GrossProfit"
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2024",
+        "value": null,
+        "rounded": null,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "available": false,
+        "unavailable_reason": "Missing original inputs: TotalLiabilities"
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2024",
+        "value": 1.1638656514061296,
+        "rounded": 1.16,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "ILP-FY2024-CurrentAssets",
+          "ILP-FY2024-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "input_values": {
+          "CurrentAssets": 83775294000.0,
+          "CurrentLiabilities": 71980210000.0
+        },
+        "source_document": "AR2024",
+        "available": true
+      }
+    },
+    "restated": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2024",
+        "value": 27.920631456587873,
+        "rounded": 27.92,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "ILP-FY2024-GrossProfit",
+          "ILP-FY2024-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "GrossProfit": 44165614000.0,
+          "Revenue": 158182719000.0
+        },
+        "source_document": "AR2025",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2024",
+        "value": 1.7869427609311102,
+        "rounded": 1.79,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "ILP-FY2024-TotalLiabilities",
+          "ILP-FY2024-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "TotalLiabilities": 99152336000.0,
+          "TotalEquity": 55487136000.0
+        },
+        "source_document": "AR2025",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2024",
+        "value": 1.1638656514061296,
+        "rounded": 1.16,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "ILP-FY2024-CurrentAssets",
+          "ILP-FY2024-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "CurrentAssets": 83775294000.0,
+          "CurrentLiabilities": 71980210000.0
+        },
+        "source_document": "AR2025",
+        "available": true
+      }
+    }
+  },
+  "headline_fy2025": {
+    "RevenueGrowth": 13.42,
+    "GrossProfitMargin": 20.49,
+    "NetProfitMargin": 3.15,
+    "DebtToEquity": 2.14,
+    "CurrentRatio": 1.2
+  },
+  "benchmarks": {
+    "all_match": null,
+    "results": [],
+    "note": "No external benchmark exists for this company-year."
+  },
+  "current_period": "FY2025",
+  "prior_period": "FY2024",
+  "extended_metrics_by_period": {
+    "FY2024": {
+      "OperatingMargin": {
+        "metric": "OperatingMargin",
+        "period": "FY2024",
+        "value": 18.11098847023865,
+        "rounded": 18.11,
+        "unit": "percent",
+        "formula": "OperatingProfit / Revenue * 100",
+        "inputs": [
+          "ILP-FY2024-OperatingProfit",
+          "ILP-FY2024-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "OperatingProfit": 28648454000.0,
+          "Revenue": 158182719000.0
+        },
+        "available": true
+      },
+      "ReturnOnAssets": {
+        "metric": "ReturnOnAssets",
+        "period": "FY2024",
+        "value": 10.64152559962181,
+        "rounded": 10.64,
+        "unit": "percent",
+        "formula": "NetIncome / TotalAssets * 100",
+        "inputs": [
+          "ILP-FY2024-NetIncome",
+          "ILP-FY2024-TotalAssets"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 16455999000.0,
+          "TotalAssets": 154639472000.0
+        },
+        "available": true
+      },
+      "ReturnOnEquity": {
+        "metric": "ReturnOnEquity",
+        "period": "FY2024",
+        "value": 29.657322735129092,
+        "rounded": 29.66,
+        "unit": "percent",
+        "formula": "NetIncome / TotalEquity * 100",
+        "inputs": [
+          "ILP-FY2024-NetIncome",
+          "ILP-FY2024-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 16455999000.0,
+          "TotalEquity": 55487136000.0
+        },
+        "available": true
+      }
+    },
+    "FY2025": {
+      "OperatingMargin": {
+        "metric": "OperatingMargin",
+        "period": "FY2025",
+        "value": 10.394611957999029,
+        "rounded": 10.39,
+        "unit": "percent",
+        "formula": "OperatingProfit / Revenue * 100",
+        "inputs": [
+          "ILP-FY2025-OperatingProfit",
+          "ILP-FY2025-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "OperatingProfit": 18648483000.0,
+          "Revenue": 179405283000.0
+        },
+        "available": true
+      },
+      "ReturnOnAssets": {
+        "metric": "ReturnOnAssets",
+        "period": "FY2025",
+        "value": 3.122987205480067,
+        "rounded": 3.12,
+        "unit": "percent",
+        "formula": "NetIncome / TotalAssets * 100",
+        "inputs": [
+          "ILP-FY2025-NetIncome",
+          "ILP-FY2025-TotalAssets"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 5647222000.0,
+          "TotalAssets": 180827574000.0
+        },
+        "available": true
+      },
+      "ReturnOnEquity": {
+        "metric": "ReturnOnEquity",
+        "period": "FY2025",
+        "value": 9.808006485291504,
+        "rounded": 9.81,
+        "unit": "percent",
+        "formula": "NetIncome / TotalEquity * 100",
+        "inputs": [
+          "ILP-FY2025-NetIncome",
+          "ILP-FY2025-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 5647222000.0,
+          "TotalEquity": 57577674000.0
+        },
+        "available": true
+      }
+    }
+  },
+  "metrics_unavailable": []
+}

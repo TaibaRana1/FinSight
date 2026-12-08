@@ -1,0 +1,112 @@
+{
+  "entity": "DGKC",
+  "passed": true,
+  "error_count": 0,
+  "warning_count": 0,
+  "info_count": 3,
+  "errors": [],
+  "warnings": [],
+  "infos": [
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2025: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2025"
+    },
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2024: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2024"
+    },
+    {
+      "level": "info",
+      "code": "restatement_note_preserved",
+      "message": "FY2024 restatement cross-check metadata preserved from source dataset",
+      "decision": "Use AR2025 comparative figures as the working prior-period dataset; AR2024 originals are the independent cross-check.",
+      "differences": []
+    }
+  ],
+  "restatement_metadata": {
+    "source": "AR2024",
+    "schema_note": "Legacy key names: 'ar2024_original' = AR2024 original filing, 'ar2025_restated' = AR2025 comparative column.",
+    "pl_pdf_page": 227,
+    "sofp_pdf_page": 226,
+    "matches": {
+      "Revenue": {
+        "ar2024_original": 71888079000.0,
+        "ar2025_restated": 71888079000.0,
+        "original_pdf_page": 227,
+        "original_pdf_path": "data/raw/psx/cement/DGKC/annual/FY2024.pdf",
+        "original_observation_id": "DGKC_FY2024_CONSOL_PL_revenue_CUR_2024",
+        "original_value_text": "71,888,079",
+        "status": "match"
+      },
+      "CostOfRevenue": {
+        "ar2024_original": 60276300000.0,
+        "ar2025_restated": 60276300000.0,
+        "original_pdf_page": 227,
+        "original_pdf_path": "data/raw/psx/cement/DGKC/annual/FY2024.pdf",
+        "original_observation_id": "DGKC_FY2024_CONSOL_PL_cost_of_sales_CUR_2024",
+        "original_value_text": "(60,276,300)",
+        "status": "match"
+      },
+      "GrossProfit": {
+        "ar2024_original": 11611779000.0,
+        "ar2025_restated": 11611779000.0,
+        "original_pdf_page": 227,
+        "original_pdf_path": "data/raw/psx/cement/DGKC/annual/FY2024.pdf",
+        "original_observation_id": "DGKC_FY2024_CONSOL_PL_gross_profit_CUR_2024",
+        "original_value_text": "11,611,779",
+        "status": "match"
+      },
+      "CurrentAssets": {
+        "ar2024_original": 47487185000.0,
+        "ar2025_restated": 47487185000.0,
+        "original_pdf_page": 226,
+        "original_pdf_path": "data/raw/psx/cement/DGKC/annual/FY2024.pdf",
+        "original_observation_id": "DGKC_FY2024_CONSOL_FP_current_assets_CUR_2024",
+        "original_value_text": "47,487,185",
+        "status": "match"
+      },
+      "CurrentLiabilities": {
+        "ar2024_original": 35666677000.0,
+        "ar2025_restated": 35666677000.0,
+        "original_pdf_page": 225,
+        "original_pdf_path": "data/raw/psx/cement/DGKC/annual/FY2024.pdf",
+        "original_observation_id": "DGKC_FY2024_CONSOL_FP_current_liabilities_CUR_2024",
+        "original_value_text": "35,666,677",
+        "status": "match"
+      },
+      "TotalEquity": {
+        "ar2024_original": 79547075000.0,
+        "ar2025_restated": 79547075000.0,
+        "original_pdf_page": 225,
+        "original_pdf_path": "data/raw/psx/cement/DGKC/annual/FY2024.pdf",
+        "original_observation_id": "DGKC_FY2024_CONSOL_FP_equity_CUR_2024",
+        "original_value_text": "79,547,075",
+        "status": "match"
+      }
+    },
+    "differences": {},
+    "decision": "Use AR2025 comparative figures as the working prior-period dataset; AR2024 originals are the independent cross-check."
+  },
+  "summary": {
+    "periods_checked": [
+      "FY2024",
+      "FY2025"
+    ],
+    "fields_checked": [
+      "Revenue",
+      "CostOfRevenue",
+      "GrossProfit",
+      "NetIncome",
+      "CurrentAssets",
+      "CurrentLiabilities",
+      "TotalLiabilities",
+      "TotalEquity"
+    ],
+    "currency": "PKR",
+    "basis": "consolidated"
+  }
+}

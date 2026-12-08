@@ -1,0 +1,483 @@
+{
+  "entity": "LUCK",
+  "name": "Lucky Cement Limited",
+  "currency": "PKR",
+  "basis": "consolidated",
+  "period_kind": "annual",
+  "comparison": "FY2024 vs FY2023",
+  "metrics_by_period": {
+    "FY2023": {
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2023",
+        "value": 1.3308873079117116,
+        "rounded": 1.33,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "LUCK-FY2023-TotalLiabilities",
+          "LUCK-FY2023-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "TotalLiabilities": 347360335000.0,
+          "TotalEquity": 260999059000.0
+        },
+        "source_document": "AR2024",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "DebtToEquity",
+            "period": "FY2023",
+            "value": null,
+            "rounded": null,
+            "unit": "ratio",
+            "formula": "TotalLiabilities / TotalEquity",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "available": false,
+            "unavailable_reason": "Missing original inputs: TotalLiabilities"
+          },
+          "restated": {
+            "metric": "DebtToEquity",
+            "period": "FY2023",
+            "value": 1.3308873079117116,
+            "rounded": 1.33,
+            "unit": "ratio",
+            "formula": "TotalLiabilities / TotalEquity",
+            "inputs": [
+              "LUCK-FY2023-TotalLiabilities",
+              "LUCK-FY2023-TotalEquity"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "TotalLiabilities": 347360335000.0,
+              "TotalEquity": 260999059000.0
+            },
+            "source_document": "AR2024",
+            "available": true
+          }
+        }
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2023",
+        "value": 0.6874024462234584,
+        "rounded": 0.69,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "LUCK-FY2023-CurrentAssets",
+          "LUCK-FY2023-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "CurrentAssets": 238776344000.0,
+          "CurrentLiabilities": 347360335000.0
+        },
+        "source_document": "AR2024",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "CurrentRatio",
+            "period": "FY2023",
+            "value": 0.6874024462234584,
+            "rounded": 0.69,
+            "unit": "ratio",
+            "formula": "CurrentAssets / CurrentLiabilities",
+            "inputs": [
+              "LUCK-FY2023-CurrentAssets",
+              "LUCK-FY2023-CurrentLiabilities"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "input_values": {
+              "CurrentAssets": 238776344000.0,
+              "CurrentLiabilities": 347360335000.0
+            },
+            "source_document": "AR2023",
+            "available": true
+          },
+          "restated": {
+            "metric": "CurrentRatio",
+            "period": "FY2023",
+            "value": 0.6874024462234584,
+            "rounded": 0.69,
+            "unit": "ratio",
+            "formula": "CurrentAssets / CurrentLiabilities",
+            "inputs": [
+              "LUCK-FY2023-CurrentAssets",
+              "LUCK-FY2023-CurrentLiabilities"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "CurrentAssets": 238776344000.0,
+              "CurrentLiabilities": 347360335000.0
+            },
+            "source_document": "AR2024",
+            "available": true
+          }
+        }
+      },
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2023",
+        "value": null,
+        "rounded": null,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "available": false,
+        "unavailable_reason": "Missing restated inputs: Revenue",
+        "by_basis": {
+          "original": {
+            "metric": "GrossProfitMargin",
+            "period": "FY2023",
+            "value": null,
+            "rounded": null,
+            "unit": "percent",
+            "formula": "GrossProfit / Revenue * 100",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "available": false,
+            "unavailable_reason": "Missing original inputs: GrossProfit, Revenue"
+          },
+          "restated": {
+            "metric": "GrossProfitMargin",
+            "period": "FY2023",
+            "value": null,
+            "rounded": null,
+            "unit": "percent",
+            "formula": "GrossProfit / Revenue * 100",
+            "inputs": [],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "available": false,
+            "unavailable_reason": "Missing restated inputs: Revenue"
+          }
+        }
+      }
+    },
+    "FY2024": {
+      "NetProfitMargin": {
+        "metric": "NetProfitMargin",
+        "period": "FY2024",
+        "value": 14.781804289522263,
+        "rounded": 14.78,
+        "unit": "percent",
+        "formula": "NetIncome / Revenue * 100",
+        "inputs": [
+          "LUCK-FY2024-NetIncome",
+          "LUCK-FY2024-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2024",
+        "value": 1.123615072611708,
+        "rounded": 1.12,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "LUCK-FY2024-TotalLiabilities",
+          "LUCK-FY2024-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2024",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2024",
+        "value": 0.7882784788548527,
+        "rounded": 0.79,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "LUCK-FY2024-CurrentAssets",
+          "LUCK-FY2024-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2024",
+        "available": true
+      }
+    }
+  },
+  "dual_basis_fy2024_ratios": {
+    "original": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2023",
+        "value": null,
+        "rounded": null,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "available": false,
+        "unavailable_reason": "Missing original inputs: GrossProfit, Revenue"
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2023",
+        "value": null,
+        "rounded": null,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "available": false,
+        "unavailable_reason": "Missing original inputs: TotalLiabilities"
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2023",
+        "value": 0.6874024462234584,
+        "rounded": 0.69,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "LUCK-FY2023-CurrentAssets",
+          "LUCK-FY2023-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "input_values": {
+          "CurrentAssets": 238776344000.0,
+          "CurrentLiabilities": 347360335000.0
+        },
+        "source_document": "AR2023",
+        "available": true
+      }
+    },
+    "restated": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2023",
+        "value": null,
+        "rounded": null,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "available": false,
+        "unavailable_reason": "Missing restated inputs: Revenue"
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2023",
+        "value": 1.3308873079117116,
+        "rounded": 1.33,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "LUCK-FY2023-TotalLiabilities",
+          "LUCK-FY2023-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "TotalLiabilities": 347360335000.0,
+          "TotalEquity": 260999059000.0
+        },
+        "source_document": "AR2024",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2023",
+        "value": 0.6874024462234584,
+        "rounded": 0.69,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "LUCK-FY2023-CurrentAssets",
+          "LUCK-FY2023-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "CurrentAssets": 238776344000.0,
+          "CurrentLiabilities": 347360335000.0
+        },
+        "source_document": "AR2024",
+        "available": true
+      }
+    }
+  },
+  "headline_fy2025": {
+    "RevenueGrowth": null,
+    "GrossProfitMargin": null,
+    "NetProfitMargin": 14.78,
+    "DebtToEquity": 1.12,
+    "CurrentRatio": 0.79
+  },
+  "benchmarks": {
+    "all_match": null,
+    "results": [],
+    "note": "No external benchmark exists for this company-year."
+  },
+  "current_period": "FY2024",
+  "prior_period": "FY2023",
+  "extended_metrics_by_period": {
+    "FY2023": {
+      "OperatingMargin": {
+        "metric": "OperatingMargin",
+        "period": "FY2023",
+        "value": null,
+        "rounded": null,
+        "unit": "percent",
+        "formula": "OperatingProfit / Revenue * 100",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "reported",
+        "available": false,
+        "unavailable_reason": "OperatingProfit unavailable (not in source data); Revenue unavailable (not reported in Stage B for this basis/period)"
+      },
+      "ReturnOnAssets": {
+        "metric": "ReturnOnAssets",
+        "period": "FY2023",
+        "value": 9.786545352499315,
+        "rounded": 9.79,
+        "unit": "percent",
+        "formula": "NetIncome / TotalAssets * 100",
+        "inputs": [
+          "LUCK-FY2023-NetIncome",
+          "LUCK-FY2023-TotalAssets"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 59537368000.0,
+          "TotalAssets": 608359394000.0
+        },
+        "available": true
+      },
+      "ReturnOnEquity": {
+        "metric": "ReturnOnEquity",
+        "period": "FY2023",
+        "value": 22.811334350443,
+        "rounded": 22.81,
+        "unit": "percent",
+        "formula": "NetIncome / TotalEquity * 100",
+        "inputs": [
+          "LUCK-FY2023-NetIncome",
+          "LUCK-FY2023-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 59537368000.0,
+          "TotalEquity": 260999059000.0
+        },
+        "available": true
+      }
+    },
+    "FY2024": {
+      "OperatingMargin": {
+        "metric": "OperatingMargin",
+        "period": "FY2024",
+        "value": null,
+        "rounded": null,
+        "unit": "percent",
+        "formula": "OperatingProfit / Revenue * 100",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "reported",
+        "available": false,
+        "unavailable_reason": "OperatingProfit unavailable (not in source data)"
+      },
+      "ReturnOnAssets": {
+        "metric": "ReturnOnAssets",
+        "period": "FY2024",
+        "value": 10.96573519795092,
+        "rounded": 10.97,
+        "unit": "percent",
+        "formula": "NetIncome / TotalAssets * 100",
+        "inputs": [
+          "LUCK-FY2024-NetIncome",
+          "LUCK-FY2024-TotalAssets"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 72336747000.0,
+          "TotalAssets": 659661625000.0
+        },
+        "available": true
+      },
+      "ReturnOnEquity": {
+        "metric": "ReturnOnEquity",
+        "period": "FY2024",
+        "value": 23.287000548637305,
+        "rounded": 23.29,
+        "unit": "percent",
+        "formula": "NetIncome / TotalEquity * 100",
+        "inputs": [
+          "LUCK-FY2024-NetIncome",
+          "LUCK-FY2024-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 72336747000.0,
+          "TotalEquity": 310631448000.0
+        },
+        "available": true
+      }
+    }
+  },
+  "metrics_unavailable": [
+    {
+      "period": "FY2023",
+      "metric": "NetProfitMargin",
+      "formula": "NetIncome / Revenue * 100",
+      "reason": "Revenue unavailable (not reported in Stage B for this basis/period)"
+    },
+    {
+      "period": "FY2024",
+      "metric": "GrossProfitMargin",
+      "formula": "GrossProfit / Revenue * 100",
+      "reason": "GrossProfit unavailable (inconsistent: Revenue - CostOfRevenue - GrossProfit = 78368264000 PKR (tolerance 1000); observations PHASE15_REBIND_LUCK_2024_CONSOL_revenue_current, PHASE15_REBIND_LUCK_2024_CONSOL_cost_of_sales_current, LUCK_FY2024_CONSOL_PL_gross_profit_CUR_2024)"
+    },
+    {
+      "period": "FY2024",
+      "metric": "RevenueGrowth",
+      "formula": "(current Revenue - prior Revenue) / abs(prior Revenue) * 100",
+      "reason": "Revenue unavailable (not reported in Stage B for this basis/period)"
+    }
+  ]
+}

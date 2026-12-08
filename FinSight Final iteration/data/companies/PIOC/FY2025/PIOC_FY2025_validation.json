@@ -1,0 +1,177 @@
+{
+  "entity": "PIOC",
+  "passed": true,
+  "error_count": 0,
+  "warning_count": 12,
+  "info_count": 3,
+  "errors": [],
+  "warnings": [
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2025.CurrentLiabilities not available: not reported in Stage B for this basis/period",
+      "period": "FY2025",
+      "metric": "CurrentLiabilities",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2025.TotalLiabilities not available: not reported in Stage B for this basis/period",
+      "period": "FY2025",
+      "metric": "TotalLiabilities",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2025.TotalEquity not available: not reported in Stage B for this basis/period",
+      "period": "FY2025",
+      "metric": "TotalEquity",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2024.CurrentLiabilities not available: not reported in Stage B for this basis/period",
+      "period": "FY2024",
+      "metric": "CurrentLiabilities",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2024.TotalLiabilities not available: not reported in Stage B for this basis/period",
+      "period": "FY2024",
+      "metric": "TotalLiabilities",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2024.TotalEquity not available: not reported in Stage B for this basis/period",
+      "period": "FY2024",
+      "metric": "TotalEquity",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2025.CurrentLiabilities: missing value kept as null"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2025.TotalLiabilities: missing value kept as null"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2025.TotalEquity: missing value kept as null"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2024.CurrentLiabilities: missing value kept as null"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2024.TotalLiabilities: missing value kept as null"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2024.TotalEquity: missing value kept as null"
+    }
+  ],
+  "infos": [
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2025: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2025"
+    },
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2024: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2024"
+    },
+    {
+      "level": "info",
+      "code": "restatement_note_preserved",
+      "message": "FY2024 restatement cross-check metadata preserved from source dataset",
+      "decision": "Use AR2025 comparative figures as the working prior-period dataset; AR2024 originals are the independent cross-check.",
+      "differences": [
+        "NetIncome"
+      ]
+    }
+  ],
+  "restatement_metadata": {
+    "source": "AR2024",
+    "schema_note": "Legacy key names: 'ar2024_original' = AR2024 original filing, 'ar2025_restated' = AR2025 comparative column.",
+    "pl_pdf_page": 124,
+    "sofp_pdf_page": null,
+    "matches": {
+      "Revenue": {
+        "ar2024_original": 35519271000.0,
+        "ar2025_restated": 35519271000.0,
+        "original_pdf_page": 124,
+        "original_pdf_path": "data/raw/psx/cement/PIOC/annual/FY2024.pdf",
+        "original_observation_id": "PIOC_FY2024_SEPARATE_PL_revenue_CUR_2024",
+        "original_value_text": "35,519,271",
+        "status": "match"
+      },
+      "CostOfRevenue": {
+        "ar2024_original": 23756014000.0,
+        "ar2025_restated": 23756014000.0,
+        "original_pdf_page": 124,
+        "original_pdf_path": "data/raw/psx/cement/PIOC/annual/FY2024.pdf",
+        "original_observation_id": "PIOC_FY2024_SEPARATE_PL_cost_of_sales_CUR_2024",
+        "original_value_text": "(23,756,014)",
+        "status": "match"
+      },
+      "GrossProfit": {
+        "ar2024_original": 11763257000.0,
+        "ar2025_restated": 11763257000.0,
+        "original_pdf_page": 124,
+        "original_pdf_path": "data/raw/psx/cement/PIOC/annual/FY2024.pdf",
+        "original_observation_id": "PIOC_FY2024_SEPARATE_PL_gross_profit_CUR_2024",
+        "original_value_text": "11,763,257",
+        "status": "match"
+      }
+    },
+    "differences": {
+      "NetIncome": {
+        "ar2024_original": 5176168000.0,
+        "ar2025_restated": 5176166000.0,
+        "original_pdf_page": 124,
+        "original_pdf_path": "data/raw/psx/cement/PIOC/annual/FY2024.pdf",
+        "original_observation_id": "PIOC_FY2024_SEPARATE_PL_profit_after_tax_CUR_2024",
+        "original_value_text": "5,176,168",
+        "delta": -2000.0,
+        "status": "restated_or_reclassified_in_AR2025"
+      }
+    },
+    "decision": "Use AR2025 comparative figures as the working prior-period dataset; AR2024 originals are the independent cross-check."
+  },
+  "summary": {
+    "periods_checked": [
+      "FY2024",
+      "FY2025"
+    ],
+    "fields_checked": [
+      "Revenue",
+      "CostOfRevenue",
+      "GrossProfit",
+      "NetIncome",
+      "CurrentAssets",
+      "CurrentLiabilities",
+      "TotalLiabilities",
+      "TotalEquity"
+    ],
+    "currency": "PKR",
+    "basis": "separate"
+  }
+}

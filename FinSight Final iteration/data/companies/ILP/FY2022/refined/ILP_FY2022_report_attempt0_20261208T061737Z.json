@@ -1,0 +1,490 @@
+{
+  "label": "FINSIGHT FINANCIAL ANALYSIS REPORT",
+  "disclaimer": "FinSight evidence-grounded analysis report. Not an official filing; not personalized investment advice.",
+  "generation_mode": "multi_agent_deterministic",
+  "mode_note": "Fallback deterministic Writer Agent used (no ANTHROPIC_API_KEY / anthropic package). This is NOT an LLM-generated report.",
+  "generated_at": "2026-12-08T06:17:37.764905+00:00",
+  "company": {
+    "entity": "ILP",
+    "name": "Interloop Limited",
+    "exchange": "PSX",
+    "basis": "separate"
+  },
+  "periods": [
+    "FY2021",
+    "FY2022"
+  ],
+  "comparison": "FY2022 vs FY2021",
+  "currency": "PKR",
+  "period_kind": "annual",
+  "inputs": {
+    "cleaned": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\ILP\\FY2022\\ILP_FY2022_cleaned.json",
+    "metrics": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\ILP\\FY2022\\ILP_FY2022_metrics.json",
+    "reference": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\ILP\\FY2022\\ILP_FY2022_independent_reference.json"
+  },
+  "agents": {
+    "retriever_evidence_ids": 27,
+    "reasoning_insight_count": 5,
+    "consistency": {
+      "issue_count": 1,
+      "unsupported_count": 0,
+      "high_severity": 1
+    },
+    "writer_mode": "multi_agent_deterministic"
+  },
+  "agent_traces": {
+    "reasoning": {
+      "agent": "reasoning",
+      "insights": [
+        {
+          "category": "performance",
+          "text": "Revenue increased by 65.38% in FY2022 versus FY2021 (Python-computed growth; formula=(FY2022 Revenue - FY2021 Revenue) / abs(FY2021 Revenue) * 100).",
+          "evidence_ids": [
+            "ILP-FY2022-RevenueGrowth",
+            "ILP-FY2022-Revenue",
+            "ILP-FY2021-Revenue"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "profitability",
+          "text": "Gross profit margin moved from 25.86% in FY2021 to 28.68% in FY2022 (change +2.82 percentage points).",
+          "evidence_ids": [
+            "ILP-FY2022-GrossProfitMargin",
+            "ILP-FY2021-GrossProfitMargin"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "profitability",
+          "text": "Net profit margin moved from 11.45% in FY2021 to 13.6% in FY2022 (change +2.15 percentage points).",
+          "evidence_ids": [
+            "ILP-FY2022-NetProfitMargin",
+            "ILP-FY2021-NetProfitMargin"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "solvency",
+          "text": "Debt-to-equity (total liabilities/equity) was 3.93x in FY2022 versus 3.98x in FY2021.",
+          "evidence_ids": [
+            "ILP-FY2022-DebtToEquity",
+            "ILP-FY2021-DebtToEquity"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "liquidity",
+          "text": "Current ratio was 1.3x in FY2022 versus 1.22x in FY2021.",
+          "evidence_ids": [
+            "ILP-FY2022-CurrentRatio",
+            "ILP-FY2021-CurrentRatio"
+          ],
+          "claim_type": "interpretation"
+        }
+      ],
+      "anomalies": [
+        {
+          "code": "high_leverage",
+          "message": "Debt-to-equity above 2.0x may indicate elevated leverage risk.",
+          "evidence_ids": [
+            "ILP-FY2022-DebtToEquity"
+          ]
+        }
+      ],
+      "risk_factors": [
+        {
+          "level": "elevated",
+          "text": "Debt-to-equity above 2.0x may indicate elevated leverage risk.",
+          "evidence_ids": [
+            "ILP-FY2022-DebtToEquity"
+          ]
+        }
+      ],
+      "investment_stance": {
+        "allowed": false,
+        "stance": "no_recommendation",
+        "rationale": "Investment recommendations are withheld unless broader market, peer, and forward-looking evidence packs are available. Current packet is limited to historical annual statements and computed ratios.",
+        "evidence_ids": []
+      },
+      "key_figures": {
+        "revenue_fy2025": {
+          "kind": "source_fact",
+          "entity": "ILP",
+          "metric": "Revenue",
+          "period": "FY2022",
+          "value": 90894049000.0,
+          "unit": "PKR",
+          "evidence_id": "ILP-FY2022-Revenue",
+          "source": "AR2022",
+          "pdf_page": 45,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "revenue_fy2024": {
+          "kind": "source_fact",
+          "entity": "ILP",
+          "metric": "Revenue",
+          "period": "FY2021",
+          "value": 54962265000.0,
+          "unit": "PKR",
+          "evidence_id": "ILP-FY2021-Revenue",
+          "source": "AR2022",
+          "pdf_page": 45,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "net_income_fy2025": {
+          "kind": "source_fact",
+          "entity": "ILP",
+          "metric": "NetIncome",
+          "period": "FY2022",
+          "value": 12359496000.0,
+          "unit": "PKR",
+          "evidence_id": "ILP-FY2022-NetIncome",
+          "source": "AR2022",
+          "pdf_page": 45,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "net_income_fy2024": {
+          "kind": "source_fact",
+          "entity": "ILP",
+          "metric": "NetIncome",
+          "period": "FY2021",
+          "value": 6291571000.0,
+          "unit": "PKR",
+          "evidence_id": "ILP-FY2021-NetIncome",
+          "source": "AR2022",
+          "pdf_page": 45,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "revenue_growth_fy2025": {
+          "kind": "computed_metric",
+          "metric": "RevenueGrowth",
+          "period": "FY2022",
+          "value": 65.37536981054183,
+          "rounded": 65.38,
+          "unit": "percent",
+          "formula": "(FY2022 Revenue - FY2021 Revenue) / abs(FY2021 Revenue) * 100",
+          "inputs": [
+            "ILP-FY2022-Revenue",
+            "ILP-FY2021-Revenue"
+          ],
+          "evidence_id": "ILP-FY2022-RevenueGrowth",
+          "source": "computed"
+        },
+        "gross_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "GrossProfitMargin",
+          "period": "FY2022",
+          "value": 28.677530912942384,
+          "rounded": 28.68,
+          "unit": "percent",
+          "formula": "GrossProfit / Revenue * 100",
+          "inputs": [
+            "ILP-FY2022-GrossProfit",
+            "ILP-FY2022-Revenue"
+          ],
+          "evidence_id": "ILP-FY2022-GrossProfitMargin",
+          "source": "computed"
+        },
+        "net_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "NetProfitMargin",
+          "period": "FY2022",
+          "value": 13.597695488293187,
+          "rounded": 13.6,
+          "unit": "percent",
+          "formula": "NetIncome / Revenue * 100",
+          "inputs": [
+            "ILP-FY2022-NetIncome",
+            "ILP-FY2022-Revenue"
+          ],
+          "evidence_id": "ILP-FY2022-NetProfitMargin",
+          "source": "computed"
+        },
+        "debt_to_equity_fy2025": {
+          "kind": "computed_metric",
+          "metric": "DebtToEquity",
+          "period": "FY2022",
+          "value": 3.929463988548291,
+          "rounded": 3.93,
+          "unit": "ratio",
+          "formula": "TotalLiabilities / TotalEquity",
+          "inputs": [
+            "ILP-FY2022-TotalLiabilities",
+            "ILP-FY2022-TotalEquity"
+          ],
+          "evidence_id": "ILP-FY2022-DebtToEquity",
+          "source": "computed"
+        },
+        "current_ratio_fy2025": {
+          "kind": "computed_metric",
+          "metric": "CurrentRatio",
+          "period": "FY2022",
+          "value": 1.3043478446529233,
+          "rounded": 1.3,
+          "unit": "ratio",
+          "formula": "CurrentAssets / CurrentLiabilities",
+          "inputs": [
+            "ILP-FY2022-CurrentAssets",
+            "ILP-FY2022-CurrentLiabilities"
+          ],
+          "evidence_id": "ILP-FY2022-CurrentRatio",
+          "source": "computed"
+        }
+      }
+    },
+    "consistency": {
+      "agent": "consistency",
+      "passed": false,
+      "issues": [
+        {
+          "code": "high_leverage",
+          "severity": "high",
+          "message": "Debt-to-equity above 2.0x may indicate elevated leverage risk.",
+          "evidence_ids": [
+            "ILP-FY2022-DebtToEquity"
+          ]
+        }
+      ],
+      "unsupported_conclusions": [],
+      "cross_source_differences": [],
+      "independence_limited": false,
+      "summary": {
+        "issue_count": 1,
+        "unsupported_count": 0,
+        "high_severity": 1
+      }
+    }
+  },
+  "report_text": "FINSIGHT FINANCIAL ANALYSIS REPORT\nGeneration mode: multi_agent_deterministic\nThis report is produced by FinSight's evidence-grounded pipeline. It is not an official company filing and is not personalized investment advice.\nCompany: Interloop Limited (ILP)\nBasis: separate\nCurrency: PKR\nPeriods covered: FY2022 compared with FY2021\n\n1. Executive Summary\nIn FY2022, Interloop Limited reported separate revenue of PKR 90.9 billion [ILP-FY2022-Revenue] with revenue growth of 65.38% versus FY2021 [ILP-FY2022-RevenueGrowth]. Net profit margin was 13.60% [ILP-FY2022-NetProfitMargin] and the current ratio was 1.30x [ILP-FY2022-CurrentRatio].\n\n2. Company and Reporting Period Overview\nInterloop Limited (ILP) is analysed on a separate annual basis in PKR. This report uses FinSight cleaned statement facts and Python-computed ratios only. Quarterly figures are not mixed into the annual comparison.\n\n3. Financial Performance Analysis\nRevenue was PKR 90.9 billion in FY2022 [ILP-FY2022-Revenue] compared with PKR 55.0 billion in FY2021 [ILP-FY2021-Revenue]. Profit for the year was PKR 12.4 billion in FY2022 [ILP-FY2022-NetIncome] compared with PKR 6.3 billion in FY2021 [ILP-FY2021-NetIncome]. Gross profit margin was 28.68% [ILP-FY2022-GrossProfitMargin] and net profit margin was 13.60% [ILP-FY2022-NetProfitMargin] in FY2022.\n\n4. Revenue and Profitability Analysis\nRevenue increased by 65.38% in FY2022 versus FY2021 (Python-computed growth; formula=(FY2022 Revenue - FY2021 Revenue) / abs(FY2021 Revenue) * 100). [ILP-FY2022-RevenueGrowth ILP-FY2022-Revenue ILP-FY2021-Revenue] Gross profit margin moved from 25.86% in FY2021 to 28.68% in FY2022 (change +2.82 percentage points). [ILP-FY2022-GrossProfitMargin ILP-FY2021-GrossProfitMargin] Net profit margin moved from 11.45% in FY2021 to 13.6% in FY2022 (change +2.15 percentage points). [ILP-FY2022-NetProfitMargin ILP-FY2021-NetProfitMargin]\n\n5. Financial Ratio Analysis\nDebt-to-equity (total liabilities / total equity) was 3.93x in FY2022 [ILP-FY2022-DebtToEquity], compared with 3.98x in FY2021 [ILP-FY2021-DebtToEquity]. Current ratio was 1.30x in FY2022 [ILP-FY2022-CurrentRatio], compared with 1.22x in FY2021 [ILP-FY2021-CurrentRatio].\n\n6. Year-over-Year Comparisons\nGross profit margin was 28.68% in FY2022 [ILP-FY2022-GrossProfitMargin], compared with 25.86% in FY2021 [ILP-FY2021-GrossProfitMargin]. Net profit margin was 13.60% in FY2022 [ILP-FY2022-NetProfitMargin], compared with 11.45% in FY2021 [ILP-FY2021-NetProfitMargin]. Revenue increased by 65.38% in FY2022 versus FY2021 (Python-computed growth; formula=(FY2022 Revenue - FY2021 Revenue) / abs(FY2021 Revenue) * 100). Gross profit margin moved from 25.86% in FY2021 to 28.68% in FY2022 (change +2.82 percentage points). Net profit margin moved from 11.45% in FY2021 to 13.6% in FY2022 (change +2.15 percentage points). Debt-to-equity (total liabilities/equity) was 3.93x in FY2022 versus 3.98x in FY2021. Current ratio was 1.3x in FY2022 versus 1.22x in FY2021.\n\n7. Liquidity and Solvency Analysis\nDebt-to-equity (total liabilities/equity) was 3.93x in FY2022 versus 3.98x in FY2021. Current ratio was 1.3x in FY2022 versus 1.22x in FY2021.\n\n8. Risk Assessment\n[elevated] Debt-to-equity above 2.0x may indicate elevated leverage risk.\n\n9. Market and Industry Insights\nNo supporting news, market, or industry evidence is available in the current packet. This section is omitted from decision support.\n\n10. Investment Outlook and Recommendations\nNo investment recommendation is issued. Reason: Investment recommendations are withheld unless broader market, peer, and forward-looking evidence packs are available. Current packet is limited to historical annual statements and computed ratios.\n\n11. Limitations and Uncertainty\nAll numerical claims are restricted to FinSight cleaned facts and Python-computed metrics. LLM components (when enabled) may only narrate provided evidence. Derived figures (not printed in the filing, computed from printed lines): FY2022 TotalLiabilities = TotalAssets - TotalEquity; FY2021 TotalLiabilities = TotalAssets - TotalEquity. Figures not available from the source data and excluded from analysis (not treated as zero): FY2022 CostOfRevenue (missing); FY2021 CostOfRevenue (missing). Consistency note: Debt-to-equity above 2.0x may indicate elevated leverage risk.\n\n12. References and Evidence Citations\nILP-FY2021-CurrentAssets, ILP-FY2021-CurrentLiabilities, ILP-FY2021-CurrentRatio, ILP-FY2021-DebtToEquity, ILP-FY2021-GrossProfit, ILP-FY2021-GrossProfitMargin, ILP-FY2021-NetIncome, ILP-FY2021-NetProfitMargin, ILP-FY2021-OperatingProfit, ILP-FY2021-Revenue, ILP-FY2021-TotalAssets, ILP-FY2021-TotalEquity, ILP-FY2021-TotalLiabilities, ILP-FY2022-CurrentAssets, ILP-FY2022-CurrentLiabilities, ILP-FY2022-CurrentRatio, ILP-FY2022-DebtToEquity, ILP-FY2022-GrossProfit, ILP-FY2022-GrossProfitMargin, ILP-FY2022-NetIncome, ILP-FY2022-NetProfitMargin, ILP-FY2022-OperatingProfit, ILP-FY2022-Revenue, ILP-FY2022-RevenueGrowth, ILP-FY2022-TotalAssets, ILP-FY2022-TotalEquity, ILP-FY2022-TotalLiabilities\n",
+  "claims": [
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2022",
+      "value": 90894049000.0,
+      "display": "PKR 90.9 billion",
+      "unit": "PKR",
+      "evidence_id": "ILP-FY2022-Revenue",
+      "source": "AR2022",
+      "pdf_page": 45
+    },
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2021",
+      "value": 54962265000.0,
+      "display": "PKR 55.0 billion",
+      "unit": "PKR",
+      "evidence_id": "ILP-FY2021-Revenue",
+      "source": "AR2022",
+      "pdf_page": 45
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2022",
+      "value": 12359496000.0,
+      "display": "PKR 12.4 billion",
+      "unit": "PKR",
+      "evidence_id": "ILP-FY2022-NetIncome",
+      "source": "AR2022",
+      "pdf_page": 45
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2021",
+      "value": 6291571000.0,
+      "display": "PKR 6.3 billion",
+      "unit": "PKR",
+      "evidence_id": "ILP-FY2021-NetIncome",
+      "source": "AR2022",
+      "pdf_page": 45
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "RevenueGrowth",
+      "period": "FY2022",
+      "value": 65.38,
+      "raw_value": 65.37536981054183,
+      "display": "65.38%",
+      "unit": "percent",
+      "evidence_id": "ILP-FY2022-RevenueGrowth",
+      "input_evidence_ids": [
+        "ILP-FY2022-Revenue",
+        "ILP-FY2021-Revenue"
+      ],
+      "formula": "(FY2022 Revenue - FY2021 Revenue) / abs(FY2021 Revenue) * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2022",
+      "value": 28.68,
+      "raw_value": 28.677530912942384,
+      "display": "28.68%",
+      "unit": "percent",
+      "evidence_id": "ILP-FY2022-GrossProfitMargin",
+      "input_evidence_ids": [
+        "ILP-FY2022-GrossProfit",
+        "ILP-FY2022-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2021",
+      "value": 25.86,
+      "raw_value": 25.8582502012972,
+      "display": "25.86%",
+      "unit": "percent",
+      "evidence_id": "ILP-FY2021-GrossProfitMargin",
+      "input_evidence_ids": [
+        "ILP-FY2021-GrossProfit",
+        "ILP-FY2021-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2022",
+      "value": 13.6,
+      "raw_value": 13.597695488293187,
+      "display": "13.60%",
+      "unit": "percent",
+      "evidence_id": "ILP-FY2022-NetProfitMargin",
+      "input_evidence_ids": [
+        "ILP-FY2022-NetIncome",
+        "ILP-FY2022-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2021",
+      "value": 11.45,
+      "raw_value": 11.447073733224059,
+      "display": "11.45%",
+      "unit": "percent",
+      "evidence_id": "ILP-FY2021-NetProfitMargin",
+      "input_evidence_ids": [
+        "ILP-FY2021-NetIncome",
+        "ILP-FY2021-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "DebtToEquity",
+      "period": "FY2022",
+      "value": 3.93,
+      "raw_value": 3.929463988548291,
+      "display": "3.93x",
+      "unit": "ratio",
+      "evidence_id": "ILP-FY2022-DebtToEquity",
+      "input_evidence_ids": [
+        "ILP-FY2022-TotalLiabilities",
+        "ILP-FY2022-TotalEquity"
+      ],
+      "formula": "TotalLiabilities / TotalEquity",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "DebtToEquity",
+      "period": "FY2021",
+      "value": 3.98,
+      "raw_value": 3.9819500994340613,
+      "display": "3.98x",
+      "unit": "ratio",
+      "evidence_id": "ILP-FY2021-DebtToEquity",
+      "input_evidence_ids": [
+        "ILP-FY2021-TotalLiabilities",
+        "ILP-FY2021-TotalEquity"
+      ],
+      "formula": "TotalLiabilities / TotalEquity",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2022",
+      "value": 1.3,
+      "raw_value": 1.3043478446529233,
+      "display": "1.30x",
+      "unit": "ratio",
+      "evidence_id": "ILP-FY2022-CurrentRatio",
+      "input_evidence_ids": [
+        "ILP-FY2022-CurrentAssets",
+        "ILP-FY2022-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2021",
+      "value": 1.22,
+      "raw_value": 1.2175124589786028,
+      "display": "1.22x",
+      "unit": "ratio",
+      "evidence_id": "ILP-FY2021-CurrentRatio",
+      "input_evidence_ids": [
+        "ILP-FY2021-CurrentAssets",
+        "ILP-FY2021-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    }
+  ],
+  "evidence_ids": [
+    "ILP-FY2022-Revenue",
+    "ILP-FY2021-Revenue",
+    "ILP-FY2022-NetIncome",
+    "ILP-FY2021-NetIncome",
+    "ILP-FY2022-RevenueGrowth",
+    "ILP-FY2022-GrossProfitMargin",
+    "ILP-FY2022-GrossProfit",
+    "ILP-FY2021-GrossProfitMargin",
+    "ILP-FY2021-GrossProfit",
+    "ILP-FY2022-NetProfitMargin",
+    "ILP-FY2021-NetProfitMargin",
+    "ILP-FY2022-DebtToEquity",
+    "ILP-FY2022-TotalLiabilities",
+    "ILP-FY2022-TotalEquity",
+    "ILP-FY2021-DebtToEquity",
+    "ILP-FY2021-TotalLiabilities",
+    "ILP-FY2021-TotalEquity",
+    "ILP-FY2022-CurrentRatio",
+    "ILP-FY2022-CurrentAssets",
+    "ILP-FY2022-CurrentLiabilities",
+    "ILP-FY2021-CurrentRatio",
+    "ILP-FY2021-CurrentAssets",
+    "ILP-FY2021-CurrentLiabilities"
+  ],
+  "headline_metrics_fy2025": {
+    "RevenueGrowth": 65.38,
+    "GrossProfitMargin": 28.68,
+    "NetProfitMargin": 13.6,
+    "DebtToEquity": 3.93,
+    "CurrentRatio": 1.3
+  },
+  "current_period": "FY2022",
+  "prior_period": "FY2021",
+  "verification_feedback_applied": false,
+  "llm_available": false
+}

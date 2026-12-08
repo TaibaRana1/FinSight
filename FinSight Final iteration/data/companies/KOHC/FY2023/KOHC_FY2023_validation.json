@@ -1,0 +1,121 @@
+{
+  "entity": "KOHC",
+  "passed": true,
+  "error_count": 0,
+  "warning_count": 0,
+  "info_count": 3,
+  "errors": [],
+  "warnings": [],
+  "infos": [
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2023: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2023"
+    },
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2022: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2022"
+    },
+    {
+      "level": "info",
+      "code": "restatement_note_preserved",
+      "message": "FY2022 restatement cross-check metadata preserved from source dataset",
+      "decision": "Use AR2023 comparative figures as the working prior-period dataset; AR2022 originals are the independent cross-check.",
+      "differences": []
+    }
+  ],
+  "restatement_metadata": {
+    "source": "AR2022",
+    "schema_note": "Legacy key names: 'ar2024_original' = AR2022 original filing, 'ar2025_restated' = AR2023 comparative column.",
+    "pl_pdf_page": 54,
+    "sofp_pdf_page": 53,
+    "matches": {
+      "Revenue": {
+        "ar2024_original": 32876949179.0,
+        "ar2025_restated": 32876949179.0,
+        "original_pdf_page": 54,
+        "original_pdf_path": "data/raw/psx/cement/KOHC/annual/FY2022.pdf",
+        "original_observation_id": "KOHC_FY2022_SEPARATE_PL_revenue_CUR_2022",
+        "original_value_text": "32,876,949,179",
+        "status": "match"
+      },
+      "CostOfRevenue": {
+        "ar2024_original": 23065180670.0,
+        "ar2025_restated": 23065180670.0,
+        "original_pdf_page": 54,
+        "original_pdf_path": "data/raw/psx/cement/KOHC/annual/FY2022.pdf",
+        "original_observation_id": "KOHC_FY2022_SEPARATE_PL_cost_of_sales_CUR_2022",
+        "original_value_text": "(23,065,180,670)",
+        "status": "match"
+      },
+      "GrossProfit": {
+        "ar2024_original": 9811768509.0,
+        "ar2025_restated": 9811768509.0,
+        "original_pdf_page": 54,
+        "original_pdf_path": "data/raw/psx/cement/KOHC/annual/FY2022.pdf",
+        "original_observation_id": "KOHC_FY2022_SEPARATE_PL_gross_profit_CUR_2022",
+        "original_value_text": "9,811,768,509",
+        "status": "match"
+      },
+      "NetIncome": {
+        "ar2024_original": 5024280260.0,
+        "ar2025_restated": 5024280260.0,
+        "original_pdf_page": 54,
+        "original_pdf_path": "data/raw/psx/cement/KOHC/annual/FY2022.pdf",
+        "original_observation_id": "KOHC_FY2022_SEPARATE_PL_profit_after_tax_CUR_2022",
+        "original_value_text": "5,024,280,260",
+        "status": "match"
+      },
+      "CurrentAssets": {
+        "ar2024_original": 17775831447.0,
+        "ar2025_restated": 17775831447.0,
+        "original_pdf_page": 53,
+        "original_pdf_path": "data/raw/psx/cement/KOHC/annual/FY2022.pdf",
+        "original_observation_id": "KOHC_FY2022_SEPARATE_FP_current_assets_CUR_2022",
+        "original_value_text": "17,775,831,447",
+        "status": "match"
+      },
+      "CurrentLiabilities": {
+        "ar2024_original": 9487990679.0,
+        "ar2025_restated": 9487990679.0,
+        "original_pdf_page": 52,
+        "original_pdf_path": "data/raw/psx/cement/KOHC/annual/FY2022.pdf",
+        "original_observation_id": "KOHC_FY2022_SEPARATE_FP_current_liabilities_CUR_2022",
+        "original_value_text": "9,487,990,679",
+        "status": "match"
+      },
+      "TotalEquity": {
+        "ar2024_original": 27246220231.0,
+        "ar2025_restated": 27246220231.0,
+        "original_pdf_page": 52,
+        "original_pdf_path": "data/raw/psx/cement/KOHC/annual/FY2022.pdf",
+        "original_observation_id": "KOHC_FY2022_SEPARATE_FP_equity_CUR_2022",
+        "original_value_text": "27,246,220,231",
+        "status": "match"
+      }
+    },
+    "differences": {},
+    "decision": "Use AR2023 comparative figures as the working prior-period dataset; AR2022 originals are the independent cross-check."
+  },
+  "summary": {
+    "periods_checked": [
+      "FY2022",
+      "FY2023"
+    ],
+    "fields_checked": [
+      "Revenue",
+      "CostOfRevenue",
+      "GrossProfit",
+      "NetIncome",
+      "CurrentAssets",
+      "CurrentLiabilities",
+      "TotalLiabilities",
+      "TotalEquity"
+    ],
+    "currency": "PKR",
+    "basis": "separate"
+  }
+}

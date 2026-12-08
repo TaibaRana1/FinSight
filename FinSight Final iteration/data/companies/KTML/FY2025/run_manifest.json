@@ -1,0 +1,166 @@
+{
+  "ticker": "KTML",
+  "period": "FY2025",
+  "prior_period": "FY2024",
+  "report_type": "company_report",
+  "basis": "consolidated",
+  "tier": 1,
+  "generated_at": "2026-12-08T07:00:05.362255+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "KTML_FY2025_CONSOL_FP_current_assets_CMP_2024",
+    "KTML_FY2025_CONSOL_FP_current_assets_CUR_2025",
+    "KTML_FY2025_CONSOL_FP_current_liabilities_CMP_2024",
+    "KTML_FY2025_CONSOL_FP_current_liabilities_CUR_2025",
+    "KTML_FY2025_CONSOL_FP_equity_CMP_2024",
+    "KTML_FY2025_CONSOL_FP_equity_CUR_2025",
+    "KTML_FY2025_CONSOL_FP_total_assets_CMP_2024",
+    "KTML_FY2025_CONSOL_FP_total_assets_CUR_2025",
+    "KTML_FY2025_CONSOL_FP_total_liabilities_CMP_2024",
+    "KTML_FY2025_CONSOL_FP_total_liabilities_CUR_2025",
+    "KTML_FY2025_CONSOL_PL_cost_of_sales_CMP_2024",
+    "KTML_FY2025_CONSOL_PL_cost_of_sales_CUR_2025",
+    "KTML_FY2025_CONSOL_PL_gross_profit_CMP_2024",
+    "KTML_FY2025_CONSOL_PL_gross_profit_CUR_2025",
+    "KTML_FY2025_CONSOL_PL_operating_profit_CMP_2024",
+    "KTML_FY2025_CONSOL_PL_operating_profit_CUR_2025",
+    "KTML_FY2025_CONSOL_PL_profit_after_tax_CMP_2024",
+    "KTML_FY2025_CONSOL_PL_profit_after_tax_CUR_2025",
+    "KTML_FY2025_CONSOL_PL_revenue_CMP_2024",
+    "KTML_FY2025_CONSOL_PL_revenue_CUR_2025"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [],
+  "registry_entry": {
+    "ticker": "KTML",
+    "name": "Kohinoor Textile Mills Limited",
+    "sector": "textile",
+    "period": "FY2025",
+    "prior_period": "FY2024",
+    "basis": "consolidated",
+    "fiscal_year_end": "2025-06-30",
+    "tier": 1,
+    "eligible": true,
+    "completeness": "complete_reported",
+    "periods_in_report": [
+      "FY2025",
+      "FY2024"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2025 annual report, comparative column",
+      "independent_prior_filing": true
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": true,
+    "source_flags": [],
+    "reasons": [
+      "complete: all required fields reported for both periods"
+    ],
+    "field_status": {
+      "FY2025": {
+        "reported": 8,
+        "derived": 0,
+        "missing": 0,
+        "inconsistent": 0
+      },
+      "FY2024": {
+        "reported": 8,
+        "derived": 0,
+        "missing": 0,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 22,
+        "moderate": 6
+      },
+      "pdfs": {
+        "data/raw/psx/textile/KTML/annual/FY2025.pdf": "archive",
+        "data/raw/psx/textile/KTML/annual/FY2024.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 28,
+      "text_matched": 28,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": []
+  },
+  "verification_summary": {
+    "total_claims": 17,
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 17,
+    "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
+    "limited_independence_supported": 0,
+    "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/KTML/FY2025/KTML_FY2025_annual.json",
+      "sha256": "6037a6a634b99568cbf3e867dfbae18bba8f7223779c60c391d983ba6b98688d"
+    },
+    "clean_path": {
+      "path": "data/companies/KTML/FY2025/KTML_FY2025_cleaned.json",
+      "sha256": "0b24c42689f650d1cd265c235efd399243d57035bc8ddf66921590f08702ef3a"
+    },
+    "validation_path": {
+      "path": "data/companies/KTML/FY2025/KTML_FY2025_validation.json",
+      "sha256": "d7ea55015e53604b5b97344009c171fa75a6748ae524a78fded532786eff4bac"
+    },
+    "metrics_path": {
+      "path": "data/companies/KTML/FY2025/KTML_FY2025_metrics.json",
+      "sha256": "aea94ad82f9e942f4145a397285970ee6b43fde69f14785748ab6683a2ef25ec"
+    },
+    "reference_path": {
+      "path": "data/companies/KTML/FY2025/KTML_FY2025_independent_reference.json",
+      "sha256": "bf5b7c004dcd8d15fabaa156c11cada131850d266ac5f40689b1d81a9625cc9b"
+    },
+    "report_txt_path": {
+      "path": "data/companies/KTML/FY2025/KTML_FY2025_report.txt",
+      "sha256": "2aca07571ad961379e7aa5a2a08519ccd51ac91db4a1e943f17bb382915966b2"
+    },
+    "report_json_path": {
+      "path": "data/companies/KTML/FY2025/KTML_FY2025_report.json",
+      "sha256": "6b256495fbd7979e6d5ed8a9cf9039daec440ceaeefa5d2b967818b342f408fd"
+    },
+    "claims_path": {
+      "path": "data/companies/KTML/FY2025/KTML_FY2025_claims.json",
+      "sha256": "0f420eef95a0ab9c04370342fe4bd5c5705094b0baad8f9fde011fe365e4dcad"
+    },
+    "verification_path": {
+      "path": "data/companies/KTML/FY2025/KTML_FY2025_verification.json",
+      "sha256": "30d9562d3fbf1de87475fdb1af296835209e97541178eadac1d2cb96c34b8c24"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/KTML/FY2025/KTML_FY2025_independent_verification.json",
+      "sha256": "fba5f0d5fea038ee9e6deef40a05180d7bc3ed0d2510ee31fc8a431e27a127ce"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/KTML/FY2025/KTML_FY2025_pdf_verification.json",
+      "sha256": "0c2e195a96aec63873af2c0bd00e53c3a7be20361c67e23fb87be7003664d0d4"
+    },
+    "refinement_path": {
+      "path": "data/companies/KTML/FY2025/KTML_FY2025_refinement.json",
+      "sha256": "a124dc9999841815b43bf38e9f66508c8d80343223c862a9be6efb6a9009a5bd"
+    },
+    "summary_path": {
+      "path": "data/companies/KTML/FY2025/KTML_FY2025_mid2_pipeline_summary.json",
+      "sha256": "c29f1310c2b70b89e4b65705ee227abf9c61fbaa4303e8bb185ba83deddcce41"
+    }
+  }
+}

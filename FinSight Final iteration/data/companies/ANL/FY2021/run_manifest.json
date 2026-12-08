@@ -1,0 +1,161 @@
+{
+  "ticker": "ANL",
+  "period": "FY2021",
+  "prior_period": "FY2020",
+  "report_type": "company_report",
+  "basis": "separate",
+  "tier": 3,
+  "generated_at": "2026-12-08T06:59:00.945588+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "ANL_FY2021_SEPARATE_FP_current_assets_CMP_2020",
+    "ANL_FY2021_SEPARATE_FP_current_assets_CUR_2021",
+    "ANL_FY2021_SEPARATE_FP_current_liabilities_CMP_2020",
+    "ANL_FY2021_SEPARATE_FP_current_liabilities_CUR_2021",
+    "ANL_FY2021_SEPARATE_FP_equity_CMP_2020",
+    "ANL_FY2021_SEPARATE_FP_equity_CUR_2021",
+    "ANL_FY2021_SEPARATE_PL_cost_of_sales_CMP_2020",
+    "ANL_FY2021_SEPARATE_PL_cost_of_sales_CUR_2021",
+    "ANL_FY2021_SEPARATE_PL_gross_profit_CMP_2020",
+    "ANL_FY2021_SEPARATE_PL_gross_profit_CUR_2021",
+    "ANL_FY2021_SEPARATE_PL_operating_profit_CMP_2020",
+    "ANL_FY2021_SEPARATE_PL_operating_profit_CUR_2021",
+    "ANL_FY2021_SEPARATE_PL_profit_after_tax_CMP_2020",
+    "ANL_FY2021_SEPARATE_PL_profit_after_tax_CUR_2021",
+    "ANL_FY2021_SEPARATE_PL_revenue_CMP_2020",
+    "ANL_FY2021_SEPARATE_PL_revenue_CUR_2021"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [],
+  "registry_entry": {
+    "ticker": "ANL",
+    "name": "Azgard Nine Limited",
+    "sector": "textile",
+    "period": "FY2021",
+    "prior_period": "FY2020",
+    "basis": "separate",
+    "fiscal_year_end": "2021-06-30",
+    "tier": 3,
+    "eligible": true,
+    "completeness": "partial",
+    "periods_in_report": [
+      "FY2021",
+      "FY2020"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2021 annual report, comparative column",
+      "independent_prior_filing": false
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": false,
+    "source_flags": [],
+    "reasons": [
+      "missing or inconsistent required fields: FY2021 TotalLiabilities, FY2020 TotalLiabilities"
+    ],
+    "field_status": {
+      "FY2021": {
+        "reported": 7,
+        "derived": 0,
+        "missing": 1,
+        "inconsistent": 0
+      },
+      "FY2020": {
+        "reported": 7,
+        "derived": 0,
+        "missing": 1,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 8,
+        "moderate": 8
+      },
+      "pdfs": {
+        "data/raw/psx/textile/ANL/annual/FY2021.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 16,
+      "text_matched": 16,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": []
+  },
+  "verification_summary": {
+    "total_claims": 15,
+    "supported": 12,
+    "contradicted": 3,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 12,
+    "independent_pdf_contradicted": 3,
+    "mixed_evidence_contradicted": 0,
+    "limited_independence_supported": 0,
+    "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
+    "extraction_errors_detected": 3
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/ANL/FY2021/ANL_FY2021_annual.json",
+      "sha256": "0c273865216e732b0828d94f05a9197b6df770294514784b8cc805807b50e379"
+    },
+    "clean_path": {
+      "path": "data/companies/ANL/FY2021/ANL_FY2021_cleaned.json",
+      "sha256": "5ab4322810e78564848066239172a6f80c69d3ed26a7f9ad496477ca8b602337"
+    },
+    "validation_path": {
+      "path": "data/companies/ANL/FY2021/ANL_FY2021_validation.json",
+      "sha256": "92299b5d47e9ff223efa378bedcf29f4d7b3e0ba92240c704925e11ce1dd1ce0"
+    },
+    "metrics_path": {
+      "path": "data/companies/ANL/FY2021/ANL_FY2021_metrics.json",
+      "sha256": "594ef2722fefa718f762e59d9b211290139d920e50dd8613940c6e5867aa1efc"
+    },
+    "reference_path": {
+      "path": "data/companies/ANL/FY2021/ANL_FY2021_independent_reference.json",
+      "sha256": "4b8aa55f8bd049be2240e5d0b8af0885e16c01ea563e5168293193a0bde3dc0e"
+    },
+    "report_txt_path": {
+      "path": "data/companies/ANL/FY2021/ANL_FY2021_report.txt",
+      "sha256": "9e95a379406b758bf64d0f3a6b1a1ab88ebfdb72957fdfad681aaffd80045314"
+    },
+    "report_json_path": {
+      "path": "data/companies/ANL/FY2021/ANL_FY2021_report.json",
+      "sha256": "5e6fed92052e26f854a75e69c0204a58ce13ff19bd989eee016cae741104ead4"
+    },
+    "claims_path": {
+      "path": "data/companies/ANL/FY2021/ANL_FY2021_claims.json",
+      "sha256": "8774d21bc4e5e90067aa29655db4656fcf58208520f750e198a540c8c712db08"
+    },
+    "verification_path": {
+      "path": "data/companies/ANL/FY2021/ANL_FY2021_verification.json",
+      "sha256": "95be8c7d4dc7d25e5f0394b4895b3f3ebc43e6313e8e2f460c2105f1d241c635"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/ANL/FY2021/ANL_FY2021_independent_verification.json",
+      "sha256": "83a0bd679a7748899a97350f3d44d3f7792f7edaf5cfd0703569bed52701cf31"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/ANL/FY2021/ANL_FY2021_pdf_verification.json",
+      "sha256": "c98bdf9f39a0a5128dc1a4237b66d65fb1a5fffc3e95a002244c8bebb52a2905"
+    },
+    "refinement_path": {
+      "path": "data/companies/ANL/FY2021/ANL_FY2021_refinement.json",
+      "sha256": "cc8f6fe293c776c7f1bb1d1cf4014e6bca1cfb052f115ddbda4f2d4c463b1e7e"
+    },
+    "summary_path": {
+      "path": "data/companies/ANL/FY2021/ANL_FY2021_mid2_pipeline_summary.json",
+      "sha256": "0ad711182f277eec23168dfe2cde3a27be0c3aed3c52d8870e237d7b92573a11"
+    }
+  }
+}

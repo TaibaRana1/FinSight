@@ -1,0 +1,569 @@
+{
+  "entity": "SFL",
+  "name": "Sapphire Fibres Limited",
+  "currency": "PKR",
+  "basis": "consolidated",
+  "period_kind": "annual",
+  "comparison": "FY2025 vs FY2024",
+  "metrics_by_period": {
+    "FY2024": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2024",
+        "value": 12.828734584516946,
+        "rounded": 12.83,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "SFL-FY2024-GrossProfit",
+          "SFL-FY2024-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "GrossProfit": 8665208249.0,
+          "Revenue": 67545307699.0
+        },
+        "source_document": "AR2025",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "GrossProfitMargin",
+            "period": "FY2024",
+            "value": 12.828734584516946,
+            "rounded": 12.83,
+            "unit": "percent",
+            "formula": "GrossProfit / Revenue * 100",
+            "inputs": [
+              "SFL-FY2024-GrossProfit",
+              "SFL-FY2024-Revenue"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "input_values": {
+              "GrossProfit": 8665208249.0,
+              "Revenue": 67545307699.0
+            },
+            "source_document": "AR2024",
+            "available": true
+          },
+          "restated": {
+            "metric": "GrossProfitMargin",
+            "period": "FY2024",
+            "value": 12.828734584516946,
+            "rounded": 12.83,
+            "unit": "percent",
+            "formula": "GrossProfit / Revenue * 100",
+            "inputs": [
+              "SFL-FY2024-GrossProfit",
+              "SFL-FY2024-Revenue"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "GrossProfit": 8665208249.0,
+              "Revenue": 67545307699.0
+            },
+            "source_document": "AR2025",
+            "available": true
+          }
+        }
+      },
+      "NetProfitMargin": {
+        "metric": "NetProfitMargin",
+        "period": "FY2024",
+        "value": 7.03378076264258,
+        "rounded": 7.03,
+        "unit": "percent",
+        "formula": "NetIncome / Revenue * 100",
+        "inputs": [
+          "SFL-FY2024-NetIncome",
+          "SFL-FY2024-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2024",
+        "value": 0.470265620506767,
+        "rounded": 0.47,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "SFL-FY2024-TotalLiabilities",
+          "SFL-FY2024-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "TotalLiabilities": 26067912715.0,
+          "TotalEquity": 55432316500.0
+        },
+        "source_document": "AR2025",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "DebtToEquity",
+            "period": "FY2024",
+            "value": 0.470265620506767,
+            "rounded": 0.47,
+            "unit": "ratio",
+            "formula": "TotalLiabilities / TotalEquity",
+            "inputs": [
+              "SFL-FY2024-TotalLiabilities",
+              "SFL-FY2024-TotalEquity"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "input_values": {
+              "TotalLiabilities": 26067912715.0,
+              "TotalEquity": 55432316500.0
+            },
+            "source_document": "AR2024",
+            "available": true
+          },
+          "restated": {
+            "metric": "DebtToEquity",
+            "period": "FY2024",
+            "value": 0.470265620506767,
+            "rounded": 0.47,
+            "unit": "ratio",
+            "formula": "TotalLiabilities / TotalEquity",
+            "inputs": [
+              "SFL-FY2024-TotalLiabilities",
+              "SFL-FY2024-TotalEquity"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "TotalLiabilities": 26067912715.0,
+              "TotalEquity": 55432316500.0
+            },
+            "source_document": "AR2025",
+            "available": true
+          }
+        }
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2024",
+        "value": 2.148888441098742,
+        "rounded": 2.15,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "SFL-FY2024-CurrentAssets",
+          "SFL-FY2024-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "CurrentAssets": 46066384575.0,
+          "CurrentLiabilities": 21437308561.0
+        },
+        "source_document": "AR2025",
+        "available": true,
+        "by_basis": {
+          "original": {
+            "metric": "CurrentRatio",
+            "period": "FY2024",
+            "value": 2.148888441098742,
+            "rounded": 2.15,
+            "unit": "ratio",
+            "formula": "CurrentAssets / CurrentLiabilities",
+            "inputs": [
+              "SFL-FY2024-CurrentAssets",
+              "SFL-FY2024-CurrentLiabilities"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "original",
+            "input_values": {
+              "CurrentAssets": 46066384575.0,
+              "CurrentLiabilities": 21437308561.0
+            },
+            "source_document": "AR2024",
+            "available": true
+          },
+          "restated": {
+            "metric": "CurrentRatio",
+            "period": "FY2024",
+            "value": 2.148888441098742,
+            "rounded": 2.15,
+            "unit": "ratio",
+            "formula": "CurrentAssets / CurrentLiabilities",
+            "inputs": [
+              "SFL-FY2024-CurrentAssets",
+              "SFL-FY2024-CurrentLiabilities"
+            ],
+            "source": "computed",
+            "calculation_method": "python_formula",
+            "value_basis": "restated",
+            "input_values": {
+              "CurrentAssets": 46066384575.0,
+              "CurrentLiabilities": 21437308561.0
+            },
+            "source_document": "AR2025",
+            "available": true
+          }
+        }
+      }
+    },
+    "FY2025": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2025",
+        "value": 9.74374154057812,
+        "rounded": 9.74,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "SFL-FY2025-GrossProfit",
+          "SFL-FY2025-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2025",
+        "available": true
+      },
+      "NetProfitMargin": {
+        "metric": "NetProfitMargin",
+        "period": "FY2025",
+        "value": 53.54055115247006,
+        "rounded": 53.54,
+        "unit": "percent",
+        "formula": "NetIncome / Revenue * 100",
+        "inputs": [
+          "SFL-FY2025-NetIncome",
+          "SFL-FY2025-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2025",
+        "value": 0.3942873318279784,
+        "rounded": 0.39,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "SFL-FY2025-TotalLiabilities",
+          "SFL-FY2025-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2025",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2025",
+        "value": 1.6042481899151961,
+        "rounded": 1.6,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "SFL-FY2025-CurrentAssets",
+          "SFL-FY2025-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2025",
+        "available": true
+      },
+      "RevenueGrowth": {
+        "metric": "RevenueGrowth",
+        "period": "FY2025",
+        "value": -7.560594725184154,
+        "rounded": -7.56,
+        "unit": "percent",
+        "formula": "(FY2025 Revenue - FY2024 Revenue) / abs(FY2024 Revenue) * 100",
+        "inputs": [
+          "SFL-FY2025-Revenue",
+          "SFL-FY2024-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      }
+    }
+  },
+  "dual_basis_fy2024_ratios": {
+    "original": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2024",
+        "value": 12.828734584516946,
+        "rounded": 12.83,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "SFL-FY2024-GrossProfit",
+          "SFL-FY2024-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "input_values": {
+          "GrossProfit": 8665208249.0,
+          "Revenue": 67545307699.0
+        },
+        "source_document": "AR2024",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2024",
+        "value": 0.470265620506767,
+        "rounded": 0.47,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "SFL-FY2024-TotalLiabilities",
+          "SFL-FY2024-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "input_values": {
+          "TotalLiabilities": 26067912715.0,
+          "TotalEquity": 55432316500.0
+        },
+        "source_document": "AR2024",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2024",
+        "value": 2.148888441098742,
+        "rounded": 2.15,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "SFL-FY2024-CurrentAssets",
+          "SFL-FY2024-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "original",
+        "input_values": {
+          "CurrentAssets": 46066384575.0,
+          "CurrentLiabilities": 21437308561.0
+        },
+        "source_document": "AR2024",
+        "available": true
+      }
+    },
+    "restated": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2024",
+        "value": 12.828734584516946,
+        "rounded": 12.83,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "SFL-FY2024-GrossProfit",
+          "SFL-FY2024-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "GrossProfit": 8665208249.0,
+          "Revenue": 67545307699.0
+        },
+        "source_document": "AR2025",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2024",
+        "value": 0.470265620506767,
+        "rounded": 0.47,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "SFL-FY2024-TotalLiabilities",
+          "SFL-FY2024-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "TotalLiabilities": 26067912715.0,
+          "TotalEquity": 55432316500.0
+        },
+        "source_document": "AR2025",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2024",
+        "value": 2.148888441098742,
+        "rounded": 2.15,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "SFL-FY2024-CurrentAssets",
+          "SFL-FY2024-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "restated",
+        "input_values": {
+          "CurrentAssets": 46066384575.0,
+          "CurrentLiabilities": 21437308561.0
+        },
+        "source_document": "AR2025",
+        "available": true
+      }
+    }
+  },
+  "headline_fy2025": {
+    "RevenueGrowth": -7.56,
+    "GrossProfitMargin": 9.74,
+    "NetProfitMargin": 53.54,
+    "DebtToEquity": 0.39,
+    "CurrentRatio": 1.6
+  },
+  "benchmarks": {
+    "all_match": null,
+    "results": [],
+    "note": "No external benchmark exists for this company-year."
+  },
+  "current_period": "FY2025",
+  "prior_period": "FY2024",
+  "extended_metrics_by_period": {
+    "FY2024": {
+      "OperatingMargin": {
+        "metric": "OperatingMargin",
+        "period": "FY2024",
+        "value": 11.387338638349076,
+        "rounded": 11.39,
+        "unit": "percent",
+        "formula": "OperatingProfit / Revenue * 100",
+        "inputs": [
+          "SFL-FY2024-OperatingProfit",
+          "SFL-FY2024-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "OperatingProfit": 7691612922.0,
+          "Revenue": 67545307699.0
+        },
+        "available": true
+      },
+      "ReturnOnAssets": {
+        "metric": "ReturnOnAssets",
+        "period": "FY2024",
+        "value": 5.829417787852782,
+        "rounded": 5.83,
+        "unit": "percent",
+        "formula": "NetIncome / TotalAssets * 100",
+        "inputs": [
+          "SFL-FY2024-NetIncome",
+          "SFL-FY2024-TotalAssets"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 4750988859.0,
+          "TotalAssets": 81500229215.0
+        },
+        "available": true
+      },
+      "ReturnOnEquity": {
+        "metric": "ReturnOnEquity",
+        "period": "FY2024",
+        "value": 8.570792561050556,
+        "rounded": 8.57,
+        "unit": "percent",
+        "formula": "NetIncome / TotalEquity * 100",
+        "inputs": [
+          "SFL-FY2024-NetIncome",
+          "SFL-FY2024-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 4750988859.0,
+          "TotalEquity": 55432316500.0
+        },
+        "available": true
+      }
+    },
+    "FY2025": {
+      "OperatingMargin": {
+        "metric": "OperatingMargin",
+        "period": "FY2025",
+        "value": 2.327268410533834,
+        "rounded": 2.33,
+        "unit": "percent",
+        "formula": "OperatingProfit / Revenue * 100",
+        "inputs": [
+          "SFL-FY2025-OperatingProfit",
+          "SFL-FY2025-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "OperatingProfit": 1453111038.0,
+          "Revenue": 62438480728.0
+        },
+        "available": true
+      },
+      "ReturnOnAssets": {
+        "metric": "ReturnOnAssets",
+        "period": "FY2025",
+        "value": 26.450406867953095,
+        "rounded": 26.45,
+        "unit": "percent",
+        "formula": "NetIncome / TotalAssets * 100",
+        "inputs": [
+          "SFL-FY2025-NetIncome",
+          "SFL-FY2025-TotalAssets"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 33429906713.0,
+          "TotalAssets": 126387117143.0
+        },
+        "available": true
+      },
+      "ReturnOnEquity": {
+        "metric": "ReturnOnEquity",
+        "period": "FY2025",
+        "value": 36.87946721768276,
+        "rounded": 36.88,
+        "unit": "percent",
+        "formula": "NetIncome / TotalEquity * 100",
+        "inputs": [
+          "SFL-FY2025-NetIncome",
+          "SFL-FY2025-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 33429906713.0,
+          "TotalEquity": 90646392790.0
+        },
+        "available": true
+      }
+    }
+  },
+  "metrics_unavailable": []
+}

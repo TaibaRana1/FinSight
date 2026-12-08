@@ -1,0 +1,157 @@
+{
+  "entity": "HCAR",
+  "name": "Honda Atlas Cars (Pakistan) Limited",
+  "currency": "PKR",
+  "basis": "separate",
+  "period_kind": "annual",
+  "comparison": "FY2023 only (no comparative period available)",
+  "metrics_by_period": {
+    "FY2023": {
+      "GrossProfitMargin": {
+        "metric": "GrossProfitMargin",
+        "period": "FY2023",
+        "value": 7.5310159087468,
+        "rounded": 7.53,
+        "unit": "percent",
+        "formula": "GrossProfit / Revenue * 100",
+        "inputs": [
+          "HCAR-FY2023-GrossProfit",
+          "HCAR-FY2023-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2023",
+        "available": true
+      },
+      "NetProfitMargin": {
+        "metric": "NetProfitMargin",
+        "period": "FY2023",
+        "value": 0.273581365813173,
+        "rounded": 0.27,
+        "unit": "percent",
+        "formula": "NetIncome / Revenue * 100",
+        "inputs": [
+          "HCAR-FY2023-NetIncome",
+          "HCAR-FY2023-Revenue"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "available": true
+      },
+      "DebtToEquity": {
+        "metric": "DebtToEquity",
+        "period": "FY2023",
+        "value": 2.2541022849230377,
+        "rounded": 2.25,
+        "unit": "ratio",
+        "formula": "TotalLiabilities / TotalEquity",
+        "inputs": [
+          "HCAR-FY2023-TotalLiabilities",
+          "HCAR-FY2023-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2023",
+        "available": true
+      },
+      "CurrentRatio": {
+        "metric": "CurrentRatio",
+        "period": "FY2023",
+        "value": 1.3239950981484416,
+        "rounded": 1.32,
+        "unit": "ratio",
+        "formula": "CurrentAssets / CurrentLiabilities",
+        "inputs": [
+          "HCAR-FY2023-CurrentAssets",
+          "HCAR-FY2023-CurrentLiabilities"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "source_document": "AR2023",
+        "available": true
+      }
+    }
+  },
+  "dual_basis_fy2024_ratios": {
+    "original": {},
+    "restated": {}
+  },
+  "headline_fy2025": {
+    "RevenueGrowth": null,
+    "GrossProfitMargin": 7.53,
+    "NetProfitMargin": 0.27,
+    "DebtToEquity": 2.25,
+    "CurrentRatio": 1.32
+  },
+  "benchmarks": {
+    "all_match": null,
+    "results": [],
+    "note": "No external benchmark exists for this company-year."
+  },
+  "current_period": "FY2023",
+  "prior_period": null,
+  "extended_metrics_by_period": {
+    "FY2023": {
+      "OperatingMargin": {
+        "metric": "OperatingMargin",
+        "period": "FY2023",
+        "value": null,
+        "rounded": null,
+        "unit": "percent",
+        "formula": "OperatingProfit / Revenue * 100",
+        "inputs": [],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "value_basis": "reported",
+        "available": false,
+        "unavailable_reason": "OperatingProfit unavailable (not in source data)"
+      },
+      "ReturnOnAssets": {
+        "metric": "ReturnOnAssets",
+        "period": "FY2023",
+        "value": 0.41497679208061294,
+        "rounded": 0.41,
+        "unit": "percent",
+        "formula": "NetIncome / TotalAssets * 100",
+        "inputs": [
+          "HCAR-FY2023-NetIncome",
+          "HCAR-FY2023-TotalAssets"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 260141000.0,
+          "TotalAssets": 62688084000.0
+        },
+        "available": true
+      },
+      "ReturnOnEquity": {
+        "metric": "ReturnOnEquity",
+        "period": "FY2023",
+        "value": 1.350376927299555,
+        "rounded": 1.35,
+        "unit": "percent",
+        "formula": "NetIncome / TotalEquity * 100",
+        "inputs": [
+          "HCAR-FY2023-NetIncome",
+          "HCAR-FY2023-TotalEquity"
+        ],
+        "source": "computed",
+        "calculation_method": "python_formula",
+        "input_values": {
+          "NetIncome": 260141000.0,
+          "TotalEquity": 19264325000.0
+        },
+        "available": true
+      }
+    }
+  },
+  "metrics_unavailable": [
+    {
+      "period": "FY2023",
+      "metric": "RevenueGrowth",
+      "formula": "(current Revenue - prior Revenue) / abs(prior Revenue) * 100",
+      "reason": "no comparative period"
+    }
+  ]
+}

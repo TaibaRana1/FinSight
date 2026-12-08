@@ -1,0 +1,125 @@
+{
+  "entity": "FCCL",
+  "passed": true,
+  "error_count": 0,
+  "warning_count": 0,
+  "info_count": 3,
+  "errors": [],
+  "warnings": [],
+  "infos": [
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2025: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2025"
+    },
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2024: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2024"
+    },
+    {
+      "level": "info",
+      "code": "restatement_note_preserved",
+      "message": "FY2024 restatement cross-check metadata preserved from source dataset",
+      "decision": "Use AR2025 comparative figures as the working prior-period dataset; AR2024 originals are the independent cross-check.",
+      "differences": [
+        "TotalEquity"
+      ]
+    }
+  ],
+  "restatement_metadata": {
+    "source": "AR2024",
+    "schema_note": "Legacy key names: 'ar2024_original' = AR2024 original filing, 'ar2025_restated' = AR2025 comparative column.",
+    "pl_pdf_page": 192,
+    "sofp_pdf_page": 191,
+    "matches": {
+      "Revenue": {
+        "ar2024_original": 80026226000.0,
+        "ar2025_restated": 80026226000.0,
+        "original_pdf_page": 192,
+        "original_pdf_path": "data/raw/psx/cement/FCCL/annual/FY2024.pdf",
+        "original_observation_id": "FCCL_FY2024_SEPARATE_PL_revenue_CUR_2024",
+        "original_value_text": "80,026,226",
+        "status": "match"
+      },
+      "CostOfRevenue": {
+        "ar2024_original": 54345821000.0,
+        "ar2025_restated": 54345821000.0,
+        "original_pdf_page": 192,
+        "original_pdf_path": "data/raw/psx/cement/FCCL/annual/FY2024.pdf",
+        "original_observation_id": "FCCL_FY2024_SEPARATE_PL_cost_of_sales_CUR_2024",
+        "original_value_text": "(54,345,821)",
+        "status": "match"
+      },
+      "GrossProfit": {
+        "ar2024_original": 25680405000.0,
+        "ar2025_restated": 25680405000.0,
+        "original_pdf_page": 192,
+        "original_pdf_path": "data/raw/psx/cement/FCCL/annual/FY2024.pdf",
+        "original_observation_id": "FCCL_FY2024_SEPARATE_PL_gross_profit_CUR_2024",
+        "original_value_text": "25,680,405",
+        "status": "match"
+      },
+      "NetIncome": {
+        "ar2024_original": 8223116000.0,
+        "ar2025_restated": 8223116000.0,
+        "original_pdf_page": 192,
+        "original_pdf_path": "data/raw/psx/cement/FCCL/annual/FY2024.pdf",
+        "original_observation_id": "FCCL_FY2024_SEPARATE_PL_profit_after_tax_CUR_2024",
+        "original_value_text": "8,223,116",
+        "status": "match"
+      },
+      "CurrentAssets": {
+        "ar2024_original": 25784071000.0,
+        "ar2025_restated": 25784071000.0,
+        "original_pdf_page": 191,
+        "original_pdf_path": "data/raw/psx/cement/FCCL/annual/FY2024.pdf",
+        "original_observation_id": "FCCL_FY2024_SEPARATE_FP_current_assets_CUR_2024",
+        "original_value_text": "25,784,071",
+        "status": "match"
+      },
+      "CurrentLiabilities": {
+        "ar2024_original": 26865467000.0,
+        "ar2025_restated": 26865467000.0,
+        "original_pdf_page": 190,
+        "original_pdf_path": "data/raw/psx/cement/FCCL/annual/FY2024.pdf",
+        "original_observation_id": "FCCL_FY2024_SEPARATE_FP_current_liabilities_CUR_2024",
+        "original_value_text": "26,865,467",
+        "status": "match"
+      }
+    },
+    "differences": {
+      "TotalEquity": {
+        "ar2024_original": 73398853000.0,
+        "ar2025_restated": 47371979000.0,
+        "original_pdf_page": 190,
+        "original_pdf_path": "data/raw/psx/cement/FCCL/annual/FY2024.pdf",
+        "original_observation_id": "FCCL_FY2024_SEPARATE_FP_equity_CUR_2024",
+        "original_value_text": "73,398,853",
+        "delta": -26026874000.0,
+        "status": "restated_or_reclassified_in_AR2025"
+      }
+    },
+    "decision": "Use AR2025 comparative figures as the working prior-period dataset; AR2024 originals are the independent cross-check."
+  },
+  "summary": {
+    "periods_checked": [
+      "FY2024",
+      "FY2025"
+    ],
+    "fields_checked": [
+      "Revenue",
+      "CostOfRevenue",
+      "GrossProfit",
+      "NetIncome",
+      "CurrentAssets",
+      "CurrentLiabilities",
+      "TotalLiabilities",
+      "TotalEquity"
+    ],
+    "currency": "PKR",
+    "basis": "separate"
+  }
+}

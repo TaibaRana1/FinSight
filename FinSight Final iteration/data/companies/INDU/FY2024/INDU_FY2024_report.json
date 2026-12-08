@@ -1,0 +1,417 @@
+{
+  "label": "FINSIGHT FINANCIAL ANALYSIS REPORT",
+  "disclaimer": "FinSight evidence-grounded analysis report. Not an official filing; not personalized investment advice.",
+  "generation_mode": "multi_agent_deterministic",
+  "mode_note": "Fallback deterministic Writer Agent used (no ANTHROPIC_API_KEY / anthropic package). This is NOT an LLM-generated report.",
+  "generated_at": "2026-12-08T14:04:21.832749+00:00",
+  "company": {
+    "entity": "INDU",
+    "name": "Indus Motor Company Limited",
+    "exchange": "PSX",
+    "basis": "separate"
+  },
+  "periods": [
+    "FY2023",
+    "FY2024"
+  ],
+  "comparison": "FY2024 vs FY2023",
+  "currency": "PKR",
+  "period_kind": "annual",
+  "inputs": {
+    "cleaned": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\INDU\\FY2024\\INDU_FY2024_cleaned.json",
+    "metrics": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\INDU\\FY2024\\INDU_FY2024_metrics.json",
+    "reference": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\INDU\\FY2024\\INDU_FY2024_independent_reference.json"
+  },
+  "agents": {
+    "retriever_evidence_ids": 22,
+    "reasoning_insight_count": 4,
+    "consistency": {
+      "issue_count": 0,
+      "unsupported_count": 1,
+      "high_severity": 0
+    },
+    "writer_mode": "multi_agent_deterministic"
+  },
+  "agent_traces": {
+    "reasoning": {
+      "agent": "reasoning",
+      "insights": [
+        {
+          "category": "performance",
+          "text": "Revenue decreased by 14.2% in FY2024 versus FY2023 (Python-computed growth; formula=(FY2024 Revenue - FY2023 Revenue) / abs(FY2023 Revenue) * 100).",
+          "evidence_ids": [
+            "INDU-FY2024-RevenueGrowth",
+            "INDU-FY2024-Revenue",
+            "INDU-FY2023-Revenue"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "profitability",
+          "text": "Gross profit margin moved from 4.46% in FY2023 to 12.71% in FY2024 (change +8.25 percentage points).",
+          "evidence_ids": [
+            "INDU-FY2024-GrossProfitMargin",
+            "INDU-FY2023-GrossProfitMargin"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "profitability",
+          "text": "Net profit margin moved from 5.44% in FY2023 to 9.88% in FY2024 (change +4.44 percentage points).",
+          "evidence_ids": [
+            "INDU-FY2024-NetProfitMargin",
+            "INDU-FY2023-NetProfitMargin"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "liquidity",
+          "text": "Current ratio was 1.52x in FY2024 versus 1.57x in FY2023.",
+          "evidence_ids": [
+            "INDU-FY2024-CurrentRatio",
+            "INDU-FY2023-CurrentRatio"
+          ],
+          "claim_type": "interpretation"
+        }
+      ],
+      "anomalies": [],
+      "risk_factors": [
+        {
+          "level": "moderate_disclosure",
+          "text": "No formula-level anomalies detected in the available annual evidence. This does not eliminate operational, currency, concentration, or market risks that are outside the current evidence store.",
+          "evidence_ids": []
+        }
+      ],
+      "investment_stance": {
+        "allowed": false,
+        "stance": "no_recommendation",
+        "rationale": "Investment recommendations are withheld unless broader market, peer, and forward-looking evidence packs are available. Current packet is limited to historical annual statements and computed ratios.",
+        "evidence_ids": []
+      },
+      "key_figures": {
+        "revenue_fy2025": {
+          "kind": "source_fact",
+          "entity": "INDU",
+          "metric": "Revenue",
+          "period": "FY2024",
+          "value": 152481025000.0,
+          "unit": "PKR",
+          "evidence_id": "INDU-FY2024-Revenue",
+          "source": "AR2024",
+          "pdf_page": 97,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "revenue_fy2024": {
+          "kind": "source_fact",
+          "entity": "INDU",
+          "metric": "Revenue",
+          "period": "FY2023",
+          "value": 177710637000.0,
+          "unit": "PKR",
+          "evidence_id": "INDU-FY2023-Revenue",
+          "source": "AR2024",
+          "pdf_page": 97,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "net_income_fy2025": {
+          "kind": "source_fact",
+          "entity": "INDU",
+          "metric": "NetIncome",
+          "period": "FY2024",
+          "value": 15072426000.0,
+          "unit": "PKR",
+          "evidence_id": "INDU-FY2024-NetIncome",
+          "source": "AR2024",
+          "pdf_page": 97,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "net_income_fy2024": {
+          "kind": "source_fact",
+          "entity": "INDU",
+          "metric": "NetIncome",
+          "period": "FY2023",
+          "value": 9664429000.0,
+          "unit": "PKR",
+          "evidence_id": "INDU-FY2023-NetIncome",
+          "source": "AR2024",
+          "pdf_page": 97,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "revenue_growth_fy2025": {
+          "kind": "computed_metric",
+          "metric": "RevenueGrowth",
+          "period": "FY2024",
+          "value": -14.197018493608798,
+          "rounded": -14.2,
+          "unit": "percent",
+          "formula": "(FY2024 Revenue - FY2023 Revenue) / abs(FY2023 Revenue) * 100",
+          "inputs": [
+            "INDU-FY2024-Revenue",
+            "INDU-FY2023-Revenue"
+          ],
+          "evidence_id": "INDU-FY2024-RevenueGrowth",
+          "source": "computed"
+        },
+        "gross_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "GrossProfitMargin",
+          "period": "FY2024",
+          "value": 12.71128784712721,
+          "rounded": 12.71,
+          "unit": "percent",
+          "formula": "GrossProfit / Revenue * 100",
+          "inputs": [
+            "INDU-FY2024-GrossProfit",
+            "INDU-FY2024-Revenue"
+          ],
+          "evidence_id": "INDU-FY2024-GrossProfitMargin",
+          "source": "computed"
+        },
+        "net_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "NetProfitMargin",
+          "period": "FY2024",
+          "value": 9.884787959682196,
+          "rounded": 9.88,
+          "unit": "percent",
+          "formula": "NetIncome / Revenue * 100",
+          "inputs": [
+            "INDU-FY2024-NetIncome",
+            "INDU-FY2024-Revenue"
+          ],
+          "evidence_id": "INDU-FY2024-NetProfitMargin",
+          "source": "computed"
+        },
+        "debt_to_equity_fy2025": null,
+        "current_ratio_fy2025": {
+          "kind": "computed_metric",
+          "metric": "CurrentRatio",
+          "period": "FY2024",
+          "value": 1.5194671656614398,
+          "rounded": 1.52,
+          "unit": "ratio",
+          "formula": "CurrentAssets / CurrentLiabilities",
+          "inputs": [
+            "INDU-FY2024-CurrentAssets",
+            "INDU-FY2024-CurrentLiabilities"
+          ],
+          "evidence_id": "INDU-FY2024-CurrentRatio",
+          "source": "computed"
+        }
+      }
+    },
+    "consistency": {
+      "agent": "consistency",
+      "passed": false,
+      "issues": [],
+      "unsupported_conclusions": [
+        {
+          "code": "missing_required_evidence",
+          "period": "FY2024",
+          "metric": "DebtToEquity",
+          "message": "Missing metric evidence for FY2024 DebtToEquity."
+        }
+      ],
+      "cross_source_differences": [],
+      "independence_limited": true,
+      "summary": {
+        "issue_count": 0,
+        "unsupported_count": 1,
+        "high_severity": 0
+      }
+    }
+  },
+  "report_text": "FINSIGHT FINANCIAL ANALYSIS REPORT\nGeneration mode: multi_agent_deterministic\nThis report is produced by FinSight's evidence-grounded pipeline. It is not an official company filing and is not personalized investment advice.\nCompany: Indus Motor Company Limited (INDU)\nBasis: separate\nCurrency: PKR\nPeriods covered: FY2024 compared with FY2023\n\n1. Executive Summary\nIn FY2024, Indus Motor Company Limited reported separate revenue of PKR 152.5 billion [INDU-FY2024-Revenue] with revenue growth of -14.20% versus FY2023 [INDU-FY2024-RevenueGrowth]. Net profit margin was 9.88% [INDU-FY2024-NetProfitMargin] and the current ratio was 1.52x [INDU-FY2024-CurrentRatio].\n\n2. Company and Reporting Period Overview\nIndus Motor Company Limited (INDU) is analysed on a separate annual basis in PKR. This report uses FinSight cleaned statement facts and Python-computed ratios only. Quarterly figures are not mixed into the annual comparison.\n\n3. Financial Performance Analysis\nRevenue was PKR 152.5 billion in FY2024 [INDU-FY2024-Revenue] compared with PKR 177.7 billion in FY2023 [INDU-FY2023-Revenue]. Profit for the year was PKR 15.1 billion in FY2024 [INDU-FY2024-NetIncome] compared with PKR 9.7 billion in FY2023 [INDU-FY2023-NetIncome]. Gross profit margin was 12.71% [INDU-FY2024-GrossProfitMargin] and net profit margin was 9.88% [INDU-FY2024-NetProfitMargin] in FY2024.\n\n4. Revenue and Profitability Analysis\nRevenue decreased by 14.2% in FY2024 versus FY2023 (Python-computed growth; formula=(FY2024 Revenue - FY2023 Revenue) / abs(FY2023 Revenue) * 100). [INDU-FY2024-RevenueGrowth INDU-FY2024-Revenue INDU-FY2023-Revenue] Gross profit margin moved from 4.46% in FY2023 to 12.71% in FY2024 (change +8.25 percentage points). [INDU-FY2024-GrossProfitMargin INDU-FY2023-GrossProfitMargin] Net profit margin moved from 5.44% in FY2023 to 9.88% in FY2024 (change +4.44 percentage points). [INDU-FY2024-NetProfitMargin INDU-FY2023-NetProfitMargin]\n\n5. Financial Ratio Analysis\nCurrent ratio was 1.52x in FY2024 [INDU-FY2024-CurrentRatio], compared with 1.57x in FY2023 [INDU-FY2023-CurrentRatio].\n\n6. Year-over-Year Comparisons\nGross profit margin was 12.71% in FY2024 [INDU-FY2024-GrossProfitMargin], compared with 4.46% in FY2023 [INDU-FY2023-GrossProfitMargin]. Net profit margin was 9.88% in FY2024 [INDU-FY2024-NetProfitMargin], compared with 5.44% in FY2023 [INDU-FY2023-NetProfitMargin]. Revenue decreased by 14.2% in FY2024 versus FY2023 (Python-computed growth; formula=(FY2024 Revenue - FY2023 Revenue) / abs(FY2023 Revenue) * 100). Gross profit margin moved from 4.46% in FY2023 to 12.71% in FY2024 (change +8.25 percentage points). Net profit margin moved from 5.44% in FY2023 to 9.88% in FY2024 (change +4.44 percentage points). Current ratio was 1.52x in FY2024 versus 1.57x in FY2023.\n\n7. Liquidity and Solvency Analysis\nCurrent ratio was 1.52x in FY2024 versus 1.57x in FY2023.\n\n8. Risk Assessment\n[moderate_disclosure] No formula-level anomalies detected in the available annual evidence. This does not eliminate operational, currency, concentration, or market risks that are outside the current evidence store.\n\n9. Market and Industry Insights\nNo supporting news, market, or industry evidence is available in the current packet. This section is omitted from decision support.\n\n10. Investment Outlook and Recommendations\nNo investment recommendation is issued. Reason: Investment recommendations are withheld unless broader market, peer, and forward-looking evidence packs are available. Current packet is limited to historical annual statements and computed ratios.\n\n11. Limitations and Uncertainty\nAll numerical claims are restricted to FinSight cleaned facts and Python-computed metrics. LLM components (when enabled) may only narrate provided evidence. Independent reference coverage is partial (FY2024 still tied to the same annual filing family). Figures not available from the source data and excluded from analysis (not treated as zero): FY2024 TotalLiabilities (missing); FY2024 TotalEquity (missing); FY2023 TotalLiabilities (missing); FY2023 TotalEquity (missing). Ratios not computed: FY2024 DebtToEquity. Unsupported/missing: Missing metric evidence for FY2024 DebtToEquity.\n\n12. References and Evidence Citations\nINDU-FY2023-CostOfRevenue, INDU-FY2023-CurrentAssets, INDU-FY2023-CurrentLiabilities, INDU-FY2023-CurrentRatio, INDU-FY2023-DebtToEquity, INDU-FY2023-GrossProfit, INDU-FY2023-GrossProfitMargin, INDU-FY2023-NetIncome, INDU-FY2023-NetProfitMargin, INDU-FY2023-Revenue, INDU-FY2023-TotalAssets, INDU-FY2024-CostOfRevenue, INDU-FY2024-CurrentAssets, INDU-FY2024-CurrentLiabilities, INDU-FY2024-CurrentRatio, INDU-FY2024-GrossProfit, INDU-FY2024-GrossProfitMargin, INDU-FY2024-NetIncome, INDU-FY2024-NetProfitMargin, INDU-FY2024-Revenue, INDU-FY2024-RevenueGrowth, INDU-FY2024-TotalAssets\n",
+  "claims": [
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2024",
+      "value": 152481025000.0,
+      "display": "PKR 152.5 billion",
+      "unit": "PKR",
+      "evidence_id": "INDU-FY2024-Revenue",
+      "source": "AR2024",
+      "pdf_page": 97
+    },
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2023",
+      "value": 177710637000.0,
+      "display": "PKR 177.7 billion",
+      "unit": "PKR",
+      "evidence_id": "INDU-FY2023-Revenue",
+      "source": "AR2024",
+      "pdf_page": 97
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2024",
+      "value": 15072426000.0,
+      "display": "PKR 15.1 billion",
+      "unit": "PKR",
+      "evidence_id": "INDU-FY2024-NetIncome",
+      "source": "AR2024",
+      "pdf_page": 97
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2023",
+      "value": 9664429000.0,
+      "display": "PKR 9.7 billion",
+      "unit": "PKR",
+      "evidence_id": "INDU-FY2023-NetIncome",
+      "source": "AR2024",
+      "pdf_page": 97
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "RevenueGrowth",
+      "period": "FY2024",
+      "value": -14.2,
+      "raw_value": -14.197018493608798,
+      "display": "-14.20%",
+      "unit": "percent",
+      "evidence_id": "INDU-FY2024-RevenueGrowth",
+      "input_evidence_ids": [
+        "INDU-FY2024-Revenue",
+        "INDU-FY2023-Revenue"
+      ],
+      "formula": "(FY2024 Revenue - FY2023 Revenue) / abs(FY2023 Revenue) * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2024",
+      "value": 12.71,
+      "raw_value": 12.71128784712721,
+      "display": "12.71%",
+      "unit": "percent",
+      "evidence_id": "INDU-FY2024-GrossProfitMargin",
+      "input_evidence_ids": [
+        "INDU-FY2024-GrossProfit",
+        "INDU-FY2024-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2023",
+      "value": 4.46,
+      "raw_value": 4.462968640419651,
+      "display": "4.46%",
+      "unit": "percent",
+      "evidence_id": "INDU-FY2023-GrossProfitMargin",
+      "input_evidence_ids": [
+        "INDU-FY2023-GrossProfit",
+        "INDU-FY2023-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2024",
+      "value": 9.88,
+      "raw_value": 9.884787959682196,
+      "display": "9.88%",
+      "unit": "percent",
+      "evidence_id": "INDU-FY2024-NetProfitMargin",
+      "input_evidence_ids": [
+        "INDU-FY2024-NetIncome",
+        "INDU-FY2024-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2023",
+      "value": 5.44,
+      "raw_value": 5.4382951764446155,
+      "display": "5.44%",
+      "unit": "percent",
+      "evidence_id": "INDU-FY2023-NetProfitMargin",
+      "input_evidence_ids": [
+        "INDU-FY2023-NetIncome",
+        "INDU-FY2023-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2024",
+      "value": 1.52,
+      "raw_value": 1.5194671656614398,
+      "display": "1.52x",
+      "unit": "ratio",
+      "evidence_id": "INDU-FY2024-CurrentRatio",
+      "input_evidence_ids": [
+        "INDU-FY2024-CurrentAssets",
+        "INDU-FY2024-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2023",
+      "value": 1.57,
+      "raw_value": 1.5660114869272452,
+      "display": "1.57x",
+      "unit": "ratio",
+      "evidence_id": "INDU-FY2023-CurrentRatio",
+      "input_evidence_ids": [
+        "INDU-FY2023-CurrentAssets",
+        "INDU-FY2023-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    }
+  ],
+  "evidence_ids": [
+    "INDU-FY2024-Revenue",
+    "INDU-FY2023-Revenue",
+    "INDU-FY2024-NetIncome",
+    "INDU-FY2023-NetIncome",
+    "INDU-FY2024-RevenueGrowth",
+    "INDU-FY2024-GrossProfitMargin",
+    "INDU-FY2024-GrossProfit",
+    "INDU-FY2023-GrossProfitMargin",
+    "INDU-FY2023-GrossProfit",
+    "INDU-FY2024-NetProfitMargin",
+    "INDU-FY2023-NetProfitMargin",
+    "INDU-FY2024-CurrentRatio",
+    "INDU-FY2024-CurrentAssets",
+    "INDU-FY2024-CurrentLiabilities",
+    "INDU-FY2023-CurrentRatio",
+    "INDU-FY2023-CurrentAssets",
+    "INDU-FY2023-CurrentLiabilities"
+  ],
+  "headline_metrics_fy2025": {
+    "RevenueGrowth": -14.2,
+    "GrossProfitMargin": 12.71,
+    "NetProfitMargin": 9.88,
+    "DebtToEquity": null,
+    "CurrentRatio": 1.52
+  },
+  "current_period": "FY2024",
+  "prior_period": "FY2023",
+  "verification_feedback_applied": false,
+  "llm_available": false
+}

@@ -1,0 +1,139 @@
+{
+  "generated_at": "2026-12-08T07:00:36.756877+00:00",
+  "max_retries": 1,
+  "attempts": [
+    {
+      "attempt": 0,
+      "txt_path": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\PIOC\\FY2023\\refined\\PIOC_FY2023_report_attempt0_20261208T070034Z.txt",
+      "json_path": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\PIOC\\FY2023\\refined\\PIOC_FY2023_report_attempt0_20261208T070034Z.json",
+      "generation_mode": "multi_agent_deterministic",
+      "summary": {
+        "total_claims": 16,
+        "supported": 16,
+        "contradicted": 0,
+        "unverifiable": 0,
+        "temporal_flags": 0,
+        "logical_issues": 0,
+        "independent_pdf_supported": 12,
+        "independent_pdf_contradicted": 0,
+        "mixed_evidence_contradicted": 0,
+        "limited_independence_supported": 4,
+        "unverifiable_claims": 0,
+        "input_contradicted_unverifiable": 0,
+        "extraction_errors_detected": 0
+      },
+      "feedback_in": null,
+      "logical_issues": [],
+      "qualitative_unverifiable": 1,
+      "generation_summary": {
+        "total_claims": 16,
+        "supported": 16,
+        "contradicted": 0,
+        "unverifiable": 0,
+        "temporal_flags": 0,
+        "logical_issues": 0
+      },
+      "independent_summary": {
+        "total_claims": 16,
+        "supported": 16,
+        "contradicted": 0,
+        "unverifiable": 0,
+        "temporal_flags": 0,
+        "logical_issues": 0,
+        "independent_pdf_supported": 12,
+        "independent_pdf_contradicted": 0,
+        "mixed_evidence_contradicted": 0,
+        "limited_independence_supported": 4,
+        "unverifiable_claims": 0,
+        "input_contradicted_unverifiable": 0,
+        "extraction_errors_detected": 0
+      }
+    },
+    {
+      "attempt": 1,
+      "txt_path": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\PIOC\\FY2023\\refined\\PIOC_FY2023_report_attempt1_20261208T070036Z.txt",
+      "json_path": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\PIOC\\FY2023\\refined\\PIOC_FY2023_report_attempt1_20261208T070036Z.json",
+      "generation_mode": "multi_agent_deterministic",
+      "summary": {
+        "total_claims": 16,
+        "supported": 16,
+        "contradicted": 0,
+        "unverifiable": 0,
+        "temporal_flags": 0,
+        "logical_issues": 0,
+        "independent_pdf_supported": 12,
+        "independent_pdf_contradicted": 0,
+        "mixed_evidence_contradicted": 0,
+        "limited_independence_supported": 4,
+        "unverifiable_claims": 0,
+        "input_contradicted_unverifiable": 0,
+        "extraction_errors_detected": 0
+      },
+      "feedback_in": [
+        {
+          "claim_id": null,
+          "metric": "CurrentAssets",
+          "metric_key": "CurrentAssets",
+          "status": "Unverifiable",
+          "reason": "Cross-source restatement difference for FY2022 CurrentAssets: generation=8913575000.0 reference=8575070000.0.",
+          "evidence_ids": [],
+          "period": "FY2022"
+        },
+        {
+          "claim_id": null,
+          "metric": "TotalLiabilities",
+          "metric_key": "TotalLiabilities",
+          "status": "Unverifiable",
+          "reason": "Cross-source restatement difference for FY2022 TotalLiabilities: generation=56791238000.0 reference=42216681000.0.",
+          "evidence_ids": [],
+          "period": "FY2022"
+        },
+        {
+          "claim_id": null,
+          "metric": "TotalEquity",
+          "metric_key": "TotalEquity",
+          "status": "Unverifiable",
+          "reason": "Cross-source restatement difference for FY2022 TotalEquity: generation=15099290000.0 reference=29771341000.0.",
+          "evidence_ids": [],
+          "period": "FY2022"
+        }
+      ],
+      "logical_issues": [],
+      "qualitative_unverifiable": 1
+    }
+  ],
+  "final_summary": {
+    "total_claims": 16,
+    "supported": 16,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 12,
+    "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
+    "limited_independence_supported": 4,
+    "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
+    "extraction_errors_detected": 0
+  },
+  "pdf_verification_summary": {
+    "total_claims": 16,
+    "supported": 12,
+    "contradicted": 0,
+    "unverifiable": 4,
+    "contradicted_independent_pdf": 0,
+    "contradicted_mixed_evidence": 0,
+    "input_contradicted_unconfirmed": 0,
+    "extraction_errors_detected": 0,
+    "evidence_rejected": 0
+  },
+  "final_feedback_remaining": [],
+  "paths": {
+    "report_txt": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\PIOC\\FY2023\\PIOC_FY2023_report.txt",
+    "report_json": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\PIOC\\FY2023\\PIOC_FY2023_report.json",
+    "claims": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\PIOC\\FY2023\\PIOC_FY2023_claims.json",
+    "verification": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\PIOC\\FY2023\\PIOC_FY2023_verification.json"
+  },
+  "note": "Refinement sends verification feedback into report generation limitations/risk sections. It does not rewrite contradicted source numbers."
+}

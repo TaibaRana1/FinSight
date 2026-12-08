@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from clean import default_clean_path, project_root
+from run_context import get_context
 
 # Display / benchmark rounding used in the iteration checklist
 PCT_DECIMALS = 2
@@ -15,8 +16,40 @@ RATIO_DECIMALS = 2
 DUAL_BASIS_RATIOS = ("GrossProfitMargin", "DebtToEquity", "CurrentRatio")
 
 
+# Hand-computed SYS reference values from the iteration brief. They apply only to the
+# SYS FY2025 reference run; other companies have no external benchmark.
+SYS_BENCHMARKS = {
+    "FY2025": {
+        "RevenueGrowth": 19.15,
+        "GrossProfitMargin": 27.88,
+        "NetProfitMargin": 13.73,
+        "DebtToEquity": 0.55,
+        "CurrentRatio": 2.68,
+    },
+    "FY2024": {
+        "GrossProfitMargin": 23.95,
+        "NetProfitMargin": 11.06,
+        "DebtToEquity": 0.49,
+        "CurrentRatio": 2.51,
+    },
+}
+
+# Extended ratios (computed only when inputs exist; reported, not narrative claims).
+EXTENDED_SPECS = {
+    "OperatingMargin": ("OperatingProfit", "Revenue", "percent", "OperatingProfit / Revenue * 100"),
+    "ReturnOnAssets": ("NetIncome", "TotalAssets", "percent", "NetIncome / TotalAssets * 100"),
+    "ReturnOnEquity": ("NetIncome", "TotalEquity", "percent", "NetIncome / TotalEquity * 100"),
+}
+CORE_FORMULAS = {
+    "GrossProfitMargin": (("GrossProfit", "Revenue"), "GrossProfit / Revenue * 100"),
+    "NetProfitMargin": (("NetIncome", "Revenue"), "NetIncome / Revenue * 100"),
+    "DebtToEquity": (("TotalLiabilities", "TotalEquity"), "TotalLiabilities / TotalEquity"),
+    "CurrentRatio": (("CurrentAssets", "CurrentLiabilities"), "CurrentAssets / CurrentLiabilities"),
+}
+
+
 def default_metrics_path() -> Path:
-    return project_root() / "data" / "metrics" / "SYS_metrics.json"
+    return get_context().metrics_path
 
 
 def load_cleaned(path: Path | None = None) -> dict[str, Any]:
@@ -44,7 +77,8 @@ def fy2024_basis_field_values(cleaned: dict[str, Any]) -> dict[str, dict[str, fl
     Does not invent values: only uses cross_check_vs_AR2024_original and, for restated,
     falls back to cleaned working FY2024 fields when already present in cross-check or fields.
     """
-    block = ((cleaned.get("periods") or {}).get("FY2024") or {})
+    prior = get_context().prev
+    block = ((cleaned.get("periods") or {}).get(prior) or {}) if prior else {}
     cross = block.get("cross_check_vs_AR2024_original") or {}
     original: dict[str, float] = {}
     restated: dict[str, float] = {}
@@ -166,7 +200,12 @@ def _unavailable_ratio(
 
 
 def compute_dual_basis_fy2024_ratios(cleaned: dict[str, Any]) -> dict[str, dict[str, Any]]:
-    """Compute GrossProfitMargin, DebtToEquity, CurrentRatio for original and restated FY2024."""
+    """Compute GrossProfitMargin, DebtToEquity, CurrentRatio for original and restated
+    prior-period figures (FY2024 for SYS). Empty when the run has no prior period."""
+    ctx = get_context()
+    prior = ctx.prev
+    if not prior:
+        return {"original": {}, "restated": {}}
     bases = fy2024_basis_field_values(cleaned)
     out: dict[str, dict[str, Any]] = {"original": {}, "restated": {}}
     specs = {
@@ -192,14 +231,14 @@ def compute_dual_basis_fy2024_ratios(cleaned: dict[str, Any]) -> dict[str, dict[
             "decimals": RATIO_DECIMALS,
         },
     }
-    source_docs = {"original": "AR2024", "restated": "AR2025"}
+    source_docs = {"original": ctx.prev_doc, "restated": ctx.cur_doc}
     for basis_name, fields in bases.items():
         for metric_name, spec in specs.items():
             missing = [m for m in spec["needed"] if m not in fields or fields[m] is None]
             if missing:
                 out[basis_name][metric_name] = _unavailable_ratio(
                     name=metric_name,
-                    period="FY2024",
+                    period=prior,
                     unit=spec["unit"],
                     formula=spec["formula"],
                     value_basis=basis_name,
@@ -210,7 +249,7 @@ def compute_dual_basis_fy2024_ratios(cleaned: dict[str, Any]) -> dict[str, dict[
             if metric_name == "GrossProfitMargin" and vals["Revenue"] == 0:
                 out[basis_name][metric_name] = _unavailable_ratio(
                     name=metric_name,
-                    period="FY2024",
+                    period=prior,
                     unit=spec["unit"],
                     formula=spec["formula"],
                     value_basis=basis_name,
@@ -220,7 +259,7 @@ def compute_dual_basis_fy2024_ratios(cleaned: dict[str, Any]) -> dict[str, dict[
             if metric_name == "DebtToEquity" and vals["TotalEquity"] == 0:
                 out[basis_name][metric_name] = _unavailable_ratio(
                     name=metric_name,
-                    period="FY2024",
+                    period=prior,
                     unit=spec["unit"],
                     formula=spec["formula"],
                     value_basis=basis_name,
@@ -230,7 +269,7 @@ def compute_dual_basis_fy2024_ratios(cleaned: dict[str, Any]) -> dict[str, dict[
             if metric_name == "CurrentRatio" and vals["CurrentLiabilities"] == 0:
                 out[basis_name][metric_name] = _unavailable_ratio(
                     name=metric_name,
-                    period="FY2024",
+                    period=prior,
                     unit=spec["unit"],
                     formula=spec["formula"],
                     value_basis=basis_name,
@@ -238,11 +277,11 @@ def compute_dual_basis_fy2024_ratios(cleaned: dict[str, Any]) -> dict[str, dict[
                 )
                 continue
             raw = float(spec["compute"](vals))
-            inputs = [_evidence(cleaned, "FY2024", m) for m in spec["needed"]]
+            inputs = [_evidence(cleaned, prior, m) for m in spec["needed"]]
             inputs = [i for i in inputs if i]
             out[basis_name][metric_name] = _metric_record(
                 name=metric_name,
-                period="FY2024",
+                period=prior,
                 value=raw,
                 unit=spec["unit"],
                 formula=spec["formula"],
@@ -256,11 +295,14 @@ def compute_dual_basis_fy2024_ratios(cleaned: dict[str, Any]) -> dict[str, dict[
 
 
 def calculate_metrics(cleaned: dict[str, Any]) -> dict[str, Any]:
+    ctx = get_context()
+    cur, prior = ctx.cur, ctx.prev
     entity = cleaned.get("entity")
     periods_out: dict[str, Any] = {}
     dual_fy2024 = compute_dual_basis_fy2024_ratios(cleaned)
 
-    for period in ("FY2024", "FY2025"):
+    for period in ctx.periods:
+        is_prior = period == prior
         rev = _value(cleaned, period, "Revenue")
         gp = _value(cleaned, period, "GrossProfit")
         ni = _value(cleaned, period, "NetIncome")
@@ -284,9 +326,9 @@ def calculate_metrics(cleaned: dict[str, Any]) -> dict[str, Any]:
                     _evidence(cleaned, period, "Revenue"),
                 ],
                 rounded=round(raw, PCT_DECIMALS),
-                value_basis="restated" if period == "FY2024" else None,
-                input_values={"GrossProfit": gp, "Revenue": rev} if period == "FY2024" else None,
-                source_document="AR2025" if period == "FY2024" else "AR2025",
+                value_basis="restated" if is_prior else None,
+                input_values={"GrossProfit": gp, "Revenue": rev} if is_prior else None,
+                source_document=ctx.cur_doc,
             )
 
         if rev is not None and ni is not None and rev != 0:
@@ -317,9 +359,9 @@ def calculate_metrics(cleaned: dict[str, Any]) -> dict[str, Any]:
                     _evidence(cleaned, period, "TotalEquity"),
                 ],
                 rounded=round(raw, RATIO_DECIMALS),
-                value_basis="restated" if period == "FY2024" else None,
-                input_values={"TotalLiabilities": tl, "TotalEquity": te} if period == "FY2024" else None,
-                source_document="AR2025" if period == "FY2024" else "AR2025",
+                value_basis="restated" if is_prior else None,
+                input_values={"TotalLiabilities": tl, "TotalEquity": te} if is_prior else None,
+                source_document=ctx.cur_doc,
             )
 
         if ca is not None and cl is not None and cl != 0:
@@ -335,13 +377,13 @@ def calculate_metrics(cleaned: dict[str, Any]) -> dict[str, Any]:
                     _evidence(cleaned, period, "CurrentLiabilities"),
                 ],
                 rounded=round(raw, RATIO_DECIMALS),
-                value_basis="restated" if period == "FY2024" else None,
-                input_values={"CurrentAssets": ca, "CurrentLiabilities": cl} if period == "FY2024" else None,
-                source_document="AR2025" if period == "FY2024" else "AR2025",
+                value_basis="restated" if is_prior else None,
+                input_values={"CurrentAssets": ca, "CurrentLiabilities": cl} if is_prior else None,
+                source_document=ctx.cur_doc,
             )
 
-        # Attach independently computed original + restated variants for FY2024 dual-basis ratios.
-        if period == "FY2024":
+        # Attach independently computed original + restated variants for prior-period ratios.
+        if is_prior:
             for metric_name in DUAL_BASIS_RATIOS:
                 primary = metrics.get(metric_name)
                 by_basis = {
@@ -367,39 +409,25 @@ def calculate_metrics(cleaned: dict[str, Any]) -> dict[str, Any]:
 
         periods_out[period] = metrics
     # Growth requires two annual periods — never mix with quarters.
-    rev_2025 = _value(cleaned, "FY2025", "Revenue")
-    rev_2024 = _value(cleaned, "FY2024", "Revenue")
-    if rev_2025 is not None and rev_2024 is not None and rev_2024 != 0:
-        raw = revenue_growth(rev_2025, rev_2024)
-        periods_out.setdefault("FY2025", {})["RevenueGrowth"] = _metric_record(
+    rev_cur = _value(cleaned, cur, "Revenue")
+    rev_prior = _value(cleaned, prior, "Revenue") if prior else None
+    if rev_cur is not None and rev_prior is not None and rev_prior != 0:
+        raw = revenue_growth(rev_cur, rev_prior)
+        periods_out.setdefault(cur, {})["RevenueGrowth"] = _metric_record(
             name="RevenueGrowth",
-            period="FY2025",
+            period=cur,
             value=raw,
             unit="percent",
-            formula="(FY2025 Revenue - FY2024 Revenue) / abs(FY2024 Revenue) * 100",
+            formula=f"({cur} Revenue - {prior} Revenue) / abs({prior} Revenue) * 100",
             inputs=[
-                _evidence(cleaned, "FY2025", "Revenue"),
-                _evidence(cleaned, "FY2024", "Revenue"),
+                _evidence(cleaned, cur, "Revenue"),
+                _evidence(cleaned, prior, "Revenue"),
             ],
             rounded=round(raw, PCT_DECIMALS),
         )
 
-    # Benchmark checks from the iteration brief (FY2025 headline + both-year table)
-    benchmarks = {
-        "FY2025": {
-            "RevenueGrowth": 19.15,
-            "GrossProfitMargin": 27.88,
-            "NetProfitMargin": 13.73,
-            "DebtToEquity": 0.55,
-            "CurrentRatio": 2.68,
-        },
-        "FY2024": {
-            "GrossProfitMargin": 23.95,
-            "NetProfitMargin": 11.06,
-            "DebtToEquity": 0.49,
-            "CurrentRatio": 2.51,
-        },
-    }
+    # Benchmark checks apply only to the SYS reference run.
+    benchmarks = SYS_BENCHMARKS if ctx.legacy_sys else {}
 
     # Allow 0.01 absolute tolerance: hand benchmarks may round 27.8748% to 27.88.
     tolerance = 0.01
@@ -421,27 +449,99 @@ def calculate_metrics(cleaned: dict[str, Any]) -> dict[str, Any]:
                 }
             )
 
-    return {
+    headline = {
+        name: (periods_out.get(cur) or {}).get(name, {}).get("rounded")
+        for name in ("RevenueGrowth", "GrossProfitMargin", "NetProfitMargin",
+                     "DebtToEquity", "CurrentRatio")
+    }
+    result: dict[str, Any] = {
         "entity": entity,
         "name": cleaned.get("name"),
         "currency": cleaned.get("currency"),
         "basis": cleaned.get("basis"),
         "period_kind": "annual",
-        "comparison": "FY2025 vs FY2024",
+        "comparison": ctx.comparison,
         "metrics_by_period": periods_out,
         "dual_basis_fy2024_ratios": dual_fy2024,
-        "headline_fy2025": {
-            "RevenueGrowth": (periods_out.get("FY2025") or {}).get("RevenueGrowth", {}).get("rounded"),
-            "GrossProfitMargin": (periods_out.get("FY2025") or {}).get("GrossProfitMargin", {}).get("rounded"),
-            "NetProfitMargin": (periods_out.get("FY2025") or {}).get("NetProfitMargin", {}).get("rounded"),
-            "DebtToEquity": (periods_out.get("FY2025") or {}).get("DebtToEquity", {}).get("rounded"),
-            "CurrentRatio": (periods_out.get("FY2025") or {}).get("CurrentRatio", {}).get("rounded"),
-        },
+        # Legacy key name: the current-period headline (FY2025 for SYS).
+        "headline_fy2025": headline,
         "benchmarks": {
-            "all_match": all_match,
+            "all_match": all_match if benchmarks else None,
             "results": benchmark_results,
         },
     }
+    if not benchmarks:
+        result["benchmarks"]["note"] = "No external benchmark exists for this company-year."
+    result["current_period"] = cur
+    result["prior_period"] = prior
+    result["extended_metrics_by_period"] = compute_extended_metrics(cleaned, ctx.periods)
+    result["metrics_unavailable"] = unavailable_core_metrics(cleaned, ctx.periods, periods_out)
+    return result
+
+
+def _field(cleaned: dict[str, Any], period: str, metric: str) -> dict[str, Any]:
+    return ((cleaned.get("periods") or {}).get(period) or {}).get("fields", {}).get(metric) or {}
+
+
+def _missing_reason(cleaned: dict[str, Any], period: str, metric: str) -> str:
+    field = _field(cleaned, period, metric)
+    if field.get("value") is not None:
+        return ""
+    return f"{metric} unavailable ({field.get('missing_reason') or 'not in source data'})"
+
+
+def compute_extended_metrics(cleaned: dict[str, Any], periods: tuple[str, ...]) -> dict[str, Any]:
+    """Operating margin, ROA and ROE where inputs exist. Never imputes a missing input."""
+    out: dict[str, Any] = {}
+    for period in periods:
+        block: dict[str, Any] = {}
+        for name, (num, den, unit, formula) in EXTENDED_SPECS.items():
+            a, b = _value(cleaned, period, num), _value(cleaned, period, den)
+            if a is None or b is None or b == 0:
+                reasons = [r for r in (_missing_reason(cleaned, period, num),
+                                       _missing_reason(cleaned, period, den)) if r]
+                if b == 0:
+                    reasons.append(f"{den} is zero")
+                block[name] = _unavailable_ratio(name=name, period=period, unit=unit,
+                                                 formula=formula, value_basis="reported",
+                                                 reason="; ".join(reasons) or "inputs unavailable")
+                continue
+            raw = (a / b) * 100.0
+            inputs = [i for i in (_evidence(cleaned, period, num), _evidence(cleaned, period, den)) if i]
+            record = _metric_record(name=name, period=period, value=raw, unit=unit, formula=formula,
+                                    inputs=inputs, rounded=round(raw, PCT_DECIMALS),
+                                    input_values={num: a, den: b})
+            derived = [m for m in (num, den) if _field(cleaned, period, m).get("derived")]
+            if derived:
+                record["derived_inputs"] = derived
+            block[name] = record
+        out[period] = block
+    return out
+
+
+def unavailable_core_metrics(cleaned: dict[str, Any], periods: tuple[str, ...],
+                             periods_out: dict[str, Any]) -> list[dict[str, Any]]:
+    """Core ratios that could not be computed, with the reason (shown in the report)."""
+    rows: list[dict[str, Any]] = []
+    for period in periods:
+        for name, (needed, formula) in CORE_FORMULAS.items():
+            if name in (periods_out.get(period) or {}):
+                continue
+            reasons = [r for r in (_missing_reason(cleaned, period, m) for m in needed) if r]
+            rows.append({"period": period, "metric": name, "formula": formula,
+                         "reason": "; ".join(reasons) or "denominator is zero"})
+    ctx = get_context()
+    if "RevenueGrowth" not in (periods_out.get(ctx.cur) or {}):
+        if not ctx.prev:
+            reason = "no comparative period"
+        else:
+            reason = "; ".join(r for r in (_missing_reason(cleaned, ctx.cur, "Revenue"),
+                                           _missing_reason(cleaned, ctx.prev, "Revenue")) if r)
+            reason = reason or "prior revenue is zero"
+        rows.append({"period": ctx.cur, "metric": "RevenueGrowth",
+                     "formula": "(current Revenue - prior Revenue) / abs(prior Revenue) * 100",
+                     "reason": reason})
+    return rows
 
 
 def save_metrics(metrics: dict[str, Any], path: Path | None = None) -> Path:

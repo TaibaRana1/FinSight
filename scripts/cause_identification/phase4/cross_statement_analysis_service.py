@@ -236,17 +236,31 @@ def evaluate_company_relationship(
     return results
 
 
-def run_phase4_analysis(*, verify_freeze: bool = True) -> dict[str, Any]:
+def run_phase4_analysis(
+    *,
+    verify_freeze: bool = True,
+    company_tracks: dict[str, str] | None = None,
+    phase1_changes_path: Path | None = None,
+    phase2_anomaly_path: Path | None = None,
+    phase3_analyses_path: Path | None = None,
+) -> dict[str, Any]:
     freeze = verify_prior_phases() if verify_freeze else {}
-    changes = _load_json(PHASE1_CHANGES_JSON)["changes"]
-    phase2 = _load_json(PHASE2_ANOMALY_JSON)["records"]
-    phase3 = _load_json(PHASE3_ANALYSES_JSON)["analyses"]
+    tracks = company_tracks or APPROVED_TRACKS
+    changes = _load_json(Path(phase1_changes_path) if phase1_changes_path else PHASE1_CHANGES_JSON)[
+        "changes"
+    ]
+    phase2 = _load_json(Path(phase2_anomaly_path) if phase2_anomaly_path else PHASE2_ANOMALY_JSON)[
+        "records"
+    ]
+    phase3 = _load_json(
+        Path(phase3_analyses_path) if phase3_analyses_path else PHASE3_ANALYSES_JSON
+    )["analyses"]
     change_index = _index_changes(changes)
     phase2_idx = _phase2_index(phase2)
     phase3_idx = _phase3_index(phase3)
 
     all_results: list[dict[str, Any]] = []
-    for cid, basis in APPROVED_TRACKS.items():
+    for cid, basis in tracks.items():
         for spec in RELATIONSHIPS:
             all_results.extend(
                 evaluate_company_relationship(
@@ -276,7 +290,8 @@ def run_phase4_analysis(*, verify_freeze: bool = True) -> dict[str, Any]:
         },
         "relationships": all_results,
         "summary": {
-            "companies_evaluated": len(APPROVED_TRACKS),
+            "companies_evaluated": len(tracks),
+            "company_tracks": dict(tracks),
             "candidate_relationships_registered": len(RELATIONSHIPS),
             "relationship_year_evaluations": len(all_results),
             "evaluations_with_overlapping_years": len(evaluated),

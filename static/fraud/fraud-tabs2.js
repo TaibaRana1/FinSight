@@ -83,7 +83,7 @@
           <div class="fs-alertcard__top">
             <span class="fs-mono" style="font-size:.72rem;color:var(--fs-muted)">${esc(al.alertId)}</span>
             ${sevBadge(al.severity)}
-            ${chip(al.status === "confirmed" ? "ok" : "warn", al.status === "confirmed" ? "Confirmed" : "Pending review")}
+            ${chip(al.status === "confirmed" ? "ok" : "warn", al.status === "confirmed" ? "Multi-agent confirmed" : "Pending review")}
             ${chip("", esc(al.fraudType), true)}
           </div>
           <p class="fs-alertcard__title">${esc(al.title)}</p>
@@ -127,7 +127,7 @@
   function alertDetail(al) {
     window.FS.openModal(
       `${esc(al.alertId)} — ${esc(al.title)}`,
-      `<div class="fs-finding__head">${sevBadge(al.severity)}${chip(al.status === "confirmed" ? "ok" : "warn", al.status === "confirmed" ? "Confirmed" : "Pending review")}${chip("", esc(al.fraudType), true)}${chip("info", `${Math.round(al.validatedConfidence * 100)}% conf`, true)}</div>` +
+      `<div class="fs-finding__head">${sevBadge(al.severity)}${chip(al.status === "confirmed" ? "ok" : "warn", al.status === "confirmed" ? "Multi-agent confirmed" : "Pending review")}${chip("", esc(al.fraudType), true)}${chip("info", `${Math.round(al.validatedConfidence * 100)}% conf`, true)}</div>` +
       (al.plain ? plainBox(al.plain, "teal") : "") +
       `<h4 class="fs-label" style="margin:14px 0 6px">Technical detail</h4><pre style="white-space:pre-wrap;font-family:var(--fs-mono);font-size:.72rem;color:var(--fs-muted);margin:0">${esc(al.detail)}</pre>` +
       `<h4 class="fs-label" style="margin:14px 0 6px">Confirming agents</h4><div class="fs-finding__chips">${al.confirmingAgents.map((ag) => chip("primary", "✓ " + esc(App.agentShort(ag)))).join(" ")}</div>` +

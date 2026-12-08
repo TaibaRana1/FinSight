@@ -1,0 +1,223 @@
+{
+  "entity": "PRL",
+  "source_claims": null,
+  "currency": "PKR",
+  "basis": "separate",
+  "period_kind": "annual",
+  "results": [
+    {
+      "claim_id": "C001",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 305.5,
+      "verified_value": 305.539679,
+      "unit": "PKR_billion",
+      "period": "FY2024",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 305.5 PKR_billion agrees with cleaned Revenue 305.54 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "PRL-FY2024-Revenue"
+      ],
+      "source": "AR2024",
+      "pdf_page": 108,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C002",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 1.33,
+      "verified_value": 1.3293314352143442,
+      "unit": "%",
+      "period": "FY2024",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 1.33 % agrees with computed NetProfitMargin 1.329331435 (rounded 1.33) within tolerance 0.005",
+      "evidence_ids": [
+        "PRL-FY2024-NetProfitMargin",
+        "PRL-FY2024-NetIncome",
+        "PRL-FY2024-Revenue"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 108,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C003",
+      "metric": "Current ratio",
+      "metric_key": "CurrentRatio",
+      "claimed_value": 0.98,
+      "verified_value": 0.984604923332447,
+      "unit": "x",
+      "period": "FY2024",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 0.98 x agrees with computed CurrentRatio 0.9846049233 (rounded 0.98) within tolerance 0.005",
+      "evidence_ids": [
+        "PRL-FY2024-CurrentRatio",
+        "PRL-FY2024-CurrentAssets",
+        "PRL-FY2024-CurrentLiabilities"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 107,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C004",
+      "metric": "Net income",
+      "metric_key": "NetIncome",
+      "claimed_value": 4.1,
+      "verified_value": 4.061635,
+      "unit": "PKR_billion",
+      "period": "FY2024",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 4.1 PKR_billion agrees with cleaned NetIncome 4.06163 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "PRL-FY2024-NetIncome"
+      ],
+      "source": "AR2024",
+      "pdf_page": 108,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C005",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 4.94,
+      "verified_value": 4.939864128089236,
+      "unit": "%",
+      "period": "FY2024",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 4.94 % agrees with computed GrossProfitMargin 4.939864128 (rounded 4.94) within tolerance 0.005",
+      "evidence_ids": [
+        "PRL-FY2024-GrossProfitMargin",
+        "PRL-FY2024-GrossProfit",
+        "PRL-FY2024-Revenue"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 108,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C006",
+      "metric": "Current ratio",
+      "metric_key": "CurrentRatio",
+      "claimed_value": 0.98,
+      "verified_value": 0.984604923332447,
+      "unit": "x",
+      "period": "FY2024",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 0.98 x agrees with computed CurrentRatio 0.9846049233 (rounded 0.98) within tolerance 0.005",
+      "evidence_ids": [
+        "PRL-FY2024-CurrentRatio",
+        "PRL-FY2024-CurrentAssets",
+        "PRL-FY2024-CurrentLiabilities"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 107,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    }
+  ],
+  "summary": {
+    "total_claims": 6,
+    "supported": 6,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0
+  },
+  "note": "Initial verification compares extracted claims to cleaned source facts and independently computed metrics. No LLM was used for numerical checks.",
+  "logical_consistency": {
+    "issue_count": 0,
+    "issues": [],
+    "passed": true
+  }
+}

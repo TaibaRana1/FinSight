@@ -1,0 +1,474 @@
+{
+  "label": "FINSIGHT FINANCIAL ANALYSIS REPORT",
+  "disclaimer": "FinSight evidence-grounded analysis report. Not an official filing; not personalized investment advice.",
+  "generation_mode": "multi_agent_deterministic",
+  "mode_note": "Fallback deterministic Writer Agent used (no ANTHROPIC_API_KEY / anthropic package). This is NOT an LLM-generated report.",
+  "generated_at": "2026-12-08T06:59:53.391207+00:00",
+  "company": {
+    "entity": "KOHC",
+    "name": "Kohat Cement Company Limited",
+    "exchange": "PSX",
+    "basis": "separate"
+  },
+  "periods": [
+    "FY2022",
+    "FY2023"
+  ],
+  "comparison": "FY2023 vs FY2022",
+  "currency": "PKR",
+  "period_kind": "annual",
+  "inputs": {
+    "cleaned": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\KOHC\\FY2023\\KOHC_FY2023_cleaned.json",
+    "metrics": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\KOHC\\FY2023\\KOHC_FY2023_metrics.json",
+    "reference": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\KOHC\\FY2023\\KOHC_FY2023_independent_reference.json"
+  },
+  "agents": {
+    "retriever_evidence_ids": 29,
+    "reasoning_insight_count": 5,
+    "consistency": {
+      "issue_count": 0,
+      "unsupported_count": 0,
+      "high_severity": 0
+    },
+    "writer_mode": "multi_agent_deterministic"
+  },
+  "agent_traces": {
+    "reasoning": {
+      "agent": "reasoning",
+      "insights": [
+        {
+          "category": "performance",
+          "text": "Revenue increased by 18.39% in FY2023 versus FY2022 (Python-computed growth; formula=(FY2023 Revenue - FY2022 Revenue) / abs(FY2022 Revenue) * 100).",
+          "evidence_ids": [
+            "KOHC-FY2023-RevenueGrowth",
+            "KOHC-FY2023-Revenue",
+            "KOHC-FY2022-Revenue"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "profitability",
+          "text": "Gross profit margin moved from 29.84% in FY2022 to 26.8% in FY2023 (change -3.04 percentage points).",
+          "evidence_ids": [
+            "KOHC-FY2023-GrossProfitMargin",
+            "KOHC-FY2022-GrossProfitMargin"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "profitability",
+          "text": "Net profit margin moved from 15.28% in FY2022 to 14.96% in FY2023 (change -0.32 percentage points).",
+          "evidence_ids": [
+            "KOHC-FY2023-NetProfitMargin",
+            "KOHC-FY2022-NetProfitMargin"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "solvency",
+          "text": "Debt-to-equity (total liabilities/equity) was 0.52x in FY2023 versus 0.59x in FY2022.",
+          "evidence_ids": [
+            "KOHC-FY2023-DebtToEquity",
+            "KOHC-FY2022-DebtToEquity"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "liquidity",
+          "text": "Current ratio was 2.31x in FY2023 versus 1.87x in FY2022.",
+          "evidence_ids": [
+            "KOHC-FY2023-CurrentRatio",
+            "KOHC-FY2022-CurrentRatio"
+          ],
+          "claim_type": "interpretation"
+        }
+      ],
+      "anomalies": [],
+      "risk_factors": [
+        {
+          "level": "moderate_disclosure",
+          "text": "No formula-level anomalies detected in the available annual evidence. This does not eliminate operational, currency, concentration, or market risks that are outside the current evidence store.",
+          "evidence_ids": []
+        }
+      ],
+      "investment_stance": {
+        "allowed": true,
+        "stance": "neutral_to_constructive_on_historicals_only",
+        "rationale": "Historical annuals show positive revenue growth and current ratio above 1.0x, but this is not a buy/sell recommendation. Outlook is descriptive of verified historicals only.",
+        "evidence_ids": [
+          "KOHC-FY2023-RevenueGrowth",
+          "KOHC-FY2023-CurrentRatio"
+        ]
+      },
+      "key_figures": {
+        "revenue_fy2025": {
+          "kind": "source_fact",
+          "entity": "KOHC",
+          "metric": "Revenue",
+          "period": "FY2023",
+          "value": 38921635350.0,
+          "unit": "PKR",
+          "evidence_id": "KOHC-FY2023-Revenue",
+          "source": "AR2023",
+          "pdf_page": 54,
+          "provenance": "reported",
+          "unit_scale_factor": 1.0
+        },
+        "revenue_fy2024": {
+          "kind": "source_fact",
+          "entity": "KOHC",
+          "metric": "Revenue",
+          "period": "FY2022",
+          "value": 32876949179.0,
+          "unit": "PKR",
+          "evidence_id": "KOHC-FY2022-Revenue",
+          "source": "AR2023",
+          "pdf_page": 54,
+          "provenance": "reported",
+          "unit_scale_factor": 1.0
+        },
+        "net_income_fy2025": {
+          "kind": "source_fact",
+          "entity": "KOHC",
+          "metric": "NetIncome",
+          "period": "FY2023",
+          "value": 5820751145.0,
+          "unit": "PKR",
+          "evidence_id": "KOHC-FY2023-NetIncome",
+          "source": "AR2023",
+          "pdf_page": 54,
+          "provenance": "reported",
+          "unit_scale_factor": 1.0
+        },
+        "net_income_fy2024": {
+          "kind": "source_fact",
+          "entity": "KOHC",
+          "metric": "NetIncome",
+          "period": "FY2022",
+          "value": 5024280260.0,
+          "unit": "PKR",
+          "evidence_id": "KOHC-FY2022-NetIncome",
+          "source": "AR2023",
+          "pdf_page": 54,
+          "provenance": "reported",
+          "unit_scale_factor": 1.0
+        },
+        "revenue_growth_fy2025": {
+          "kind": "computed_metric",
+          "metric": "RevenueGrowth",
+          "period": "FY2023",
+          "value": 18.385787981997474,
+          "rounded": 18.39,
+          "unit": "percent",
+          "formula": "(FY2023 Revenue - FY2022 Revenue) / abs(FY2022 Revenue) * 100",
+          "inputs": [
+            "KOHC-FY2023-Revenue",
+            "KOHC-FY2022-Revenue"
+          ],
+          "evidence_id": "KOHC-FY2023-RevenueGrowth",
+          "source": "computed"
+        },
+        "gross_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "GrossProfitMargin",
+          "period": "FY2023",
+          "value": 26.80435681898962,
+          "rounded": 26.8,
+          "unit": "percent",
+          "formula": "GrossProfit / Revenue * 100",
+          "inputs": [
+            "KOHC-FY2023-GrossProfit",
+            "KOHC-FY2023-Revenue"
+          ],
+          "evidence_id": "KOHC-FY2023-GrossProfitMargin",
+          "source": "computed"
+        },
+        "net_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "NetProfitMargin",
+          "period": "FY2023",
+          "value": 14.955052871384552,
+          "rounded": 14.96,
+          "unit": "percent",
+          "formula": "NetIncome / Revenue * 100",
+          "inputs": [
+            "KOHC-FY2023-NetIncome",
+            "KOHC-FY2023-Revenue"
+          ],
+          "evidence_id": "KOHC-FY2023-NetProfitMargin",
+          "source": "computed"
+        },
+        "debt_to_equity_fy2025": {
+          "kind": "computed_metric",
+          "metric": "DebtToEquity",
+          "period": "FY2023",
+          "value": 0.5188594676127575,
+          "rounded": 0.52,
+          "unit": "ratio",
+          "formula": "TotalLiabilities / TotalEquity",
+          "inputs": [
+            "KOHC-FY2023-TotalLiabilities",
+            "KOHC-FY2023-TotalEquity"
+          ],
+          "evidence_id": "KOHC-FY2023-DebtToEquity",
+          "source": "computed"
+        },
+        "current_ratio_fy2025": {
+          "kind": "computed_metric",
+          "metric": "CurrentRatio",
+          "period": "FY2023",
+          "value": 2.311570515459215,
+          "rounded": 2.31,
+          "unit": "ratio",
+          "formula": "CurrentAssets / CurrentLiabilities",
+          "inputs": [
+            "KOHC-FY2023-CurrentAssets",
+            "KOHC-FY2023-CurrentLiabilities"
+          ],
+          "evidence_id": "KOHC-FY2023-CurrentRatio",
+          "source": "computed"
+        }
+      }
+    },
+    "consistency": {
+      "agent": "consistency",
+      "passed": true,
+      "issues": [],
+      "unsupported_conclusions": [],
+      "cross_source_differences": [],
+      "independence_limited": false,
+      "summary": {
+        "issue_count": 0,
+        "unsupported_count": 0,
+        "high_severity": 0
+      }
+    }
+  },
+  "report_text": "FINSIGHT FINANCIAL ANALYSIS REPORT\nGeneration mode: multi_agent_deterministic\nThis report is produced by FinSight's evidence-grounded pipeline. It is not an official company filing and is not personalized investment advice.\nCompany: Kohat Cement Company Limited (KOHC)\nBasis: separate\nCurrency: PKR\nPeriods covered: FY2023 compared with FY2022\n\n1. Executive Summary\nIn FY2023, Kohat Cement Company Limited reported separate revenue of PKR 38.9 billion [KOHC-FY2023-Revenue] with revenue growth of 18.39% versus FY2022 [KOHC-FY2023-RevenueGrowth]. Net profit margin was 14.96% [KOHC-FY2023-NetProfitMargin] and the current ratio was 2.31x [KOHC-FY2023-CurrentRatio].\n\n2. Company and Reporting Period Overview\nKohat Cement Company Limited (KOHC) is analysed on a separate annual basis in PKR. This report uses FinSight cleaned statement facts and Python-computed ratios only. Quarterly figures are not mixed into the annual comparison.\n\n3. Financial Performance Analysis\nRevenue was PKR 38.9 billion in FY2023 [KOHC-FY2023-Revenue] compared with PKR 32.9 billion in FY2022 [KOHC-FY2022-Revenue]. Profit for the year was PKR 5.8 billion in FY2023 [KOHC-FY2023-NetIncome] compared with PKR 5.0 billion in FY2022 [KOHC-FY2022-NetIncome]. Gross profit margin was 26.80% [KOHC-FY2023-GrossProfitMargin] and net profit margin was 14.96% [KOHC-FY2023-NetProfitMargin] in FY2023.\n\n4. Revenue and Profitability Analysis\nRevenue increased by 18.39% in FY2023 versus FY2022 (Python-computed growth; formula=(FY2023 Revenue - FY2022 Revenue) / abs(FY2022 Revenue) * 100). [KOHC-FY2023-RevenueGrowth KOHC-FY2023-Revenue KOHC-FY2022-Revenue] Gross profit margin moved from 29.84% in FY2022 to 26.8% in FY2023 (change -3.04 percentage points). [KOHC-FY2023-GrossProfitMargin KOHC-FY2022-GrossProfitMargin] Net profit margin moved from 15.28% in FY2022 to 14.96% in FY2023 (change -0.32 percentage points). [KOHC-FY2023-NetProfitMargin KOHC-FY2022-NetProfitMargin]\n\n5. Financial Ratio Analysis\nDebt-to-equity (total liabilities / total equity) was 0.52x in FY2023 [KOHC-FY2023-DebtToEquity], compared with 0.59x in FY2022 [KOHC-FY2022-DebtToEquity]. Current ratio was 2.31x in FY2023 [KOHC-FY2023-CurrentRatio], compared with 1.87x in FY2022 [KOHC-FY2022-CurrentRatio].\n\n6. Year-over-Year Comparisons\nGross profit margin was 26.80% in FY2023 [KOHC-FY2023-GrossProfitMargin], compared with 29.84% in FY2022 [KOHC-FY2022-GrossProfitMargin]. Net profit margin was 14.96% in FY2023 [KOHC-FY2023-NetProfitMargin], compared with 15.28% in FY2022 [KOHC-FY2022-NetProfitMargin]. Revenue increased by 18.39% in FY2023 versus FY2022 (Python-computed growth; formula=(FY2023 Revenue - FY2022 Revenue) / abs(FY2022 Revenue) * 100). Gross profit margin moved from 29.84% in FY2022 to 26.8% in FY2023 (change -3.04 percentage points). Net profit margin moved from 15.28% in FY2022 to 14.96% in FY2023 (change -0.32 percentage points). Debt-to-equity (total liabilities/equity) was 0.52x in FY2023 versus 0.59x in FY2022. Current ratio was 2.31x in FY2023 versus 1.87x in FY2022.\n\n7. Liquidity and Solvency Analysis\nDebt-to-equity (total liabilities/equity) was 0.52x in FY2023 versus 0.59x in FY2022. Current ratio was 2.31x in FY2023 versus 1.87x in FY2022.\n\n8. Risk Assessment\n[moderate_disclosure] No formula-level anomalies detected in the available annual evidence. This does not eliminate operational, currency, concentration, or market risks that are outside the current evidence store.\n\n9. Market and Industry Insights\nNo supporting news, market, or industry evidence is available in the current packet. This section is omitted from decision support.\n\n10. Investment Outlook and Recommendations\nStance: neutral_to_constructive_on_historicals_only. Historical annuals show positive revenue growth and current ratio above 1.0x, but this is not a buy/sell recommendation. Outlook is descriptive of verified historicals only. Evidence: KOHC-FY2023-RevenueGrowth, KOHC-FY2023-CurrentRatio.\n\n11. Limitations and Uncertainty\nAll numerical claims are restricted to FinSight cleaned facts and Python-computed metrics. LLM components (when enabled) may only narrate provided evidence. Derived figures (not printed in the filing, computed from printed lines): FY2023 TotalLiabilities = TotalAssets - TotalEquity; FY2022 TotalLiabilities = TotalAssets - TotalEquity.\n\n12. References and Evidence Citations\nKOHC-FY2022-CostOfRevenue, KOHC-FY2022-CurrentAssets, KOHC-FY2022-CurrentLiabilities, KOHC-FY2022-CurrentRatio, KOHC-FY2022-DebtToEquity, KOHC-FY2022-GrossProfit, KOHC-FY2022-GrossProfitMargin, KOHC-FY2022-NetIncome, KOHC-FY2022-NetProfitMargin, KOHC-FY2022-OperatingProfit, KOHC-FY2022-Revenue, KOHC-FY2022-TotalAssets, KOHC-FY2022-TotalEquity, KOHC-FY2022-TotalLiabilities, KOHC-FY2023-CostOfRevenue, KOHC-FY2023-CurrentAssets, KOHC-FY2023-CurrentLiabilities, KOHC-FY2023-CurrentRatio, KOHC-FY2023-DebtToEquity, KOHC-FY2023-GrossProfit, KOHC-FY2023-GrossProfitMargin, KOHC-FY2023-NetIncome, KOHC-FY2023-NetProfitMargin, KOHC-FY2023-OperatingProfit, KOHC-FY2023-Revenue, KOHC-FY2023-RevenueGrowth, KOHC-FY2023-TotalAssets, KOHC-FY2023-TotalEquity, KOHC-FY2023-TotalLiabilities\n",
+  "claims": [
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2023",
+      "value": 38921635350.0,
+      "display": "PKR 38.9 billion",
+      "unit": "PKR",
+      "evidence_id": "KOHC-FY2023-Revenue",
+      "source": "AR2023",
+      "pdf_page": 54
+    },
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2022",
+      "value": 32876949179.0,
+      "display": "PKR 32.9 billion",
+      "unit": "PKR",
+      "evidence_id": "KOHC-FY2022-Revenue",
+      "source": "AR2023",
+      "pdf_page": 54
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2023",
+      "value": 5820751145.0,
+      "display": "PKR 5.8 billion",
+      "unit": "PKR",
+      "evidence_id": "KOHC-FY2023-NetIncome",
+      "source": "AR2023",
+      "pdf_page": 54
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2022",
+      "value": 5024280260.0,
+      "display": "PKR 5.0 billion",
+      "unit": "PKR",
+      "evidence_id": "KOHC-FY2022-NetIncome",
+      "source": "AR2023",
+      "pdf_page": 54
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "RevenueGrowth",
+      "period": "FY2023",
+      "value": 18.39,
+      "raw_value": 18.385787981997474,
+      "display": "18.39%",
+      "unit": "percent",
+      "evidence_id": "KOHC-FY2023-RevenueGrowth",
+      "input_evidence_ids": [
+        "KOHC-FY2023-Revenue",
+        "KOHC-FY2022-Revenue"
+      ],
+      "formula": "(FY2023 Revenue - FY2022 Revenue) / abs(FY2022 Revenue) * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2023",
+      "value": 26.8,
+      "raw_value": 26.80435681898962,
+      "display": "26.80%",
+      "unit": "percent",
+      "evidence_id": "KOHC-FY2023-GrossProfitMargin",
+      "input_evidence_ids": [
+        "KOHC-FY2023-GrossProfit",
+        "KOHC-FY2023-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2022",
+      "value": 29.84,
+      "raw_value": 29.843914213509876,
+      "display": "29.84%",
+      "unit": "percent",
+      "evidence_id": "KOHC-FY2022-GrossProfitMargin",
+      "input_evidence_ids": [
+        "KOHC-FY2022-GrossProfit",
+        "KOHC-FY2022-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2023",
+      "value": 14.96,
+      "raw_value": 14.955052871384552,
+      "display": "14.96%",
+      "unit": "percent",
+      "evidence_id": "KOHC-FY2023-NetProfitMargin",
+      "input_evidence_ids": [
+        "KOHC-FY2023-NetIncome",
+        "KOHC-FY2023-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2022",
+      "value": 15.28,
+      "raw_value": 15.282075695786384,
+      "display": "15.28%",
+      "unit": "percent",
+      "evidence_id": "KOHC-FY2022-NetProfitMargin",
+      "input_evidence_ids": [
+        "KOHC-FY2022-NetIncome",
+        "KOHC-FY2022-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "DebtToEquity",
+      "period": "FY2023",
+      "value": 0.52,
+      "raw_value": 0.5188594676127575,
+      "display": "0.52x",
+      "unit": "ratio",
+      "evidence_id": "KOHC-FY2023-DebtToEquity",
+      "input_evidence_ids": [
+        "KOHC-FY2023-TotalLiabilities",
+        "KOHC-FY2023-TotalEquity"
+      ],
+      "formula": "TotalLiabilities / TotalEquity",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "DebtToEquity",
+      "period": "FY2022",
+      "value": 0.59,
+      "raw_value": 0.5910708889696488,
+      "display": "0.59x",
+      "unit": "ratio",
+      "evidence_id": "KOHC-FY2022-DebtToEquity",
+      "input_evidence_ids": [
+        "KOHC-FY2022-TotalLiabilities",
+        "KOHC-FY2022-TotalEquity"
+      ],
+      "formula": "TotalLiabilities / TotalEquity",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2023",
+      "value": 2.31,
+      "raw_value": 2.311570515459215,
+      "display": "2.31x",
+      "unit": "ratio",
+      "evidence_id": "KOHC-FY2023-CurrentRatio",
+      "input_evidence_ids": [
+        "KOHC-FY2023-CurrentAssets",
+        "KOHC-FY2023-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2022",
+      "value": 1.87,
+      "raw_value": 1.8735085276109809,
+      "display": "1.87x",
+      "unit": "ratio",
+      "evidence_id": "KOHC-FY2022-CurrentRatio",
+      "input_evidence_ids": [
+        "KOHC-FY2022-CurrentAssets",
+        "KOHC-FY2022-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    }
+  ],
+  "evidence_ids": [
+    "KOHC-FY2023-Revenue",
+    "KOHC-FY2022-Revenue",
+    "KOHC-FY2023-NetIncome",
+    "KOHC-FY2022-NetIncome",
+    "KOHC-FY2023-RevenueGrowth",
+    "KOHC-FY2023-GrossProfitMargin",
+    "KOHC-FY2023-GrossProfit",
+    "KOHC-FY2022-GrossProfitMargin",
+    "KOHC-FY2022-GrossProfit",
+    "KOHC-FY2023-NetProfitMargin",
+    "KOHC-FY2022-NetProfitMargin",
+    "KOHC-FY2023-DebtToEquity",
+    "KOHC-FY2023-TotalLiabilities",
+    "KOHC-FY2023-TotalEquity",
+    "KOHC-FY2022-DebtToEquity",
+    "KOHC-FY2022-TotalLiabilities",
+    "KOHC-FY2022-TotalEquity",
+    "KOHC-FY2023-CurrentRatio",
+    "KOHC-FY2023-CurrentAssets",
+    "KOHC-FY2023-CurrentLiabilities",
+    "KOHC-FY2022-CurrentRatio",
+    "KOHC-FY2022-CurrentAssets",
+    "KOHC-FY2022-CurrentLiabilities"
+  ],
+  "headline_metrics_fy2025": {
+    "RevenueGrowth": 18.39,
+    "GrossProfitMargin": 26.8,
+    "NetProfitMargin": 14.96,
+    "DebtToEquity": 0.52,
+    "CurrentRatio": 2.31
+  },
+  "current_period": "FY2023",
+  "prior_period": "FY2022",
+  "verification_feedback_applied": false,
+  "llm_available": false
+}

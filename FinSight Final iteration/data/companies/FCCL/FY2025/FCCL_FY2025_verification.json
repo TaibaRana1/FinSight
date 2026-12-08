@@ -1,0 +1,591 @@
+{
+  "entity": "FCCL",
+  "source_claims": null,
+  "currency": "PKR",
+  "basis": "separate",
+  "period_kind": "annual",
+  "results": [
+    {
+      "claim_id": "C001",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 89.0,
+      "verified_value": 88.956328,
+      "unit": "PKR_billion",
+      "period": "FY2025",
+      "comparison_period": "FY2024",
+      "value_basis": null,
+      "source_filing": "AR2025",
+      "status": "Supported",
+      "reason": "Claimed 89.0 PKR_billion agrees with cleaned Revenue 88.9563 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "FCCL-FY2025-Revenue"
+      ],
+      "source": "AR2025",
+      "pdf_page": 246,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2025",
+        "evidence_period": "FY2025",
+        "comparison_period": "FY2024",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C002",
+      "metric": "Revenue growth",
+      "metric_key": "RevenueGrowth",
+      "claimed_value": 11.16,
+      "verified_value": 11.15896931088566,
+      "unit": "%",
+      "period": "FY2025",
+      "comparison_period": "FY2024",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 11.16 % agrees with computed RevenueGrowth 11.15896931 (rounded 11.16) within tolerance 0.005",
+      "evidence_ids": [
+        "FCCL-FY2025-RevenueGrowth",
+        "FCCL-FY2025-Revenue",
+        "FCCL-FY2024-Revenue"
+      ],
+      "source": "computed:AR2025",
+      "pdf_page": 246,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2025",
+        "evidence_period": "FY2025",
+        "comparison_period": "FY2024",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C003",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 14.98,
+      "verified_value": 14.980611609777778,
+      "unit": "%",
+      "period": "FY2025",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 14.98 % agrees with computed NetProfitMargin 14.98061161 (rounded 14.98) within tolerance 0.005",
+      "evidence_ids": [
+        "FCCL-FY2025-NetProfitMargin",
+        "FCCL-FY2025-NetIncome",
+        "FCCL-FY2025-Revenue"
+      ],
+      "source": "computed:AR2025",
+      "pdf_page": 246,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2025",
+        "evidence_period": "FY2025",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C004",
+      "metric": "Current ratio",
+      "metric_key": "CurrentRatio",
+      "claimed_value": 1.32,
+      "verified_value": 1.3210140828410362,
+      "unit": "x",
+      "period": "FY2025",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 1.32 x agrees with computed CurrentRatio 1.321014083 (rounded 1.32) within tolerance 0.005",
+      "evidence_ids": [
+        "FCCL-FY2025-CurrentRatio",
+        "FCCL-FY2025-CurrentAssets",
+        "FCCL-FY2025-CurrentLiabilities"
+      ],
+      "source": "computed:AR2025",
+      "pdf_page": 245,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2025",
+        "evidence_period": "FY2025",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C005",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 89.0,
+      "verified_value": 88.956328,
+      "unit": "PKR_billion",
+      "period": "FY2025",
+      "comparison_period": "FY2024",
+      "value_basis": null,
+      "source_filing": "AR2025",
+      "status": "Supported",
+      "reason": "Claimed 89.0 PKR_billion agrees with cleaned Revenue 88.9563 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "FCCL-FY2025-Revenue"
+      ],
+      "source": "AR2025",
+      "pdf_page": 246,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2025",
+        "evidence_period": "FY2025",
+        "comparison_period": "FY2024",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C006",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 80.0,
+      "verified_value": 80.026226,
+      "unit": "PKR_billion",
+      "period": "FY2024",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2025",
+      "status": "Supported",
+      "reason": "Claimed 80.0 PKR_billion agrees with cleaned Revenue [restated] 80.0262 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "FCCL-FY2024-Revenue"
+      ],
+      "source": "AR2025",
+      "pdf_page": 246,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C007",
+      "metric": "Net income",
+      "metric_key": "NetIncome",
+      "claimed_value": 13.3,
+      "verified_value": 13.326202,
+      "unit": "PKR_billion",
+      "period": "FY2025",
+      "comparison_period": "FY2024",
+      "value_basis": null,
+      "source_filing": "AR2025",
+      "status": "Supported",
+      "reason": "Claimed 13.3 PKR_billion agrees with cleaned NetIncome 13.3262 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "FCCL-FY2025-NetIncome"
+      ],
+      "source": "AR2025",
+      "pdf_page": 246,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2025",
+        "evidence_period": "FY2025",
+        "comparison_period": "FY2024",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C008",
+      "metric": "Net income",
+      "metric_key": "NetIncome",
+      "claimed_value": 8.2,
+      "verified_value": 8.223116,
+      "unit": "PKR_billion",
+      "period": "FY2024",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2025",
+      "status": "Supported",
+      "reason": "Claimed 8.2 PKR_billion agrees with cleaned NetIncome [restated] 8.22312 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "FCCL-FY2024-NetIncome"
+      ],
+      "source": "AR2025",
+      "pdf_page": 246,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C009",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 35.49,
+      "verified_value": 35.49084220292906,
+      "unit": "%",
+      "period": "FY2025",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 35.49 % agrees with computed GrossProfitMargin 35.4908422 (rounded 35.49) within tolerance 0.005",
+      "evidence_ids": [
+        "FCCL-FY2025-GrossProfitMargin",
+        "FCCL-FY2025-GrossProfit",
+        "FCCL-FY2025-Revenue"
+      ],
+      "source": "computed:AR2025",
+      "pdf_page": 246,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2025",
+        "evidence_period": "FY2025",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C010",
+      "metric": "Debt-to-equity",
+      "metric_key": "DebtToEquity",
+      "claimed_value": 2.5,
+      "verified_value": 2.5015454282991585,
+      "unit": "x",
+      "period": "FY2025",
+      "comparison_period": "FY2024",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 2.5 x agrees with computed DebtToEquity 2.501545428 (rounded 2.5) within tolerance 0.005",
+      "evidence_ids": [
+        "FCCL-FY2025-DebtToEquity",
+        "FCCL-FY2025-TotalLiabilities",
+        "FCCL-FY2025-TotalEquity"
+      ],
+      "source": "computed:AR2025",
+      "pdf_page": 245,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2025",
+        "evidence_period": "FY2025",
+        "comparison_period": "FY2024",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C011",
+      "metric": "Debt-to-equity",
+      "metric_key": "DebtToEquity",
+      "claimed_value": 2.12,
+      "verified_value": 2.1165322225613585,
+      "unit": "x",
+      "period": "FY2024",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2025",
+      "status": "Supported",
+      "reason": "Claimed 2.12 x agrees with computed DebtToEquity [restated] 2.116532223 (rounded 2.12) within tolerance 0.005",
+      "evidence_ids": [
+        "FCCL-FY2024-DebtToEquity",
+        "FCCL-FY2024-TotalLiabilities",
+        "FCCL-FY2024-TotalEquity"
+      ],
+      "source": "computed:AR2025",
+      "pdf_page": 245,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C012",
+      "metric": "Current ratio",
+      "metric_key": "CurrentRatio",
+      "claimed_value": 1.32,
+      "verified_value": 1.3210140828410362,
+      "unit": "x",
+      "period": "FY2025",
+      "comparison_period": "FY2024",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 1.32 x agrees with computed CurrentRatio 1.321014083 (rounded 1.32) within tolerance 0.005",
+      "evidence_ids": [
+        "FCCL-FY2025-CurrentRatio",
+        "FCCL-FY2025-CurrentAssets",
+        "FCCL-FY2025-CurrentLiabilities"
+      ],
+      "source": "computed:AR2025",
+      "pdf_page": 245,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2025",
+        "evidence_period": "FY2025",
+        "comparison_period": "FY2024",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C013",
+      "metric": "Current ratio",
+      "metric_key": "CurrentRatio",
+      "claimed_value": 0.96,
+      "verified_value": 0.9597477311673012,
+      "unit": "x",
+      "period": "FY2024",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2025",
+      "status": "Supported",
+      "reason": "Claimed 0.96 x agrees with computed CurrentRatio [restated] 0.9597477312 (rounded 0.96) within tolerance 0.005",
+      "evidence_ids": [
+        "FCCL-FY2024-CurrentRatio",
+        "FCCL-FY2024-CurrentAssets",
+        "FCCL-FY2024-CurrentLiabilities"
+      ],
+      "source": "computed:AR2025",
+      "pdf_page": 245,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C014",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 35.49,
+      "verified_value": 35.49084220292906,
+      "unit": "%",
+      "period": "FY2025",
+      "comparison_period": "FY2024",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 35.49 % agrees with computed GrossProfitMargin 35.4908422 (rounded 35.49) within tolerance 0.005",
+      "evidence_ids": [
+        "FCCL-FY2025-GrossProfitMargin",
+        "FCCL-FY2025-GrossProfit",
+        "FCCL-FY2025-Revenue"
+      ],
+      "source": "computed:AR2025",
+      "pdf_page": 246,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2025",
+        "evidence_period": "FY2025",
+        "comparison_period": "FY2024",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C015",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 32.09,
+      "verified_value": 32.089986350224734,
+      "unit": "%",
+      "period": "FY2024",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2025",
+      "status": "Supported",
+      "reason": "Claimed 32.09 % agrees with computed GrossProfitMargin [restated] 32.08998635 (rounded 32.09) within tolerance 0.005",
+      "evidence_ids": [
+        "FCCL-FY2024-GrossProfitMargin",
+        "FCCL-FY2024-GrossProfit",
+        "FCCL-FY2024-Revenue"
+      ],
+      "source": "computed:AR2025",
+      "pdf_page": 246,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C016",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 14.98,
+      "verified_value": 14.980611609777778,
+      "unit": "%",
+      "period": "FY2025",
+      "comparison_period": "FY2024",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 14.98 % agrees with computed NetProfitMargin 14.98061161 (rounded 14.98) within tolerance 0.005",
+      "evidence_ids": [
+        "FCCL-FY2025-NetProfitMargin",
+        "FCCL-FY2025-NetIncome",
+        "FCCL-FY2025-Revenue"
+      ],
+      "source": "computed:AR2025",
+      "pdf_page": 246,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2025",
+        "evidence_period": "FY2025",
+        "comparison_period": "FY2024",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C017",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 10.28,
+      "verified_value": 10.275526425549545,
+      "unit": "%",
+      "period": "FY2024",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2025",
+      "status": "Supported",
+      "reason": "Claimed 10.28 % agrees with computed NetProfitMargin [restated] 10.27552643 (rounded 10.28) within tolerance 0.005",
+      "evidence_ids": [
+        "FCCL-FY2024-NetProfitMargin",
+        "FCCL-FY2024-NetIncome",
+        "FCCL-FY2024-Revenue"
+      ],
+      "source": "computed:AR2025",
+      "pdf_page": 246,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    }
+  ],
+  "summary": {
+    "total_claims": 17,
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0
+  },
+  "note": "Initial verification compares extracted claims to cleaned source facts and independently computed metrics. No LLM was used for numerical checks.",
+  "logical_consistency": {
+    "issue_count": 0,
+    "issues": [],
+    "passed": true
+  }
+}

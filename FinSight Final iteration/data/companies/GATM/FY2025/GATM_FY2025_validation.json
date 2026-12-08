@@ -1,0 +1,67 @@
+{
+  "entity": "GATM",
+  "passed": true,
+  "error_count": 0,
+  "warning_count": 5,
+  "info_count": 1,
+  "errors": [],
+  "warnings": [
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2025.TotalLiabilities not available: not reported in Stage B for this basis/period",
+      "period": "FY2025",
+      "metric": "TotalLiabilities",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2025.TotalEquity not available: not reported in Stage B for this basis/period",
+      "period": "FY2025",
+      "metric": "TotalEquity",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "single_period",
+      "message": "Only FY2025 is available: no comparative period, so growth and temporal checks are unavailable"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2025.TotalLiabilities: missing value kept as null"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2025.TotalEquity: missing value kept as null"
+    }
+  ],
+  "infos": [
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2025: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2025"
+    }
+  ],
+  "restatement_metadata": null,
+  "summary": {
+    "periods_checked": [
+      "FY2025"
+    ],
+    "fields_checked": [
+      "Revenue",
+      "CostOfRevenue",
+      "GrossProfit",
+      "NetIncome",
+      "CurrentAssets",
+      "CurrentLiabilities",
+      "TotalLiabilities",
+      "TotalEquity"
+    ],
+    "currency": "PKR",
+    "basis": "consolidated"
+  }
+}

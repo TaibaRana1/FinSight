@@ -1,0 +1,135 @@
+{
+  "entity": "DGKC",
+  "passed": true,
+  "error_count": 0,
+  "warning_count": 1,
+  "info_count": 3,
+  "errors": [],
+  "warnings": [
+    {
+      "level": "warning",
+      "code": "negative_value",
+      "message": "FY2023.NetIncome is negative: -3366054000.0",
+      "period": "FY2023",
+      "metric": "NetIncome"
+    }
+  ],
+  "infos": [
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2023: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2023"
+    },
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2022: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2022"
+    },
+    {
+      "level": "info",
+      "code": "restatement_note_preserved",
+      "message": "FY2022 restatement cross-check metadata preserved from source dataset",
+      "decision": "Use AR2023 comparative figures as the working prior-period dataset; AR2022 originals are the independent cross-check.",
+      "differences": [
+        "Revenue",
+        "CostOfRevenue"
+      ]
+    }
+  ],
+  "restatement_metadata": {
+    "source": "AR2022",
+    "schema_note": "Legacy key names: 'ar2024_original' = AR2022 original filing, 'ar2025_restated' = AR2023 comparative column.",
+    "pl_pdf_page": 199,
+    "sofp_pdf_page": 198,
+    "matches": {
+      "GrossProfit": {
+        "ar2024_original": 11325231000.0,
+        "ar2025_restated": 11325231000.0,
+        "original_pdf_page": 199,
+        "original_pdf_path": "data/raw/psx/cement/DGKC/annual/FY2022.pdf",
+        "original_observation_id": "DGKC_FY2022_CONSOL_PL_gross_profit_CUR_2022",
+        "original_value_text": "11,325,231",
+        "status": "match"
+      },
+      "NetIncome": {
+        "ar2024_original": 3382422000.0,
+        "ar2025_restated": 3382422000.0,
+        "original_pdf_page": 199,
+        "original_pdf_path": "data/raw/psx/cement/DGKC/annual/FY2022.pdf",
+        "original_observation_id": "DGKC_FY2022_CONSOL_PL_profit_after_tax_CUR_2022",
+        "original_value_text": "3,382,422",
+        "status": "match"
+      },
+      "CurrentAssets": {
+        "ar2024_original": 43595670000.0,
+        "ar2025_restated": 43595670000.0,
+        "original_pdf_page": 198,
+        "original_pdf_path": "data/raw/psx/cement/DGKC/annual/FY2022.pdf",
+        "original_observation_id": "DGKC_FY2022_CONSOL_FP_current_assets_CUR_2022",
+        "original_value_text": "43,595,670",
+        "status": "match"
+      },
+      "CurrentLiabilities": {
+        "ar2024_original": 47370341000.0,
+        "ar2025_restated": 47370341000.0,
+        "original_pdf_page": 197,
+        "original_pdf_path": "data/raw/psx/cement/DGKC/annual/FY2022.pdf",
+        "original_observation_id": "DGKC_FY2022_CONSOL_FP_current_liabilities_CUR_2022",
+        "original_value_text": "47,370,341",
+        "status": "match"
+      },
+      "TotalEquity": {
+        "ar2024_original": 72643712000.0,
+        "ar2025_restated": 72643712000.0,
+        "original_pdf_page": 197,
+        "original_pdf_path": "data/raw/psx/cement/DGKC/annual/FY2022.pdf",
+        "original_observation_id": "DGKC_FY2022_CONSOL_FP_equity_CUR_2022",
+        "original_value_text": "72,643,712",
+        "status": "match"
+      }
+    },
+    "differences": {
+      "Revenue": {
+        "ar2024_original": 62259476000.0,
+        "ar2025_restated": 61653833000.0,
+        "original_pdf_page": 199,
+        "original_pdf_path": "data/raw/psx/cement/DGKC/annual/FY2022.pdf",
+        "original_observation_id": "DGKC_FY2022_CONSOL_PL_revenue_CUR_2022",
+        "original_value_text": "62,259,476",
+        "delta": -605643000.0,
+        "status": "restated_or_reclassified_in_AR2023"
+      },
+      "CostOfRevenue": {
+        "ar2024_original": 50934245000.0,
+        "ar2025_restated": 50328602000.0,
+        "original_pdf_page": 199,
+        "original_pdf_path": "data/raw/psx/cement/DGKC/annual/FY2022.pdf",
+        "original_observation_id": "DGKC_FY2022_CONSOL_PL_cost_of_sales_CUR_2022",
+        "original_value_text": "(50,934,245)",
+        "delta": -605643000.0,
+        "status": "restated_or_reclassified_in_AR2023"
+      }
+    },
+    "decision": "Use AR2023 comparative figures as the working prior-period dataset; AR2022 originals are the independent cross-check."
+  },
+  "summary": {
+    "periods_checked": [
+      "FY2022",
+      "FY2023"
+    ],
+    "fields_checked": [
+      "Revenue",
+      "CostOfRevenue",
+      "GrossProfit",
+      "NetIncome",
+      "CurrentAssets",
+      "CurrentLiabilities",
+      "TotalLiabilities",
+      "TotalEquity"
+    ],
+    "currency": "PKR",
+    "basis": "consolidated"
+  }
+}

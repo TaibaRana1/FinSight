@@ -1,0 +1,33 @@
+{
+  "company_id": "SYS",
+  "dossier_cause_lane_enabled": false,
+  "stage_b_phase1_2_status": "completed_with_honest_insufficient_history",
+  "stage_b_years": [
+    2024
+  ],
+  "stage_b_classification_counts": {
+    "INSUFFICIENT_HISTORY": 8
+  },
+  "stage_b_priority_anomalies": 0,
+  "stage_b_insufficient_history": 8,
+  "mid2_observed_changes": 9,
+  "mid2_insufficient_data_rows": 1,
+  "sbp_external_series_change_rows": 25,
+  "documentary_findings": {
+    "with_snippets": 3,
+    "insufficient_documentary_evidence": 1
+  },
+  "remaining_gaps": [
+    "Stage B corrected_observations only cover SYS FY2023\u2013FY2024 (both bases).",
+    "Robust Phase-2 modified-z baselines generally need \u22653 comparable years on-track.",
+    "SBP FSA FY19\u2013FY25 improves temporal coverage but is an external series (scale/basis) and is not Stage B observation-linked.",
+    "Mid-2 cleaned SYS currently exposes consolidated FY2022 comparative + FY2023/FY2024 (and metrics headline FY2025) \u2014 not a drop-in Causes Phase 1\u20136 freeze without Stage B ingest.",
+    "Local SYS annual PDFs were not found in-repo at research time; Mid-2 artefacts reference expansion PDF paths that may be external to this checkout."
+  ],
+  "honesty_rules_applied": [
+    "Never mark unresearched as completed.",
+    "Distinguish insufficient historical data from completed-with-no-findings.",
+    "Do not fabricate causes; documentary snippets are contextual only.",
+    "Do not enable SYS Causes dossier lane until Stage B coverage + Phases 3\u20136 are genuinely complete."
+  ]
+}

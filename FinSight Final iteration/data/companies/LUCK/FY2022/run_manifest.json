@@ -1,0 +1,205 @@
+{
+  "ticker": "LUCK",
+  "period": "FY2022",
+  "prior_period": "FY2021",
+  "report_type": "company_report",
+  "basis": "consolidated",
+  "tier": 3,
+  "generated_at": "2026-12-08T07:00:08.494623+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "LUCK_FY2022_CONSOL_FP_current_assets_CMP_2021",
+    "LUCK_FY2022_CONSOL_FP_current_assets_CUR_2022",
+    "LUCK_FY2022_CONSOL_FP_current_liabilities_CMP_2021",
+    "LUCK_FY2022_CONSOL_FP_current_liabilities_CUR_2022",
+    "LUCK_FY2022_CONSOL_FP_equity_CMP_2021",
+    "LUCK_FY2022_CONSOL_FP_equity_CUR_2022",
+    "LUCK_FY2022_CONSOL_FP_total_assets_CMP_2021",
+    "LUCK_FY2022_CONSOL_FP_total_assets_CUR_2022",
+    "LUCK_FY2022_CONSOL_PL_gross_profit_CMP_2021",
+    "LUCK_FY2022_CONSOL_PL_gross_profit_CUR_2022",
+    "LUCK_FY2022_CONSOL_PL_profit_after_tax_CMP_2021",
+    "LUCK_FY2022_CONSOL_PL_profit_after_tax_CUR_2022",
+    "PHASE15_REBIND_LUCK_2022_CONSOL_cost_of_sales_current",
+    "PHASE15_REBIND_LUCK_2022_CONSOL_revenue_current"
+  ],
+  "excluded_rows": [
+    {
+      "observation_id": "LUCK_FY2022_CONSOL_PL_revenue_CUR_2022",
+      "metric": "Revenue",
+      "reason": "quarantined"
+    },
+    {
+      "observation_id": "LUCK_FY2022_CONSOL_PL_cost_of_sales_CUR_2022",
+      "metric": "CostOfRevenue",
+      "reason": "quarantined"
+    },
+    {
+      "observation_id": "LUCK_FY2022_CONSOL_PL_revenue_CMP_2021",
+      "metric": "Revenue",
+      "reason": "quarantined"
+    },
+    {
+      "observation_id": "LUCK_FY2022_CONSOL_PL_cost_of_sales_CMP_2021",
+      "metric": "CostOfRevenue",
+      "reason": "quarantined"
+    },
+    {
+      "observation_id": "PHASE15_REBIND_LUCK_2022_CONSOL_revenue_comparative",
+      "metric": "Revenue",
+      "reason": "comparative_period_label=unavailable"
+    },
+    {
+      "observation_id": "PHASE15_REBIND_LUCK_2022_CONSOL_cost_of_sales_comparative",
+      "metric": "CostOfRevenue",
+      "reason": "comparative_period_label=unavailable"
+    }
+  ],
+  "loader_notes": [
+    "FY2022 TotalLiabilities derived as TotalAssets - TotalEquity",
+    "FY2022 gross-profit identity failed; CostOfRevenue/GrossProfit withheld",
+    "FY2021 TotalLiabilities derived as TotalAssets - TotalEquity"
+  ],
+  "registry_entry": {
+    "ticker": "LUCK",
+    "name": "Lucky Cement Limited",
+    "sector": "cement",
+    "period": "FY2022",
+    "prior_period": "FY2021",
+    "basis": "consolidated",
+    "fiscal_year_end": "2022-06-30",
+    "tier": 3,
+    "eligible": true,
+    "completeness": "partial",
+    "periods_in_report": [
+      "FY2022",
+      "FY2021"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2022 annual report, comparative column",
+      "independent_prior_filing": true
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": true,
+    "source_flags": [],
+    "reasons": [
+      "missing or inconsistent required fields: FY2022 CostOfRevenue, FY2022 GrossProfit, FY2021 Revenue, FY2021 CostOfRevenue"
+    ],
+    "field_status": {
+      "FY2022": {
+        "reported": 5,
+        "derived": 1,
+        "missing": 0,
+        "inconsistent": 2
+      },
+      "FY2021": {
+        "reported": 5,
+        "derived": 1,
+        "missing": 2,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [
+      "FY2021 TotalLiabilities",
+      "FY2022 TotalLiabilities"
+    ],
+    "inconsistent_fields": [
+      "FY2022 CostOfRevenue",
+      "FY2022 GrossProfit"
+    ],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 8,
+        "moderate": 8
+      },
+      "pdfs": {
+        "data/raw/psx/cement/LUCK/annual/FY2022.pdf": "archive",
+        "data/raw/psx/cement/LUCK/annual/FY2021.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 16,
+      "text_matched": 16,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": [
+      "FY2022 TotalLiabilities derived as TotalAssets - TotalEquity",
+      "FY2022 gross-profit identity failed; CostOfRevenue/GrossProfit withheld",
+      "FY2021 TotalLiabilities derived as TotalAssets - TotalEquity"
+    ]
+  },
+  "verification_summary": {
+    "total_claims": 9,
+    "supported": 6,
+    "contradicted": 3,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 6,
+    "independent_pdf_contradicted": 3,
+    "mixed_evidence_contradicted": 0,
+    "limited_independence_supported": 0,
+    "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
+    "extraction_errors_detected": 3
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/LUCK/FY2022/LUCK_FY2022_annual.json",
+      "sha256": "c3f3f5bb58035b5eb505d2da2b92bb6bb4a7bfa5641d665acde0ad9b6266710d"
+    },
+    "clean_path": {
+      "path": "data/companies/LUCK/FY2022/LUCK_FY2022_cleaned.json",
+      "sha256": "236f674263c42380d9193f9ddeb8a44924a5bb125460bb16613195cdfadfd4ab"
+    },
+    "validation_path": {
+      "path": "data/companies/LUCK/FY2022/LUCK_FY2022_validation.json",
+      "sha256": "96037fc21ba757fcb7762f1175f69e67ce36281a9df58cb110e6727348f87ec8"
+    },
+    "metrics_path": {
+      "path": "data/companies/LUCK/FY2022/LUCK_FY2022_metrics.json",
+      "sha256": "286b3714bc36761421f6d9650fd046b94667d472b82bf509d9700b370c725a34"
+    },
+    "reference_path": {
+      "path": "data/companies/LUCK/FY2022/LUCK_FY2022_independent_reference.json",
+      "sha256": "eb6584eaa55ed9239594d3c9192e97b1eb325a9ec88a9ea032e14337af9f1986"
+    },
+    "report_txt_path": {
+      "path": "data/companies/LUCK/FY2022/LUCK_FY2022_report.txt",
+      "sha256": "1b2228cac162942ccaf2e30407e7e276ae5c0ef1336487c31f6ffb60238441e1"
+    },
+    "report_json_path": {
+      "path": "data/companies/LUCK/FY2022/LUCK_FY2022_report.json",
+      "sha256": "57dfa8ed40cb6a212eef01c5055ae68b350de4ed44a433838fcfa1d6eb7d6e66"
+    },
+    "claims_path": {
+      "path": "data/companies/LUCK/FY2022/LUCK_FY2022_claims.json",
+      "sha256": "506ac3beb0619b7191336bddaf06a95f61781bfa1119f34465cd341a64e2530a"
+    },
+    "verification_path": {
+      "path": "data/companies/LUCK/FY2022/LUCK_FY2022_verification.json",
+      "sha256": "fbb9cd2abc3d49be44ab81da868f66ec4e98c8459284ae84233de74b4770fafa"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/LUCK/FY2022/LUCK_FY2022_independent_verification.json",
+      "sha256": "70c4b3dbdcd5eaaf9ed87bc60f367424002fde1422854c2a142ff9a12ca3eb1f"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/LUCK/FY2022/LUCK_FY2022_pdf_verification.json",
+      "sha256": "b49bac8e9a2dbb5b00bff7e2f52f0afa3f3f19bb301cdf305eb2f04fef527a4e"
+    },
+    "refinement_path": {
+      "path": "data/companies/LUCK/FY2022/LUCK_FY2022_refinement.json",
+      "sha256": "109680c75f6986b3408d796e169711d29ed7773b3f1d54efaf3507d0c27daa7c"
+    },
+    "summary_path": {
+      "path": "data/companies/LUCK/FY2022/LUCK_FY2022_mid2_pipeline_summary.json",
+      "sha256": "f9b648e28543ae82d76cb8b98f14e8b06148d59b12251d6031f2dd0e01934a35"
+    }
+  }
+}

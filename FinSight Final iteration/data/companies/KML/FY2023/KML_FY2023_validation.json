@@ -1,0 +1,136 @@
+{
+  "entity": "KML",
+  "passed": true,
+  "error_count": 0,
+  "warning_count": 4,
+  "info_count": 1,
+  "errors": [],
+  "warnings": [
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2023.CostOfRevenue not available: not reported in Stage B for this basis/period",
+      "period": "FY2023",
+      "metric": "CostOfRevenue",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2022.CostOfRevenue not available: not reported in Stage B for this basis/period",
+      "period": "FY2022",
+      "metric": "CostOfRevenue",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2023.CostOfRevenue: missing value kept as null"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2022.CostOfRevenue: missing value kept as null"
+    }
+  ],
+  "infos": [
+    {
+      "level": "info",
+      "code": "restatement_note_preserved",
+      "message": "FY2022 restatement cross-check metadata preserved from source dataset",
+      "decision": "Use AR2023 comparative figures as the working prior-period dataset; AR2022 originals are the independent cross-check.",
+      "differences": []
+    }
+  ],
+  "restatement_metadata": {
+    "source": "AR2022",
+    "schema_note": "Legacy key names: 'ar2024_original' = AR2022 original filing, 'ar2025_restated' = AR2023 comparative column.",
+    "pl_pdf_page": 66,
+    "sofp_pdf_page": 65,
+    "matches": {
+      "Revenue": {
+        "ar2024_original": 21452848316.0,
+        "ar2025_restated": 21452848316.0,
+        "original_pdf_page": 66,
+        "original_pdf_path": "data/raw/psx/textile/KML/annual/FY2022.pdf",
+        "original_observation_id": "KML_FY2022_SEPARATE_PL_revenue_CUR_2022",
+        "original_value_text": "21,452,848,316",
+        "status": "match"
+      },
+      "GrossProfit": {
+        "ar2024_original": 3446673070.0,
+        "ar2025_restated": 3446673070.0,
+        "original_pdf_page": 66,
+        "original_pdf_path": "data/raw/psx/textile/KML/annual/FY2022.pdf",
+        "original_observation_id": "KML_FY2022_SEPARATE_PL_gross_profit_CUR_2022",
+        "original_value_text": "3,446,673,070",
+        "status": "match"
+      },
+      "NetIncome": {
+        "ar2024_original": 928372854.0,
+        "ar2025_restated": 928372854.0,
+        "original_pdf_page": 66,
+        "original_pdf_path": "data/raw/psx/textile/KML/annual/FY2022.pdf",
+        "original_observation_id": "KML_FY2022_SEPARATE_PL_profit_after_tax_CUR_2022",
+        "original_value_text": "928,372,854",
+        "status": "match"
+      },
+      "CurrentAssets": {
+        "ar2024_original": 8824184287.0,
+        "ar2025_restated": 8824184287.0,
+        "original_pdf_page": 65,
+        "original_pdf_path": "data/raw/psx/textile/KML/annual/FY2022.pdf",
+        "original_observation_id": "KML_FY2022_SEPARATE_FP_current_assets_CUR_2022",
+        "original_value_text": "8,824,184,287",
+        "status": "match"
+      },
+      "CurrentLiabilities": {
+        "ar2024_original": 9327529221.0,
+        "ar2025_restated": 9327529221.0,
+        "original_pdf_page": 64,
+        "original_pdf_path": "data/raw/psx/textile/KML/annual/FY2022.pdf",
+        "original_observation_id": "KML_FY2022_SEPARATE_FP_current_liabilities_CUR_2022",
+        "original_value_text": "9,327,529,221",
+        "status": "match"
+      },
+      "TotalLiabilities": {
+        "ar2024_original": 10872140507.0,
+        "ar2025_restated": 10872140507.0,
+        "original_pdf_page": 64,
+        "original_pdf_path": "data/raw/psx/textile/KML/annual/FY2022.pdf",
+        "original_observation_id": "KML_FY2022_SEPARATE_FP_total_liabilities_CUR_2022",
+        "original_value_text": "10,872,140,507",
+        "status": "match"
+      },
+      "TotalEquity": {
+        "ar2024_original": 6003620500.0,
+        "ar2025_restated": 6003620500.0,
+        "original_pdf_page": 64,
+        "original_pdf_path": "data/raw/psx/textile/KML/annual/FY2022.pdf",
+        "original_observation_id": "KML_FY2022_SEPARATE_FP_equity_CUR_2022",
+        "original_value_text": "6,003,620,500",
+        "status": "match"
+      }
+    },
+    "differences": {},
+    "decision": "Use AR2023 comparative figures as the working prior-period dataset; AR2022 originals are the independent cross-check."
+  },
+  "summary": {
+    "periods_checked": [
+      "FY2022",
+      "FY2023"
+    ],
+    "fields_checked": [
+      "Revenue",
+      "CostOfRevenue",
+      "GrossProfit",
+      "NetIncome",
+      "CurrentAssets",
+      "CurrentLiabilities",
+      "TotalLiabilities",
+      "TotalEquity"
+    ],
+    "currency": "PKR",
+    "basis": "separate"
+  }
+}

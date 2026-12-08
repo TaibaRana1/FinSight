@@ -1,0 +1,139 @@
+{
+  "entity": "KOHC",
+  "passed": true,
+  "error_count": 0,
+  "warning_count": 4,
+  "info_count": 3,
+  "errors": [],
+  "warnings": [
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2023.TotalLiabilities not available: not reported in Stage B for this basis/period",
+      "period": "FY2023",
+      "metric": "TotalLiabilities",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2023.TotalEquity not available: not reported in Stage B for this basis/period",
+      "period": "FY2023",
+      "metric": "TotalEquity",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2023.TotalLiabilities: missing value kept as null"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2023.TotalEquity: missing value kept as null"
+    }
+  ],
+  "infos": [
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2024: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2024"
+    },
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2023: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2023"
+    },
+    {
+      "level": "info",
+      "code": "restatement_note_preserved",
+      "message": "FY2023 restatement cross-check metadata preserved from source dataset",
+      "decision": "Use AR2024 comparative figures as the working prior-period dataset; AR2023 originals are the independent cross-check.",
+      "differences": []
+    }
+  ],
+  "restatement_metadata": {
+    "source": "AR2023",
+    "schema_note": "Legacy key names: 'ar2024_original' = AR2023 original filing, 'ar2025_restated' = AR2024 comparative column.",
+    "pl_pdf_page": 54,
+    "sofp_pdf_page": 53,
+    "matches": {
+      "Revenue": {
+        "ar2024_original": 38921635350.0,
+        "ar2025_restated": 38921635350.0,
+        "original_pdf_page": 54,
+        "original_pdf_path": "data/raw/psx/cement/KOHC/annual/FY2023.pdf",
+        "original_observation_id": "KOHC_FY2023_SEPARATE_PL_revenue_CUR_2023",
+        "original_value_text": "38,921,635,350",
+        "status": "match"
+      },
+      "CostOfRevenue": {
+        "ar2024_original": 28488941331.0,
+        "ar2025_restated": 28488941331.0,
+        "original_pdf_page": 54,
+        "original_pdf_path": "data/raw/psx/cement/KOHC/annual/FY2023.pdf",
+        "original_observation_id": "KOHC_FY2023_SEPARATE_PL_cost_of_sales_CUR_2023",
+        "original_value_text": "(28,488,941,331)",
+        "status": "match"
+      },
+      "GrossProfit": {
+        "ar2024_original": 10432694019.0,
+        "ar2025_restated": 10432694019.0,
+        "original_pdf_page": 54,
+        "original_pdf_path": "data/raw/psx/cement/KOHC/annual/FY2023.pdf",
+        "original_observation_id": "KOHC_FY2023_SEPARATE_PL_gross_profit_CUR_2023",
+        "original_value_text": "10,432,694,019",
+        "status": "match"
+      },
+      "NetIncome": {
+        "ar2024_original": 5820751145.0,
+        "ar2025_restated": 5820751145.0,
+        "original_pdf_page": 54,
+        "original_pdf_path": "data/raw/psx/cement/KOHC/annual/FY2023.pdf",
+        "original_observation_id": "KOHC_FY2023_SEPARATE_PL_profit_after_tax_CUR_2023",
+        "original_value_text": "5,820,751,145",
+        "status": "match"
+      },
+      "CurrentAssets": {
+        "ar2024_original": 22913376649.0,
+        "ar2025_restated": 22913376649.0,
+        "original_pdf_page": 53,
+        "original_pdf_path": "data/raw/psx/cement/KOHC/annual/FY2023.pdf",
+        "original_observation_id": "KOHC_FY2023_SEPARATE_FP_current_assets_CUR_2023",
+        "original_value_text": "22,913,376,649",
+        "status": "match"
+      },
+      "CurrentLiabilities": {
+        "ar2024_original": 9912471411.0,
+        "ar2025_restated": 9912471411.0,
+        "original_pdf_page": 52,
+        "original_pdf_path": "data/raw/psx/cement/KOHC/annual/FY2023.pdf",
+        "original_observation_id": "KOHC_FY2023_SEPARATE_FP_current_liabilities_CUR_2023",
+        "original_value_text": "9,912,471,411",
+        "status": "match"
+      }
+    },
+    "differences": {},
+    "decision": "Use AR2024 comparative figures as the working prior-period dataset; AR2023 originals are the independent cross-check."
+  },
+  "summary": {
+    "periods_checked": [
+      "FY2023",
+      "FY2024"
+    ],
+    "fields_checked": [
+      "Revenue",
+      "CostOfRevenue",
+      "GrossProfit",
+      "NetIncome",
+      "CurrentAssets",
+      "CurrentLiabilities",
+      "TotalLiabilities",
+      "TotalEquity"
+    ],
+    "currency": "PKR",
+    "basis": "separate"
+  }
+}

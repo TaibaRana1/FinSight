@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 from typing import Any
 
+from run_context import get_context
+
 
 def check_consistency(
     packet: dict[str, Any],
@@ -20,16 +22,29 @@ def check_consistency(
         (c.get("period"), c.get("metric")): c for c in packet.get("computed_metrics") or []
     }
 
+    ctx = get_context()
+    cur, prior = ctx.cur, ctx.prev
     required = [
-        ("FY2025", "Revenue", "fact"),
-        ("FY2024", "Revenue", "fact"),
-        ("FY2025", "NetIncome", "fact"),
-        ("FY2025", "RevenueGrowth", "metric"),
-        ("FY2025", "GrossProfitMargin", "metric"),
-        ("FY2025", "NetProfitMargin", "metric"),
-        ("FY2025", "DebtToEquity", "metric"),
-        ("FY2025", "CurrentRatio", "metric"),
+        (cur, "Revenue", "fact"),
+        (prior, "Revenue", "fact"),
+        (cur, "NetIncome", "fact"),
+        (cur, "RevenueGrowth", "metric"),
+        (cur, "GrossProfitMargin", "metric"),
+        (cur, "NetProfitMargin", "metric"),
+        (cur, "DebtToEquity", "metric"),
+        (cur, "CurrentRatio", "metric"),
     ]
+    if not prior:
+        # Single-year run: prior-period evidence and growth cannot exist; say so once.
+        required = [r for r in required if r[0] == cur and r[1] != "RevenueGrowth"]
+        unsupported.append(
+            {
+                "code": "no_comparative_period",
+                "period": cur,
+                "metric": "RevenueGrowth",
+                "message": f"No comparative period for {cur}: growth and temporal checks unavailable.",
+            }
+        )
     for period, metric, kind in required:
         hit = facts.get((period, metric)) if kind == "fact" else computed.get((period, metric))
         if not hit or hit.get("value") is None:

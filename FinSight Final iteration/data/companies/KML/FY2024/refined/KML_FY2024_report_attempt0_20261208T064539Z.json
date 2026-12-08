@@ -1,0 +1,474 @@
+{
+  "label": "FINSIGHT FINANCIAL ANALYSIS REPORT",
+  "disclaimer": "FinSight evidence-grounded analysis report. Not an official filing; not personalized investment advice.",
+  "generation_mode": "multi_agent_deterministic",
+  "mode_note": "Fallback deterministic Writer Agent used (no ANTHROPIC_API_KEY / anthropic package). This is NOT an LLM-generated report.",
+  "generated_at": "2026-12-08T06:45:39.623533+00:00",
+  "company": {
+    "entity": "KML",
+    "name": "Kohinoor Mills Limited",
+    "exchange": "PSX",
+    "basis": "separate"
+  },
+  "periods": [
+    "FY2023",
+    "FY2024"
+  ],
+  "comparison": "FY2024 vs FY2023",
+  "currency": "PKR",
+  "period_kind": "annual",
+  "inputs": {
+    "cleaned": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\KML\\FY2024\\KML_FY2024_cleaned.json",
+    "metrics": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\KML\\FY2024\\KML_FY2024_metrics.json",
+    "reference": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\KML\\FY2024\\KML_FY2024_independent_reference.json"
+  },
+  "agents": {
+    "retriever_evidence_ids": 27,
+    "reasoning_insight_count": 5,
+    "consistency": {
+      "issue_count": 0,
+      "unsupported_count": 0,
+      "high_severity": 0
+    },
+    "writer_mode": "multi_agent_deterministic"
+  },
+  "agent_traces": {
+    "reasoning": {
+      "agent": "reasoning",
+      "insights": [
+        {
+          "category": "performance",
+          "text": "Revenue increased by 5.83% in FY2024 versus FY2023 (Python-computed growth; formula=(FY2024 Revenue - FY2023 Revenue) / abs(FY2023 Revenue) * 100).",
+          "evidence_ids": [
+            "KML-FY2024-RevenueGrowth",
+            "KML-FY2024-Revenue",
+            "KML-FY2023-Revenue"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "profitability",
+          "text": "Gross profit margin moved from 20.8% in FY2023 to 14.22% in FY2024 (change -6.58 percentage points).",
+          "evidence_ids": [
+            "KML-FY2024-GrossProfitMargin",
+            "KML-FY2023-GrossProfitMargin"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "profitability",
+          "text": "Net profit margin moved from 7.1% in FY2023 to -0.07% in FY2024 (change -7.17 percentage points).",
+          "evidence_ids": [
+            "KML-FY2024-NetProfitMargin",
+            "KML-FY2023-NetProfitMargin"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "solvency",
+          "text": "Debt-to-equity (total liabilities/equity) was 1.5x in FY2024 versus 1.87x in FY2023.",
+          "evidence_ids": [
+            "KML-FY2024-DebtToEquity",
+            "KML-FY2023-DebtToEquity"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "liquidity",
+          "text": "Current ratio was 1.01x in FY2024 versus 1.05x in FY2023.",
+          "evidence_ids": [
+            "KML-FY2024-CurrentRatio",
+            "KML-FY2023-CurrentRatio"
+          ],
+          "claim_type": "interpretation"
+        }
+      ],
+      "anomalies": [],
+      "risk_factors": [
+        {
+          "level": "moderate_disclosure",
+          "text": "No formula-level anomalies detected in the available annual evidence. This does not eliminate operational, currency, concentration, or market risks that are outside the current evidence store.",
+          "evidence_ids": []
+        }
+      ],
+      "investment_stance": {
+        "allowed": true,
+        "stance": "neutral_to_constructive_on_historicals_only",
+        "rationale": "Historical annuals show positive revenue growth and current ratio above 1.0x, but this is not a buy/sell recommendation. Outlook is descriptive of verified historicals only.",
+        "evidence_ids": [
+          "KML-FY2024-RevenueGrowth",
+          "KML-FY2024-CurrentRatio"
+        ]
+      },
+      "key_figures": {
+        "revenue_fy2025": {
+          "kind": "source_fact",
+          "entity": "KML",
+          "metric": "Revenue",
+          "period": "FY2024",
+          "value": 29854242225.0,
+          "unit": "PKR",
+          "evidence_id": "KML-FY2024-Revenue",
+          "source": "AR2024",
+          "pdf_page": 41,
+          "provenance": "reported",
+          "unit_scale_factor": 1.0
+        },
+        "revenue_fy2024": {
+          "kind": "source_fact",
+          "entity": "KML",
+          "metric": "Revenue",
+          "period": "FY2023",
+          "value": 28208445061.0,
+          "unit": "PKR",
+          "evidence_id": "KML-FY2023-Revenue",
+          "source": "AR2024",
+          "pdf_page": 41,
+          "provenance": "reported",
+          "unit_scale_factor": 1.0
+        },
+        "net_income_fy2025": {
+          "kind": "source_fact",
+          "entity": "KML",
+          "metric": "NetIncome",
+          "period": "FY2024",
+          "value": -19622748.0,
+          "unit": "PKR",
+          "evidence_id": "KML-FY2024-NetIncome",
+          "source": "AR2024",
+          "pdf_page": 41,
+          "provenance": "reported",
+          "unit_scale_factor": 1.0
+        },
+        "net_income_fy2024": {
+          "kind": "source_fact",
+          "entity": "KML",
+          "metric": "NetIncome",
+          "period": "FY2023",
+          "value": 2001511478.0,
+          "unit": "PKR",
+          "evidence_id": "KML-FY2023-NetIncome",
+          "source": "AR2024",
+          "pdf_page": 41,
+          "provenance": "reported",
+          "unit_scale_factor": 1.0
+        },
+        "revenue_growth_fy2025": {
+          "kind": "computed_metric",
+          "metric": "RevenueGrowth",
+          "period": "FY2024",
+          "value": 5.834412922942077,
+          "rounded": 5.83,
+          "unit": "percent",
+          "formula": "(FY2024 Revenue - FY2023 Revenue) / abs(FY2023 Revenue) * 100",
+          "inputs": [
+            "KML-FY2024-Revenue",
+            "KML-FY2023-Revenue"
+          ],
+          "evidence_id": "KML-FY2024-RevenueGrowth",
+          "source": "computed"
+        },
+        "gross_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "GrossProfitMargin",
+          "period": "FY2024",
+          "value": 14.222216159432262,
+          "rounded": 14.22,
+          "unit": "percent",
+          "formula": "GrossProfit / Revenue * 100",
+          "inputs": [
+            "KML-FY2024-GrossProfit",
+            "KML-FY2024-Revenue"
+          ],
+          "evidence_id": "KML-FY2024-GrossProfitMargin",
+          "source": "computed"
+        },
+        "net_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "NetProfitMargin",
+          "period": "FY2024",
+          "value": -0.06572850803618077,
+          "rounded": -0.07,
+          "unit": "percent",
+          "formula": "NetIncome / Revenue * 100",
+          "inputs": [
+            "KML-FY2024-NetIncome",
+            "KML-FY2024-Revenue"
+          ],
+          "evidence_id": "KML-FY2024-NetProfitMargin",
+          "source": "computed"
+        },
+        "debt_to_equity_fy2025": {
+          "kind": "computed_metric",
+          "metric": "DebtToEquity",
+          "period": "FY2024",
+          "value": 1.4988235144404367,
+          "rounded": 1.5,
+          "unit": "ratio",
+          "formula": "TotalLiabilities / TotalEquity",
+          "inputs": [
+            "KML-FY2024-TotalLiabilities",
+            "KML-FY2024-TotalEquity"
+          ],
+          "evidence_id": "KML-FY2024-DebtToEquity",
+          "source": "computed"
+        },
+        "current_ratio_fy2025": {
+          "kind": "computed_metric",
+          "metric": "CurrentRatio",
+          "period": "FY2024",
+          "value": 1.0113865613739945,
+          "rounded": 1.01,
+          "unit": "ratio",
+          "formula": "CurrentAssets / CurrentLiabilities",
+          "inputs": [
+            "KML-FY2024-CurrentAssets",
+            "KML-FY2024-CurrentLiabilities"
+          ],
+          "evidence_id": "KML-FY2024-CurrentRatio",
+          "source": "computed"
+        }
+      }
+    },
+    "consistency": {
+      "agent": "consistency",
+      "passed": true,
+      "issues": [],
+      "unsupported_conclusions": [],
+      "cross_source_differences": [],
+      "independence_limited": false,
+      "summary": {
+        "issue_count": 0,
+        "unsupported_count": 0,
+        "high_severity": 0
+      }
+    }
+  },
+  "report_text": "FINSIGHT FINANCIAL ANALYSIS REPORT\nGeneration mode: multi_agent_deterministic\nThis report is produced by FinSight's evidence-grounded pipeline. It is not an official company filing and is not personalized investment advice.\nCompany: Kohinoor Mills Limited (KML)\nBasis: separate\nCurrency: PKR\nPeriods covered: FY2024 compared with FY2023\n\n1. Executive Summary\nIn FY2024, Kohinoor Mills Limited reported separate revenue of PKR 29.9 billion [KML-FY2024-Revenue] with revenue growth of 5.83% versus FY2023 [KML-FY2024-RevenueGrowth]. Net profit margin was -0.07% [KML-FY2024-NetProfitMargin] and the current ratio was 1.01x [KML-FY2024-CurrentRatio].\n\n2. Company and Reporting Period Overview\nKohinoor Mills Limited (KML) is analysed on a separate annual basis in PKR. This report uses FinSight cleaned statement facts and Python-computed ratios only. Quarterly figures are not mixed into the annual comparison.\n\n3. Financial Performance Analysis\nRevenue was PKR 29.9 billion in FY2024 [KML-FY2024-Revenue] compared with PKR 28.2 billion in FY2023 [KML-FY2023-Revenue]. Profit for the year was PKR -0.0 billion in FY2024 [KML-FY2024-NetIncome] compared with PKR 2.0 billion in FY2023 [KML-FY2023-NetIncome]. Gross profit margin was 14.22% [KML-FY2024-GrossProfitMargin] and net profit margin was -0.07% [KML-FY2024-NetProfitMargin] in FY2024.\n\n4. Revenue and Profitability Analysis\nRevenue increased by 5.83% in FY2024 versus FY2023 (Python-computed growth; formula=(FY2024 Revenue - FY2023 Revenue) / abs(FY2023 Revenue) * 100). [KML-FY2024-RevenueGrowth KML-FY2024-Revenue KML-FY2023-Revenue] Gross profit margin moved from 20.8% in FY2023 to 14.22% in FY2024 (change -6.58 percentage points). [KML-FY2024-GrossProfitMargin KML-FY2023-GrossProfitMargin] Net profit margin moved from 7.1% in FY2023 to -0.07% in FY2024 (change -7.17 percentage points). [KML-FY2024-NetProfitMargin KML-FY2023-NetProfitMargin]\n\n5. Financial Ratio Analysis\nDebt-to-equity (total liabilities / total equity) was 1.50x in FY2024 [KML-FY2024-DebtToEquity], compared with 1.87x in FY2023 [KML-FY2023-DebtToEquity]. Current ratio was 1.01x in FY2024 [KML-FY2024-CurrentRatio], compared with 1.05x in FY2023 [KML-FY2023-CurrentRatio].\n\n6. Year-over-Year Comparisons\nGross profit margin was 14.22% in FY2024 [KML-FY2024-GrossProfitMargin], compared with 20.80% in FY2023 [KML-FY2023-GrossProfitMargin]. Net profit margin was -0.07% in FY2024 [KML-FY2024-NetProfitMargin], compared with 7.10% in FY2023 [KML-FY2023-NetProfitMargin]. Revenue increased by 5.83% in FY2024 versus FY2023 (Python-computed growth; formula=(FY2024 Revenue - FY2023 Revenue) / abs(FY2023 Revenue) * 100). Gross profit margin moved from 20.8% in FY2023 to 14.22% in FY2024 (change -6.58 percentage points). Net profit margin moved from 7.1% in FY2023 to -0.07% in FY2024 (change -7.17 percentage points). Debt-to-equity (total liabilities/equity) was 1.5x in FY2024 versus 1.87x in FY2023. Current ratio was 1.01x in FY2024 versus 1.05x in FY2023.\n\n7. Liquidity and Solvency Analysis\nDebt-to-equity (total liabilities/equity) was 1.5x in FY2024 versus 1.87x in FY2023. Current ratio was 1.01x in FY2024 versus 1.05x in FY2023.\n\n8. Risk Assessment\n[moderate_disclosure] No formula-level anomalies detected in the available annual evidence. This does not eliminate operational, currency, concentration, or market risks that are outside the current evidence store.\n\n9. Market and Industry Insights\nNo supporting news, market, or industry evidence is available in the current packet. This section is omitted from decision support.\n\n10. Investment Outlook and Recommendations\nStance: neutral_to_constructive_on_historicals_only. Historical annuals show positive revenue growth and current ratio above 1.0x, but this is not a buy/sell recommendation. Outlook is descriptive of verified historicals only. Evidence: KML-FY2024-RevenueGrowth, KML-FY2024-CurrentRatio.\n\n11. Limitations and Uncertainty\nAll numerical claims are restricted to FinSight cleaned facts and Python-computed metrics. LLM components (when enabled) may only narrate provided evidence. Derived figures (not printed in the filing, computed from printed lines): FY2024 TotalLiabilities = TotalAssets - TotalEquity; FY2023 TotalLiabilities = TotalAssets - TotalEquity. Figures not available from the source data and excluded from analysis (not treated as zero): FY2024 CostOfRevenue (missing); FY2023 CostOfRevenue (missing).\n\n12. References and Evidence Citations\nKML-FY2023-CurrentAssets, KML-FY2023-CurrentLiabilities, KML-FY2023-CurrentRatio, KML-FY2023-DebtToEquity, KML-FY2023-GrossProfit, KML-FY2023-GrossProfitMargin, KML-FY2023-NetIncome, KML-FY2023-NetProfitMargin, KML-FY2023-OperatingProfit, KML-FY2023-Revenue, KML-FY2023-TotalAssets, KML-FY2023-TotalEquity, KML-FY2023-TotalLiabilities, KML-FY2024-CurrentAssets, KML-FY2024-CurrentLiabilities, KML-FY2024-CurrentRatio, KML-FY2024-DebtToEquity, KML-FY2024-GrossProfit, KML-FY2024-GrossProfitMargin, KML-FY2024-NetIncome, KML-FY2024-NetProfitMargin, KML-FY2024-OperatingProfit, KML-FY2024-Revenue, KML-FY2024-RevenueGrowth, KML-FY2024-TotalAssets, KML-FY2024-TotalEquity, KML-FY2024-TotalLiabilities\n",
+  "claims": [
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2024",
+      "value": 29854242225.0,
+      "display": "PKR 29.9 billion",
+      "unit": "PKR",
+      "evidence_id": "KML-FY2024-Revenue",
+      "source": "AR2024",
+      "pdf_page": 41
+    },
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2023",
+      "value": 28208445061.0,
+      "display": "PKR 28.2 billion",
+      "unit": "PKR",
+      "evidence_id": "KML-FY2023-Revenue",
+      "source": "AR2024",
+      "pdf_page": 41
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2024",
+      "value": -19622748.0,
+      "display": "PKR -0.0 billion",
+      "unit": "PKR",
+      "evidence_id": "KML-FY2024-NetIncome",
+      "source": "AR2024",
+      "pdf_page": 41
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2023",
+      "value": 2001511478.0,
+      "display": "PKR 2.0 billion",
+      "unit": "PKR",
+      "evidence_id": "KML-FY2023-NetIncome",
+      "source": "AR2024",
+      "pdf_page": 41
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "RevenueGrowth",
+      "period": "FY2024",
+      "value": 5.83,
+      "raw_value": 5.834412922942077,
+      "display": "5.83%",
+      "unit": "percent",
+      "evidence_id": "KML-FY2024-RevenueGrowth",
+      "input_evidence_ids": [
+        "KML-FY2024-Revenue",
+        "KML-FY2023-Revenue"
+      ],
+      "formula": "(FY2024 Revenue - FY2023 Revenue) / abs(FY2023 Revenue) * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2024",
+      "value": 14.22,
+      "raw_value": 14.222216159432262,
+      "display": "14.22%",
+      "unit": "percent",
+      "evidence_id": "KML-FY2024-GrossProfitMargin",
+      "input_evidence_ids": [
+        "KML-FY2024-GrossProfit",
+        "KML-FY2024-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2023",
+      "value": 20.8,
+      "raw_value": 20.799316223607565,
+      "display": "20.80%",
+      "unit": "percent",
+      "evidence_id": "KML-FY2023-GrossProfitMargin",
+      "input_evidence_ids": [
+        "KML-FY2023-GrossProfit",
+        "KML-FY2023-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2024",
+      "value": -0.07,
+      "raw_value": -0.06572850803618077,
+      "display": "-0.07%",
+      "unit": "percent",
+      "evidence_id": "KML-FY2024-NetProfitMargin",
+      "input_evidence_ids": [
+        "KML-FY2024-NetIncome",
+        "KML-FY2024-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2023",
+      "value": 7.1,
+      "raw_value": 7.095433561374211,
+      "display": "7.10%",
+      "unit": "percent",
+      "evidence_id": "KML-FY2023-NetProfitMargin",
+      "input_evidence_ids": [
+        "KML-FY2023-NetIncome",
+        "KML-FY2023-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "DebtToEquity",
+      "period": "FY2024",
+      "value": 1.5,
+      "raw_value": 1.4988235144404367,
+      "display": "1.50x",
+      "unit": "ratio",
+      "evidence_id": "KML-FY2024-DebtToEquity",
+      "input_evidence_ids": [
+        "KML-FY2024-TotalLiabilities",
+        "KML-FY2024-TotalEquity"
+      ],
+      "formula": "TotalLiabilities / TotalEquity",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "DebtToEquity",
+      "period": "FY2023",
+      "value": 1.87,
+      "raw_value": 1.8707739757716024,
+      "display": "1.87x",
+      "unit": "ratio",
+      "evidence_id": "KML-FY2023-DebtToEquity",
+      "input_evidence_ids": [
+        "KML-FY2023-TotalLiabilities",
+        "KML-FY2023-TotalEquity"
+      ],
+      "formula": "TotalLiabilities / TotalEquity",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2024",
+      "value": 1.01,
+      "raw_value": 1.0113865613739945,
+      "display": "1.01x",
+      "unit": "ratio",
+      "evidence_id": "KML-FY2024-CurrentRatio",
+      "input_evidence_ids": [
+        "KML-FY2024-CurrentAssets",
+        "KML-FY2024-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2023",
+      "value": 1.05,
+      "raw_value": 1.0490257254707434,
+      "display": "1.05x",
+      "unit": "ratio",
+      "evidence_id": "KML-FY2023-CurrentRatio",
+      "input_evidence_ids": [
+        "KML-FY2023-CurrentAssets",
+        "KML-FY2023-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    }
+  ],
+  "evidence_ids": [
+    "KML-FY2024-Revenue",
+    "KML-FY2023-Revenue",
+    "KML-FY2024-NetIncome",
+    "KML-FY2023-NetIncome",
+    "KML-FY2024-RevenueGrowth",
+    "KML-FY2024-GrossProfitMargin",
+    "KML-FY2024-GrossProfit",
+    "KML-FY2023-GrossProfitMargin",
+    "KML-FY2023-GrossProfit",
+    "KML-FY2024-NetProfitMargin",
+    "KML-FY2023-NetProfitMargin",
+    "KML-FY2024-DebtToEquity",
+    "KML-FY2024-TotalLiabilities",
+    "KML-FY2024-TotalEquity",
+    "KML-FY2023-DebtToEquity",
+    "KML-FY2023-TotalLiabilities",
+    "KML-FY2023-TotalEquity",
+    "KML-FY2024-CurrentRatio",
+    "KML-FY2024-CurrentAssets",
+    "KML-FY2024-CurrentLiabilities",
+    "KML-FY2023-CurrentRatio",
+    "KML-FY2023-CurrentAssets",
+    "KML-FY2023-CurrentLiabilities"
+  ],
+  "headline_metrics_fy2025": {
+    "RevenueGrowth": 5.83,
+    "GrossProfitMargin": 14.22,
+    "NetProfitMargin": -0.07,
+    "DebtToEquity": 1.5,
+    "CurrentRatio": 1.01
+  },
+  "current_period": "FY2024",
+  "prior_period": "FY2023",
+  "verification_feedback_applied": false,
+  "llm_available": false
+}

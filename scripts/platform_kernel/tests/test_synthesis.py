@@ -169,7 +169,8 @@ class UnifiedDossierTests(unittest.TestCase):
             "completed_with_findings",
         )
         self.assertEqual(d["module_execution"]["ccai"]["state"], "completed_with_findings")
-        self.assertEqual(d["module_execution"]["mid2_trust"]["state"], "not_integrated")
+        self.assertEqual(d["module_execution"]["mid2_trust"]["state"], "completed_with_findings")
+        self.assertTrue(d["sections"]["financial_trust_assessment"]["available"])
         self.assertTrue(d["sections"]["temporal_anomaly_findings"]["available"])
         self.assertTrue(d["sections"]["cross_company_findings"]["available"])
         self.assertTrue(d["sections"]["combined_findings_and_relationships"]["available"])
@@ -208,8 +209,10 @@ class UnifiedDossierTests(unittest.TestCase):
         ids = {r["report_id"] for r in reports}
         self.assertEqual(ids, {"trust", "temporal", "cross_company", "fraud", "consolidated"})
         trust = build_report(kohc, "trust")
-        self.assertFalse(trust["available"])
-        self.assertEqual(trust["state"], "not_integrated")
+        self.assertTrue(trust["available"])
+        self.assertEqual(trust["state"], "completed_with_findings")
+        self.assertGreater(len(trust["findings"]), 0)
+        self.assertTrue(all(f.get("company_id") == "KOHC" for f in trust["findings"]))
         temporal = build_report(kohc, "temporal")
         self.assertTrue(temporal["available"])
         self.assertGreater(len(temporal["findings"]), 0)
@@ -222,6 +225,15 @@ class UnifiedDossierTests(unittest.TestCase):
         self.assertTrue(cons["available"])
         self.assertIn("executive_summary", cons["sections"])
         self.assertIn("combined_findings_and_relationships", cons["sections"])
+        self.assertIn("financial_data_reliability", cons["sections"])
+        self.assertTrue(
+            (cons["sections"]["financial_data_reliability"] or {}).get("available")
+        )
+        self.assertTrue(kohc["sections"]["financial_trust_assessment"]["available"])
+        self.assertGreater(
+            len([f for f in kohc["findings"] if f.get("source_module") == "mid2_trust"]),
+            0,
+        )
 
         sys_d = build_company_dossier("SYS")
         sys_trust = build_report(sys_d, "trust")

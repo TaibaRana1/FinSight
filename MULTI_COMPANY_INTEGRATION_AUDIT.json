@@ -1,0 +1,4122 @@
+{
+  "meta": {
+    "read_only": true,
+    "mid2_eligible_count": 27,
+    "mid2_excluded_count": 6,
+    "dossier_catalog_count": 9,
+    "registry_count": 9,
+    "causes_artefacts_available": true,
+    "causes_missing": [],
+    "ccai_artefacts_available": true,
+    "ccai_missing": [],
+    "universe_size": 33
+  },
+  "category_counts": {
+    "D_RESEARCH_READY": 14,
+    "A_COMPLETE": 8,
+    "C_TRUST_ONLY": 9,
+    "E_NOT_READY": 2
+  },
+  "dossier_smoke": {
+    "FCCL": {
+      "ok": true,
+      "total_findings": 41,
+      "modules": {
+        "mid2_trust": {
+          "state": "completed_with_findings",
+          "finding_count": 29
+        },
+        "cause_identification": {
+          "state": "completed_with_findings",
+          "finding_count": 10
+        },
+        "ccai": {
+          "state": "completed_with_findings",
+          "finding_count": 2
+        }
+      }
+    },
+    "KML": {
+      "ok": true,
+      "total_findings": 69,
+      "modules": {
+        "mid2_trust": {
+          "state": "completed_with_findings",
+          "finding_count": 28
+        },
+        "cause_identification": {
+          "state": "completed_with_findings",
+          "finding_count": 26
+        },
+        "ccai": {
+          "state": "completed_with_findings",
+          "finding_count": 15
+        }
+      }
+    },
+    "KOHC": {
+      "ok": true,
+      "total_findings": 61,
+      "modules": {
+        "mid2_trust": {
+          "state": "completed_with_findings",
+          "finding_count": 31
+        },
+        "cause_identification": {
+          "state": "completed_with_findings",
+          "finding_count": 14
+        },
+        "ccai": {
+          "state": "completed_with_findings",
+          "finding_count": 16
+        }
+      }
+    },
+    "KTML": {
+      "ok": true,
+      "total_findings": 72,
+      "modules": {
+        "mid2_trust": {
+          "state": "completed_with_findings",
+          "finding_count": 28
+        },
+        "cause_identification": {
+          "state": "completed_with_findings",
+          "finding_count": 22
+        },
+        "ccai": {
+          "state": "completed_with_findings",
+          "finding_count": 22
+        }
+      }
+    },
+    "MLCF": {
+      "ok": true,
+      "total_findings": 58,
+      "modules": {
+        "mid2_trust": {
+          "state": "completed_with_findings",
+          "finding_count": 29
+        },
+        "cause_identification": {
+          "state": "completed_with_findings",
+          "finding_count": 24
+        },
+        "ccai": {
+          "state": "completed_with_findings",
+          "finding_count": 5
+        }
+      }
+    },
+    "NCL": {
+      "ok": true,
+      "total_findings": 66,
+      "modules": {
+        "mid2_trust": {
+          "state": "completed_with_findings",
+          "finding_count": 28
+        },
+        "cause_identification": {
+          "state": "completed_with_findings",
+          "finding_count": 6
+        },
+        "ccai": {
+          "state": "completed_with_findings",
+          "finding_count": 32
+        }
+      }
+    },
+    "NML": {
+      "ok": true,
+      "total_findings": 61,
+      "modules": {
+        "mid2_trust": {
+          "state": "completed_with_findings",
+          "finding_count": 28
+        },
+        "cause_identification": {
+          "state": "completed_with_findings",
+          "finding_count": 20
+        },
+        "ccai": {
+          "state": "completed_with_findings",
+          "finding_count": 13
+        }
+      }
+    },
+    "SFL": {
+      "ok": true,
+      "total_findings": 66,
+      "modules": {
+        "mid2_trust": {
+          "state": "completed_with_findings",
+          "finding_count": 28
+        },
+        "cause_identification": {
+          "state": "completed_with_findings",
+          "finding_count": 22
+        },
+        "ccai": {
+          "state": "completed_with_findings",
+          "finding_count": 16
+        }
+      }
+    },
+    "SYS": {
+      "ok": true,
+      "total_findings": 33,
+      "modules": {
+        "mid2_trust": {
+          "state": "completed_with_findings",
+          "finding_count": 33
+        },
+        "cause_identification": {
+          "state": "not_integrated",
+          "finding_count": 0
+        },
+        "ccai": {
+          "state": "not_integrated",
+          "finding_count": 0
+        }
+      }
+    }
+  },
+  "companies": [
+    {
+      "company_id": "ACPL",
+      "display_name": "Attock Cement Pakistan Limited",
+      "sector": "cement",
+      "mid2_eligible": true,
+      "mid2_excluded": false,
+      "mid2_eligible_years": 1,
+      "in_platform_registry": false,
+      "registry_lanes": null,
+      "dossier_supported_now": false,
+      "trust": {
+        "periods_with_required_gold": [
+          "FY2023"
+        ],
+        "default_period": "FY2023",
+        "period_detail": {
+          "FY2023": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 13,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          }
+        },
+        "trust_gold_usable": true
+      },
+      "trust_adapt": {
+        "adapted": false,
+        "reason": "not_in_platform_registry",
+        "finding_count": 0
+      },
+      "causes_frozen": {
+        "anomaly_rows": 0,
+        "years": []
+      },
+      "causes_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "ccai_frozen": {
+        "phase14_rows_any": 5,
+        "anomaly_yes_rows": 1,
+        "anomaly_years": [
+          "2023"
+        ],
+        "in_frozen_phase14": true
+      },
+      "ccai_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "tier_a_ccai_set": false,
+      "category": "D_RESEARCH_READY",
+      "effort": "registry_lanes_for_existing_frozen"
+    },
+    {
+      "company_id": "ANL",
+      "display_name": "Azgard Nine Limited",
+      "sector": "textile",
+      "mid2_eligible": true,
+      "mid2_excluded": false,
+      "mid2_eligible_years": 2,
+      "in_platform_registry": false,
+      "registry_lanes": null,
+      "dossier_supported_now": false,
+      "trust": {
+        "periods_with_required_gold": [
+          "FY2021",
+          "FY2022"
+        ],
+        "default_period": "FY2022",
+        "period_detail": {
+          "FY2021": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 17,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2022": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 17,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          }
+        },
+        "trust_gold_usable": true
+      },
+      "trust_adapt": {
+        "adapted": false,
+        "reason": "not_in_platform_registry",
+        "finding_count": 0
+      },
+      "causes_frozen": {
+        "anomaly_rows": 0,
+        "years": []
+      },
+      "causes_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "ccai_frozen": {
+        "phase14_rows_any": 14,
+        "anomaly_yes_rows": 7,
+        "anomaly_years": [
+          "2021",
+          "2022"
+        ],
+        "in_frozen_phase14": true
+      },
+      "ccai_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "tier_a_ccai_set": false,
+      "category": "D_RESEARCH_READY",
+      "effort": "registry_lanes_for_existing_frozen"
+    },
+    {
+      "company_id": "ATRL",
+      "display_name": "Attock Refinery Limited",
+      "sector": "refinery",
+      "mid2_eligible": true,
+      "mid2_excluded": false,
+      "mid2_eligible_years": 3,
+      "in_platform_registry": false,
+      "registry_lanes": null,
+      "dossier_supported_now": false,
+      "trust": {
+        "periods_with_required_gold": [
+          "FY2022",
+          "FY2023",
+          "FY2024"
+        ],
+        "default_period": "FY2024",
+        "period_detail": {
+          "FY2022": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 17,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2023": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 17,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2024": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 17,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          }
+        },
+        "trust_gold_usable": true
+      },
+      "trust_adapt": {
+        "adapted": false,
+        "reason": "not_in_platform_registry",
+        "finding_count": 0
+      },
+      "causes_frozen": {
+        "anomaly_rows": 0,
+        "years": []
+      },
+      "causes_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "ccai_frozen": {
+        "phase14_rows_any": 2,
+        "anomaly_yes_rows": 1,
+        "anomaly_years": [
+          "2023"
+        ],
+        "in_frozen_phase14": true
+      },
+      "ccai_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "tier_a_ccai_set": false,
+      "category": "D_RESEARCH_READY",
+      "effort": "registry_lanes_for_existing_frozen"
+    },
+    {
+      "company_id": "BWCL",
+      "display_name": "Bestway Cement Limited",
+      "sector": "cement",
+      "mid2_eligible": true,
+      "mid2_excluded": false,
+      "mid2_eligible_years": 4,
+      "in_platform_registry": false,
+      "registry_lanes": null,
+      "dossier_supported_now": false,
+      "trust": {
+        "periods_with_required_gold": [
+          "FY2022",
+          "FY2023",
+          "FY2024",
+          "FY2025"
+        ],
+        "default_period": "FY2025",
+        "period_detail": {
+          "FY2022": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 15,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2023": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 15,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2024": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 17,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2025": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 17,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          }
+        },
+        "trust_gold_usable": true
+      },
+      "trust_adapt": {
+        "adapted": false,
+        "reason": "not_in_platform_registry",
+        "finding_count": 0
+      },
+      "causes_frozen": {
+        "anomaly_rows": 0,
+        "years": []
+      },
+      "causes_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "ccai_frozen": {
+        "phase14_rows_any": 28,
+        "anomaly_yes_rows": 7,
+        "anomaly_years": [
+          "2021",
+          "2023",
+          "2024",
+          "2025"
+        ],
+        "in_frozen_phase14": true
+      },
+      "ccai_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "tier_a_ccai_set": false,
+      "category": "D_RESEARCH_READY",
+      "effort": "registry_lanes_for_existing_frozen"
+    },
+    {
+      "company_id": "CHCC",
+      "display_name": "CHCC",
+      "sector": null,
+      "mid2_eligible": false,
+      "mid2_excluded": true,
+      "mid2_eligible_years": null,
+      "in_platform_registry": false,
+      "registry_lanes": null,
+      "dossier_supported_now": false,
+      "trust": {
+        "periods_with_required_gold": [],
+        "default_period": null,
+        "period_detail": {},
+        "trust_gold_usable": false
+      },
+      "trust_adapt": {
+        "adapted": false,
+        "reason": "not_in_platform_registry",
+        "finding_count": 0
+      },
+      "causes_frozen": {
+        "anomaly_rows": 0,
+        "years": []
+      },
+      "causes_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "ccai_frozen": {
+        "phase14_rows_any": 6,
+        "anomaly_yes_rows": 1,
+        "anomaly_years": [
+          "2023"
+        ],
+        "in_frozen_phase14": true
+      },
+      "ccai_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "tier_a_ccai_set": false,
+      "category": "D_RESEARCH_READY",
+      "effort": "needs_mid2_gold_or_trust_run"
+    },
+    {
+      "company_id": "DGKC",
+      "display_name": "D.G. Khan Cement Company Limited",
+      "sector": "cement",
+      "mid2_eligible": true,
+      "mid2_excluded": false,
+      "mid2_eligible_years": 3,
+      "in_platform_registry": false,
+      "registry_lanes": null,
+      "dossier_supported_now": false,
+      "trust": {
+        "periods_with_required_gold": [
+          "FY2022",
+          "FY2023",
+          "FY2025"
+        ],
+        "default_period": "FY2025",
+        "period_detail": {
+          "FY2022": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 18,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2023": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 18,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2025": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 19,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          }
+        },
+        "trust_gold_usable": true
+      },
+      "trust_adapt": {
+        "adapted": false,
+        "reason": "not_in_platform_registry",
+        "finding_count": 0
+      },
+      "causes_frozen": {
+        "anomaly_rows": 0,
+        "years": []
+      },
+      "causes_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "ccai_frozen": {
+        "phase14_rows_any": 30,
+        "anomaly_yes_rows": 10,
+        "anomaly_years": [
+          "2021",
+          "2023",
+          "2024",
+          "2025"
+        ],
+        "in_frozen_phase14": true
+      },
+      "ccai_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "tier_a_ccai_set": false,
+      "category": "D_RESEARCH_READY",
+      "effort": "registry_lanes_for_existing_frozen"
+    },
+    {
+      "company_id": "EFERT",
+      "display_name": "EFERT",
+      "sector": null,
+      "mid2_eligible": false,
+      "mid2_excluded": true,
+      "mid2_eligible_years": null,
+      "in_platform_registry": false,
+      "registry_lanes": null,
+      "dossier_supported_now": false,
+      "trust": {
+        "periods_with_required_gold": [],
+        "default_period": null,
+        "period_detail": {},
+        "trust_gold_usable": false
+      },
+      "trust_adapt": {
+        "adapted": false,
+        "reason": "not_in_platform_registry",
+        "finding_count": 0
+      },
+      "causes_frozen": {
+        "anomaly_rows": 0,
+        "years": []
+      },
+      "causes_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "ccai_frozen": {
+        "phase14_rows_any": 6,
+        "anomaly_yes_rows": 3,
+        "anomaly_years": [
+          "2024"
+        ],
+        "in_frozen_phase14": true
+      },
+      "ccai_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "tier_a_ccai_set": false,
+      "category": "D_RESEARCH_READY",
+      "effort": "needs_mid2_gold_or_trust_run"
+    },
+    {
+      "company_id": "FATIMA",
+      "display_name": "Fatima Fertilizer Company Limited",
+      "sector": "fertilizer",
+      "mid2_eligible": true,
+      "mid2_excluded": false,
+      "mid2_eligible_years": 3,
+      "in_platform_registry": false,
+      "registry_lanes": null,
+      "dossier_supported_now": false,
+      "trust": {
+        "periods_with_required_gold": [
+          "FY2023",
+          "FY2024",
+          "FY2025"
+        ],
+        "default_period": "FY2025",
+        "period_detail": {
+          "FY2023": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 15,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2024": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 15,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2025": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 15,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          }
+        },
+        "trust_gold_usable": true
+      },
+      "trust_adapt": {
+        "adapted": false,
+        "reason": "not_in_platform_registry",
+        "finding_count": 0
+      },
+      "causes_frozen": {
+        "anomaly_rows": 0,
+        "years": []
+      },
+      "causes_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "ccai_frozen": {
+        "phase14_rows_any": 6,
+        "anomaly_yes_rows": 2,
+        "anomaly_years": [
+          "2024"
+        ],
+        "in_frozen_phase14": true
+      },
+      "ccai_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "tier_a_ccai_set": false,
+      "category": "D_RESEARCH_READY",
+      "effort": "registry_lanes_for_existing_frozen"
+    },
+    {
+      "company_id": "FCCL",
+      "display_name": "Fauji Cement Company Limited",
+      "sector": "cement",
+      "mid2_eligible": true,
+      "mid2_excluded": false,
+      "mid2_eligible_years": 4,
+      "in_platform_registry": true,
+      "registry_lanes": {
+        "mid2_trust": true,
+        "cause_identification": true,
+        "ccai": true,
+        "enterprise_fraud": false
+      },
+      "dossier_supported_now": true,
+      "trust": {
+        "periods_with_required_gold": [
+          "FY2022",
+          "FY2023",
+          "FY2024",
+          "FY2025"
+        ],
+        "default_period": "FY2025",
+        "period_detail": {
+          "FY2022": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 17,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2023": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 18,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2024": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 18,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2025": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 18,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          }
+        },
+        "trust_gold_usable": true
+      },
+      "trust_adapt": {
+        "adapted": true,
+        "finding_count": 29,
+        "claim_count": 17,
+        "inconclusive_claims": 2,
+        "findings_with_evidence_refs": 29,
+        "findings_without_evidence_refs": 0,
+        "module_state": null
+      },
+      "causes_frozen": {
+        "anomaly_rows": 53,
+        "years": [
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ],
+        "classifications": {
+          "INSUFFICIENT_HISTORY": 28,
+          "NORMAL": 20,
+          "WATCH": 4,
+          "ANOMALOUS": 1
+        },
+        "has_anomalous": true,
+        "has_watch": true
+      },
+      "causes_adapt": {
+        "status": {
+          "module_id": "cause_identification",
+          "label": "Temporal Anomaly Intelligence (Cause Identification)",
+          "state": "completed_with_findings",
+          "detail": "Adapted from Cause Identification frozen Phase 1\u20136 presentation outputs.",
+          "finding_count": 10,
+          "analysis_run_id": "causes-adapter::2026-12-08T13:16:13+00:00"
+        },
+        "adapted": true,
+        "finding_count": 10,
+        "temporal": 5,
+        "explanations": 5
+      },
+      "ccai_frozen": {
+        "phase14_rows_any": 36,
+        "anomaly_yes_rows": 2,
+        "anomaly_years": [
+          "2021"
+        ],
+        "in_frozen_phase14": true
+      },
+      "ccai_adapt": {
+        "status": {
+          "module_id": "ccai",
+          "label": "Cross-Company Intelligence (CCAI)",
+          "state": "completed_with_findings",
+          "detail": "Adapted from frozen CCAI Phase 14 peer_anomaly_results.csv (is_anomaly=yes only; precomputed, not live).",
+          "finding_count": 2,
+          "analysis_run_id": "ccai-peer-adapter::2026-12-08T13:16:13+00:00"
+        },
+        "adapted": true,
+        "finding_count": 2,
+        "attenuated_count": 2,
+        "all_attenuated": true
+      },
+      "tier_a_ccai_set": true,
+      "category": "A_COMPLETE",
+      "effort": "already_integrated"
+    },
+    {
+      "company_id": "FFC",
+      "display_name": "FFC",
+      "sector": null,
+      "mid2_eligible": false,
+      "mid2_excluded": true,
+      "mid2_eligible_years": null,
+      "in_platform_registry": false,
+      "registry_lanes": null,
+      "dossier_supported_now": false,
+      "trust": {
+        "periods_with_required_gold": [],
+        "default_period": null,
+        "period_detail": {},
+        "trust_gold_usable": false
+      },
+      "trust_adapt": {
+        "adapted": false,
+        "reason": "not_in_platform_registry",
+        "finding_count": 0
+      },
+      "causes_frozen": {
+        "anomaly_rows": 0,
+        "years": []
+      },
+      "causes_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "ccai_frozen": {
+        "phase14_rows_any": 6,
+        "anomaly_yes_rows": 1,
+        "anomaly_years": [
+          "2024"
+        ],
+        "in_frozen_phase14": true
+      },
+      "ccai_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "tier_a_ccai_set": false,
+      "category": "D_RESEARCH_READY",
+      "effort": "needs_mid2_gold_or_trust_run"
+    },
+    {
+      "company_id": "FML",
+      "display_name": "Feroze1888 Mills Limited",
+      "sector": "textile",
+      "mid2_eligible": true,
+      "mid2_excluded": false,
+      "mid2_eligible_years": 1,
+      "in_platform_registry": false,
+      "registry_lanes": null,
+      "dossier_supported_now": false,
+      "trust": {
+        "periods_with_required_gold": [
+          "FY2025"
+        ],
+        "default_period": "FY2025",
+        "period_detail": {
+          "FY2025": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 18,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          }
+        },
+        "trust_gold_usable": true
+      },
+      "trust_adapt": {
+        "adapted": false,
+        "reason": "not_in_platform_registry",
+        "finding_count": 0
+      },
+      "causes_frozen": {
+        "anomaly_rows": 0,
+        "years": []
+      },
+      "causes_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "ccai_frozen": {
+        "phase14_rows_any": 14,
+        "anomaly_yes_rows": 1,
+        "anomaly_years": [
+          "2025"
+        ],
+        "in_frozen_phase14": true
+      },
+      "ccai_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "tier_a_ccai_set": false,
+      "category": "D_RESEARCH_READY",
+      "effort": "registry_lanes_for_existing_frozen"
+    },
+    {
+      "company_id": "GATM",
+      "display_name": "Gul Ahmed Textile Mills Limited",
+      "sector": "textile",
+      "mid2_eligible": true,
+      "mid2_excluded": false,
+      "mid2_eligible_years": 2,
+      "in_platform_registry": false,
+      "registry_lanes": null,
+      "dossier_supported_now": false,
+      "trust": {
+        "periods_with_required_gold": [
+          "FY2023",
+          "FY2025"
+        ],
+        "default_period": "FY2025",
+        "period_detail": {
+          "FY2023": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 8,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2025": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 7,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          }
+        },
+        "trust_gold_usable": true
+      },
+      "trust_adapt": {
+        "adapted": false,
+        "reason": "not_in_platform_registry",
+        "finding_count": 0
+      },
+      "causes_frozen": {
+        "anomaly_rows": 0,
+        "years": []
+      },
+      "causes_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "ccai_frozen": {
+        "phase14_rows_any": 26,
+        "anomaly_yes_rows": 7,
+        "anomaly_years": [
+          "2023",
+          "2025"
+        ],
+        "in_frozen_phase14": true
+      },
+      "ccai_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "tier_a_ccai_set": false,
+      "category": "D_RESEARCH_READY",
+      "effort": "registry_lanes_for_existing_frozen"
+    },
+    {
+      "company_id": "HCAR",
+      "display_name": "Honda Atlas Cars (Pakistan) Limited",
+      "sector": "automobile",
+      "mid2_eligible": true,
+      "mid2_excluded": false,
+      "mid2_eligible_years": 2,
+      "in_platform_registry": false,
+      "registry_lanes": null,
+      "dossier_supported_now": false,
+      "trust": {
+        "periods_with_required_gold": [
+          "FY2023",
+          "FY2024"
+        ],
+        "default_period": "FY2024",
+        "period_detail": {
+          "FY2023": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 8,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2024": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 18,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          }
+        },
+        "trust_gold_usable": true
+      },
+      "trust_adapt": {
+        "adapted": false,
+        "reason": "not_in_platform_registry",
+        "finding_count": 0
+      },
+      "causes_frozen": {
+        "anomaly_rows": 0,
+        "years": []
+      },
+      "causes_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "ccai_frozen": {
+        "phase14_rows_any": 0,
+        "anomaly_yes_rows": 0,
+        "anomaly_years": []
+      },
+      "ccai_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "tier_a_ccai_set": false,
+      "category": "C_TRUST_ONLY",
+      "effort": "registry_plus_trust_lane"
+    },
+    {
+      "company_id": "HUBC",
+      "display_name": "The Hub Power Company Limited",
+      "sector": "power_generation",
+      "mid2_eligible": true,
+      "mid2_excluded": false,
+      "mid2_eligible_years": 1,
+      "in_platform_registry": false,
+      "registry_lanes": null,
+      "dossier_supported_now": false,
+      "trust": {
+        "periods_with_required_gold": [
+          "FY2024"
+        ],
+        "default_period": "FY2024",
+        "period_detail": {
+          "FY2024": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 17,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          }
+        },
+        "trust_gold_usable": true
+      },
+      "trust_adapt": {
+        "adapted": false,
+        "reason": "not_in_platform_registry",
+        "finding_count": 0
+      },
+      "causes_frozen": {
+        "anomaly_rows": 0,
+        "years": []
+      },
+      "causes_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "ccai_frozen": {
+        "phase14_rows_any": 0,
+        "anomaly_yes_rows": 0,
+        "anomaly_years": []
+      },
+      "ccai_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "tier_a_ccai_set": false,
+      "category": "C_TRUST_ONLY",
+      "effort": "registry_plus_trust_lane"
+    },
+    {
+      "company_id": "ILP",
+      "display_name": "Interloop Limited",
+      "sector": "textile",
+      "mid2_eligible": true,
+      "mid2_excluded": false,
+      "mid2_eligible_years": 4,
+      "in_platform_registry": false,
+      "registry_lanes": null,
+      "dossier_supported_now": false,
+      "trust": {
+        "periods_with_required_gold": [
+          "FY2021",
+          "FY2022",
+          "FY2023",
+          "FY2025"
+        ],
+        "default_period": "FY2025",
+        "period_detail": {
+          "FY2021": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 18,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2022": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 18,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2023": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 18,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2025": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 18,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          }
+        },
+        "trust_gold_usable": true
+      },
+      "trust_adapt": {
+        "adapted": false,
+        "reason": "not_in_platform_registry",
+        "finding_count": 0
+      },
+      "causes_frozen": {
+        "anomaly_rows": 0,
+        "years": []
+      },
+      "causes_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "ccai_frozen": {
+        "phase14_rows_any": 0,
+        "anomaly_yes_rows": 0,
+        "anomaly_years": []
+      },
+      "ccai_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "tier_a_ccai_set": false,
+      "category": "C_TRUST_ONLY",
+      "effort": "registry_plus_trust_lane"
+    },
+    {
+      "company_id": "INDU",
+      "display_name": "Indus Motor Company Limited",
+      "sector": "automobile",
+      "mid2_eligible": true,
+      "mid2_excluded": false,
+      "mid2_eligible_years": 1,
+      "in_platform_registry": false,
+      "registry_lanes": null,
+      "dossier_supported_now": false,
+      "trust": {
+        "periods_with_required_gold": [
+          "FY2024"
+        ],
+        "default_period": "FY2024",
+        "period_detail": {
+          "FY2024": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 16,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          }
+        },
+        "trust_gold_usable": true
+      },
+      "trust_adapt": {
+        "adapted": false,
+        "reason": "not_in_platform_registry",
+        "finding_count": 0
+      },
+      "causes_frozen": {
+        "anomaly_rows": 0,
+        "years": []
+      },
+      "causes_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "ccai_frozen": {
+        "phase14_rows_any": 0,
+        "anomaly_yes_rows": 0,
+        "anomaly_years": []
+      },
+      "ccai_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "tier_a_ccai_set": false,
+      "category": "C_TRUST_ONLY",
+      "effort": "registry_plus_trust_lane"
+    },
+    {
+      "company_id": "KAPCO",
+      "display_name": "Kot Addu Power Company Limited",
+      "sector": "power_generation",
+      "mid2_eligible": true,
+      "mid2_excluded": false,
+      "mid2_eligible_years": 2,
+      "in_platform_registry": false,
+      "registry_lanes": null,
+      "dossier_supported_now": false,
+      "trust": {
+        "periods_with_required_gold": [
+          "FY2022",
+          "FY2023"
+        ],
+        "default_period": "FY2023",
+        "period_detail": {
+          "FY2022": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 17,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2023": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 18,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          }
+        },
+        "trust_gold_usable": true
+      },
+      "trust_adapt": {
+        "adapted": false,
+        "reason": "not_in_platform_registry",
+        "finding_count": 0
+      },
+      "causes_frozen": {
+        "anomaly_rows": 0,
+        "years": []
+      },
+      "causes_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "ccai_frozen": {
+        "phase14_rows_any": 0,
+        "anomaly_yes_rows": 0,
+        "anomaly_years": []
+      },
+      "ccai_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "tier_a_ccai_set": false,
+      "category": "C_TRUST_ONLY",
+      "effort": "registry_plus_trust_lane"
+    },
+    {
+      "company_id": "KML",
+      "display_name": "Kohinoor Mills Limited",
+      "sector": "textile",
+      "mid2_eligible": true,
+      "mid2_excluded": false,
+      "mid2_eligible_years": 5,
+      "in_platform_registry": true,
+      "registry_lanes": {
+        "mid2_trust": true,
+        "cause_identification": true,
+        "ccai": true,
+        "enterprise_fraud": false
+      },
+      "dossier_supported_now": true,
+      "trust": {
+        "periods_with_required_gold": [
+          "FY2021",
+          "FY2022",
+          "FY2023",
+          "FY2024",
+          "FY2025"
+        ],
+        "default_period": "FY2025",
+        "period_detail": {
+          "FY2021": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 18,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2022": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 18,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2023": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 19,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2024": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 19,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2025": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 18,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          }
+        },
+        "trust_gold_usable": true
+      },
+      "trust_adapt": {
+        "adapted": true,
+        "finding_count": 28,
+        "claim_count": 17,
+        "inconclusive_claims": 0,
+        "findings_with_evidence_refs": 28,
+        "findings_without_evidence_refs": 0,
+        "module_state": null
+      },
+      "causes_frozen": {
+        "anomaly_rows": 54,
+        "years": [
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ],
+        "classifications": {
+          "INSUFFICIENT_HISTORY": 28,
+          "NORMAL": 13,
+          "WATCH": 10,
+          "ANOMALOUS": 3
+        },
+        "has_anomalous": true,
+        "has_watch": true
+      },
+      "causes_adapt": {
+        "status": {
+          "module_id": "cause_identification",
+          "label": "Temporal Anomaly Intelligence (Cause Identification)",
+          "state": "completed_with_findings",
+          "detail": "Adapted from Cause Identification frozen Phase 1\u20136 presentation outputs.",
+          "finding_count": 26,
+          "analysis_run_id": "causes-adapter::2026-12-08T13:16:13+00:00"
+        },
+        "adapted": true,
+        "finding_count": 26,
+        "temporal": 13,
+        "explanations": 13
+      },
+      "ccai_frozen": {
+        "phase14_rows_any": 38,
+        "anomaly_yes_rows": 15,
+        "anomaly_years": [
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ],
+        "in_frozen_phase14": true
+      },
+      "ccai_adapt": {
+        "status": {
+          "module_id": "ccai",
+          "label": "Cross-Company Intelligence (CCAI)",
+          "state": "completed_with_findings",
+          "detail": "Adapted from frozen CCAI Phase 14 peer_anomaly_results.csv (is_anomaly=yes only; precomputed, not live).",
+          "finding_count": 15,
+          "analysis_run_id": "ccai-peer-adapter::2026-12-08T13:16:13+00:00"
+        },
+        "adapted": true,
+        "finding_count": 15,
+        "attenuated_count": 15,
+        "all_attenuated": true
+      },
+      "tier_a_ccai_set": true,
+      "category": "A_COMPLETE",
+      "effort": "already_integrated"
+    },
+    {
+      "company_id": "KOHC",
+      "display_name": "Kohat Cement Company Limited",
+      "sector": "cement",
+      "mid2_eligible": true,
+      "mid2_excluded": false,
+      "mid2_eligible_years": 5,
+      "in_platform_registry": true,
+      "registry_lanes": {
+        "mid2_trust": true,
+        "cause_identification": true,
+        "ccai": true,
+        "enterprise_fraud": false
+      },
+      "dossier_supported_now": true,
+      "trust": {
+        "periods_with_required_gold": [
+          "FY2021",
+          "FY2022",
+          "FY2023",
+          "FY2024",
+          "FY2025"
+        ],
+        "default_period": "FY2025",
+        "period_detail": {
+          "FY2021": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 19,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2022": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 19,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2023": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 19,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2024": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 17,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2025": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 18,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          }
+        },
+        "trust_gold_usable": true
+      },
+      "trust_adapt": {
+        "adapted": true,
+        "finding_count": 31,
+        "claim_count": 17,
+        "inconclusive_claims": 2,
+        "findings_with_evidence_refs": 31,
+        "findings_without_evidence_refs": 0,
+        "module_state": null
+      },
+      "causes_frozen": {
+        "anomaly_rows": 47,
+        "years": [
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ],
+        "classifications": {
+          "INSUFFICIENT_HISTORY": 24,
+          "WATCH": 4,
+          "NORMAL": 16,
+          "ANOMALOUS": 3
+        },
+        "has_anomalous": true,
+        "has_watch": true
+      },
+      "causes_adapt": {
+        "status": {
+          "module_id": "cause_identification",
+          "label": "Temporal Anomaly Intelligence (Cause Identification)",
+          "state": "completed_with_findings",
+          "detail": "Adapted from Cause Identification frozen Phase 1\u20136 presentation outputs.",
+          "finding_count": 14,
+          "analysis_run_id": "causes-adapter::2026-12-08T13:16:13+00:00"
+        },
+        "adapted": true,
+        "finding_count": 14,
+        "temporal": 7,
+        "explanations": 7
+      },
+      "ccai_frozen": {
+        "phase14_rows_any": 39,
+        "anomaly_yes_rows": 16,
+        "anomaly_years": [
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ],
+        "in_frozen_phase14": true
+      },
+      "ccai_adapt": {
+        "status": {
+          "module_id": "ccai",
+          "label": "Cross-Company Intelligence (CCAI)",
+          "state": "completed_with_findings",
+          "detail": "Adapted from frozen CCAI Phase 14 peer_anomaly_results.csv (is_anomaly=yes only; precomputed, not live).",
+          "finding_count": 16,
+          "analysis_run_id": "ccai-peer-adapter::2026-12-08T13:16:13+00:00"
+        },
+        "adapted": true,
+        "finding_count": 16,
+        "attenuated_count": 16,
+        "all_attenuated": true
+      },
+      "tier_a_ccai_set": true,
+      "category": "A_COMPLETE",
+      "effort": "already_integrated"
+    },
+    {
+      "company_id": "KTML",
+      "display_name": "Kohinoor Textile Mills Limited",
+      "sector": "textile",
+      "mid2_eligible": true,
+      "mid2_excluded": false,
+      "mid2_eligible_years": 5,
+      "in_platform_registry": true,
+      "registry_lanes": {
+        "mid2_trust": true,
+        "cause_identification": true,
+        "ccai": true,
+        "enterprise_fraud": false
+      },
+      "dossier_supported_now": true,
+      "trust": {
+        "periods_with_required_gold": [
+          "FY2021",
+          "FY2022",
+          "FY2023",
+          "FY2024",
+          "FY2025"
+        ],
+        "default_period": "FY2025",
+        "period_detail": {
+          "FY2021": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 19,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2022": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 19,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2023": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 19,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2024": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 19,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2025": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 19,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          }
+        },
+        "trust_gold_usable": true
+      },
+      "trust_adapt": {
+        "adapted": true,
+        "finding_count": 28,
+        "claim_count": 17,
+        "inconclusive_claims": 0,
+        "findings_with_evidence_refs": 28,
+        "findings_without_evidence_refs": 0,
+        "module_state": null
+      },
+      "causes_frozen": {
+        "anomaly_rows": 60,
+        "years": [
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ],
+        "classifications": {
+          "INSUFFICIENT_HISTORY": 30,
+          "NORMAL": 19,
+          "WATCH": 9,
+          "ANOMALOUS": 2
+        },
+        "has_anomalous": true,
+        "has_watch": true
+      },
+      "causes_adapt": {
+        "status": {
+          "module_id": "cause_identification",
+          "label": "Temporal Anomaly Intelligence (Cause Identification)",
+          "state": "completed_with_findings",
+          "detail": "Adapted from Cause Identification frozen Phase 1\u20136 presentation outputs.",
+          "finding_count": 22,
+          "analysis_run_id": "causes-adapter::2026-12-08T13:16:13+00:00"
+        },
+        "adapted": true,
+        "finding_count": 22,
+        "temporal": 11,
+        "explanations": 11
+      },
+      "ccai_frozen": {
+        "phase14_rows_any": 80,
+        "anomaly_yes_rows": 22,
+        "anomaly_years": [
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ],
+        "in_frozen_phase14": true
+      },
+      "ccai_adapt": {
+        "status": {
+          "module_id": "ccai",
+          "label": "Cross-Company Intelligence (CCAI)",
+          "state": "completed_with_findings",
+          "detail": "Adapted from frozen CCAI Phase 14 peer_anomaly_results.csv (is_anomaly=yes only; precomputed, not live).",
+          "finding_count": 22,
+          "analysis_run_id": "ccai-peer-adapter::2026-12-08T13:16:13+00:00"
+        },
+        "adapted": true,
+        "finding_count": 22,
+        "attenuated_count": 3,
+        "all_attenuated": false
+      },
+      "tier_a_ccai_set": true,
+      "category": "A_COMPLETE",
+      "effort": "already_integrated"
+    },
+    {
+      "company_id": "LUCK",
+      "display_name": "Lucky Cement Limited",
+      "sector": "cement",
+      "mid2_eligible": true,
+      "mid2_excluded": false,
+      "mid2_eligible_years": 4,
+      "in_platform_registry": false,
+      "registry_lanes": null,
+      "dossier_supported_now": false,
+      "trust": {
+        "periods_with_required_gold": [
+          "FY2021",
+          "FY2022",
+          "FY2023",
+          "FY2024"
+        ],
+        "default_period": "FY2024",
+        "period_detail": {
+          "FY2021": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 9,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2022": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 10,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2023": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 10,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2024": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 10,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          }
+        },
+        "trust_gold_usable": true
+      },
+      "trust_adapt": {
+        "adapted": false,
+        "reason": "not_in_platform_registry",
+        "finding_count": 0
+      },
+      "causes_frozen": {
+        "anomaly_rows": 0,
+        "years": []
+      },
+      "causes_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "ccai_frozen": {
+        "phase14_rows_any": 0,
+        "anomaly_yes_rows": 0,
+        "anomaly_years": []
+      },
+      "ccai_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "tier_a_ccai_set": false,
+      "category": "C_TRUST_ONLY",
+      "effort": "registry_plus_trust_lane"
+    },
+    {
+      "company_id": "MLCF",
+      "display_name": "Maple Leaf Cement Factory Limited",
+      "sector": "cement",
+      "mid2_eligible": true,
+      "mid2_excluded": false,
+      "mid2_eligible_years": 5,
+      "in_platform_registry": true,
+      "registry_lanes": {
+        "mid2_trust": true,
+        "cause_identification": true,
+        "ccai": true,
+        "enterprise_fraud": false
+      },
+      "dossier_supported_now": true,
+      "trust": {
+        "periods_with_required_gold": [
+          "FY2021",
+          "FY2022",
+          "FY2023",
+          "FY2024",
+          "FY2025"
+        ],
+        "default_period": "FY2025",
+        "period_detail": {
+          "FY2021": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 17,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2022": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 17,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2023": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 17,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2024": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 19,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2025": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 19,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          }
+        },
+        "trust_gold_usable": true
+      },
+      "trust_adapt": {
+        "adapted": true,
+        "finding_count": 29,
+        "claim_count": 17,
+        "inconclusive_claims": 0,
+        "findings_with_evidence_refs": 29,
+        "findings_without_evidence_refs": 0,
+        "module_state": null
+      },
+      "causes_frozen": {
+        "anomaly_rows": 52,
+        "years": [
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ],
+        "classifications": {
+          "INSUFFICIENT_HISTORY": 27,
+          "WATCH": 9,
+          "ANOMALOUS": 3,
+          "NORMAL": 13
+        },
+        "has_anomalous": true,
+        "has_watch": true
+      },
+      "causes_adapt": {
+        "status": {
+          "module_id": "cause_identification",
+          "label": "Temporal Anomaly Intelligence (Cause Identification)",
+          "state": "completed_with_findings",
+          "detail": "Adapted from Cause Identification frozen Phase 1\u20136 presentation outputs.",
+          "finding_count": 24,
+          "analysis_run_id": "causes-adapter::2026-12-08T13:16:13+00:00"
+        },
+        "adapted": true,
+        "finding_count": 24,
+        "temporal": 12,
+        "explanations": 12
+      },
+      "ccai_frozen": {
+        "phase14_rows_any": 36,
+        "anomaly_yes_rows": 5,
+        "anomaly_years": [
+          "2021",
+          "2022",
+          "2024",
+          "2025"
+        ],
+        "in_frozen_phase14": true
+      },
+      "ccai_adapt": {
+        "status": {
+          "module_id": "ccai",
+          "label": "Cross-Company Intelligence (CCAI)",
+          "state": "completed_with_findings",
+          "detail": "Adapted from frozen CCAI Phase 14 peer_anomaly_results.csv (is_anomaly=yes only; precomputed, not live).",
+          "finding_count": 5,
+          "analysis_run_id": "ccai-peer-adapter::2026-12-08T13:16:13+00:00"
+        },
+        "adapted": true,
+        "finding_count": 5,
+        "attenuated_count": 5,
+        "all_attenuated": true
+      },
+      "tier_a_ccai_set": true,
+      "category": "A_COMPLETE",
+      "effort": "already_integrated"
+    },
+    {
+      "company_id": "NATF",
+      "display_name": "NATF",
+      "sector": null,
+      "mid2_eligible": false,
+      "mid2_excluded": true,
+      "mid2_eligible_years": null,
+      "in_platform_registry": false,
+      "registry_lanes": null,
+      "dossier_supported_now": false,
+      "trust": {
+        "periods_with_required_gold": [],
+        "default_period": null,
+        "period_detail": {},
+        "trust_gold_usable": false
+      },
+      "trust_adapt": {
+        "adapted": false,
+        "reason": "not_in_platform_registry",
+        "finding_count": 0
+      },
+      "causes_frozen": {
+        "anomaly_rows": 0,
+        "years": []
+      },
+      "causes_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "ccai_frozen": {
+        "phase14_rows_any": 0,
+        "anomaly_yes_rows": 0,
+        "anomaly_years": []
+      },
+      "ccai_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "tier_a_ccai_set": false,
+      "category": "E_NOT_READY",
+      "effort": "new_research_or_blocked"
+    },
+    {
+      "company_id": "NCL",
+      "display_name": "Nishat Chunian Limited",
+      "sector": "textile",
+      "mid2_eligible": true,
+      "mid2_excluded": false,
+      "mid2_eligible_years": 5,
+      "in_platform_registry": true,
+      "registry_lanes": {
+        "mid2_trust": true,
+        "cause_identification": true,
+        "ccai": true,
+        "enterprise_fraud": false
+      },
+      "dossier_supported_now": true,
+      "trust": {
+        "periods_with_required_gold": [
+          "FY2021",
+          "FY2022",
+          "FY2023",
+          "FY2024",
+          "FY2025"
+        ],
+        "default_period": "FY2025",
+        "period_detail": {
+          "FY2021": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 19,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2022": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 19,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2023": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 18,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2024": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 18,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2025": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 18,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          }
+        },
+        "trust_gold_usable": true
+      },
+      "trust_adapt": {
+        "adapted": true,
+        "finding_count": 28,
+        "claim_count": 17,
+        "inconclusive_claims": 0,
+        "findings_with_evidence_refs": 28,
+        "findings_without_evidence_refs": 0,
+        "module_state": null
+      },
+      "causes_frozen": {
+        "anomaly_rows": 60,
+        "years": [
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ],
+        "classifications": {
+          "INSUFFICIENT_HISTORY": 30,
+          "NORMAL": 27,
+          "ANOMALOUS": 3
+        },
+        "has_anomalous": true,
+        "has_watch": false
+      },
+      "causes_adapt": {
+        "status": {
+          "module_id": "cause_identification",
+          "label": "Temporal Anomaly Intelligence (Cause Identification)",
+          "state": "completed_with_findings",
+          "detail": "Adapted from Cause Identification frozen Phase 1\u20136 presentation outputs.",
+          "finding_count": 6,
+          "analysis_run_id": "causes-adapter::2026-12-08T13:16:14+00:00"
+        },
+        "adapted": true,
+        "finding_count": 6,
+        "temporal": 3,
+        "explanations": 3
+      },
+      "ccai_frozen": {
+        "phase14_rows_any": 80,
+        "anomaly_yes_rows": 32,
+        "anomaly_years": [
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ],
+        "in_frozen_phase14": true
+      },
+      "ccai_adapt": {
+        "status": {
+          "module_id": "ccai",
+          "label": "Cross-Company Intelligence (CCAI)",
+          "state": "completed_with_findings",
+          "detail": "Adapted from frozen CCAI Phase 14 peer_anomaly_results.csv (is_anomaly=yes only; precomputed, not live).",
+          "finding_count": 32,
+          "analysis_run_id": "ccai-peer-adapter::2026-12-08T13:16:14+00:00"
+        },
+        "adapted": true,
+        "finding_count": 32,
+        "attenuated_count": 14,
+        "all_attenuated": false
+      },
+      "tier_a_ccai_set": true,
+      "category": "A_COMPLETE",
+      "effort": "already_integrated"
+    },
+    {
+      "company_id": "NML",
+      "display_name": "Nishat Mills Limited",
+      "sector": "textile",
+      "mid2_eligible": true,
+      "mid2_excluded": false,
+      "mid2_eligible_years": 5,
+      "in_platform_registry": true,
+      "registry_lanes": {
+        "mid2_trust": true,
+        "cause_identification": true,
+        "ccai": true,
+        "enterprise_fraud": false
+      },
+      "dossier_supported_now": true,
+      "trust": {
+        "periods_with_required_gold": [
+          "FY2021",
+          "FY2022",
+          "FY2023",
+          "FY2024",
+          "FY2025"
+        ],
+        "default_period": "FY2025",
+        "period_detail": {
+          "FY2021": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 19,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2022": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 19,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2023": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 19,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2024": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 19,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2025": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 18,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          }
+        },
+        "trust_gold_usable": true
+      },
+      "trust_adapt": {
+        "adapted": true,
+        "finding_count": 28,
+        "claim_count": 17,
+        "inconclusive_claims": 0,
+        "findings_with_evidence_refs": 28,
+        "findings_without_evidence_refs": 0,
+        "module_state": null
+      },
+      "causes_frozen": {
+        "anomaly_rows": 60,
+        "years": [
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ],
+        "classifications": {
+          "INSUFFICIENT_HISTORY": 30,
+          "NORMAL": 20,
+          "WATCH": 7,
+          "ANOMALOUS": 3
+        },
+        "has_anomalous": true,
+        "has_watch": true
+      },
+      "causes_adapt": {
+        "status": {
+          "module_id": "cause_identification",
+          "label": "Temporal Anomaly Intelligence (Cause Identification)",
+          "state": "completed_with_findings",
+          "detail": "Adapted from Cause Identification frozen Phase 1\u20136 presentation outputs.",
+          "finding_count": 20,
+          "analysis_run_id": "causes-adapter::2026-12-08T13:16:14+00:00"
+        },
+        "adapted": true,
+        "finding_count": 20,
+        "temporal": 10,
+        "explanations": 10
+      },
+      "ccai_frozen": {
+        "phase14_rows_any": 80,
+        "anomaly_yes_rows": 13,
+        "anomaly_years": [
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ],
+        "in_frozen_phase14": true
+      },
+      "ccai_adapt": {
+        "status": {
+          "module_id": "ccai",
+          "label": "Cross-Company Intelligence (CCAI)",
+          "state": "completed_with_findings",
+          "detail": "Adapted from frozen CCAI Phase 14 peer_anomaly_results.csv (is_anomaly=yes only; precomputed, not live).",
+          "finding_count": 13,
+          "analysis_run_id": "ccai-peer-adapter::2026-12-08T13:16:14+00:00"
+        },
+        "adapted": true,
+        "finding_count": 13,
+        "attenuated_count": 5,
+        "all_attenuated": false
+      },
+      "tier_a_ccai_set": true,
+      "category": "A_COMPLETE",
+      "effort": "already_integrated"
+    },
+    {
+      "company_id": "NRL",
+      "display_name": "NRL",
+      "sector": null,
+      "mid2_eligible": false,
+      "mid2_excluded": true,
+      "mid2_eligible_years": null,
+      "in_platform_registry": false,
+      "registry_lanes": null,
+      "dossier_supported_now": false,
+      "trust": {
+        "periods_with_required_gold": [],
+        "default_period": null,
+        "period_detail": {},
+        "trust_gold_usable": false
+      },
+      "trust_adapt": {
+        "adapted": false,
+        "reason": "not_in_platform_registry",
+        "finding_count": 0
+      },
+      "causes_frozen": {
+        "anomaly_rows": 0,
+        "years": []
+      },
+      "causes_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "ccai_frozen": {
+        "phase14_rows_any": 2,
+        "anomaly_yes_rows": 1,
+        "anomaly_years": [
+          "2024"
+        ],
+        "in_frozen_phase14": true
+      },
+      "ccai_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "tier_a_ccai_set": false,
+      "category": "D_RESEARCH_READY",
+      "effort": "needs_mid2_gold_or_trust_run"
+    },
+    {
+      "company_id": "PIOC",
+      "display_name": "Pioneer Cement Limited",
+      "sector": "cement",
+      "mid2_eligible": true,
+      "mid2_excluded": false,
+      "mid2_eligible_years": 4,
+      "in_platform_registry": false,
+      "registry_lanes": null,
+      "dossier_supported_now": false,
+      "trust": {
+        "periods_with_required_gold": [
+          "FY2022",
+          "FY2023",
+          "FY2024",
+          "FY2025"
+        ],
+        "default_period": "FY2025",
+        "period_detail": {
+          "FY2022": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 18,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2023": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 17,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2024": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 13,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2025": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 13,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          }
+        },
+        "trust_gold_usable": true
+      },
+      "trust_adapt": {
+        "adapted": false,
+        "reason": "not_in_platform_registry",
+        "finding_count": 0
+      },
+      "causes_frozen": {
+        "anomaly_rows": 0,
+        "years": []
+      },
+      "causes_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "ccai_frozen": {
+        "phase14_rows_any": 25,
+        "anomaly_yes_rows": 5,
+        "anomaly_years": [
+          "2022",
+          "2023",
+          "2025"
+        ],
+        "in_frozen_phase14": true
+      },
+      "ccai_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "tier_a_ccai_set": false,
+      "category": "D_RESEARCH_READY",
+      "effort": "registry_lanes_for_existing_frozen"
+    },
+    {
+      "company_id": "POWER",
+      "display_name": "Power Cement Limited",
+      "sector": "cement",
+      "mid2_eligible": true,
+      "mid2_excluded": false,
+      "mid2_eligible_years": 3,
+      "in_platform_registry": false,
+      "registry_lanes": null,
+      "dossier_supported_now": false,
+      "trust": {
+        "periods_with_required_gold": [
+          "FY2022",
+          "FY2023",
+          "FY2024"
+        ],
+        "default_period": "FY2024",
+        "period_detail": {
+          "FY2022": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 16,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2023": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 13,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2024": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 13,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          }
+        },
+        "trust_gold_usable": true
+      },
+      "trust_adapt": {
+        "adapted": false,
+        "reason": "not_in_platform_registry",
+        "finding_count": 0
+      },
+      "causes_frozen": {
+        "anomaly_rows": 0,
+        "years": []
+      },
+      "causes_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "ccai_frozen": {
+        "phase14_rows_any": 18,
+        "anomaly_yes_rows": 9,
+        "anomaly_years": [
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ],
+        "in_frozen_phase14": true
+      },
+      "ccai_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "tier_a_ccai_set": false,
+      "category": "D_RESEARCH_READY",
+      "effort": "registry_lanes_for_existing_frozen"
+    },
+    {
+      "company_id": "PRL",
+      "display_name": "Pakistan Refinery Limited",
+      "sector": "refinery",
+      "mid2_eligible": true,
+      "mid2_excluded": false,
+      "mid2_eligible_years": 1,
+      "in_platform_registry": false,
+      "registry_lanes": null,
+      "dossier_supported_now": false,
+      "trust": {
+        "periods_with_required_gold": [
+          "FY2024"
+        ],
+        "default_period": "FY2024",
+        "period_detail": {
+          "FY2024": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 7,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          }
+        },
+        "trust_gold_usable": true
+      },
+      "trust_adapt": {
+        "adapted": false,
+        "reason": "not_in_platform_registry",
+        "finding_count": 0
+      },
+      "causes_frozen": {
+        "anomaly_rows": 0,
+        "years": []
+      },
+      "causes_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "ccai_frozen": {
+        "phase14_rows_any": 2,
+        "anomaly_yes_rows": 0,
+        "anomaly_years": [],
+        "in_frozen_phase14": true
+      },
+      "ccai_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "tier_a_ccai_set": false,
+      "category": "C_TRUST_ONLY",
+      "effort": "registry_plus_trust_lane"
+    },
+    {
+      "company_id": "SEARL",
+      "display_name": "The Searle Company Limited",
+      "sector": "pharmaceuticals",
+      "mid2_eligible": true,
+      "mid2_excluded": false,
+      "mid2_eligible_years": 2,
+      "in_platform_registry": false,
+      "registry_lanes": null,
+      "dossier_supported_now": false,
+      "trust": {
+        "periods_with_required_gold": [
+          "FY2023",
+          "FY2024"
+        ],
+        "default_period": "FY2024",
+        "period_detail": {
+          "FY2023": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 19,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2024": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 15,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          }
+        },
+        "trust_gold_usable": true
+      },
+      "trust_adapt": {
+        "adapted": false,
+        "reason": "not_in_platform_registry",
+        "finding_count": 0
+      },
+      "causes_frozen": {
+        "anomaly_rows": 0,
+        "years": []
+      },
+      "causes_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "ccai_frozen": {
+        "phase14_rows_any": 0,
+        "anomaly_yes_rows": 0,
+        "anomaly_years": []
+      },
+      "ccai_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "tier_a_ccai_set": false,
+      "category": "C_TRUST_ONLY",
+      "effort": "registry_plus_trust_lane"
+    },
+    {
+      "company_id": "SFL",
+      "display_name": "Sapphire Fibres Limited",
+      "sector": "textile",
+      "mid2_eligible": true,
+      "mid2_excluded": false,
+      "mid2_eligible_years": 5,
+      "in_platform_registry": true,
+      "registry_lanes": {
+        "mid2_trust": true,
+        "cause_identification": true,
+        "ccai": true,
+        "enterprise_fraud": false
+      },
+      "dossier_supported_now": true,
+      "trust": {
+        "periods_with_required_gold": [
+          "FY2021",
+          "FY2022",
+          "FY2023",
+          "FY2024",
+          "FY2025"
+        ],
+        "default_period": "FY2025",
+        "period_detail": {
+          "FY2021": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 19,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2022": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 19,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2023": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 18,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2024": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 19,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2025": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 18,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          }
+        },
+        "trust_gold_usable": true
+      },
+      "trust_adapt": {
+        "adapted": true,
+        "finding_count": 28,
+        "claim_count": 17,
+        "inconclusive_claims": 0,
+        "findings_with_evidence_refs": 28,
+        "findings_without_evidence_refs": 0,
+        "module_state": null
+      },
+      "causes_frozen": {
+        "anomaly_rows": 56,
+        "years": [
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ],
+        "classifications": {
+          "INSUFFICIENT_HISTORY": 28,
+          "NORMAL": 17,
+          "ANOMALOUS": 7,
+          "WATCH": 4
+        },
+        "has_anomalous": true,
+        "has_watch": true
+      },
+      "causes_adapt": {
+        "status": {
+          "module_id": "cause_identification",
+          "label": "Temporal Anomaly Intelligence (Cause Identification)",
+          "state": "completed_with_findings",
+          "detail": "Adapted from Cause Identification frozen Phase 1\u20136 presentation outputs.",
+          "finding_count": 22,
+          "analysis_run_id": "causes-adapter::2026-12-08T13:16:14+00:00"
+        },
+        "adapted": true,
+        "finding_count": 22,
+        "temporal": 11,
+        "explanations": 11
+      },
+      "ccai_frozen": {
+        "phase14_rows_any": 80,
+        "anomaly_yes_rows": 16,
+        "anomaly_years": [
+          "2021",
+          "2023",
+          "2024",
+          "2025"
+        ],
+        "in_frozen_phase14": true
+      },
+      "ccai_adapt": {
+        "status": {
+          "module_id": "ccai",
+          "label": "Cross-Company Intelligence (CCAI)",
+          "state": "completed_with_findings",
+          "detail": "Adapted from frozen CCAI Phase 14 peer_anomaly_results.csv (is_anomaly=yes only; precomputed, not live).",
+          "finding_count": 16,
+          "analysis_run_id": "ccai-peer-adapter::2026-12-08T13:16:14+00:00"
+        },
+        "adapted": true,
+        "finding_count": 16,
+        "attenuated_count": 11,
+        "all_attenuated": false
+      },
+      "tier_a_ccai_set": true,
+      "category": "A_COMPLETE",
+      "effort": "already_integrated"
+    },
+    {
+      "company_id": "SNGP",
+      "display_name": "SNGP",
+      "sector": null,
+      "mid2_eligible": false,
+      "mid2_excluded": true,
+      "mid2_eligible_years": null,
+      "in_platform_registry": false,
+      "registry_lanes": null,
+      "dossier_supported_now": false,
+      "trust": {
+        "periods_with_required_gold": [],
+        "default_period": null,
+        "period_detail": {},
+        "trust_gold_usable": false
+      },
+      "trust_adapt": {
+        "adapted": false,
+        "reason": "not_in_platform_registry",
+        "finding_count": 0
+      },
+      "causes_frozen": {
+        "anomaly_rows": 0,
+        "years": []
+      },
+      "causes_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "ccai_frozen": {
+        "phase14_rows_any": 0,
+        "anomaly_yes_rows": 0,
+        "anomaly_years": []
+      },
+      "ccai_adapt": {
+        "status": {
+          "state": "not_integrated",
+          "detail": "not in registry"
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_in_registry"
+      },
+      "tier_a_ccai_set": false,
+      "category": "E_NOT_READY",
+      "effort": "new_research_or_blocked"
+    },
+    {
+      "company_id": "SYS",
+      "display_name": "Systems Limited",
+      "sector": "technology",
+      "mid2_eligible": true,
+      "mid2_excluded": false,
+      "mid2_eligible_years": 3,
+      "in_platform_registry": true,
+      "registry_lanes": {
+        "mid2_trust": true,
+        "cause_identification": false,
+        "ccai": false,
+        "enterprise_fraud": "static_claims_snapshot_only"
+      },
+      "dossier_supported_now": true,
+      "trust": {
+        "periods_with_required_gold": [
+          "FY2025",
+          "FY2023",
+          "FY2024"
+        ],
+        "default_period": "FY2025",
+        "period_detail": {
+          "FY2025": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 19,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2023": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 16,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          },
+          "FY2024": {
+            "required_complete": true,
+            "missing_required": [],
+            "files_present": {
+              "metrics": true,
+              "claims": true,
+              "cleaned": true,
+              "verification": true,
+              "independent_verification": true,
+              "reference": true,
+              "report": true
+            },
+            "claims_count_approx": 19,
+            "metrics_count_approx": 14,
+            "report_txt": true,
+            "independent_verification": true
+          }
+        },
+        "trust_gold_usable": true
+      },
+      "trust_adapt": {
+        "adapted": true,
+        "finding_count": 33,
+        "claim_count": 17,
+        "inconclusive_claims": 2,
+        "findings_with_evidence_refs": 33,
+        "findings_without_evidence_refs": 0,
+        "module_state": null
+      },
+      "causes_frozen": {
+        "anomaly_rows": 0,
+        "years": []
+      },
+      "causes_adapt": {
+        "status": {
+          "module_id": "cause_identification",
+          "label": "Temporal Anomaly Intelligence (Cause Identification)",
+          "state": "not_integrated",
+          "detail": "Causes analysis is not available for this company because it is outside the current Tier A research coverage.",
+          "finding_count": 0
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_integrated"
+      },
+      "ccai_frozen": {
+        "phase14_rows_any": 0,
+        "anomaly_yes_rows": 0,
+        "anomaly_years": []
+      },
+      "ccai_adapt": {
+        "status": {
+          "module_id": "ccai",
+          "label": "Cross-Company Intelligence (CCAI)",
+          "state": "not_integrated",
+          "detail": "CCAI peer analysis is not available for this company in the Milestone 3 platform integration (outside integrated Tier A peer lane or frozen_participate_peer exclusion).",
+          "finding_count": 0
+        },
+        "adapted": false,
+        "finding_count": 0,
+        "reason": "not_integrated"
+      },
+      "tier_a_ccai_set": false,
+      "category": "C_TRUST_ONLY",
+      "effort": "already_or_trivial"
+    }
+  ],
+  "additional_with_any_artefacts": [
+    {
+      "company_id": "ACPL",
+      "category": "D_RESEARCH_READY",
+      "effort": "registry_lanes_for_existing_frozen",
+      "trust_gold": true,
+      "trust_periods": [
+        "FY2023"
+      ],
+      "causes_rows": 0,
+      "ccai_anomaly_rows": 1
+    },
+    {
+      "company_id": "ANL",
+      "category": "D_RESEARCH_READY",
+      "effort": "registry_lanes_for_existing_frozen",
+      "trust_gold": true,
+      "trust_periods": [
+        "FY2021",
+        "FY2022"
+      ],
+      "causes_rows": 0,
+      "ccai_anomaly_rows": 7
+    },
+    {
+      "company_id": "ATRL",
+      "category": "D_RESEARCH_READY",
+      "effort": "registry_lanes_for_existing_frozen",
+      "trust_gold": true,
+      "trust_periods": [
+        "FY2022",
+        "FY2023",
+        "FY2024"
+      ],
+      "causes_rows": 0,
+      "ccai_anomaly_rows": 1
+    },
+    {
+      "company_id": "BWCL",
+      "category": "D_RESEARCH_READY",
+      "effort": "registry_lanes_for_existing_frozen",
+      "trust_gold": true,
+      "trust_periods": [
+        "FY2022",
+        "FY2023",
+        "FY2024",
+        "FY2025"
+      ],
+      "causes_rows": 0,
+      "ccai_anomaly_rows": 7
+    },
+    {
+      "company_id": "CHCC",
+      "category": "D_RESEARCH_READY",
+      "effort": "needs_mid2_gold_or_trust_run",
+      "trust_gold": false,
+      "trust_periods": [],
+      "causes_rows": 0,
+      "ccai_anomaly_rows": 1
+    },
+    {
+      "company_id": "DGKC",
+      "category": "D_RESEARCH_READY",
+      "effort": "registry_lanes_for_existing_frozen",
+      "trust_gold": true,
+      "trust_periods": [
+        "FY2022",
+        "FY2023",
+        "FY2025"
+      ],
+      "causes_rows": 0,
+      "ccai_anomaly_rows": 10
+    },
+    {
+      "company_id": "EFERT",
+      "category": "D_RESEARCH_READY",
+      "effort": "needs_mid2_gold_or_trust_run",
+      "trust_gold": false,
+      "trust_periods": [],
+      "causes_rows": 0,
+      "ccai_anomaly_rows": 3
+    },
+    {
+      "company_id": "FATIMA",
+      "category": "D_RESEARCH_READY",
+      "effort": "registry_lanes_for_existing_frozen",
+      "trust_gold": true,
+      "trust_periods": [
+        "FY2023",
+        "FY2024",
+        "FY2025"
+      ],
+      "causes_rows": 0,
+      "ccai_anomaly_rows": 2
+    },
+    {
+      "company_id": "FFC",
+      "category": "D_RESEARCH_READY",
+      "effort": "needs_mid2_gold_or_trust_run",
+      "trust_gold": false,
+      "trust_periods": [],
+      "causes_rows": 0,
+      "ccai_anomaly_rows": 1
+    },
+    {
+      "company_id": "FML",
+      "category": "D_RESEARCH_READY",
+      "effort": "registry_lanes_for_existing_frozen",
+      "trust_gold": true,
+      "trust_periods": [
+        "FY2025"
+      ],
+      "causes_rows": 0,
+      "ccai_anomaly_rows": 1
+    },
+    {
+      "company_id": "GATM",
+      "category": "D_RESEARCH_READY",
+      "effort": "registry_lanes_for_existing_frozen",
+      "trust_gold": true,
+      "trust_periods": [
+        "FY2023",
+        "FY2025"
+      ],
+      "causes_rows": 0,
+      "ccai_anomaly_rows": 7
+    },
+    {
+      "company_id": "HCAR",
+      "category": "C_TRUST_ONLY",
+      "effort": "registry_plus_trust_lane",
+      "trust_gold": true,
+      "trust_periods": [
+        "FY2023",
+        "FY2024"
+      ],
+      "causes_rows": 0,
+      "ccai_anomaly_rows": 0
+    },
+    {
+      "company_id": "HUBC",
+      "category": "C_TRUST_ONLY",
+      "effort": "registry_plus_trust_lane",
+      "trust_gold": true,
+      "trust_periods": [
+        "FY2024"
+      ],
+      "causes_rows": 0,
+      "ccai_anomaly_rows": 0
+    },
+    {
+      "company_id": "ILP",
+      "category": "C_TRUST_ONLY",
+      "effort": "registry_plus_trust_lane",
+      "trust_gold": true,
+      "trust_periods": [
+        "FY2021",
+        "FY2022",
+        "FY2023",
+        "FY2025"
+      ],
+      "causes_rows": 0,
+      "ccai_anomaly_rows": 0
+    },
+    {
+      "company_id": "INDU",
+      "category": "C_TRUST_ONLY",
+      "effort": "registry_plus_trust_lane",
+      "trust_gold": true,
+      "trust_periods": [
+        "FY2024"
+      ],
+      "causes_rows": 0,
+      "ccai_anomaly_rows": 0
+    },
+    {
+      "company_id": "KAPCO",
+      "category": "C_TRUST_ONLY",
+      "effort": "registry_plus_trust_lane",
+      "trust_gold": true,
+      "trust_periods": [
+        "FY2022",
+        "FY2023"
+      ],
+      "causes_rows": 0,
+      "ccai_anomaly_rows": 0
+    },
+    {
+      "company_id": "LUCK",
+      "category": "C_TRUST_ONLY",
+      "effort": "registry_plus_trust_lane",
+      "trust_gold": true,
+      "trust_periods": [
+        "FY2021",
+        "FY2022",
+        "FY2023",
+        "FY2024"
+      ],
+      "causes_rows": 0,
+      "ccai_anomaly_rows": 0
+    },
+    {
+      "company_id": "NRL",
+      "category": "D_RESEARCH_READY",
+      "effort": "needs_mid2_gold_or_trust_run",
+      "trust_gold": false,
+      "trust_periods": [],
+      "causes_rows": 0,
+      "ccai_anomaly_rows": 1
+    },
+    {
+      "company_id": "PIOC",
+      "category": "D_RESEARCH_READY",
+      "effort": "registry_lanes_for_existing_frozen",
+      "trust_gold": true,
+      "trust_periods": [
+        "FY2022",
+        "FY2023",
+        "FY2024",
+        "FY2025"
+      ],
+      "causes_rows": 0,
+      "ccai_anomaly_rows": 5
+    },
+    {
+      "company_id": "POWER",
+      "category": "D_RESEARCH_READY",
+      "effort": "registry_lanes_for_existing_frozen",
+      "trust_gold": true,
+      "trust_periods": [
+        "FY2022",
+        "FY2023",
+        "FY2024"
+      ],
+      "causes_rows": 0,
+      "ccai_anomaly_rows": 9
+    },
+    {
+      "company_id": "PRL",
+      "category": "C_TRUST_ONLY",
+      "effort": "registry_plus_trust_lane",
+      "trust_gold": true,
+      "trust_periods": [
+        "FY2024"
+      ],
+      "causes_rows": 0,
+      "ccai_anomaly_rows": 0
+    },
+    {
+      "company_id": "SEARL",
+      "category": "C_TRUST_ONLY",
+      "effort": "registry_plus_trust_lane",
+      "trust_gold": true,
+      "trust_periods": [
+        "FY2023",
+        "FY2024"
+      ],
+      "causes_rows": 0,
+      "ccai_anomaly_rows": 0
+    }
+  ]
+}

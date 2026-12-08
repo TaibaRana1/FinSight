@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 from typing import Any
 
+from run_context import get_context
+
 
 def _load_optional(path: Path) -> dict[str, Any] | list[Any] | None:
     if not path.exists():
@@ -23,24 +25,27 @@ def retrieve_evidence(
     sources: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Return structured evidence with IDs, periods, and optional aux sources."""
-    entity = cleaned.get("entity") or "SYS"
+    entity = cleaned.get("entity") or get_context().ticker
     facts: list[dict[str, Any]] = []
     for record in cleaned.get("records") or []:
         if record.get("missing"):
             continue
-        facts.append(
-            {
-                "kind": "source_fact",
-                "entity": record.get("entity") or entity,
-                "metric": record.get("metric"),
-                "period": record.get("period"),
-                "value": record.get("value"),
-                "unit": record.get("unit"),
-                "evidence_id": record.get("evidence_id"),
-                "source": record.get("source"),
-                "pdf_page": record.get("pdf_page"),
-            }
-        )
+        fact = {
+            "kind": "source_fact",
+            "entity": record.get("entity") or entity,
+            "metric": record.get("metric"),
+            "period": record.get("period"),
+            "value": record.get("value"),
+            "unit": record.get("unit"),
+            "evidence_id": record.get("evidence_id"),
+            "source": record.get("source"),
+            "pdf_page": record.get("pdf_page"),
+        }
+        # Provenance (Stage B companies only; absent for the curated SYS dataset).
+        for key in ("provenance", "derived", "unit_scale_factor"):
+            if key in record:
+                fact[key] = record[key]
+        facts.append(fact)
 
     computed: list[dict[str, Any]] = []
     for period, block in (metrics.get("metrics_by_period") or {}).items():
@@ -98,9 +103,34 @@ def retrieve_evidence(
         if isinstance(industry_doc, dict):
             industry_items = list(industry_doc.get("items") or [])
 
+    # Declared gaps and derived figures, so the writer can state them (never silently).
+    data_gaps: list[dict[str, Any]] = []
+    derived_fields: list[dict[str, Any]] = []
+    for record in cleaned.get("records") or []:
+        if record.get("missing") and record.get("missing_declared"):
+            data_gaps.append(
+                {
+                    "period": record.get("period"),
+                    "metric": record.get("metric"),
+                    "provenance": record.get("provenance") or "missing",
+                    "reason": record.get("missing_reason"),
+                }
+            )
+        elif record.get("derived"):
+            derived_fields.append(
+                {
+                    "period": record.get("period"),
+                    "metric": record.get("metric"),
+                    "evidence_id": record.get("evidence_id"),
+                }
+            )
+
     return {
         "agent": "retriever",
         "entity": entity,
+        "data_gaps": data_gaps,
+        "derived_fields": derived_fields,
+        "metrics_unavailable": metrics.get("metrics_unavailable") or [],
         "name": cleaned.get("name"),
         "currency": cleaned.get("currency"),
         "basis": cleaned.get("basis"),

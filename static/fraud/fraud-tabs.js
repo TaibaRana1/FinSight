@@ -61,7 +61,7 @@
       <div style="display:flex;justify-content:center;margin:8px 0 4px">${chip(bandTone, `${risk.band} risk`, false)}</div>
       ${plainBox(risk.plain, bandTone === "ok" || bandTone === "warn" ? "emerald" : "rose")}
       <div class="fs-message fs-mono" style="margin-top:10px;font-size:.72rem;background:rgba(255,255,255,.03);border:1px solid var(--fs-border);border-radius:8px;padding:8px 10px">${esc(risk.formula)}</div>
-      <div class="fs-plain fs-plain--teal plain-explain" style="margin-top:10px"><p class="fs-plain__tag">ⓘ How to read this</p><p>The score blends what AI-style agents found (70%), broken regulation checks (20%), and unusual financial ratios (10%). It summarises evidence intensity — it is not proof of fraud by itself.</p></div>
+      <div class="fs-plain fs-plain--teal plain-explain" style="margin-top:10px"><p class="fs-plain__tag">ⓘ How to read this</p><p>The score blends what rule-based agents found (70%), broken regulation checks (20%), and unusual financial ratios (10%). It summarises evidence intensity — it is not proof of fraud by itself.</p></div>
     </div>`);
 
     // Card B — score composition
@@ -126,7 +126,7 @@
       const alertCards = alerts.map((al) => `
         <button type="button" class="fs-alertcard" data-alert="${esc(al.alertId)}" style="border-left-color:${App.SEV_COLORS[al.severity]}">
           <div class="fs-alertcard__top">${sevBadge(al.severity)}
-            ${al.status === "confirmed" ? chip("ok", `Confirmed ×${al.confirmingAgents.length}`) : chip("warn", "Pending review")}
+            ${al.status === "confirmed" ? chip("ok", `Multi-agent confirmed ×${al.confirmingAgents.length}`) : chip("warn", "Pending review")}
             ${chip("", esc(al.fraudType), true)}
           </div>
           <p class="fs-alertcard__title">${esc(al.title)}</p>
@@ -168,7 +168,7 @@
     const evidence = (al.evidenceRefs || []).slice(0, 10).map((r) => chip("", esc(r), true)).join(" ");
     window.FS.openModal(
       esc(al.title),
-      `<div class="fs-finding__head">${sevBadge(al.severity)}${chip(al.status === "confirmed" ? "ok" : "warn", al.status === "confirmed" ? "Confirmed" : "Pending review")}${chip("", esc(al.fraudType), true)}${chip("info", `validated conf ${Math.round(al.validatedConfidence * 100)}%`, true)}</div>` +
+      `<div class="fs-finding__head">${sevBadge(al.severity)}${chip(al.status === "confirmed" ? "ok" : "warn", al.status === "confirmed" ? "Multi-agent confirmed" : "Pending review")}${chip("", esc(al.fraudType), true)}${chip("info", `validated conf ${Math.round(al.validatedConfidence * 100)}%`, true)}</div>` +
       (al.plain ? plainBox(al.plain, "teal") : "") +
       `<h4 class="fs-label" style="margin:14px 0 6px">Technical detail</h4><pre class="fs-finding__detail" style="white-space:pre-wrap;font-family:var(--fs-mono);font-size:.72rem;margin:0">${esc(al.detail)}</pre>` +
       `<h4 class="fs-label" style="margin:14px 0 6px">Corroborating agents</h4><div class="fs-finding__chips">${al.confirmingAgents.map((ag) => chip("primary", "✓ " + esc(App.agentShort(ag)))).join(" ")}</div>` +
@@ -190,7 +190,7 @@
 
     if (!cv.available) {
       root.appendChild(App.el(`<div class="fs-card">
-        <h3 class="fs-card__title">Independent claim support rate</h3>
+        <h3 class="fs-card__title">Reference claim support rate (demo SYS snapshot)</h3>
         <div style="display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:12px">
           <b class="fs-mono" style="font-size:3rem;color:var(--fs-muted-2)">—</b>
           <div>
@@ -206,7 +206,7 @@
     const frags = document.createDocumentFragment();
     const row = App.el(`<div class="fraud-row-2"></div>`);
     row.appendChild(App.el(`<div class="fs-card">
-      <h3 class="fs-card__title">Independent claim support rate</h3>
+      <h3 class="fs-card__title">Reference claim support rate (demo SYS snapshot)</h3>
       <p class="fs-card__note">supported ÷ total × 100 (${cv.supported}/${cv.totalClaims})</p>
       <b class="fs-mono" style="font-size:3.4rem;color:var(--fs-ok);display:block;margin:8px 0 2px">${cv.trustScore}%</b>
       <div style="display:flex;gap:7px;flex-wrap:wrap">
@@ -214,7 +214,7 @@
         ${cv.contradicted ? chip("alert", `${cv.contradicted} contradicted`) : ""}
         ${cv.unverifiable ? chip("warn", `${cv.unverifiable} unverifiable`) : ""}
       </div>
-      ${plainBox("Every headline number in the demo report was re-computed in Python and checked against the annual-report evidence store. 17 of 17 figures match — the report's numbers can be trusted.", "emerald", "What does 100% mean?")}
+      ${plainBox("17 of 17 demo claims match the cited annual-report evidence store (consistency with cited pages). That is reference-store agreement — not an independent audit, and not proof that the accounting is correct.", "emerald", "What does 100% mean?")}
     </div>`));
 
     row.appendChild(App.el(`<div class="fs-card">
@@ -245,7 +245,7 @@
       `<tr><td class="fs-mono">${esc(c.claimId)}</td><td>${esc(c.metric)}</td><td class="fs-num">${esc(c.claimedValue)}</td><td class="fs-num">${esc(c.verifiedValue)}</td><td class="fs-mono">${esc(c.period)}</td><td>${verdictChip(c.status)}</td><td class="fs-mono" style="font-size:.72rem">${esc(c.evidenceId)}</td><td class="fs-num">${c.pdfPage || "—"}</td></tr>`
     ).join("");
     frags.appendChild(App.el(`<div>
-      <div class="fs-section-title"><h2>Claim register</h2><span class="fs-message">verified against AR2025 pages 198–199 · ${cv.totalClaims} claims</span></div>
+      <div class="fs-section-title"><h2>Claim register</h2><span class="fs-message">checked against demo report pages 198–199 (reference store) · ${cv.totalClaims} claims</span></div>
       <div class="fs-table-wrap fs-scroll" style="max-height:440px"><table>
       <thead><tr><th>ID</th><th>Metric</th><th>Claimed</th><th>Verified</th><th>Period</th><th>Status</th><th>Evidence</th><th>Page</th></tr></thead>
       <tbody>${rows}</tbody></table></div>

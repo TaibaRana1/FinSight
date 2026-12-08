@@ -448,13 +448,33 @@ def assemble_one(
     }
 
 
-def run_phase5_assembly(*, verify_freeze: bool = True) -> dict[str, Any]:
+def run_phase5_assembly(
+    *,
+    verify_freeze: bool = True,
+    company_tracks: dict[str, str] | None = None,
+    phase1_changes_path: Path | None = None,
+    phase2_anomaly_path: Path | None = None,
+    phase3_analyses_path: Path | None = None,
+    phase4_relationships_path: Path | None = None,
+    expected_priority_count: int | None = None,
+) -> dict[str, Any]:
     freeze_info = verify_prior_phases() if verify_freeze else {}
+    tracks = company_tracks or APPROVED_TRACKS
+    # Tier A freeze used expected_priority_count=72; Wave 2 cohorts pass an explicit count.
+    priority_expected = (
+        expected_priority_count
+        if expected_priority_count is not None
+        else (None if company_tracks is not None else 72)
+    )
 
-    anomalies_doc = _load_json(PHASE2_ANOMALY_JSON)
-    changes_doc = _load_json(PHASE1_CHANGES_JSON)
-    phase3_doc = _load_json(PHASE3_ANALYSES_JSON)
-    phase4_doc = _load_json(PHASE4_RELATIONSHIPS_JSON)
+    anomalies_doc = _load_json(Path(phase2_anomaly_path) if phase2_anomaly_path else PHASE2_ANOMALY_JSON)
+    changes_doc = _load_json(Path(phase1_changes_path) if phase1_changes_path else PHASE1_CHANGES_JSON)
+    phase3_doc = _load_json(
+        Path(phase3_analyses_path) if phase3_analyses_path else PHASE3_ANALYSES_JSON
+    )
+    phase4_doc = _load_json(
+        Path(phase4_relationships_path) if phase4_relationships_path else PHASE4_RELATIONSHIPS_JSON
+    )
     # Optional component file path retained for schema awareness
     _ = PHASE3_DERIVED / "component_contributions.json"
 
@@ -469,7 +489,7 @@ def run_phase5_assembly(*, verify_freeze: bool = True) -> dict[str, Any]:
     for a in all_anomalies:
         ticker = a["ticker"]
         basis = a["reporting_basis"]
-        expected_basis = APPROVED_TRACKS.get(ticker)
+        expected_basis = tracks.get(ticker)
         if expected_basis is None:
             exclusions.append(
                 {
@@ -592,12 +612,15 @@ def run_phase5_assembly(*, verify_freeze: bool = True) -> dict[str, Any]:
         contributions=contributions,
         priority=priority,
         all_anomalies=all_anomalies,
+        approved_tracks=tracks,
+        expected_priority_count=priority_expected,
     )
 
     summary = {
         "phase": "cause_identification_phase5",
-        "companies_processed": sorted(APPROVED_TRACKS.keys()),
-        "companies_count": len(APPROVED_TRACKS),
+        "companies_processed": sorted(tracks.keys()),
+        "companies_count": len(tracks),
+        "company_tracks": dict(tracks),
         "anomalous_considered": anomaly_counts.get("ANOMALOUS", 0),
         "watch_considered": anomaly_counts.get("WATCH", 0),
         "explanations_assembled": len(explanations),
@@ -642,8 +665,11 @@ def _run_validation_checks(
     contributions: list[dict[str, Any]],
     priority: list[dict[str, Any]],
     all_anomalies: list[dict[str, Any]],
+    approved_tracks: dict[str, str] | None = None,
+    expected_priority_count: int | None = 72,
 ) -> list[dict[str, Any]]:
     checks: list[dict[str, Any]] = []
+    tracks = approved_tracks or APPROVED_TRACKS
 
     def add(name: str, ok: bool, detail: str) -> None:
         checks.append(
@@ -655,11 +681,18 @@ def _run_validation_checks(
             }
         )
 
-    add(
-        "priority_count_72",
-        len(priority) == 72,
-        f"priority anomalies assembled from={len(priority)} expected=72",
-    )
+    if expected_priority_count is None:
+        add(
+            "priority_count_matches_assembled",
+            len(priority) == len(explanations),
+            f"priority anomalies assembled from={len(priority)} (cohort-flexible)",
+        )
+    else:
+        add(
+            "priority_count_expected",
+            len(priority) == int(expected_priority_count),
+            f"priority anomalies assembled from={len(priority)} expected={expected_priority_count}",
+        )
     add(
         "one_explanation_per_priority",
         len(explanations) == len(priority),
@@ -777,7 +810,7 @@ def _run_validation_checks(
     basis_bad = [
         e
         for e in explanations
-        if APPROVED_TRACKS.get(e["ticker"]) != e["reporting_basis"]
+        if tracks.get(e["ticker"]) != e["reporting_basis"]
     ]
     add(
         "reporting_basis_matches_approved_track",

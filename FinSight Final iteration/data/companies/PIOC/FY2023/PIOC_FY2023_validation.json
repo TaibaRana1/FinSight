@@ -1,0 +1,143 @@
+{
+  "entity": "PIOC",
+  "passed": true,
+  "error_count": 0,
+  "warning_count": 2,
+  "info_count": 3,
+  "errors": [],
+  "warnings": [
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2022.CurrentLiabilities not available: not reported in Stage B for this basis/period",
+      "period": "FY2022",
+      "metric": "CurrentLiabilities",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2022.CurrentLiabilities: missing value kept as null"
+    }
+  ],
+  "infos": [
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2023: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2023"
+    },
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2022: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2022"
+    },
+    {
+      "level": "info",
+      "code": "restatement_note_preserved",
+      "message": "FY2022 restatement cross-check metadata preserved from source dataset",
+      "decision": "Use AR2023 comparative figures as the working prior-period dataset; AR2022 originals are the independent cross-check.",
+      "differences": [
+        "CurrentAssets",
+        "TotalLiabilities",
+        "TotalEquity"
+      ]
+    }
+  ],
+  "restatement_metadata": {
+    "source": "AR2022",
+    "schema_note": "Legacy key names: 'ar2024_original' = AR2022 original filing, 'ar2025_restated' = AR2023 comparative column.",
+    "pl_pdf_page": 123,
+    "sofp_pdf_page": 122,
+    "matches": {
+      "Revenue": {
+        "ar2024_original": 31879207000.0,
+        "ar2025_restated": 31879207000.0,
+        "original_pdf_page": 123,
+        "original_pdf_path": "data/raw/psx/cement/PIOC/annual/FY2022.pdf",
+        "original_observation_id": "PIOC_FY2022_SEPARATE_PL_revenue_CUR_2022",
+        "original_value_text": "31,879,207",
+        "status": "match"
+      },
+      "CostOfRevenue": {
+        "ar2024_original": 24676095000.0,
+        "ar2025_restated": 24676095000.0,
+        "original_pdf_page": 123,
+        "original_pdf_path": "data/raw/psx/cement/PIOC/annual/FY2022.pdf",
+        "original_observation_id": "PIOC_FY2022_SEPARATE_PL_cost_of_sales_CUR_2022",
+        "original_value_text": "(24,676,095)",
+        "status": "match"
+      },
+      "GrossProfit": {
+        "ar2024_original": 7203112000.0,
+        "ar2025_restated": 7203112000.0,
+        "original_pdf_page": 123,
+        "original_pdf_path": "data/raw/psx/cement/PIOC/annual/FY2022.pdf",
+        "original_observation_id": "PIOC_FY2022_SEPARATE_PL_gross_profit_CUR_2022",
+        "original_value_text": "7,203,112",
+        "status": "match"
+      },
+      "NetIncome": {
+        "ar2024_original": 1050270000.0,
+        "ar2025_restated": 1050270000.0,
+        "original_pdf_page": 123,
+        "original_pdf_path": "data/raw/psx/cement/PIOC/annual/FY2022.pdf",
+        "original_observation_id": "PIOC_FY2022_SEPARATE_PL_profit_after_tax_CUR_2022",
+        "original_value_text": "1,050,270",
+        "status": "match"
+      }
+    },
+    "differences": {
+      "CurrentAssets": {
+        "ar2024_original": 8575070000.0,
+        "ar2025_restated": 8913575000.0,
+        "original_pdf_page": 122,
+        "original_pdf_path": "data/raw/psx/cement/PIOC/annual/FY2022.pdf",
+        "original_observation_id": "PIOC_FY2022_SEPARATE_FP_current_assets_CUR_2022",
+        "original_value_text": "8,575,070",
+        "delta": 338505000.0,
+        "status": "restated_or_reclassified_in_AR2023"
+      },
+      "TotalLiabilities": {
+        "ar2024_original": 42216681000.0,
+        "ar2025_restated": 56791238000.0,
+        "original_pdf_page": 122,
+        "original_pdf_path": "data/raw/psx/cement/PIOC/annual/FY2022.pdf",
+        "original_observation_id": "PIOC_FY2022_SEPARATE_FP_total_liabilities_CUR_2022",
+        "original_value_text": "42,216,681",
+        "delta": 14574557000.0,
+        "status": "restated_or_reclassified_in_AR2023"
+      },
+      "TotalEquity": {
+        "ar2024_original": 29771341000.0,
+        "ar2025_restated": 15099290000.0,
+        "original_pdf_page": 122,
+        "original_pdf_path": "data/raw/psx/cement/PIOC/annual/FY2022.pdf",
+        "original_observation_id": "PIOC_FY2022_SEPARATE_FP_equity_CUR_2022",
+        "original_value_text": "29,771,341",
+        "delta": -14672051000.0,
+        "status": "restated_or_reclassified_in_AR2023"
+      }
+    },
+    "decision": "Use AR2023 comparative figures as the working prior-period dataset; AR2022 originals are the independent cross-check."
+  },
+  "summary": {
+    "periods_checked": [
+      "FY2022",
+      "FY2023"
+    ],
+    "fields_checked": [
+      "Revenue",
+      "CostOfRevenue",
+      "GrossProfit",
+      "NetIncome",
+      "CurrentAssets",
+      "CurrentLiabilities",
+      "TotalLiabilities",
+      "TotalEquity"
+    ],
+    "currency": "PKR",
+    "basis": "separate"
+  }
+}

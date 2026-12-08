@@ -1,0 +1,166 @@
+{
+  "ticker": "SFL",
+  "period": "FY2025",
+  "prior_period": "FY2024",
+  "report_type": "company_report",
+  "basis": "consolidated",
+  "tier": 1,
+  "generated_at": "2026-12-08T07:00:53.705942+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "SFL_FY2025_CONSOL_FP_current_assets_CMP_2024",
+    "SFL_FY2025_CONSOL_FP_current_assets_CUR_2025",
+    "SFL_FY2025_CONSOL_FP_current_liabilities_CMP_2024",
+    "SFL_FY2025_CONSOL_FP_current_liabilities_CUR_2025",
+    "SFL_FY2025_CONSOL_FP_equity_CMP_2024",
+    "SFL_FY2025_CONSOL_FP_equity_CUR_2025",
+    "SFL_FY2025_CONSOL_FP_total_assets_CMP_2024",
+    "SFL_FY2025_CONSOL_FP_total_assets_CUR_2025",
+    "SFL_FY2025_CONSOL_FP_total_liabilities_CMP_2024",
+    "SFL_FY2025_CONSOL_FP_total_liabilities_CUR_2025",
+    "SFL_FY2025_CONSOL_PL_cost_of_sales_CMP_2024",
+    "SFL_FY2025_CONSOL_PL_cost_of_sales_CUR_2025",
+    "SFL_FY2025_CONSOL_PL_gross_profit_CMP_2024",
+    "SFL_FY2025_CONSOL_PL_gross_profit_CUR_2025",
+    "SFL_FY2025_CONSOL_PL_operating_profit_CMP_2024",
+    "SFL_FY2025_CONSOL_PL_operating_profit_CUR_2025",
+    "SFL_FY2025_CONSOL_PL_profit_after_tax_CMP_2024",
+    "SFL_FY2025_CONSOL_PL_profit_after_tax_CUR_2025",
+    "SFL_FY2025_CONSOL_PL_revenue_CMP_2024",
+    "SFL_FY2025_CONSOL_PL_revenue_CUR_2025"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [],
+  "registry_entry": {
+    "ticker": "SFL",
+    "name": "Sapphire Fibres Limited",
+    "sector": "textile",
+    "period": "FY2025",
+    "prior_period": "FY2024",
+    "basis": "consolidated",
+    "fiscal_year_end": "2025-06-30",
+    "tier": 1,
+    "eligible": true,
+    "completeness": "complete_reported",
+    "periods_in_report": [
+      "FY2025",
+      "FY2024"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2025 annual report, comparative column",
+      "independent_prior_filing": true
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": true,
+    "source_flags": [],
+    "reasons": [
+      "complete: all required fields reported for both periods"
+    ],
+    "field_status": {
+      "FY2025": {
+        "reported": 8,
+        "derived": 0,
+        "missing": 0,
+        "inconsistent": 0
+      },
+      "FY2024": {
+        "reported": 8,
+        "derived": 0,
+        "missing": 0,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 22,
+        "moderate": 6
+      },
+      "pdfs": {
+        "data/raw/psx/textile/SFL/annual/FY2025.pdf": "archive",
+        "data/raw/psx/textile/SFL/annual/FY2024.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 28,
+      "text_matched": 28,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": []
+  },
+  "verification_summary": {
+    "total_claims": 17,
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 17,
+    "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
+    "limited_independence_supported": 0,
+    "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/SFL/FY2025/SFL_FY2025_annual.json",
+      "sha256": "952a2aee391179e721565cef351892ab2c639b910e937d3aebd2161b4c4e2a6b"
+    },
+    "clean_path": {
+      "path": "data/companies/SFL/FY2025/SFL_FY2025_cleaned.json",
+      "sha256": "59b083e0af74223043b2efebdcdd9fbc042bf1e27c21a027247fd235054c2272"
+    },
+    "validation_path": {
+      "path": "data/companies/SFL/FY2025/SFL_FY2025_validation.json",
+      "sha256": "0757f5efb37dc5c572839ffb41b9fbed8b4bf07b5165f687d33b01332d5e5c4a"
+    },
+    "metrics_path": {
+      "path": "data/companies/SFL/FY2025/SFL_FY2025_metrics.json",
+      "sha256": "aee5d65e693afb04b08295939497cdca3920e864c931c555297850ab8059d811"
+    },
+    "reference_path": {
+      "path": "data/companies/SFL/FY2025/SFL_FY2025_independent_reference.json",
+      "sha256": "3b7d2c5a8eb1e27318d9928264ea54757e13cec9cea325252bab336d6a9b6e25"
+    },
+    "report_txt_path": {
+      "path": "data/companies/SFL/FY2025/SFL_FY2025_report.txt",
+      "sha256": "e778cfc649738447958ca89ee5c5673f6f84b009923582e15bd311f43dcd1998"
+    },
+    "report_json_path": {
+      "path": "data/companies/SFL/FY2025/SFL_FY2025_report.json",
+      "sha256": "4c701d374bd4e3af17c3308ddeb835b8dd3e3e7b923374c012aa4a9c475357ef"
+    },
+    "claims_path": {
+      "path": "data/companies/SFL/FY2025/SFL_FY2025_claims.json",
+      "sha256": "57adddd7fa341b361e83d8d94c9bb1894da25e2cde336258ce83e6b14f3a381c"
+    },
+    "verification_path": {
+      "path": "data/companies/SFL/FY2025/SFL_FY2025_verification.json",
+      "sha256": "9dca9142b29cdb833fc61dba31efb6d419d99b2d45f9216fe6ee369f5a81af7c"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/SFL/FY2025/SFL_FY2025_independent_verification.json",
+      "sha256": "2ddbe7c87aebf22c2885b05d71d7edffffb81666a734f84b32e4313102c6e5bf"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/SFL/FY2025/SFL_FY2025_pdf_verification.json",
+      "sha256": "171eef54671d2bdf747c1b340df56a1fc0abe2885cc65b6c0adc8e7a97153b6b"
+    },
+    "refinement_path": {
+      "path": "data/companies/SFL/FY2025/SFL_FY2025_refinement.json",
+      "sha256": "f3f534774b87a287dd6c9a9624445d9942d507e990a23e45375e576a1a523195"
+    },
+    "summary_path": {
+      "path": "data/companies/SFL/FY2025/SFL_FY2025_mid2_pipeline_summary.json",
+      "sha256": "1602dd3a47f3bda9de227d21a54e04d43d168324b0e25a5a87dc46ea4f6bcc5c"
+    }
+  }
+}

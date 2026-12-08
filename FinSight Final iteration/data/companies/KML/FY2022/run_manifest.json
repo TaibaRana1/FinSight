@@ -1,0 +1,166 @@
+{
+  "ticker": "KML",
+  "period": "FY2022",
+  "prior_period": "FY2021",
+  "report_type": "company_report",
+  "basis": "separate",
+  "tier": 1,
+  "generated_at": "2026-12-08T06:59:49.575090+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "KML_FY2022_SEPARATE_FP_current_assets_CMP_2021",
+    "KML_FY2022_SEPARATE_FP_current_assets_CUR_2022",
+    "KML_FY2022_SEPARATE_FP_current_liabilities_CMP_2021",
+    "KML_FY2022_SEPARATE_FP_current_liabilities_CUR_2022",
+    "KML_FY2022_SEPARATE_FP_equity_CMP_2021",
+    "KML_FY2022_SEPARATE_FP_equity_CUR_2022",
+    "KML_FY2022_SEPARATE_FP_total_assets_CMP_2021",
+    "KML_FY2022_SEPARATE_FP_total_assets_CUR_2022",
+    "KML_FY2022_SEPARATE_FP_total_liabilities_CMP_2021",
+    "KML_FY2022_SEPARATE_FP_total_liabilities_CUR_2022",
+    "KML_FY2022_SEPARATE_PL_cost_of_sales_CMP_2021",
+    "KML_FY2022_SEPARATE_PL_cost_of_sales_CUR_2022",
+    "KML_FY2022_SEPARATE_PL_gross_profit_CMP_2021",
+    "KML_FY2022_SEPARATE_PL_gross_profit_CUR_2022",
+    "KML_FY2022_SEPARATE_PL_operating_profit_CMP_2021",
+    "KML_FY2022_SEPARATE_PL_operating_profit_CUR_2022",
+    "KML_FY2022_SEPARATE_PL_profit_after_tax_CMP_2021",
+    "KML_FY2022_SEPARATE_PL_profit_after_tax_CUR_2022",
+    "KML_FY2022_SEPARATE_PL_revenue_CMP_2021",
+    "KML_FY2022_SEPARATE_PL_revenue_CUR_2022"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [],
+  "registry_entry": {
+    "ticker": "KML",
+    "name": "Kohinoor Mills Limited",
+    "sector": "textile",
+    "period": "FY2022",
+    "prior_period": "FY2021",
+    "basis": "separate",
+    "fiscal_year_end": "2022-06-30",
+    "tier": 1,
+    "eligible": true,
+    "completeness": "complete_reported",
+    "periods_in_report": [
+      "FY2022",
+      "FY2021"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2022 annual report, comparative column",
+      "independent_prior_filing": true
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": true,
+    "source_flags": [],
+    "reasons": [
+      "complete: all required fields reported for both periods"
+    ],
+    "field_status": {
+      "FY2022": {
+        "reported": 8,
+        "derived": 0,
+        "missing": 0,
+        "inconsistent": 0
+      },
+      "FY2021": {
+        "reported": 8,
+        "derived": 0,
+        "missing": 0,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 19,
+        "moderate": 8
+      },
+      "pdfs": {
+        "data/raw/psx/textile/KML/annual/FY2022.pdf": "archive",
+        "data/raw/psx/textile/KML/annual/FY2021.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 27,
+      "text_matched": 27,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": []
+  },
+  "verification_summary": {
+    "total_claims": 17,
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 17,
+    "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
+    "limited_independence_supported": 0,
+    "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/KML/FY2022/KML_FY2022_annual.json",
+      "sha256": "a23bf75baf5eb2e9b947d81c420cf7f08b1dd5577f80c9acc7fcaae302b33a5e"
+    },
+    "clean_path": {
+      "path": "data/companies/KML/FY2022/KML_FY2022_cleaned.json",
+      "sha256": "2a2bc7b086b08f949d6942aa1946c3ba0bd5404530f3eabe934c1958575c6f8b"
+    },
+    "validation_path": {
+      "path": "data/companies/KML/FY2022/KML_FY2022_validation.json",
+      "sha256": "7852f22fb9fc530672fbc8d282a24461e92618370b10bcc841dc397393671949"
+    },
+    "metrics_path": {
+      "path": "data/companies/KML/FY2022/KML_FY2022_metrics.json",
+      "sha256": "20d934f002351aec150cb00d0b8ee14701949b7cee4e32f7b7986e734354aa27"
+    },
+    "reference_path": {
+      "path": "data/companies/KML/FY2022/KML_FY2022_independent_reference.json",
+      "sha256": "592cfb91bcd5fa947e9e0560ebe2e53a2a22805ad4748dcf9d567371726cc208"
+    },
+    "report_txt_path": {
+      "path": "data/companies/KML/FY2022/KML_FY2022_report.txt",
+      "sha256": "457ab7ee4c3d2081ea48f0341efa9d6461f1c1b179a3e584f194a2387e314822"
+    },
+    "report_json_path": {
+      "path": "data/companies/KML/FY2022/KML_FY2022_report.json",
+      "sha256": "bb47b02b289b5c6679d64c4c519ee8c601c9f64809f8a2ce81efbb9f7c3eff53"
+    },
+    "claims_path": {
+      "path": "data/companies/KML/FY2022/KML_FY2022_claims.json",
+      "sha256": "7c2c2ea49ed8168e218c61df4dfcd2d8b1b336b7112c8fb03da1fb60d12e0acf"
+    },
+    "verification_path": {
+      "path": "data/companies/KML/FY2022/KML_FY2022_verification.json",
+      "sha256": "dc81caa44c2ff9bcb4d22bf42998e1ac686b81c631e75a7082fe95a1f9213fc3"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/KML/FY2022/KML_FY2022_independent_verification.json",
+      "sha256": "58ce0e0d311c2338c37c3b532fc1c87ab5f38487e3cf68bd272d817b3f8d8936"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/KML/FY2022/KML_FY2022_pdf_verification.json",
+      "sha256": "b07c04c779649c813c524719528b64d5b052fe221e4e274791c0298852aabda8"
+    },
+    "refinement_path": {
+      "path": "data/companies/KML/FY2022/KML_FY2022_refinement.json",
+      "sha256": "debb39530d478f042b016b254390d8ea445bf444ec3189a6bf92db1572d5ef0e"
+    },
+    "summary_path": {
+      "path": "data/companies/KML/FY2022/KML_FY2022_mid2_pipeline_summary.json",
+      "sha256": "565571eeca6af5a7d1822f4812074ef96b08ab84ddb0a161ee4f7be0bcf58039"
+    }
+  }
+}

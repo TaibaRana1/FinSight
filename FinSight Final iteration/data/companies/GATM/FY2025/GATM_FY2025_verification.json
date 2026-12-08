@@ -1,0 +1,189 @@
+{
+  "entity": "GATM",
+  "source_claims": null,
+  "currency": "PKR",
+  "basis": "consolidated",
+  "period_kind": "annual",
+  "results": [
+    {
+      "claim_id": "C001",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 185.5,
+      "verified_value": 185.541432,
+      "unit": "PKR_billion",
+      "period": "FY2025",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": "AR2025",
+      "status": "Supported",
+      "reason": "Claimed 185.5 PKR_billion agrees with cleaned Revenue 185.541 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "GATM-FY2025-Revenue"
+      ],
+      "source": "AR2025",
+      "pdf_page": 119,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2025",
+        "evidence_period": "FY2025",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C002",
+      "metric": "Net income",
+      "metric_key": "NetIncome",
+      "claimed_value": 4.5,
+      "verified_value": 4.454419,
+      "unit": "PKR_billion",
+      "period": "FY2025",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": "AR2025",
+      "status": "Supported",
+      "reason": "Claimed 4.5 PKR_billion agrees with cleaned NetIncome 4.45442 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "GATM-FY2025-NetIncome"
+      ],
+      "source": "AR2025",
+      "pdf_page": 119,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2025",
+        "evidence_period": "FY2025",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C003",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 2.4,
+      "verified_value": 2.4007678241914183,
+      "unit": "%",
+      "period": "FY2025",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 2.4 % agrees with computed NetProfitMargin 2.400767824 (rounded 2.4) within tolerance 0.005",
+      "evidence_ids": [
+        "GATM-FY2025-NetProfitMargin",
+        "GATM-FY2025-NetIncome",
+        "GATM-FY2025-Revenue"
+      ],
+      "source": "computed:AR2025",
+      "pdf_page": 119,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2025",
+        "evidence_period": "FY2025",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C004",
+      "metric": "Current ratio",
+      "metric_key": "CurrentRatio",
+      "claimed_value": 1.0,
+      "verified_value": 1.0,
+      "unit": "x",
+      "period": "FY2025",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 1.0 x agrees with computed CurrentRatio 1 (rounded 1.0) within tolerance 0.005",
+      "evidence_ids": [
+        "GATM-FY2025-CurrentRatio",
+        "GATM-FY2025-CurrentAssets",
+        "GATM-FY2025-CurrentLiabilities"
+      ],
+      "source": "computed:AR2025",
+      "pdf_page": 118,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2025",
+        "evidence_period": "FY2025",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C005",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 17.29,
+      "verified_value": 17.28860538275893,
+      "unit": "%",
+      "period": "FY2025",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 17.29 % agrees with computed GrossProfitMargin 17.28860538 (rounded 17.29) within tolerance 0.005",
+      "evidence_ids": [
+        "GATM-FY2025-GrossProfitMargin",
+        "GATM-FY2025-GrossProfit",
+        "GATM-FY2025-Revenue"
+      ],
+      "source": "computed:AR2025",
+      "pdf_page": 119,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2025",
+        "evidence_period": "FY2025",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    }
+  ],
+  "summary": {
+    "total_claims": 5,
+    "supported": 5,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0
+  },
+  "note": "Initial verification compares extracted claims to cleaned source facts and independently computed metrics. No LLM was used for numerical checks.",
+  "logical_consistency": {
+    "issue_count": 0,
+    "issues": [],
+    "passed": true
+  }
+}

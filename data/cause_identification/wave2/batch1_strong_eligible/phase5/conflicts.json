@@ -1,0 +1,62 @@
+{
+  "generated_at_utc": "2026-12-08T14:11:50.113506+00:00",
+  "count": 8,
+  "conflicts": [
+    {
+      "conflict_id": "CONF::BWCL::separate::FY2025::finance_cost",
+      "description": "For BWCL FY2025 finance_cost, Phase 4 returned both supportive association(s) (1) and UNSUPPORTED evaluation(s) (1). Both sides are retained.",
+      "evidence_ids": "P4::REL_LTB_FINANCE_V1::BWCL::separate::FY2025",
+      "contradictory_evidence_ids": "P4::REL_STB_FINANCE_V1::BWCL::separate::FY2025",
+      "conflict_type": "supportive_vs_unsupported_relationships"
+    },
+    {
+      "conflict_id": "CONF::P4::REL_STB_FINANCE_V1::BWCL::separate::FY2025",
+      "description": "Relationship REL_STB_FINANCE_V1 reports contradicted directional evidence: Current-year directions contradict the registered hypothesis.",
+      "evidence_ids": "P4::REL_STB_FINANCE_V1::BWCL::separate::FY2025",
+      "contradictory_evidence_ids": "P4::REL_STB_FINANCE_V1::BWCL::separate::FY2025",
+      "conflict_type": "directional_contradiction"
+    },
+    {
+      "conflict_id": "CONF::P4::REL_STB_FINANCE_V1::DGKC::unconsolidated::FY2024",
+      "description": "Relationship REL_STB_FINANCE_V1 reports contradicted directional evidence: Current-year directions contradict the registered hypothesis.",
+      "evidence_ids": "P4::REL_STB_FINANCE_V1::DGKC::unconsolidated::FY2024",
+      "contradictory_evidence_ids": "P4::REL_STB_FINANCE_V1::DGKC::unconsolidated::FY2024",
+      "conflict_type": "directional_contradiction"
+    },
+    {
+      "conflict_id": "CONF::P4::REL_AR_OCF_V1::DGKC::unconsolidated::FY2024",
+      "description": "Relationship REL_AR_OCF_V1 reports contradicted directional evidence: Current-year directions contradict the registered hypothesis.",
+      "evidence_ids": "P4::REL_AR_OCF_V1::DGKC::unconsolidated::FY2024",
+      "contradictory_evidence_ids": "P4::REL_AR_OCF_V1::DGKC::unconsolidated::FY2024",
+      "conflict_type": "directional_contradiction"
+    },
+    {
+      "conflict_id": "CONF::P4::REL_REV_AR_V1::DGKC::unconsolidated::FY2024",
+      "description": "Relationship REL_REV_AR_V1 reports contradicted directional evidence: Current-year directions contradict the registered hypothesis.",
+      "evidence_ids": "P4::REL_REV_AR_V1::DGKC::unconsolidated::FY2024",
+      "contradictory_evidence_ids": "P4::REL_REV_AR_V1::DGKC::unconsolidated::FY2024",
+      "conflict_type": "directional_contradiction"
+    },
+    {
+      "conflict_id": "CONF::DGKC::unconsolidated::FY2025::trade_receivables",
+      "description": "For DGKC FY2025 trade_receivables, Phase 4 returned both supportive association(s) (1) and UNSUPPORTED evaluation(s) (1). Both sides are retained.",
+      "evidence_ids": "P4::REL_REV_AR_V1::DGKC::unconsolidated::FY2025",
+      "contradictory_evidence_ids": "P4::REL_AR_OCF_V1::DGKC::unconsolidated::FY2025",
+      "conflict_type": "supportive_vs_unsupported_relationships"
+    },
+    {
+      "conflict_id": "CONF::P4::REL_AR_OCF_V1::DGKC::unconsolidated::FY2025",
+      "description": "Relationship REL_AR_OCF_V1 reports contradicted directional evidence: Current-year directions contradict the registered hypothesis.",
+      "evidence_ids": "P4::REL_AR_OCF_V1::DGKC::unconsolidated::FY2025",
+      "contradictory_evidence_ids": "P4::REL_AR_OCF_V1::DGKC::unconsolidated::FY2025",
+      "conflict_type": "directional_contradiction"
+    },
+    {
+      "conflict_id": "CONF::P4::REL_OP_OCF_V1::PIOC::separate::FY2025",
+      "description": "Relationship REL_OP_OCF_V1 reports contradicted directional evidence: Current-year directions contradict the registered hypothesis.",
+      "evidence_ids": "P4::REL_OP_OCF_V1::PIOC::separate::FY2025",
+      "contradictory_evidence_ids": "P4::REL_OP_OCF_V1::PIOC::separate::FY2025",
+      "conflict_type": "directional_contradiction"
+    }
+  ]
+}

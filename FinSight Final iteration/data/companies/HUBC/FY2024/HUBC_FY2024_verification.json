@@ -1,0 +1,523 @@
+{
+  "entity": "HUBC",
+  "source_claims": null,
+  "currency": "PKR",
+  "basis": "consolidated",
+  "period_kind": "annual",
+  "results": [
+    {
+      "claim_id": "C001",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 130.5,
+      "verified_value": 130.525533,
+      "unit": "PKR_billion",
+      "period": "FY2024",
+      "comparison_period": "FY2023",
+      "value_basis": null,
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 130.5 PKR_billion agrees with cleaned Revenue 130.526 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "HUBC-FY2024-Revenue"
+      ],
+      "source": "AR2024",
+      "pdf_page": 239,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": "FY2023",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C002",
+      "metric": "Revenue growth",
+      "metric_key": "RevenueGrowth",
+      "claimed_value": 14.23,
+      "verified_value": 14.232504104279878,
+      "unit": "%",
+      "period": "FY2024",
+      "comparison_period": "FY2023",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 14.23 % agrees with computed RevenueGrowth 14.2325041 (rounded 14.23) within tolerance 0.005",
+      "evidence_ids": [
+        "HUBC-FY2024-RevenueGrowth",
+        "HUBC-FY2024-Revenue",
+        "HUBC-FY2023-Revenue"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 239,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": "FY2023",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C003",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 57.69,
+      "verified_value": 57.68785636753538,
+      "unit": "%",
+      "period": "FY2024",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 57.69 % agrees with computed NetProfitMargin 57.68785637 (rounded 57.69) within tolerance 0.005",
+      "evidence_ids": [
+        "HUBC-FY2024-NetProfitMargin",
+        "HUBC-FY2024-NetIncome",
+        "HUBC-FY2024-Revenue"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 239,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C004",
+      "metric": "Current ratio",
+      "metric_key": "CurrentRatio",
+      "claimed_value": 1.34,
+      "verified_value": 1.3356357488924306,
+      "unit": "x",
+      "period": "FY2024",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 1.34 x agrees with computed CurrentRatio 1.335635749 (rounded 1.34) within tolerance 0.005",
+      "evidence_ids": [
+        "HUBC-FY2024-CurrentRatio",
+        "HUBC-FY2024-CurrentAssets",
+        "HUBC-FY2024-CurrentLiabilities"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 241,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C005",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 130.5,
+      "verified_value": 130.525533,
+      "unit": "PKR_billion",
+      "period": "FY2024",
+      "comparison_period": "FY2023",
+      "value_basis": null,
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 130.5 PKR_billion agrees with cleaned Revenue 130.526 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "HUBC-FY2024-Revenue"
+      ],
+      "source": "AR2024",
+      "pdf_page": 239,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": "FY2023",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C006",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 114.3,
+      "verified_value": 114.263041,
+      "unit": "PKR_billion",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 114.3 PKR_billion agrees with cleaned Revenue [restated] 114.263 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "HUBC-FY2023-Revenue"
+      ],
+      "source": "AR2024",
+      "pdf_page": 239,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C007",
+      "metric": "Net income",
+      "metric_key": "NetIncome",
+      "claimed_value": 75.3,
+      "verified_value": 75.297382,
+      "unit": "PKR_billion",
+      "period": "FY2024",
+      "comparison_period": "FY2023",
+      "value_basis": null,
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 75.3 PKR_billion agrees with cleaned NetIncome 75.2974 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "HUBC-FY2024-NetIncome"
+      ],
+      "source": "AR2024",
+      "pdf_page": 239,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": "FY2023",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C008",
+      "metric": "Net income",
+      "metric_key": "NetIncome",
+      "claimed_value": 62.0,
+      "verified_value": 62.007142,
+      "unit": "PKR_billion",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 62.0 PKR_billion agrees with cleaned NetIncome [restated] 62.0071 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "HUBC-FY2023-NetIncome"
+      ],
+      "source": "AR2024",
+      "pdf_page": 239,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C009",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 52.36,
+      "verified_value": 52.36213515404683,
+      "unit": "%",
+      "period": "FY2024",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 52.36 % agrees with computed GrossProfitMargin 52.36213515 (rounded 52.36) within tolerance 0.005",
+      "evidence_ids": [
+        "HUBC-FY2024-GrossProfitMargin",
+        "HUBC-FY2024-GrossProfit",
+        "HUBC-FY2024-Revenue"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 239,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C010",
+      "metric": "Current ratio",
+      "metric_key": "CurrentRatio",
+      "claimed_value": 1.34,
+      "verified_value": 1.3356357488924306,
+      "unit": "x",
+      "period": "FY2024",
+      "comparison_period": "FY2023",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 1.34 x agrees with computed CurrentRatio 1.335635749 (rounded 1.34) within tolerance 0.005",
+      "evidence_ids": [
+        "HUBC-FY2024-CurrentRatio",
+        "HUBC-FY2024-CurrentAssets",
+        "HUBC-FY2024-CurrentLiabilities"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 241,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": "FY2023",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C011",
+      "metric": "Current ratio",
+      "metric_key": "CurrentRatio",
+      "claimed_value": 1.18,
+      "verified_value": 1.1790093650816522,
+      "unit": "x",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 1.18 x agrees with computed CurrentRatio [restated] 1.179009365 (rounded 1.18) within tolerance 0.005",
+      "evidence_ids": [
+        "HUBC-FY2023-CurrentRatio",
+        "HUBC-FY2023-CurrentAssets",
+        "HUBC-FY2023-CurrentLiabilities"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 241,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C012",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 52.36,
+      "verified_value": 52.36213515404683,
+      "unit": "%",
+      "period": "FY2024",
+      "comparison_period": "FY2023",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 52.36 % agrees with computed GrossProfitMargin 52.36213515 (rounded 52.36) within tolerance 0.005",
+      "evidence_ids": [
+        "HUBC-FY2024-GrossProfitMargin",
+        "HUBC-FY2024-GrossProfit",
+        "HUBC-FY2024-Revenue"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 239,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": "FY2023",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C013",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 46.19,
+      "verified_value": 46.18998368860146,
+      "unit": "%",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 46.19 % agrees with computed GrossProfitMargin [restated] 46.18998369 (rounded 46.19) within tolerance 0.005",
+      "evidence_ids": [
+        "HUBC-FY2023-GrossProfitMargin",
+        "HUBC-FY2023-GrossProfit",
+        "HUBC-FY2023-Revenue"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 239,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C014",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 57.69,
+      "verified_value": 57.68785636753538,
+      "unit": "%",
+      "period": "FY2024",
+      "comparison_period": "FY2023",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 57.69 % agrees with computed NetProfitMargin 57.68785637 (rounded 57.69) within tolerance 0.005",
+      "evidence_ids": [
+        "HUBC-FY2024-NetProfitMargin",
+        "HUBC-FY2024-NetIncome",
+        "HUBC-FY2024-Revenue"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 239,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2024",
+        "evidence_period": "FY2024",
+        "comparison_period": "FY2023",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C015",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 54.27,
+      "verified_value": 54.26701535100925,
+      "unit": "%",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2024",
+      "status": "Supported",
+      "reason": "Claimed 54.27 % agrees with computed NetProfitMargin [restated] 54.26701535 (rounded 54.27) within tolerance 0.005",
+      "evidence_ids": [
+        "HUBC-FY2023-NetProfitMargin",
+        "HUBC-FY2023-NetIncome",
+        "HUBC-FY2023-Revenue"
+      ],
+      "source": "computed:AR2024",
+      "pdf_page": 239,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    }
+  ],
+  "summary": {
+    "total_claims": 15,
+    "supported": 15,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0
+  },
+  "note": "Initial verification compares extracted claims to cleaned source facts and independently computed metrics. No LLM was used for numerical checks.",
+  "logical_consistency": {
+    "issue_count": 0,
+    "issues": [],
+    "passed": true
+  }
+}

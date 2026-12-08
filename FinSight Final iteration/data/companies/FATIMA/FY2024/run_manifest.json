@@ -1,0 +1,169 @@
+{
+  "ticker": "FATIMA",
+  "period": "FY2024",
+  "prior_period": "FY2023",
+  "report_type": "company_report",
+  "basis": "consolidated",
+  "tier": 3,
+  "generated_at": "2026-12-08T06:59:18.059300+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "FATIMA_FY2024_CONSOL_FP_current_assets_CMP_2023",
+    "FATIMA_FY2024_CONSOL_FP_current_assets_CUR_2024",
+    "FATIMA_FY2024_CONSOL_FP_equity_CMP_2023",
+    "FATIMA_FY2024_CONSOL_FP_equity_CUR_2024",
+    "FATIMA_FY2024_CONSOL_FP_total_assets_CMP_2023",
+    "FATIMA_FY2024_CONSOL_FP_total_assets_CUR_2024",
+    "FATIMA_FY2024_CONSOL_PL_cost_of_sales_CMP_2023",
+    "FATIMA_FY2024_CONSOL_PL_cost_of_sales_CUR_2024",
+    "FATIMA_FY2024_CONSOL_PL_gross_profit_CMP_2023",
+    "FATIMA_FY2024_CONSOL_PL_gross_profit_CUR_2024",
+    "FATIMA_FY2024_CONSOL_PL_profit_after_tax_CMP_2023",
+    "FATIMA_FY2024_CONSOL_PL_profit_after_tax_CUR_2024",
+    "FATIMA_FY2024_CONSOL_PL_revenue_CMP_2023",
+    "FATIMA_FY2024_CONSOL_PL_revenue_CUR_2024"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [
+    "FY2024 TotalLiabilities derived as TotalAssets - TotalEquity",
+    "FY2023 TotalLiabilities derived as TotalAssets - TotalEquity"
+  ],
+  "registry_entry": {
+    "ticker": "FATIMA",
+    "name": "Fatima Fertilizer Company Limited",
+    "sector": "fertilizer",
+    "period": "FY2024",
+    "prior_period": "FY2023",
+    "basis": "consolidated",
+    "fiscal_year_end": "2024-12-31",
+    "tier": 3,
+    "eligible": true,
+    "completeness": "partial",
+    "periods_in_report": [
+      "FY2024",
+      "FY2023"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2024 annual report, comparative column",
+      "independent_prior_filing": true
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": true,
+    "source_flags": [],
+    "reasons": [
+      "missing or inconsistent required fields: FY2024 CurrentLiabilities, FY2023 CurrentLiabilities"
+    ],
+    "field_status": {
+      "FY2024": {
+        "reported": 6,
+        "derived": 1,
+        "missing": 1,
+        "inconsistent": 0
+      },
+      "FY2023": {
+        "reported": 6,
+        "derived": 1,
+        "missing": 1,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [
+      "FY2023 TotalLiabilities",
+      "FY2024 TotalLiabilities"
+    ],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 12,
+        "moderate": 8
+      },
+      "pdfs": {
+        "data/raw/company_expansion/fertilizer/FATIMA/annual/FY2024.pdf": "archive",
+        "data/raw/company_expansion/fertilizer/FATIMA/annual/FY2023.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 20,
+      "text_matched": 20,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": [
+      "FY2024 TotalLiabilities derived as TotalAssets - TotalEquity",
+      "FY2023 TotalLiabilities derived as TotalAssets - TotalEquity"
+    ]
+  },
+  "verification_summary": {
+    "total_claims": 14,
+    "supported": 14,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 12,
+    "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
+    "limited_independence_supported": 2,
+    "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/FATIMA/FY2024/FATIMA_FY2024_annual.json",
+      "sha256": "c173fcf368e15c03cc42d776f01e4bfd1cf82197beabe377452bf65fe7453f10"
+    },
+    "clean_path": {
+      "path": "data/companies/FATIMA/FY2024/FATIMA_FY2024_cleaned.json",
+      "sha256": "0eca3f1236d1dc4b4a2732120cf4a529698838ff34aa325f636a5e12f50b50d2"
+    },
+    "validation_path": {
+      "path": "data/companies/FATIMA/FY2024/FATIMA_FY2024_validation.json",
+      "sha256": "39b3abfcdebcfa2349c3f9f74e3c9b229052a9c9539332a0bf5d7318e789f6c7"
+    },
+    "metrics_path": {
+      "path": "data/companies/FATIMA/FY2024/FATIMA_FY2024_metrics.json",
+      "sha256": "4acf4d117fc22607f6c8ed195391a8106c6ac9f78161e1a1a0ffb69ae1b8595f"
+    },
+    "reference_path": {
+      "path": "data/companies/FATIMA/FY2024/FATIMA_FY2024_independent_reference.json",
+      "sha256": "e4627852ab30e9b1fabd549ec2304892e009f857fcf3e36ce95afe45f83292ec"
+    },
+    "report_txt_path": {
+      "path": "data/companies/FATIMA/FY2024/FATIMA_FY2024_report.txt",
+      "sha256": "fc0ecfad200eeb803955844c84747ae80a284a88b2778d9fa63975eefd97b9eb"
+    },
+    "report_json_path": {
+      "path": "data/companies/FATIMA/FY2024/FATIMA_FY2024_report.json",
+      "sha256": "c9429d7b90d39d760e696d8a0091873549a8ff17c93f421b92ea1b7d84ea4ac7"
+    },
+    "claims_path": {
+      "path": "data/companies/FATIMA/FY2024/FATIMA_FY2024_claims.json",
+      "sha256": "fc99fa8c2e7db36aa99750b64ae282acef86d2c248b9071175d8b51811a453cb"
+    },
+    "verification_path": {
+      "path": "data/companies/FATIMA/FY2024/FATIMA_FY2024_verification.json",
+      "sha256": "39f6d24080d7b2764ffe56e3396c6e70b7510cd8b2851e8e02d4e02d0a89ca4d"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/FATIMA/FY2024/FATIMA_FY2024_independent_verification.json",
+      "sha256": "cf138cabfb9e7628013740b97a6195942436a7375fdcbaff9655b432c38c1560"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/FATIMA/FY2024/FATIMA_FY2024_pdf_verification.json",
+      "sha256": "3694efaf2e004c3d23af07c8e6e323cd100f2ba597380a173d4c622f2b94b92f"
+    },
+    "refinement_path": {
+      "path": "data/companies/FATIMA/FY2024/FATIMA_FY2024_refinement.json",
+      "sha256": "21672302c8dc31ab936762324d1a7abf6da0ac53c20dfb0bf865ff149691cd41"
+    },
+    "summary_path": {
+      "path": "data/companies/FATIMA/FY2024/FATIMA_FY2024_mid2_pipeline_summary.json",
+      "sha256": "8ece76dc9e0443f3c5890b849b9e5491297320356a1061084adf82df13cc3e1a"
+    }
+  }
+}

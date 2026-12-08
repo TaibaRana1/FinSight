@@ -1,0 +1,173 @@
+{
+  "ticker": "FCCL",
+  "period": "FY2025",
+  "prior_period": "FY2024",
+  "report_type": "company_report",
+  "basis": "separate",
+  "tier": 2,
+  "generated_at": "2026-12-08T06:59:24.998157+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "FCCL_FY2025_SEPARATE_FP_current_assets_CMP_2024",
+    "FCCL_FY2025_SEPARATE_FP_current_assets_CUR_2025",
+    "FCCL_FY2025_SEPARATE_FP_current_liabilities_CMP_2024",
+    "FCCL_FY2025_SEPARATE_FP_current_liabilities_CUR_2025",
+    "FCCL_FY2025_SEPARATE_FP_equity_CMP_2024",
+    "FCCL_FY2025_SEPARATE_FP_equity_CUR_2025",
+    "FCCL_FY2025_SEPARATE_FP_total_assets_CMP_2024",
+    "FCCL_FY2025_SEPARATE_FP_total_assets_CUR_2025",
+    "FCCL_FY2025_SEPARATE_PL_cost_of_sales_CMP_2024",
+    "FCCL_FY2025_SEPARATE_PL_cost_of_sales_CUR_2025",
+    "FCCL_FY2025_SEPARATE_PL_gross_profit_CMP_2024",
+    "FCCL_FY2025_SEPARATE_PL_gross_profit_CUR_2025",
+    "FCCL_FY2025_SEPARATE_PL_operating_profit_CMP_2024",
+    "FCCL_FY2025_SEPARATE_PL_operating_profit_CUR_2025",
+    "FCCL_FY2025_SEPARATE_PL_profit_after_tax_CMP_2024",
+    "FCCL_FY2025_SEPARATE_PL_profit_after_tax_CUR_2025",
+    "FCCL_FY2025_SEPARATE_PL_revenue_CMP_2024",
+    "FCCL_FY2025_SEPARATE_PL_revenue_CUR_2025"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [
+    "FY2025 TotalLiabilities derived as TotalAssets - TotalEquity",
+    "FY2024 TotalLiabilities derived as TotalAssets - TotalEquity"
+  ],
+  "registry_entry": {
+    "ticker": "FCCL",
+    "name": "Fauji Cement Company Limited",
+    "sector": "cement",
+    "period": "FY2025",
+    "prior_period": "FY2024",
+    "basis": "separate",
+    "fiscal_year_end": "2025-06-30",
+    "tier": 2,
+    "eligible": true,
+    "completeness": "complete_with_derived",
+    "periods_in_report": [
+      "FY2025",
+      "FY2024"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2025 annual report, comparative column",
+      "independent_prior_filing": true
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": true,
+    "source_flags": [],
+    "reasons": [
+      "complete, with derived TotalLiabilities = TotalAssets - TotalEquity"
+    ],
+    "field_status": {
+      "FY2025": {
+        "reported": 7,
+        "derived": 1,
+        "missing": 0,
+        "inconsistent": 0
+      },
+      "FY2024": {
+        "reported": 7,
+        "derived": 1,
+        "missing": 0,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [
+      "FY2024 TotalLiabilities",
+      "FY2025 TotalLiabilities"
+    ],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 14,
+        "moderate": 11
+      },
+      "pdfs": {
+        "data/raw/psx/cement/FCCL/annual/FY2025.pdf": "archive",
+        "data/raw/psx/cement/FCCL/annual/FY2024.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 25,
+      "text_matched": 25,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": [
+      "FY2025 TotalLiabilities derived as TotalAssets - TotalEquity",
+      "FY2024 TotalLiabilities derived as TotalAssets - TotalEquity"
+    ]
+  },
+  "verification_summary": {
+    "total_claims": 17,
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 15,
+    "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
+    "limited_independence_supported": 2,
+    "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/FCCL/FY2025/FCCL_FY2025_annual.json",
+      "sha256": "47b7699c92693cc0f14d2ce43743f09e0e9c1e82b92593496c9970ed34ee5a8e"
+    },
+    "clean_path": {
+      "path": "data/companies/FCCL/FY2025/FCCL_FY2025_cleaned.json",
+      "sha256": "b1fada2c215d274db4933158a7029ede66e4d6ebbe36a387a164ca7f03825b7d"
+    },
+    "validation_path": {
+      "path": "data/companies/FCCL/FY2025/FCCL_FY2025_validation.json",
+      "sha256": "8230c9287bf9e4a1debc7dc08672a4c675ad401d3ef0f5ebdadbc455f2fb97c7"
+    },
+    "metrics_path": {
+      "path": "data/companies/FCCL/FY2025/FCCL_FY2025_metrics.json",
+      "sha256": "1aa6afb5c6cbbf810baa8b35f4c3a96cd504fada102698300644cb5033c5a171"
+    },
+    "reference_path": {
+      "path": "data/companies/FCCL/FY2025/FCCL_FY2025_independent_reference.json",
+      "sha256": "93f3fb47c189842d8b42572d0d845713bfc218d154ddc33f4a149112a85693fa"
+    },
+    "report_txt_path": {
+      "path": "data/companies/FCCL/FY2025/FCCL_FY2025_report.txt",
+      "sha256": "67f9f1892c02bead2921612efee2e43576a5ce28da91e94771f61bee70d5de97"
+    },
+    "report_json_path": {
+      "path": "data/companies/FCCL/FY2025/FCCL_FY2025_report.json",
+      "sha256": "07b6d90db6a97d477fbec17bea09cba1e71a72cda23cef51e893404b98c7cd78"
+    },
+    "claims_path": {
+      "path": "data/companies/FCCL/FY2025/FCCL_FY2025_claims.json",
+      "sha256": "4ffb8ad30ea65847217a0511c9b163d9b67baf3001ffdb4711f775f4942c5f24"
+    },
+    "verification_path": {
+      "path": "data/companies/FCCL/FY2025/FCCL_FY2025_verification.json",
+      "sha256": "4073d0b5aa7742c2fc1fa18ce9597a63abd6ac59fa4168903aed939f85ff4892"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/FCCL/FY2025/FCCL_FY2025_independent_verification.json",
+      "sha256": "3d6586d31418a5ec8d1679bec1c32bfa100ff82515a5d0378ef3e4ee14ad6374"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/FCCL/FY2025/FCCL_FY2025_pdf_verification.json",
+      "sha256": "221ff187a2ec39a300ed650f172dc3393c7e0d8dc21e9fdd9ff6eed9b54b38b3"
+    },
+    "refinement_path": {
+      "path": "data/companies/FCCL/FY2025/FCCL_FY2025_refinement.json",
+      "sha256": "789ea08709dccfe0d7b76860ca955a2d462e76cf47673be70b9d7017aa0326d2"
+    },
+    "summary_path": {
+      "path": "data/companies/FCCL/FY2025/FCCL_FY2025_mid2_pipeline_summary.json",
+      "sha256": "217cbc0078e40e934461d817d9556a55c93bb865883387c1b0736da2243cbcbf"
+    }
+  }
+}

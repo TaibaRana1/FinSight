@@ -1,0 +1,421 @@
+{
+  "entity": "POWER",
+  "source_claims": null,
+  "currency": "PKR",
+  "basis": "separate",
+  "period_kind": "annual",
+  "results": [
+    {
+      "claim_id": "C001",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 28.9,
+      "verified_value": 28.939096,
+      "unit": "PKR_billion",
+      "period": "FY2023",
+      "comparison_period": "FY2022",
+      "value_basis": null,
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Claimed 28.9 PKR_billion agrees with cleaned Revenue 28.9391 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "POWER-FY2023-Revenue"
+      ],
+      "source": "AR2023",
+      "pdf_page": 142,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": "FY2022",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C002",
+      "metric": "Revenue growth",
+      "metric_key": "RevenueGrowth",
+      "claimed_value": 65.41,
+      "verified_value": 65.41467737014229,
+      "unit": "%",
+      "period": "FY2023",
+      "comparison_period": "FY2022",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 65.41 % agrees with computed RevenueGrowth 65.41467737 (rounded 65.41) within tolerance 0.005",
+      "evidence_ids": [
+        "POWER-FY2023-RevenueGrowth",
+        "POWER-FY2023-Revenue",
+        "POWER-FY2022-Revenue"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 142,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": "FY2022",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C003",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 28.9,
+      "verified_value": 28.939096,
+      "unit": "PKR_billion",
+      "period": "FY2023",
+      "comparison_period": "FY2022",
+      "value_basis": null,
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Claimed 28.9 PKR_billion agrees with cleaned Revenue 28.9391 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "POWER-FY2023-Revenue"
+      ],
+      "source": "AR2023",
+      "pdf_page": 142,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": "FY2022",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C004",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 17.5,
+      "verified_value": 17.494878,
+      "unit": "PKR_billion",
+      "period": "FY2022",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Claimed 17.5 PKR_billion agrees with cleaned Revenue [restated] 17.4949 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "POWER-FY2022-Revenue"
+      ],
+      "source": "AR2023",
+      "pdf_page": 142,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C005",
+      "metric": "Net income",
+      "metric_key": "NetIncome",
+      "claimed_value": 0.2,
+      "verified_value": 0.168993,
+      "unit": "PKR_billion",
+      "period": "FY2023",
+      "comparison_period": "FY2022",
+      "value_basis": null,
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Claimed 0.2 PKR_billion agrees with cleaned NetIncome 0.168993 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "POWER-FY2023-NetIncome"
+      ],
+      "source": "AR2023",
+      "pdf_page": 142,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": "FY2022",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C006",
+      "metric": "Net income",
+      "metric_key": "NetIncome",
+      "claimed_value": -0.4,
+      "verified_value": -0.443946,
+      "unit": "PKR_billion",
+      "period": "FY2022",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Claimed -0.4 PKR_billion agrees with cleaned NetIncome [restated] -0.443946 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "POWER-FY2022-NetIncome"
+      ],
+      "source": "AR2023",
+      "pdf_page": 142,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C007",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 23.73,
+      "verified_value": 23.73205092515675,
+      "unit": "%",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 23.73 % agrees with computed GrossProfitMargin 23.73205093 (rounded 23.73) within tolerance 0.005",
+      "evidence_ids": [
+        "POWER-FY2023-GrossProfitMargin",
+        "POWER-FY2023-GrossProfit",
+        "POWER-FY2023-Revenue"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 142,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C008",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 0.58,
+      "verified_value": 0.5839608811553755,
+      "unit": "%",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 0.58 % agrees with computed NetProfitMargin 0.5839608812 (rounded 0.58) within tolerance 0.005",
+      "evidence_ids": [
+        "POWER-FY2023-NetProfitMargin",
+        "POWER-FY2023-NetIncome",
+        "POWER-FY2023-Revenue"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 142,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C009",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 23.73,
+      "verified_value": 23.73205092515675,
+      "unit": "%",
+      "period": "FY2023",
+      "comparison_period": "FY2022",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 23.73 % agrees with computed GrossProfitMargin 23.73205093 (rounded 23.73) within tolerance 0.005",
+      "evidence_ids": [
+        "POWER-FY2023-GrossProfitMargin",
+        "POWER-FY2023-GrossProfit",
+        "POWER-FY2023-Revenue"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 142,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": "FY2022",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C010",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 14.19,
+      "verified_value": 14.187758268448627,
+      "unit": "%",
+      "period": "FY2022",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Claimed 14.19 % agrees with computed GrossProfitMargin [restated] 14.18775827 (rounded 14.19) within tolerance 0.005",
+      "evidence_ids": [
+        "POWER-FY2022-GrossProfitMargin",
+        "POWER-FY2022-GrossProfit",
+        "POWER-FY2022-Revenue"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 142,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C011",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 0.58,
+      "verified_value": 0.5839608811553755,
+      "unit": "%",
+      "period": "FY2023",
+      "comparison_period": "FY2022",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Claimed 0.58 % agrees with computed NetProfitMargin 0.5839608812 (rounded 0.58) within tolerance 0.005",
+      "evidence_ids": [
+        "POWER-FY2023-NetProfitMargin",
+        "POWER-FY2023-NetIncome",
+        "POWER-FY2023-Revenue"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 142,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": "FY2022",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    },
+    {
+      "claim_id": "C012",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": -2.54,
+      "verified_value": -2.5375769982505734,
+      "unit": "%",
+      "period": "FY2022",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Claimed -2.54 % agrees with computed NetProfitMargin [restated] -2.537576998 (rounded -2.54) within tolerance 0.005",
+      "evidence_ids": [
+        "POWER-FY2022-NetProfitMargin",
+        "POWER-FY2022-NetIncome",
+        "POWER-FY2022-Revenue"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 142,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      }
+    }
+  ],
+  "summary": {
+    "total_claims": 12,
+    "supported": 12,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0
+  },
+  "note": "Initial verification compares extracted claims to cleaned source facts and independently computed metrics. No LLM was used for numerical checks.",
+  "logical_consistency": {
+    "issue_count": 0,
+    "issues": [],
+    "passed": true
+  }
+}

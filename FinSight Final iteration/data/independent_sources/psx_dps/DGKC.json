@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "source_id": "psx_dps",
+  "source_name": "PSX Data Portal - company financials",
+  "publisher": "Pakistan Stock Exchange (data powered by Capital Stake)",
+  "ticker": "DGKC",
+  "url": "https://dps.psx.com.pk/company/DGKC",
+  "section_anchor": "#financials",
+  "retrieved_at": "2026-12-08T08:47:05Z",
+  "page_sha256": "6749851c1b52fa7707dc983f4cbfbfd35c9ce657f262c929b04d878bccee483c",
+  "section_sha256": "56301e3d3ba1948970074ece118c705cca0c5cfab2912980475b7b5d557c2a8d",
+  "currency": "PKR",
+  "currency_basis": "inferred: the page quotes prices in 'Rs.'; the Financials table does not state a currency",
+  "basis_stated": null,
+  "unit_statement": "All numbers in thousands (000's) except EPS",
+  "scale": 1000.0,
+  "unscaled_metrics": [
+    "EPS"
+  ],
+  "disclaimer": "Data powered by Capital Stake . To provide comparable data, information might have been standardized. The data presented may therefore differ from issuer's annual report and 'as reported' data should be obtained directly from the source issuer.",
+  "annual": {
+    "2026": {
+      "Sales": 79562656.0,
+      "Profit after Taxation": 11425385.0,
+      "EPS": 26.08
+    },
+    "2025": {
+      "Sales": 71892837.0,
+      "Profit after Taxation": 8675059.0,
+      "EPS": 19.8
+    },
+    "2024": {
+      "Sales": 66038689.0,
+      "Profit after Taxation": 542396.0,
+      "EPS": 1.24
+    },
+    "2023": {
+      "Sales": 64983821.0,
+      "Profit after Taxation": -3635976.0,
+      "EPS": -8.3
+    }
+  },
+  "quarterly": {
+    "Q1 2027": {
+      "Sales": 22961889.0,
+      "Profit after Taxation": 2323198.0,
+      "EPS": 5.3
+    },
+    "Q3 2026": {
+      "Sales": 19996880.0,
+      "Profit after Taxation": 2500968.0,
+      "EPS": 5.71
+    },
+    "Q2 2026": {
+      "Sales": 20781561.0,
+      "Profit after Taxation": 3694386.0,
+      "EPS": 8.43
+    },
+    "Q1 2026": {
+      "Sales": 19808162.0,
+      "Profit after Taxation": 2159956.0,
+      "EPS": 4.93
+    }
+  },
+  "section_html": "<div class=\"section section--padded company\" id=\"financials\"><div class=\"company__financials\"><h1 class=\"section__title\">Financials</h1><div id=\"financialTab\"> <div class=\"tabs tabs--capsule tabs--align-right\"><p style=\"color:#666; float:left;\">All numbers in thousands (000's) except EPS</p><div class=\"tabs__list\"><div class=\"tabs__list__item\" data-name=\"Annual\">Annual</div><div class=\"tabs__list__item\" data-name=\"Quarterly\">Quarterly</div></div><div class=\"tabs__panels\"><div class=\"tabs__panel\" data-name=\"Annual\"><div class=\"tbl__wrapper\"><table class=\"tbl tbl--col-striped\"> <thead class=\"tbl__head\"><tr><th></th><th class=\"right\">2026</th><th class=\"right\">2025</th><th class=\"right\">2024</th><th class=\"right\">2023</th></tr><tbody class=\"tbl__body\"><tr><td>Sales</td><td class=\"right\"><span class=\"\">79,562,656</span></td><td class=\"right\"><span class=\"\">71,892,837</span></td><td class=\"right\"><span class=\"\">66,038,689</span></td><td class=\"right\"><span class=\"\">64,983,821</span></td></tr><tr><td>Profit after Taxation</td><td class=\"right\"><span class=\"\">11,425,385</span></td><td class=\"right\"><span class=\"\">8,675,059</span></td><td class=\"right\"><span class=\"\">542,396</span></td><td class=\"right\"><span class=\"change__text--neg\">(3,635,976)</span></td></tr><tr><td>EPS</td><td class=\"right\"><span class=\"\">26.08</span></td><td class=\"right\"><span class=\"\">19.80</span></td><td class=\"right\"><span class=\"\">1.24</span></td><td class=\"right\"><span class=\"change__text--neg\">(8.30)</span></td></tr></tbody></thead></table></div></div><div class=\"tabs__panel\" data-name=\"Quarterly\"><div class=\"tbl__wrapper\"><table class=\"tbl tbl--col-striped\"> <thead class=\"tbl__head\"><tr><th></th><th class=\"right\">Q1 2027</th><th class=\"right\">Q3 2026</th><th class=\"right\">Q2 2026</th><th class=\"right\">Q1 2026</th></tr><tbody class=\"tbl__body\"><tr><td>Sales</td><td class=\"right\"><span class=\"\">22,961,889</span></td><td class=\"right\"><span class=\"\">19,996,880</span></td><td class=\"right\"><span class=\"\">20,781,561</span></td><td class=\"right\"><span class=\"\">19,808,162</span></td></tr><tr><td>Profit after Taxation</td><td class=\"right\"><span class=\"\">2,323,198</span></td><td class=\"right\"><span class=\"\">2,500,968</span></td><td class=\"right\"><span class=\"\">3,694,386</span></td><td class=\"right\"><span class=\"\">2,159,956</span></td></tr><tr><td>EPS</td><td class=\"right\"><span class=\"\">5.30</span></td><td class=\"right\"><span class=\"\">5.71</span></td><td class=\"right\"><span class=\"\">8.43</span></td><td class=\"right\"><span class=\"\">4.93</span></td></tr></tbody></thead></table></div></div></div></div></div></div><div class=\"poweredBy\"><div class=\"logo\"><img src=\"https://www.capitalstake.com/assets/images/logo-360.png\"></div><div class=\"text\">Data powered by  <span style=\"font-weight:bold; color:#4583b6;\">Capital Stake</span>. To provide comparable data, information might have been standardized. The data presented may therefore differ from issuer's annual report and 'as reported' data should be obtained directly from the source issuer. See the  <a class=\"open__disclaimer\">Capital Stake Terms of Use</a>.</div></div></div>"
+}

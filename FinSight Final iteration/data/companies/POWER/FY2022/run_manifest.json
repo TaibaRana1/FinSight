@@ -1,0 +1,163 @@
+{
+  "ticker": "POWER",
+  "period": "FY2022",
+  "prior_period": "FY2021",
+  "report_type": "company_report",
+  "basis": "separate",
+  "tier": 3,
+  "generated_at": "2026-12-08T07:00:39.987054+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "POWER_FY2022_SEPARATE_FP_current_assets_CMP_2021",
+    "POWER_FY2022_SEPARATE_FP_current_assets_CUR_2022",
+    "POWER_FY2022_SEPARATE_FP_current_liabilities_CMP_2021",
+    "POWER_FY2022_SEPARATE_FP_current_liabilities_CUR_2022",
+    "POWER_FY2022_SEPARATE_FP_total_assets_CMP_2021",
+    "POWER_FY2022_SEPARATE_FP_total_assets_CUR_2022",
+    "POWER_FY2022_SEPARATE_FP_total_liabilities_CMP_2021",
+    "POWER_FY2022_SEPARATE_FP_total_liabilities_CUR_2022",
+    "POWER_FY2022_SEPARATE_PL_cost_of_sales_CMP_2021",
+    "POWER_FY2022_SEPARATE_PL_cost_of_sales_CUR_2022",
+    "POWER_FY2022_SEPARATE_PL_gross_profit_CMP_2021",
+    "POWER_FY2022_SEPARATE_PL_gross_profit_CUR_2022",
+    "POWER_FY2022_SEPARATE_PL_operating_profit_CMP_2021",
+    "POWER_FY2022_SEPARATE_PL_operating_profit_CUR_2022",
+    "POWER_FY2022_SEPARATE_PL_profit_after_tax_CMP_2021",
+    "POWER_FY2022_SEPARATE_PL_profit_after_tax_CUR_2022",
+    "POWER_FY2022_SEPARATE_PL_revenue_CMP_2021",
+    "POWER_FY2022_SEPARATE_PL_revenue_CUR_2022"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [],
+  "registry_entry": {
+    "ticker": "POWER",
+    "name": "Power Cement Limited",
+    "sector": "cement",
+    "period": "FY2022",
+    "prior_period": "FY2021",
+    "basis": "separate",
+    "fiscal_year_end": "2022-06-30",
+    "tier": 3,
+    "eligible": true,
+    "completeness": "partial",
+    "periods_in_report": [
+      "FY2022",
+      "FY2021"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2022 annual report, comparative column",
+      "independent_prior_filing": false
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": false,
+    "source_flags": [],
+    "reasons": [
+      "missing or inconsistent required fields: FY2022 TotalEquity, FY2021 TotalEquity"
+    ],
+    "field_status": {
+      "FY2022": {
+        "reported": 7,
+        "derived": 0,
+        "missing": 1,
+        "inconsistent": 0
+      },
+      "FY2021": {
+        "reported": 7,
+        "derived": 0,
+        "missing": 1,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 14,
+        "moderate": 4
+      },
+      "pdfs": {
+        "data/raw/psx/cement/POWER/annual/FY2022.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 18,
+      "text_matched": 18,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": []
+  },
+  "verification_summary": {
+    "total_claims": 15,
+    "supported": 15,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 12,
+    "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
+    "limited_independence_supported": 3,
+    "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/POWER/FY2022/POWER_FY2022_annual.json",
+      "sha256": "415da103f25e4a31a83b7c1c0185d799061db4f13cfc86e5c5ec090ddece3d1e"
+    },
+    "clean_path": {
+      "path": "data/companies/POWER/FY2022/POWER_FY2022_cleaned.json",
+      "sha256": "720aae9fc846dedfc98ad4537de187dcdc6d6d62b1d66c53126d0f9c6fdf31c1"
+    },
+    "validation_path": {
+      "path": "data/companies/POWER/FY2022/POWER_FY2022_validation.json",
+      "sha256": "dd27ce95bbc92cba269a6b0d9f5fbdf9f098deffd16e9474be5420961057ab50"
+    },
+    "metrics_path": {
+      "path": "data/companies/POWER/FY2022/POWER_FY2022_metrics.json",
+      "sha256": "8ac482d2ee880229c6582b1163e31d49df64ebc9ce3c20f6d2fe87a87e60b631"
+    },
+    "reference_path": {
+      "path": "data/companies/POWER/FY2022/POWER_FY2022_independent_reference.json",
+      "sha256": "eb078dc7144b395c0e09276bfd04d33cef188006db0e8db43b316b67c9612f0e"
+    },
+    "report_txt_path": {
+      "path": "data/companies/POWER/FY2022/POWER_FY2022_report.txt",
+      "sha256": "c229666654fedde6240fab5c707e96fb5bc93206d613927b9a7ccc86302c2814"
+    },
+    "report_json_path": {
+      "path": "data/companies/POWER/FY2022/POWER_FY2022_report.json",
+      "sha256": "485abd792a73dbe2d25f518609f3539db98cab2934c459f05cd3ee6f3e31c6ec"
+    },
+    "claims_path": {
+      "path": "data/companies/POWER/FY2022/POWER_FY2022_claims.json",
+      "sha256": "1fa473f1dca3d72ff58bf2b1fae625a3b2dcf8437ba0d4439c86adadb9371d0e"
+    },
+    "verification_path": {
+      "path": "data/companies/POWER/FY2022/POWER_FY2022_verification.json",
+      "sha256": "561653c06f8d71be55c15b8f7681491f6712879bbd22074aab51eae49f73e299"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/POWER/FY2022/POWER_FY2022_independent_verification.json",
+      "sha256": "a869e09e9646959ee0da2049896dc5d2d2b38f16d26bb012b9b4a4a6f4a448cc"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/POWER/FY2022/POWER_FY2022_pdf_verification.json",
+      "sha256": "35fe0eacb1e3b596d01a9f056fd3b1b8502c6a1eb541a1d3c61f6b1fa563621f"
+    },
+    "refinement_path": {
+      "path": "data/companies/POWER/FY2022/POWER_FY2022_refinement.json",
+      "sha256": "4c06e3b161e056c6b9af6dd97b7f7ca90e38daf3521c437ef16986217c936b7e"
+    },
+    "summary_path": {
+      "path": "data/companies/POWER/FY2022/POWER_FY2022_mid2_pipeline_summary.json",
+      "sha256": "e9e2bf6fbf63e9790842d67af73ac5d177fb34457713798f060a8941fbe2e82e"
+    }
+  }
+}

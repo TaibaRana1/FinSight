@@ -1,0 +1,41 @@
+{
+  "entity": "HCAR",
+  "passed": true,
+  "error_count": 0,
+  "warning_count": 1,
+  "info_count": 1,
+  "errors": [],
+  "warnings": [
+    {
+      "level": "warning",
+      "code": "single_period",
+      "message": "Only FY2023 is available: no comparative period, so growth and temporal checks are unavailable"
+    }
+  ],
+  "infos": [
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2023: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2023"
+    }
+  ],
+  "restatement_metadata": null,
+  "summary": {
+    "periods_checked": [
+      "FY2023"
+    ],
+    "fields_checked": [
+      "Revenue",
+      "CostOfRevenue",
+      "GrossProfit",
+      "NetIncome",
+      "CurrentAssets",
+      "CurrentLiabilities",
+      "TotalLiabilities",
+      "TotalEquity"
+    ],
+    "currency": "PKR",
+    "basis": "separate"
+  }
+}

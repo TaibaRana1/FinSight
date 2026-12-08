@@ -1,0 +1,148 @@
+{
+  "entity": "ANL",
+  "passed": true,
+  "error_count": 0,
+  "warning_count": 4,
+  "info_count": 3,
+  "errors": [],
+  "warnings": [
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2022.TotalLiabilities not available: not reported in Stage B for this basis/period",
+      "period": "FY2022",
+      "metric": "TotalLiabilities",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2021.TotalLiabilities not available: not reported in Stage B for this basis/period",
+      "period": "FY2021",
+      "metric": "TotalLiabilities",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2022.TotalLiabilities: missing value kept as null"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2021.TotalLiabilities: missing value kept as null"
+    }
+  ],
+  "infos": [
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2022: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2022"
+    },
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2021: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2021"
+    },
+    {
+      "level": "info",
+      "code": "restatement_note_preserved",
+      "message": "FY2021 restatement cross-check metadata preserved from source dataset",
+      "decision": "Use AR2022 comparative figures as the working prior-period dataset; AR2021 originals are the independent cross-check.",
+      "differences": []
+    }
+  ],
+  "restatement_metadata": {
+    "source": "AR2021",
+    "schema_note": "Legacy key names: 'ar2024_original' = AR2021 original filing, 'ar2025_restated' = AR2022 comparative column.",
+    "pl_pdf_page": 50,
+    "sofp_pdf_page": 49,
+    "matches": {
+      "Revenue": {
+        "ar2024_original": 22070230674.0,
+        "ar2025_restated": 22070230674.0,
+        "original_pdf_page": 50,
+        "original_pdf_path": "data/raw/psx/textile/ANL/annual/FY2021.pdf",
+        "original_observation_id": "ANL_FY2021_SEPARATE_PL_revenue_CUR_2021",
+        "original_value_text": "22,070,230,674",
+        "status": "match"
+      },
+      "CostOfRevenue": {
+        "ar2024_original": 18881633863.0,
+        "ar2025_restated": 18881633863.0,
+        "original_pdf_page": 50,
+        "original_pdf_path": "data/raw/psx/textile/ANL/annual/FY2021.pdf",
+        "original_observation_id": "ANL_FY2021_SEPARATE_PL_cost_of_sales_CUR_2021",
+        "original_value_text": "(18,881,633,863)",
+        "status": "match"
+      },
+      "GrossProfit": {
+        "ar2024_original": 3188596811.0,
+        "ar2025_restated": 3188596811.0,
+        "original_pdf_page": 50,
+        "original_pdf_path": "data/raw/psx/textile/ANL/annual/FY2021.pdf",
+        "original_observation_id": "ANL_FY2021_SEPARATE_PL_gross_profit_CUR_2021",
+        "original_value_text": "3,188,596,811",
+        "status": "match"
+      },
+      "NetIncome": {
+        "ar2024_original": 7559400077.0,
+        "ar2025_restated": 7559400077.0,
+        "original_pdf_page": 50,
+        "original_pdf_path": "data/raw/psx/textile/ANL/annual/FY2021.pdf",
+        "original_observation_id": "ANL_FY2021_SEPARATE_PL_profit_after_tax_CUR_2021",
+        "original_value_text": "7,559,400,077",
+        "status": "match"
+      },
+      "CurrentAssets": {
+        "ar2024_original": 22628100470.0,
+        "ar2025_restated": 22628100470.0,
+        "original_pdf_page": 49,
+        "original_pdf_path": "data/raw/psx/textile/ANL/annual/FY2021.pdf",
+        "original_observation_id": "ANL_FY2021_SEPARATE_FP_current_assets_CUR_2021",
+        "original_value_text": "22,628,100,470",
+        "status": "match"
+      },
+      "CurrentLiabilities": {
+        "ar2024_original": 4386560793.0,
+        "ar2025_restated": 4386560793.0,
+        "original_pdf_page": 49,
+        "original_pdf_path": "data/raw/psx/textile/ANL/annual/FY2021.pdf",
+        "original_observation_id": "ANL_FY2021_SEPARATE_FP_current_liabilities_CUR_2021",
+        "original_value_text": "4,386,560,793",
+        "status": "match"
+      },
+      "TotalEquity": {
+        "ar2024_original": 7994677029.0,
+        "ar2025_restated": 7994677029.0,
+        "original_pdf_page": 49,
+        "original_pdf_path": "data/raw/psx/textile/ANL/annual/FY2021.pdf",
+        "original_observation_id": "ANL_FY2021_SEPARATE_FP_equity_CUR_2021",
+        "original_value_text": "7,994,677,029",
+        "status": "match"
+      }
+    },
+    "differences": {},
+    "decision": "Use AR2022 comparative figures as the working prior-period dataset; AR2021 originals are the independent cross-check."
+  },
+  "summary": {
+    "periods_checked": [
+      "FY2021",
+      "FY2022"
+    ],
+    "fields_checked": [
+      "Revenue",
+      "CostOfRevenue",
+      "GrossProfit",
+      "NetIncome",
+      "CurrentAssets",
+      "CurrentLiabilities",
+      "TotalLiabilities",
+      "TotalEquity"
+    ],
+    "currency": "PKR",
+    "basis": "separate"
+  }
+}

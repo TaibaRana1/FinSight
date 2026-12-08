@@ -1,0 +1,160 @@
+{
+  "ticker": "PRL",
+  "period": "FY2024",
+  "prior_period": null,
+  "report_type": "company_report",
+  "basis": "separate",
+  "tier": 3,
+  "generated_at": "2026-12-08T07:00:43.447071+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "PRL_FY2024_SEPARATE_FP_current_assets_CUR_2024",
+    "PRL_FY2024_SEPARATE_FP_current_liabilities_CUR_2024",
+    "PRL_FY2024_SEPARATE_FP_total_assets_CUR_2024",
+    "PRL_FY2024_SEPARATE_PL_gross_profit_CUR_2024",
+    "PRL_FY2024_SEPARATE_PL_profit_after_tax_CUR_2024",
+    "PRL_FY2024_SEPARATE_PL_revenue_CUR_2024"
+  ],
+  "excluded_rows": [
+    {
+      "observation_id": "PRL_FY2024_SEPARATE_PL_revenue_CMP_2024",
+      "metric": "Revenue",
+      "reason": "comparative_period_label=2024"
+    },
+    {
+      "observation_id": "PRL_FY2024_SEPARATE_PL_gross_profit_CMP_2024",
+      "metric": "GrossProfit",
+      "reason": "comparative_period_label=2024"
+    },
+    {
+      "observation_id": "PRL_FY2024_SEPARATE_PL_profit_after_tax_CMP_2024",
+      "metric": "NetIncome",
+      "reason": "comparative_period_label=2024"
+    }
+  ],
+  "loader_notes": [],
+  "registry_entry": {
+    "ticker": "PRL",
+    "name": "Pakistan Refinery Limited",
+    "sector": "refinery",
+    "period": "FY2024",
+    "prior_period": null,
+    "basis": "separate",
+    "fiscal_year_end": "2024-06-30",
+    "tier": 3,
+    "eligible": true,
+    "completeness": "partial",
+    "periods_in_report": [
+      "FY2024"
+    ],
+    "history": "single_period",
+    "temporal_verification": {
+      "available": false,
+      "comparative_source": null,
+      "independent_prior_filing": false
+    },
+    "temporal_checks": false,
+    "independent_prior_filing": false,
+    "source_flags": [],
+    "reasons": [
+      "no usable prior-period comparative: single-year report, no temporal checks"
+    ],
+    "field_status": {
+      "FY2024": {
+        "reported": 5,
+        "derived": 0,
+        "missing": 3,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 3,
+        "moderate": 3
+      },
+      "pdfs": {
+        "data/raw/company_expansion/refinery/PRL/annual/FY2024.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 6,
+      "text_matched": 6,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": []
+  },
+  "verification_summary": {
+    "total_claims": 6,
+    "supported": 4,
+    "contradicted": 2,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 1,
+    "independent_pdf_contradicted": 2,
+    "mixed_evidence_contradicted": 0,
+    "limited_independence_supported": 3,
+    "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
+    "extraction_errors_detected": 2
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/PRL/FY2024/PRL_FY2024_annual.json",
+      "sha256": "d1c0a7ffdfc5e0e81fd238a26d8bcc4f83e3753e559a0e8ef5a5b04856da0700"
+    },
+    "clean_path": {
+      "path": "data/companies/PRL/FY2024/PRL_FY2024_cleaned.json",
+      "sha256": "a4b9f31344fc49b01ff0410911d5c558df2abdd51e54c8f69d8a66b440883f72"
+    },
+    "validation_path": {
+      "path": "data/companies/PRL/FY2024/PRL_FY2024_validation.json",
+      "sha256": "0ea4c99db6d6aa72d733da8b58465a2278df8d172ccf01e67287e73794df40e2"
+    },
+    "metrics_path": {
+      "path": "data/companies/PRL/FY2024/PRL_FY2024_metrics.json",
+      "sha256": "f7a6bd9be33a5c59e78d4b8c8a7a76777c6eb646ea0bece6c8c409c228f8bcaa"
+    },
+    "reference_path": {
+      "path": "data/companies/PRL/FY2024/PRL_FY2024_independent_reference.json",
+      "sha256": "494cde31bb5857e0f466254e096154e4abb8aff9cff9afc4abf3929846b45302"
+    },
+    "report_txt_path": {
+      "path": "data/companies/PRL/FY2024/PRL_FY2024_report.txt",
+      "sha256": "1e7e7c67640d9e07ada025a59dee6295a3b301ab42a39757462f788472c97f4b"
+    },
+    "report_json_path": {
+      "path": "data/companies/PRL/FY2024/PRL_FY2024_report.json",
+      "sha256": "d8c5efaedde0fb423f3b2dcf8feb67632a211c97cba5d15885147dc62c23e7b7"
+    },
+    "claims_path": {
+      "path": "data/companies/PRL/FY2024/PRL_FY2024_claims.json",
+      "sha256": "ffe39e3a1ef11c8c66b82a5b13815c0883ccffff9708692fba670b8208f83064"
+    },
+    "verification_path": {
+      "path": "data/companies/PRL/FY2024/PRL_FY2024_verification.json",
+      "sha256": "9fa9186ba2dd6b05662f553e81fe3fa4f65fcc4f8ddc1c0adf0c4392b0012cbe"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/PRL/FY2024/PRL_FY2024_independent_verification.json",
+      "sha256": "7c7bece2eaf8a8b9dc2e7c62a9c2b76d89c0ee06ff9da21377a1702afb4cad66"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/PRL/FY2024/PRL_FY2024_pdf_verification.json",
+      "sha256": "1240c9f0ef732cc9269d82bd6e0caea49f1fac7fd6a12119da666c5688697fbd"
+    },
+    "refinement_path": {
+      "path": "data/companies/PRL/FY2024/PRL_FY2024_refinement.json",
+      "sha256": "b51150295ec0d9fcca147d9d0360050215b05ca7c599f8f1dbe064b614f2961d"
+    },
+    "summary_path": {
+      "path": "data/companies/PRL/FY2024/PRL_FY2024_mid2_pipeline_summary.json",
+      "sha256": "b4145e77f45179681aa6ac98a924a14e8ea09beb19901bee4651d24ed39b8d04"
+    }
+  }
+}

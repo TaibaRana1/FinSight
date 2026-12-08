@@ -1,0 +1,1601 @@
+{
+  "entity": "BWCL",
+  "source_claims": null,
+  "currency": "PKR",
+  "basis": "separate",
+  "period_kind": "annual",
+  "results": [
+    {
+      "claim_id": "C001",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 87.7,
+      "verified_value": 87.741812,
+      "unit": "PKR_billion",
+      "period": "FY2023",
+      "comparison_period": "FY2022",
+      "value_basis": null,
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Original PDF check inconclusive: PDF figure not established: page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns) | Reference store: Claimed 87.7 PKR_billion agrees with cleaned Revenue 87.7418 PKR_billion within tolerance 0.05; NOTE: limited independence \u2014 reference evidence is not fully separate from the generation filing family for this claim",
+      "evidence_ids": [
+        "BWCL-REF-FY2023-Revenue",
+        "BWCL-FY2023-Revenue"
+      ],
+      "source": "AR2023",
+      "pdf_page": 43,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": "FY2022",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      },
+      "verification_mode": "limited_independence",
+      "reference_store_status": "Supported",
+      "reference_store_mode": "limited_independence",
+      "pdf_verification": {
+        "claim_id": "C001",
+        "ticker": "BWCL",
+        "financial_year": "FY2023",
+        "metric": "Revenue",
+        "claimed_value": 87.7,
+        "unit": "PKR_billion",
+        "pdf_value": null,
+        "mixed_value": null,
+        "evidence_basis": "none",
+        "pdf_value_pkr": null,
+        "page_unit": null,
+        "page_scale": null,
+        "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+        "pdf_filename": "FY2023.pdf",
+        "pdf_page": 43,
+        "statement": null,
+        "evidence_id": "BWCL-FY2023-Revenue",
+        "value_basis": "current",
+        "outcome": "Unverifiable",
+        "method": "pdf_line_item",
+        "independence": "unverifiable",
+        "explanation": "PDF figure not established: page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
+        "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "Revenue",
+            "period": "FY2023",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 87741812000.0,
+            "pdf_page": 43,
+            "line": null,
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+          }
+        ],
+        "inputs": [
+          {
+            "ok": false,
+            "metric": "Revenue",
+            "period": "FY2023",
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
+            "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+            "pdf_page": 43,
+            "value_basis": "current",
+            "stage_b_value": 87741812000.0,
+            "rejected_evidence": false,
+            "pdf_filename": "FY2023.pdf"
+          }
+        ]
+      },
+      "independence": "limited_independence"
+    },
+    {
+      "claim_id": "C002",
+      "metric": "Revenue growth",
+      "metric_key": "RevenueGrowth",
+      "claimed_value": 21.24,
+      "verified_value": 21.23969630677437,
+      "unit": "%",
+      "period": "FY2023",
+      "comparison_period": "FY2022",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Original PDF check inconclusive: ratio inputs not all read from PDF: FY2023 Revenue: page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns) | Reference store: Claimed 21.24 % agrees with computed RevenueGrowth 21.23969631 (rounded 21.24) within tolerance 0.005; NOTE: limited independence \u2014 reference evidence is not fully separate from the generation filing family for this claim",
+      "evidence_ids": [
+        "BWCL-FY2023-RevenueGrowth",
+        "BWCL-FY2023-Revenue",
+        "BWCL-FY2022-Revenue"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 43,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": "FY2022",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      },
+      "verification_mode": "limited_independence",
+      "reference_store_status": "Supported",
+      "reference_store_mode": "limited_independence",
+      "pdf_verification": {
+        "claim_id": "C002",
+        "ticker": "BWCL",
+        "financial_year": "FY2023",
+        "metric": "RevenueGrowth",
+        "claimed_value": 21.24,
+        "unit": "%",
+        "pdf_value": null,
+        "mixed_value": null,
+        "evidence_basis": "none",
+        "pdf_value_pkr": null,
+        "page_unit": null,
+        "page_scale": null,
+        "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+        "pdf_filename": "FY2023.pdf",
+        "pdf_page": 43,
+        "statement": null,
+        "evidence_id": "BWCL-FY2023-RevenueGrowth",
+        "value_basis": "current",
+        "outcome": "Unverifiable",
+        "method": "pdf_ratio_recompute",
+        "independence": "unverifiable",
+        "explanation": "ratio inputs not all read from PDF: FY2023 Revenue: page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
+        "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "Revenue",
+            "period": "FY2023",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 87741812000.0,
+            "pdf_page": 43,
+            "line": null,
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2022",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 72370531000.0,
+            "pdf_page": 43,
+            "line": null,
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+          }
+        ],
+        "inputs": [
+          {
+            "ok": false,
+            "metric": "Revenue",
+            "period": "FY2023",
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
+            "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+            "pdf_page": 43,
+            "value_basis": "current",
+            "stage_b_value": 87741812000.0,
+            "rejected_evidence": false,
+            "pdf_filename": "FY2023.pdf"
+          },
+          {
+            "ok": false,
+            "metric": "Revenue",
+            "period": "FY2022",
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
+            "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+            "pdf_page": 43,
+            "value_basis": "restated",
+            "stage_b_value": 72370531000.0,
+            "rejected_evidence": false,
+            "pdf_filename": "FY2023.pdf"
+          }
+        ]
+      },
+      "independence": "limited_independence"
+    },
+    {
+      "claim_id": "C003",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 87.7,
+      "verified_value": 87.741812,
+      "unit": "PKR_billion",
+      "period": "FY2023",
+      "comparison_period": "FY2022",
+      "value_basis": null,
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Original PDF check inconclusive: PDF figure not established: page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns) | Reference store: Claimed 87.7 PKR_billion agrees with cleaned Revenue 87.7418 PKR_billion within tolerance 0.05; NOTE: limited independence \u2014 reference evidence is not fully separate from the generation filing family for this claim",
+      "evidence_ids": [
+        "BWCL-REF-FY2023-Revenue",
+        "BWCL-FY2023-Revenue"
+      ],
+      "source": "AR2023",
+      "pdf_page": 43,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": "FY2022",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      },
+      "verification_mode": "limited_independence",
+      "reference_store_status": "Supported",
+      "reference_store_mode": "limited_independence",
+      "pdf_verification": {
+        "claim_id": "C003",
+        "ticker": "BWCL",
+        "financial_year": "FY2023",
+        "metric": "Revenue",
+        "claimed_value": 87.7,
+        "unit": "PKR_billion",
+        "pdf_value": null,
+        "mixed_value": null,
+        "evidence_basis": "none",
+        "pdf_value_pkr": null,
+        "page_unit": null,
+        "page_scale": null,
+        "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+        "pdf_filename": "FY2023.pdf",
+        "pdf_page": 43,
+        "statement": null,
+        "evidence_id": "BWCL-FY2023-Revenue",
+        "value_basis": "current",
+        "outcome": "Unverifiable",
+        "method": "pdf_line_item",
+        "independence": "unverifiable",
+        "explanation": "PDF figure not established: page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
+        "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "Revenue",
+            "period": "FY2023",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 87741812000.0,
+            "pdf_page": 43,
+            "line": null,
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+          }
+        ],
+        "inputs": [
+          {
+            "ok": false,
+            "metric": "Revenue",
+            "period": "FY2023",
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
+            "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+            "pdf_page": 43,
+            "value_basis": "current",
+            "stage_b_value": 87741812000.0,
+            "rejected_evidence": false,
+            "pdf_filename": "FY2023.pdf"
+          }
+        ]
+      },
+      "independence": "limited_independence"
+    },
+    {
+      "claim_id": "C004",
+      "metric": "Revenue",
+      "metric_key": "Revenue",
+      "claimed_value": 72.4,
+      "verified_value": 72.370531,
+      "unit": "PKR_billion",
+      "period": "FY2022",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Original PDF check inconclusive: PDF figure not established: page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns) | Reference store: Claim value_basis=restated differs from store primary basis=original; verifying against restated values; Claimed 72.4 PKR_billion agrees with cleaned Revenue [restated] 72.3705 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "BWCL-REF-FY2022-Revenue",
+        "BWCL-FY2022-Revenue"
+      ],
+      "source": "AR2022_original",
+      "pdf_page": 40,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      },
+      "verification_mode": "limited_independence",
+      "reference_store_status": "Supported",
+      "reference_store_mode": "independent",
+      "pdf_verification": {
+        "claim_id": "C004",
+        "ticker": "BWCL",
+        "financial_year": "FY2022",
+        "metric": "Revenue",
+        "claimed_value": 72.4,
+        "unit": "PKR_billion",
+        "pdf_value": null,
+        "mixed_value": null,
+        "evidence_basis": "none",
+        "pdf_value_pkr": null,
+        "page_unit": null,
+        "page_scale": null,
+        "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+        "pdf_filename": "FY2023.pdf",
+        "pdf_page": 43,
+        "statement": null,
+        "evidence_id": "BWCL-FY2022-Revenue",
+        "value_basis": "restated",
+        "outcome": "Unverifiable",
+        "method": "pdf_line_item",
+        "independence": "unverifiable",
+        "explanation": "PDF figure not established: page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
+        "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "Revenue",
+            "period": "FY2022",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 72370531000.0,
+            "pdf_page": 43,
+            "line": null,
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+          }
+        ],
+        "inputs": [
+          {
+            "ok": false,
+            "metric": "Revenue",
+            "period": "FY2022",
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
+            "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+            "pdf_page": 43,
+            "value_basis": "restated",
+            "stage_b_value": 72370531000.0,
+            "rejected_evidence": false,
+            "pdf_filename": "FY2023.pdf"
+          }
+        ]
+      },
+      "independence": "limited_independence"
+    },
+    {
+      "claim_id": "C005",
+      "metric": "Net income",
+      "metric_key": "NetIncome",
+      "claimed_value": 11.9,
+      "verified_value": 11.891698,
+      "unit": "PKR_billion",
+      "period": "FY2023",
+      "comparison_period": "FY2022",
+      "value_basis": null,
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Original PDF check inconclusive: PDF figure not established: page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns) | Reference store: Claimed 11.9 PKR_billion agrees with cleaned NetIncome 11.8917 PKR_billion within tolerance 0.05; NOTE: limited independence \u2014 reference evidence is not fully separate from the generation filing family for this claim",
+      "evidence_ids": [
+        "BWCL-REF-FY2023-NetIncome",
+        "BWCL-FY2023-NetIncome"
+      ],
+      "source": "AR2023",
+      "pdf_page": 43,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": "FY2022",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      },
+      "verification_mode": "limited_independence",
+      "reference_store_status": "Supported",
+      "reference_store_mode": "limited_independence",
+      "pdf_verification": {
+        "claim_id": "C005",
+        "ticker": "BWCL",
+        "financial_year": "FY2023",
+        "metric": "NetIncome",
+        "claimed_value": 11.9,
+        "unit": "PKR_billion",
+        "pdf_value": null,
+        "mixed_value": null,
+        "evidence_basis": "none",
+        "pdf_value_pkr": null,
+        "page_unit": null,
+        "page_scale": null,
+        "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+        "pdf_filename": "FY2023.pdf",
+        "pdf_page": 43,
+        "statement": null,
+        "evidence_id": "BWCL-FY2023-NetIncome",
+        "value_basis": "current",
+        "outcome": "Unverifiable",
+        "method": "pdf_line_item",
+        "independence": "unverifiable",
+        "explanation": "PDF figure not established: page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
+        "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "NetIncome",
+            "period": "FY2023",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 11891698000.0,
+            "pdf_page": 43,
+            "line": null,
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+          }
+        ],
+        "inputs": [
+          {
+            "ok": false,
+            "metric": "NetIncome",
+            "period": "FY2023",
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
+            "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+            "pdf_page": 43,
+            "value_basis": "current",
+            "stage_b_value": 11891698000.0,
+            "rejected_evidence": false,
+            "pdf_filename": "FY2023.pdf"
+          }
+        ]
+      },
+      "independence": "limited_independence"
+    },
+    {
+      "claim_id": "C006",
+      "metric": "Net income",
+      "metric_key": "NetIncome",
+      "claimed_value": 10.2,
+      "verified_value": 10.239086,
+      "unit": "PKR_billion",
+      "period": "FY2022",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Original PDF check inconclusive: PDF figure not established: page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns) | Reference store: Claim value_basis=restated differs from store primary basis=original; verifying against restated values; Claimed 10.2 PKR_billion agrees with cleaned NetIncome [restated] 10.2391 PKR_billion within tolerance 0.05",
+      "evidence_ids": [
+        "BWCL-REF-FY2022-NetIncome",
+        "BWCL-FY2022-NetIncome"
+      ],
+      "source": "AR2022_original",
+      "pdf_page": 40,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      },
+      "verification_mode": "limited_independence",
+      "reference_store_status": "Supported",
+      "reference_store_mode": "independent",
+      "pdf_verification": {
+        "claim_id": "C006",
+        "ticker": "BWCL",
+        "financial_year": "FY2022",
+        "metric": "NetIncome",
+        "claimed_value": 10.2,
+        "unit": "PKR_billion",
+        "pdf_value": null,
+        "mixed_value": null,
+        "evidence_basis": "none",
+        "pdf_value_pkr": null,
+        "page_unit": null,
+        "page_scale": null,
+        "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+        "pdf_filename": "FY2023.pdf",
+        "pdf_page": 43,
+        "statement": null,
+        "evidence_id": "BWCL-FY2022-NetIncome",
+        "value_basis": "restated",
+        "outcome": "Unverifiable",
+        "method": "pdf_line_item",
+        "independence": "unverifiable",
+        "explanation": "PDF figure not established: page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
+        "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "NetIncome",
+            "period": "FY2022",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 10239086000.0,
+            "pdf_page": 43,
+            "line": null,
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+          }
+        ],
+        "inputs": [
+          {
+            "ok": false,
+            "metric": "NetIncome",
+            "period": "FY2022",
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
+            "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+            "pdf_page": 43,
+            "value_basis": "restated",
+            "stage_b_value": 10239086000.0,
+            "rejected_evidence": false,
+            "pdf_filename": "FY2023.pdf"
+          }
+        ]
+      },
+      "independence": "limited_independence"
+    },
+    {
+      "claim_id": "C007",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 31.13,
+      "verified_value": 31.132405836341743,
+      "unit": "%",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Original PDF check inconclusive: ratio inputs not all read from PDF: FY2023 GrossProfit: page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns) | Reference store: Claimed 31.13 % agrees with computed GrossProfitMargin 31.13240584 (rounded 31.13) within tolerance 0.005; NOTE: limited independence \u2014 reference evidence is not fully separate from the generation filing family for this claim",
+      "evidence_ids": [
+        "BWCL-FY2023-GrossProfitMargin",
+        "BWCL-FY2023-GrossProfit",
+        "BWCL-FY2023-Revenue"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 43,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      },
+      "verification_mode": "limited_independence",
+      "reference_store_status": "Supported",
+      "reference_store_mode": "limited_independence",
+      "pdf_verification": {
+        "claim_id": "C007",
+        "ticker": "BWCL",
+        "financial_year": "FY2023",
+        "metric": "GrossProfitMargin",
+        "claimed_value": 31.13,
+        "unit": "%",
+        "pdf_value": null,
+        "mixed_value": null,
+        "evidence_basis": "none",
+        "pdf_value_pkr": null,
+        "page_unit": null,
+        "page_scale": null,
+        "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+        "pdf_filename": "FY2023.pdf",
+        "pdf_page": 43,
+        "statement": null,
+        "evidence_id": "BWCL-FY2023-GrossProfitMargin",
+        "value_basis": "current",
+        "outcome": "Unverifiable",
+        "method": "pdf_ratio_recompute",
+        "independence": "unverifiable",
+        "explanation": "ratio inputs not all read from PDF: FY2023 GrossProfit: page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
+        "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "GrossProfit",
+            "period": "FY2023",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 27316137000.0,
+            "pdf_page": 43,
+            "line": null,
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2023",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 87741812000.0,
+            "pdf_page": 43,
+            "line": null,
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+          }
+        ],
+        "inputs": [
+          {
+            "ok": false,
+            "metric": "GrossProfit",
+            "period": "FY2023",
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
+            "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+            "pdf_page": 43,
+            "value_basis": "current",
+            "stage_b_value": 27316137000.0,
+            "rejected_evidence": false,
+            "pdf_filename": "FY2023.pdf"
+          },
+          {
+            "ok": false,
+            "metric": "Revenue",
+            "period": "FY2023",
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
+            "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+            "pdf_page": 43,
+            "value_basis": "current",
+            "stage_b_value": 87741812000.0,
+            "rejected_evidence": false,
+            "pdf_filename": "FY2023.pdf"
+          }
+        ]
+      },
+      "independence": "limited_independence"
+    },
+    {
+      "claim_id": "C008",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 13.55,
+      "verified_value": 13.55305723569967,
+      "unit": "%",
+      "period": "FY2023",
+      "comparison_period": null,
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Original PDF check inconclusive: ratio inputs not all read from PDF: FY2023 NetIncome: page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns) | Reference store: Claimed 13.55 % agrees with computed NetProfitMargin 13.55305724 (rounded 13.55) within tolerance 0.005; NOTE: limited independence \u2014 reference evidence is not fully separate from the generation filing family for this claim",
+      "evidence_ids": [
+        "BWCL-FY2023-NetProfitMargin",
+        "BWCL-FY2023-NetIncome",
+        "BWCL-FY2023-Revenue"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 43,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      },
+      "verification_mode": "limited_independence",
+      "reference_store_status": "Supported",
+      "reference_store_mode": "limited_independence",
+      "pdf_verification": {
+        "claim_id": "C008",
+        "ticker": "BWCL",
+        "financial_year": "FY2023",
+        "metric": "NetProfitMargin",
+        "claimed_value": 13.55,
+        "unit": "%",
+        "pdf_value": null,
+        "mixed_value": null,
+        "evidence_basis": "none",
+        "pdf_value_pkr": null,
+        "page_unit": null,
+        "page_scale": null,
+        "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+        "pdf_filename": "FY2023.pdf",
+        "pdf_page": 43,
+        "statement": null,
+        "evidence_id": "BWCL-FY2023-NetProfitMargin",
+        "value_basis": "current",
+        "outcome": "Unverifiable",
+        "method": "pdf_ratio_recompute",
+        "independence": "unverifiable",
+        "explanation": "ratio inputs not all read from PDF: FY2023 NetIncome: page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
+        "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "NetIncome",
+            "period": "FY2023",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 11891698000.0,
+            "pdf_page": 43,
+            "line": null,
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2023",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 87741812000.0,
+            "pdf_page": 43,
+            "line": null,
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+          }
+        ],
+        "inputs": [
+          {
+            "ok": false,
+            "metric": "NetIncome",
+            "period": "FY2023",
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
+            "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+            "pdf_page": 43,
+            "value_basis": "current",
+            "stage_b_value": 11891698000.0,
+            "rejected_evidence": false,
+            "pdf_filename": "FY2023.pdf"
+          },
+          {
+            "ok": false,
+            "metric": "Revenue",
+            "period": "FY2023",
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
+            "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+            "pdf_page": 43,
+            "value_basis": "current",
+            "stage_b_value": 87741812000.0,
+            "rejected_evidence": false,
+            "pdf_filename": "FY2023.pdf"
+          }
+        ]
+      },
+      "independence": "limited_independence"
+    },
+    {
+      "claim_id": "C009",
+      "metric": "Debt-to-equity",
+      "metric_key": "DebtToEquity",
+      "claimed_value": 1.83,
+      "verified_value": 1.83188506037356,
+      "unit": "x",
+      "period": "FY2023",
+      "comparison_period": "FY2022",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Original PDF check inconclusive: ratio inputs not all read from PDF: FY2023 TotalLiabilities: page 41 does not carry a financial position statement title (nor does an adjacent page with the same columns) | Reference store: Claimed 1.83 x agrees with computed DebtToEquity 1.83188506 (rounded 1.83) within tolerance 0.005; NOTE: limited independence \u2014 reference evidence is not fully separate from the generation filing family for this claim",
+      "evidence_ids": [
+        "BWCL-FY2023-DebtToEquity",
+        "BWCL-FY2023-TotalLiabilities",
+        "BWCL-FY2023-TotalEquity"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 41,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": "FY2022",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      },
+      "verification_mode": "limited_independence",
+      "reference_store_status": "Supported",
+      "reference_store_mode": "limited_independence",
+      "pdf_verification": {
+        "claim_id": "C009",
+        "ticker": "BWCL",
+        "financial_year": "FY2023",
+        "metric": "DebtToEquity",
+        "claimed_value": 1.83,
+        "unit": "x",
+        "pdf_value": null,
+        "mixed_value": null,
+        "evidence_basis": "none",
+        "pdf_value_pkr": null,
+        "page_unit": null,
+        "page_scale": null,
+        "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+        "pdf_filename": "FY2023.pdf",
+        "pdf_page": 41,
+        "statement": null,
+        "evidence_id": "BWCL-FY2023-DebtToEquity",
+        "value_basis": "current",
+        "outcome": "Unverifiable",
+        "method": "pdf_ratio_recompute",
+        "independence": "unverifiable",
+        "explanation": "ratio inputs not all read from PDF: FY2023 TotalLiabilities: page 41 does not carry a financial position statement title (nor does an adjacent page with the same columns)",
+        "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "TotalLiabilities",
+            "period": "FY2023",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 113294060000.0,
+            "pdf_page": 41,
+            "line": null,
+            "reason": "page 41 does not carry a financial position statement title (nor does an adjacent page with the same columns)"
+          },
+          {
+            "metric": "TotalEquity",
+            "period": "FY2023",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 61845616000.0,
+            "pdf_page": 41,
+            "line": null,
+            "reason": "page 41 does not carry a financial position statement title (nor does an adjacent page with the same columns)"
+          }
+        ],
+        "inputs": [
+          {
+            "ok": false,
+            "metric": "TotalLiabilities",
+            "period": "FY2023",
+            "reason": "page 41 does not carry a financial position statement title (nor does an adjacent page with the same columns)",
+            "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+            "pdf_page": 41,
+            "value_basis": "current",
+            "stage_b_value": 113294060000.0,
+            "rejected_evidence": false,
+            "pdf_filename": "FY2023.pdf"
+          },
+          {
+            "ok": false,
+            "metric": "TotalEquity",
+            "period": "FY2023",
+            "reason": "page 41 does not carry a financial position statement title (nor does an adjacent page with the same columns)",
+            "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+            "pdf_page": 41,
+            "value_basis": "current",
+            "stage_b_value": 61845616000.0,
+            "rejected_evidence": false,
+            "pdf_filename": "FY2023.pdf"
+          }
+        ]
+      },
+      "independence": "limited_independence"
+    },
+    {
+      "claim_id": "C010",
+      "metric": "Debt-to-equity",
+      "metric_key": "DebtToEquity",
+      "claimed_value": 1.2,
+      "verified_value": 1.1963247548393126,
+      "unit": "x",
+      "period": "FY2022",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Original PDF check inconclusive: ratio inputs not all read from PDF: FY2022 TotalLiabilities: page 41 does not carry a financial position statement title (nor does an adjacent page with the same columns) | Reference store: Claimed 1.2 x agrees with computed DebtToEquity [restated] 1.196324755 (rounded 1.2) within tolerance 0.005; NOTE: limited independence \u2014 reference evidence is not fully separate from the generation filing family for this claim",
+      "evidence_ids": [
+        "BWCL-FY2022-DebtToEquity",
+        "BWCL-REF-FY2022-TotalLiabilities",
+        "BWCL-REF-FY2022-TotalEquity"
+      ],
+      "source": "computed:AR2022_original",
+      "pdf_page": 38,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      },
+      "verification_mode": "limited_independence",
+      "reference_store_status": "Supported",
+      "reference_store_mode": "limited_independence",
+      "pdf_verification": {
+        "claim_id": "C010",
+        "ticker": "BWCL",
+        "financial_year": "FY2022",
+        "metric": "DebtToEquity",
+        "claimed_value": 1.2,
+        "unit": "x",
+        "pdf_value": null,
+        "mixed_value": null,
+        "evidence_basis": "none",
+        "pdf_value_pkr": null,
+        "page_unit": null,
+        "page_scale": null,
+        "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+        "pdf_filename": "FY2023.pdf",
+        "pdf_page": 41,
+        "statement": null,
+        "evidence_id": "BWCL-FY2022-DebtToEquity",
+        "value_basis": "restated",
+        "outcome": "Unverifiable",
+        "method": "pdf_ratio_recompute",
+        "independence": "unverifiable",
+        "explanation": "ratio inputs not all read from PDF: FY2022 TotalLiabilities: page 41 does not carry a financial position statement title (nor does an adjacent page with the same columns)",
+        "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "TotalLiabilities",
+            "period": "FY2022",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 72686187000.0,
+            "pdf_page": 41,
+            "line": null,
+            "reason": "page 41 does not carry a financial position statement title (nor does an adjacent page with the same columns)"
+          },
+          {
+            "metric": "TotalEquity",
+            "period": "FY2022",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 60757906000.0,
+            "pdf_page": 41,
+            "line": null,
+            "reason": "page 41 does not carry a financial position statement title (nor does an adjacent page with the same columns)"
+          }
+        ],
+        "inputs": [
+          {
+            "ok": false,
+            "metric": "TotalLiabilities",
+            "period": "FY2022",
+            "reason": "page 41 does not carry a financial position statement title (nor does an adjacent page with the same columns)",
+            "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+            "pdf_page": 41,
+            "value_basis": "restated",
+            "stage_b_value": 72686187000.0,
+            "rejected_evidence": false,
+            "pdf_filename": "FY2023.pdf"
+          },
+          {
+            "ok": false,
+            "metric": "TotalEquity",
+            "period": "FY2022",
+            "reason": "page 41 does not carry a financial position statement title (nor does an adjacent page with the same columns)",
+            "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+            "pdf_page": 41,
+            "value_basis": "restated",
+            "stage_b_value": 60757906000.0,
+            "rejected_evidence": false,
+            "pdf_filename": "FY2023.pdf"
+          }
+        ]
+      },
+      "independence": "limited_independence"
+    },
+    {
+      "claim_id": "C011",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 31.13,
+      "verified_value": 31.132405836341743,
+      "unit": "%",
+      "period": "FY2023",
+      "comparison_period": "FY2022",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Original PDF check inconclusive: ratio inputs not all read from PDF: FY2023 GrossProfit: page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns) | Reference store: Claimed 31.13 % agrees with computed GrossProfitMargin 31.13240584 (rounded 31.13) within tolerance 0.005; NOTE: limited independence \u2014 reference evidence is not fully separate from the generation filing family for this claim",
+      "evidence_ids": [
+        "BWCL-FY2023-GrossProfitMargin",
+        "BWCL-FY2023-GrossProfit",
+        "BWCL-FY2023-Revenue"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 43,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": "FY2022",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      },
+      "verification_mode": "limited_independence",
+      "reference_store_status": "Supported",
+      "reference_store_mode": "limited_independence",
+      "pdf_verification": {
+        "claim_id": "C011",
+        "ticker": "BWCL",
+        "financial_year": "FY2023",
+        "metric": "GrossProfitMargin",
+        "claimed_value": 31.13,
+        "unit": "%",
+        "pdf_value": null,
+        "mixed_value": null,
+        "evidence_basis": "none",
+        "pdf_value_pkr": null,
+        "page_unit": null,
+        "page_scale": null,
+        "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+        "pdf_filename": "FY2023.pdf",
+        "pdf_page": 43,
+        "statement": null,
+        "evidence_id": "BWCL-FY2023-GrossProfitMargin",
+        "value_basis": "current",
+        "outcome": "Unverifiable",
+        "method": "pdf_ratio_recompute",
+        "independence": "unverifiable",
+        "explanation": "ratio inputs not all read from PDF: FY2023 GrossProfit: page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
+        "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "GrossProfit",
+            "period": "FY2023",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 27316137000.0,
+            "pdf_page": 43,
+            "line": null,
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2023",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 87741812000.0,
+            "pdf_page": 43,
+            "line": null,
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+          }
+        ],
+        "inputs": [
+          {
+            "ok": false,
+            "metric": "GrossProfit",
+            "period": "FY2023",
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
+            "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+            "pdf_page": 43,
+            "value_basis": "current",
+            "stage_b_value": 27316137000.0,
+            "rejected_evidence": false,
+            "pdf_filename": "FY2023.pdf"
+          },
+          {
+            "ok": false,
+            "metric": "Revenue",
+            "period": "FY2023",
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
+            "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+            "pdf_page": 43,
+            "value_basis": "current",
+            "stage_b_value": 87741812000.0,
+            "rejected_evidence": false,
+            "pdf_filename": "FY2023.pdf"
+          }
+        ]
+      },
+      "independence": "limited_independence"
+    },
+    {
+      "claim_id": "C012",
+      "metric": "Gross profit margin",
+      "metric_key": "GrossProfitMargin",
+      "claimed_value": 31.77,
+      "verified_value": 31.771329686664867,
+      "unit": "%",
+      "period": "FY2022",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Original PDF check inconclusive: ratio inputs not all read from PDF: FY2022 GrossProfit: page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns) | Reference store: Claimed 31.77 % agrees with computed GrossProfitMargin [restated] 31.77132969 (rounded 31.77) within tolerance 0.005; NOTE: limited independence \u2014 reference evidence is not fully separate from the generation filing family for this claim",
+      "evidence_ids": [
+        "BWCL-FY2022-GrossProfitMargin",
+        "BWCL-REF-FY2022-GrossProfit",
+        "BWCL-REF-FY2022-Revenue"
+      ],
+      "source": "computed:AR2022_original",
+      "pdf_page": 40,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": "restated",
+        "passed": true,
+        "issues": []
+      },
+      "verification_mode": "limited_independence",
+      "reference_store_status": "Supported",
+      "reference_store_mode": "limited_independence",
+      "pdf_verification": {
+        "claim_id": "C012",
+        "ticker": "BWCL",
+        "financial_year": "FY2022",
+        "metric": "GrossProfitMargin",
+        "claimed_value": 31.77,
+        "unit": "%",
+        "pdf_value": null,
+        "mixed_value": null,
+        "evidence_basis": "none",
+        "pdf_value_pkr": null,
+        "page_unit": null,
+        "page_scale": null,
+        "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+        "pdf_filename": "FY2023.pdf",
+        "pdf_page": 43,
+        "statement": null,
+        "evidence_id": "BWCL-FY2022-GrossProfitMargin",
+        "value_basis": "restated",
+        "outcome": "Unverifiable",
+        "method": "pdf_ratio_recompute",
+        "independence": "unverifiable",
+        "explanation": "ratio inputs not all read from PDF: FY2022 GrossProfit: page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
+        "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "GrossProfit",
+            "period": "FY2022",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 22993080000.0,
+            "pdf_page": 43,
+            "line": null,
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2022",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 72370531000.0,
+            "pdf_page": 43,
+            "line": null,
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+          }
+        ],
+        "inputs": [
+          {
+            "ok": false,
+            "metric": "GrossProfit",
+            "period": "FY2022",
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
+            "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+            "pdf_page": 43,
+            "value_basis": "restated",
+            "stage_b_value": 22993080000.0,
+            "rejected_evidence": false,
+            "pdf_filename": "FY2023.pdf"
+          },
+          {
+            "ok": false,
+            "metric": "Revenue",
+            "period": "FY2022",
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
+            "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+            "pdf_page": 43,
+            "value_basis": "restated",
+            "stage_b_value": 72370531000.0,
+            "rejected_evidence": false,
+            "pdf_filename": "FY2023.pdf"
+          }
+        ]
+      },
+      "independence": "limited_independence"
+    },
+    {
+      "claim_id": "C013",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 13.55,
+      "verified_value": 13.55305723569967,
+      "unit": "%",
+      "period": "FY2023",
+      "comparison_period": "FY2022",
+      "value_basis": null,
+      "source_filing": null,
+      "status": "Supported",
+      "reason": "Original PDF check inconclusive: ratio inputs not all read from PDF: FY2023 NetIncome: page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns) | Reference store: Claimed 13.55 % agrees with computed NetProfitMargin 13.55305724 (rounded 13.55) within tolerance 0.005; NOTE: limited independence \u2014 reference evidence is not fully separate from the generation filing family for this claim",
+      "evidence_ids": [
+        "BWCL-FY2023-NetProfitMargin",
+        "BWCL-FY2023-NetIncome",
+        "BWCL-FY2023-Revenue"
+      ],
+      "source": "computed:AR2023",
+      "pdf_page": 43,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2023",
+        "evidence_period": "FY2023",
+        "comparison_period": "FY2022",
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": null,
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      },
+      "verification_mode": "limited_independence",
+      "reference_store_status": "Supported",
+      "reference_store_mode": "limited_independence",
+      "pdf_verification": {
+        "claim_id": "C013",
+        "ticker": "BWCL",
+        "financial_year": "FY2023",
+        "metric": "NetProfitMargin",
+        "claimed_value": 13.55,
+        "unit": "%",
+        "pdf_value": null,
+        "mixed_value": null,
+        "evidence_basis": "none",
+        "pdf_value_pkr": null,
+        "page_unit": null,
+        "page_scale": null,
+        "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+        "pdf_filename": "FY2023.pdf",
+        "pdf_page": 43,
+        "statement": null,
+        "evidence_id": "BWCL-FY2023-NetProfitMargin",
+        "value_basis": "current",
+        "outcome": "Unverifiable",
+        "method": "pdf_ratio_recompute",
+        "independence": "unverifiable",
+        "explanation": "ratio inputs not all read from PDF: FY2023 NetIncome: page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
+        "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "NetIncome",
+            "period": "FY2023",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 11891698000.0,
+            "pdf_page": 43,
+            "line": null,
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2023",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 87741812000.0,
+            "pdf_page": 43,
+            "line": null,
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+          }
+        ],
+        "inputs": [
+          {
+            "ok": false,
+            "metric": "NetIncome",
+            "period": "FY2023",
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
+            "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+            "pdf_page": 43,
+            "value_basis": "current",
+            "stage_b_value": 11891698000.0,
+            "rejected_evidence": false,
+            "pdf_filename": "FY2023.pdf"
+          },
+          {
+            "ok": false,
+            "metric": "Revenue",
+            "period": "FY2023",
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
+            "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+            "pdf_page": 43,
+            "value_basis": "current",
+            "stage_b_value": 87741812000.0,
+            "rejected_evidence": false,
+            "pdf_filename": "FY2023.pdf"
+          }
+        ]
+      },
+      "independence": "limited_independence"
+    },
+    {
+      "claim_id": "C014",
+      "metric": "Net profit margin",
+      "metric_key": "NetProfitMargin",
+      "claimed_value": 14.15,
+      "verified_value": 14.148142701896163,
+      "unit": "%",
+      "period": "FY2022",
+      "comparison_period": null,
+      "value_basis": "restated",
+      "source_filing": "AR2023",
+      "status": "Supported",
+      "reason": "Original PDF check inconclusive: ratio inputs not all read from PDF: FY2022 NetIncome: page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns) | Reference store: Claimed 14.15 % agrees with computed NetProfitMargin [restated] 14.1481427 (rounded 14.15) within tolerance 0.005; NOTE: limited independence \u2014 reference evidence is not fully separate from the generation filing family for this claim",
+      "evidence_ids": [
+        "BWCL-FY2022-NetProfitMargin",
+        "BWCL-FY2022-NetIncome",
+        "BWCL-FY2022-Revenue"
+      ],
+      "source": "computed:AR2022_original",
+      "pdf_page": 40,
+      "temporal_check": {
+        "passed": true,
+        "claim_period": "FY2022",
+        "evidence_period": "FY2022",
+        "comparison_period": null,
+        "issues": []
+      },
+      "provenance_check": {
+        "claim_value_basis": "restated",
+        "evidence_value_basis": null,
+        "passed": true,
+        "issues": []
+      },
+      "verification_mode": "limited_independence",
+      "reference_store_status": "Supported",
+      "reference_store_mode": "limited_independence",
+      "pdf_verification": {
+        "claim_id": "C014",
+        "ticker": "BWCL",
+        "financial_year": "FY2022",
+        "metric": "NetProfitMargin",
+        "claimed_value": 14.15,
+        "unit": "%",
+        "pdf_value": null,
+        "mixed_value": null,
+        "evidence_basis": "none",
+        "pdf_value_pkr": null,
+        "page_unit": null,
+        "page_scale": null,
+        "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+        "pdf_filename": "FY2023.pdf",
+        "pdf_page": 43,
+        "statement": null,
+        "evidence_id": "BWCL-FY2022-NetProfitMargin",
+        "value_basis": "restated",
+        "outcome": "Unverifiable",
+        "method": "pdf_ratio_recompute",
+        "independence": "unverifiable",
+        "explanation": "ratio inputs not all read from PDF: FY2022 NetIncome: page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
+        "extraction_error_detected": false,
+        "input_contradicted": false,
+        "input_sources": [
+          {
+            "metric": "NetIncome",
+            "period": "FY2022",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 10239086000.0,
+            "pdf_page": 43,
+            "line": null,
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+          },
+          {
+            "metric": "Revenue",
+            "period": "FY2022",
+            "source": "not_read",
+            "status": "not_read_from_pdf",
+            "value_used_pkr": null,
+            "pdf_value_pkr": null,
+            "stage_b_value_pkr": 72370531000.0,
+            "pdf_page": 43,
+            "line": null,
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)"
+          }
+        ],
+        "inputs": [
+          {
+            "ok": false,
+            "metric": "NetIncome",
+            "period": "FY2022",
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
+            "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+            "pdf_page": 43,
+            "value_basis": "restated",
+            "stage_b_value": 10239086000.0,
+            "rejected_evidence": false,
+            "pdf_filename": "FY2023.pdf"
+          },
+          {
+            "ok": false,
+            "metric": "Revenue",
+            "period": "FY2022",
+            "reason": "page 43 does not carry a profit or loss statement title (nor does an adjacent page with the same columns)",
+            "pdf_path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+            "pdf_page": 43,
+            "value_basis": "restated",
+            "stage_b_value": 72370531000.0,
+            "rejected_evidence": false,
+            "pdf_filename": "FY2023.pdf"
+          }
+        ]
+      },
+      "independence": "limited_independence"
+    }
+  ],
+  "summary": {
+    "total_claims": 14,
+    "supported": 14,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 0,
+    "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
+    "limited_independence_supported": 14,
+    "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
+    "extraction_errors_detected": 0
+  },
+  "note": "Verification used the independent/reference evidence store. Claims marked limited_independence are not fully dual-sourced.",
+  "verification_regime": {
+    "reference_role": "independent_verification_reference",
+    "independence_summary": {
+      "fields_from_ar2024_original": 7,
+      "total_reference_fields": 20,
+      "limited_independence": false,
+      "note": "FY2022 metrics with AR2022 originals are independently sourced relative to the AR2023-restated generation store. FY2023 still comes from AR2023; verification against FY2023 is therefore limited-independence and must be labeled as such."
+    },
+    "cross_source_differences": [],
+    "closed_loop": {
+      "generation_summary": {
+        "total_claims": 14,
+        "supported": 14,
+        "contradicted": 0,
+        "unverifiable": 0,
+        "temporal_flags": 0
+      },
+      "warning": "Generation-store verification is closed-loop when the report was produced from the same cleaned/metrics files. Prefer independent/limited reference results."
+    }
+  },
+  "logical_consistency": {
+    "issue_count": 0,
+    "issues": [],
+    "passed": true
+  },
+  "pdf_verification": {
+    "method": "pdf_line_item_v2",
+    "checked_at": "2026-12-08T06:59:05.967885+00:00",
+    "check_mode": "pipeline_run",
+    "description": "Each numeric claim is compared with the figure read from the original annual-report PDF page (pypdf text), using Stage B / curated facts only to locate the PDF, page and line label. Ratios are recomputed from PDF-read inputs. When the PDF disproves an input but cannot supply another, the claim is re-evaluated with mixed evidence (mixed_value, independence 'mixed_evidence'), never counted as independent PDF evidence and never Supported. No LLM.",
+    "pdfs": [
+      {
+        "path": "data/raw/psx/cement/BWCL/annual/FY2023.pdf",
+        "sha256": "71e7263f1e911c545bc0a63621dd1a529a48318141e7989fb6f86d1814a57bbe"
+      }
+    ],
+    "summary": {
+      "total_claims": 14,
+      "supported": 0,
+      "contradicted": 0,
+      "unverifiable": 14,
+      "contradicted_independent_pdf": 0,
+      "contradicted_mixed_evidence": 0,
+      "input_contradicted_unconfirmed": 0,
+      "extraction_errors_detected": 0,
+      "evidence_rejected": 0
+    }
+  },
+  "generation_store_verification_summary": {
+    "total_claims": 14,
+    "supported": 14,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0
+  },
+  "qualitative_results": [
+    {
+      "claim_id": "C015",
+      "metric": null,
+      "metric_key": null,
+      "claimed_value": null,
+      "verified_value": null,
+      "unit": null,
+      "period": null,
+      "status": "Unverifiable",
+      "reason": "Qualitative/analytical claim has no numeric evidence linkage in Mid-2 store.",
+      "evidence_ids": [],
+      "claim_category": "risk",
+      "temporal_check": {
+        "passed": false,
+        "issues": [
+          "qualitative"
+        ]
+      }
+    }
+  ]
+}

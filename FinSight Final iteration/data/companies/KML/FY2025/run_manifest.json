@@ -1,0 +1,171 @@
+{
+  "ticker": "KML",
+  "period": "FY2025",
+  "prior_period": "FY2024",
+  "report_type": "company_report",
+  "basis": "separate",
+  "tier": 3,
+  "generated_at": "2026-12-08T06:59:53.542137+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "KML_FY2025_SEPARATE_FP_current_assets_CMP_2024",
+    "KML_FY2025_SEPARATE_FP_current_assets_CUR_2025",
+    "KML_FY2025_SEPARATE_FP_current_liabilities_CMP_2024",
+    "KML_FY2025_SEPARATE_FP_current_liabilities_CUR_2025",
+    "KML_FY2025_SEPARATE_FP_equity_CMP_2024",
+    "KML_FY2025_SEPARATE_FP_equity_CUR_2025",
+    "KML_FY2025_SEPARATE_FP_total_assets_CMP_2024",
+    "KML_FY2025_SEPARATE_FP_total_assets_CUR_2025",
+    "KML_FY2025_SEPARATE_PL_gross_profit_CMP_2024",
+    "KML_FY2025_SEPARATE_PL_gross_profit_CUR_2025",
+    "KML_FY2025_SEPARATE_PL_operating_profit_CMP_2024",
+    "KML_FY2025_SEPARATE_PL_operating_profit_CUR_2025",
+    "KML_FY2025_SEPARATE_PL_profit_after_tax_CMP_2024",
+    "KML_FY2025_SEPARATE_PL_profit_after_tax_CUR_2025",
+    "KML_FY2025_SEPARATE_PL_revenue_CMP_2024",
+    "KML_FY2025_SEPARATE_PL_revenue_CUR_2025"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [
+    "FY2025 TotalLiabilities derived as TotalAssets - TotalEquity",
+    "FY2024 TotalLiabilities derived as TotalAssets - TotalEquity"
+  ],
+  "registry_entry": {
+    "ticker": "KML",
+    "name": "Kohinoor Mills Limited",
+    "sector": "textile",
+    "period": "FY2025",
+    "prior_period": "FY2024",
+    "basis": "separate",
+    "fiscal_year_end": "2025-06-30",
+    "tier": 3,
+    "eligible": true,
+    "completeness": "partial",
+    "periods_in_report": [
+      "FY2025",
+      "FY2024"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2025 annual report, comparative column",
+      "independent_prior_filing": true
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": true,
+    "source_flags": [],
+    "reasons": [
+      "missing or inconsistent required fields: FY2025 CostOfRevenue, FY2024 CostOfRevenue"
+    ],
+    "field_status": {
+      "FY2025": {
+        "reported": 6,
+        "derived": 1,
+        "missing": 1,
+        "inconsistent": 0
+      },
+      "FY2024": {
+        "reported": 6,
+        "derived": 1,
+        "missing": 1,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [
+      "FY2024 TotalLiabilities",
+      "FY2025 TotalLiabilities"
+    ],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 14,
+        "moderate": 8
+      },
+      "pdfs": {
+        "data/raw/psx/textile/KML/annual/FY2025.pdf": "archive",
+        "data/raw/psx/textile/KML/annual/FY2024.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 22,
+      "text_matched": 22,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": [
+      "FY2025 TotalLiabilities derived as TotalAssets - TotalEquity",
+      "FY2024 TotalLiabilities derived as TotalAssets - TotalEquity"
+    ]
+  },
+  "verification_summary": {
+    "total_claims": 17,
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 17,
+    "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
+    "limited_independence_supported": 0,
+    "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/KML/FY2025/KML_FY2025_annual.json",
+      "sha256": "7b9b2d93c14ac5327c012f0bcfc17ff522a91d0a25839a96a73e7233084d566d"
+    },
+    "clean_path": {
+      "path": "data/companies/KML/FY2025/KML_FY2025_cleaned.json",
+      "sha256": "2de5afb16bfccb945e4265e8d1a1713eaaa1cf82bf62e911edf0d6e4fa3ef2de"
+    },
+    "validation_path": {
+      "path": "data/companies/KML/FY2025/KML_FY2025_validation.json",
+      "sha256": "8b5576690e2ad30d0d945da88a34df884d08a386e34321edeb7f60c0dad5dcb8"
+    },
+    "metrics_path": {
+      "path": "data/companies/KML/FY2025/KML_FY2025_metrics.json",
+      "sha256": "02dd8e2d788b751c056ca2d116a554651a788c5bd5324954ccefcf944fe0def8"
+    },
+    "reference_path": {
+      "path": "data/companies/KML/FY2025/KML_FY2025_independent_reference.json",
+      "sha256": "56e26bdfa7910f4cb9cab047e9fb2e2f317f7e5b89635735c7d8d968b11c576f"
+    },
+    "report_txt_path": {
+      "path": "data/companies/KML/FY2025/KML_FY2025_report.txt",
+      "sha256": "bb2b5b8d2cc2245ffbbc5574941228b705918bbd6268ebb71a7632472ea4767d"
+    },
+    "report_json_path": {
+      "path": "data/companies/KML/FY2025/KML_FY2025_report.json",
+      "sha256": "8985efe35e616a368704d0324d57d2b51403911e364613a2f26ead357ec39f72"
+    },
+    "claims_path": {
+      "path": "data/companies/KML/FY2025/KML_FY2025_claims.json",
+      "sha256": "1c59f077fe26f6e2771356c3c27e3d283adf93fba507b2353f88a4edeac0bede"
+    },
+    "verification_path": {
+      "path": "data/companies/KML/FY2025/KML_FY2025_verification.json",
+      "sha256": "01f61e127f090db8a81aff15d0da184fb963361499080fb5551b1d7cdf29839a"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/KML/FY2025/KML_FY2025_independent_verification.json",
+      "sha256": "76dde2ae394de1f098244112efb389b5ee00aecc1bc9e880ce5c04d1f1471f35"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/KML/FY2025/KML_FY2025_pdf_verification.json",
+      "sha256": "792e6bdabe1ab3e17a23b1e654a64db66d585d1518f6484436dacd41bbfc6366"
+    },
+    "refinement_path": {
+      "path": "data/companies/KML/FY2025/KML_FY2025_refinement.json",
+      "sha256": "5aefc67d4cd52e56d4e320612715fd9c56b400873e6e6a7877068a028a6d0568"
+    },
+    "summary_path": {
+      "path": "data/companies/KML/FY2025/KML_FY2025_mid2_pipeline_summary.json",
+      "sha256": "b2c370ea3db55819d07351482cacd45057dc2621e32be498ed02969aae5d1a16"
+    }
+  }
+}

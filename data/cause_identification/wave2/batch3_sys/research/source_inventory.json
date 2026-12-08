@@ -1,0 +1,124 @@
+{
+  "stage_b_corrected_observations": "C:\\Users\\fatima.tariq\\Music\\FinSight\\data\\processed\\phase15_dataset_remediation\\stage_b\\corrected_observations.csv",
+  "mid2_company_years": {
+    "FY2023": {
+      "path": "FinSight Final iteration/data/companies/SYS/FY2023",
+      "files": [
+        "SYS_FY2023_annual.json",
+        "SYS_FY2023_claims.json",
+        "SYS_FY2023_cleaned.json",
+        "SYS_FY2023_independent_reference.json",
+        "SYS_FY2023_independent_verification.json",
+        "SYS_FY2023_metrics.json",
+        "SYS_FY2023_mid2_pipeline_summary.json",
+        "SYS_FY2023_pdf_verification.json",
+        "SYS_FY2023_refinement.json",
+        "SYS_FY2023_report.json",
+        "SYS_FY2023_report.txt",
+        "SYS_FY2023_validation.json",
+        "SYS_FY2023_verification.json",
+        "run_manifest.json"
+      ]
+    },
+    "FY2024": {
+      "path": "FinSight Final iteration/data/companies/SYS/FY2024",
+      "files": [
+        "SYS_FY2024_annual.json",
+        "SYS_FY2024_claims.json",
+        "SYS_FY2024_cleaned.json",
+        "SYS_FY2024_independent_reference.json",
+        "SYS_FY2024_independent_verification.json",
+        "SYS_FY2024_metrics.json",
+        "SYS_FY2024_mid2_pipeline_summary.json",
+        "SYS_FY2024_pdf_verification.json",
+        "SYS_FY2024_refinement.json",
+        "SYS_FY2024_report.json",
+        "SYS_FY2024_report.txt",
+        "SYS_FY2024_validation.json",
+        "SYS_FY2024_verification.json",
+        "run_manifest.json"
+      ]
+    }
+  },
+  "mid2_metrics": {
+    "SYS_metrics.json": {
+      "path": "FinSight Final iteration/data/metrics/SYS_metrics.json",
+      "periods": [
+        "FY2024",
+        "FY2025"
+      ],
+      "current_period": "FY2025",
+      "prior_period": "FY2024",
+      "headline_fy2025": {
+        "RevenueGrowth": 19.15,
+        "GrossProfitMargin": 27.88,
+        "NetProfitMargin": 13.73,
+        "DebtToEquity": 0.55,
+        "CurrentRatio": 2.68
+      }
+    },
+    "SYS_mid2_pipeline_summary.json": {
+      "path": "FinSight Final iteration/data/metrics/SYS_mid2_pipeline_summary.json",
+      "periods": [],
+      "current_period": null,
+      "prior_period": null,
+      "headline_fy2025": {
+        "RevenueGrowth": 19.15,
+        "GrossProfitMargin": 27.88,
+        "NetProfitMargin": 13.73,
+        "DebtToEquity": 0.55,
+        "CurrentRatio": 2.68
+      }
+    }
+  },
+  "sbp_fsa": {
+    "FY19_FY24": {
+      "path": "FinSight Final iteration/data/independent_sources/sbp_fsa/FY19_FY24/SYS.json",
+      "fiscal_years": [
+        "FY19",
+        "FY20",
+        "FY21",
+        "FY22",
+        "FY23",
+        "FY24"
+      ],
+      "basis": "unconsolidated",
+      "scale": 1000.0,
+      "unit_statement": "Amount in Rs. '000"
+    },
+    "FY20_FY25": {
+      "path": "FinSight Final iteration/data/independent_sources/sbp_fsa/FY20_FY25/SYS.json",
+      "fiscal_years": [
+        "FY20",
+        "FY21",
+        "FY22",
+        "FY23",
+        "FY24",
+        "FY25"
+      ],
+      "basis": "unconsolidated",
+      "scale": 1000.0,
+      "unit_statement": "Amount in Rs. '000"
+    }
+  },
+  "report_texts": {
+    "companies/SYS/FY2023/SYS_FY2023_report.txt": {
+      "path": "FinSight Final iteration/data/companies/SYS/FY2023/SYS_FY2023_report.txt",
+      "bytes": 4859
+    },
+    "companies/SYS/FY2024/SYS_FY2024_report.txt": {
+      "path": "FinSight Final iteration/data/companies/SYS/FY2024/SYS_FY2024_report.txt",
+      "bytes": 5514
+    },
+    "reports/generated/SYS_FY2025_report.txt": {
+      "path": "FinSight Final iteration/data/reports/generated/SYS_FY2025_report.txt",
+      "bytes": 6470
+    }
+  },
+  "raw_extracts": {
+    "path": "FinSight Final iteration/data/raw/SYS",
+    "extract_count": 0,
+    "sample": []
+  },
+  "pdfs_found": []
+}

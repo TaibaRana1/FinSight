@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+from run_context import get_context
 from rules import (
     COMPUTED_METRIC_KEYS,
     SOURCE_FACT_KEYS,
@@ -25,7 +26,7 @@ def project_root() -> Path:
 
 
 def default_reference_path() -> Path:
-    return project_root() / "data" / "reference" / "SYS_independent_reference.json"
+    return get_context().reference_path
 
 
 def load_reference(path: Path | None = None) -> dict[str, Any]:
@@ -41,6 +42,8 @@ def load_reference(path: Path | None = None) -> dict[str, Any]:
 def reference_as_evidence_stores(reference: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
     """Adapt reference JSON into cleaned-like + metrics-like structures for EvidenceIndex."""
     entity = reference.get("entity")
+    ctx = get_context()
+    prior, cur_doc, prev_doc = ctx.prev, ctx.cur_doc, ctx.prev_doc
     records: list[dict[str, Any]] = []
     cleaned = {
         "entity": entity,
@@ -55,10 +58,12 @@ def reference_as_evidence_stores(reference: dict[str, Any]) -> tuple[dict[str, A
         fields = {}
         for metric, field in (block.get("fields") or {}).items():
             independence = field.get("independence")
-            if independence == "independent_original_filing" or field.get("source") == "AR2024_original":
+            if independence == "independent_original_filing" or (
+                prev_doc and field.get("source") == f"{prev_doc}_original"
+            ):
                 value_basis = "original"
             elif field.get("role") == "restated_comparative" or (
-                period == "FY2024" and field.get("source") == "AR2025"
+                prior and period == prior and field.get("source") == cur_doc
             ):
                 value_basis = "restated"
             else:
@@ -128,7 +133,7 @@ def reference_as_evidence_stores(reference: dict[str, Any]) -> tuple[dict[str, A
             inputs = []
             # Reconstruct inputs from reference field generation/ref ids
             if name == "RevenueGrowth":
-                for p, m in ((period, "Revenue"), ("FY2024", "Revenue")):
+                for p, m in ((period, "Revenue"), (prior, "Revenue")):
                     f = ((reference.get("periods") or {}).get(p) or {}).get("fields", {}).get(m) or {}
                     if f.get("generation_evidence_id"):
                         inputs.append(f["generation_evidence_id"])
@@ -188,7 +193,7 @@ def verify_against_independent_reference(
         if field.get("generation_evidence_id") and field.get("evidence_id")
     }
     # Also map computed generation IDs to synthetic reference computed IDs
-    entity = reference.get("entity") or remapped.get("entity") or "SYS"
+    entity = reference.get("entity") or remapped.get("entity") or get_context().ticker
     for claim in remapped.get("claims") or []:
         eid = claim.get("evidence_id")
         metric_key = normalize_metric_key(claim)

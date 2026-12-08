@@ -1,0 +1,166 @@
+{
+  "ticker": "NCL",
+  "period": "FY2025",
+  "prior_period": "FY2024",
+  "report_type": "company_report",
+  "basis": "consolidated",
+  "tier": 1,
+  "generated_at": "2026-12-08T07:00:28.104657+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "NCL_FY2025_CONSOL_FP_current_assets_CMP_2024",
+    "NCL_FY2025_CONSOL_FP_current_assets_CUR_2025",
+    "NCL_FY2025_CONSOL_FP_current_liabilities_CMP_2024",
+    "NCL_FY2025_CONSOL_FP_current_liabilities_CUR_2025",
+    "NCL_FY2025_CONSOL_FP_equity_CMP_2024",
+    "NCL_FY2025_CONSOL_FP_equity_CUR_2025",
+    "NCL_FY2025_CONSOL_FP_total_assets_CMP_2024",
+    "NCL_FY2025_CONSOL_FP_total_assets_CUR_2025",
+    "NCL_FY2025_CONSOL_FP_total_liabilities_CMP_2024",
+    "NCL_FY2025_CONSOL_FP_total_liabilities_CUR_2025",
+    "NCL_FY2025_CONSOL_PL_cost_of_sales_CMP_2024",
+    "NCL_FY2025_CONSOL_PL_cost_of_sales_CUR_2025",
+    "NCL_FY2025_CONSOL_PL_gross_profit_CMP_2024",
+    "NCL_FY2025_CONSOL_PL_gross_profit_CUR_2025",
+    "NCL_FY2025_CONSOL_PL_operating_profit_CMP_2024",
+    "NCL_FY2025_CONSOL_PL_operating_profit_CUR_2025",
+    "NCL_FY2025_CONSOL_PL_profit_after_tax_CMP_2024",
+    "NCL_FY2025_CONSOL_PL_profit_after_tax_CUR_2025",
+    "NCL_FY2025_CONSOL_PL_revenue_CMP_2024",
+    "NCL_FY2025_CONSOL_PL_revenue_CUR_2025"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [],
+  "registry_entry": {
+    "ticker": "NCL",
+    "name": "Nishat Chunian Limited",
+    "sector": "textile",
+    "period": "FY2025",
+    "prior_period": "FY2024",
+    "basis": "consolidated",
+    "fiscal_year_end": "2025-06-30",
+    "tier": 1,
+    "eligible": true,
+    "completeness": "complete_reported",
+    "periods_in_report": [
+      "FY2025",
+      "FY2024"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2025 annual report, comparative column",
+      "independent_prior_filing": true
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": true,
+    "source_flags": [],
+    "reasons": [
+      "complete: all required fields reported for both periods"
+    ],
+    "field_status": {
+      "FY2025": {
+        "reported": 8,
+        "derived": 0,
+        "missing": 0,
+        "inconsistent": 0
+      },
+      "FY2024": {
+        "reported": 8,
+        "derived": 0,
+        "missing": 0,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 22,
+        "moderate": 6
+      },
+      "pdfs": {
+        "data/raw/psx/textile/NCL/annual/FY2025.pdf": "archive",
+        "data/raw/psx/textile/NCL/annual/FY2024.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 28,
+      "text_matched": 28,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": []
+  },
+  "verification_summary": {
+    "total_claims": 17,
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 17,
+    "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
+    "limited_independence_supported": 0,
+    "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/NCL/FY2025/NCL_FY2025_annual.json",
+      "sha256": "d6c2434ca833facd5fbb223be57c5d02159638bdc70df13a833f3ed2f91115c1"
+    },
+    "clean_path": {
+      "path": "data/companies/NCL/FY2025/NCL_FY2025_cleaned.json",
+      "sha256": "0dee8bb84d2156b9f2a7a5ea89687aefad8920d86828d0d8553e0eced8224622"
+    },
+    "validation_path": {
+      "path": "data/companies/NCL/FY2025/NCL_FY2025_validation.json",
+      "sha256": "519031eddc71fc398dd27b0f05675f87e1ecd34fd190879e9ca19cbefc66e710"
+    },
+    "metrics_path": {
+      "path": "data/companies/NCL/FY2025/NCL_FY2025_metrics.json",
+      "sha256": "72006a1b8abb8a3c47488f4f0597575622bf936421d90e157a87927a2794ce38"
+    },
+    "reference_path": {
+      "path": "data/companies/NCL/FY2025/NCL_FY2025_independent_reference.json",
+      "sha256": "d61c0596ce459ddf82717e6893fbcf26a76e0c4cee5a584fa67faf22b1236d31"
+    },
+    "report_txt_path": {
+      "path": "data/companies/NCL/FY2025/NCL_FY2025_report.txt",
+      "sha256": "1239d07cd2c693bd8b1ce49a43d885ad1877851e447ca56a231d26c55687fad0"
+    },
+    "report_json_path": {
+      "path": "data/companies/NCL/FY2025/NCL_FY2025_report.json",
+      "sha256": "a9f5355e629f0edcb630ac5ed3396189247ad5f37908f8e3564b237297679b7d"
+    },
+    "claims_path": {
+      "path": "data/companies/NCL/FY2025/NCL_FY2025_claims.json",
+      "sha256": "c673b3f2ea0e921ad4376d2ad6f676a811bce0e77349bd0faedd02464533856b"
+    },
+    "verification_path": {
+      "path": "data/companies/NCL/FY2025/NCL_FY2025_verification.json",
+      "sha256": "a5bda78e07fc7b5080cc346733ddc7649e29a8239fce8c749f6576f5c380f137"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/NCL/FY2025/NCL_FY2025_independent_verification.json",
+      "sha256": "81561c5e28e8366c8e222e890425cfad6b09e6157283f932b69278f7fe12ef5f"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/NCL/FY2025/NCL_FY2025_pdf_verification.json",
+      "sha256": "ddaf52c6914d2059fdbe91808ab1a8964a4b79c18ed27f9ba0b807ac01dbdba7"
+    },
+    "refinement_path": {
+      "path": "data/companies/NCL/FY2025/NCL_FY2025_refinement.json",
+      "sha256": "ed71215ca762c4c5f4827b4501c9c00cc33e51b15ef4db7ae04c49804516543f"
+    },
+    "summary_path": {
+      "path": "data/companies/NCL/FY2025/NCL_FY2025_mid2_pipeline_summary.json",
+      "sha256": "327510396e60bc870f53b3bc87346cc0a1ddb352a736821e3f836d0327c13f4d"
+    }
+  }
+}

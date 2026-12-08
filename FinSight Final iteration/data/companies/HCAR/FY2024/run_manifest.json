@@ -1,0 +1,171 @@
+{
+  "ticker": "HCAR",
+  "period": "FY2024",
+  "prior_period": "FY2023",
+  "report_type": "company_report",
+  "basis": "separate",
+  "tier": 2,
+  "generated_at": "2026-12-08T06:59:34.576884+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "HCAR_FY2024_SEPARATE_FP_current_assets_CMP_2023",
+    "HCAR_FY2024_SEPARATE_FP_current_assets_CUR_2024",
+    "HCAR_FY2024_SEPARATE_FP_current_liabilities_CMP_2023",
+    "HCAR_FY2024_SEPARATE_FP_current_liabilities_CUR_2024",
+    "HCAR_FY2024_SEPARATE_FP_equity_CMP_2023",
+    "HCAR_FY2024_SEPARATE_FP_equity_CUR_2024",
+    "HCAR_FY2024_SEPARATE_FP_total_assets_CMP_2023",
+    "HCAR_FY2024_SEPARATE_FP_total_assets_CUR_2024",
+    "HCAR_FY2024_SEPARATE_PL_cost_of_sales_CMP_2023",
+    "HCAR_FY2024_SEPARATE_PL_cost_of_sales_CUR_2024",
+    "HCAR_FY2024_SEPARATE_PL_gross_profit_CMP_2023",
+    "HCAR_FY2024_SEPARATE_PL_gross_profit_CUR_2024",
+    "HCAR_FY2024_SEPARATE_PL_profit_after_tax_CMP_2023",
+    "HCAR_FY2024_SEPARATE_PL_profit_after_tax_CUR_2024",
+    "HCAR_FY2024_SEPARATE_PL_revenue_CMP_2023",
+    "HCAR_FY2024_SEPARATE_PL_revenue_CUR_2024"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [
+    "FY2024 TotalLiabilities derived as TotalAssets - TotalEquity",
+    "FY2023 TotalLiabilities derived as TotalAssets - TotalEquity"
+  ],
+  "registry_entry": {
+    "ticker": "HCAR",
+    "name": "Honda Atlas Cars (Pakistan) Limited",
+    "sector": "automobile",
+    "period": "FY2024",
+    "prior_period": "FY2023",
+    "basis": "separate",
+    "fiscal_year_end": "2024-03-31",
+    "tier": 2,
+    "eligible": true,
+    "completeness": "complete_with_derived",
+    "periods_in_report": [
+      "FY2024",
+      "FY2023"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2024 annual report, comparative column",
+      "independent_prior_filing": true
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": true,
+    "source_flags": [],
+    "reasons": [
+      "complete, with derived TotalLiabilities = TotalAssets - TotalEquity"
+    ],
+    "field_status": {
+      "FY2024": {
+        "reported": 7,
+        "derived": 1,
+        "missing": 0,
+        "inconsistent": 0
+      },
+      "FY2023": {
+        "reported": 7,
+        "derived": 1,
+        "missing": 0,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [
+      "FY2023 TotalLiabilities",
+      "FY2024 TotalLiabilities"
+    ],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 12,
+        "moderate": 11
+      },
+      "pdfs": {
+        "data/raw/company_expansion/automobile/HCAR/annual/FY2024.pdf": "archive",
+        "data/raw/company_expansion/automobile/HCAR/annual/FY2023.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 23,
+      "text_matched": 23,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": [
+      "FY2024 TotalLiabilities derived as TotalAssets - TotalEquity",
+      "FY2023 TotalLiabilities derived as TotalAssets - TotalEquity"
+    ]
+  },
+  "verification_summary": {
+    "total_claims": 17,
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 12,
+    "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
+    "limited_independence_supported": 5,
+    "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/HCAR/FY2024/HCAR_FY2024_annual.json",
+      "sha256": "860e5d856ded3480a0a9e3fe89c3d0be48bd961f0c69fd7a38e991fa11182ce1"
+    },
+    "clean_path": {
+      "path": "data/companies/HCAR/FY2024/HCAR_FY2024_cleaned.json",
+      "sha256": "210f6b6823c3150e49cf83b6233092f972f04a14200f560d6f8020bf4381de60"
+    },
+    "validation_path": {
+      "path": "data/companies/HCAR/FY2024/HCAR_FY2024_validation.json",
+      "sha256": "a0b248ece97c21596ba8f10ca1c05578743985f4521e5fb40e81a6d3be94d7d9"
+    },
+    "metrics_path": {
+      "path": "data/companies/HCAR/FY2024/HCAR_FY2024_metrics.json",
+      "sha256": "f309bc62ceeea4e20a926fdfa30fc104d9cfb8a2bb15338391b9bc034d8153a4"
+    },
+    "reference_path": {
+      "path": "data/companies/HCAR/FY2024/HCAR_FY2024_independent_reference.json",
+      "sha256": "bdf4dfb2203b087515a76f2c9dda2634d48e813a7c535c26223f470db7635426"
+    },
+    "report_txt_path": {
+      "path": "data/companies/HCAR/FY2024/HCAR_FY2024_report.txt",
+      "sha256": "c4591c882ce6fd0ece683ad7c39e495d06a3baee95427edb4d28445801f530cb"
+    },
+    "report_json_path": {
+      "path": "data/companies/HCAR/FY2024/HCAR_FY2024_report.json",
+      "sha256": "a6d1a93537a81d9dc067b99b398bd5bd3538ee57007bbc9ae1303f087b4f948f"
+    },
+    "claims_path": {
+      "path": "data/companies/HCAR/FY2024/HCAR_FY2024_claims.json",
+      "sha256": "e554da4fd1daee1104ab61844ac786837f70c956df120e100396e1e7161c23a0"
+    },
+    "verification_path": {
+      "path": "data/companies/HCAR/FY2024/HCAR_FY2024_verification.json",
+      "sha256": "cf06b4bbaebcd778b13a1751152583cd4e8eb55ef117c6bbddc10ed4c65c79f9"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/HCAR/FY2024/HCAR_FY2024_independent_verification.json",
+      "sha256": "bcfdebc068a20796e47c4d312c6e4966f7b4a5d02d10537b467c08f0d1dd3e67"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/HCAR/FY2024/HCAR_FY2024_pdf_verification.json",
+      "sha256": "1f22db28cdd7b0cc495a2831fd8d5bfcf738d33373623ce0305cef5daf94cc66"
+    },
+    "refinement_path": {
+      "path": "data/companies/HCAR/FY2024/HCAR_FY2024_refinement.json",
+      "sha256": "0e07c0907713c3558dd199f2166ba935b52270eef73e2d507c4cd9e7633aae11"
+    },
+    "summary_path": {
+      "path": "data/companies/HCAR/FY2024/HCAR_FY2024_mid2_pipeline_summary.json",
+      "sha256": "6bb3e304d70fe1d342e44d05c94f1e01b87a555218469030929c9b14ed061421"
+    }
+  }
+}

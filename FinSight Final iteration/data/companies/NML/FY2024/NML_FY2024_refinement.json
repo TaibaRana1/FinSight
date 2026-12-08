@@ -1,0 +1,64 @@
+{
+  "generated_at": "2026-12-08T07:00:32.300533+00:00",
+  "max_retries": 1,
+  "attempts": [
+    {
+      "attempt": 0,
+      "txt_path": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\NML\\FY2024\\refined\\NML_FY2024_report_attempt0_20261208T070030Z.txt",
+      "json_path": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\NML\\FY2024\\refined\\NML_FY2024_report_attempt0_20261208T070030Z.json",
+      "generation_mode": "multi_agent_deterministic",
+      "summary": {
+        "total_claims": 17,
+        "supported": 17,
+        "contradicted": 0,
+        "unverifiable": 0,
+        "temporal_flags": 0,
+        "logical_issues": 0,
+        "independent_pdf_supported": 17,
+        "independent_pdf_contradicted": 0,
+        "mixed_evidence_contradicted": 0,
+        "limited_independence_supported": 0,
+        "unverifiable_claims": 0,
+        "input_contradicted_unverifiable": 0,
+        "extraction_errors_detected": 0
+      },
+      "feedback_in": null,
+      "logical_issues": [],
+      "qualitative_unverifiable": 2
+    }
+  ],
+  "final_summary": {
+    "total_claims": 17,
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 17,
+    "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
+    "limited_independence_supported": 0,
+    "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
+    "extraction_errors_detected": 0
+  },
+  "pdf_verification_summary": {
+    "total_claims": 17,
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "contradicted_independent_pdf": 0,
+    "contradicted_mixed_evidence": 0,
+    "input_contradicted_unconfirmed": 0,
+    "extraction_errors_detected": 0,
+    "evidence_rejected": 0
+  },
+  "final_feedback_remaining": [],
+  "paths": {
+    "report_txt": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\NML\\FY2024\\NML_FY2024_report.txt",
+    "report_json": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\NML\\FY2024\\NML_FY2024_report.json",
+    "claims": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\NML\\FY2024\\NML_FY2024_claims.json",
+    "verification": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\NML\\FY2024\\NML_FY2024_verification.json"
+  },
+  "note": "Refinement sends verification feedback into report generation limitations/risk sections. It does not rewrite contradicted source numbers."
+}

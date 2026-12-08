@@ -1,0 +1,139 @@
+{
+  "entity": "FATIMA",
+  "passed": true,
+  "error_count": 0,
+  "warning_count": 4,
+  "info_count": 3,
+  "errors": [],
+  "warnings": [
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2024.CurrentLiabilities not available: not reported in Stage B for this basis/period",
+      "period": "FY2024",
+      "metric": "CurrentLiabilities",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "declared_missing",
+      "message": "FY2023.CurrentLiabilities not available: not reported in Stage B for this basis/period",
+      "period": "FY2023",
+      "metric": "CurrentLiabilities",
+      "provenance": "missing"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2024.CurrentLiabilities: missing value kept as null"
+    },
+    {
+      "level": "warning",
+      "code": "cleaning_flag",
+      "message": "FY2023.CurrentLiabilities: missing value kept as null"
+    }
+  ],
+  "infos": [
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2024: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2024"
+    },
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2023: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2023"
+    },
+    {
+      "level": "info",
+      "code": "restatement_note_preserved",
+      "message": "FY2023 restatement cross-check metadata preserved from source dataset",
+      "decision": "Use AR2024 comparative figures as the working prior-period dataset; AR2023 originals are the independent cross-check.",
+      "differences": []
+    }
+  ],
+  "restatement_metadata": {
+    "source": "AR2023",
+    "schema_note": "Legacy key names: 'ar2024_original' = AR2023 original filing, 'ar2025_restated' = AR2024 comparative column.",
+    "pl_pdf_page": 94,
+    "sofp_pdf_page": 93,
+    "matches": {
+      "Revenue": {
+        "ar2024_original": 235423342000.0,
+        "ar2025_restated": 235423342000.0,
+        "original_pdf_page": 94,
+        "original_pdf_path": "data/raw/company_expansion/fertilizer/FATIMA/annual/FY2023.pdf",
+        "original_observation_id": "FATIMA_FY2023_CONSOL_PL_revenue_CUR_2023",
+        "original_value_text": "235,423,342",
+        "status": "match"
+      },
+      "CostOfRevenue": {
+        "ar2024_original": 161240415000.0,
+        "ar2025_restated": 161240415000.0,
+        "original_pdf_page": 94,
+        "original_pdf_path": "data/raw/company_expansion/fertilizer/FATIMA/annual/FY2023.pdf",
+        "original_observation_id": "FATIMA_FY2023_CONSOL_PL_cost_of_sales_CUR_2023",
+        "original_value_text": "(161,240,415)",
+        "status": "match"
+      },
+      "GrossProfit": {
+        "ar2024_original": 74182927000.0,
+        "ar2025_restated": 74182927000.0,
+        "original_pdf_page": 94,
+        "original_pdf_path": "data/raw/company_expansion/fertilizer/FATIMA/annual/FY2023.pdf",
+        "original_observation_id": "FATIMA_FY2023_CONSOL_PL_gross_profit_CUR_2023",
+        "original_value_text": "74,182,927",
+        "status": "match"
+      },
+      "NetIncome": {
+        "ar2024_original": 23008416000.0,
+        "ar2025_restated": 23008416000.0,
+        "original_pdf_page": 94,
+        "original_pdf_path": "data/raw/company_expansion/fertilizer/FATIMA/annual/FY2023.pdf",
+        "original_observation_id": "FATIMA_FY2023_CONSOL_PL_profit_after_tax_CUR_2023",
+        "original_value_text": "23,008,416",
+        "status": "match"
+      },
+      "CurrentAssets": {
+        "ar2024_original": 109006768000.0,
+        "ar2025_restated": 109006768000.0,
+        "original_pdf_page": 93,
+        "original_pdf_path": "data/raw/company_expansion/fertilizer/FATIMA/annual/FY2023.pdf",
+        "original_observation_id": "FATIMA_FY2023_CONSOL_FP_current_assets_CUR_2023",
+        "original_value_text": "109,006,768",
+        "status": "match"
+      },
+      "TotalEquity": {
+        "ar2024_original": 37906510000.0,
+        "ar2025_restated": 37906510000.0,
+        "original_pdf_page": 92,
+        "original_pdf_path": "data/raw/company_expansion/fertilizer/FATIMA/annual/FY2023.pdf",
+        "original_observation_id": "FATIMA_FY2023_CONSOL_FP_equity_CUR_2023",
+        "original_value_text": "37,906,510",
+        "status": "match"
+      }
+    },
+    "differences": {},
+    "decision": "Use AR2024 comparative figures as the working prior-period dataset; AR2023 originals are the independent cross-check."
+  },
+  "summary": {
+    "periods_checked": [
+      "FY2023",
+      "FY2024"
+    ],
+    "fields_checked": [
+      "Revenue",
+      "CostOfRevenue",
+      "GrossProfit",
+      "NetIncome",
+      "CurrentAssets",
+      "CurrentLiabilities",
+      "TotalLiabilities",
+      "TotalEquity"
+    ],
+    "currency": "PKR",
+    "basis": "consolidated"
+  }
+}

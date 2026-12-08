@@ -1,0 +1,497 @@
+{
+  "label": "FINSIGHT FINANCIAL ANALYSIS REPORT",
+  "disclaimer": "FinSight evidence-grounded analysis report. Not an official filing; not personalized investment advice.",
+  "generation_mode": "multi_agent_deterministic",
+  "mode_note": "Fallback deterministic Writer Agent used (no ANTHROPIC_API_KEY / anthropic package). This is NOT an LLM-generated report.",
+  "generated_at": "2026-12-08T00:27:37.703116+00:00",
+  "company": {
+    "entity": "MLCF",
+    "name": "Maple Leaf Cement Factory Limited",
+    "exchange": "PSX",
+    "basis": "consolidated"
+  },
+  "periods": [
+    "FY2024",
+    "FY2025"
+  ],
+  "comparison": "FY2025 vs FY2024",
+  "currency": "PKR",
+  "period_kind": "annual",
+  "inputs": {
+    "cleaned": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\MLCF\\FY2025\\MLCF_FY2025_cleaned.json",
+    "metrics": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\MLCF\\FY2025\\MLCF_FY2025_metrics.json",
+    "reference": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\MLCF\\FY2025\\MLCF_FY2025_independent_reference.json"
+  },
+  "agents": {
+    "retriever_evidence_ids": 29,
+    "reasoning_insight_count": 5,
+    "consistency": {
+      "issue_count": 1,
+      "unsupported_count": 0,
+      "high_severity": 0
+    },
+    "writer_mode": "multi_agent_deterministic"
+  },
+  "agent_traces": {
+    "reasoning": {
+      "agent": "reasoning",
+      "insights": [
+        {
+          "category": "performance",
+          "text": "Revenue increased by 3.31% in FY2025 versus FY2024 (Python-computed growth; formula=(FY2025 Revenue - FY2024 Revenue) / abs(FY2024 Revenue) * 100).",
+          "evidence_ids": [
+            "MLCF-FY2025-RevenueGrowth",
+            "MLCF-FY2025-Revenue",
+            "MLCF-FY2024-Revenue"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "profitability",
+          "text": "Gross profit margin moved from 33.75% in FY2024 to 37.06% in FY2025 (change +3.31 percentage points).",
+          "evidence_ids": [
+            "MLCF-FY2025-GrossProfitMargin",
+            "MLCF-FY2024-GrossProfitMargin"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "profitability",
+          "text": "Net profit margin moved from 10.41% in FY2024 to 16.76% in FY2025 (change +6.35 percentage points).",
+          "evidence_ids": [
+            "MLCF-FY2025-NetProfitMargin",
+            "MLCF-FY2024-NetProfitMargin"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "solvency",
+          "text": "Debt-to-equity (total liabilities/equity) was -239379.22x in FY2025 versus 3493.72x in FY2024.",
+          "evidence_ids": [
+            "MLCF-FY2025-DebtToEquity",
+            "MLCF-FY2024-DebtToEquity"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "liquidity",
+          "text": "Current ratio was 1.57x in FY2025 versus 1.44x in FY2024.",
+          "evidence_ids": [
+            "MLCF-FY2025-CurrentRatio",
+            "MLCF-FY2024-CurrentRatio"
+          ],
+          "claim_type": "interpretation"
+        }
+      ],
+      "anomalies": [],
+      "risk_factors": [
+        {
+          "level": "moderate_disclosure",
+          "text": "No formula-level anomalies detected in the available annual evidence. This does not eliminate operational, currency, concentration, or market risks that are outside the current evidence store.",
+          "evidence_ids": []
+        },
+        {
+          "level": "verification_feedback",
+          "text": "Prior verification Unverifiable: None TotalEquity \u2014 Cross-source restatement difference for FY2024 TotalEquity: generation=28713000.0 reference=57643643000.0.",
+          "evidence_ids": []
+        }
+      ],
+      "investment_stance": {
+        "allowed": true,
+        "stance": "neutral_to_constructive_on_historicals_only",
+        "rationale": "Historical annuals show positive revenue growth and current ratio above 1.0x, but this is not a buy/sell recommendation. Outlook is descriptive of verified historicals only.",
+        "evidence_ids": [
+          "MLCF-FY2025-RevenueGrowth",
+          "MLCF-FY2025-CurrentRatio"
+        ]
+      },
+      "key_figures": {
+        "revenue_fy2025": {
+          "kind": "source_fact",
+          "entity": "MLCF",
+          "metric": "Revenue",
+          "period": "FY2025",
+          "value": 68653999000.0,
+          "unit": "PKR",
+          "evidence_id": "MLCF-FY2025-Revenue",
+          "source": "AR2025",
+          "pdf_page": 293,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "revenue_fy2024": {
+          "kind": "source_fact",
+          "entity": "MLCF",
+          "metric": "Revenue",
+          "period": "FY2024",
+          "value": 66452348000.0,
+          "unit": "PKR",
+          "evidence_id": "MLCF-FY2024-Revenue",
+          "source": "AR2025",
+          "pdf_page": 293,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "net_income_fy2025": {
+          "kind": "source_fact",
+          "entity": "MLCF",
+          "metric": "NetIncome",
+          "period": "FY2025",
+          "value": 11503278000.0,
+          "unit": "PKR",
+          "evidence_id": "MLCF-FY2025-NetIncome",
+          "source": "AR2025",
+          "pdf_page": 293,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "net_income_fy2024": {
+          "kind": "source_fact",
+          "entity": "MLCF",
+          "metric": "NetIncome",
+          "period": "FY2024",
+          "value": 6919777000.0,
+          "unit": "PKR",
+          "evidence_id": "MLCF-FY2024-NetIncome",
+          "source": "AR2025",
+          "pdf_page": 293,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "revenue_growth_fy2025": {
+          "kind": "computed_metric",
+          "metric": "RevenueGrowth",
+          "period": "FY2025",
+          "value": 3.313127475947125,
+          "rounded": 3.31,
+          "unit": "percent",
+          "formula": "(FY2025 Revenue - FY2024 Revenue) / abs(FY2024 Revenue) * 100",
+          "inputs": [
+            "MLCF-FY2025-Revenue",
+            "MLCF-FY2024-Revenue"
+          ],
+          "evidence_id": "MLCF-FY2025-RevenueGrowth",
+          "source": "computed"
+        },
+        "gross_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "GrossProfitMargin",
+          "period": "FY2025",
+          "value": 37.05817049346244,
+          "rounded": 37.06,
+          "unit": "percent",
+          "formula": "GrossProfit / Revenue * 100",
+          "inputs": [
+            "MLCF-FY2025-GrossProfit",
+            "MLCF-FY2025-Revenue"
+          ],
+          "evidence_id": "MLCF-FY2025-GrossProfitMargin",
+          "source": "computed"
+        },
+        "net_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "NetProfitMargin",
+          "period": "FY2025",
+          "value": 16.75543765484076,
+          "rounded": 16.76,
+          "unit": "percent",
+          "formula": "NetIncome / Revenue * 100",
+          "inputs": [
+            "MLCF-FY2025-NetIncome",
+            "MLCF-FY2025-Revenue"
+          ],
+          "evidence_id": "MLCF-FY2025-NetProfitMargin",
+          "source": "computed"
+        },
+        "debt_to_equity_fy2025": {
+          "kind": "computed_metric",
+          "metric": "DebtToEquity",
+          "period": "FY2025",
+          "value": -239379.22379032258,
+          "rounded": -239379.22,
+          "unit": "ratio",
+          "formula": "TotalLiabilities / TotalEquity",
+          "inputs": [
+            "MLCF-FY2025-TotalLiabilities",
+            "MLCF-FY2025-TotalEquity"
+          ],
+          "evidence_id": "MLCF-FY2025-DebtToEquity",
+          "source": "computed"
+        },
+        "current_ratio_fy2025": {
+          "kind": "computed_metric",
+          "metric": "CurrentRatio",
+          "period": "FY2025",
+          "value": 1.5651693184816888,
+          "rounded": 1.57,
+          "unit": "ratio",
+          "formula": "CurrentAssets / CurrentLiabilities",
+          "inputs": [
+            "MLCF-FY2025-CurrentAssets",
+            "MLCF-FY2025-CurrentLiabilities"
+          ],
+          "evidence_id": "MLCF-FY2025-CurrentRatio",
+          "source": "computed"
+        }
+      }
+    },
+    "consistency": {
+      "agent": "consistency",
+      "passed": true,
+      "issues": [
+        {
+          "code": "cross_source_difference",
+          "severity": "medium",
+          "message": "FY2024 TotalEquity: generation 28713000.0 vs reference 57643643000.0 (delta=57614930000.0). May reflect restatement.",
+          "period": "FY2024",
+          "metric": "TotalEquity"
+        }
+      ],
+      "unsupported_conclusions": [],
+      "cross_source_differences": [
+        {
+          "period": "FY2024",
+          "metric": "TotalEquity",
+          "generation_value": 28713000.0,
+          "reference_value": 57643643000.0,
+          "delta": 57614930000.0,
+          "status": "restatement_or_source_difference",
+          "independence": "independent_original_filing"
+        }
+      ],
+      "independence_limited": false,
+      "summary": {
+        "issue_count": 1,
+        "unsupported_count": 0,
+        "high_severity": 0
+      }
+    }
+  },
+  "report_text": "FINSIGHT FINANCIAL ANALYSIS REPORT\nGeneration mode: multi_agent_deterministic\nThis report is produced by FinSight's evidence-grounded pipeline. It is not an official company filing and is not personalized investment advice.\nCompany: Maple Leaf Cement Factory Limited (MLCF)\nBasis: consolidated\nCurrency: PKR\nPeriods covered: FY2025 compared with FY2024\n\n1. Executive Summary\nIn FY2025, Maple Leaf Cement Factory Limited reported consolidated revenue of PKR 68.7 billion [MLCF-FY2025-Revenue] with revenue growth of 3.31% versus FY2024 [MLCF-FY2025-RevenueGrowth]. Net profit margin was 16.76% [MLCF-FY2025-NetProfitMargin] and the current ratio was 1.57x [MLCF-FY2025-CurrentRatio].\n\n2. Company and Reporting Period Overview\nMaple Leaf Cement Factory Limited (MLCF) is analysed on a consolidated annual basis in PKR. This report uses FinSight cleaned statement facts and Python-computed ratios only. Quarterly figures are not mixed into the annual comparison.\n\n3. Financial Performance Analysis\nRevenue was PKR 68.7 billion in FY2025 [MLCF-FY2025-Revenue] compared with PKR 66.5 billion in FY2024 [MLCF-FY2024-Revenue]. Profit for the year was PKR 11.5 billion in FY2025 [MLCF-FY2025-NetIncome] compared with PKR 6.9 billion in FY2024 [MLCF-FY2024-NetIncome]. Gross profit margin was 37.06% [MLCF-FY2025-GrossProfitMargin] and net profit margin was 16.76% [MLCF-FY2025-NetProfitMargin] in FY2025.\n\n4. Revenue and Profitability Analysis\nRevenue increased by 3.31% in FY2025 versus FY2024 (Python-computed growth; formula=(FY2025 Revenue - FY2024 Revenue) / abs(FY2024 Revenue) * 100). [MLCF-FY2025-RevenueGrowth MLCF-FY2025-Revenue MLCF-FY2024-Revenue] Gross profit margin moved from 33.75% in FY2024 to 37.06% in FY2025 (change +3.31 percentage points). [MLCF-FY2025-GrossProfitMargin MLCF-FY2024-GrossProfitMargin] Net profit margin moved from 10.41% in FY2024 to 16.76% in FY2025 (change +6.35 percentage points). [MLCF-FY2025-NetProfitMargin MLCF-FY2024-NetProfitMargin]\n\n5. Financial Ratio Analysis\nDebt-to-equity (total liabilities / total equity) was -239379.22x in FY2025 [MLCF-FY2025-DebtToEquity], compared with 3493.72x in FY2024 [MLCF-FY2024-DebtToEquity]. Current ratio was 1.57x in FY2025 [MLCF-FY2025-CurrentRatio], compared with 1.44x in FY2024 [MLCF-FY2024-CurrentRatio].\n\n6. Year-over-Year Comparisons\nGross profit margin was 37.06% in FY2025 [MLCF-FY2025-GrossProfitMargin], compared with 33.75% in FY2024 [MLCF-FY2024-GrossProfitMargin]. Net profit margin was 16.76% in FY2025 [MLCF-FY2025-NetProfitMargin], compared with 10.41% in FY2024 [MLCF-FY2024-NetProfitMargin]. Revenue increased by 3.31% in FY2025 versus FY2024 (Python-computed growth; formula=(FY2025 Revenue - FY2024 Revenue) / abs(FY2024 Revenue) * 100). Gross profit margin moved from 33.75% in FY2024 to 37.06% in FY2025 (change +3.31 percentage points). Net profit margin moved from 10.41% in FY2024 to 16.76% in FY2025 (change +6.35 percentage points). Debt-to-equity (total liabilities/equity) was -239379.22x in FY2025 versus 3493.72x in FY2024. Current ratio was 1.57x in FY2025 versus 1.44x in FY2024.\n\n7. Liquidity and Solvency Analysis\nDebt-to-equity (total liabilities/equity) was -239379.22x in FY2025 versus 3493.72x in FY2024. Current ratio was 1.57x in FY2025 versus 1.44x in FY2024.\n\n8. Risk Assessment\n[moderate_disclosure] No formula-level anomalies detected in the available annual evidence. This does not eliminate operational, currency, concentration, or market risks that are outside the current evidence store. [verification_feedback] Prior verification Unverifiable: None TotalEquity \u2014 Cross-source restatement difference for FY2024 TotalEquity: generation=28713000.0 reference=57643643000.0.\n\n9. Market and Industry Insights\nNo supporting news, market, or industry evidence is available in the current packet. This section is omitted from decision support.\n\n10. Investment Outlook and Recommendations\nStance: neutral_to_constructive_on_historicals_only. Historical annuals show positive revenue growth and current ratio above 1.0x, but this is not a buy/sell recommendation. Outlook is descriptive of verified historicals only. Evidence: MLCF-FY2025-RevenueGrowth, MLCF-FY2025-CurrentRatio.\n\n11. Limitations and Uncertainty\nAll numerical claims are restricted to FinSight cleaned facts and Python-computed metrics. LLM components (when enabled) may only narrate provided evidence. Derived figures (not printed in the filing, computed from printed lines): FY2025 TotalLiabilities = TotalAssets - TotalEquity; FY2024 TotalLiabilities = TotalAssets - TotalEquity. Consistency note: FY2024 TotalEquity: generation 28713000.0 vs reference 57643643000.0 (delta=57614930000.0). May reflect restatement.\n\n12. References and Evidence Citations\nMLCF-FY2024-CostOfRevenue, MLCF-FY2024-CurrentAssets, MLCF-FY2024-CurrentLiabilities, MLCF-FY2024-CurrentRatio, MLCF-FY2024-DebtToEquity, MLCF-FY2024-GrossProfit, MLCF-FY2024-GrossProfitMargin, MLCF-FY2024-NetIncome, MLCF-FY2024-NetProfitMargin, MLCF-FY2024-OperatingProfit, MLCF-FY2024-Revenue, MLCF-FY2024-TotalAssets, MLCF-FY2024-TotalEquity, MLCF-FY2024-TotalLiabilities, MLCF-FY2025-CostOfRevenue, MLCF-FY2025-CurrentAssets, MLCF-FY2025-CurrentLiabilities, MLCF-FY2025-CurrentRatio, MLCF-FY2025-DebtToEquity, MLCF-FY2025-GrossProfit, MLCF-FY2025-GrossProfitMargin, MLCF-FY2025-NetIncome, MLCF-FY2025-NetProfitMargin, MLCF-FY2025-OperatingProfit, MLCF-FY2025-Revenue, MLCF-FY2025-RevenueGrowth, MLCF-FY2025-TotalAssets, MLCF-FY2025-TotalEquity, MLCF-FY2025-TotalLiabilities\n",
+  "claims": [
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2025",
+      "value": 68653999000.0,
+      "display": "PKR 68.7 billion",
+      "unit": "PKR",
+      "evidence_id": "MLCF-FY2025-Revenue",
+      "source": "AR2025",
+      "pdf_page": 293
+    },
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2024",
+      "value": 66452348000.0,
+      "display": "PKR 66.5 billion",
+      "unit": "PKR",
+      "evidence_id": "MLCF-FY2024-Revenue",
+      "source": "AR2025",
+      "pdf_page": 293
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2025",
+      "value": 11503278000.0,
+      "display": "PKR 11.5 billion",
+      "unit": "PKR",
+      "evidence_id": "MLCF-FY2025-NetIncome",
+      "source": "AR2025",
+      "pdf_page": 293
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2024",
+      "value": 6919777000.0,
+      "display": "PKR 6.9 billion",
+      "unit": "PKR",
+      "evidence_id": "MLCF-FY2024-NetIncome",
+      "source": "AR2025",
+      "pdf_page": 293
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "RevenueGrowth",
+      "period": "FY2025",
+      "value": 3.31,
+      "raw_value": 3.313127475947125,
+      "display": "3.31%",
+      "unit": "percent",
+      "evidence_id": "MLCF-FY2025-RevenueGrowth",
+      "input_evidence_ids": [
+        "MLCF-FY2025-Revenue",
+        "MLCF-FY2024-Revenue"
+      ],
+      "formula": "(FY2025 Revenue - FY2024 Revenue) / abs(FY2024 Revenue) * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2025",
+      "value": 37.06,
+      "raw_value": 37.05817049346244,
+      "display": "37.06%",
+      "unit": "percent",
+      "evidence_id": "MLCF-FY2025-GrossProfitMargin",
+      "input_evidence_ids": [
+        "MLCF-FY2025-GrossProfit",
+        "MLCF-FY2025-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2024",
+      "value": 33.75,
+      "raw_value": 33.75420985876978,
+      "display": "33.75%",
+      "unit": "percent",
+      "evidence_id": "MLCF-FY2024-GrossProfitMargin",
+      "input_evidence_ids": [
+        "MLCF-FY2024-GrossProfit",
+        "MLCF-FY2024-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2025",
+      "value": 16.76,
+      "raw_value": 16.75543765484076,
+      "display": "16.76%",
+      "unit": "percent",
+      "evidence_id": "MLCF-FY2025-NetProfitMargin",
+      "input_evidence_ids": [
+        "MLCF-FY2025-NetIncome",
+        "MLCF-FY2025-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2024",
+      "value": 10.41,
+      "raw_value": 10.41314145889924,
+      "display": "10.41%",
+      "unit": "percent",
+      "evidence_id": "MLCF-FY2024-NetProfitMargin",
+      "input_evidence_ids": [
+        "MLCF-FY2024-NetIncome",
+        "MLCF-FY2024-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "DebtToEquity",
+      "period": "FY2025",
+      "value": -239379.22,
+      "raw_value": -239379.22379032258,
+      "display": "-239379.22x",
+      "unit": "ratio",
+      "evidence_id": "MLCF-FY2025-DebtToEquity",
+      "input_evidence_ids": [
+        "MLCF-FY2025-TotalLiabilities",
+        "MLCF-FY2025-TotalEquity"
+      ],
+      "formula": "TotalLiabilities / TotalEquity",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "DebtToEquity",
+      "period": "FY2024",
+      "value": 3493.72,
+      "raw_value": 3493.723156758263,
+      "display": "3493.72x",
+      "unit": "ratio",
+      "evidence_id": "MLCF-FY2024-DebtToEquity",
+      "input_evidence_ids": [
+        "MLCF-FY2024-TotalLiabilities",
+        "MLCF-FY2024-TotalEquity"
+      ],
+      "formula": "TotalLiabilities / TotalEquity",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2025",
+      "value": 1.57,
+      "raw_value": 1.5651693184816888,
+      "display": "1.57x",
+      "unit": "ratio",
+      "evidence_id": "MLCF-FY2025-CurrentRatio",
+      "input_evidence_ids": [
+        "MLCF-FY2025-CurrentAssets",
+        "MLCF-FY2025-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2024",
+      "value": 1.44,
+      "raw_value": 1.4386486972536425,
+      "display": "1.44x",
+      "unit": "ratio",
+      "evidence_id": "MLCF-FY2024-CurrentRatio",
+      "input_evidence_ids": [
+        "MLCF-FY2024-CurrentAssets",
+        "MLCF-FY2024-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    }
+  ],
+  "evidence_ids": [
+    "MLCF-FY2025-Revenue",
+    "MLCF-FY2024-Revenue",
+    "MLCF-FY2025-NetIncome",
+    "MLCF-FY2024-NetIncome",
+    "MLCF-FY2025-RevenueGrowth",
+    "MLCF-FY2025-GrossProfitMargin",
+    "MLCF-FY2025-GrossProfit",
+    "MLCF-FY2024-GrossProfitMargin",
+    "MLCF-FY2024-GrossProfit",
+    "MLCF-FY2025-NetProfitMargin",
+    "MLCF-FY2024-NetProfitMargin",
+    "MLCF-FY2025-DebtToEquity",
+    "MLCF-FY2025-TotalLiabilities",
+    "MLCF-FY2025-TotalEquity",
+    "MLCF-FY2024-DebtToEquity",
+    "MLCF-FY2024-TotalLiabilities",
+    "MLCF-FY2024-TotalEquity",
+    "MLCF-FY2025-CurrentRatio",
+    "MLCF-FY2025-CurrentAssets",
+    "MLCF-FY2025-CurrentLiabilities",
+    "MLCF-FY2024-CurrentRatio",
+    "MLCF-FY2024-CurrentAssets",
+    "MLCF-FY2024-CurrentLiabilities"
+  ],
+  "headline_metrics_fy2025": {
+    "RevenueGrowth": 3.31,
+    "GrossProfitMargin": 37.06,
+    "NetProfitMargin": 16.76,
+    "DebtToEquity": -239379.22,
+    "CurrentRatio": 1.57
+  },
+  "current_period": "FY2025",
+  "prior_period": "FY2024",
+  "verification_feedback_applied": true,
+  "llm_available": false
+}

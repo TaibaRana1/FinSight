@@ -1,0 +1,420 @@
+{
+  "label": "FINSIGHT FINANCIAL ANALYSIS REPORT",
+  "disclaimer": "FinSight evidence-grounded analysis report. Not an official filing; not personalized investment advice.",
+  "generation_mode": "multi_agent_deterministic",
+  "mode_note": "Fallback deterministic Writer Agent used (no ANTHROPIC_API_KEY / anthropic package). This is NOT an LLM-generated report.",
+  "generated_at": "2026-12-08T00:24:29.602018+00:00",
+  "company": {
+    "entity": "HUBC",
+    "name": "The Hub Power Company Limited",
+    "exchange": "PSX",
+    "basis": "consolidated"
+  },
+  "periods": [
+    "FY2023",
+    "FY2024"
+  ],
+  "comparison": "FY2024 vs FY2023",
+  "currency": "PKR",
+  "period_kind": "annual",
+  "inputs": {
+    "cleaned": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\HUBC\\FY2024\\HUBC_FY2024_cleaned.json",
+    "metrics": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\HUBC\\FY2024\\HUBC_FY2024_metrics.json",
+    "reference": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\HUBC\\FY2024\\HUBC_FY2024_independent_reference.json"
+  },
+  "agents": {
+    "retriever_evidence_ids": 22,
+    "reasoning_insight_count": 4,
+    "consistency": {
+      "issue_count": 0,
+      "unsupported_count": 1,
+      "high_severity": 0
+    },
+    "writer_mode": "multi_agent_deterministic"
+  },
+  "agent_traces": {
+    "reasoning": {
+      "agent": "reasoning",
+      "insights": [
+        {
+          "category": "performance",
+          "text": "Revenue increased by 14.23% in FY2024 versus FY2023 (Python-computed growth; formula=(FY2024 Revenue - FY2023 Revenue) / abs(FY2023 Revenue) * 100).",
+          "evidence_ids": [
+            "HUBC-FY2024-RevenueGrowth",
+            "HUBC-FY2024-Revenue",
+            "HUBC-FY2023-Revenue"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "profitability",
+          "text": "Gross profit margin moved from 46.19% in FY2023 to 52.36% in FY2024 (change +6.17 percentage points).",
+          "evidence_ids": [
+            "HUBC-FY2024-GrossProfitMargin",
+            "HUBC-FY2023-GrossProfitMargin"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "profitability",
+          "text": "Net profit margin moved from 54.27% in FY2023 to 57.69% in FY2024 (change +3.42 percentage points).",
+          "evidence_ids": [
+            "HUBC-FY2024-NetProfitMargin",
+            "HUBC-FY2023-NetProfitMargin"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "liquidity",
+          "text": "Current ratio was 1.34x in FY2024 versus 1.18x in FY2023.",
+          "evidence_ids": [
+            "HUBC-FY2024-CurrentRatio",
+            "HUBC-FY2023-CurrentRatio"
+          ],
+          "claim_type": "interpretation"
+        }
+      ],
+      "anomalies": [],
+      "risk_factors": [
+        {
+          "level": "moderate_disclosure",
+          "text": "No formula-level anomalies detected in the available annual evidence. This does not eliminate operational, currency, concentration, or market risks that are outside the current evidence store.",
+          "evidence_ids": []
+        }
+      ],
+      "investment_stance": {
+        "allowed": true,
+        "stance": "neutral_to_constructive_on_historicals_only",
+        "rationale": "Historical annuals show positive revenue growth and current ratio above 1.0x, but this is not a buy/sell recommendation. Outlook is descriptive of verified historicals only.",
+        "evidence_ids": [
+          "HUBC-FY2024-RevenueGrowth",
+          "HUBC-FY2024-CurrentRatio"
+        ]
+      },
+      "key_figures": {
+        "revenue_fy2025": {
+          "kind": "source_fact",
+          "entity": "HUBC",
+          "metric": "Revenue",
+          "period": "FY2024",
+          "value": 130525533000.0,
+          "unit": "PKR",
+          "evidence_id": "HUBC-FY2024-Revenue",
+          "source": "AR2024",
+          "pdf_page": 239,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "revenue_fy2024": {
+          "kind": "source_fact",
+          "entity": "HUBC",
+          "metric": "Revenue",
+          "period": "FY2023",
+          "value": 114263041000.0,
+          "unit": "PKR",
+          "evidence_id": "HUBC-FY2023-Revenue",
+          "source": "AR2024",
+          "pdf_page": 239,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "net_income_fy2025": {
+          "kind": "source_fact",
+          "entity": "HUBC",
+          "metric": "NetIncome",
+          "period": "FY2024",
+          "value": 75297382000.0,
+          "unit": "PKR",
+          "evidence_id": "HUBC-FY2024-NetIncome",
+          "source": "AR2024",
+          "pdf_page": 239,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "net_income_fy2024": {
+          "kind": "source_fact",
+          "entity": "HUBC",
+          "metric": "NetIncome",
+          "period": "FY2023",
+          "value": 62007142000.0,
+          "unit": "PKR",
+          "evidence_id": "HUBC-FY2023-NetIncome",
+          "source": "AR2024",
+          "pdf_page": 239,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "revenue_growth_fy2025": {
+          "kind": "computed_metric",
+          "metric": "RevenueGrowth",
+          "period": "FY2024",
+          "value": 14.232504104279878,
+          "rounded": 14.23,
+          "unit": "percent",
+          "formula": "(FY2024 Revenue - FY2023 Revenue) / abs(FY2023 Revenue) * 100",
+          "inputs": [
+            "HUBC-FY2024-Revenue",
+            "HUBC-FY2023-Revenue"
+          ],
+          "evidence_id": "HUBC-FY2024-RevenueGrowth",
+          "source": "computed"
+        },
+        "gross_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "GrossProfitMargin",
+          "period": "FY2024",
+          "value": 52.36213515404683,
+          "rounded": 52.36,
+          "unit": "percent",
+          "formula": "GrossProfit / Revenue * 100",
+          "inputs": [
+            "HUBC-FY2024-GrossProfit",
+            "HUBC-FY2024-Revenue"
+          ],
+          "evidence_id": "HUBC-FY2024-GrossProfitMargin",
+          "source": "computed"
+        },
+        "net_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "NetProfitMargin",
+          "period": "FY2024",
+          "value": 57.68785636753538,
+          "rounded": 57.69,
+          "unit": "percent",
+          "formula": "NetIncome / Revenue * 100",
+          "inputs": [
+            "HUBC-FY2024-NetIncome",
+            "HUBC-FY2024-Revenue"
+          ],
+          "evidence_id": "HUBC-FY2024-NetProfitMargin",
+          "source": "computed"
+        },
+        "debt_to_equity_fy2025": null,
+        "current_ratio_fy2025": {
+          "kind": "computed_metric",
+          "metric": "CurrentRatio",
+          "period": "FY2024",
+          "value": 1.3356357488924306,
+          "rounded": 1.34,
+          "unit": "ratio",
+          "formula": "CurrentAssets / CurrentLiabilities",
+          "inputs": [
+            "HUBC-FY2024-CurrentAssets",
+            "HUBC-FY2024-CurrentLiabilities"
+          ],
+          "evidence_id": "HUBC-FY2024-CurrentRatio",
+          "source": "computed"
+        }
+      }
+    },
+    "consistency": {
+      "agent": "consistency",
+      "passed": false,
+      "issues": [],
+      "unsupported_conclusions": [
+        {
+          "code": "missing_required_evidence",
+          "period": "FY2024",
+          "metric": "DebtToEquity",
+          "message": "Missing metric evidence for FY2024 DebtToEquity."
+        }
+      ],
+      "cross_source_differences": [],
+      "independence_limited": true,
+      "summary": {
+        "issue_count": 0,
+        "unsupported_count": 1,
+        "high_severity": 0
+      }
+    }
+  },
+  "report_text": "FINSIGHT FINANCIAL ANALYSIS REPORT\nGeneration mode: multi_agent_deterministic\nThis report is produced by FinSight's evidence-grounded pipeline. It is not an official company filing and is not personalized investment advice.\nCompany: The Hub Power Company Limited (HUBC)\nBasis: consolidated\nCurrency: PKR\nPeriods covered: FY2024 compared with FY2023\n\n1. Executive Summary\nIn FY2024, The Hub Power Company Limited reported consolidated revenue of PKR 130.5 billion [HUBC-FY2024-Revenue] with revenue growth of 14.23% versus FY2023 [HUBC-FY2024-RevenueGrowth]. Net profit margin was 57.69% [HUBC-FY2024-NetProfitMargin] and the current ratio was 1.34x [HUBC-FY2024-CurrentRatio].\n\n2. Company and Reporting Period Overview\nThe Hub Power Company Limited (HUBC) is analysed on a consolidated annual basis in PKR. This report uses FinSight cleaned statement facts and Python-computed ratios only. Quarterly figures are not mixed into the annual comparison.\n\n3. Financial Performance Analysis\nRevenue was PKR 130.5 billion in FY2024 [HUBC-FY2024-Revenue] compared with PKR 114.3 billion in FY2023 [HUBC-FY2023-Revenue]. Profit for the year was PKR 75.3 billion in FY2024 [HUBC-FY2024-NetIncome] compared with PKR 62.0 billion in FY2023 [HUBC-FY2023-NetIncome]. Gross profit margin was 52.36% [HUBC-FY2024-GrossProfitMargin] and net profit margin was 57.69% [HUBC-FY2024-NetProfitMargin] in FY2024.\n\n4. Revenue and Profitability Analysis\nRevenue increased by 14.23% in FY2024 versus FY2023 (Python-computed growth; formula=(FY2024 Revenue - FY2023 Revenue) / abs(FY2023 Revenue) * 100). [HUBC-FY2024-RevenueGrowth HUBC-FY2024-Revenue HUBC-FY2023-Revenue] Gross profit margin moved from 46.19% in FY2023 to 52.36% in FY2024 (change +6.17 percentage points). [HUBC-FY2024-GrossProfitMargin HUBC-FY2023-GrossProfitMargin] Net profit margin moved from 54.27% in FY2023 to 57.69% in FY2024 (change +3.42 percentage points). [HUBC-FY2024-NetProfitMargin HUBC-FY2023-NetProfitMargin]\n\n5. Financial Ratio Analysis\nCurrent ratio was 1.34x in FY2024 [HUBC-FY2024-CurrentRatio], compared with 1.18x in FY2023 [HUBC-FY2023-CurrentRatio].\n\n6. Year-over-Year Comparisons\nGross profit margin was 52.36% in FY2024 [HUBC-FY2024-GrossProfitMargin], compared with 46.19% in FY2023 [HUBC-FY2023-GrossProfitMargin]. Net profit margin was 57.69% in FY2024 [HUBC-FY2024-NetProfitMargin], compared with 54.27% in FY2023 [HUBC-FY2023-NetProfitMargin]. Revenue increased by 14.23% in FY2024 versus FY2023 (Python-computed growth; formula=(FY2024 Revenue - FY2023 Revenue) / abs(FY2023 Revenue) * 100). Gross profit margin moved from 46.19% in FY2023 to 52.36% in FY2024 (change +6.17 percentage points). Net profit margin moved from 54.27% in FY2023 to 57.69% in FY2024 (change +3.42 percentage points). Current ratio was 1.34x in FY2024 versus 1.18x in FY2023.\n\n7. Liquidity and Solvency Analysis\nCurrent ratio was 1.34x in FY2024 versus 1.18x in FY2023.\n\n8. Risk Assessment\n[moderate_disclosure] No formula-level anomalies detected in the available annual evidence. This does not eliminate operational, currency, concentration, or market risks that are outside the current evidence store.\n\n9. Market and Industry Insights\nNo supporting news, market, or industry evidence is available in the current packet. This section is omitted from decision support.\n\n10. Investment Outlook and Recommendations\nStance: neutral_to_constructive_on_historicals_only. Historical annuals show positive revenue growth and current ratio above 1.0x, but this is not a buy/sell recommendation. Outlook is descriptive of verified historicals only. Evidence: HUBC-FY2024-RevenueGrowth, HUBC-FY2024-CurrentRatio.\n\n11. Limitations and Uncertainty\nAll numerical claims are restricted to FinSight cleaned facts and Python-computed metrics. LLM components (when enabled) may only narrate provided evidence. Independent reference coverage is partial (FY2024 still tied to the same annual filing family). Figures not available from the source data and excluded from analysis (not treated as zero): FY2024 CostOfRevenue (missing); FY2024 TotalLiabilities (missing); FY2024 TotalEquity (missing); FY2023 CostOfRevenue (missing); FY2023 TotalLiabilities (missing); FY2023 TotalEquity (missing). Ratios not computed: FY2024 DebtToEquity. Unsupported/missing: Missing metric evidence for FY2024 DebtToEquity.\n\n12. References and Evidence Citations\nHUBC-FY2023-CurrentAssets, HUBC-FY2023-CurrentLiabilities, HUBC-FY2023-CurrentRatio, HUBC-FY2023-DebtToEquity, HUBC-FY2023-GrossProfit, HUBC-FY2023-GrossProfitMargin, HUBC-FY2023-NetIncome, HUBC-FY2023-NetProfitMargin, HUBC-FY2023-OperatingProfit, HUBC-FY2023-Revenue, HUBC-FY2023-TotalAssets, HUBC-FY2024-CurrentAssets, HUBC-FY2024-CurrentLiabilities, HUBC-FY2024-CurrentRatio, HUBC-FY2024-GrossProfit, HUBC-FY2024-GrossProfitMargin, HUBC-FY2024-NetIncome, HUBC-FY2024-NetProfitMargin, HUBC-FY2024-OperatingProfit, HUBC-FY2024-Revenue, HUBC-FY2024-RevenueGrowth, HUBC-FY2024-TotalAssets\n",
+  "claims": [
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2024",
+      "value": 130525533000.0,
+      "display": "PKR 130.5 billion",
+      "unit": "PKR",
+      "evidence_id": "HUBC-FY2024-Revenue",
+      "source": "AR2024",
+      "pdf_page": 239
+    },
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2023",
+      "value": 114263041000.0,
+      "display": "PKR 114.3 billion",
+      "unit": "PKR",
+      "evidence_id": "HUBC-FY2023-Revenue",
+      "source": "AR2024",
+      "pdf_page": 239
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2024",
+      "value": 75297382000.0,
+      "display": "PKR 75.3 billion",
+      "unit": "PKR",
+      "evidence_id": "HUBC-FY2024-NetIncome",
+      "source": "AR2024",
+      "pdf_page": 239
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2023",
+      "value": 62007142000.0,
+      "display": "PKR 62.0 billion",
+      "unit": "PKR",
+      "evidence_id": "HUBC-FY2023-NetIncome",
+      "source": "AR2024",
+      "pdf_page": 239
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "RevenueGrowth",
+      "period": "FY2024",
+      "value": 14.23,
+      "raw_value": 14.232504104279878,
+      "display": "14.23%",
+      "unit": "percent",
+      "evidence_id": "HUBC-FY2024-RevenueGrowth",
+      "input_evidence_ids": [
+        "HUBC-FY2024-Revenue",
+        "HUBC-FY2023-Revenue"
+      ],
+      "formula": "(FY2024 Revenue - FY2023 Revenue) / abs(FY2023 Revenue) * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2024",
+      "value": 52.36,
+      "raw_value": 52.36213515404683,
+      "display": "52.36%",
+      "unit": "percent",
+      "evidence_id": "HUBC-FY2024-GrossProfitMargin",
+      "input_evidence_ids": [
+        "HUBC-FY2024-GrossProfit",
+        "HUBC-FY2024-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2023",
+      "value": 46.19,
+      "raw_value": 46.18998368860146,
+      "display": "46.19%",
+      "unit": "percent",
+      "evidence_id": "HUBC-FY2023-GrossProfitMargin",
+      "input_evidence_ids": [
+        "HUBC-FY2023-GrossProfit",
+        "HUBC-FY2023-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2024",
+      "value": 57.69,
+      "raw_value": 57.68785636753538,
+      "display": "57.69%",
+      "unit": "percent",
+      "evidence_id": "HUBC-FY2024-NetProfitMargin",
+      "input_evidence_ids": [
+        "HUBC-FY2024-NetIncome",
+        "HUBC-FY2024-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2023",
+      "value": 54.27,
+      "raw_value": 54.26701535100925,
+      "display": "54.27%",
+      "unit": "percent",
+      "evidence_id": "HUBC-FY2023-NetProfitMargin",
+      "input_evidence_ids": [
+        "HUBC-FY2023-NetIncome",
+        "HUBC-FY2023-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2024",
+      "value": 1.34,
+      "raw_value": 1.3356357488924306,
+      "display": "1.34x",
+      "unit": "ratio",
+      "evidence_id": "HUBC-FY2024-CurrentRatio",
+      "input_evidence_ids": [
+        "HUBC-FY2024-CurrentAssets",
+        "HUBC-FY2024-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2023",
+      "value": 1.18,
+      "raw_value": 1.1790093650816522,
+      "display": "1.18x",
+      "unit": "ratio",
+      "evidence_id": "HUBC-FY2023-CurrentRatio",
+      "input_evidence_ids": [
+        "HUBC-FY2023-CurrentAssets",
+        "HUBC-FY2023-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    }
+  ],
+  "evidence_ids": [
+    "HUBC-FY2024-Revenue",
+    "HUBC-FY2023-Revenue",
+    "HUBC-FY2024-NetIncome",
+    "HUBC-FY2023-NetIncome",
+    "HUBC-FY2024-RevenueGrowth",
+    "HUBC-FY2024-GrossProfitMargin",
+    "HUBC-FY2024-GrossProfit",
+    "HUBC-FY2023-GrossProfitMargin",
+    "HUBC-FY2023-GrossProfit",
+    "HUBC-FY2024-NetProfitMargin",
+    "HUBC-FY2023-NetProfitMargin",
+    "HUBC-FY2024-CurrentRatio",
+    "HUBC-FY2024-CurrentAssets",
+    "HUBC-FY2024-CurrentLiabilities",
+    "HUBC-FY2023-CurrentRatio",
+    "HUBC-FY2023-CurrentAssets",
+    "HUBC-FY2023-CurrentLiabilities"
+  ],
+  "headline_metrics_fy2025": {
+    "RevenueGrowth": 14.23,
+    "GrossProfitMargin": 52.36,
+    "NetProfitMargin": 57.69,
+    "DebtToEquity": null,
+    "CurrentRatio": 1.34
+  },
+  "current_period": "FY2024",
+  "prior_period": "FY2023",
+  "verification_feedback_applied": false,
+  "llm_available": false
+}

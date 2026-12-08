@@ -1,0 +1,38 @@
+{
+  "companies_evaluated": 1,
+  "companies_with_any_eligible_metric": 1,
+  "companies_fully_eligible_status": [],
+  "companies_partially_eligible_status": [
+    "SYS"
+  ],
+  "supported_metrics": [
+    "revenue",
+    "cost_of_sales",
+    "gross_profit",
+    "administrative_expenses",
+    "finance_cost",
+    "operating_profit",
+    "profit_after_tax",
+    "trade_receivables",
+    "inventory",
+    "cash_and_cash_equivalents",
+    "current_assets",
+    "current_liabilities",
+    "short_term_borrowings",
+    "long_term_borrowings",
+    "operating_cash_flow"
+  ],
+  "comparable_change_records": 8,
+  "change_records_by_calculation_status": {
+    "OK": 6,
+    "OK_NEGATIVE_PRIOR": 2
+  },
+  "exclusion_reason_counts": {
+    "INCOMPATIBLE_BASIS": 21,
+    "non_current_period": 19
+  },
+  "tier_a_phase1_metric_non_current_rows_seen": 19,
+  "company_tracks": {
+    "SYS": "unconsolidated"
+  }
+}

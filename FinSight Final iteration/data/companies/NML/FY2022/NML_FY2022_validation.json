@@ -1,0 +1,130 @@
+{
+  "entity": "NML",
+  "passed": true,
+  "error_count": 0,
+  "warning_count": 0,
+  "info_count": 3,
+  "errors": [],
+  "warnings": [],
+  "infos": [
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2022: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2022"
+    },
+    {
+      "level": "info",
+      "code": "gross_profit_ok",
+      "message": "FY2021: GrossProfit matches Revenue - CostOfRevenue",
+      "period": "FY2021"
+    },
+    {
+      "level": "info",
+      "code": "restatement_note_preserved",
+      "message": "FY2021 restatement cross-check metadata preserved from source dataset",
+      "decision": "Use AR2022 comparative figures as the working prior-period dataset; AR2021 originals are the independent cross-check.",
+      "differences": []
+    }
+  ],
+  "restatement_metadata": {
+    "source": "AR2021",
+    "schema_note": "Legacy key names: 'ar2024_original' = AR2021 original filing, 'ar2025_restated' = AR2022 comparative column.",
+    "pl_pdf_page": 129,
+    "sofp_pdf_page": 128,
+    "matches": {
+      "Revenue": {
+        "ar2024_original": 104727458000.0,
+        "ar2025_restated": 104727458000.0,
+        "original_pdf_page": 129,
+        "original_pdf_path": "data/raw/psx/textile/NML/annual/FY2021.pdf",
+        "original_observation_id": "NML_FY2021_CONSOL_PL_revenue_CUR_2021",
+        "original_value_text": "104,727,458",
+        "status": "match"
+      },
+      "CostOfRevenue": {
+        "ar2024_original": 86066252000.0,
+        "ar2025_restated": 86066252000.0,
+        "original_pdf_page": 129,
+        "original_pdf_path": "data/raw/psx/textile/NML/annual/FY2021.pdf",
+        "original_observation_id": "NML_FY2021_CONSOL_PL_cost_of_sales_CUR_2021",
+        "original_value_text": "(86,066,252)",
+        "status": "match"
+      },
+      "GrossProfit": {
+        "ar2024_original": 18661206000.0,
+        "ar2025_restated": 18661206000.0,
+        "original_pdf_page": 129,
+        "original_pdf_path": "data/raw/psx/textile/NML/annual/FY2021.pdf",
+        "original_observation_id": "NML_FY2021_CONSOL_PL_gross_profit_CUR_2021",
+        "original_value_text": "18,661,206",
+        "status": "match"
+      },
+      "NetIncome": {
+        "ar2024_original": 11205596000.0,
+        "ar2025_restated": 11205596000.0,
+        "original_pdf_page": 129,
+        "original_pdf_path": "data/raw/psx/textile/NML/annual/FY2021.pdf",
+        "original_observation_id": "NML_FY2021_CONSOL_PL_profit_after_tax_CUR_2021",
+        "original_value_text": "11,205,596",
+        "status": "match"
+      },
+      "CurrentAssets": {
+        "ar2024_original": 70392873000.0,
+        "ar2025_restated": 70392873000.0,
+        "original_pdf_page": 128,
+        "original_pdf_path": "data/raw/psx/textile/NML/annual/FY2021.pdf",
+        "original_observation_id": "NML_FY2021_CONSOL_FP_current_assets_CUR_2021",
+        "original_value_text": "70,392,873",
+        "status": "match"
+      },
+      "CurrentLiabilities": {
+        "ar2024_original": 39304887000.0,
+        "ar2025_restated": 39304887000.0,
+        "original_pdf_page": 127,
+        "original_pdf_path": "data/raw/psx/textile/NML/annual/FY2021.pdf",
+        "original_observation_id": "NML_FY2021_CONSOL_FP_current_liabilities_CUR_2021",
+        "original_value_text": "39,304,887",
+        "status": "match"
+      },
+      "TotalLiabilities": {
+        "ar2024_original": 55244460000.0,
+        "ar2025_restated": 55244460000.0,
+        "original_pdf_page": 127,
+        "original_pdf_path": "data/raw/psx/textile/NML/annual/FY2021.pdf",
+        "original_observation_id": "NML_FY2021_CONSOL_FP_total_liabilities_CUR_2021",
+        "original_value_text": "55,244,460",
+        "status": "match"
+      },
+      "TotalEquity": {
+        "ar2024_original": 120672696000.0,
+        "ar2025_restated": 120672696000.0,
+        "original_pdf_page": 127,
+        "original_pdf_path": "data/raw/psx/textile/NML/annual/FY2021.pdf",
+        "original_observation_id": "NML_FY2021_CONSOL_FP_equity_CUR_2021",
+        "original_value_text": "120,672,696",
+        "status": "match"
+      }
+    },
+    "differences": {},
+    "decision": "Use AR2022 comparative figures as the working prior-period dataset; AR2021 originals are the independent cross-check."
+  },
+  "summary": {
+    "periods_checked": [
+      "FY2021",
+      "FY2022"
+    ],
+    "fields_checked": [
+      "Revenue",
+      "CostOfRevenue",
+      "GrossProfit",
+      "NetIncome",
+      "CurrentAssets",
+      "CurrentLiabilities",
+      "TotalLiabilities",
+      "TotalEquity"
+    ],
+    "currency": "PKR",
+    "basis": "consolidated"
+  }
+}

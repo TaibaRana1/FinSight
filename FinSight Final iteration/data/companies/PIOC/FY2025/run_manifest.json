@@ -1,0 +1,160 @@
+{
+  "ticker": "PIOC",
+  "period": "FY2025",
+  "prior_period": "FY2024",
+  "report_type": "company_report",
+  "basis": "separate",
+  "tier": 3,
+  "generated_at": "2026-12-08T08:23:52.768228+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "PIOC_FY2025_SEPARATE_FP_current_assets_CMP_2024",
+    "PIOC_FY2025_SEPARATE_FP_current_assets_CUR_2025",
+    "PIOC_FY2025_SEPARATE_FP_total_assets_CMP_2024",
+    "PIOC_FY2025_SEPARATE_FP_total_assets_CUR_2025",
+    "PIOC_FY2025_SEPARATE_PL_cost_of_sales_CMP_2024",
+    "PIOC_FY2025_SEPARATE_PL_cost_of_sales_CUR_2025",
+    "PIOC_FY2025_SEPARATE_PL_gross_profit_CMP_2024",
+    "PIOC_FY2025_SEPARATE_PL_gross_profit_CUR_2025",
+    "PIOC_FY2025_SEPARATE_PL_operating_profit_CMP_2024",
+    "PIOC_FY2025_SEPARATE_PL_operating_profit_CUR_2025",
+    "PIOC_FY2025_SEPARATE_PL_profit_after_tax_CMP_2024",
+    "PIOC_FY2025_SEPARATE_PL_profit_after_tax_CUR_2025",
+    "PIOC_FY2025_SEPARATE_PL_revenue_CMP_2024",
+    "PIOC_FY2025_SEPARATE_PL_revenue_CUR_2025"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [],
+  "registry_entry": {
+    "ticker": "PIOC",
+    "name": "Pioneer Cement Limited",
+    "sector": "cement",
+    "period": "FY2025",
+    "prior_period": "FY2024",
+    "basis": "separate",
+    "fiscal_year_end": "2025-06-30",
+    "tier": 3,
+    "eligible": true,
+    "completeness": "partial",
+    "periods_in_report": [
+      "FY2025",
+      "FY2024"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2025 annual report, comparative column",
+      "independent_prior_filing": true
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": true,
+    "source_flags": [],
+    "reasons": [
+      "missing or inconsistent required fields: FY2025 CurrentLiabilities, FY2025 TotalLiabilities, FY2025 TotalEquity, FY2024 CurrentLiabilities, FY2024 TotalLiabilities, FY2024 TotalEquity"
+    ],
+    "field_status": {
+      "FY2025": {
+        "reported": 5,
+        "derived": 0,
+        "missing": 3,
+        "inconsistent": 0
+      },
+      "FY2024": {
+        "reported": 5,
+        "derived": 0,
+        "missing": 3,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 16,
+        "moderate": 2
+      },
+      "pdfs": {
+        "data/raw/psx/cement/PIOC/annual/FY2025.pdf": "archive",
+        "data/raw/psx/cement/PIOC/annual/FY2024.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 18,
+      "text_matched": 18,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": []
+  },
+  "verification_summary": {
+    "total_claims": 12,
+    "supported": 12,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 12,
+    "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
+    "limited_independence_supported": 0,
+    "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/PIOC/FY2025/PIOC_FY2025_annual.json",
+      "sha256": "e4088f954102802b8d838ee81fe1f5d326489ad032b1ad4a18d25d135cd9af03"
+    },
+    "clean_path": {
+      "path": "data/companies/PIOC/FY2025/PIOC_FY2025_cleaned.json",
+      "sha256": "30d5a4e8f1e0e0ac132f65f7c2efb334f2339e9ef71105f85cdfb11e2142462c"
+    },
+    "validation_path": {
+      "path": "data/companies/PIOC/FY2025/PIOC_FY2025_validation.json",
+      "sha256": "64b8383fd350aafc628ed8348360cb19af891a59486443a8cb902072a72e19ea"
+    },
+    "metrics_path": {
+      "path": "data/companies/PIOC/FY2025/PIOC_FY2025_metrics.json",
+      "sha256": "eb27bb94b0fd9df3ead984af3210b141fc7b1d255d215bae340f52a4a56f7681"
+    },
+    "reference_path": {
+      "path": "data/companies/PIOC/FY2025/PIOC_FY2025_independent_reference.json",
+      "sha256": "34b74358c4bdfe0a5a43cd05c38fa231e888e5638d71012c1d7ab26fa8dad804"
+    },
+    "report_txt_path": {
+      "path": "data/companies/PIOC/FY2025/PIOC_FY2025_report.txt",
+      "sha256": "ed972396101f987139a4c6c684d6a74e2c4e9d3fa57bc3bc6cfd580b29c46bc6"
+    },
+    "report_json_path": {
+      "path": "data/companies/PIOC/FY2025/PIOC_FY2025_report.json",
+      "sha256": "9f149299adee8cd04c069e3c27f2f3b39d03b3aecb223dcea5b58034aa58c9bd"
+    },
+    "claims_path": {
+      "path": "data/companies/PIOC/FY2025/PIOC_FY2025_claims.json",
+      "sha256": "8c8dc97e9e77beb373e72323b8ea6c68fa063deaf5aad6226820b552f4743597"
+    },
+    "verification_path": {
+      "path": "data/companies/PIOC/FY2025/PIOC_FY2025_verification.json",
+      "sha256": "ad6865cb00f7bc6ef957c5e7b692692f9804c2a9a7fe115ded1795ff20b68a86"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/PIOC/FY2025/PIOC_FY2025_independent_verification.json",
+      "sha256": "2a6069a473daa9ba4b6ca2eae278a0416e6138c58f24c7fd9234237f918b5a10"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/PIOC/FY2025/PIOC_FY2025_pdf_verification.json",
+      "sha256": "1c6031f33145c5adbc337beca4ab546c730496c2622253044345ba0a4063486f"
+    },
+    "refinement_path": {
+      "path": "data/companies/PIOC/FY2025/PIOC_FY2025_refinement.json",
+      "sha256": "adb74886efd7168abaeb957ee63f9b73dca6f6201e327eff145805012c1ab2d7"
+    },
+    "summary_path": {
+      "path": "data/companies/PIOC/FY2025/PIOC_FY2025_mid2_pipeline_summary.json",
+      "sha256": "0b7a13dee7be71c392fbb191ff539a60a323a05284cba3a46c09d57587ad3c1c"
+    }
+  }
+}

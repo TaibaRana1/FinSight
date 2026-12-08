@@ -1,0 +1,490 @@
+{
+  "label": "FINSIGHT FINANCIAL ANALYSIS REPORT",
+  "disclaimer": "FinSight evidence-grounded analysis report. Not an official filing; not personalized investment advice.",
+  "generation_mode": "multi_agent_deterministic",
+  "mode_note": "Fallback deterministic Writer Agent used (no ANTHROPIC_API_KEY / anthropic package). This is NOT an LLM-generated report.",
+  "generated_at": "2026-12-08T06:45:30.450547+00:00",
+  "company": {
+    "entity": "FCCL",
+    "name": "Fauji Cement Company Limited",
+    "exchange": "PSX",
+    "basis": "separate"
+  },
+  "periods": [
+    "FY2023",
+    "FY2024"
+  ],
+  "comparison": "FY2024 vs FY2023",
+  "currency": "PKR",
+  "period_kind": "annual",
+  "inputs": {
+    "cleaned": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\FCCL\\FY2024\\FCCL_FY2024_cleaned.json",
+    "metrics": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\FCCL\\FY2024\\FCCL_FY2024_metrics.json",
+    "reference": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\FCCL\\FY2024\\FCCL_FY2024_independent_reference.json"
+  },
+  "agents": {
+    "retriever_evidence_ids": 29,
+    "reasoning_insight_count": 5,
+    "consistency": {
+      "issue_count": 1,
+      "unsupported_count": 0,
+      "high_severity": 1
+    },
+    "writer_mode": "multi_agent_deterministic"
+  },
+  "agent_traces": {
+    "reasoning": {
+      "agent": "reasoning",
+      "insights": [
+        {
+          "category": "performance",
+          "text": "Revenue increased by 17.57% in FY2024 versus FY2023 (Python-computed growth; formula=(FY2024 Revenue - FY2023 Revenue) / abs(FY2023 Revenue) * 100).",
+          "evidence_ids": [
+            "FCCL-FY2024-RevenueGrowth",
+            "FCCL-FY2024-Revenue",
+            "FCCL-FY2023-Revenue"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "profitability",
+          "text": "Gross profit margin moved from 30.0% in FY2023 to 32.09% in FY2024 (change +2.09 percentage points).",
+          "evidence_ids": [
+            "FCCL-FY2024-GrossProfitMargin",
+            "FCCL-FY2023-GrossProfitMargin"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "profitability",
+          "text": "Net profit margin moved from 10.93% in FY2023 to 10.28% in FY2024 (change -0.65 percentage points).",
+          "evidence_ids": [
+            "FCCL-FY2024-NetProfitMargin",
+            "FCCL-FY2023-NetProfitMargin"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "solvency",
+          "text": "Debt-to-equity (total liabilities/equity) was 1.01x in FY2024 versus 1.13x in FY2023.",
+          "evidence_ids": [
+            "FCCL-FY2024-DebtToEquity",
+            "FCCL-FY2023-DebtToEquity"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "liquidity",
+          "text": "Current ratio was 0.96x in FY2024 versus 0.81x in FY2023.",
+          "evidence_ids": [
+            "FCCL-FY2024-CurrentRatio",
+            "FCCL-FY2023-CurrentRatio"
+          ],
+          "claim_type": "interpretation"
+        }
+      ],
+      "anomalies": [
+        {
+          "code": "weak_liquidity",
+          "message": "Current ratio below 1.0x indicates current liabilities exceed current assets.",
+          "evidence_ids": [
+            "FCCL-FY2024-CurrentRatio"
+          ]
+        }
+      ],
+      "risk_factors": [
+        {
+          "level": "elevated",
+          "text": "Current ratio below 1.0x indicates current liabilities exceed current assets.",
+          "evidence_ids": [
+            "FCCL-FY2024-CurrentRatio"
+          ]
+        }
+      ],
+      "investment_stance": {
+        "allowed": false,
+        "stance": "no_recommendation",
+        "rationale": "Investment recommendations are withheld unless broader market, peer, and forward-looking evidence packs are available. Current packet is limited to historical annual statements and computed ratios.",
+        "evidence_ids": []
+      },
+      "key_figures": {
+        "revenue_fy2025": {
+          "kind": "source_fact",
+          "entity": "FCCL",
+          "metric": "Revenue",
+          "period": "FY2024",
+          "value": 80026226000.0,
+          "unit": "PKR",
+          "evidence_id": "FCCL-FY2024-Revenue",
+          "source": "AR2024",
+          "pdf_page": 192,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "revenue_fy2024": {
+          "kind": "source_fact",
+          "entity": "FCCL",
+          "metric": "Revenue",
+          "period": "FY2023",
+          "value": 68069282000.0,
+          "unit": "PKR",
+          "evidence_id": "FCCL-FY2023-Revenue",
+          "source": "AR2024",
+          "pdf_page": 192,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "net_income_fy2025": {
+          "kind": "source_fact",
+          "entity": "FCCL",
+          "metric": "NetIncome",
+          "period": "FY2024",
+          "value": 8223116000.0,
+          "unit": "PKR",
+          "evidence_id": "FCCL-FY2024-NetIncome",
+          "source": "AR2024",
+          "pdf_page": 192,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "net_income_fy2024": {
+          "kind": "source_fact",
+          "entity": "FCCL",
+          "metric": "NetIncome",
+          "period": "FY2023",
+          "value": 7439681000.0,
+          "unit": "PKR",
+          "evidence_id": "FCCL-FY2023-NetIncome",
+          "source": "AR2024",
+          "pdf_page": 192,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "revenue_growth_fy2025": {
+          "kind": "computed_metric",
+          "metric": "RevenueGrowth",
+          "period": "FY2024",
+          "value": 17.565844164479362,
+          "rounded": 17.57,
+          "unit": "percent",
+          "formula": "(FY2024 Revenue - FY2023 Revenue) / abs(FY2023 Revenue) * 100",
+          "inputs": [
+            "FCCL-FY2024-Revenue",
+            "FCCL-FY2023-Revenue"
+          ],
+          "evidence_id": "FCCL-FY2024-RevenueGrowth",
+          "source": "computed"
+        },
+        "gross_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "GrossProfitMargin",
+          "period": "FY2024",
+          "value": 32.089986350224734,
+          "rounded": 32.09,
+          "unit": "percent",
+          "formula": "GrossProfit / Revenue * 100",
+          "inputs": [
+            "FCCL-FY2024-GrossProfit",
+            "FCCL-FY2024-Revenue"
+          ],
+          "evidence_id": "FCCL-FY2024-GrossProfitMargin",
+          "source": "computed"
+        },
+        "net_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "NetProfitMargin",
+          "period": "FY2024",
+          "value": 10.275526425549545,
+          "rounded": 10.28,
+          "unit": "percent",
+          "formula": "NetIncome / Revenue * 100",
+          "inputs": [
+            "FCCL-FY2024-NetIncome",
+            "FCCL-FY2024-Revenue"
+          ],
+          "evidence_id": "FCCL-FY2024-NetProfitMargin",
+          "source": "computed"
+        },
+        "debt_to_equity_fy2025": {
+          "kind": "computed_metric",
+          "metric": "DebtToEquity",
+          "period": "FY2024",
+          "value": 1.0114251512894894,
+          "rounded": 1.01,
+          "unit": "ratio",
+          "formula": "TotalLiabilities / TotalEquity",
+          "inputs": [
+            "FCCL-FY2024-TotalLiabilities",
+            "FCCL-FY2024-TotalEquity"
+          ],
+          "evidence_id": "FCCL-FY2024-DebtToEquity",
+          "source": "computed"
+        },
+        "current_ratio_fy2025": {
+          "kind": "computed_metric",
+          "metric": "CurrentRatio",
+          "period": "FY2024",
+          "value": 0.9597477311673012,
+          "rounded": 0.96,
+          "unit": "ratio",
+          "formula": "CurrentAssets / CurrentLiabilities",
+          "inputs": [
+            "FCCL-FY2024-CurrentAssets",
+            "FCCL-FY2024-CurrentLiabilities"
+          ],
+          "evidence_id": "FCCL-FY2024-CurrentRatio",
+          "source": "computed"
+        }
+      }
+    },
+    "consistency": {
+      "agent": "consistency",
+      "passed": false,
+      "issues": [
+        {
+          "code": "weak_liquidity",
+          "severity": "high",
+          "message": "Current ratio below 1.0x indicates current liabilities exceed current assets.",
+          "evidence_ids": [
+            "FCCL-FY2024-CurrentRatio"
+          ]
+        }
+      ],
+      "unsupported_conclusions": [],
+      "cross_source_differences": [],
+      "independence_limited": false,
+      "summary": {
+        "issue_count": 1,
+        "unsupported_count": 0,
+        "high_severity": 1
+      }
+    }
+  },
+  "report_text": "FINSIGHT FINANCIAL ANALYSIS REPORT\nGeneration mode: multi_agent_deterministic\nThis report is produced by FinSight's evidence-grounded pipeline. It is not an official company filing and is not personalized investment advice.\nCompany: Fauji Cement Company Limited (FCCL)\nBasis: separate\nCurrency: PKR\nPeriods covered: FY2024 compared with FY2023\n\n1. Executive Summary\nIn FY2024, Fauji Cement Company Limited reported separate revenue of PKR 80.0 billion [FCCL-FY2024-Revenue] with revenue growth of 17.57% versus FY2023 [FCCL-FY2024-RevenueGrowth]. Net profit margin was 10.28% [FCCL-FY2024-NetProfitMargin] and the current ratio was 0.96x [FCCL-FY2024-CurrentRatio].\n\n2. Company and Reporting Period Overview\nFauji Cement Company Limited (FCCL) is analysed on a separate annual basis in PKR. This report uses FinSight cleaned statement facts and Python-computed ratios only. Quarterly figures are not mixed into the annual comparison.\n\n3. Financial Performance Analysis\nRevenue was PKR 80.0 billion in FY2024 [FCCL-FY2024-Revenue] compared with PKR 68.1 billion in FY2023 [FCCL-FY2023-Revenue]. Profit for the year was PKR 8.2 billion in FY2024 [FCCL-FY2024-NetIncome] compared with PKR 7.4 billion in FY2023 [FCCL-FY2023-NetIncome]. Gross profit margin was 32.09% [FCCL-FY2024-GrossProfitMargin] and net profit margin was 10.28% [FCCL-FY2024-NetProfitMargin] in FY2024.\n\n4. Revenue and Profitability Analysis\nRevenue increased by 17.57% in FY2024 versus FY2023 (Python-computed growth; formula=(FY2024 Revenue - FY2023 Revenue) / abs(FY2023 Revenue) * 100). [FCCL-FY2024-RevenueGrowth FCCL-FY2024-Revenue FCCL-FY2023-Revenue] Gross profit margin moved from 30.0% in FY2023 to 32.09% in FY2024 (change +2.09 percentage points). [FCCL-FY2024-GrossProfitMargin FCCL-FY2023-GrossProfitMargin] Net profit margin moved from 10.93% in FY2023 to 10.28% in FY2024 (change -0.65 percentage points). [FCCL-FY2024-NetProfitMargin FCCL-FY2023-NetProfitMargin]\n\n5. Financial Ratio Analysis\nDebt-to-equity (total liabilities / total equity) was 1.01x in FY2024 [FCCL-FY2024-DebtToEquity], compared with 1.13x in FY2023 [FCCL-FY2023-DebtToEquity]. Current ratio was 0.96x in FY2024 [FCCL-FY2024-CurrentRatio], compared with 0.81x in FY2023 [FCCL-FY2023-CurrentRatio].\n\n6. Year-over-Year Comparisons\nGross profit margin was 32.09% in FY2024 [FCCL-FY2024-GrossProfitMargin], compared with 30.00% in FY2023 [FCCL-FY2023-GrossProfitMargin]. Net profit margin was 10.28% in FY2024 [FCCL-FY2024-NetProfitMargin], compared with 10.93% in FY2023 [FCCL-FY2023-NetProfitMargin]. Revenue increased by 17.57% in FY2024 versus FY2023 (Python-computed growth; formula=(FY2024 Revenue - FY2023 Revenue) / abs(FY2023 Revenue) * 100). Gross profit margin moved from 30.0% in FY2023 to 32.09% in FY2024 (change +2.09 percentage points). Net profit margin moved from 10.93% in FY2023 to 10.28% in FY2024 (change -0.65 percentage points). Debt-to-equity (total liabilities/equity) was 1.01x in FY2024 versus 1.13x in FY2023. Current ratio was 0.96x in FY2024 versus 0.81x in FY2023.\n\n7. Liquidity and Solvency Analysis\nDebt-to-equity (total liabilities/equity) was 1.01x in FY2024 versus 1.13x in FY2023. Current ratio was 0.96x in FY2024 versus 0.81x in FY2023.\n\n8. Risk Assessment\n[elevated] Current ratio below 1.0x indicates current liabilities exceed current assets.\n\n9. Market and Industry Insights\nNo supporting news, market, or industry evidence is available in the current packet. This section is omitted from decision support.\n\n10. Investment Outlook and Recommendations\nNo investment recommendation is issued. Reason: Investment recommendations are withheld unless broader market, peer, and forward-looking evidence packs are available. Current packet is limited to historical annual statements and computed ratios.\n\n11. Limitations and Uncertainty\nAll numerical claims are restricted to FinSight cleaned facts and Python-computed metrics. LLM components (when enabled) may only narrate provided evidence. Derived figures (not printed in the filing, computed from printed lines): FY2024 TotalLiabilities = TotalAssets - TotalEquity; FY2023 TotalLiabilities = TotalAssets - TotalEquity. Consistency note: Current ratio below 1.0x indicates current liabilities exceed current assets.\n\n12. References and Evidence Citations\nFCCL-FY2023-CostOfRevenue, FCCL-FY2023-CurrentAssets, FCCL-FY2023-CurrentLiabilities, FCCL-FY2023-CurrentRatio, FCCL-FY2023-DebtToEquity, FCCL-FY2023-GrossProfit, FCCL-FY2023-GrossProfitMargin, FCCL-FY2023-NetIncome, FCCL-FY2023-NetProfitMargin, FCCL-FY2023-OperatingProfit, FCCL-FY2023-Revenue, FCCL-FY2023-TotalAssets, FCCL-FY2023-TotalEquity, FCCL-FY2023-TotalLiabilities, FCCL-FY2024-CostOfRevenue, FCCL-FY2024-CurrentAssets, FCCL-FY2024-CurrentLiabilities, FCCL-FY2024-CurrentRatio, FCCL-FY2024-DebtToEquity, FCCL-FY2024-GrossProfit, FCCL-FY2024-GrossProfitMargin, FCCL-FY2024-NetIncome, FCCL-FY2024-NetProfitMargin, FCCL-FY2024-OperatingProfit, FCCL-FY2024-Revenue, FCCL-FY2024-RevenueGrowth, FCCL-FY2024-TotalAssets, FCCL-FY2024-TotalEquity, FCCL-FY2024-TotalLiabilities\n",
+  "claims": [
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2024",
+      "value": 80026226000.0,
+      "display": "PKR 80.0 billion",
+      "unit": "PKR",
+      "evidence_id": "FCCL-FY2024-Revenue",
+      "source": "AR2024",
+      "pdf_page": 192
+    },
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2023",
+      "value": 68069282000.0,
+      "display": "PKR 68.1 billion",
+      "unit": "PKR",
+      "evidence_id": "FCCL-FY2023-Revenue",
+      "source": "AR2024",
+      "pdf_page": 192
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2024",
+      "value": 8223116000.0,
+      "display": "PKR 8.2 billion",
+      "unit": "PKR",
+      "evidence_id": "FCCL-FY2024-NetIncome",
+      "source": "AR2024",
+      "pdf_page": 192
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2023",
+      "value": 7439681000.0,
+      "display": "PKR 7.4 billion",
+      "unit": "PKR",
+      "evidence_id": "FCCL-FY2023-NetIncome",
+      "source": "AR2024",
+      "pdf_page": 192
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "RevenueGrowth",
+      "period": "FY2024",
+      "value": 17.57,
+      "raw_value": 17.565844164479362,
+      "display": "17.57%",
+      "unit": "percent",
+      "evidence_id": "FCCL-FY2024-RevenueGrowth",
+      "input_evidence_ids": [
+        "FCCL-FY2024-Revenue",
+        "FCCL-FY2023-Revenue"
+      ],
+      "formula": "(FY2024 Revenue - FY2023 Revenue) / abs(FY2023 Revenue) * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2024",
+      "value": 32.09,
+      "raw_value": 32.089986350224734,
+      "display": "32.09%",
+      "unit": "percent",
+      "evidence_id": "FCCL-FY2024-GrossProfitMargin",
+      "input_evidence_ids": [
+        "FCCL-FY2024-GrossProfit",
+        "FCCL-FY2024-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2023",
+      "value": 30.0,
+      "raw_value": 29.996604048210763,
+      "display": "30.00%",
+      "unit": "percent",
+      "evidence_id": "FCCL-FY2023-GrossProfitMargin",
+      "input_evidence_ids": [
+        "FCCL-FY2023-GrossProfit",
+        "FCCL-FY2023-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2024",
+      "value": 10.28,
+      "raw_value": 10.275526425549545,
+      "display": "10.28%",
+      "unit": "percent",
+      "evidence_id": "FCCL-FY2024-NetProfitMargin",
+      "input_evidence_ids": [
+        "FCCL-FY2024-NetIncome",
+        "FCCL-FY2024-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2023",
+      "value": 10.93,
+      "raw_value": 10.929571726641688,
+      "display": "10.93%",
+      "unit": "percent",
+      "evidence_id": "FCCL-FY2023-NetProfitMargin",
+      "input_evidence_ids": [
+        "FCCL-FY2023-NetIncome",
+        "FCCL-FY2023-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "DebtToEquity",
+      "period": "FY2024",
+      "value": 1.01,
+      "raw_value": 1.0114251512894894,
+      "display": "1.01x",
+      "unit": "ratio",
+      "evidence_id": "FCCL-FY2024-DebtToEquity",
+      "input_evidence_ids": [
+        "FCCL-FY2024-TotalLiabilities",
+        "FCCL-FY2024-TotalEquity"
+      ],
+      "formula": "TotalLiabilities / TotalEquity",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "DebtToEquity",
+      "period": "FY2023",
+      "value": 1.13,
+      "raw_value": 1.1300640911816617,
+      "display": "1.13x",
+      "unit": "ratio",
+      "evidence_id": "FCCL-FY2023-DebtToEquity",
+      "input_evidence_ids": [
+        "FCCL-FY2023-TotalLiabilities",
+        "FCCL-FY2023-TotalEquity"
+      ],
+      "formula": "TotalLiabilities / TotalEquity",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2024",
+      "value": 0.96,
+      "raw_value": 0.9597477311673012,
+      "display": "0.96x",
+      "unit": "ratio",
+      "evidence_id": "FCCL-FY2024-CurrentRatio",
+      "input_evidence_ids": [
+        "FCCL-FY2024-CurrentAssets",
+        "FCCL-FY2024-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2023",
+      "value": 0.81,
+      "raw_value": 0.8121113755800702,
+      "display": "0.81x",
+      "unit": "ratio",
+      "evidence_id": "FCCL-FY2023-CurrentRatio",
+      "input_evidence_ids": [
+        "FCCL-FY2023-CurrentAssets",
+        "FCCL-FY2023-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    }
+  ],
+  "evidence_ids": [
+    "FCCL-FY2024-Revenue",
+    "FCCL-FY2023-Revenue",
+    "FCCL-FY2024-NetIncome",
+    "FCCL-FY2023-NetIncome",
+    "FCCL-FY2024-RevenueGrowth",
+    "FCCL-FY2024-GrossProfitMargin",
+    "FCCL-FY2024-GrossProfit",
+    "FCCL-FY2023-GrossProfitMargin",
+    "FCCL-FY2023-GrossProfit",
+    "FCCL-FY2024-NetProfitMargin",
+    "FCCL-FY2023-NetProfitMargin",
+    "FCCL-FY2024-DebtToEquity",
+    "FCCL-FY2024-TotalLiabilities",
+    "FCCL-FY2024-TotalEquity",
+    "FCCL-FY2023-DebtToEquity",
+    "FCCL-FY2023-TotalLiabilities",
+    "FCCL-FY2023-TotalEquity",
+    "FCCL-FY2024-CurrentRatio",
+    "FCCL-FY2024-CurrentAssets",
+    "FCCL-FY2024-CurrentLiabilities",
+    "FCCL-FY2023-CurrentRatio",
+    "FCCL-FY2023-CurrentAssets",
+    "FCCL-FY2023-CurrentLiabilities"
+  ],
+  "headline_metrics_fy2025": {
+    "RevenueGrowth": 17.57,
+    "GrossProfitMargin": 32.09,
+    "NetProfitMargin": 10.28,
+    "DebtToEquity": 1.01,
+    "CurrentRatio": 0.96
+  },
+  "current_period": "FY2024",
+  "prior_period": "FY2023",
+  "verification_feedback_applied": false,
+  "llm_available": false
+}

@@ -6,6 +6,9 @@ from datetime import datetime, timezone
 from typing import Any
 from uuid import uuid4
 
+from platform_kernel.dossier.interpretation import build_financial_interpretation
+from platform_kernel.dossier.presentation import build_consolidated_presentation
+from platform_kernel.dossier.signal_compaction import compact_signals
 from platform_kernel.dossier.synthesis import (
     build_executive_summary,
     select_attention_findings,
@@ -216,6 +219,39 @@ def assemble_dossier(
         summaries=summaries,
     )
     attention = select_attention_findings(validated, relationships)
+    interpretation = build_financial_interpretation(
+        company_id=company.company_id,
+        findings=validated,
+        module_execution=statuses,
+        summaries=summaries or {},
+    )
+    compaction = compact_signals(
+        validated,
+        company_id=company.company_id,
+        scenarios=synthesis.get("scenarios") or [],
+    )
+    presentation = build_consolidated_presentation(
+        company=company.to_dict(),
+        findings=validated,
+        module_execution=statuses,
+        interpretation=interpretation,
+        scenarios=synthesis.get("scenarios") or [],
+        compaction=compaction,
+        relationships=relationships,
+    )
+    # Additive enrichment of executive_summary from presentation narrative.
+    executive = {
+        **executive,
+        "finding_counts": presentation["executive_intelligence"]["finding_counts"],
+        "scenario_counts_by_classification": presentation["executive_intelligence"][
+            "scenario_counts_by_classification"
+        ],
+        "important_evidence_limitations": presentation["executive_intelligence"][
+            "important_evidence_limitations"
+        ],
+        "narrative_bullets": presentation["executive_intelligence"]["narrative_bullets"],
+        "consolidated_presentation_schema": presentation.get("schema"),
+    }
     legacy_keys = _select_key_findings(
         trust_summaries,
         verification_findings,
@@ -373,11 +409,15 @@ def assemble_dossier(
             "content": {
                 "relationship_count": synthesis.get("relationship_count") or 0,
                 "relationships": relationships,
+                "scenario_count": synthesis.get("scenario_count") or 0,
+                "scenarios": synthesis.get("scenarios") or [],
+                "scenario_methodology": synthesis.get("scenario_methodology") or {},
                 "methodology": synthesis.get("methodology") or {},
                 "note": (
                     "Deterministic synthesis over FindingEnvelope objects. "
                     "Related-family links are not exact metric equivalence. "
-                    "Overlaps are complementary perspectives — not causation or fraud confirmation."
+                    "Overlaps are complementary perspectives — not causation or fraud confirmation. "
+                    "Scenarios classify directional company-vs-peer candidates without claiming causation."
                 ),
             },
         },
@@ -394,6 +434,22 @@ def assemble_dossier(
                     "No unified numerical risk score."
                 ),
             },
+        },
+        "financial_interpretation": {
+            "available": True,
+            "content": interpretation,
+        },
+        "compact_signals": {
+            "available": True,
+            "content": compaction,
+        },
+        "consolidated_presentation": {
+            "available": True,
+            "content": presentation,
+        },
+        "evidence_and_limitations": {
+            "available": True,
+            "content": presentation["evidence_and_limitations"],
         },
         "methodology_and_evidence": {
             "available": True,
@@ -427,6 +483,7 @@ def assemble_dossier(
                     has_causes=bool(causes_findings),
                     has_ccai=bool(peer_anomalies) or bool(company.lanes.get("ccai")),
                     company_id=company.company_id,
+                    lanes=company.lanes,
                     extra=limitations_extra,
                 )
             },
@@ -450,6 +507,8 @@ def assemble_dossier(
         "provenance": provenance or {},
         "synthesis": {
             "relationship_count": synthesis.get("relationship_count") or 0,
+            "scenario_count": synthesis.get("scenario_count") or 0,
+            "compact_group_count": compaction.get("compact_group_count") or 0,
             "methodology": synthesis.get("methodology") or {},
         },
     }
@@ -463,7 +522,8 @@ def _limitations(
     has_causes: bool,
     has_ccai: bool,
     company_id: str,
-    extra: list[str] | None,
+    lanes: dict[str, Any] | None = None,
+    extra: list[str] | None = None,
 ) -> list[str]:
     items = [
         "Statistical anomalies are not proof of fraud or misconduct.",
@@ -491,13 +551,19 @@ def _limitations(
         items.append(
             "Only Phase 14 is_anomaly=yes rows become canonical peer findings; Phase 17 overlays are excluded."
         )
-    if company_id == "SYS" and not has_causes:
+    lane_map = lanes or {}
+    trust_only = (
+        bool(lane_map.get("mid2_trust"))
+        and not bool(lane_map.get("cause_identification"))
+        and not bool(lane_map.get("ccai"))
+    )
+    if trust_only and not has_causes:
         items.append(
-            "Causes analysis is not available for SYS because it is outside the current Tier A research coverage."
+            f"Causes analysis is not available for {company_id} because it is outside the current Tier A research coverage."
         )
-    if company_id == "SYS" and not has_ccai:
+    if trust_only and not has_ccai:
         items.append(
-            "CCAI peer analysis is not available for SYS (no Phase 14 peer participation in this integration)."
+            f"CCAI peer analysis is not available for {company_id} (no Phase 14 peer participation in this integration)."
         )
     if extra:
         items.extend(extra)
@@ -517,7 +583,13 @@ def _select_key_findings(
         if f.get("score_regime") == "claim_support_mid2_independent":
             keys.append(f)
     for f in verification_findings:
-        if f.get("status") in {"contradicted", "unverifiable"}:
+        if f.get("status") in {
+            "contradicted",
+            "unverifiable",
+            "inconclusive",
+            "not_checked",
+            "unavailable",
+        }:
             keys.append(f)
     if not keys and trust_summaries:
         keys.append(trust_summaries[0])

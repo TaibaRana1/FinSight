@@ -1,0 +1,171 @@
+{
+  "ticker": "DGKC",
+  "period": "FY2025",
+  "prior_period": "FY2024",
+  "report_type": "company_report",
+  "basis": "consolidated",
+  "tier": 2,
+  "generated_at": "2026-12-08T06:59:16.596875+00:00",
+  "data_source": "stage_b_corrected_observations",
+  "stage_b_csv": "data/processed/phase15_dataset_remediation/stage_b/corrected_observations.csv",
+  "stage_b_sha256": "5e5c083c107c5162ed9a8990c4ae550bef7f2eaa2bdbadac6b8d352501bb2228",
+  "observation_ids": [
+    "DGKC_FY2025_CONSOL_FP_current_assets_CMP_2024",
+    "DGKC_FY2025_CONSOL_FP_current_assets_CUR_2025",
+    "DGKC_FY2025_CONSOL_FP_current_liabilities_CMP_2024",
+    "DGKC_FY2025_CONSOL_FP_current_liabilities_CUR_2025",
+    "DGKC_FY2025_CONSOL_FP_equity_CMP_2024",
+    "DGKC_FY2025_CONSOL_FP_equity_CUR_2025",
+    "DGKC_FY2025_CONSOL_FP_total_assets_CMP_2024",
+    "DGKC_FY2025_CONSOL_FP_total_assets_CUR_2025",
+    "DGKC_FY2025_CONSOL_PL_cost_of_sales_CMP_2024",
+    "DGKC_FY2025_CONSOL_PL_cost_of_sales_CUR_2025",
+    "DGKC_FY2025_CONSOL_PL_gross_profit_CMP_2024",
+    "DGKC_FY2025_CONSOL_PL_gross_profit_CUR_2025",
+    "DGKC_FY2025_CONSOL_PL_profit_after_tax_CMP_2024",
+    "DGKC_FY2025_CONSOL_PL_profit_after_tax_CUR_2025",
+    "DGKC_FY2025_CONSOL_PL_revenue_CMP_2024",
+    "DGKC_FY2025_CONSOL_PL_revenue_CUR_2025"
+  ],
+  "excluded_rows": [],
+  "loader_notes": [
+    "FY2025 TotalLiabilities derived as TotalAssets - TotalEquity",
+    "FY2024 TotalLiabilities derived as TotalAssets - TotalEquity"
+  ],
+  "registry_entry": {
+    "ticker": "DGKC",
+    "name": "D.G. Khan Cement Company Limited",
+    "sector": "cement",
+    "period": "FY2025",
+    "prior_period": "FY2024",
+    "basis": "consolidated",
+    "fiscal_year_end": "2025-06-30",
+    "tier": 2,
+    "eligible": true,
+    "completeness": "complete_with_derived",
+    "periods_in_report": [
+      "FY2025",
+      "FY2024"
+    ],
+    "history": "two_period",
+    "temporal_verification": {
+      "available": true,
+      "comparative_source": "FY2025 annual report, comparative column",
+      "independent_prior_filing": true
+    },
+    "temporal_checks": true,
+    "independent_prior_filing": true,
+    "source_flags": [],
+    "reasons": [
+      "complete, with derived TotalLiabilities = TotalAssets - TotalEquity"
+    ],
+    "field_status": {
+      "FY2025": {
+        "reported": 7,
+        "derived": 1,
+        "missing": 0,
+        "inconsistent": 0
+      },
+      "FY2024": {
+        "reported": 7,
+        "derived": 1,
+        "missing": 0,
+        "inconsistent": 0
+      }
+    },
+    "derived_fields": [
+      "FY2024 TotalLiabilities",
+      "FY2025 TotalLiabilities"
+    ],
+    "inconsistent_fields": [],
+    "data_source": "stage_b_corrected_observations",
+    "evidence": {
+      "source_grades": {
+        "strong": 14,
+        "moderate": 8
+      },
+      "pdfs": {
+        "data/raw/psx/cement/DGKC/annual/FY2025.pdf": "archive",
+        "data/raw/psx/cement/DGKC/annual/FY2024.pdf": "archive"
+      },
+      "pdf_available": true,
+      "invalid_pages": [],
+      "text_checked": 22,
+      "text_matched": 22,
+      "text_match_rate": 1.0
+    },
+    "loader_notes": [
+      "FY2025 TotalLiabilities derived as TotalAssets - TotalEquity",
+      "FY2024 TotalLiabilities derived as TotalAssets - TotalEquity"
+    ]
+  },
+  "verification_summary": {
+    "total_claims": 17,
+    "supported": 17,
+    "contradicted": 0,
+    "unverifiable": 0,
+    "temporal_flags": 0,
+    "logical_issues": 0,
+    "independent_pdf_supported": 12,
+    "independent_pdf_contradicted": 0,
+    "mixed_evidence_contradicted": 0,
+    "limited_independence_supported": 5,
+    "unverifiable_claims": 0,
+    "input_contradicted_unverifiable": 0,
+    "extraction_errors_detected": 0
+  },
+  "outputs": {
+    "raw_path": {
+      "path": "data/companies/DGKC/FY2025/DGKC_FY2025_annual.json",
+      "sha256": "b5fcf00cf91e95a618324303ad91f7e263fdbd98cb6f0dd5d08f03f5b48bb4cc"
+    },
+    "clean_path": {
+      "path": "data/companies/DGKC/FY2025/DGKC_FY2025_cleaned.json",
+      "sha256": "226bda4dbf14f7cee26d45f1743688c6edea77fd5ce812e01d1aa505b273b1cb"
+    },
+    "validation_path": {
+      "path": "data/companies/DGKC/FY2025/DGKC_FY2025_validation.json",
+      "sha256": "431757a89a8bdf8f660a21806c5dcf1a60b39607e0c0718e7b3df560e5ea6757"
+    },
+    "metrics_path": {
+      "path": "data/companies/DGKC/FY2025/DGKC_FY2025_metrics.json",
+      "sha256": "28b02dbc4a55a0803f84734b437f18f7f5b3dbbfae0a92e555ea106cc97bce65"
+    },
+    "reference_path": {
+      "path": "data/companies/DGKC/FY2025/DGKC_FY2025_independent_reference.json",
+      "sha256": "c4546e9d3bce943782c7d600f56f8b48f8103776460a385aa1a879d33c15aee7"
+    },
+    "report_txt_path": {
+      "path": "data/companies/DGKC/FY2025/DGKC_FY2025_report.txt",
+      "sha256": "6ba74669c623bbede86acaa4d1233c56f3d379daf314cb5c0933f320fb6597cf"
+    },
+    "report_json_path": {
+      "path": "data/companies/DGKC/FY2025/DGKC_FY2025_report.json",
+      "sha256": "951d93c7e1469163638b7179180fbadeb974c8bf40cae944eefeffe86740dd79"
+    },
+    "claims_path": {
+      "path": "data/companies/DGKC/FY2025/DGKC_FY2025_claims.json",
+      "sha256": "b2833e618b3358492edc5040d6b21211d6fddba7d9d04b89a8ce48412bf8f32f"
+    },
+    "verification_path": {
+      "path": "data/companies/DGKC/FY2025/DGKC_FY2025_verification.json",
+      "sha256": "d9c3c236a4cfe619704bcff7ed209a300d506e23d1d05ef898bde8cb79dd16da"
+    },
+    "independent_verification_path": {
+      "path": "data/companies/DGKC/FY2025/DGKC_FY2025_independent_verification.json",
+      "sha256": "9bbb68530c208020c81382d4ed7daec8e6d94df3683713dc60deeb03103c3ced"
+    },
+    "pdf_verification_path": {
+      "path": "data/companies/DGKC/FY2025/DGKC_FY2025_pdf_verification.json",
+      "sha256": "7c541fc5fa216d8d2b404a24f855be1302b06d6e7b3e53ffff1142bfc24a361f"
+    },
+    "refinement_path": {
+      "path": "data/companies/DGKC/FY2025/DGKC_FY2025_refinement.json",
+      "sha256": "c2fb4ce90ede1bf9f5f079139a3818b9b980e83f007739f1c980b638bc644cfd"
+    },
+    "summary_path": {
+      "path": "data/companies/DGKC/FY2025/DGKC_FY2025_mid2_pipeline_summary.json",
+      "sha256": "87794d2b76dd86428f58d3db8c3bddf5775c5096aec0ca5967d79f9bcbeeaac3"
+    }
+  }
+}

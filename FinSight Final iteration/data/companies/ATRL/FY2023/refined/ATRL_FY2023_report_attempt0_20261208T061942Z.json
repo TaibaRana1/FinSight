@@ -1,0 +1,420 @@
+{
+  "label": "FINSIGHT FINANCIAL ANALYSIS REPORT",
+  "disclaimer": "FinSight evidence-grounded analysis report. Not an official filing; not personalized investment advice.",
+  "generation_mode": "multi_agent_deterministic",
+  "mode_note": "Fallback deterministic Writer Agent used (no ANTHROPIC_API_KEY / anthropic package). This is NOT an LLM-generated report.",
+  "generated_at": "2026-12-08T06:19:42.570120+00:00",
+  "company": {
+    "entity": "ATRL",
+    "name": "Attock Refinery Limited",
+    "exchange": "PSX",
+    "basis": "consolidated"
+  },
+  "periods": [
+    "FY2022",
+    "FY2023"
+  ],
+  "comparison": "FY2023 vs FY2022",
+  "currency": "PKR",
+  "period_kind": "annual",
+  "inputs": {
+    "cleaned": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\ATRL\\FY2023\\ATRL_FY2023_cleaned.json",
+    "metrics": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\ATRL\\FY2023\\ATRL_FY2023_metrics.json",
+    "reference": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\ATRL\\FY2023\\ATRL_FY2023_independent_reference.json"
+  },
+  "agents": {
+    "retriever_evidence_ids": 24,
+    "reasoning_insight_count": 4,
+    "consistency": {
+      "issue_count": 0,
+      "unsupported_count": 1,
+      "high_severity": 0
+    },
+    "writer_mode": "multi_agent_deterministic"
+  },
+  "agent_traces": {
+    "reasoning": {
+      "agent": "reasoning",
+      "insights": [
+        {
+          "category": "performance",
+          "text": "Revenue increased by 40.92% in FY2023 versus FY2022 (Python-computed growth; formula=(FY2023 Revenue - FY2022 Revenue) / abs(FY2022 Revenue) * 100).",
+          "evidence_ids": [
+            "ATRL-FY2023-RevenueGrowth",
+            "ATRL-FY2023-Revenue",
+            "ATRL-FY2022-Revenue"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "profitability",
+          "text": "Gross profit margin moved from 7.17% in FY2022 to 12.24% in FY2023 (change +5.07 percentage points).",
+          "evidence_ids": [
+            "ATRL-FY2023-GrossProfitMargin",
+            "ATRL-FY2022-GrossProfitMargin"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "profitability",
+          "text": "Net profit margin moved from 4.94% in FY2022 to 8.3% in FY2023 (change +3.36 percentage points).",
+          "evidence_ids": [
+            "ATRL-FY2023-NetProfitMargin",
+            "ATRL-FY2022-NetProfitMargin"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "liquidity",
+          "text": "Current ratio was 1.47x in FY2023 versus 1.0x in FY2022.",
+          "evidence_ids": [
+            "ATRL-FY2023-CurrentRatio",
+            "ATRL-FY2022-CurrentRatio"
+          ],
+          "claim_type": "interpretation"
+        }
+      ],
+      "anomalies": [],
+      "risk_factors": [
+        {
+          "level": "moderate_disclosure",
+          "text": "No formula-level anomalies detected in the available annual evidence. This does not eliminate operational, currency, concentration, or market risks that are outside the current evidence store.",
+          "evidence_ids": []
+        }
+      ],
+      "investment_stance": {
+        "allowed": true,
+        "stance": "neutral_to_constructive_on_historicals_only",
+        "rationale": "Historical annuals show positive revenue growth and current ratio above 1.0x, but this is not a buy/sell recommendation. Outlook is descriptive of verified historicals only.",
+        "evidence_ids": [
+          "ATRL-FY2023-RevenueGrowth",
+          "ATRL-FY2023-CurrentRatio"
+        ]
+      },
+      "key_figures": {
+        "revenue_fy2025": {
+          "kind": "source_fact",
+          "entity": "ATRL",
+          "metric": "Revenue",
+          "period": "FY2023",
+          "value": 369373093000.0,
+          "unit": "PKR",
+          "evidence_id": "ATRL-FY2023-Revenue",
+          "source": "AR2023",
+          "pdf_page": 194,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "revenue_fy2024": {
+          "kind": "source_fact",
+          "entity": "ATRL",
+          "metric": "Revenue",
+          "period": "FY2022",
+          "value": 262107219000.0,
+          "unit": "PKR",
+          "evidence_id": "ATRL-FY2022-Revenue",
+          "source": "AR2023",
+          "pdf_page": 194,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "net_income_fy2025": {
+          "kind": "source_fact",
+          "entity": "ATRL",
+          "metric": "NetIncome",
+          "period": "FY2023",
+          "value": 30669773000.0,
+          "unit": "PKR",
+          "evidence_id": "ATRL-FY2023-NetIncome",
+          "source": "AR2023",
+          "pdf_page": 194,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "net_income_fy2024": {
+          "kind": "source_fact",
+          "entity": "ATRL",
+          "metric": "NetIncome",
+          "period": "FY2022",
+          "value": 12952238000.0,
+          "unit": "PKR",
+          "evidence_id": "ATRL-FY2022-NetIncome",
+          "source": "AR2023",
+          "pdf_page": 194,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "revenue_growth_fy2025": {
+          "kind": "computed_metric",
+          "metric": "RevenueGrowth",
+          "period": "FY2023",
+          "value": 40.92442566414014,
+          "rounded": 40.92,
+          "unit": "percent",
+          "formula": "(FY2023 Revenue - FY2022 Revenue) / abs(FY2022 Revenue) * 100",
+          "inputs": [
+            "ATRL-FY2023-Revenue",
+            "ATRL-FY2022-Revenue"
+          ],
+          "evidence_id": "ATRL-FY2023-RevenueGrowth",
+          "source": "computed"
+        },
+        "gross_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "GrossProfitMargin",
+          "period": "FY2023",
+          "value": 12.237008557631999,
+          "rounded": 12.24,
+          "unit": "percent",
+          "formula": "GrossProfit / Revenue * 100",
+          "inputs": [
+            "ATRL-FY2023-GrossProfit",
+            "ATRL-FY2023-Revenue"
+          ],
+          "evidence_id": "ATRL-FY2023-GrossProfitMargin",
+          "source": "computed"
+        },
+        "net_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "NetProfitMargin",
+          "period": "FY2023",
+          "value": 8.303196302390115,
+          "rounded": 8.3,
+          "unit": "percent",
+          "formula": "NetIncome / Revenue * 100",
+          "inputs": [
+            "ATRL-FY2023-NetIncome",
+            "ATRL-FY2023-Revenue"
+          ],
+          "evidence_id": "ATRL-FY2023-NetProfitMargin",
+          "source": "computed"
+        },
+        "debt_to_equity_fy2025": null,
+        "current_ratio_fy2025": {
+          "kind": "computed_metric",
+          "metric": "CurrentRatio",
+          "period": "FY2023",
+          "value": 1.4667576790439518,
+          "rounded": 1.47,
+          "unit": "ratio",
+          "formula": "CurrentAssets / CurrentLiabilities",
+          "inputs": [
+            "ATRL-FY2023-CurrentAssets",
+            "ATRL-FY2023-CurrentLiabilities"
+          ],
+          "evidence_id": "ATRL-FY2023-CurrentRatio",
+          "source": "computed"
+        }
+      }
+    },
+    "consistency": {
+      "agent": "consistency",
+      "passed": false,
+      "issues": [],
+      "unsupported_conclusions": [
+        {
+          "code": "missing_required_evidence",
+          "period": "FY2023",
+          "metric": "DebtToEquity",
+          "message": "Missing metric evidence for FY2023 DebtToEquity."
+        }
+      ],
+      "cross_source_differences": [],
+      "independence_limited": false,
+      "summary": {
+        "issue_count": 0,
+        "unsupported_count": 1,
+        "high_severity": 0
+      }
+    }
+  },
+  "report_text": "FINSIGHT FINANCIAL ANALYSIS REPORT\nGeneration mode: multi_agent_deterministic\nThis report is produced by FinSight's evidence-grounded pipeline. It is not an official company filing and is not personalized investment advice.\nCompany: Attock Refinery Limited (ATRL)\nBasis: consolidated\nCurrency: PKR\nPeriods covered: FY2023 compared with FY2022\n\n1. Executive Summary\nIn FY2023, Attock Refinery Limited reported consolidated revenue of PKR 369.4 billion [ATRL-FY2023-Revenue] with revenue growth of 40.92% versus FY2022 [ATRL-FY2023-RevenueGrowth]. Net profit margin was 8.30% [ATRL-FY2023-NetProfitMargin] and the current ratio was 1.47x [ATRL-FY2023-CurrentRatio].\n\n2. Company and Reporting Period Overview\nAttock Refinery Limited (ATRL) is analysed on a consolidated annual basis in PKR. This report uses FinSight cleaned statement facts and Python-computed ratios only. Quarterly figures are not mixed into the annual comparison.\n\n3. Financial Performance Analysis\nRevenue was PKR 369.4 billion in FY2023 [ATRL-FY2023-Revenue] compared with PKR 262.1 billion in FY2022 [ATRL-FY2022-Revenue]. Profit for the year was PKR 30.7 billion in FY2023 [ATRL-FY2023-NetIncome] compared with PKR 13.0 billion in FY2022 [ATRL-FY2022-NetIncome]. Gross profit margin was 12.24% [ATRL-FY2023-GrossProfitMargin] and net profit margin was 8.30% [ATRL-FY2023-NetProfitMargin] in FY2023.\n\n4. Revenue and Profitability Analysis\nRevenue increased by 40.92% in FY2023 versus FY2022 (Python-computed growth; formula=(FY2023 Revenue - FY2022 Revenue) / abs(FY2022 Revenue) * 100). [ATRL-FY2023-RevenueGrowth ATRL-FY2023-Revenue ATRL-FY2022-Revenue] Gross profit margin moved from 7.17% in FY2022 to 12.24% in FY2023 (change +5.07 percentage points). [ATRL-FY2023-GrossProfitMargin ATRL-FY2022-GrossProfitMargin] Net profit margin moved from 4.94% in FY2022 to 8.3% in FY2023 (change +3.36 percentage points). [ATRL-FY2023-NetProfitMargin ATRL-FY2022-NetProfitMargin]\n\n5. Financial Ratio Analysis\nCurrent ratio was 1.47x in FY2023 [ATRL-FY2023-CurrentRatio], compared with 1.00x in FY2022 [ATRL-FY2022-CurrentRatio].\n\n6. Year-over-Year Comparisons\nGross profit margin was 12.24% in FY2023 [ATRL-FY2023-GrossProfitMargin], compared with 7.17% in FY2022 [ATRL-FY2022-GrossProfitMargin]. Net profit margin was 8.30% in FY2023 [ATRL-FY2023-NetProfitMargin], compared with 4.94% in FY2022 [ATRL-FY2022-NetProfitMargin]. Revenue increased by 40.92% in FY2023 versus FY2022 (Python-computed growth; formula=(FY2023 Revenue - FY2022 Revenue) / abs(FY2022 Revenue) * 100). Gross profit margin moved from 7.17% in FY2022 to 12.24% in FY2023 (change +5.07 percentage points). Net profit margin moved from 4.94% in FY2022 to 8.3% in FY2023 (change +3.36 percentage points). Current ratio was 1.47x in FY2023 versus 1.0x in FY2022.\n\n7. Liquidity and Solvency Analysis\nCurrent ratio was 1.47x in FY2023 versus 1.0x in FY2022.\n\n8. Risk Assessment\n[moderate_disclosure] No formula-level anomalies detected in the available annual evidence. This does not eliminate operational, currency, concentration, or market risks that are outside the current evidence store.\n\n9. Market and Industry Insights\nNo supporting news, market, or industry evidence is available in the current packet. This section is omitted from decision support.\n\n10. Investment Outlook and Recommendations\nStance: neutral_to_constructive_on_historicals_only. Historical annuals show positive revenue growth and current ratio above 1.0x, but this is not a buy/sell recommendation. Outlook is descriptive of verified historicals only. Evidence: ATRL-FY2023-RevenueGrowth, ATRL-FY2023-CurrentRatio.\n\n11. Limitations and Uncertainty\nAll numerical claims are restricted to FinSight cleaned facts and Python-computed metrics. LLM components (when enabled) may only narrate provided evidence. Figures not available from the source data and excluded from analysis (not treated as zero): FY2023 TotalLiabilities (missing); FY2023 TotalEquity (missing); FY2022 TotalLiabilities (missing); FY2022 TotalEquity (missing). Ratios not computed: FY2023 DebtToEquity. Unsupported/missing: Missing metric evidence for FY2023 DebtToEquity.\n\n12. References and Evidence Citations\nATRL-FY2022-CostOfRevenue, ATRL-FY2022-CurrentAssets, ATRL-FY2022-CurrentLiabilities, ATRL-FY2022-CurrentRatio, ATRL-FY2022-DebtToEquity, ATRL-FY2022-GrossProfit, ATRL-FY2022-GrossProfitMargin, ATRL-FY2022-NetIncome, ATRL-FY2022-NetProfitMargin, ATRL-FY2022-OperatingProfit, ATRL-FY2022-Revenue, ATRL-FY2022-TotalAssets, ATRL-FY2023-CostOfRevenue, ATRL-FY2023-CurrentAssets, ATRL-FY2023-CurrentLiabilities, ATRL-FY2023-CurrentRatio, ATRL-FY2023-GrossProfit, ATRL-FY2023-GrossProfitMargin, ATRL-FY2023-NetIncome, ATRL-FY2023-NetProfitMargin, ATRL-FY2023-OperatingProfit, ATRL-FY2023-Revenue, ATRL-FY2023-RevenueGrowth, ATRL-FY2023-TotalAssets\n",
+  "claims": [
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2023",
+      "value": 369373093000.0,
+      "display": "PKR 369.4 billion",
+      "unit": "PKR",
+      "evidence_id": "ATRL-FY2023-Revenue",
+      "source": "AR2023",
+      "pdf_page": 194
+    },
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2022",
+      "value": 262107219000.0,
+      "display": "PKR 262.1 billion",
+      "unit": "PKR",
+      "evidence_id": "ATRL-FY2022-Revenue",
+      "source": "AR2023",
+      "pdf_page": 194
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2023",
+      "value": 30669773000.0,
+      "display": "PKR 30.7 billion",
+      "unit": "PKR",
+      "evidence_id": "ATRL-FY2023-NetIncome",
+      "source": "AR2023",
+      "pdf_page": 194
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2022",
+      "value": 12952238000.0,
+      "display": "PKR 13.0 billion",
+      "unit": "PKR",
+      "evidence_id": "ATRL-FY2022-NetIncome",
+      "source": "AR2023",
+      "pdf_page": 194
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "RevenueGrowth",
+      "period": "FY2023",
+      "value": 40.92,
+      "raw_value": 40.92442566414014,
+      "display": "40.92%",
+      "unit": "percent",
+      "evidence_id": "ATRL-FY2023-RevenueGrowth",
+      "input_evidence_ids": [
+        "ATRL-FY2023-Revenue",
+        "ATRL-FY2022-Revenue"
+      ],
+      "formula": "(FY2023 Revenue - FY2022 Revenue) / abs(FY2022 Revenue) * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2023",
+      "value": 12.24,
+      "raw_value": 12.237008557631999,
+      "display": "12.24%",
+      "unit": "percent",
+      "evidence_id": "ATRL-FY2023-GrossProfitMargin",
+      "input_evidence_ids": [
+        "ATRL-FY2023-GrossProfit",
+        "ATRL-FY2023-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2022",
+      "value": 7.17,
+      "raw_value": 7.173267516908796,
+      "display": "7.17%",
+      "unit": "percent",
+      "evidence_id": "ATRL-FY2022-GrossProfitMargin",
+      "input_evidence_ids": [
+        "ATRL-FY2022-GrossProfit",
+        "ATRL-FY2022-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2023",
+      "value": 8.3,
+      "raw_value": 8.303196302390115,
+      "display": "8.30%",
+      "unit": "percent",
+      "evidence_id": "ATRL-FY2023-NetProfitMargin",
+      "input_evidence_ids": [
+        "ATRL-FY2023-NetIncome",
+        "ATRL-FY2023-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2022",
+      "value": 4.94,
+      "raw_value": 4.941580033322165,
+      "display": "4.94%",
+      "unit": "percent",
+      "evidence_id": "ATRL-FY2022-NetProfitMargin",
+      "input_evidence_ids": [
+        "ATRL-FY2022-NetIncome",
+        "ATRL-FY2022-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2023",
+      "value": 1.47,
+      "raw_value": 1.4667576790439518,
+      "display": "1.47x",
+      "unit": "ratio",
+      "evidence_id": "ATRL-FY2023-CurrentRatio",
+      "input_evidence_ids": [
+        "ATRL-FY2023-CurrentAssets",
+        "ATRL-FY2023-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "CurrentRatio",
+      "period": "FY2022",
+      "value": 1.0,
+      "raw_value": 0.9998676461686664,
+      "display": "1.00x",
+      "unit": "ratio",
+      "evidence_id": "ATRL-FY2022-CurrentRatio",
+      "input_evidence_ids": [
+        "ATRL-FY2022-CurrentAssets",
+        "ATRL-FY2022-CurrentLiabilities"
+      ],
+      "formula": "CurrentAssets / CurrentLiabilities",
+      "source": "computed"
+    }
+  ],
+  "evidence_ids": [
+    "ATRL-FY2023-Revenue",
+    "ATRL-FY2022-Revenue",
+    "ATRL-FY2023-NetIncome",
+    "ATRL-FY2022-NetIncome",
+    "ATRL-FY2023-RevenueGrowth",
+    "ATRL-FY2023-GrossProfitMargin",
+    "ATRL-FY2023-GrossProfit",
+    "ATRL-FY2022-GrossProfitMargin",
+    "ATRL-FY2022-GrossProfit",
+    "ATRL-FY2023-NetProfitMargin",
+    "ATRL-FY2022-NetProfitMargin",
+    "ATRL-FY2023-CurrentRatio",
+    "ATRL-FY2023-CurrentAssets",
+    "ATRL-FY2023-CurrentLiabilities",
+    "ATRL-FY2022-CurrentRatio",
+    "ATRL-FY2022-CurrentAssets",
+    "ATRL-FY2022-CurrentLiabilities"
+  ],
+  "headline_metrics_fy2025": {
+    "RevenueGrowth": 40.92,
+    "GrossProfitMargin": 12.24,
+    "NetProfitMargin": 8.3,
+    "DebtToEquity": null,
+    "CurrentRatio": 1.47
+  },
+  "current_period": "FY2023",
+  "prior_period": "FY2022",
+  "verification_feedback_applied": false,
+  "llm_available": false
+}

@@ -1,0 +1,436 @@
+{
+  "label": "FINSIGHT FINANCIAL ANALYSIS REPORT",
+  "disclaimer": "FinSight evidence-grounded analysis report. Not an official filing; not personalized investment advice.",
+  "generation_mode": "multi_agent_deterministic",
+  "mode_note": "Fallback deterministic Writer Agent used (no ANTHROPIC_API_KEY / anthropic package). This is NOT an LLM-generated report.",
+  "generated_at": "2026-12-08T00:24:10.357722+00:00",
+  "company": {
+    "entity": "FATIMA",
+    "name": "Fatima Fertilizer Company Limited",
+    "exchange": "PSX",
+    "basis": "consolidated"
+  },
+  "periods": [
+    "FY2022",
+    "FY2023"
+  ],
+  "comparison": "FY2023 vs FY2022",
+  "currency": "PKR",
+  "period_kind": "annual",
+  "inputs": {
+    "cleaned": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\FATIMA\\FY2023\\FATIMA_FY2023_cleaned.json",
+    "metrics": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\FATIMA\\FY2023\\FATIMA_FY2023_metrics.json",
+    "reference": "C:\\Users\\fatima.tariq\\Music\\FinSight\\FinSight Final iteration\\data\\companies\\FATIMA\\FY2023\\FATIMA_FY2023_independent_reference.json"
+  },
+  "agents": {
+    "retriever_evidence_ids": 24,
+    "reasoning_insight_count": 4,
+    "consistency": {
+      "issue_count": 1,
+      "unsupported_count": 1,
+      "high_severity": 1
+    },
+    "writer_mode": "multi_agent_deterministic"
+  },
+  "agent_traces": {
+    "reasoning": {
+      "agent": "reasoning",
+      "insights": [
+        {
+          "category": "performance",
+          "text": "Revenue increased by 47.37% in FY2023 versus FY2022 (Python-computed growth; formula=(FY2023 Revenue - FY2022 Revenue) / abs(FY2022 Revenue) * 100).",
+          "evidence_ids": [
+            "FATIMA-FY2023-RevenueGrowth",
+            "FATIMA-FY2023-Revenue",
+            "FATIMA-FY2022-Revenue"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "profitability",
+          "text": "Gross profit margin moved from 32.98% in FY2022 to 31.51% in FY2023 (change -1.47 percentage points).",
+          "evidence_ids": [
+            "FATIMA-FY2023-GrossProfitMargin",
+            "FATIMA-FY2022-GrossProfitMargin"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "profitability",
+          "text": "Net profit margin moved from 9.21% in FY2022 to 9.77% in FY2023 (change +0.56 percentage points).",
+          "evidence_ids": [
+            "FATIMA-FY2023-NetProfitMargin",
+            "FATIMA-FY2022-NetProfitMargin"
+          ],
+          "claim_type": "interpretation"
+        },
+        {
+          "category": "solvency",
+          "text": "Debt-to-equity (total liabilities/equity) was 5.17x in FY2023 versus 5.1x in FY2022.",
+          "evidence_ids": [
+            "FATIMA-FY2023-DebtToEquity",
+            "FATIMA-FY2022-DebtToEquity"
+          ],
+          "claim_type": "interpretation"
+        }
+      ],
+      "anomalies": [
+        {
+          "code": "high_leverage",
+          "message": "Debt-to-equity above 2.0x may indicate elevated leverage risk.",
+          "evidence_ids": [
+            "FATIMA-FY2023-DebtToEquity"
+          ]
+        }
+      ],
+      "risk_factors": [
+        {
+          "level": "elevated",
+          "text": "Debt-to-equity above 2.0x may indicate elevated leverage risk.",
+          "evidence_ids": [
+            "FATIMA-FY2023-DebtToEquity"
+          ]
+        }
+      ],
+      "investment_stance": {
+        "allowed": false,
+        "stance": "no_recommendation",
+        "rationale": "Investment recommendations are withheld unless broader market, peer, and forward-looking evidence packs are available. Current packet is limited to historical annual statements and computed ratios.",
+        "evidence_ids": []
+      },
+      "key_figures": {
+        "revenue_fy2025": {
+          "kind": "source_fact",
+          "entity": "FATIMA",
+          "metric": "Revenue",
+          "period": "FY2023",
+          "value": 235423342000.0,
+          "unit": "PKR",
+          "evidence_id": "FATIMA-FY2023-Revenue",
+          "source": "AR2023",
+          "pdf_page": 94,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "revenue_fy2024": {
+          "kind": "source_fact",
+          "entity": "FATIMA",
+          "metric": "Revenue",
+          "period": "FY2022",
+          "value": 159745182000.0,
+          "unit": "PKR",
+          "evidence_id": "FATIMA-FY2022-Revenue",
+          "source": "AR2023",
+          "pdf_page": 94,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "net_income_fy2025": {
+          "kind": "source_fact",
+          "entity": "FATIMA",
+          "metric": "NetIncome",
+          "period": "FY2023",
+          "value": 23008416000.0,
+          "unit": "PKR",
+          "evidence_id": "FATIMA-FY2023-NetIncome",
+          "source": "AR2023",
+          "pdf_page": 94,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "net_income_fy2024": {
+          "kind": "source_fact",
+          "entity": "FATIMA",
+          "metric": "NetIncome",
+          "period": "FY2022",
+          "value": 14713775000.0,
+          "unit": "PKR",
+          "evidence_id": "FATIMA-FY2022-NetIncome",
+          "source": "AR2023",
+          "pdf_page": 94,
+          "provenance": "reported",
+          "unit_scale_factor": 1000.0
+        },
+        "revenue_growth_fy2025": {
+          "kind": "computed_metric",
+          "metric": "RevenueGrowth",
+          "period": "FY2023",
+          "value": 47.37429890060784,
+          "rounded": 47.37,
+          "unit": "percent",
+          "formula": "(FY2023 Revenue - FY2022 Revenue) / abs(FY2022 Revenue) * 100",
+          "inputs": [
+            "FATIMA-FY2023-Revenue",
+            "FATIMA-FY2022-Revenue"
+          ],
+          "evidence_id": "FATIMA-FY2023-RevenueGrowth",
+          "source": "computed"
+        },
+        "gross_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "GrossProfitMargin",
+          "period": "FY2023",
+          "value": 31.510438331981543,
+          "rounded": 31.51,
+          "unit": "percent",
+          "formula": "GrossProfit / Revenue * 100",
+          "inputs": [
+            "FATIMA-FY2023-GrossProfit",
+            "FATIMA-FY2023-Revenue"
+          ],
+          "evidence_id": "FATIMA-FY2023-GrossProfitMargin",
+          "source": "computed"
+        },
+        "net_margin_fy2025": {
+          "kind": "computed_metric",
+          "metric": "NetProfitMargin",
+          "period": "FY2023",
+          "value": 9.773209319235644,
+          "rounded": 9.77,
+          "unit": "percent",
+          "formula": "NetIncome / Revenue * 100",
+          "inputs": [
+            "FATIMA-FY2023-NetIncome",
+            "FATIMA-FY2023-Revenue"
+          ],
+          "evidence_id": "FATIMA-FY2023-NetProfitMargin",
+          "source": "computed"
+        },
+        "debt_to_equity_fy2025": {
+          "kind": "computed_metric",
+          "metric": "DebtToEquity",
+          "period": "FY2023",
+          "value": 5.169876810078269,
+          "rounded": 5.17,
+          "unit": "ratio",
+          "formula": "TotalLiabilities / TotalEquity",
+          "inputs": [
+            "FATIMA-FY2023-TotalLiabilities",
+            "FATIMA-FY2023-TotalEquity"
+          ],
+          "evidence_id": "FATIMA-FY2023-DebtToEquity",
+          "source": "computed"
+        },
+        "current_ratio_fy2025": null
+      }
+    },
+    "consistency": {
+      "agent": "consistency",
+      "passed": false,
+      "issues": [
+        {
+          "code": "high_leverage",
+          "severity": "high",
+          "message": "Debt-to-equity above 2.0x may indicate elevated leverage risk.",
+          "evidence_ids": [
+            "FATIMA-FY2023-DebtToEquity"
+          ]
+        }
+      ],
+      "unsupported_conclusions": [
+        {
+          "code": "missing_required_evidence",
+          "period": "FY2023",
+          "metric": "CurrentRatio",
+          "message": "Missing metric evidence for FY2023 CurrentRatio."
+        }
+      ],
+      "cross_source_differences": [],
+      "independence_limited": true,
+      "summary": {
+        "issue_count": 1,
+        "unsupported_count": 1,
+        "high_severity": 1
+      }
+    }
+  },
+  "report_text": "FINSIGHT FINANCIAL ANALYSIS REPORT\nGeneration mode: multi_agent_deterministic\nThis report is produced by FinSight's evidence-grounded pipeline. It is not an official company filing and is not personalized investment advice.\nCompany: Fatima Fertilizer Company Limited (FATIMA)\nBasis: consolidated\nCurrency: PKR\nPeriods covered: FY2023 compared with FY2022\n\n1. Executive Summary\nIn FY2023, Fatima Fertilizer Company Limited reported consolidated revenue of PKR 235.4 billion [FATIMA-FY2023-Revenue] with revenue growth of 47.37% versus FY2022 [FATIMA-FY2023-RevenueGrowth].\n\n2. Company and Reporting Period Overview\nFatima Fertilizer Company Limited (FATIMA) is analysed on a consolidated annual basis in PKR. This report uses FinSight cleaned statement facts and Python-computed ratios only. Quarterly figures are not mixed into the annual comparison.\n\n3. Financial Performance Analysis\nRevenue was PKR 235.4 billion in FY2023 [FATIMA-FY2023-Revenue] compared with PKR 159.7 billion in FY2022 [FATIMA-FY2022-Revenue]. Profit for the year was PKR 23.0 billion in FY2023 [FATIMA-FY2023-NetIncome] compared with PKR 14.7 billion in FY2022 [FATIMA-FY2022-NetIncome]. Gross profit margin was 31.51% [FATIMA-FY2023-GrossProfitMargin] and net profit margin was 9.77% [FATIMA-FY2023-NetProfitMargin] in FY2023.\n\n4. Revenue and Profitability Analysis\nRevenue increased by 47.37% in FY2023 versus FY2022 (Python-computed growth; formula=(FY2023 Revenue - FY2022 Revenue) / abs(FY2022 Revenue) * 100). [FATIMA-FY2023-RevenueGrowth FATIMA-FY2023-Revenue FATIMA-FY2022-Revenue] Gross profit margin moved from 32.98% in FY2022 to 31.51% in FY2023 (change -1.47 percentage points). [FATIMA-FY2023-GrossProfitMargin FATIMA-FY2022-GrossProfitMargin] Net profit margin moved from 9.21% in FY2022 to 9.77% in FY2023 (change +0.56 percentage points). [FATIMA-FY2023-NetProfitMargin FATIMA-FY2022-NetProfitMargin]\n\n5. Financial Ratio Analysis\nDebt-to-equity (total liabilities / total equity) was 5.17x in FY2023 [FATIMA-FY2023-DebtToEquity], compared with 5.10x in FY2022 [FATIMA-FY2022-DebtToEquity].\n\n6. Year-over-Year Comparisons\nGross profit margin was 31.51% in FY2023 [FATIMA-FY2023-GrossProfitMargin], compared with 32.98% in FY2022 [FATIMA-FY2022-GrossProfitMargin]. Net profit margin was 9.77% in FY2023 [FATIMA-FY2023-NetProfitMargin], compared with 9.21% in FY2022 [FATIMA-FY2022-NetProfitMargin]. Revenue increased by 47.37% in FY2023 versus FY2022 (Python-computed growth; formula=(FY2023 Revenue - FY2022 Revenue) / abs(FY2022 Revenue) * 100). Gross profit margin moved from 32.98% in FY2022 to 31.51% in FY2023 (change -1.47 percentage points). Net profit margin moved from 9.21% in FY2022 to 9.77% in FY2023 (change +0.56 percentage points). Debt-to-equity (total liabilities/equity) was 5.17x in FY2023 versus 5.1x in FY2022.\n\n7. Liquidity and Solvency Analysis\nDebt-to-equity (total liabilities/equity) was 5.17x in FY2023 versus 5.1x in FY2022.\n\n8. Risk Assessment\n[elevated] Debt-to-equity above 2.0x may indicate elevated leverage risk.\n\n9. Market and Industry Insights\nNo supporting news, market, or industry evidence is available in the current packet. This section is omitted from decision support.\n\n10. Investment Outlook and Recommendations\nNo investment recommendation is issued. Reason: Investment recommendations are withheld unless broader market, peer, and forward-looking evidence packs are available. Current packet is limited to historical annual statements and computed ratios.\n\n11. Limitations and Uncertainty\nAll numerical claims are restricted to FinSight cleaned facts and Python-computed metrics. LLM components (when enabled) may only narrate provided evidence. Independent reference coverage is partial (FY2023 still tied to the same annual filing family). Derived figures (not printed in the filing, computed from printed lines): FY2023 TotalLiabilities = TotalAssets - TotalEquity; FY2022 TotalLiabilities = TotalAssets - TotalEquity. Figures not available from the source data and excluded from analysis (not treated as zero): FY2023 CurrentLiabilities (missing); FY2022 CurrentLiabilities (missing). Ratios not computed: FY2023 CurrentRatio. Consistency note: Debt-to-equity above 2.0x may indicate elevated leverage risk. Unsupported/missing: Missing metric evidence for FY2023 CurrentRatio.\n\n12. References and Evidence Citations\nFATIMA-FY2022-CostOfRevenue, FATIMA-FY2022-CurrentAssets, FATIMA-FY2022-CurrentRatio, FATIMA-FY2022-DebtToEquity, FATIMA-FY2022-GrossProfit, FATIMA-FY2022-GrossProfitMargin, FATIMA-FY2022-NetIncome, FATIMA-FY2022-NetProfitMargin, FATIMA-FY2022-Revenue, FATIMA-FY2022-TotalAssets, FATIMA-FY2022-TotalEquity, FATIMA-FY2022-TotalLiabilities, FATIMA-FY2023-CostOfRevenue, FATIMA-FY2023-CurrentAssets, FATIMA-FY2023-DebtToEquity, FATIMA-FY2023-GrossProfit, FATIMA-FY2023-GrossProfitMargin, FATIMA-FY2023-NetIncome, FATIMA-FY2023-NetProfitMargin, FATIMA-FY2023-Revenue, FATIMA-FY2023-RevenueGrowth, FATIMA-FY2023-TotalAssets, FATIMA-FY2023-TotalEquity, FATIMA-FY2023-TotalLiabilities\n",
+  "claims": [
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2023",
+      "value": 235423342000.0,
+      "display": "PKR 235.4 billion",
+      "unit": "PKR",
+      "evidence_id": "FATIMA-FY2023-Revenue",
+      "source": "AR2023",
+      "pdf_page": 94
+    },
+    {
+      "kind": "source_fact",
+      "metric": "Revenue",
+      "period": "FY2022",
+      "value": 159745182000.0,
+      "display": "PKR 159.7 billion",
+      "unit": "PKR",
+      "evidence_id": "FATIMA-FY2022-Revenue",
+      "source": "AR2023",
+      "pdf_page": 94
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2023",
+      "value": 23008416000.0,
+      "display": "PKR 23.0 billion",
+      "unit": "PKR",
+      "evidence_id": "FATIMA-FY2023-NetIncome",
+      "source": "AR2023",
+      "pdf_page": 94
+    },
+    {
+      "kind": "source_fact",
+      "metric": "NetIncome",
+      "period": "FY2022",
+      "value": 14713775000.0,
+      "display": "PKR 14.7 billion",
+      "unit": "PKR",
+      "evidence_id": "FATIMA-FY2022-NetIncome",
+      "source": "AR2023",
+      "pdf_page": 94
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "RevenueGrowth",
+      "period": "FY2023",
+      "value": 47.37,
+      "raw_value": 47.37429890060784,
+      "display": "47.37%",
+      "unit": "percent",
+      "evidence_id": "FATIMA-FY2023-RevenueGrowth",
+      "input_evidence_ids": [
+        "FATIMA-FY2023-Revenue",
+        "FATIMA-FY2022-Revenue"
+      ],
+      "formula": "(FY2023 Revenue - FY2022 Revenue) / abs(FY2022 Revenue) * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2023",
+      "value": 31.51,
+      "raw_value": 31.510438331981543,
+      "display": "31.51%",
+      "unit": "percent",
+      "evidence_id": "FATIMA-FY2023-GrossProfitMargin",
+      "input_evidence_ids": [
+        "FATIMA-FY2023-GrossProfit",
+        "FATIMA-FY2023-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "GrossProfitMargin",
+      "period": "FY2022",
+      "value": 32.98,
+      "raw_value": 32.97617263974822,
+      "display": "32.98%",
+      "unit": "percent",
+      "evidence_id": "FATIMA-FY2022-GrossProfitMargin",
+      "input_evidence_ids": [
+        "FATIMA-FY2022-GrossProfit",
+        "FATIMA-FY2022-Revenue"
+      ],
+      "formula": "GrossProfit / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2023",
+      "value": 9.77,
+      "raw_value": 9.773209319235644,
+      "display": "9.77%",
+      "unit": "percent",
+      "evidence_id": "FATIMA-FY2023-NetProfitMargin",
+      "input_evidence_ids": [
+        "FATIMA-FY2023-NetIncome",
+        "FATIMA-FY2023-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "NetProfitMargin",
+      "period": "FY2022",
+      "value": 9.21,
+      "raw_value": 9.210778576095022,
+      "display": "9.21%",
+      "unit": "percent",
+      "evidence_id": "FATIMA-FY2022-NetProfitMargin",
+      "input_evidence_ids": [
+        "FATIMA-FY2022-NetIncome",
+        "FATIMA-FY2022-Revenue"
+      ],
+      "formula": "NetIncome / Revenue * 100",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "DebtToEquity",
+      "period": "FY2023",
+      "value": 5.17,
+      "raw_value": 5.169876810078269,
+      "display": "5.17x",
+      "unit": "ratio",
+      "evidence_id": "FATIMA-FY2023-DebtToEquity",
+      "input_evidence_ids": [
+        "FATIMA-FY2023-TotalLiabilities",
+        "FATIMA-FY2023-TotalEquity"
+      ],
+      "formula": "TotalLiabilities / TotalEquity",
+      "source": "computed"
+    },
+    {
+      "kind": "computed_metric",
+      "metric": "DebtToEquity",
+      "period": "FY2022",
+      "value": 5.1,
+      "raw_value": 5.102341018628456,
+      "display": "5.10x",
+      "unit": "ratio",
+      "evidence_id": "FATIMA-FY2022-DebtToEquity",
+      "input_evidence_ids": [
+        "FATIMA-FY2022-TotalLiabilities",
+        "FATIMA-FY2022-TotalEquity"
+      ],
+      "formula": "TotalLiabilities / TotalEquity",
+      "source": "computed"
+    }
+  ],
+  "evidence_ids": [
+    "FATIMA-FY2023-Revenue",
+    "FATIMA-FY2022-Revenue",
+    "FATIMA-FY2023-NetIncome",
+    "FATIMA-FY2022-NetIncome",
+    "FATIMA-FY2023-RevenueGrowth",
+    "FATIMA-FY2023-GrossProfitMargin",
+    "FATIMA-FY2023-GrossProfit",
+    "FATIMA-FY2022-GrossProfitMargin",
+    "FATIMA-FY2022-GrossProfit",
+    "FATIMA-FY2023-NetProfitMargin",
+    "FATIMA-FY2022-NetProfitMargin",
+    "FATIMA-FY2023-DebtToEquity",
+    "FATIMA-FY2023-TotalLiabilities",
+    "FATIMA-FY2023-TotalEquity",
+    "FATIMA-FY2022-DebtToEquity",
+    "FATIMA-FY2022-TotalLiabilities",
+    "FATIMA-FY2022-TotalEquity"
+  ],
+  "headline_metrics_fy2025": {
+    "RevenueGrowth": 47.37,
+    "GrossProfitMargin": 31.51,
+    "NetProfitMargin": 9.77,
+    "DebtToEquity": 5.17,
+    "CurrentRatio": null
+  },
+  "current_period": "FY2023",
+  "prior_period": "FY2022",
+  "verification_feedback_applied": false,
+  "llm_available": false
+}

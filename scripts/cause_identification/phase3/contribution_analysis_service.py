@@ -218,10 +218,15 @@ def analyze_priority_record(
     }
 
 
-def run_contribution_analysis(*, verify_freeze: bool = True) -> dict[str, Any]:
+def run_contribution_analysis(
+    *,
+    verify_freeze: bool = True,
+    phase1_changes_path: Path | None = None,
+    phase2_anomaly_path: Path | None = None,
+) -> dict[str, Any]:
     freeze = verify_prior_phases() if verify_freeze else {}
-    changes = load_phase1_changes()
-    priority = load_phase2_priority()
+    changes = load_phase1_changes(phase1_changes_path)
+    priority = load_phase2_priority(phase2_anomaly_path)
     level_index = build_level_index(changes)
 
     analyses = [analyze_priority_record(a, level_index=level_index) for a in priority]
