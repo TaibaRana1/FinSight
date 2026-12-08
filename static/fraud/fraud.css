@@ -2,7 +2,11 @@
    Fraud Detection console — page layout & visualisations.
    Shares all tokens/components with the platform design system (finsight.css).
    ========================================================================== */
-
+/* Claim Verification — card and section headings */
+.fraud-main .fs-card__title,
+.fraud-main .fs-section-title h2 {
+  color: #16233b !important;
+}
 .fraud-hero {
   padding-bottom: 26px;
   background:
@@ -532,3 +536,36 @@
   .fraud-controls { grid-template-columns: 1fr; }
   .fraud-hero__row { flex-direction: column; align-items: stretch; }
 }
+
+/* Improve readability of explanatory text in Fraud cards */
+.fraud-main .fs-plain p:not(.fs-plain__tag) {
+  color: #1e293b;
+}
+/* Claim Verification — improve text readability */
+.fraud-main .fs-checkcard,
+.fraud-main .fs-checkcard *,
+.fraud-main .fs-finding,
+.fraud-main .fs-finding *,
+.fraud-main .fs-cvcard,
+.fraud-main .fs-cvcard *,
+.fraud-main .fs-ratio,
+.fraud-main .fs-ratio *,
+.fraud-main .fs-alertcard,
+.fraud-main .fs-alertcard * {
+  color: #1e293b;
+}
+
+/* Preserve status and severity colours */
+.fraud-main .fs-ratio__value--ok,
+.fraud-main .fs-perm--yes {
+  color: #059669;
+}
+
+.fraud-main .fs-ratio__value--watch {
+  color: #d97706;
+}
+
+.fraud-main .fs-ratio__value--bad,
+.fraud-main .fs-perm--no {
+  color: #dc2626;
+} 
