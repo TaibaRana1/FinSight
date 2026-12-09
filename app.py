@@ -568,6 +568,48 @@ def api_companies_eligible():
     return jsonify(mid2_web.eligible_companies())
 
 
+def _request_use_llm(body: dict) -> bool:
+    """Interpret the Mid-2 writer-mode flag. Defaults to True when Groq is configured."""
+    if "use_llm" in body:
+        return body.get("use_llm") is True
+    try:
+        from report_generation.llm_client import llm_available as groq_ready
+    except ImportError:
+        try:
+            import sys
+            from pathlib import Path
+            rg = Path(__file__).resolve().parent / "FinSight Final iteration" / "report_generation"
+            if str(rg) not in sys.path:
+                sys.path.insert(0, str(rg))
+            from llm_client import llm_available as groq_ready
+        except ImportError:
+            return False
+    return bool(groq_ready())
+
+
+@app.route("/api/mid2/writer-status")
+def api_mid2_writer_status():
+    """Safe Groq / template writer availability for the Mid-2 UI (no secrets)."""
+    try:
+        import sys
+        from pathlib import Path
+        rg = Path(__file__).resolve().parent / "FinSight Final iteration" / "report_generation"
+        if str(rg) not in sys.path:
+            sys.path.insert(0, str(rg))
+        from llm_client import describe_availability
+        return jsonify(describe_availability())
+    except Exception as error:  # noqa: BLE001 - UI should still get a safe fallback status
+        return jsonify({
+            "provider": "groq",
+            "llm_available": False,
+            "package_installed": False,
+            "api_key_configured": False,
+            "model": None,
+            "default_writer": "template",
+            "error": type(error).__name__,
+        })
+
+
 @app.route("/api/reports/generate", methods=["POST"])
 def api_reports_generate():
     """Run the Mid-2 pipeline for one eligible company-year, then return its bundle."""
@@ -577,8 +619,9 @@ def api_reports_generate():
     company, period = body.get("company"), body.get("period")
     if not isinstance(company, str) or not isinstance(period, str):
         return jsonify({"error": "company and period must be strings."}), 400
+    use_llm = _request_use_llm(body)
     try:
-        job = report_jobs.generate(company, period)
+        job = report_jobs.generate(company, period, use_llm=use_llm)
         bundle = mid2_web.load_bundle(company, period)
     except mid2_web.BundleRequestError as error:
         return jsonify({"error": str(error)}), _request_error_status(error)
@@ -604,8 +647,9 @@ def api_reports_jobs_create():
     company, period = body.get("company"), body.get("period")
     if not isinstance(company, str) or not isinstance(period, str):
         return jsonify({"error": "company and period must be strings."}), 400
+    use_llm = _request_use_llm(body)
     try:
-        job = report_jobs.submit(company, period)
+        job = report_jobs.submit(company, period, use_llm=use_llm)
     except mid2_web.BundleRequestError as error:
         return jsonify({"error": str(error)}), _request_error_status(error)
     except report_jobs.GenerationBusy as error:

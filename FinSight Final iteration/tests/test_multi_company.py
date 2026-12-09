@@ -550,8 +550,10 @@ class FinalReviewTests(unittest.TestCase):
         for ticker in ("SYS", "NML"):
             report = self.web.load_bundle(ticker, "FY2025")["report"]
             if not report["llm_used"]:
-                self.assertEqual(report["generation_mode_label"],
-                                 "Generation mode: Deterministic template (LLM unavailable)")
+                self.assertTrue(
+                    str(report["generation_mode_label"]).startswith("Template Writer"),
+                    report["generation_mode_label"],
+                )
 
 class EvidenceArchiveTests(unittest.TestCase):
     """Evidence availability with data.zip present and with it missing (path patched only)."""

@@ -16,12 +16,15 @@
   const generateBtn = document.getElementById("mid2-generate");
   const viewBtn = document.getElementById("mid2-view");
   const pickerStatus = document.getElementById("mid2-picker-status");
+  const writerModeSelect = document.getElementById("mid2-writer-mode");
+  const writerStatusEl = document.getElementById("mid2-writer-status");
 
   let selectedFile = null;
   let toastTimer = null;
   let auditBusy = false;
   let demoBusy = false;
   let generateBusy = false;
+  let writerStatus = { llm_available: false, default_writer: "template" };
   // The company-year currently shown, and a token that discards stale responses when the
   // user switches company/year before an earlier request has finished.
   let active = { company: "", period: "" };
@@ -1105,15 +1108,46 @@
     return `${job.error || "Report generation failed."}${tail ? ` — ${tail}` : ""}${restored}`;
   }
 
+  function selectedUseLlm() {
+    return writerModeSelect ? writerModeSelect.value === "ai" : false;
+  }
+
+  async function loadWriterStatus() {
+    if (!writerModeSelect || !writerStatusEl) return;
+    try {
+      const response = await fetch("/api/mid2/writer-status");
+      const data = await response.json();
+      writerStatus = data || writerStatus;
+      const ready = !!data.llm_available;
+      const aiOption = writerModeSelect.querySelector('option[value="ai"]');
+      if (aiOption) aiOption.disabled = !ready;
+      writerModeSelect.value = ready && data.default_writer === "ai_groq" ? "ai" : "template";
+      writerStatusEl.textContent = ready
+        ? `AI Writer available (Groq${data.model ? `: ${data.model}` : ""}). Template Writer remains available offline.`
+        : "AI Writer unavailable (set GROQ_API_KEY and install groq). Using Template Writer.";
+    } catch (error) {
+      writerStatusEl.textContent = `Could not check writer status: ${error.message}`;
+      writerModeSelect.value = "template";
+      const aiOption = writerModeSelect.querySelector('option[value="ai"]');
+      if (aiOption) aiOption.disabled = true;
+    }
+  }
+
   async function generateReport() {
     const year = selectedYear();
     if (!year || generateBusy) return;
     const company = companySelect.value;
     const period = periodSelect.value;
+    const useLlm = selectedUseLlm();
+    if (useLlm && !writerStatus.llm_available) {
+      pickerStatus.className = "message message--warn";
+      pickerStatus.textContent = "AI Writer is not configured. Choose Template Writer or set GROQ_API_KEY.";
+      return;
+    }
     generateBusy = true;
     updatePickerButtons();
     pickerStatus.className = "message";
-    pickerStatus.textContent = `Submitting ${company} ${period} for generation…`;
+    pickerStatus.textContent = `Submitting ${company} ${period} for generation (${useLlm ? "AI Writer" : "Template Writer"})…`;
     readyEl.textContent = `Generating ${company} ${period}…`;
     setError("");
     let outcome = null;
@@ -1121,7 +1155,7 @@
       const response = await fetch("/api/reports/jobs", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ company, period }),
+        body: JSON.stringify({ company, period, use_llm: useLlm }),
       });
       const data = await response.json();
       let job = data.job;
@@ -1325,6 +1359,7 @@
   generateBtn?.addEventListener("click", generateReport);
   viewBtn?.addEventListener("click", () => loadBundle(companySelect.value, periodSelect.value));
 
+  loadWriterStatus();
   loadCompanies();
   loadSamples();
 })();

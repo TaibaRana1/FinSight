@@ -86,11 +86,19 @@
               <option value="">—</option>
             </select>
           </label>
+          <label class="mid2-field">
+            <span>Report writer</span>
+            <select id="mid2-writer-mode" aria-describedby="mid2-writer-status">
+              <option value="template">Template Writer (Offline)</option>
+              <option value="ai">AI Writer (Groq)</option>
+            </select>
+          </label>
           <div class="mid2-picker__actions">
             <button type="button" id="mid2-generate" class="btn" disabled>Generate report</button>
             <button type="button" id="mid2-view" class="btn btn--ghost" disabled>View saved report</button>
           </div>
         </div>
+        <p id="mid2-writer-status" class="message mid2-writer-status" role="status">Checking writer availability…</p>
         <progress id="mid2-generate-progress" class="mid2-generate-progress" max="6" value="0" hidden aria-label="Report generation progress"></progress>
         <p id="mid2-picker-status" class="message" role="status" aria-live="polite">Loading company coverage…</p>
       </section>

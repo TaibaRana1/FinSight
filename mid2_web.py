@@ -1606,10 +1606,13 @@ def _llm_used(report_meta: dict[str, Any]) -> bool:
 def _generation_mode_label(report_meta: dict[str, Any]) -> str:
     """Plain disclosure of how the report text was written (never implies an LLM when none ran)."""
     if _llm_used(report_meta):
-        return "Generation mode: LLM writer"
-    reason = "LLM unavailable" if report_meta.get("llm_available") is False or not report_meta else \
-        "LLM not used"
-    return f"Generation mode: Deterministic template ({reason})"
+        return "AI Writer (Groq)"
+    note = str(report_meta.get("mode_note") or "")
+    if "failure" in note.lower() or "failed" in note.lower():
+        return "Template Writer (Offline, Groq fallback)"
+    if report_meta.get("llm_available") is False or "unavailable" in note.lower():
+        return "Template Writer (Offline)"
+    return "Template Writer (Offline)"
 
 
 def _status_line(summary: dict[str, Any], claims_level: dict[str, Any],

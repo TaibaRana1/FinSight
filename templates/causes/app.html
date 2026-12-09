@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='finsight.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='reporting.css') }}">
-<link rel="stylesheet" href="{{ url_for('static', filename='causes/causes.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='causes/causes.css') }}?v=report5">
 </head>
 <body class="causes-body">
 <a class="causes-skip" href="#causes-main">Skip to content</a>
@@ -41,25 +41,24 @@
 <a class="hidden" id="causes-enterprise-link" href="#" hidden target="_blank" rel="noopener noreferrer" aria-hidden="true"></a>
 
 <div class="causes-shell">
-  <aside class="causes-sidebar" aria-label="Cause Identification sections">
-    <p class="causes-sidebar__label">Explore</p>
-    <a class="causes-nav" data-nav="overview" href="/causes">Company overview</a>
-    <a class="causes-nav" data-nav="explorer" href="/causes/explorer">Anomaly explorer</a>
+  <aside class="causes-sidebar" aria-label="Anomaly Cause Analysis sections">
+    <p class="causes-sidebar__label">Workflow</p>
+    <a class="causes-nav" data-nav="workflow" href="/causes">Investigation</a>
     <a class="causes-nav" data-nav="coverage" href="/causes/coverage">Coverage</a>
     <a class="causes-nav" data-nav="limitations" href="/causes/limitations">Limitations</a>
     <div class="causes-sidebar__note">
       <strong>Investigation scope</strong>
-      <p>Uses stored anomaly investigation outputs only. Separate from Cross-Company Intelligence. Explanations are not rewritten by generative models. Associations are not causation.</p>
+      <p>Loads stored Temporal anomalies and Cross-Company findings, then investigates related statement items and disclosures. Possible explanations are evidence-grounded hypotheses, not confirmed causes.</p>
     </div>
   </aside>
 
   <main id="causes-main" class="causes-main" tabindex="-1">
     <div id="causes-banner" class="causes-banner" role="note">
-      Evidence-grounded explanations are separate from potential financial impacts. Impacts are not confirmed causes. Associations are not causation. Role access is simulated for demonstration only.
+      Detected facts come from stored Temporal and Cross-Company outputs. Possible causes and impacts are hypotheses for further investigation. Associations are not causation. Role access is simulated for demonstration only.
     </div>
     <div id="causes-status" class="causes-status" hidden></div>
     <div id="causes-view" class="causes-view" aria-live="polite">
-      <div class="causes-loading">Loading Anomaly Causes workspace…</div>
+      <div class="causes-loading">Loading Anomaly Cause Analysis…</div>
     </div>
   </main>
 </div>
@@ -72,7 +71,7 @@
   };
 </script>
 <script src="{{ url_for('static', filename='finsight.js') }}"></script>
-<script src="{{ url_for('static', filename='causes/causes-api.js') }}"></script>
-<script src="{{ url_for('static', filename='causes/causes-app.js') }}"></script>
+<script src="{{ url_for('static', filename='causes/causes-api.js') }}?v=report5"></script>
+<script src="{{ url_for('static', filename='causes/causes-app.js') }}?v=report5"></script>
 </body>
 </html>

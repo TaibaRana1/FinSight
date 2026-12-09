@@ -349,7 +349,7 @@ def build(bundle: dict[str, Any], causes: dict[str, Any] | None = None) -> dict[
             "basis": co.get("basis"), "currency": cur, "sector": co.get("sector"),
             "generated_at": report.get("generated_at") or stored.get("generated_at"),
             "generation_mode": report.get("generation_mode"),
-            "generation_mode_label": "LLM writer" if report.get("llm_used") else "Deterministic writer",
+            "generation_mode_label": "AI Writer (Groq)" if report.get("llm_used") else "Template Writer (Offline)",
             "generation_mode_note": report.get("mode_note"),
         },
         "kpis": _kpis(ind, trust),

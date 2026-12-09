@@ -359,8 +359,9 @@ function updateResultMeta(period, mode) {
     `${company?.name || selectedTicker} (${selectedTicker})`;
   document.getElementById("mid1-result-meta").textContent =
     `${sourceSelect.value} source · Period ${period} · ${companyData?.facts?.length || 0} evidence records`;
-  resultMode.textContent = `${mode} writer`;
-  modeBadge.textContent = `${mode} writer`;
+  const modeLabel = mode === "llm" ? "AI Writer (Groq)" : "Template Writer";
+  resultMode.textContent = modeLabel;
+  modeBadge.textContent = modeLabel;
   modeBadge.hidden = false;
 }
 
@@ -451,8 +452,8 @@ async function initialize() {
     useLlm.disabled = !data.llm_available;
     useLlm.checked = data.llm_available;
     document.getElementById("mid1-llm-status").textContent = data.llm_available
-      ? "LLM writer ready."
-      : "LLM writer disabled; template writer works offline.";
+      ? "AI Writer (Groq) ready."
+      : "AI Writer unavailable; Template Writer works offline.";
 
     companySearch.addEventListener("input", () => renderCompanies(companySearch.value));
     sourceSelect.addEventListener("change", loadCompanyData);

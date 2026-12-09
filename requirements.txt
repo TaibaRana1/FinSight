@@ -9,6 +9,8 @@ pypdf>=4.0
 # PDF page extraction for the Stage B / PSX extraction scripts (scripts/phase15,
 # scripts/psx_extraction) and the Phase 15 tests (imported as `fitz`).
 PyMuPDF>=1.23
+# Optional AI report writer (Groq). Template writer remains the offline fallback.
+groq>=0.11.0
 # Optional — only needed for the legacy Streamlit Mid-2 reference UI
 # (`FinSight Final iteration/app/streamlit_app.py`), not the Flask platform.
 # pandas>=2.0

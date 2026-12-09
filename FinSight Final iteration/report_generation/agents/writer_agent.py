@@ -6,17 +6,18 @@ extraction, while HTML rendering turns them into expandable chips.
 """
 from __future__ import annotations
 
-import importlib.util
 import json
-import os
+import logging
 from datetime import datetime, timezone
 from typing import Any
 
 from run_context import get_context
 
+from llm_client import complete as groq_complete
+from llm_client import llm_available
+from llm_client import model_name as groq_model_name
 
-def llm_available() -> bool:
-    return bool(os.getenv("ANTHROPIC_API_KEY")) and importlib.util.find_spec("anthropic") is not None
+logger = logging.getLogger(__name__)
 
 
 def _fmt_pkr_billions(value: float) -> str:
@@ -500,45 +501,59 @@ def compose_structured_report(
     return "\n\n".join(sections) + "\n"
 
 
-LLM_WRITER_SYSTEM = """You are the FinSight Writer Agent.
-Write a concise, analyst-friendly financial intelligence report using ONLY the JSON packet.
+LLM_WRITER_SYSTEM = """You are the FinSight Writer Agent (Groq).
+Write a professional, analyst-style financial intelligence report using ONLY the JSON packet.
 Rules:
-- Never calculate or invent numbers. Use values and evidence_ids exactly as given.
+- Never calculate, recompute, invent, or modify financial figures. Use values and evidence_ids exactly as given.
+- Never invent evidence IDs or citations. Cite only IDs present in the packet.
 - After every numeric claim that should be verifiable, cite [evidence_id] immediately after the number (same bold span): e.g. **PKR 80.4 billion [SYS-FY2025-Revenue]** or **19.15% [SYS-FY2025-RevenueGrowth]**.
 - Bold important monetary values and percentages using **double asterisks**, keeping the [evidence_id] inside the bold markers.
 - Do NOT repeat the same metric narrative in multiple sections.
-- Do NOT invent Causes / temporal anomaly explanations. If none are in the packet, say not integrated.
+- Do NOT invent Causes / temporal anomaly / peer explanations. If none are in the packet, say they are not available for this company-period.
+- Clearly distinguish:
+  1) Verified observations (supported by evidence IDs),
+  2) Evidence-supported explanations,
+  3) Possible causes that require further investigation (never present these as confirmed facts).
+- If evidence is insufficient to confirm a cause, state explicitly that the cause cannot be confirmed.
+- Risk comments must be interpretations of supplied signals only, not proof of fraud or misconduct.
+- Avoid generic filler and repetitive sentences. Be specific to the company and reporting period in the packet.
 - Use this exact structure and headings:
 
 FINSIGHT FINANCIAL INTELLIGENCE REPORT
-(header lines: Company, Periods, Reporting basis, Currency, Generated, Generation mode)
+(header lines: Company, Periods, Reporting basis, Currency, Generated, Generation mode: AI Writer (Groq))
 
 ## Executive Summary
-(3–5 sentences; highlight only the most important findings)
+(3-5 sentences; highlight only the most important findings)
 
 ## Key Financial Indicators
-(Markdown table: Metric | current FY | prior FY | Change — then one Evidence: [id] ... line)
+(Markdown table: Metric | current FY | prior FY | Change; then one Evidence: [id] ... line)
 
 ## Financial Performance
-(Subsections **Revenue.** **Profitability.** **Liquidity.** **Solvency.** — concise)
+(Subsections **Revenue.** **Profitability.** **Liquidity.** **Solvency.** concise ratio analysis)
 
 ## Important Findings
 (Visually distinct ### Finding cards; what changed / why it matters / Evidence)
 
 ## Verification and Trust Assessment
-(Verified / contradicted / unverifiable / restatement warnings — bullet list)
+(Verified / contradicted / unverifiable / restatement warnings; bullet list)
 
 ## Temporal Anomalies and Causes
-(Only if packet contains artefacts; otherwise state not integrated honestly)
+(Only if packet contains artefacts; label possible causes as requiring further investigation; otherwise state not available)
+
+## Cross-Company and Peer Context
+(Only if peer/cross-company artefacts exist in the packet; otherwise state not available)
+
+## Risk Interpretation
+(Interpretation of supplied risk or anomaly signals only; not a fraud conclusion)
 
 ## Limitations and Methodology
 (Short bullets + optional <details> methodology)
 
 ## Evidence and References
-(<details> catalogue of evidence IDs)
+(<details> catalogue of evidence IDs from the packet only)
 
-## Outlook (Historicals Only)
-(Follow investment_stance; refuse recommendation when not allowed)
+## Outlook and Further Investigation
+(Follow investment_stance; refuse buy/sell recommendations when not allowed; recommend further investigation where evidence is incomplete)
 
 - Distinguish facts, computed metrics, and interpretations.
 - Currency is PKR unless stated otherwise.
@@ -552,8 +567,6 @@ def compose_llm_report(
     reasoning: dict[str, Any],
     consistency: dict[str, Any],
 ) -> str:
-    import anthropic
-
     payload = {
         "retriever_packet": {
             "entity": packet.get("entity"),
@@ -578,14 +591,8 @@ def compose_llm_report(
         "reasoning": reasoning,
         "consistency": consistency,
     }
-    client = anthropic.Anthropic()
-    msg = client.messages.create(
-        model=os.getenv("FINSIGHT_MODEL", "claude-sonnet-4-5"),
-        max_tokens=3500,
-        system=LLM_WRITER_SYSTEM,
-        messages=[{"role": "user", "content": json.dumps(payload)}],
-    )
-    return "".join(block.text for block in msg.content if block.type == "text").strip() + "\n"
+    text = groq_complete(LLM_WRITER_SYSTEM, json.dumps(payload))
+    return text.rstrip() + "\n"
 
 
 def write_report(
@@ -596,18 +603,45 @@ def write_report(
     use_llm: bool = True,
 ) -> dict[str, Any]:
     if use_llm and llm_available():
-        text = compose_llm_report(packet, reasoning, consistency)
-        mode = "multi_agent_llm"
-        mode_note = "Writer Agent used Anthropic LLM over Retriever/Reasoning/Consistency packets."
-    else:
-        text = compose_structured_report(
-            packet, reasoning, consistency, mode_label="multi_agent_deterministic"
-        )
-        mode = "multi_agent_deterministic"
+        try:
+            text = compose_llm_report(packet, reasoning, consistency)
+            mode = "multi_agent_llm_groq"
+            mode_note = (
+                f"Writer Agent used Groq model {groq_model_name()} over "
+                "Retriever/Reasoning/Consistency packets."
+            )
+            logger.info("Mid-2 report writer: groq (%s)", groq_model_name())
+            return {
+                "agent": "writer",
+                "generation_mode": mode,
+                "mode_note": mode_note,
+                "report_text": text,
+            }
+        except Exception as error:  # noqa: BLE001 - any LLM failure must fall back
+            logger.warning(
+                "Groq writer failed (%s); falling back to deterministic template writer",
+                type(error).__name__,
+            )
+
+    text = compose_structured_report(
+        packet, reasoning, consistency, mode_label="multi_agent_deterministic"
+    )
+    mode = "multi_agent_deterministic"
+    if use_llm and not llm_available():
         mode_note = (
-            "Deterministic Writer Agent used (no ANTHROPIC_API_KEY / anthropic package, "
-            "or LLM disabled). Same section structure as LLM mode."
+            "Deterministic template writer used (GROQ_API_KEY missing or groq package "
+            "unavailable). Same section structure as AI Writer mode."
         )
+        logger.info("Mid-2 report writer: template (groq unavailable)")
+    elif use_llm:
+        mode_note = (
+            "Deterministic template writer used after Groq API failure. "
+            "Same section structure as AI Writer mode."
+        )
+        logger.info("Mid-2 report writer: template (groq fallback)")
+    else:
+        mode_note = "Deterministic template writer selected (AI Writer disabled for this run)."
+        logger.info("Mid-2 report writer: template (selected)")
     return {
         "agent": "writer",
         "generation_mode": mode,

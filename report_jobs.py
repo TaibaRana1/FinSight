@@ -107,8 +107,11 @@ def _sha256(path: Path) -> str:
 
 
 # --------------------------------------------------------------------------- defaults
-def default_command(ticker: str, period: str) -> list[str]:
-    return [sys.executable, str(PIPELINE), "--company", ticker, "--period", period]
+def default_command(ticker: str, period: str, *, use_llm: bool = False) -> list[str]:
+    cmd = [sys.executable, str(PIPELINE), "--company", ticker, "--period", period]
+    if use_llm:
+        cmd.append("--use-llm")
+    return cmd
 
 
 def default_company_dir(ticker: str, period: str) -> Path:
@@ -301,7 +304,7 @@ class JobManager:
         jobs_dir: Path | str,
         *,
         max_workers: int = MAX_WORKERS,
-        command: Callable[[str, str], list[str]] = default_command,
+        command: Callable[..., list[str]] = default_command,
         company_dir: Callable[[str, str], Path] = default_company_dir,
         validator: Callable[[str, str, Path, str | None], list[str]] = default_validator,
         cwd: Path = mid2_web.FFI,
@@ -324,7 +327,13 @@ class JobManager:
         self.recovered = self._recover()
 
     # ---- public API
-    def submit(self, company: str | None, period: str | None) -> dict[str, Any]:
+    def submit(
+        self,
+        company: str | None,
+        period: str | None,
+        *,
+        use_llm: bool = False,
+    ) -> dict[str, Any]:
         """Validate the request and queue a job. Returns the job record immediately.
 
         Raises ``mid2_web.BundleRequestError`` for an invalid or ineligible company-year and
@@ -332,7 +341,7 @@ class JobManager:
         """
         ticker, period_u = mid2_web.normalise_request(company, period)
         if mid2_web.is_legacy(ticker, period_u):
-            job = self._new_job(ticker, period_u, tier=None)
+            job = self._new_job(ticker, period_u, tier=None, use_llm=use_llm)
             job.update(state=COMPLETED, finished_at=_now(),
                        progress=self._progress(TOTAL_STEPS, "Reference report (not regenerated)"),
                        result={"company": ticker, "period": period_u, "generated": False,
@@ -371,7 +380,7 @@ class JobManager:
                         f"The outputs of an earlier failed run for {ticker} {period_u} could not "
                         "be restored yet (a file is locked). No new run until they are; "
                         "try again shortly.", job=stuck)
-                job = self._new_job(ticker, period_u, tier=entry.get("tier"))
+                job = self._new_job(ticker, period_u, tier=entry.get("tier"), use_llm=use_llm)
                 self._active[(ticker, period_u)] = job["job_id"]
                 self._jobs[job["job_id"]] = job
                 self._done[job["job_id"]] = threading.Event()
@@ -403,12 +412,13 @@ class JobManager:
         self._executor.shutdown(wait=wait)
 
     # ---- internals
-    def _new_job(self, ticker: str, period: str, *, tier) -> dict[str, Any]:
+    def _new_job(self, ticker: str, period: str, *, tier, use_llm: bool = False) -> dict[str, Any]:
         return {
             "job_id": uuid.uuid4().hex,
             "company": ticker,
             "period": period,
             "tier": tier,
+            "use_llm": bool(use_llm),
             "state": PENDING,
             "created_at": _now(),
             "started_at": None,
@@ -495,8 +505,16 @@ class JobManager:
                              "generated_at": _manifest_stamp(company_dir), "files": files})
 
     def _run_pipeline(self, job_id: str, ticker: str, period: str, lines: list[str]) -> tuple[int, bool]:
+        use_llm = bool((self._jobs.get(job_id) or {}).get("use_llm"))
+        try:
+            cmd = self._command(ticker, period, use_llm=use_llm)
+        except TypeError:
+            # Test doubles may still use the old (ticker, period) signature.
+            cmd = list(self._command(ticker, period))
+            if use_llm and "--use-llm" not in cmd:
+                cmd.append("--use-llm")
         proc = subprocess.Popen(
-            self._command(ticker, period),
+            cmd,
             cwd=str(self._cwd),
             env=dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUNBUFFERED="1"),
             stdout=subprocess.PIPE,
@@ -628,15 +646,25 @@ def set_manager(manager: JobManager | None) -> JobManager | None:
         return previous
 
 
-def submit(company: str | None, period: str | None) -> dict[str, Any]:
-    return get_manager().submit(company, period)
+def submit(
+    company: str | None,
+    period: str | None,
+    *,
+    use_llm: bool = False,
+) -> dict[str, Any]:
+    return get_manager().submit(company, period, use_llm=use_llm)
 
 
 def get(job_id: str) -> dict[str, Any] | None:
     return get_manager().get(job_id)
 
 
-def generate(company: str | None, period: str | None) -> dict[str, Any]:
+def generate(
+    company: str | None,
+    period: str | None,
+    *,
+    use_llm: bool = False,
+) -> dict[str, Any]:
     """Synchronous wrapper kept for ``POST /api/reports/generate``: submit a job and wait.
 
     Raises ``mid2_web.BundleRequestError`` for an invalid or ineligible request,
@@ -644,7 +672,7 @@ def generate(company: str | None, period: str | None) -> dict[str, Any]:
     the run exceeded the timeout and ``GenerationFailed`` if it failed (outputs rolled back).
     """
     manager = get_manager()
-    job = manager.submit(company, period)
+    job = manager.submit(company, period, use_llm=use_llm)
     job = manager.wait(job["job_id"]) or job
     if job["state"] == COMPLETED:
         return dict(job["result"], job_id=job["job_id"])

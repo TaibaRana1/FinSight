@@ -1,10 +1,11 @@
-"""Read-only Cause Identification Phase 7 API routes."""
+"""Cause Identification Phase 7 API routes (presentation + live investigation)."""
 
 from __future__ import annotations
 
 from flask import Blueprint, jsonify, request
 
 from cause_identification.api.auth import require_view
+from cause_identification.phase7.cause_investigation_service import investigate
 from cause_identification.phase7.presentation_data_service import get_service
 
 
@@ -97,6 +98,37 @@ def register_routes(bp: Blueprint) -> None:
                 400,
             )
         return jsonify(detail), 200
+
+    @bp.get("/investigate/<path:explanation_id>")
+    def anomaly_investigate(explanation_id: str):
+        """Evidence-grounded cause investigation for a selected Temporal anomaly.
+
+        Separate path prefix avoids Flask ``<path:>`` swallowing ``…/investigate``.
+        """
+        auth = require_view(request)
+        if not auth.ok:
+            return _auth_error(auth)
+        use_llm = str(request.args.get("use_llm") or "1").lower() not in {
+            "0",
+            "false",
+            "no",
+        }
+        payload = investigate(
+            explanation_id,
+            use_llm=use_llm,
+            ticker=request.args.get("ticker") or None,
+        )
+        if payload is None:
+            return (
+                jsonify(
+                    {
+                        "error_code": "NOT_FOUND",
+                        "error_message": "Anomaly / explanation not found",
+                    }
+                ),
+                404,
+            )
+        return jsonify(payload), 200
 
 
 def _auth_error(auth) -> tuple:

@@ -3,4 +3,4 @@ requests
 pandas
 streamlit
 pytest
-anthropic   # optional: only needed for LLM writer / LLM claim extraction
+groq>=0.11.0   # optional: AI Writer (Groq); template writer works offline without it

@@ -1,4 +1,4 @@
-/* Cause Identification Phase 7 API client — independent of CCAI */
+/* Anomaly Causes API client: Temporal Cause Identification + optional CCAI findings. */
 (function (global) {
   "use strict";
 
@@ -47,6 +47,34 @@
     return body;
   }
 
+  async function getCcaiJson(path, query) {
+    var params = new URLSearchParams();
+    Object.keys(query || {}).forEach(function (k) {
+      if (query[k] !== undefined && query[k] !== null && query[k] !== "") {
+        params.set(k, String(query[k]));
+      }
+    });
+    var qs = params.toString();
+    var url = "/api/ccai" + path + (qs ? "?" + qs : "");
+    var res = await fetch(url, {
+      headers: { Accept: "application/json", "X-FinSight-Role": role() },
+    });
+    var body = null;
+    try {
+      body = await res.json();
+    } catch (e) {
+      body = null;
+    }
+    if (!res.ok || !body || body.success !== true) {
+      var detail = (body && body.error) || {};
+      var err = new Error(detail.message || "Cross-Company request failed (" + res.status + ")");
+      err.status = res.status;
+      err.body = body;
+      throw err;
+    }
+    return { data: body.data, meta: body.meta || {} };
+  }
+
   global.CausesApi = {
     health: function () {
       return getJson("/health");
@@ -65,8 +93,34 @@
         ticker: ticker || undefined,
       });
     },
+    investigate: function (explanationId, ticker, useLlm) {
+      return getJson("/investigate/" + encodeURIComponent(explanationId), {
+        ticker: ticker || undefined,
+        use_llm: useLlm === false ? "0" : "1",
+      });
+    },
     coverage: function () {
       return getJson("/coverage");
+    },
+    /** Best-effort CCAI findings for a company/year. Returns [] if CCAI is unavailable. */
+    ccaiFindings: async function (ticker, year) {
+      try {
+        var res = await getCcaiJson("/findings", {
+          ticker: ticker,
+          year: year,
+          page_size: 50,
+          page: 1,
+        });
+        return (res.data && res.data.findings) || [];
+      } catch (e) {
+        return [];
+      }
+    },
+    ccaiFinding: async function (findingId, corpus) {
+      var res = await getCcaiJson("/findings/" + encodeURIComponent(findingId), {
+        corpus: corpus || undefined,
+      });
+      return res.data;
     },
   };
 })(window);
